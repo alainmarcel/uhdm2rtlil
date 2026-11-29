@@ -1,0 +1,11 @@
+read_sv dut.sv
+hierarchy -top dyn_partsel_compound_temp_width
+proc; opt
+sat -verify -set in 8'd3 -prove y 8'd11
+sat -verify -set in 8'd5 -prove y 8'd37
+sat -verify -set in 8'd200 -prove y 8'd200
+# the crash gate: reading the initial-block shape at all
+design -reset
+read_sv initial_crash.sv
+hierarchy -top dyn_partsel_compound_initial
+proc

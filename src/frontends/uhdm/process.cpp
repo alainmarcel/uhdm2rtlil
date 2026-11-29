@@ -6742,6 +6742,14 @@ void UhdmImporter::import_initial_comb(const process_stmt* uhdm_process, RTLIL::
                             tmp_width = first_chunk.wire->width;
                     }
                 }
+            } else if (RTLIL::Wire* bw = module->wire(uid(RTLIL::escape_id(sig.name)))) {
+                // A DYNAMIC-index write (`a[a+:1] += 1`) is recorded with no
+                // LHS expression (extract_assigned_signals: the whole signal
+                // is the target), so lhs_spec is empty and the temp came out
+                // ZERO bits wide -- the per-slot write into it then asserted
+                // `offset + length <= size()` (ivtest assign_op_after_cmp2).
+                // The temp holds the whole signal: size it from its wire.
+                tmp_width = bw->width;
             }
             if (module->wire(temp_name)) {
                 temp_wire = module->wire(temp_name);
@@ -6767,6 +6775,12 @@ void UhdmImporter::import_initial_comb(const process_stmt* uhdm_process, RTLIL::
                 } else {
                     signal_specs[sig.name] = lhs_spec;
                 }
+            } else if (lhs_spec.empty() &&
+                       module->wire(uid(RTLIL::escape_id(sig.name)))) {
+                // Dynamic-index write (see the temp sizing above): the hold
+                // default and the update cover the whole signal.
+                signal_specs[sig.name] =
+                    RTLIL::SigSpec(module->wire(uid(RTLIL::escape_id(sig.name))));
             } else {
                 signal_specs[sig.name] = lhs_spec;
             }
