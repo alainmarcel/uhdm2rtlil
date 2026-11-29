@@ -1,0 +1,7 @@
+read_sv dut.sv
+hierarchy -top gate_terminal_vector_lsb
+proc; opt
+sat -verify -set in 2'b01 -prove out 3'b111
+sat -verify -set in 2'b10 -prove out 3'b011
+sat -verify -set x 3'b011 -prove o_and 1'b1
+sat -verify -set x 3'b101 -prove o_and 1'b0

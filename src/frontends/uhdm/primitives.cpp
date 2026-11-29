@@ -332,6 +332,17 @@ void UhdmImporter::import_gate(const gate* uhdm_gate, const std::string& instanc
         }
     }
     
+    // A built-in gate's terminals are SCALAR (LRM 28.3): a wider expression
+    // connected to one (`buf b(out[1], 2'b01)`, `buf b(out[2], in[1:0])`)
+    // contributes its least-significant bit, as iverilog / read_verilog take
+    // it.  The cell was built with the whole vector and the read died with
+    // "Expected port to have width 1 in internal cell ($_BUF_)" (ivtest
+    // gate_connect1, br_gh1223a).  (Gate ARRAYS go through
+    // import_gate_array, which slices per instance.)
+    for (auto* group : {&outputs, &inputs})
+        for (RTLIL::SigSpec& sig : *group)
+            if (GetSize(sig) > 1) sig = sig.extract(0, 1);
+
     uhdm_trace("UHDM: Gate '%s' has %d outputs and %d inputs\n", 
         inst_name.c_str(), (int)outputs.size(), (int)inputs.size());
     
