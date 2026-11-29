@@ -1,0 +1,4 @@
+read_sv dut.sv
+hierarchy -top import_pkg_var_type
+proc; opt
+sat -verify -set a 8'h5a -prove o 16'h5aa5

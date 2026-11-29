@@ -1,0 +1,4 @@
+read_sv dut.sv
+hierarchy -top constfunc_disable_forever
+proc; opt
+sat -verify -prove p_while 32'd256 -prove p_forever 32'd256 -prove p_disp 8'd6 -prove p_ret 8'd7
