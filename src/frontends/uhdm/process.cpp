@@ -10190,6 +10190,37 @@ void UhdmImporter::import_display_stmt(const UHDM::sys_func_call* call,
 {
     std::string task_name = std::string(call->VpiName()); // e.g. "$display"
 
+    // Yosys's $print formatter has no REAL conversions (`%f` `%e` `%g`):
+    // Fmt::parse_verilog aborts the whole read with "unrecognized format
+    // character `f'" -- read_verilog and read_slang refuse the same source.
+    // A display never shapes the synthesized logic, so such a call is
+    // dropped with a warning instead of failing the design (ivtest scope5,
+    // br_gh1223a, verify_two_var_delays).
+    if (auto args = call->Tf_call_args()) {
+        for (auto* arg_any : *args) {
+            auto c = any_cast<const UHDM::constant*>(arg_any);
+            std::string_view v = c ? c->VpiValue() : std::string_view();
+            if (v.substr(0, 7) != "STRING:") continue;
+            v.remove_prefix(7);
+            for (size_t i = 0; i + 1 < v.size(); i++) {
+                if (v[i] != '%') continue;
+                size_t j = i + 1;
+                if (v[j] == '%') { i = j; continue; }
+                while (j < v.size() && (std::isdigit((unsigned char)v[j]) ||
+                                        v[j] == '.' || v[j] == '-' || v[j] == '+' ||
+                                        v[j] == ' ' || v[j] == '0'))
+                    j++;
+                if (j < v.size() && std::strchr("fFeEgG", v[j])) {
+                    log_warning("%s: `%s' uses a real-number format (`%%%c'), which Yosys "
+                                "$print cannot represent; the call is ignored.\n",
+                                get_src_attribute(call).c_str(), task_name.c_str(), v[j]);
+                    return;
+                }
+                i = j;
+            }
+        }
+    }
+
     // Unique cell name based on task and line
     std::string cell_id = stringf("$print$%s$%d$%d", task_name.c_str(),
                                   (int)call->VpiLineNo(), incr_autoidx());

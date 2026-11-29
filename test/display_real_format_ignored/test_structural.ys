@@ -1,0 +1,8 @@
+read_sv dut.sv
+hierarchy -top display_real_format_ignored
+proc
+# only the integer-format $display becomes a $print
+select -assert-count 1 t:$print
+delete t:$print
+opt
+sat -verify -set a 8'd41 -prove y 8'd42
