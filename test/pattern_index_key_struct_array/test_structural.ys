@@ -1,0 +1,5 @@
+read_sv dut.sv
+hierarchy -top pattern_index_key_struct_array
+proc; opt
+sat -verify -set sel 1'b0 -prove a 4'd1 -prove b 4'd2 -prove c 4'd5 -prove d 4'd6 -prove e 4'd11 -prove f 4'd15
+sat -verify -set sel 1'b1 -prove a 4'd3 -prove b 4'd4 -prove c 4'd7 -prove d 4'd8 -prove e 4'd9 -prove f 4'd13

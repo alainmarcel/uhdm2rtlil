@@ -9653,10 +9653,27 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                                 if (pos >= 0 && pos < n) { slot[pos] = v; set[pos] = true; }
                             }
                             RTLIL::SigSpec result;
+                            // A PARAMETER's pattern value is read positionally
+                            // -- element 0 (the first declared index) in the
+                            // HIGH bits, as a concatenation of its operands
+                            // (import_param_array_elem_field) -- unlike a
+                            // variable initialiser's per-range layout below.
+                            // Laid out the variable way, `localparam pair_t
+                            // TBL [2] = '{0: ..., 1: ...}` read TBL[1] as
+                            // element 0 (hdlconvertor p633's shape).
+                            bool for_param = false;
+                            for (const UHDM::any* pp = uhdm_op->VpiParent(); pp; pp = pp->VpiParent()) {
+                                if (pp->UhdmType() == uhdmparam_assign || pp->UhdmType() == uhdmparameter) {
+                                    for_param = true;
+                                    break;
+                                }
+                                if (pp->UhdmType() != uhdmoperation && pp->UhdmType() != uhdmtagged_pattern)
+                                    break;
+                            }
                             // Position 0 (the first declared index) at the LOW
                             // offset for an ascending range: append it first.
                             for (int p = 0; p < n; p++) {
-                                int q = asc ? p : (n - 1 - p);
+                                int q = for_param ? (n - 1 - p) : (asc ? p : (n - 1 - p));
                                 RTLIL::SigSpec v = set[q] ? slot[q] : (have_def ? defval : RTLIL::SigSpec(RTLIL::State::Sx, ew));
                                 result.append(v);
                             }
@@ -17540,8 +17557,38 @@ RTLIL::SigSpec UhdmImporter::import_param_array_elem_field(
     // element 0 lives at the top of the flattened value, not the bottom.
     // Indexing from the bottom silently reverses the array: the decoder table
     // still matched, but against the wrong entries.
+    //
+    // Element 0 of the PATTERN is the declared LEFT bound, so an index maps
+    // to its position through the range: `localparam pair_t [1:0] P =
+    // '{A, B}` has P[1] = A and P[0] = B.  Treating the index as the
+    // position reversed every descending table (P[sel].x read the other
+    // element) -- ascending `[0:N-1]` / `[N]` ranges are unchanged.
+    int range_left = 0;
+    bool range_desc = false;
+    if (auto rt = param->Typespec())
+        if (auto ats = rt->Actual_typespec()) {
+            const UHDM::VectorOfrange* rgs = nullptr;
+            if (ats->UhdmType() == uhdmarray_typespec)
+                rgs = any_cast<const UHDM::array_typespec*>(ats)->Ranges();
+            else if (ats->UhdmType() == uhdmpacked_array_typespec)
+                rgs = any_cast<const UHDM::packed_array_typespec*>(ats)->Ranges();
+            if (rgs && !rgs->empty() && (*rgs)[0]->Left_expr() && (*rgs)[0]->Right_expr()) {
+                RTLIL::SigSpec l = import_expression((*rgs)[0]->Left_expr(), input_mapping);
+                RTLIL::SigSpec r = import_expression((*rgs)[0]->Right_expr(), input_mapping);
+                if (l.is_fully_const() && r.is_fully_const() && l.size() > 0 && r.size() > 0) {
+                    int li = l.as_const().as_int(), ri = r.as_const().as_int();
+                    if (std::abs(li - ri) + 1 == nelem) {
+                        range_left = li;
+                        range_desc = li > ri;
+                    }
+                }
+            }
+        }
+    auto position_of = [&](int idx) {
+        return range_desc ? (range_left - idx) : (idx - range_left);
+    };
     auto slice_of = [&](int idx) {
-        return all.extract((nelem - 1 - idx) * elem_w + field_offset, field_width);
+        return all.extract((nelem - 1 - position_of(idx)) * elem_w + field_offset, field_width);
     };
 
     RTLIL::SigSpec idx_sig;
@@ -17551,7 +17598,7 @@ RTLIL::SigSpec UhdmImporter::import_param_array_elem_field(
         idx_sig = import_expression(bs->VpiIndex(), input_mapping);
     if (idx_sig.size() > 0 && idx_sig.is_fully_const()) {
         int idx = idx_sig.as_const().as_int();
-        if (idx < 0 || idx >= nelem)
+        if (position_of(idx) < 0 || position_of(idx) >= nelem)
             return RTLIL::SigSpec();
         if (mode_debug)
             uhdm_trace("    param array elem field: %s[%d].%s -> %d bits\n",
@@ -17565,7 +17612,9 @@ RTLIL::SigSpec UhdmImporter::import_param_array_elem_field(
     // Runtime index: mux the per-element field slices.  Built as a chain so the
     // out-of-range index yields the same 'x' a select would.
     RTLIL::SigSpec result = RTLIL::SigSpec(RTLIL::State::Sx, field_width);
-    for (int idx = nelem - 1; idx >= 0; idx--) {
+    for (int p = nelem - 1; p >= 0; p--) {
+        // the declared index at position p
+        int idx = range_desc ? (range_left - p) : (range_left + p);
         RTLIL::SigSpec eq = module->Eq(NEW_ID, idx_sig,
                                        RTLIL::Const(idx, idx_sig.size()));
         result = module->Mux(NEW_ID, result, slice_of(idx), eq);
