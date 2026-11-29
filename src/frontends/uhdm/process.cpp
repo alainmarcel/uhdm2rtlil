@@ -10210,9 +10210,11 @@ void UhdmImporter::import_display_stmt(const UHDM::sys_func_call* call,
                                         v[j] == '.' || v[j] == '-' || v[j] == '+' ||
                                         v[j] == ' ' || v[j] == '0'))
                     j++;
-                if (j < v.size() && std::strchr("fFeEgG", v[j])) {
-                    log_warning("%s: `%s' uses a real-number format (`%%%c'), which Yosys "
-                                "$print cannot represent; the call is ignored.\n",
+                // `%v` (signal STRENGTH) is just as unrepresentable (ivtest
+                // test_nmos, vvp_scalar_value).
+                if (j < v.size() && std::strchr("fFeEgGvV", v[j])) {
+                    log_warning("%s: `%s' uses a format Yosys $print cannot "
+                                "represent (`%%%c'); the call is ignored.\n",
                                 get_src_attribute(call).c_str(), task_name.c_str(), v[j]);
                     return;
                 }
@@ -10313,6 +10315,17 @@ void UhdmImporter::import_display_stmt(const UHDM::sys_func_call* call,
                         (c->VpiConstType() == vpiDecConst || c->VpiConstType() == vpiIntConst ||
                          c->VpiConstType() == vpiUIntConst))
                         sig = sig.extract(0, 32);
+                // An argument that failed to import is an EMPTY SigSpec, and a
+                // 0-bit integer hangs Fmt::parse_verilog: its field-width
+                // computation does setBit(size - 1) and then divides a
+                // SIZE_MAX-bit number down to zero (ivtest constfunc14,
+                // pr2835632b -- 0.7 s became the 30 s sv-tests timeout).  Show
+                // it as one unknown bit instead.
+                if (sig.empty()) {
+                    log_warning("%s: argument of `%s' could not be evaluated; it is shown as x.\n",
+                                get_src_attribute(call).c_str(), task_name.c_str());
+                    sig = RTLIL::SigSpec(RTLIL::State::Sx, 1);
+                }
                 vfa.type = VerilogFmtArg::INTEGER;
                 vfa.sig = sig;
                 vfa.signed_ = is_expr_signed(arg_expr);

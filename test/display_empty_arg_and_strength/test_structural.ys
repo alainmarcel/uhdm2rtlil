@@ -1,0 +1,5 @@
+read_sv dut.sv
+design -reset
+# reading at all is the gate: the first module hung, the second aborted
+read_sv display_shapes.sv
+hierarchy -top empty_arg_display
