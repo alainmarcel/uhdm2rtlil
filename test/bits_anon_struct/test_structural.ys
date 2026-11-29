@@ -1,0 +1,4 @@
+read_sv dut.sv
+hierarchy -top bits_anon_struct
+proc; opt
+sat -verify -prove s 32'd48 -prove u 32'd16 -prove n 32'd40
