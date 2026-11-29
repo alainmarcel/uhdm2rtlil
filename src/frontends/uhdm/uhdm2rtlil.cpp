@@ -186,7 +186,7 @@ struct ReadSVPass : public Pass {
         log("writing or re-reading a .uhdm file.\n");
         log("\n");
         log("The flow's default Surelog options are always applied:\n");
-        log("    -parse -nobuiltin -sverilog -DSYNTHESIS -filterprotected\n");
+        log("    -parse -nobuiltin -sverilog -DSYNTHESIS -DYOSYS -filterprotected\n");
         log("In-memory UHDM elaboration is forced on and UHDM-file writing off.\n");
         log("Pass any other Surelog flag (e.g. +incdir+, -I, -D, --top-module)\n");
         log("as usual.\n");
@@ -234,6 +234,14 @@ struct ReadSVPass : public Pass {
         // `\`include "dv_fcov_macros.svh"` and uses `DV_FCOV_SIGNAL` under
         // `\`ifndef SYNTHESIS`.
         sl_args.push_back("-DSYNTHESIS");
+        // ...and the `YOSYS` macro, which read_verilog ("read_verilog always
+        // defines the macro YOSYS") and the Verific frontend both define:
+        // sources select their Yosys flavour with it.  BaseJump STL's
+        // bsg_defines.sv, under `SYNTHESIS`, expands BSG_VIVADO_SYNTH_FAILS to a
+        // deliberate syntax error for every tool it does not recognise (DC,
+        // Cadence, SURELOG, YOSYS) -- seven BlackParrot sv-tests rows failed
+        // on `this_module_is_not_synthesizeable_in_vivado`.
+        sl_args.push_back("-DYOSYS");
         // Strip `// synthesis|synopsys|pragma translate_off`..`translate_on`
         // simulation-only regions from the synthesizable model.
         // `-filterprotected` (unlike `-synth`) removes ONLY those pragma-guarded

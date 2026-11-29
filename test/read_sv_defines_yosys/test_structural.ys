@@ -1,0 +1,9 @@
+read_sv dut.sv
+hierarchy -top read_sv_defines_yosys
+proc
+sat -verify -set a 1'b0 -prove y 1'b1
+design -reset
+read_sv yosys_macro.sv
+hierarchy -top yosys_macro
+proc; opt
+sat -verify -prove y 2'd2
