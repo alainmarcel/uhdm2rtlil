@@ -1,0 +1,3 @@
+# the read itself is the gate: it failed with UH0718 before
+read_sv dut.sv
+hierarchy -top udp_initial_reg_binding

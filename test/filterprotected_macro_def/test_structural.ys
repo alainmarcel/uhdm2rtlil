@@ -1,0 +1,8 @@
+read_sv dut.sv
+hierarchy -top filterprotected_macro_def
+design -reset
+read_sv fp_macro.sv
+hierarchy -top fp_macro
+proc; opt
+# the synthesizable `else` branch: y = a, not the sim-only a + 1
+sat -verify -set a 8'd7 -prove y 8'd7
