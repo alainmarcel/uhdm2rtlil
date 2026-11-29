@@ -1,0 +1,7 @@
+read_sv dut.sv
+design -reset
+# illegal_decls.sv holds exactly two illegal declarations; Surelog prints
+# its diagnostics itself (not through the Yosys log), so the gate is the
+# error COUNT read_sv reports: both must be rejected.
+logger -expect error "Surelog reported 0 fatal, 0 syntax and 2 other error" 1
+read_sv illegal_decls.sv
