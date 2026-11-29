@@ -1,0 +1,4 @@
+read_sv dut.sv
+design -reset
+# the read is the gate: UH0725 rejected it before UHDM#1221
+read_sv hier_refs.sv
