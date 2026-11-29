@@ -574,7 +574,18 @@ void UhdmImporter::interpret_statement(const any* stmt,
                     }
 
                     // Write the value
-                    if (is_array) {
+                    if (is_array && (array_index < 0 || array_index > (1LL << 24))) {
+                        // A negative element index (an unhandled $urandom_range
+                        // evaluates to -1) wrote BEFORE the vector -- the
+                        // (size_t) cast made it look in range -- and corrupted
+                        // the heap (ivtest br_gh661a, `free(): invalid
+                        // pointer`).  An out-of-range write is ignored (LRM
+                        // 7.4.6).  A huge index would resize the vector to
+                        // gigabytes, so it is skipped the same way.
+                        if (mode_debug)
+                            uhdm_trace("        Skip out-of-range write %s[%lld]\n",
+                                lhs_name.c_str(), (long long)array_index);
+                    } else if (is_array) {
                         if (arrays[lhs_name].size() <= (size_t)array_index) {
                             arrays[lhs_name].resize(array_index + 1, 0);
                         }

@@ -1260,3 +1260,19 @@ Test: err_enum_assign
     assignments, and compares it to a netlist from the UHDM of that same
     illegal source, so its outputs carry no meaning (read_slang rejects
     the source too).
+
+Test: constfunc_local_array_neg_range
+    Verilator is 2-state.  array_value(-2) and array_value(2) read OUT OF
+    RANGE of `reg [31:0] local_array[1:-1]`, which by LRM 7.4.6 returns X,
+    so `avm2 === 32'bx` is 1 -- the netlist's value, proven by the test's
+    test_structural.ys.  Verilator returns 0 for the out-of-range read, so
+    its RTL side computes 0 for xm2 / xp2.  The in-range outputs (ym1, y0,
+    yp1) match on every cycle.
+
+Test: interp_array_negative_index
+    The initial block writes `hist[-1]` twice.  LRM 7.4.6 ignores an
+    out-of-range write, so y = hist[0] + hist[3] = 2 + 2 = 4 -- the
+    netlist's value, gated by test_structural.ys.  Verilator truncates the
+    index to the array's 2-bit address and lands both writes in hist[3]
+    (2 + 4 = 6), the same index wrap recorded for the OpenPiton bw_r_dtlb /
+    bw_r_itlb rows.  The test exists for its valgrind gate (test_memcheck.ys).

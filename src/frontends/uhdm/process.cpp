@@ -10059,6 +10059,50 @@ RTLIL::SigSpec UhdmImporter::map_to_temp_wire(RTLIL::SigSpec sig) {
 // Create a $print cell for $display / $write system tasks.
 // proc_root_case: the process's root CaseRule (for EN=0 default).
 // active_case: the CaseRule currently being built (for EN=1 activation).
+// Decode the escape sequences of a SystemVerilog string literal (LRM
+// 5.9.1).  Surelog hands the literal over with them still spelled out
+// (`STRING:a=%0d\tb`), and a $display format printed `\t` verbatim.
+static std::string decode_sv_string_escapes(std::string_view in)
+{
+    std::string out;
+    for (size_t i = 0; i < in.size(); i++) {
+        char c = in[i];
+        if (c != '\\' || i + 1 >= in.size()) { out += c; continue; }
+        char e = in[++i];
+        switch (e) {
+        case 'n': out += '\n'; break;
+        case 't': out += '\t'; break;
+        case 'v': out += '\v'; break;
+        case 'f': out += '\f'; break;
+        case 'a': out += '\a'; break;
+        case '\\': out += '\\'; break;
+        case '"': out += '"'; break;
+        case 'x': {
+            int v = 0, n = 0;
+            while (n < 2 && i + 1 < in.size() && isxdigit((unsigned char)in[i + 1])) {
+                char h = in[++i];
+                v = v * 16 + (isdigit((unsigned char)h) ? h - '0' : (tolower(h) - 'a' + 10));
+                n++;
+            }
+            out += (char)v;
+            break;
+        }
+        default:
+            if (e >= '0' && e <= '7') {
+                int v = e - '0', n = 1;
+                while (n < 3 && i + 1 < in.size() && in[i + 1] >= '0' && in[i + 1] <= '7') {
+                    v = v * 8 + (in[++i] - '0');
+                    n++;
+                }
+                out += (char)v;
+            } else {
+                out += e;   // `\<other>` is the character itself
+            }
+        }
+    }
+    return out;
+}
+
 void UhdmImporter::import_display_stmt(const UHDM::sys_func_call* call,
                                        RTLIL::CaseRule* proc_root_case,
                                        RTLIL::CaseRule* active_case)
@@ -10122,11 +10166,44 @@ void UhdmImporter::import_display_stmt(const UHDM::sys_func_call* call,
             // here needs yet.
             vfa.src = LogSourceLocation("", (int)call->VpiLineNo());
             // Try to get a SigSpec for the argument
-            if (auto arg_expr = any_cast<const UHDM::expr*>(arg_any)) {
-                RTLIL::SigSpec sig = import_expression(arg_expr);
+            // A STRING LITERAL is passed as a STRING argument, as the
+            // Verilog frontend does: Fmt::parse_verilog takes the format
+            // from the first one.  Passed as an INTEGER it printed the
+            // format's ASCII bytes as one decimal number
+            // (`{40:> 13d-u}{8:> 3d-u}` for `$display("a=%0d", a)`).
+            auto str_const = any_cast<const UHDM::constant*>(arg_any);
+            std::string_view str_val = str_const ? str_const->VpiValue() : std::string_view();
+            // `$time` / `$realtime` feed a `%t`: a TIME argument, which
+            // Fmt::parse_verilog requires of `%t` and rejects otherwise
+            // ("format character `t' ... is not $time or $realtime",
+            // yosys tests/fmt/always_full).  Matches genrtlil.
+            std::string_view sys_name;
+            if (auto sfc = any_cast<const UHDM::sys_func_call*>(arg_any))
+                sys_name = sfc->VpiName();
+            if (sys_name == "$time" || sys_name == "$realtime") {
+                vfa.type = VerilogFmtArg::TIME;
+                vfa.realtime = sys_name == "$realtime";
+            } else if (str_val.substr(0, 7) == "STRING:") {
+                vfa.type = VerilogFmtArg::STRING;
+                vfa.str = decode_sv_string_escapes(str_val.substr(7));
+                vfa.sig = RTLIL::Const(vfa.str);
+            } else if (auto arg_expr = any_cast<const UHDM::expr*>(arg_any)) {
+                // Imported against the process's in-flight values: a task- or
+                // function-LOCAL (`$display("%0d", a[i])` on a task-local
+                // array) exists only there, never as a module wire.
+                RTLIL::SigSpec sig = import_expression(arg_expr, comb_read_map());
+                // An UNSIZED decimal literal (`$display("%d", 1)`) is a 32-bit
+                // integer (LRM 5.7.1); Surelog sizes it at 64, which printed
+                // it 20 columns wide instead of 11 (yosys tests/fmt/always_full).
+                if (auto c = any_cast<const UHDM::constant*>(arg_expr))
+                    if (c->VpiSize() == 64 && GetSize(sig) == 64 &&
+                        std::string_view(c->VpiDecompile()).find('\'') == std::string_view::npos &&
+                        (c->VpiConstType() == vpiDecConst || c->VpiConstType() == vpiIntConst ||
+                         c->VpiConstType() == vpiUIntConst))
+                        sig = sig.extract(0, 32);
                 vfa.type = VerilogFmtArg::INTEGER;
                 vfa.sig = sig;
-                vfa.signed_ = false;
+                vfa.signed_ = is_expr_signed(arg_expr);
             } else {
                 // Skip unknown argument types
                 continue;
@@ -10136,7 +10213,15 @@ void UhdmImporter::import_display_stmt(const UHDM::sys_func_call* call,
     }
 
     // Parse and emit the format
+    // `$displayb` / `$displayo` / `$displayh` (and `$write*`): the default
+    // radix of an argument with no format, as genrtlil picks it.
     int default_base = 10;
+    if (!task_name.empty()) {
+        char last = task_name.back();
+        if (last == 'b') default_base = 2;
+        else if (last == 'o') default_base = 8;
+        else if (last == 'h') default_base = 16;
+    }
     std::string yosys_task_name = task_name;
     std::string mod_name = module->name.str();
     Fmt fmt;

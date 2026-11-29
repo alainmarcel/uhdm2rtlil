@@ -1,0 +1,6 @@
+# Gate for the heap write fixed in interpret_statement: hist[-1] landed
+# before the interpreter's std::vector.  The netlist is unaffected unless the
+# corrupted block is reused, so valgrind is the oracle; run_all_tests fails
+# this test on any "Invalid read"/"Invalid write".
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top interp_array_negative_index

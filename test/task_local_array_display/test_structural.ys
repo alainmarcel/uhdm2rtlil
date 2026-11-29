@@ -1,0 +1,7 @@
+read_sv dut.sv
+hierarchy -top task_local_array_display
+proc; opt
+# one $print per unrolled loop iteration, each reading a[i]
+select -assert-count 4 t:$print
+delete t:$print
+sat -verify -prove y 8'd7

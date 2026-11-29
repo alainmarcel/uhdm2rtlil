@@ -1,0 +1,4 @@
+read_sv dut.sv
+hierarchy -top constfunc_local_array_neg_range
+proc; opt
+sat -verify -prove ym1 32'hfffffff9 -prove y0 32'd0 -prove yp1 32'd7 -prove xm2 1'b1 -prove xp2 1'b1

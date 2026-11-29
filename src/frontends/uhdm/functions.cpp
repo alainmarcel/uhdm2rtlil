@@ -81,6 +81,8 @@ RTLIL::Const UhdmImporter::evaluate_function_call(const UHDM::function* func_def
     array_local_unpacked_dims.clear();
     auto saved_array_names = array_local_unpacked_names;
     array_local_unpacked_names.clear();
+    auto saved_array_1d = array_local_1d_bounds;
+    array_local_1d_bounds.clear();
     auto saved_decl_widths = local_declared_widths;
     local_declared_widths.clear();
 
@@ -263,6 +265,7 @@ RTLIL::Const UhdmImporter::evaluate_function_call(const UHDM::function* func_def
     array_local_element_widths = saved_array_widths;
     array_local_unpacked_dims = saved_array_dims;
     array_local_unpacked_names = saved_array_names;
+    array_local_1d_bounds = saved_array_1d;
     local_declared_widths = saved_decl_widths;
     if (local_vars.count(func_name)) {
         RTLIL::Const result = local_vars[func_name];
@@ -284,6 +287,7 @@ RTLIL::Const UhdmImporter::evaluate_function_call(const UHDM::function* func_def
     array_local_element_widths = saved_array_widths;
     array_local_unpacked_dims = saved_array_dims;
     array_local_unpacked_names = saved_array_names;
+    array_local_1d_bounds = saved_array_1d;
     local_declared_widths = saved_decl_widths;
     return RTLIL::Const(0, 32);
 }
@@ -389,6 +393,10 @@ int UhdmImporter::declare_function_local(const UHDM::any* var,
         // element r — record the dims for the select sites.
         if (udims.size() >= 2)
             array_local_unpacked_dims[var_name] = udims;
+        else if (udims.size() == 1)
+            array_local_1d_bounds[var_name] = {udims[0].second, udims[0].first};
+        else
+            array_local_1d_bounds.erase(var_name);
         uhdm_trace("    array_var %s: elem_w=%d, total=%d, width=%d\n",
             var_name.c_str(), elem_w, total, width);
     } else if (var->UhdmType() == uhdmpacked_array_var) {
@@ -644,7 +652,11 @@ RTLIL::Const UhdmImporter::evaluate_function_stmt(const UHDM::any* stmt,
                          array_local_element_widths[lhs_name] > 1)) {
                         lhs_is_array_element = true;
                         lhs_array_element_width = array_local_element_widths[lhs_name];
-                        lhs_array_offset = bit_index * lhs_array_element_width;
+                        int slot = array_local_slot(lhs_name, bit_index);
+                        // Out of range: an offset every bit of which is
+                        // dropped by the splice below.
+                        lhs_array_offset = slot < 0 ? INT_MIN / 2
+                                                    : slot * lhs_array_element_width;
                     }
                 } else if (assign->Lhs()->VpiType() == vpiVarSelect) {
                     // `state[i][j]` — element `i`, bit `j` within the element.
@@ -1306,8 +1318,9 @@ RTLIL::Const UhdmImporter::evaluate_single_operand(const any* operand,
             int elem_w = array_local_element_widths.at(nm);
             const RTLIL::Const& target = local_vars.at(nm);
             std::vector<RTLIL::State> bits;
+            int slot = array_local_slot(nm, idx);
             for (int b = 0; b < elem_w; b++) {
-                int src = idx * elem_w + b;
+                int src = slot < 0 ? -1 : slot * elem_w + b;
                 bits.push_back((src >= 0 && src < target.size()) ? target[src] : RTLIL::Sx);
             }
             val = RTLIL::Const(bits);

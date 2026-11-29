@@ -1,0 +1,8 @@
+read_sv dut.sv
+hierarchy -top display_format_string
+proc
+select -assert-count 1 t:$print
+# FORMAT = "a={8:=0d-u}<TAB>b={8:>02h-u}", exactly what read_verilog emits;
+# the select pattern is a glob, so `?` stands for the decoded TAB byte (a
+# backslash-t would be two characters and not match)
+select -assert-count 1 t:$print r:FORMAT=a={8:=0d-u}?b={8:>02h-u}

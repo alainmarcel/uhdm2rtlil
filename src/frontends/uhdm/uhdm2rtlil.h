@@ -833,6 +833,20 @@ struct UhdmImporter {
     // array_var, so `p[r][i]` on `int unsigned p [R][W]` addresses ELEMENT
     // (r-lo_r)*W + (i-lo_i), not bit i of element r.  Cleared per-call.
     std::map<std::string, std::vector<std::pair<int,int>>> array_local_unpacked_dims;
+    // (low bound, element count) of a ONE-dimensional function-local
+    // unpacked array_var: `reg [31:0] a[1:-1]` stores a[-1] in slot 0, and
+    // an index outside the range writes nothing and reads X (LRM 7.4.6) --
+    // a raw `idx * elem_w` offset dropped a[-1] and kept a[2] (ivtest
+    // br_gh674).  Cleared per-call.
+    std::map<std::string, std::pair<int,int>> array_local_1d_bounds;
+    // Flat element slot of `idx` in a function-local array, or -1 when it
+    // is outside a recorded 1-D range; idx itself when nothing is recorded.
+    int array_local_slot(const std::string& name, int idx) const {
+        auto it = array_local_1d_bounds.find(name);
+        if (it == array_local_1d_bounds.end()) return idx;
+        int slot = idx - it->second.first;
+        return (slot < 0 || slot >= it->second.second) ? -1 : slot;
+    }
     // Names declared as UNPACKED array locals (array_var) in the current
     // call.  A non-ANSI function's `reg [63:0] tbl [0:3];` (a tf_item
     // declaration) reaches the body with its bit_selects UNBOUND -- no

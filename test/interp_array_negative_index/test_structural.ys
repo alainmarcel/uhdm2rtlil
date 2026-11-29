@@ -1,0 +1,6 @@
+read_sv dut.sv
+hierarchy -top interp_array_negative_index
+proc
+# hist[0] and hist[3] are each incremented twice; the two index -1 writes
+# are dropped: y's init value is 4.
+select -assert-count 1 w:y a:init=4 %i
