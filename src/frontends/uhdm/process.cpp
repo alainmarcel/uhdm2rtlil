@@ -5558,6 +5558,71 @@ static bool body_assigns_to_bit_select(const any* stmt) {
     return false;
 }
 
+// Does expression `e` read signal `name` (as a whole, an element, or a slice)?
+static bool expr_mentions_name(const any* e, std::string_view name) {
+    if (!e) return false;
+    switch (e->UhdmType()) {
+    case uhdmref_obj:
+    case uhdmref_var:
+        return e->VpiName() == name;
+    case uhdmbit_select: {
+        auto bs = any_cast<const bit_select*>(e);
+        return bs->VpiName() == name || expr_mentions_name(bs->VpiIndex(), name);
+    }
+    case uhdmpart_select:
+    case uhdmindexed_part_select:
+    case uhdmvar_select:
+        return e->VpiName() == name;
+    case uhdmoperation: {
+        auto op = any_cast<const operation*>(e);
+        if (op->Operands())
+            for (auto o : *op->Operands())
+                if (expr_mentions_name(o, name)) return true;
+        return false;
+    }
+    default:
+        return false;
+    }
+}
+
+// Helper: does a loop body READ-MODIFY-WRITE an array element -- assign
+// `a[x]` from an expression that reads `a` (`hist[k] = hist[k] + 1`), or with a
+// compound operator (`hist[k] += 1`)?  That is an accumulation, not a
+// memory-init loop: the sync path unrolls it into hardware reading the
+// array's CURRENT value, so each element became a combinational self-loop
+// (`hist[0] = hist[0] + 1`) and every value derived from it vanished.  Only
+// the interpreter can evaluate it.
+static bool body_rmw_bit_select(const any* stmt) {
+    if (!stmt) return false;
+    int type = stmt->VpiType();
+    if (type == vpiAssignment) {
+        const assignment* a = any_cast<const assignment*>(stmt);
+        if (!a->Lhs() || a->Lhs()->VpiType() != vpiBitSelect) return false;
+        int op = a->VpiOpType();
+        if (op != 0 && op != vpiAssignmentOp) return true;
+        return expr_mentions_name(a->Rhs(), a->Lhs()->VpiName());
+    }
+    if (type == vpiFor) {
+        auto fs = any_cast<const for_stmt*>(stmt);
+        return body_rmw_bit_select(fs->VpiStmt());
+    }
+    if (type == vpiBegin || type == vpiNamedBegin) {
+        const VectorOfany* stmts = type == vpiBegin
+            ? any_cast<const UHDM::begin*>(stmt)->Stmts()
+            : any_cast<const UHDM::named_begin*>(stmt)->Stmts();
+        if (stmts)
+            for (auto s : *stmts)
+                if (body_rmw_bit_select(s)) return true;
+    } else if (type == vpiIf) {
+        auto s = any_cast<const if_stmt*>(stmt);
+        return body_rmw_bit_select(s->VpiStmt());
+    } else if (type == vpiIfElse) {
+        auto s = any_cast<const if_else*>(stmt);
+        return body_rmw_bit_select(s->VpiStmt()) || body_rmw_bit_select(s->VpiElseStmt());
+    }
+    return false;
+}
+
 // Helper: check if the statement tree contains a for-loop with control flow that assigns
 // to scalar variables. Such loops cannot be handled by comb/sync (they'd create hardware
 // cells for scalar arithmetic) and must be evaluated at compile-time by the interpreter.
@@ -5567,8 +5632,10 @@ static bool statement_has_scalar_control_for_loop(const any* stmt) {
     if (type == vpiFor) {
         const for_stmt* fs = any_cast<const for_stmt*>(stmt);
         if (!fs->VpiStmt()) return false;
-        // If the body only assigns to bit_selects, comb/sync can handle it
-        if (body_assigns_to_bit_select(fs->VpiStmt())) return false;
+        // If the body only assigns to bit_selects, comb/sync can handle it --
+        // unless it accumulates into them (see body_rmw_bit_select).
+        if (body_assigns_to_bit_select(fs->VpiStmt()))
+            return body_rmw_bit_select(fs->VpiStmt());
         // For-loop with control flow and scalar assignments needs the interpreter
         return statement_contains_control_flow(fs->VpiStmt());
     }

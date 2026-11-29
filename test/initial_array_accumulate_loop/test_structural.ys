@@ -1,0 +1,7 @@
+read_sv dut.sv
+hierarchy -top initial_array_accumulate_loop
+proc
+# compile-time values, no hardware: no self-looped $add cells
+select -assert-count 0 t:$add
+select -assert-count 1 w:y a:init=4 %i
+select -assert-count 1 w:z a:init=1619 %i
