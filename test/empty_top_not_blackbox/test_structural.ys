@@ -1,0 +1,6 @@
+read_sv blackbox_shape.sv
+# the instantiated empty stub is a black box; the uninstantiated empty
+# module is not, so it can be the top
+select -assert-any =A:blackbox =stub %i
+select -assert-none =A:blackbox =empty_top %i
+hierarchy -top empty_top

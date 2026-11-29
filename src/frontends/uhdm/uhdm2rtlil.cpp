@@ -807,7 +807,18 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
     // Post-process: Detect and mark blackbox modules
     // This must be done after all instances are created
     uhdm_trace("UHDM: Detecting blackbox modules\n");
+    // read_verilog's rule: a module whose body is nothing but its ports (and
+    // a `specify` block) is a black box, instantiated or not; any internal
+    // declaration -- `reg r;`, `wire w;` -- makes it an ordinary module.  The
+    // importer used to blackbox every module with no processes / cells /
+    // connections, so a top that only declares registers (ivtest pr1695257:
+    // `reg WENreg; reg ICGFlag;` and a specify block) was a black box and
+    // `hierarchy -auto-top` found no top at all.
     for (auto module : design->modules()) {
+        bool has_internal_wire = false;
+        for (auto w : module->wires())
+            if (!w->port_input && !w->port_output) { has_internal_wire = true; break; }
+        if (has_internal_wire) continue;
         // A module is considered blackbox if it has no implementation:
         // no processes, no cells, no memories, and no connections (continuous assignments)
         bool is_empty = module->processes.empty() &&

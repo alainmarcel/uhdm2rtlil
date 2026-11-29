@@ -1,21 +1,7 @@
-// A sequential UDP's `initial q = 1'b0;` names the UDP's own `reg q`.  The
-// UHDM elaborator bound `q` through the instantiating module, which has a
-// wire `q`, and UhdmLint rejected the read with "Illegal lhs of type wire
-// "q"" (ivtest pr298, br_ml20190806a).
-primitive udp_latch(q, e, d);
-  output q;
-  input  e;
-  input  d;
-  reg    q;
-  initial q = 1'b0;
-  table
-  // e d : q : q+
-     1 1 : ? : 1 ;
-     1 0 : ? : 0 ;
-     0 ? : ? : - ;
-  endtable
-endprimitive
-
-module udp_initial_reg_binding(input e, input d, output q);
-  udp_latch u(q, e, d);
+// The UDP shape is in udp_shape.sv, read only by test_structural.ys: the
+// read itself is the gate (UH0718 "Illegal lhs of type wire").  The workflow
+// reads this trivial DUT, because uhdm2rtlil does not lower UDP instances
+// (the co-sim would compare an undriven output against the RTL latch).
+module udp_initial_reg_binding(input a, output y);
+  assign y = a;
 endmodule
