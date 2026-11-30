@@ -5467,6 +5467,19 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                 // 2. It has at least one non-constant array access
                 uhdm_trace("UHDM: Checking if array_var '%s' should be memory...\n", array_name.c_str());
                 bool is_mem = is_memory_array(array_var);
+                // A dynamic array / queue sized by a constant `new[N]` takes the
+                // per-element path below (dyn_array_new_size), whatever its
+                // element width.  Surelog used to model `reg [7:0] d[]` as an
+                // array_NET, so only 1-bit elements ever reached here; since it
+                // became an array_var the memory test caught the 8-bit ones and
+                // the "individual registers" path sized them from a static range
+                // they do not have -- no element wires, and every `d[i]` read
+                // "Could not find wire" (dyn_array_new, dyn_array_unallocated).
+                const bool dyn_sized =
+                    (array_var->VpiArrayType() == vpiDynamicArray ||
+                     array_var->VpiArrayType() == vpiQueueArray) &&
+                    dyn_array_new_size.count(array_name);
+                if (dyn_sized) is_mem = false;
                 uhdm_trace("UHDM: is_memory_array returned %s for '%s'\n", is_mem ? "true" : "false", array_name.c_str());
                 bool has_const_only = true;
                 if (is_mem) {
@@ -5678,7 +5691,7 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                     // which handles it correctly.
                     uhdm_trace("UHDM: Array_var '%s' multi-dim — flat representation\n",
                         array_name.c_str());
-                } else if (is_memory_array(array_var)) {
+                } else if (!dyn_sized && is_memory_array(array_var)) {
                     // Has both packed and unpacked dimensions but only constant accesses,
                     // OR is a comb-only array with dynamic access — create individual element wires.
                     if (is_comb_only)

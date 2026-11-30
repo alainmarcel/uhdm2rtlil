@@ -95,8 +95,8 @@ module err_enum_inout_rules #(parameter P = 3) (
   generate
     for (genvar i = 0; i < 1; i++) begin : g1
     end
-    // Legal here: a generate region nested in another is accepted (yosys
-    // synthesizes it; gen_test9 in its own suite).
+    // ILLEGAL: generate regions cannot nest (LRM 27.3; CP0371).  slang,
+    // Verilator and Icarus reject it too.
     generate
       for (genvar j = 0; j < 1; j++) begin : g2
       end
