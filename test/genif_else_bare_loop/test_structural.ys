@@ -1,0 +1,10 @@
+# One register per loop iteration, each wired to its own slice: without the
+# fix the loop collapsed into ONE unindexed instance.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+flatten
+opt_clean
+select -assert-count 3 t:$dff
+select -assert-count 1 t:$dff %ci:+[D] w:d %i
+select -assert-count 3 t:$dff r:WIDTH=4 %i
