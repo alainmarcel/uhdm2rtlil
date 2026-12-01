@@ -2413,10 +2413,13 @@ RTLIL::Process* UhdmImporter::generate_function_process(const function* func_def
                         }
                     }
                     if (arg_val.size() < width) {
-                        bool is_signed_arg = false;
-                        auto chunks_it = arg_val.chunks().begin();
-                        if (chunks_it != arg_val.chunks().end() && chunks_it->wire != nullptr)
-                            is_signed_arg = chunks_it->wire->is_signed;
+                        // Signed only when the actual IS a whole signed wire.
+                        // A slice of one is a bit-/part-select or a packed
+                        // array element, which is unsigned (LRM 11.8.1,
+                        // 7.4.1): `f(a[1])` over `input signed [1:0][2:0] a`
+                        // must zero-extend.  Testing the FIRST CHUNK's wire
+                        // sign-extended it (slang#1154's popcount read 0).
+                        bool is_signed_arg = arg_val.is_wire() && arg_val.as_wire()->is_signed;
                         arg_val.extend_u0(width, is_signed_arg);
                     } else if (arg_val.size() > width) {
                         arg_val = arg_val.extract(0, width);

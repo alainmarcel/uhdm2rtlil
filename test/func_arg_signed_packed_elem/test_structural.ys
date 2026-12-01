@@ -1,0 +1,8 @@
+# Wrong VALUE, not a wrong shape: prove the extension.
+#   a = 6'b111_101: a[1] = 3'b111 -> 8'h07 (zero-extended element),
+#   s = a[0] = 3'b101 (signed) -> 8'hfd (sign-extended whole wire).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+opt
+sat -verify -set a 6'b111101 -set i 1'b1 -prove y_const 8'h07 -prove y_var 8'h07 -prove y_whole 8'hfd
