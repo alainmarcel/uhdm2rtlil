@@ -378,6 +378,9 @@ struct UhdmImporter {
     // creating a child cell so it lands in the PARENT's specialized module, not
     // the base (EnumParameterInNestedModules: a nested parameterized instance).
     std::map<const UHDM::module_inst*, std::string> inst_to_modname_;
+    // Definitions with at least one instance that overrides no parameter.
+    std::set<std::string> defs_default_instantiated;
+    bool string_default_never_elaborated(const UHDM::module_inst* module_def, const std::string& name);
     // Authoritative RTLIL module name per dedup signature: the typaram widths
     // probed at signature time are approximate, so a dedup HIT cannot
     // reconstruct the registered `$paramod…$typaram_…` name — read it from
@@ -1255,6 +1258,11 @@ struct UhdmImporter {
     void import_interface(const UHDM::interface_inst* uhdm_interface);
     void import_interface_instances(const UHDM::module_inst* uhdm_module);
     bool module_has_interface_ports(const UHDM::module_inst* uhdm_module);
+    std::string interface_config_signature(const UHDM::module_inst* uhdm_module);
+    // Per (value-parameter signature): the interface configurations seen so
+    // far.  The first keeps the plain module name, variant k is `...$ifcfg<k>`.
+    std::map<std::string, std::vector<std::string>> iface_cfg_variants_;
+    std::map<const UHDM::module_inst*, std::string> iface_cfg_suffix_;
     std::string build_interface_module_name(const std::string& base_name,
                                           const std::string& param_signature,
                                           const UHDM::module_inst* uhdm_module);

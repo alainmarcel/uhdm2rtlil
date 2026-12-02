@@ -1302,6 +1302,48 @@ std::string UhdmImporter::build_interface_module_name(const std::string& base_na
     return param_signature;
 }
 
+// The configuration of the interfaces connected to the interface ports of an
+// instance: for each such port, the parameter values of the actual interface.
+//
+// A module with a generic interface port is elaborated from what is connected
+// to it: `logic [sub.CFG.DAT-1:0] d;`, `if (sub.CFG.HSK.DLY == 0) ...`.  Two
+// instances with the same value parameters but interfaces of different
+// parameters are therefore two different modules (rp32 SoC:
+// tcb_lite_lib_demultiplexer on a DLY=1 bus and on a DLY=0 bus; importing
+// the definition once gave the DLY=0 instance the registered response
+// select of DLY=1, and 152-bit ports for 76-bit signals).  Empty when the
+// instance has no interface port.
+std::string UhdmImporter::interface_config_signature(const module_inst* uhdm_module) {
+    std::string sig;
+    if (!uhdm_module->Ports())
+        return sig;
+    for (auto port : *uhdm_module->Ports()) {
+        const any* high = port->High_conn();
+        if (!high || high->UhdmType() != uhdmref_obj)
+            continue;
+        const any* actual = ((const ref_obj*)high)->Actual_group();
+        if (!actual)
+            continue;
+        const any* inst = actual->UhdmType() == uhdmmodport ? actual->VpiParent() : actual;
+        if (!inst || inst->UhdmType() != uhdminterface_inst)
+            continue;
+        const interface_inst* iface = (const interface_inst*)inst;
+        sig += std::string(port->VpiName()) + ":" + std::string(iface->VpiDefName()) + "(";
+        if (iface->Param_assigns())
+            for (auto pa : *iface->Param_assigns()) {
+                const any* rhs = pa->Rhs();
+                if (!rhs || !pa->Lhs())
+                    continue;
+                ExprEval eval;
+                bool invalid = false;
+                UHDM::expr* reduced = eval.reduceExpr(rhs, invalid, iface, pa, true);
+                sig += std::string(pa->Lhs()->VpiName()) + "=" + eval.prettyPrint(reduced && !invalid ? (const any*)reduced : rhs) + ";";
+            }
+        sig += ")";
+    }
+    return sig;
+}
+
 // Create interface module with specific width
 void UhdmImporter::create_interface_module_with_width(const std::string& interface_name, int width) {
     // Build parameterized module name

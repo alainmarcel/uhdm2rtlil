@@ -454,6 +454,31 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                 // the interface_inst as its scope context so ExprEval
                 // can resolve the parameter.  Pass `iface_inst` rather
                 // than `current_instance` (the module being imported).
+                // A bound of an interface signal (`req_t req_dly [0:CFG.HSK.DLY]`)
+                // is an expression of the INTERFACE's parameters: it must be
+                // evaluated in the connected interface instance, not in the
+                // module being imported, where a bare `CFG` resolves to
+                // another interface of the module or to the default value
+                // (rp32 SoC: the DLY=0 peripheral bus got the 2-element
+                // delay line of the default DLY=1 in tcb_lite_dev_gpio/uart
+                // and on the `man` side of tcb_lite_lib_register_request).
+                auto iface_bound = [&](const UHDM::expr* bound, int& value) -> bool {
+                    if (!bound) return false;
+                    if (iface_inst) {
+                        ExprEval eval;
+                        bool invalid = false;
+                        UHDM::expr* reduced = eval.reduceExpr(bound, invalid, iface_inst, bound->VpiParent(), true);
+                        if (reduced && !invalid && reduced->UhdmType() == uhdmconstant) {
+                            bool bad = false;
+                            int64_t v = eval.get_value(bad, reduced);
+                            if (!bad) { value = int(v); return true; }
+                        }
+                    }
+                    RTLIL::SigSpec sig = import_expression(bound);
+                    if (!sig.is_fully_const()) return false;
+                    value = sig.as_const().as_int();
+                    return true;
+                };
                 auto compute_signal_width = [&](const UHDM::any* obj) -> int {
                     const UHDM::scope* ctx = iface_inst
                         ? static_cast<const UHDM::scope*>(iface_inst)
@@ -469,14 +494,8 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                         if (av->Ranges())
                             for (auto r : *av->Ranges()) {
                                 int l = 0, rr = 0;
-                                if (r->Left_expr()) {
-                                    auto s = import_expression(r->Left_expr());
-                                    if (s.is_fully_const()) l = s.as_const().as_int();
-                                }
-                                if (r->Right_expr()) {
-                                    auto s = import_expression(r->Right_expr());
-                                    if (s.is_fully_const()) rr = s.as_const().as_int();
-                                }
+                                iface_bound(r->Left_expr(), l);
+                                iface_bound(r->Right_expr(), rr);
                                 n_elem *= std::abs(l - rr) + 1;
                             }
                         int elem_w = 1;
@@ -502,17 +521,42 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                 // Recover the element COUNT from the elaborated instance's
                 // Array_nets() so the caller can multiply the element width.
                 auto iface_array_count = [&](const std::string& sig) -> int {
-                    if (!iface_inst || !iface_inst->Array_nets()) return 1;
+                    if (!iface_inst) return 1;
+                    // The array_var of the same name first: for an interface
+                    // whose parameter differs from the default (rp32 SoC, the
+                    // DLY=0 peripheral bus), Surelog elaborates the array_var
+                    // range to the instance's value (`[0:0]`) but leaves the
+                    // array_net with a stale right bound (`[0:1]`).
+                    auto count_of = [&](const UHDM::VectorOfrange* ranges) -> int {
+                        int total = 1;
+                        if (ranges)
+                            for (auto r : *ranges) {
+                                int lv = 0, rv = 0;
+                                if (!iface_bound(r->Left_expr(), lv) || !iface_bound(r->Right_expr(), rv))
+                                    return 0;
+                                total *= std::abs(lv - rv) + 1;
+                            }
+                        return total;
+                    };
+                    if (!iface_inst->Array_nets()) return 1;
+                    bool is_array_net = false;
+                    for (auto an : *iface_inst->Array_nets())
+                        is_array_net = is_array_net || std::string(an->VpiName()) == sig;
+                    if (is_array_net && iface_inst->Variables())
+                        for (auto var : *iface_inst->Variables())
+                            if (var->UhdmType() == uhdmarray_var && std::string(var->VpiName()) == sig) {
+                                int total = count_of(any_cast<const UHDM::array_var*>(var)->Ranges());
+                                if (total > 0) return total;
+                            }
                     for (auto an : *iface_inst->Array_nets()) {
                         if (std::string(an->VpiName()) != sig) continue;
                         int total = 1;
                         if (an->Ranges())
                             for (auto r : *an->Ranges()) {
                                 if (!r->Left_expr() || !r->Right_expr()) return 1;
-                                RTLIL::SigSpec ls = import_expression(r->Left_expr());
-                                RTLIL::SigSpec rs = import_expression(r->Right_expr());
-                                if (ls.is_fully_const() && rs.is_fully_const())
-                                    total *= std::abs(ls.as_int() - rs.as_int()) + 1;
+                                int lv = 0, rv = 0;
+                                if (iface_bound(r->Left_expr(), lv) && iface_bound(r->Right_expr(), rv))
+                                    total *= std::abs(lv - rv) + 1;
                                 else return 1;
                             }
                         return total > 0 ? total : 1;
@@ -3571,6 +3615,9 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                         def_name = def_name.substr(5);
                     }
                     if (def_name == base_module_name) {
+                        // Not the definition with its `"inv"` defaults.
+                        if (string_default_never_elaborated(mod_def, def_name))
+                            break;
                         RTLIL::Module* saved_module2 = module;
                         const module_inst* saved_instance2 = current_instance;
                         auto saved_wire_map2 = wire_map;

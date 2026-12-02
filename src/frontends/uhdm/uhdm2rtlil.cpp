@@ -429,6 +429,23 @@ extern "C" const char *yosys_plugin_version() {
 
 YOSYS_NAMESPACE_BEGIN
 
+
+// A definition that is only ever instantiated with its parameters overridden,
+// and one of whose parameter DEFAULTS is a string: the definition with its
+// defaults is not part of the design and must not be elaborated.  See the
+// AllModules pass in import_design.
+bool UhdmImporter::string_default_never_elaborated(const module_inst* module_def, const std::string& name) {
+    if (!module_def || hierarchy_reachable_modules.empty() || defs_default_instantiated.count(name) ||
+        !module_def->Param_assigns())
+        return false;
+    for (auto pa : *module_def->Param_assigns())
+        if (auto rhs = pa->Rhs())
+            if (rhs->UhdmType() == uhdmconstant &&
+                any_cast<const constant*>(rhs)->VpiConstType() == vpiStringConst)
+                return true;
+    return false;
+}
+
 // Encode a UHDM parameter value (VpiValue digits, `value_type` is the "BIN" /
 // "HEX" / "" prefix) as the 32 binary chars that follow `s32'` in a $paramod
 // cell-type name.  A `logic P = 'x` default arrives as BIN:X, which std::stoi
@@ -553,12 +570,23 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
     // correct array_var.  Used below to import such modules from the elaborated
     // form instead.
     elab_inst_by_def.clear();
+    defs_default_instantiated.clear();
     if (uhdm_design->TopModules()) {
         std::function<void(const module_inst*)> walk = [&](const module_inst* m) {
             if (!m) return;
             std::string nm = std::string(m->VpiDefName());
             if (nm.find("work@") == 0) nm = nm.substr(5);
             elab_inst_by_def.emplace(nm, m);  // first-seen elaborated instance
+            // An instance that overrides no parameter uses the definition as
+            // it is written (see the AllModules pass below).
+            {
+                bool overrides = false;
+                if (m->Param_assigns())
+                    for (auto pa : *m->Param_assigns())
+                        overrides = overrides || pa->VpiOverriden();
+                if (!overrides)
+                    defs_default_instantiated.insert(nm);
+            }
             if (!hierarchy_reachable_modules.insert(nm).second) return; // already visited
             if (m->Modules()) {
                 for (auto child : *m->Modules()) walk(child);
@@ -706,6 +734,21 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
                 uhdm_trace("UHDM: Skipping %s from AllModules (not instantiated in top "
                     "hierarchy)\n",
                     mod_name.c_str());
+                continue;
+            }
+            // Skip a definition whose every instance overrides parameters when
+            // one of its parameter DEFAULTS is a string.  BaseJump STL writes
+            // "must be set by the instance" as `parameter width_p = "inv"`
+            // (BlackParrot: 104 files): the default is never meant to be
+            // elaborated, and as a number "inv" is 6909558 -- a loop
+            // `for (k = 0; k < width_p; k++)` and a `[width_p*n-1:0]` port then
+            // ran read_uhdm out of time and memory (bsg_expand_bitmask), or
+            // into the RTLIL width limit.  The definition with defaults is
+            // not part of the design: every instance imports its own
+            // specialization from the elaborated hierarchy.
+            if (string_default_never_elaborated(module_def, mod_name)) {
+                uhdm_trace("UHDM: Skipping %s from AllModules (string parameter default, "
+                    "always overridden)\n", mod_name.c_str());
                 continue;
             }
             // Skip modules that contain source-level generate statements
@@ -2598,6 +2641,22 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
     
     // Update param_signature to include interface information if needed
     param_signature = build_interface_module_name(module_name, param_signature, uhdm_module);
+    // An instance whose interface ports are connected to interfaces of other
+    // parameters than an earlier instance of the same signature is another
+    // module (see interface_config_signature).
+    {
+        std::string cfg = interface_config_signature(uhdm_module);
+        if (!cfg.empty()) {
+            auto& variants = iface_cfg_variants_[param_signature];
+            size_t idx = std::find(variants.begin(), variants.end(), cfg) - variants.begin();
+            if (idx == variants.size())
+                variants.push_back(cfg);
+            if (idx > 0) {
+                iface_cfg_suffix_[uhdm_module] = "$ifcfg" + std::to_string(idx);
+                param_signature += iface_cfg_suffix_[uhdm_module];
+            }
+        }
+    }
 
     // TYPE parameters are invisible to the scalar Param_assigns signature above,
     // so two instances differing ONLY in a type parameter collide: CVA6
@@ -2733,6 +2792,10 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
         
         RTLIL::IdString mod_id = uid(RTLIL::escape_id(yosys_modname));
         module = design->module(mod_id);
+        // The name rebuilt above has no interface-configuration suffix: it
+        // would find the first variant.  The recorded name is the right one.
+        if (iface_cfg_suffix_.count(uhdm_module))
+            module = nullptr;
         if (!module) {
             // Authoritative name recorded when this signature was first
             // imported.  The reconstruction below CANNOT succeed for a module
@@ -2942,6 +3005,13 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                 // Match the uniquified name import_module gave a type-parameter
                 // instance (appended after any value-parameter $paramod part).
                 cell_type += cell_tsig;
+                // An interface-configuration variant: the name import_module
+                // gave this instance is the cell type.
+                if (iface_cfg_suffix_.count(uhdm_module)) {
+                    auto named = inst_to_modname_.find(uhdm_module);
+                    if (named != inst_to_modname_.end() && !named->second.empty())
+                        cell_type = named->second[0] == '\\' ? named->second.substr(1) : named->second;
+                }
 
                 // The cell_type built above can diverge from the ACTUAL imported
                 // module name: type_param_signature() sizes the ports with
@@ -4639,6 +4709,11 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
     
     // Update module name to include interface information if needed
     modname = build_interface_module_name(base_modname, modname, uhdm_module);
+    {
+        auto suffix = iface_cfg_suffix_.find(uhdm_module);
+        if (suffix != iface_cfg_suffix_.end())
+            modname += suffix->second;
+    }
 
     // A `parameter type` instance shares its generic DefName but has
     // specialized (e.g. struct) port types — append a per-type-binding
@@ -4683,7 +4758,7 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
     }
     
     module = design->addModule(mod_id);
-    
+
     // Mark that cells have not been processed yet (similar to AST frontend)
     module->set_bool_attribute(ID::cells_not_processed);
     

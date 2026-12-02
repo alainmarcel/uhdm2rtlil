@@ -1,0 +1,9 @@
+# Each input bit is repeated expand_p times; the definition with its string
+# defaults is never elaborated (with "inv" the read did not finish).
+read_uhdm slpp_all/surelog.uhdm
+# only the two specializations: no `expand` with its string defaults
+select -assert-none expand
+hierarchy -check -top dut
+proc; flatten; opt_clean
+sat -verify -set i 4'b1010 -prove o 8'b11001100 -prove p 12'b111000111000
+sat -verify -set i 4'b0001 -prove o 8'b00000011 -prove p 12'b000000000111

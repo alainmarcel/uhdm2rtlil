@@ -8,7 +8,7 @@ Resets: 1 asynchronous, 1 synchronous
   gen_uart.uart.uart.tx_ser.str_trn 14 flip-flop bits (synchronous, active high; they also have an asynchronous reset)
   (no reset)                   611 flip-flop bits
 
-Violations: 237
+Violations: 251
 
   depth: a combinational path with more levels of logic than -max-depth
     1. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).ifu_pc [0]  [path]  r5p_degu.sv:77.18-77.24
@@ -48,36 +48,19 @@ Violations: 237
     1. r5p_degu_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
         76 bits wide, connected to the 152-bit input port tcb_lsu_register.man.req_dly: extended by
         76 bits
-    2. r5p_degu_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.sub.req_dly: extended by 76
-        bits
-    3. r5p_degu_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+    2. r5p_degu_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
         1 bit wide, connected to the 2-bit input port tcb_lsu_register.man.trn_dly: extended by 1
         bit
-    4. r5p_degu_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.sub.trn_dly: extended by 1 bit
-    5. r5p_degu_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+    3. r5p_degu_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
         76 bits wide, connected to the 152-bit input port gen_gpio.gpio.sub.req_dly: extended by 76
         bits
-    6. r5p_degu_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.man[0].req_dly: extended by
-        76 bits
-    7. r5p_degu_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+    4. r5p_degu_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
         1 bit wide, connected to the 2-bit input port gen_gpio.gpio.sub.trn_dly: extended by 1 bit
-    8. r5p_degu_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.man[0].trn_dly: extended by 1
-        bit
-    9. r5p_degu_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+    5. r5p_degu_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
         76 bits wide, connected to the 152-bit input port gen_uart.uart.sub.req_dly: extended by 76
         bits
-   10. r5p_degu_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.man[1].req_dly: extended by
-        76 bits
-   11. r5p_degu_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+    6. r5p_degu_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
         1 bit wide, connected to the 2-bit input port gen_uart.uart.sub.trn_dly: extended by 1 bit
-   12. r5p_degu_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.man[1].trn_dly: extended by 1
-        bit
 
   stuck: a register that only ever gets one constant, or its own value
     1. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.38-65.48
@@ -319,7 +302,7 @@ Violations: 237
         input port is never used (1 bit)
   100. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
         input port is never used (38 bits)
-       ... and 77 more (-max-violations 100; the JSON file has them all)
+       ... and 95 more (-max-violations 100; the JSON file has them all)
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).add_inv  [assign]  r5p_alu.sv:60.27-60.34
@@ -387,16 +370,22 @@ Violations: 237
         it is computed by an operator with a constant `x` operand
    32. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
         it is computed by an operator with a constant `x` operand
+   33. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].req [74:0]  [cell]
+        it is computed by an operator with a constant `x` operand, for 35 bits in 3 places:
+        man[0].req [31:0], man[0].req [41:40], man[0].req [74]
+   34. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].req [74:0]  [cell]
+        it is computed by an operator with a constant `x` operand, for 14 bits in 3 places:
+        man[1].req [7:0], man[1].req [43:40], man[1].req [74:73]
 
 Summary
   rule           violations   waived
   depth                   8        0
-  portwidth              12        0
+  portwidth               6        0
   stuck                   7        0
   undriven                1        0
-  unused                177        0
-  xsource                32        0
-  total                 237        0
+  unused                195        0
+  xsource                34        0
+  total                 251        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
   looppath, multidriven, power, rdc, reconv, rstsync, tristate
 ==== end of checkrtl report ====

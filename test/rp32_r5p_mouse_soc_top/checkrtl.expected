@@ -8,42 +8,25 @@ Resets: 1 asynchronous, 1 synchronous
   gen_uart.uart.uart.tx_ser.str_trn 14 flip-flop bits (synchronous, active high; they also have an asynchronous reset)
   (no reset)                   425 flip-flop bits
 
-Violations: 162
+Violations: 176
 
   portwidth: a signal connected to a wider port
     1. r5p_mouse_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
         76 bits wide, connected to the 152-bit input port tcb_lsu_register.man.req_dly: extended by
         76 bits
-    2. r5p_mouse_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.sub.req_dly: extended by 76
-        bits
-    3. r5p_mouse_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+    2. r5p_mouse_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
         1 bit wide, connected to the 2-bit input port tcb_lsu_register.man.trn_dly: extended by 1
         bit
-    4. r5p_mouse_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.sub.trn_dly: extended by 1 bit
-    5. r5p_mouse_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+    3. r5p_mouse_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
         76 bits wide, connected to the 152-bit input port gen_gpio.gpio.sub.req_dly: extended by 76
         bits
-    6. r5p_mouse_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.man[0].req_dly: extended by
-        76 bits
-    7. r5p_mouse_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+    4. r5p_mouse_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
         1 bit wide, connected to the 2-bit input port gen_gpio.gpio.sub.trn_dly: extended by 1 bit
-    8. r5p_mouse_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.man[0].trn_dly: extended by 1
-        bit
-    9. r5p_mouse_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+    5. r5p_mouse_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
         76 bits wide, connected to the 152-bit input port gen_uart.uart.sub.req_dly: extended by 76
         bits
-   10. r5p_mouse_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.man[1].req_dly: extended by
-        76 bits
-   11. r5p_mouse_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+    6. r5p_mouse_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
         1 bit wide, connected to the 2-bit input port gen_uart.uart.sub.trn_dly: extended by 1 bit
-   12. r5p_mouse_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.man[1].trn_dly: extended by 1
-        bit
 
   stuck: a register that only ever gets one constant, or its own value
     1. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.38-65.48
@@ -254,41 +237,41 @@ Violations: 162
         input port is never used (1 bit)
    83. tcb_lite_lib_demultiplexer#(IFN=2).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
         input port is never used (2 bits)
-   84. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+   84. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].clk  [unused]
         input port is never used (1 bit)
-   85. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+   85. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
-   86. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.req_dly [151:0]  [unused]
-        input port is never used (152 bits)
-   87. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+   86. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].req_dly [75:0]  [unused]
+        input port is never used (76 bits)
+   87. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].rst  [unused]
         input port is never used (1 bit)
-   88. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+   88. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].stl  [unused]  tcb_lite_if.sv:73.11-73.14
         input port is never used (1 bit)
-   89. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.trn  [unused]  tcb_lite_if.sv:72.11-72.14
+   89. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].trn  [unused]  tcb_lite_if.sv:72.11-72.14
         input port is never used (1 bit)
-   90. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
-        input port is never used (2 bits)
-   91. tcb_lite_lib_logsize2byteena#(ALIGNED=1).req_ndn  [unused]  tcb_lite_lib_logsize2byteena.sv:66.33-66.40
-        wire is never used (1 bit) [same net as \sub.req_dly [72]]
-   92. tcb_lite_lib_logsize2byteena#(ALIGNED=1).rsp_ndn  [unused]  tcb_lite_lib_logsize2byteena.sv:66.42-66.49
-        wire is never used (1 bit) [same net as \sub.req_dly [148]]
-   93. tcb_lite_lib_logsize2byteena#(ALIGNED=1).rsp_siz [1:0]  [unused]  tcb_lite_lib_logsize2byteena.sv:68.42-68.49
-        wire is never used (2 bits) [same net as \sub.req_dly [112]]
-   94. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+   90. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
         input port is never used (1 bit)
-   95. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+   91. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].clk  [unused]
         input port is never used (1 bit)
-   96. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.req [35:32]  [unused]  tcb_lite_if.sv:64.11-64.14
-        input port is never used (4 bits)
-   97. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.req_dly [35:0]  [unused]
-        input port is never used (36 bits)
-   98. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.req_dly [113:40]  [unused]
-        input port is never used (74 bits)
-   99. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.req_dly [151:116]  [unused]
-        input port is never used (36 bits)
-  100. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+   92. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
-       ... and 14 more (-max-violations 100; the JSON file has them all)
+   93. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].req_dly [75:0]  [unused]
+        input port is never used (76 bits)
+   94. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].rst  [unused]
+        input port is never used (1 bit)
+   95. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   96. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].trn  [unused]  tcb_lite_if.sv:72.11-72.14
+        input port is never used (1 bit)
+   97. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (1 bit)
+   98. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   99. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.sub.req_dly [75:0]  [unused]
+        input port is never used (76 bits)
+  100. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+       ... and 32 more (-max-violations 100; the JSON file has them all)
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).add_inc  [assign]  r5p_mouse.sv:190.29-190.36
@@ -345,15 +328,21 @@ Violations: 162
         it is computed by an operator with a constant `x` operand
    27. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
         it is computed by an operator with a constant `x` operand
+   28. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].req [74:0]  [cell]
+        it is computed by an operator with a constant `x` operand, for 35 bits in 3 places:
+        man[0].req [31:0], man[0].req [41:40], man[0].req [74]
+   29. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].req [74:0]  [cell]
+        it is computed by an operator with a constant `x` operand, for 14 bits in 3 places:
+        man[1].req [7:0], man[1].req [43:40], man[1].req [74:73]
 
 Summary
   rule           violations   waived
-  portwidth              12        0
+  portwidth               6        0
   stuck                   7        0
   undriven                2        0
-  unused                114        0
-  xsource                27        0
-  total                 162        0
+  unused                132        0
+  xsource                29        0
+  total                 176        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
   latch, looppath, multidriven, power, rdc, reconv, rstsync, tristate
 ==== end of checkrtl report ====

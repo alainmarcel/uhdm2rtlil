@@ -1,0 +1,7 @@
+# u_a sees a 4-bit bus (W=4), u_b an 8-bit one (W=8): bit 7 of b gets
+# through, and each instance reads its own W.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt_clean
+sat -verify -set a 4'hf -set b 8'hff -prove ya 16'h040f -prove yb 16'h08ff
+sat -verify -set a 4'h5 -set b 8'ha5 -prove ya 16'h0405 -prove yb 16'h08a5
