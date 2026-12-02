@@ -88,6 +88,17 @@ public:
 			loop_id_.assign(num_nodes(), 0);
 		loop_id_[node] = id;
 	}
+	// A net that holds its value: assigned by a combinational process on
+	// some paths only (an incomplete `if` or `case`), or by a level-sensitive
+	// rule, or the output of a latch cell.
+	bool is_latch(CombNode node) const { return !latch_.empty() && latch_[node]; }
+	// The process that makes a net a latch, when it is one written by a
+	// process; nullptr for a latch cell.
+	RTLIL::Process *latch_process(CombNode node) const
+	{
+		auto it = latch_process_.find(node);
+		return it == latch_process_.end() ? nullptr : it->second;
+	}
 	// The cell or process a helper node stands for.
 	std::string describe_helper(CombNode node) const;
 
@@ -106,6 +117,8 @@ private:
 	std::vector<uint32_t> in_start_;
 	std::vector<Arc> in_arcs_;
 	std::vector<uint32_t> loop_id_; // the one annotation added after construction
+	std::vector<bool> latch_;
+	std::unordered_map<CombNode, RTLIL::Process *> latch_process_;
 	struct Helper {
 		RTLIL::Cell *cell;
 		RTLIL::Process *process;

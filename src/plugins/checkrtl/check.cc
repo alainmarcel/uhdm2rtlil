@@ -207,6 +207,7 @@ std::vector<std::unique_ptr<Check>> all_checks()
 	checks.push_back(make_connectivity_check());
 	checks.push_back(make_comb_loop_check());
 	checks.push_back(make_multi_driver_check());
+	checks.push_back(make_latch_check());
 	for (auto &check : make_design_rule_checks())
 		checks.push_back(std::move(check));
 	return checks;

@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <map>
+#include <set>
 
 #include "kernel/celledges.h"
 #include "kernel/celltypes.h"
@@ -97,6 +98,14 @@ struct CombGraph::Builder {
 		bool copy;
 	};
 	std::vector<Edge> edges;
+	// Latch bits found while walking the processes, and the plain updates
+	// (`update \q $0\q`) that carry a latched temporary to its variable.
+	std::vector<std::pair<CombNode, RTLIL::Process *>> latches;
+	struct LatchCopy {
+		CombNode from, to;
+		RTLIL::Process *process;
+	};
+	std::vector<LatchCopy> latch_copies;
 
 	Builder(CombGraph &cg) : cg(cg), g(cg.graph_) {}
 
@@ -379,10 +388,18 @@ struct CombGraph::Builder {
 				is_init = is_init || sync->type == RTLIL::SyncType::STi;
 			if (is_init)
 				continue;
+			bool clocked = false;
+			for (auto sync : proc->syncs)
+				clocked = clocked || sync->type == RTLIL::SyncType::STp || sync->type == RTLIL::SyncType::STn ||
+					  sync->type == RTLIL::SyncType::STe;
 			for (auto &r : reach(proc->root_case, none, proc)) {
 				CombNode to = CombNode(g.net(r.first));
 				for (auto &dep : r.second.deps)
 					edge(dep.first, to, dep.second);
+				// Combinational, and not assigned on every path: the bit
+				// keeps its old value on the others.  That is a latch.
+				if (!clocked && !r.second.always)
+					latches.push_back({to, proc});
 			}
 			add_async_controls(proc);
 			for (auto sync : proc->syncs) {
@@ -393,6 +410,10 @@ struct CombGraph::Builder {
 					int width = std::min(action.first.size(), action.second.size());
 					for (int k = 0; k < width; k++) {
 						CombNode to = net_of(action.first[k]);
+						if (to != none && level)
+							latches.push_back({to, proc}); // an explicit level-sensitive update
+						if (to != none && net_of(action.second[k]) != none)
+							latch_copies.push_back({net_of(action.second[k]), to, proc});
 						edge(net_of(action.second[k]), to, true);
 						if (level)
 							for (auto bit : sync->signal)
@@ -401,6 +422,58 @@ struct CombGraph::Builder {
 				}
 			}
 		}
+	}
+
+	void mark_latches()
+	{
+		cg.latch_.assign(g.num_nets() + cg.helpers_.size(), false);
+		for (auto &it : latches) {
+			cg.latch_[it.first] = true;
+			cg.latch_process_[it.first] = it.second;
+		}
+		// Frontends usually make the old value explicit: the block starts
+		// with `$0\q = \q`, and ends with `update \q $0\q`.  When the first
+		// survives (no later assignment overwrites it on every path), the
+		// variable is copied to itself: the same latch, written out.
+		// (read_verilog goes through one more temporary: `$1\q = \q`,
+		// `$0\q = $1\q`.)  So: the variable reaches what is copied back
+		// into it through plain copies only.
+		std::map<CombNode, std::vector<CombNode>> copy_out;
+		for (auto &e : edges)
+			if (e.copy)
+				copy_out[e.from].push_back(e.to);
+		auto keeps_itself = [&](CombNode variable, CombNode written_back) {
+			std::set<CombNode> seen = {variable};
+			std::vector<CombNode> stack = {variable};
+			while (!stack.empty() && seen.size() < 64) {
+				CombNode n = stack.back();
+				stack.pop_back();
+				for (CombNode next : copy_out[n]) {
+					if (next == written_back)
+						return true;
+					if (seen.insert(next).second)
+						stack.push_back(next);
+				}
+			}
+			return false;
+		};
+		for (auto &copy : latch_copies) {
+			if (!cg.latch_[copy.from] && keeps_itself(copy.to, copy.from)) {
+				cg.latch_[copy.from] = true;
+				cg.latch_process_[copy.from] = copy.process;
+			}
+			if (cg.latch_[copy.from] && !cg.latch_[copy.to]) {
+				cg.latch_[copy.to] = true;
+				cg.latch_process_[copy.to] = copy.process;
+			}
+		}
+		for (auto cell : g.module()->cells())
+			if (cell->type.in(ID($dlatch), ID($adlatch), ID($dlatchsr)) || cell->type.begins_with("$_DLATCH"))
+				for (auto &conn : cell->connections())
+					if (cell->output(conn.first))
+						for (auto bit : conn.second)
+							if (net_of(bit) != none)
+								cg.latch_[net_of(bit)] = true;
 	}
 
 	// -------------------------------------------------------------- finish
@@ -520,6 +593,7 @@ CombGraph::CombGraph(const ModuleGraph &graph, const DesignGraph &design, const 
 	Builder builder(*this);
 	builder.add_cells(design, children);
 	builder.add_processes();
+	builder.mark_latches();
 	builder.pack();
 	builder.summarize();
 }

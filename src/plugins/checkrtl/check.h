@@ -134,6 +134,8 @@ std::vector<std::unique_ptr<Check>> all_checks();
 std::unique_ptr<Check> make_connectivity_check(); // undriven, initonly, unused
 std::unique_ptr<Check> make_comb_loop_check();    // combloop
 std::unique_ptr<Check> make_multi_driver_check(); // multidriven
+std::unique_ptr<Check> make_latch_check();        // latch
+
 // The rules that work on the elaborated design (checks/design_rules.cc).
 std::vector<std::unique_ptr<Check>> make_design_rule_checks();
 

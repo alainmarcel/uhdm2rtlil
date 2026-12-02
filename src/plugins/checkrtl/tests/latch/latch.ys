@@ -1,0 +1,15 @@
+# 3 inferred latches (a, b, c[3:2]); e and f are fully assigned.
+#
+# `hold` is written as always_latch.  read_verilog marks the process, so it is
+# left out and only shows with -all.  read_uhdm does not carry that mark yet,
+# so through it `hold` is reported like the others.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top latch
+checkrtl -rule latch -expect latch 4
+design -reset
+# and through read_verilog
+read_verilog -sv latch.sv
+hierarchy -check -top latch
+checkrtl -rule latch -expect latch 3
+checkrtl -all -rule latch -expect latch 4

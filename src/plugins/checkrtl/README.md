@@ -23,6 +23,7 @@ the graph built from it.
 | `cdc` | A signal that crosses to another clock domain without a synchronizer. |
 | `rdc` | A signal that crosses to another reset domain without a synchronizer. |
 | `rstsync` | An asynchronous reset that reaches flip-flops without a reset synchronizer of their clock. |
+| `latch` | A latch inferred from a combinational block that does not assign a variable on every path. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -421,6 +422,22 @@ recognised by what they capture: a constant, or the output of another such
 stage with the same clock and reset. Instances of a synchronizer module are
 not looked into. There is one finding per reset and per pair of clock
 domains, on the first flop concerned, with the number of bits involved.
+
+## Latches
+
+A variable that a combinational block assigns on some paths only keeps its
+old value on the others, and synthesis builds a latch for it. `latch` reports
+those bits (`checks/latch.cc`). The combinational graph already knows them
+(`CombGraph::is_latch`): it is the same analysis that keeps "keep the old
+value" from being reported as a combinational loop.
+
+- A block written as `always_latch` says the latch is wanted. It is left out,
+  and shown by `-all` as kind `intended`. `read_verilog` marks such a process;
+  `read_uhdm` does not carry the mark yet, so through it an `always_latch`
+  block is reported like the others.
+- A `case` that happens to cover every value but has no `default` is reported:
+  the rule is structural.
+- Latch cells are not reported.
 
 ## Waivers
 
