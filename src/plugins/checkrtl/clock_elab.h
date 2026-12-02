@@ -40,6 +40,7 @@ void rstsync_finish(DesignCdc::Elab &e);
 void clkdata_instance(DesignCdc::Elab &e, uint32_t ci);
 void clkdata_finish(DesignCdc::Elab &e);
 void clkgate_instance(DesignCdc::Elab &e, uint32_t ci);
+void looppath_instance(DesignCdc::Elab &e, uint32_t ci);
 
 struct DesignCdc::Elab {
 	DesignCdc &dc;
@@ -850,6 +851,9 @@ struct DesignCdc::Elab {
 		for (uint32_t ci = 0; ci < ctx.size(); ci++)
 			if (!dc.instances_[ci].trusted && wants("clkgate"))
 				clkgate_instance(*this, ci);
+		for (uint32_t ci = 0; ci < ctx.size(); ci++)
+			if (wants("looppath"))
+				looppath_instance(*this, ci);
 		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync");
 		bool want_reset = wants("rdc");
 		if (!want_clock)

@@ -209,5 +209,35 @@ void clkgate_instance(Elab &e, uint32_t ci)
 	}
 }
 
+// `looppath`: a clock or an asynchronous reset that goes through a
+// combinational loop.
+//
+// The loop analysis marks the nodes that sit on a loop (CombGraph::loop_of),
+// and the tracing notes when the walk from a clock or reset pin crosses one.
+// Such a clock oscillates or settles on its own; such a reset can latch
+// itself.  One finding per clock or reset net, on the first flop it reaches.
+void looppath_instance(Elab &e, uint32_t ci)
+{
+	const ModuleSeq *seq = e.dc.instances_[ci].seq;
+	const ModuleGraph &g = seq->graph();
+	std::map<std::pair<bool, CombNode>, std::vector<uint32_t>> flops; // (is reset, net) -> registers
+	for (uint32_t r = 0; r < seq->regs().size(); r++) {
+		const ModuleSeq::Reg &reg = seq->regs()[r];
+		if (reg.clock != Elab::none && e.gtrace(ci, reg.clock, ModuleSeq::Trace::Clock).through_loop)
+			flops[{false, reg.clock}].push_back(r);
+		for (CombNode control : reg.async)
+			if (control != Elab::none && e.gtrace(ci, control, ModuleSeq::Trace::Reset).through_loop)
+				flops[{true, control}].push_back(r);
+	}
+	for (auto &it : flops) {
+		bool reset = it.first.first;
+		std::string name = net_name(g, it.first.second);
+		e.add_finding("looppath", reset ? "reset" : "clock", ci, seq->regs()[it.second[0]].q,
+			      stringf("%s %s of %d flip-flop bit%s goes through a combinational loop; this is the first of them",
+				      reset ? "asynchronous reset" : "clock", name, int(it.second.size()), it.second.size() == 1 ? "" : "s"),
+			      {(reset ? "reset " : "clock ") + name});
+	}
+}
+
 } // namespace checkrtl
 YOSYS_NAMESPACE_END

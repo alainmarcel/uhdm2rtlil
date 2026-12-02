@@ -1,0 +1,11 @@
+# 3 findings: a ring used as a clock, a clock gated by a signal on a loop, and
+# a reset that holds itself through a loop.  (combloop reports the 3 loops.)
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top looppath
+checkrtl -rule looppath -rule combloop -expect looppath 3 -expect combloop 3
+design -reset
+# and through read_verilog
+read_verilog -sv looppath.sv
+hierarchy -check -top looppath
+checkrtl -rule looppath -rule combloop -expect looppath 3 -expect combloop 3

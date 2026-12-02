@@ -107,6 +107,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("rstsync", "an asynchronous reset that reaches flip-flops without a reset synchronizer of their clock");
 	add("clkdata", "a clock sampled as data, or a clock computed from register outputs");
 	add("clkgate", "a clock gated by an enable that no latch holds");
+	add("looppath", "a clock or an asynchronous reset that goes through a combinational loop");
 	return checks;
 }
 

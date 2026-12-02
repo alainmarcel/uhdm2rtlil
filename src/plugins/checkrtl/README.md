@@ -26,6 +26,7 @@ the graph built from it.
 | `latch` | A latch inferred from a combinational block that does not assign a variable on every path. |
 | `clkdata` | A clock sampled as data, or a clock computed from register outputs. |
 | `clkgate` | A clock gated by an enable that no latch holds. |
+| `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -460,6 +461,11 @@ clock (the one whose root is the domain of the flops); a latch output, or an
 enable that goes through a latch inside a child module such as a clock-gating
 cell, which is held; and a flip-flop output or anything else, which is a raw
 enable and is reported. One finding per gated clock net.
+
+**`looppath`**: a clock or an asynchronous reset that goes through a
+combinational loop. The loop analysis of phase 2 marks the nodes that sit on
+a loop, and the tracing of phase 3 notes when the walk from a clock or reset
+pin crosses one. One finding per clock or reset net, kind `clock` or `reset`.
 
 ## Waivers
 
