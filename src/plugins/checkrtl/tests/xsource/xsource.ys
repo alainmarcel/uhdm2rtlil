@@ -1,0 +1,13 @@
+# 3 findings: x from a case default, from a constant, from a conditional.
+# An x that is always overwritten is fine; an x on an unused signal shows only
+# with -all.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top xsource
+checkrtl -rule xsource -expect xsource 3
+design -reset
+# and through read_verilog
+read_verilog -sv xsource.sv
+hierarchy -check -top xsource
+checkrtl -rule xsource -expect xsource 3
+checkrtl -all -rule xsource -expect xsource 4

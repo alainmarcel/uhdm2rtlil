@@ -2,6 +2,7 @@
 
 #include "check.h"
 
+#include <algorithm>
 #include <fstream>
 #include <sstream>
 
@@ -201,6 +202,104 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 	out << "\n  ]\n}\n";
 }
 
+namespace {
+
+// `mem[12][3]` -> base `mem`, indices {12, 3}.  False for a name with no
+// trailing `[number]`.
+bool element_name(const std::string &name, std::string &base, std::vector<int> &indices)
+{
+	size_t end = name.size();
+	indices.clear();
+	while (end > 0 && name[end - 1] == ']') {
+		size_t open = name.rfind('[', end - 1);
+		if (open == std::string::npos || open + 1 >= end - 1)
+			break;
+		bool digits = true;
+		for (size_t i = open + 1; i < end - 1; i++)
+			digits = digits && isdigit((unsigned char)name[i]);
+		if (!digits)
+			break;
+		indices.insert(indices.begin(), atoi(name.substr(open + 1, end - open - 2).c_str()));
+		end = open;
+	}
+	base = name.substr(0, end);
+	return !indices.empty() && !base.empty();
+}
+
+// "[0-122], [124-1023]" for one-dimensional indices, the first few otherwise.
+std::string index_list(std::vector<std::vector<int>> indices)
+{
+	std::sort(indices.begin(), indices.end());
+	std::string text;
+	bool flat = true;
+	for (auto &index : indices)
+		flat = flat && index.size() == 1;
+	int shown = 0;
+	for (size_t i = 0; i < indices.size();) {
+		size_t j = i;
+		while (flat && j + 1 < indices.size() && indices[j + 1][0] == indices[j][0] + 1)
+			j++;
+		if (++shown > 6)
+			return text + ", ...";
+		text += text.empty() ? "" : ", ";
+		if (flat) {
+			text += i == j ? stringf("[%d]", indices[i][0]) : stringf("[%d-%d]", indices[i][0], indices[j][0]);
+		} else {
+			for (int v : indices[i])
+				text += stringf("[%d]", v);
+		}
+		i = j + 1;
+	}
+	return text;
+}
+
+} // namespace
+
+std::vector<Finding> group_array_findings(const ModuleGraph &graph, std::vector<Finding> findings)
+{
+	struct Group {
+		std::vector<size_t> members;
+		std::vector<std::vector<int>> indices;
+	};
+	std::map<std::tuple<std::string, std::string, std::string>, Group> groups; // (kind, text, array)
+	std::string base;
+	std::vector<int> indices;
+	for (size_t i = 0; i < findings.size(); i++) {
+		const Finding &f = findings[i];
+		if (f.lo != 0 || f.hi != f.wire->width - 1 || !element_name(f.wire->name.unescape(), base, indices))
+			continue;
+		Group &group = groups[std::make_tuple(f.kind, f.text, base)];
+		group.members.push_back(i);
+		group.indices.push_back(indices);
+	}
+	std::map<std::string, int> array_size;
+	for (auto wire : graph.wires())
+		if (element_name(wire->name.unescape(), base, indices))
+			array_size[base]++;
+	std::vector<bool> drop(findings.size(), false);
+	for (auto &it : groups) {
+		Group &group = it.second;
+		if (group.members.size() < 2)
+			continue;
+		Finding &first = findings[group.members[0]];
+		int bits = 0;
+		for (size_t member : group.members) {
+			bits += findings[member].bits ? findings[member].bits : findings[member].hi - findings[member].lo + 1;
+			drop[member] = member != group.members[0];
+		}
+		first.array = std::get<2>(it.first);
+		first.elements = int(group.members.size());
+		first.bits = bits;
+		first.text = stringf("%d of %d array elements, %s: %s", first.elements, array_size[first.array], first.text,
+				     index_list(group.indices));
+	}
+	std::vector<Finding> result;
+	for (size_t i = 0; i < findings.size(); i++)
+		if (!drop[i])
+			result.push_back(std::move(findings[i]));
+	return result;
+}
+
 std::vector<std::unique_ptr<Check>> all_checks()
 {
 	std::vector<std::unique_ptr<Check>> checks;
@@ -208,6 +307,7 @@ std::vector<std::unique_ptr<Check>> all_checks()
 	checks.push_back(make_comb_loop_check());
 	checks.push_back(make_multi_driver_check());
 	checks.push_back(make_latch_check());
+	checks.push_back(make_xsource_check());
 	for (auto &check : make_design_rule_checks())
 		checks.push_back(std::move(check));
 	return checks;

@@ -29,6 +29,7 @@ the graph built from it.
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
 | `reconv` | Signals synchronized separately from one clock domain and then combined. |
 | `cdcbus` | Bits of a bus synchronized one by one and then looked at together. |
+| `xsource` | An `x` assigned to a signal that can reach an output or a register. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -493,6 +494,23 @@ decoded, added). That is only safe when the bus changes one bit at a time,
 which is what a Gray-coded pointer does and what the structure cannot show; a
 Gray-coded bus is therefore reported too, and waived. A bus that is
 synchronized bit by bit and merely passed on as a bus is not reported.
+
+## X sources
+
+An undriven signal is one source of `x` (the `undriven` rule). `xsource`
+reports the others, the ones written in the RTL (`checks/xsource.cc`):
+
+| Kind | Meaning |
+|---|---|
+| `assign` | A procedural assignment of `x` that survives to the end of its block: typically `default: y = 'x;`. An `x` that is overwritten on every path is not one. |
+| `constant` | A continuous assignment of `x` (`assign y = 'x;`). |
+| `cell` | An operator with a constant `x` operand (`sel ? a : 'x`). |
+
+Simulation shows `x` there; synthesis picks 0 or 1 as it pleases, so the two
+can disagree. Only signals that can reach something observable are reported
+(`-all` lifts that), once per net, under the designer's own wire rather than
+a port it is connected to. One finding per wire and kind, listing the bit
+ranges when there are several.
 
 ## Waivers
 

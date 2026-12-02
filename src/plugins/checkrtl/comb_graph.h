@@ -103,6 +103,11 @@ public:
 		auto it = latch_process_.find(node);
 		return it == latch_process_.end() ? nullptr : it->second;
 	}
+	// Where a net can get the value `x` from, other than by being undriven:
+	// 1 = an assignment of `x` in a process that survives to the end of the
+	// block (a `default: y = 'x`), 2 = a cell with a constant `x` input.
+	enum { XProcess = 1, XCell = 2 };
+	int x_source(CombNode node) const { return x_source_.empty() ? 0 : x_source_[node]; }
 	// The cell or process a helper node stands for.
 	std::string describe_helper(CombNode node) const;
 
@@ -129,6 +134,7 @@ private:
 	std::vector<Arc> in_arcs_;
 	std::vector<uint32_t> loop_id_; // the one annotation added after construction
 	std::vector<bool> latch_;
+	std::vector<uint8_t> x_source_;
 	std::unordered_map<CombNode, RTLIL::Process *> latch_process_;
 	struct Helper {
 		RTLIL::Cell *cell;

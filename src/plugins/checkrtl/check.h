@@ -111,6 +111,11 @@ private:
 // when the range is the whole of a single-bit wire.
 std::string wire_range_str(const RTLIL::Wire *wire, int lo, int hi);
 
+// Unpacked arrays are one wire per element in RTLIL (`\mem[0]`, `\mem[1]` ...).
+// Replaces the findings that cover whole element wires of one array, with
+// the same kind and text, by one finding for the array.
+std::vector<Finding> group_array_findings(const ModuleGraph &graph, std::vector<Finding> findings);
+
 class Check {
 public:
 	struct Rule {
@@ -135,6 +140,7 @@ std::unique_ptr<Check> make_connectivity_check(); // undriven, initonly, unused
 std::unique_ptr<Check> make_comb_loop_check();    // combloop
 std::unique_ptr<Check> make_multi_driver_check(); // multidriven
 std::unique_ptr<Check> make_latch_check();        // latch
+std::unique_ptr<Check> make_xsource_check();      // xsource
 
 // The rules that work on the elaborated design (checks/design_rules.cc).
 std::vector<std::unique_ptr<Check>> make_design_rule_checks();

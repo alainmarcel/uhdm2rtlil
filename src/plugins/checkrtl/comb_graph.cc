@@ -102,6 +102,7 @@ struct CombGraph::Builder {
 	// Latch bits found while walking the processes, and the plain updates
 	// (`update \q $0\q`) that carry a latched temporary to its variable.
 	std::vector<std::pair<CombNode, RTLIL::Process *>> latches;
+	std::vector<std::pair<CombNode, int>> x_sources;
 	struct LatchCopy {
 		CombNode from, to;
 		RTLIL::Process *process;
@@ -296,6 +297,7 @@ struct CombGraph::Builder {
 		// (source node, is a plain copy)
 		std::vector<std::pair<CombNode, bool>> deps;
 		bool always = false; // assigned on every path through the body
+		bool x = false;      // one of the assignments that reach the end gives it `x`
 	};
 	using ReachMap = std::map<BitId, Reach>;
 
@@ -322,6 +324,8 @@ struct CombGraph::Builder {
 				CombNode src = net_of(action.second[k]);
 				if (src != none)
 					r.deps.push_back({src, true});
+				else
+					r.x = action.second[k].data == RTLIL::State::Sx;
 				cur[g.bit_id(l)] = std::move(r); // a later assignment overwrites
 			}
 		}
@@ -347,16 +351,20 @@ struct CombGraph::Builder {
 					assigned_in[it.first] += it.second.always ? 1 : 0;
 			ReachMap merged;
 			for (auto &branch : branches)
-				for (auto &it : branch)
+				for (auto &it : branch) {
 					merge(merged[it.first].deps, it.second.deps);
+					merged[it.first].x = merged[it.first].x || it.second.x;
+				}
 			for (auto &it : merged) {
 				bool every_path = has_default && assigned_in[it.first] == int(branches.size());
 				Reach &dst = cur[it.first];
 				if (every_path) {
 					dst.deps = std::move(it.second.deps);
 					dst.always = true;
+					dst.x = it.second.x;
 				} else {
 					merge(dst.deps, it.second.deps);
+					dst.x = dst.x || it.second.x;
 				}
 			}
 		}
@@ -401,6 +409,8 @@ struct CombGraph::Builder {
 				// keeps its old value on the others.  That is a latch.
 				if (!clocked && !r.second.always)
 					latches.push_back({to, proc});
+				if (r.second.x)
+					x_sources.push_back({to, XProcess});
 			}
 			add_async_controls(proc);
 			for (auto sync : proc->syncs) {
@@ -422,6 +432,31 @@ struct CombGraph::Builder {
 					}
 				}
 			}
+		}
+	}
+
+	void mark_x_sources()
+	{
+		cg.x_source_.assign(g.num_nets() + cg.helpers_.size(), 0);
+		for (auto &it : x_sources)
+			cg.x_source_[it.first] |= uint8_t(it.second);
+		// A cell with a constant `x` on an input gives `x` on its outputs:
+		// `sel ? a : 'x` is a mux with an `x` arm.
+		for (auto cell : g.module()->cells()) {
+			if (g.module()->design->module(cell->type) != nullptr)
+				continue;
+			bool has_x = false;
+			for (auto &conn : cell->connections())
+				if (cell->input(conn.first))
+					for (auto bit : conn.second)
+						has_x = has_x || (bit.wire == nullptr && bit.data == RTLIL::State::Sx);
+			if (!has_x)
+				continue;
+			for (auto &conn : cell->connections())
+				if (cell->output(conn.first))
+					for (auto bit : conn.second)
+						if (net_of(bit) != none)
+							cg.x_source_[net_of(bit)] |= XCell;
 		}
 	}
 
@@ -629,6 +664,7 @@ CombGraph::CombGraph(const ModuleGraph &graph, const DesignGraph &design, const 
 	builder.add_cells(design, children);
 	builder.add_processes();
 	builder.mark_latches();
+	builder.mark_x_sources();
 	builder.pack();
 	builder.summarize();
 }
