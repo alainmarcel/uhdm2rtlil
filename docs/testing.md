@@ -218,7 +218,7 @@ uhdm2rtlil/
 ├── docs/                        # Sub-tables and changelogs (pavona_sweep.md, test-cases.md, ...)
 ├── third_party/                # External dependencies
 │   ├── Surelog/               # SystemVerilog parser (includes UHDM)
-│   └── yosys/                 # Synthesis framework (v0.70 + one fork patch, built with read_slang)
+│   └── yosys/                 # Synthesis framework (v0.71 + one fork patch, built with read_slang)
 ├── .github/workflows/         # ci.yml (PR gate), regression-sharded.yml, frontend-matrix.yml, sweep-*.yml
 ├── build/                     # Build artifacts
 ├── CMakeLists.txt            # CMake build configuration
