@@ -1,0 +1,12 @@
+# 3 findings: a clock gated by a flop output, by a raw input, and by a child
+# module with no latch.  A latch in the module, or inside a clock-gating cell,
+# makes the gate safe.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top clkgate
+checkrtl -rule clkgate -expect clkgate 3
+design -reset
+# and through read_verilog
+read_verilog -sv clkgate.sv
+hierarchy -check -top clkgate
+checkrtl -rule clkgate -expect clkgate 3

@@ -110,10 +110,103 @@ void clkdata_finish(Elab &e)
 {
 	for (auto &it : e.clkdata_generated)
 		e.add_finding("clkdata", "data_as_clock", it.second.instance, it.second.bit,
-			      stringf("%d flip-flop bit%s are clocked by a signal computed from the register outputs %s: it can glitch; this is "
+			      stringf("%d flip-flop bit%s clocked by a signal computed from the register outputs %s: it can glitch; this is "
 				      "the first of them",
-				      int(it.second.bits), it.second.bits == 1 ? "" : "s", it.first),
+				      int(it.second.bits), it.second.bits == 1 ? " is" : "s are", it.first),
 			      {"computed from " + it.first});
+}
+
+// `clkgate`: a clock gated by a signal that no latch holds.
+//
+// `gclk = clk & en` is only safe when `en` cannot change while `clk` is high;
+// otherwise the gated clock gets a short pulse.  The standard gate holds the
+// enable in a latch that is transparent when the clock is low.  The rule walks
+// back from each gated clock pin to the signals it is made from:
+//
+//   * the clock: the one whose root is the domain of the flops;
+//   * a latch output, or an enable that goes through a latch inside a child
+//     module (a clock-gating cell): held, fine;
+//   * a flip-flop output, or anything else: a raw enable.  Reported.
+//
+// One finding per gated clock net, on the first flop it clocks.
+void clkgate_instance(Elab &e, uint32_t ci)
+{
+	const ModuleSeq *seq = e.dc.instances_[ci].seq;
+	const ModuleGraph &g = seq->graph();
+	const CombGraph &cg = seq->comb();
+
+	// The flops of each clock net.
+	std::map<CombNode, std::vector<uint32_t>> by_clock;
+	for (uint32_t r = 0; r < seq->regs().size(); r++)
+		if (seq->regs()[r].clock != Elab::none && e.ctx[ci].reg_domain[Elab::CLOCK][r] != kNoDomain)
+			by_clock[seq->regs()[r].clock].push_back(r);
+
+	for (auto &it : by_clock) {
+		CombNode pin = it.first;
+		DomainId domain = e.ctx[ci].reg_domain[Elab::CLOCK][it.second[0]];
+		const std::vector<uint32_t> &domain_roots = e.dc.domains_[Elab::CLOCK][domain].roots;
+		// Leaves of the gating logic: where the walk back from the pin stops.
+		std::vector<CombNode> roots, flops; // unheld leaves
+		bool gated = false;
+		std::set<CombNode> seen = {pin};
+		std::vector<CombNode> stack = {pin};
+		while (!stack.empty() && seen.size() < 4096) {
+			CombNode n = stack.back();
+			stack.pop_back();
+			if (cg.is_net(n)) {
+				if (seq->regs_driving(n) != nullptr) {
+					flops.push_back(n);
+					continue;
+				}
+				if (cg.is_latch(n))
+					continue; // an enable held by a latch
+			}
+			Range<CombGraph::Arc> preds = cg.in(n);
+			if (preds.empty()) {
+				if (cg.is_net(n))
+					roots.push_back(n);
+				continue;
+			}
+			for (auto &arc : preds) {
+				if (!arc.copy)
+					gated = true;
+				if (arc.latched)
+					continue; // held by a latch inside a child instance
+				if (seen.insert(arc.to).second)
+					stack.push_back(arc.to);
+			}
+		}
+		if (!gated)
+			continue;
+		// Which leaf is the clock?  The one whose root is the flops' domain.
+		std::vector<CombNode> enables;
+		bool has_clock = false;
+		for (CombNode leaf : roots) {
+			std::vector<uint32_t> leaf_roots = e.gtrace(ci, leaf, ModuleSeq::Trace::Clock).roots;
+			bool is_clock = !leaf_roots.empty() &&
+					std::includes(domain_roots.begin(), domain_roots.end(), leaf_roots.begin(), leaf_roots.end());
+			if (is_clock)
+				has_clock = true;
+			else
+				enables.push_back(leaf);
+		}
+		if (!has_clock)
+			continue; // made of register outputs only: `clkdata` reports that
+		enables.insert(enables.end(), flops.begin(), flops.end());
+		if (enables.empty())
+			continue;
+		std::string names;
+		for (size_t i = 0; i < enables.size() && i < 3; i++)
+			names += (names.empty() ? "" : ", ") + net_name(g, enables[i]);
+		if (enables.size() > 3)
+			names += stringf(" and %d more", int(enables.size()) - 3);
+		std::string clock = net_name(g, pin);
+		e.add_finding("clkgate", "no_latch", ci, seq->regs()[it.second[0]].q,
+			      stringf("%d flip-flop bit%s clocked by %s, a clock of domain %s gated by %s with no latch to hold the enable; "
+				      "this is the first of them",
+				      int(it.second.size()), it.second.size() == 1 ? " is" : "s are", clock, e.dc.domain_name(domain), names),
+			      {"gated clock " + clock, "enable " + names});
+	}
 }
 
 } // namespace checkrtl

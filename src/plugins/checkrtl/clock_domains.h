@@ -135,6 +135,11 @@ public:
 		auto it = regs_by_d_.find(node);
 		return it == regs_by_d_.end() ? nullptr : &it->second;
 	}
+	const std::vector<uint32_t> *regs_driving(CombNode node) const
+	{
+		auto it = regs_by_q_.find(node);
+		return it == regs_by_q_.end() ? nullptr : &it->second;
+	}
 	CombNode net_of(const RTLIL::SigBit &bit) const { return bit.wire ? CombNode(graph_.net(graph_.bit_id(bit))) : none; }
 
 	// Where a net comes from when it is read as a clock, or as a reset.

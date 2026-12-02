@@ -96,6 +96,7 @@ struct CombGraph::Builder {
 	struct Edge {
 		CombNode from, to;
 		bool copy;
+		bool latched = false;
 	};
 	std::vector<Edge> edges;
 	// Latch bits found while walking the processes, and the plain updates
@@ -113,10 +114,10 @@ struct CombGraph::Builder {
 
 	CombNode net_of(const RTLIL::SigBit &bit) const { return bit.wire ? CombNode(g.net(g.bit_id(bit))) : none; }
 
-	void edge(CombNode from, CombNode to, bool copy = false)
+	void edge(CombNode from, CombNode to, bool copy = false, bool latched = false)
 	{
 		if (from != none && to != none)
-			edges.push_back({from, to, copy});
+			edges.push_back({from, to, copy, latched});
 	}
 
 	CombNode helper(RTLIL::Cell *cell, RTLIL::Process *process)
@@ -263,7 +264,7 @@ struct CombGraph::Builder {
 						continue;
 					const RTLIL::SigSpec &actual = cell->getPort(child_in.wire->name);
 					if (child_in.offset < actual.size())
-						edge(net_of(actual[child_in.offset]), to, in == copy_of);
+						edge(net_of(actual[child_in.offset]), to, in == copy_of, child.output_dep_is_latched(base + i, in));
 				}
 			}
 		}
@@ -488,7 +489,7 @@ struct CombGraph::Builder {
 		cg.arcs_.resize(edges.size());
 		std::vector<uint32_t> next(cg.out_start_.begin(), cg.out_start_.end() - 1);
 		for (auto &e : edges)
-			cg.arcs_[next[e.from]++] = Arc{e.to, e.copy};
+			cg.arcs_[next[e.from]++] = Arc{e.to, e.copy, e.latched};
 		// The same arcs, by destination.
 		cg.in_start_.assign(nodes + 1, 0);
 		for (auto &e : edges)
@@ -498,7 +499,7 @@ struct CombGraph::Builder {
 		cg.in_arcs_.resize(edges.size());
 		next.assign(cg.in_start_.begin(), cg.in_start_.end() - 1);
 		for (auto &e : edges)
-			cg.in_arcs_[next[e.to]++] = Arc{e.from, e.copy};
+			cg.in_arcs_[next[e.to]++] = Arc{e.from, e.copy, e.latched};
 		edges.clear();
 		edges.shrink_to_fit();
 	}
@@ -525,6 +526,33 @@ struct CombGraph::Builder {
 		std::vector<uint32_t> seen(cg.num_nodes(), 0);
 		uint32_t stamp = 0;
 		std::vector<CombNode> stack;
+		// The same search, stopping at latches: the outputs an input reaches
+		// WITHOUT going through a latch of this module.
+		auto search_unlatched = [&](const std::vector<BitId> &from) {
+			stamp++;
+			stack.clear();
+			for (BitId bit : from) {
+				CombNode n = CombNode(g.net(bit));
+				if (seen[n] != stamp) {
+					seen[n] = stamp;
+					stack.push_back(n);
+				}
+			}
+			while (!stack.empty()) {
+				CombNode n = stack.back();
+				stack.pop_back();
+				if (cg.is_net(n))
+					for (BitId out : outputs_of_net[n])
+						for (BitId in : from)
+							if (in != out)
+								cg.unlatched_deps_[out].push_back(in);
+				for (auto &arc : cg.out(n))
+					if (seen[arc.to] != stamp && !arc.latched && !cg.is_latch(arc.to)) {
+						seen[arc.to] = stamp;
+						stack.push_back(arc.to);
+					}
+			}
+		};
 		auto search = [&](const std::vector<BitId> &from) {
 			stamp++;
 			stack.clear();
@@ -580,10 +608,17 @@ struct CombGraph::Builder {
 				for (int i = 0; i < wire->width; i++)
 					all.push_back(base + i);
 				search(all);
+				search_unlatched(all);
 			} else {
-				for (int i = 0; i < wire->width; i++)
+				for (int i = 0; i < wire->width; i++) {
 					search({base + i});
+					search_unlatched({base + i});
+				}
 			}
+		}
+		for (auto &it : cg.unlatched_deps_) {
+			std::sort(it.second.begin(), it.second.end());
+			it.second.erase(std::unique(it.second.begin(), it.second.end()), it.second.end());
 		}
 	}
 };

@@ -28,6 +28,7 @@
 #ifndef CHECKRTL_COMB_GRAPH_H
 #define CHECKRTL_COMB_GRAPH_H
 
+#include <algorithm>
 #include <memory>
 #include <string>
 #include <unordered_map>
@@ -62,6 +63,9 @@ public:
 	struct Arc {
 		CombNode to;
 		bool copy;
+		// The dependency goes through a latch inside a child instance (the
+		// enable of a clock-gating cell, for example).
+		bool latched = false;
 	};
 
 	CombGraph(const ModuleGraph &graph, const DesignGraph &design, const DesignCombGraph &children);
@@ -104,6 +108,13 @@ public:
 
 	// For a bit of an output port: the bits of input ports it depends on.
 	const std::vector<BitId> &output_deps(BitId output_bit) const;
+	// Whether every path from input bit `in` to output bit `out` goes through
+	// a latch of this module.
+	bool output_dep_is_latched(BitId output_bit, BitId input_bit) const
+	{
+		auto it = unlatched_deps_.find(output_bit);
+		return it == unlatched_deps_.end() || !std::binary_search(it->second.begin(), it->second.end(), input_bit);
+	}
 	// The input port bit an output bit is a plain copy of (`assign o = i;`,
 	// or a port wired straight through): BitId(-1) when it is anything else.
 	BitId output_copy_of(BitId output_bit) const;
@@ -126,6 +137,7 @@ private:
 	std::vector<Helper> helpers_;
 	std::unordered_map<BitId, std::vector<BitId>> output_deps_;
 	std::unordered_map<BitId, BitId> output_copy_of_;
+	std::unordered_map<BitId, std::vector<BitId>> unlatched_deps_; // sorted input bits
 	std::vector<BitId> no_deps_;
 };
 
