@@ -1,0 +1,5 @@
+# The module declares a task: an ordinary module, not a black box.
+read_uhdm slpp_all/surelog.uhdm
+select -assert-count 0 A:blackbox
+hierarchy -check -auto-top
+select -assert-mod-count 1 A:top

@@ -904,7 +904,28 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
     // connections, so a top that only declares registers (ivtest pr1695257:
     // `reg WENreg; reg ICGFlag;` and a specify block) was a black box and
     // `hierarchy -auto-top` found no top at all.
+    // A task or function declaration is an internal declaration too: read_verilog
+    // keeps `module test(a); input a; task otto; ; endtask endmodule` an
+    // ordinary module (Icarus ivtest task_noop2 found no top here).
+    std::set<std::string> defs_with_tf;
+    if (uhdm_design && uhdm_design->AllModules())
+        for (auto m : *uhdm_design->AllModules())
+            if (m->Task_funcs() && !m->Task_funcs()->empty()) {
+                std::string dn(m->VpiDefName());
+                if (dn.compare(0, 5, "work@") == 0) dn = dn.substr(5);
+                defs_with_tf.insert(dn);
+            }
+    auto def_name_of = [](std::string n) {
+        if (!n.empty() && n[0] == '\\') n = n.substr(1);
+        if (n.compare(0, 9, "$paramod\\") == 0) {
+            n = n.substr(9);
+            size_t bs = n.find('\\');
+            if (bs != std::string::npos) n = n.substr(0, bs);
+        }
+        return n;
+    };
     for (auto module : design->modules()) {
+        if (defs_with_tf.count(def_name_of(module->name.str()))) continue;
         bool has_internal_wire = false;
         for (auto w : module->wires())
             if (!w->port_input && !w->port_output) { has_internal_wire = true; break; }
