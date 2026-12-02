@@ -242,6 +242,9 @@ public:
 	size_t unknown_clock_bits() const { return unknown_clock_bits_; }
 	size_t no_async_reset_bits() const { return no_async_reset_bits_; }
 
+	// The `depth` rule reports combinational paths longer than this.
+	int max_depth = 40;
+
 	// Internal: the elaboration (clock_elab.h).  Public so that the rule
 	// files can work on it.
 	struct Elab;

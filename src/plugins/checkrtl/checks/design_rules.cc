@@ -110,6 +110,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("looppath", "a clock or an asynchronous reset that goes through a combinational loop");
 	add("reconv", "signals synchronized separately from one clock domain and then combined");
 	add("cdcbus", "bits of a bus synchronized one by one and then looked at together");
+	add("depth", "a combinational path with more levels of logic than -max-depth");
 	return checks;
 }
 

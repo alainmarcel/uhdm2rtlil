@@ -1,0 +1,15 @@
+# The path into y_long is 11 levels deep, through four instances; the one
+# into y_short is 1.  With a limit of 10 one finding, with 11 none.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top depth
+checkrtl -rule depth -max-depth 10 -expect depth 1
+checkrtl -rule depth -max-depth 11 -expect depth 0
+checkrtl -rule depth -expect depth 0
+design -reset
+# and through read_verilog
+read_verilog -sv depth.sv
+hierarchy -check -top depth
+checkrtl -rule depth -max-depth 10 -expect depth 1
+checkrtl -rule depth -max-depth 11 -expect depth 0
+checkrtl -rule depth -max-depth 0 -expect depth 2

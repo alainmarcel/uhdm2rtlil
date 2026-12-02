@@ -31,6 +31,8 @@ struct CheckOptions {
 	bool report_all = false;
 	// How many drivers / readers to name in one finding.
 	int max_pins = 3;
+	// `depth`: the longest combinational path accepted, in levels.
+	int max_depth = 40;
 };
 
 // What a check gets to look at.  All of it is read-only.

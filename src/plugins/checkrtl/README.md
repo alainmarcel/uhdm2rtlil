@@ -33,6 +33,7 @@ the graph built from it.
 | `stuck` | A register that only ever gets one constant, or its own value. |
 | `portwidth` | A signal connected to a wider port. |
 | `tristate` | Tri-state drivers that can fight, or that are not at a port. |
+| `depth` | A combinational path with more levels of logic than `-max-depth`. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -41,6 +42,7 @@ Options (`help checkrtl` prints the same list):
 | `-rule <id>` | Run only this rule. Repeatable. Default: all rules. |
 | `-public` | Report only wires with a public name (skip `$` wires). |
 | `-all` | Also report what the rules leave out by default; see below. |
+| `-max-depth <n>` | For `depth`: report combinational paths of more than `<n>` levels (default 40). |
 | `-max-pins <n>` | Name at most `n` drivers or users per finding (default 3). |
 | `-assert` | Fail if there is any finding. |
 | `-expect <id> <n>` | Fail unless rule `<id>` has exactly `n` findings. Used by the tests. |
@@ -562,6 +564,30 @@ A tri-state driver is a `$tribuf` / `$_TBUF_`, or the `$mux` with an all-`z`
 arm that a frontend emits for `en ? value : 'z`. A `z` assigned inside an
 always block is not recognised, and drivers in different module instances
 that meet on a net of their parent are not compared.
+
+## Combinational depth
+
+`depth` measures, for every register and every output of a top module, the
+longest combinational path that ends there, in levels (`checks/depth.cc`):
+
+- one level per operator cell (`$add`, `$mux`, `$eq` ...), whatever its width;
+- one level per assignment under a condition in an always block, and one more
+  for every level of nesting of that condition;
+- nothing for a plain copy.
+
+It is a design-level measure. Each module is first summarised (the longest
+path from inside it to each output, and from its inputs to each output); the
+instances are then walked from the top, each receiving the levels already
+accumulated on its inputs. A path is so followed through module ports, from
+the register or top-level input that launches it to the register or top-level
+output that captures it. A latch output starts a path; a combinational loop
+is cut.
+
+Paths longer than `-max-depth <n>` (default 40) are reported, one finding per
+captured signal, on its worst bit, with where the path comes from. This is an
+RTL estimate, not a timing analysis: a 64-bit adder and a 2-bit one are both
+one level. Loops unrolled by the frontend (`while`, `for` with `break`) are
+where the very long paths come from.
 
 ## Waivers
 

@@ -42,6 +42,9 @@ void clkdata_finish(DesignCdc::Elab &e);
 void clkgate_instance(DesignCdc::Elab &e, uint32_t ci);
 void looppath_instance(DesignCdc::Elab &e, uint32_t ci);
 
+// checks/depth.cc
+void depth_run(DesignCdc::Elab &e, int max_depth);
+
 // checks/reconv.cc
 void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
 
@@ -919,6 +922,8 @@ struct DesignCdc::Elab {
 		for (uint32_t ci = 0; ci < ctx.size(); ci++)
 			if (wants("looppath"))
 				looppath_instance(*this, ci);
+		if (wants("depth"))
+			depth_run(*this, dc.max_depth);
 		bool want_tags = wants("reconv") || wants("cdcbus");
 		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || want_tags;
 		bool want_reset = wants("rdc");

@@ -51,6 +51,10 @@ struct CheckRtlPass : public Pass {
 		log("        that writes them.  For 'rdc', also report a crossing into a flop\n");
 		log("        with no asynchronous reset when the design has a single reset.\n");
 		log("\n");
+		log("    -max-depth <n>\n");
+		log("        For 'depth': report combinational paths of more than <n> levels of\n");
+		log("        logic (default 40).\n");
+		log("\n");
 		log("    -max-pins <n>\n");
 		log("        Name at most <n> drivers or users per finding (default 3).\n");
 		log("\n");
@@ -114,6 +118,10 @@ struct CheckRtlPass : public Pass {
 			}
 			if (args[argidx] == "-all") {
 				options.report_all = true;
+				continue;
+			}
+			if (args[argidx] == "-max-depth" && argidx + 1 < args.size()) {
+				options.max_depth = atoi(args[++argidx].c_str());
 				continue;
 			}
 			if (args[argidx] == "-max-pins" && argidx + 1 < args.size()) {
@@ -226,6 +234,7 @@ struct CheckRtlPass : public Pass {
 
 		// ---- Phase 4: the checks ---------------------------------------
 		log("\nPhase 4: checks.\n");
+		cdc.max_depth = options.max_depth;
 		cdc.run_rules(enabled, options.report_all);
 		context.cdc = &cdc;
 		for (auto &module_graph : graph.modules()) {
