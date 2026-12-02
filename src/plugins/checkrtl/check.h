@@ -18,6 +18,7 @@
 #include "comb_graph.h"
 #include "conn_graph.h"
 #include "liveness.h"
+#include "loops.h"
 
 YOSYS_NAMESPACE_BEGIN
 namespace checkrtl {
@@ -36,9 +37,9 @@ struct CheckOptions {
 struct CheckContext {
 	const DesignGraph &design;
 	const DesignLiveness &liveness;
-	// Built only when a rule that needs it is enabled; nullptr otherwise.
 	const DesignCombGraph *comb;
-	const DesignCdc *cdc;
+	const DesignLoops *loops;
+	const DesignCdc *cdc; // nullptr until the clocks have been traced
 	const std::set<std::string> &enabled; // rule ids to run
 	const CheckOptions &options;
 };
@@ -118,6 +119,9 @@ public:
 
 	virtual ~Check() = default;
 	virtual std::vector<Rule> rules() const = 0;
+	// When the check reports: 2 with the loop analysis, 4 with all the
+	// others (see the phases in checkrtl.cc).
+	virtual int phase() const { return 4; }
 	// Run the enabled rules on one module.
 	virtual void run(const CheckContext &context, const ModuleGraph &graph, Reporter &reporter) const = 0;
 };
@@ -130,6 +134,7 @@ std::unique_ptr<Check> make_connectivity_check(); // undriven, initonly, unused
 std::unique_ptr<Check> make_comb_loop_check();    // combloop
 std::unique_ptr<Check> make_multi_driver_check(); // multidriven
 std::unique_ptr<Check> make_cdc_check();          // cdc
+std::unique_ptr<Check> make_rdc_check();          // rdc
 
 } // namespace checkrtl
 YOSYS_NAMESPACE_END

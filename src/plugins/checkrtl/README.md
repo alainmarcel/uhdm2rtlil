@@ -21,6 +21,7 @@ the graph built from it.
 | `combloop` | A combinational loop: a signal that depends on itself with no register in between. |
 | `multidriven` | A signal with more than one driver. |
 | `cdc` | A signal that crosses to another clock domain without a synchronizer. |
+| `rdc` | A signal that crosses to another reset domain without a synchronizer. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -38,6 +39,34 @@ Options (`help checkrtl` prints the same list):
 
 The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
 
+### Phases
+
+The command always works in this order, and prints what each phase found.
+
+1. **Build the design-level graph.** Connectivity of every module, what is
+   observable from the top of the design (liveness), and the combinational
+   dependencies, where a child instance stands as its own input-to-output
+   dependencies.
+2. **Combinational loop analysis.** The loops are found, reported (`combloop`),
+   and annotated on the graph: every node on a loop carries the loop's id
+   (`CombGraph::loop_of`), for the phases that follow.
+3. **Clock and reset tracing.** The design is elaborated and every clock and
+   asynchronous reset is traced to its root. The report lists the clock
+   domains with their flip-flop bits, how many of those are on the clock
+   itself, on a gated clock, or on a divided clock (and the registers that
+   divide it), the memory write ports, and the reset domains.
+4. **Checks.** `undriven`, `initonly`, `unused`, `multidriven`, `cdc`, `rdc`.
+
+```
+Phase 3: clock and reset tracing.
+  20 instances, 25 flip-flop bits, 2 clock domains.
+    clock clk_b      12 flip-flop bits (12 on the clock itself)
+    clock clk_a      13 flip-flop bits (11 on the clock itself, 1 on a gated clock, 1 on a divided clock)
+        divided clock from register u_div.t
+  0 asynchronous reset domains.
+    no asynchronous reset   25 flip-flop bits
+```
+
 ### What is left out by default
 
 `-all` reports these too. Each has its own `kind` in the JSON output.
@@ -47,6 +76,7 @@ The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
 | An undriven signal that only feeds unused logic | `undriven_dead`, `initonly_dead` | It cannot corrupt a result. Frontends leave such logic behind, for example a comparison on a loop variable after the loop was unrolled. |
 | A wire whose only drivers are combinational processes, with no reader | `unread_variable` | A variable written and then read inside one `always_comb` block has no reader in RTLIL, because the frontend substitutes the value at each read. On the test suite four out of five such wires are block-local intermediates. |
 | Names the designer did not write | `unused` | `$` wires, locals of inlined functions (`f$func$...`), Surelog's `unnamed_object`, and `\arr[3]` when a flat `\arr` exists. |
+| A reset crossing into a flop with no asynchronous reset, when the launching reset is not partial | `logic`, `single_flop` | When the launching reset also resets every other resettable flop (a design with one reset), nothing downstream is running while it is asserted. |
 | Names containing `unused`, and wires marked `(* keep *)` | `unused` | The Verilator convention. A signal copied into such a name (`assign unused_x = x;`) counts as used. |
 
 ## Layout
@@ -57,12 +87,13 @@ The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
 | `conn_graph.h`, `conn_graph.cc` | The connectivity graph (`ModuleGraph`, `DesignGraph`). |
 | `liveness.h`, `liveness.cc` | Which nets can reach something observable (`DesignLiveness`). |
 | `comb_graph.h`, `comb_graph.cc` | The combinational dependency graph (`CombGraph`, `DesignCombGraph`). |
-| `clock_domains.h`, `clock_domains.cc` | Registers and clock sources per module (`ModuleSeq`); clock domains, launch domains and crossings of the elaborated design (`DesignCdc`). |
+| `loops.h`, `loops.cc` | The combinational loops, and their annotation on the graph (`ModuleLoops`, `DesignLoops`). |
+| `clock_domains.h`, `clock_domains.cc` | Registers, clock and reset sources per module (`ModuleSeq`); clock and reset domains, launch domains and crossings of the elaborated design (`DesignCdc`). |
 | `check.h`, `check.cc` | The `Check` interface, the `Reporter`, waivers, the list of checks. |
 | `checks/connectivity.cc` | Rules `undriven`, `initonly` and `unused`. |
 | `checks/comb_loop.cc` | Rule `combloop`. |
 | `checks/multi_driver.cc` | Rule `multidriven`. |
-| `checks/cdc.cc` | Rule `cdc`. |
+| `checks/cdc.cc` | Rules `cdc` and `rdc`. |
 | `tests/` | One `<name>.sv` or `.il` design and one `<name>.ys` script per test; `run_tests.sh` runs them all. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
 
 Build and test from the repository root:
@@ -333,6 +364,42 @@ What this means in practice:
   the body) is left out; the pass prints how many.
 - Every instance is analysed, so the cost grows with the elaborated design,
   not with the number of modules.
+
+## Reset domain crossings
+
+`rdc` is the reset counterpart of `cdc`, on the same elaborated design and
+with the same machinery.
+
+**Reset domains.** The reset domain of a flip-flop is the set of design-level
+roots of its asynchronous reset or set. A reset is traced like a clock, back
+through gating logic and through instances. At a register it continues from
+that register's own asynchronous reset, so the output of a reset synchronizer
+is still the reset it synchronizes; when the register has none, the trace
+stops there, because a reset generated by synchronous logic is a source of
+its own. A flop reset by `rst_a_n & rst_b_n` is in the domain
+`{rst_a_n, rst_b_n}`.
+
+**The crossing.** A signal launched by a flop of reset domain R changes
+asynchronously to its clock whenever R asserts. A flop that R does not also
+reset can then sample it mid-change. So `rdc` reports a register that
+captures a signal launched under a reset that does not reset the register
+itself, unless the capture is a legal synchronizer (the same two kinds as for
+`cdc`).
+
+What is *not* a crossing:
+
+- the capturing flop is reset by every reset of the launching flop
+  (the same reset, or a superset such as `rst_a_n & rst_b_n`);
+- the launching flop has no asynchronous reset;
+- the capturing flop has no asynchronous reset, and the launching reset is
+  not *partial*. A reset is partial when some other resettable flop of the
+  design is not reset with it. In a design with one reset, everything that
+  can be reset is, so a flop with none is not exposed; `-all` reports those
+  too;
+- the path already crosses clock domains. That is `cdc`'s finding, and a
+  synchronizer that fixes it fixes both.
+
+The findings have the kinds `single_flop` and `logic`, as for `cdc`.
 
 ## Waivers
 

@@ -29,6 +29,9 @@ struct CheckRtlPass : public Pass {
 		log("Check the selected modules for structural problems.  Run it after\n");
 		log("'hierarchy' and before 'proc' or any synthesis pass: it reads processes,\n");
 		log("cells and connections as they are and does not modify the design.\n");
+		log("\n");		log("It works in four phases: build the design-level graph; find the\n");
+		log("combinational loops and mark them on the graph; trace every clock and\n");
+		log("asynchronous reset to its root and report the domains; run the checks.\n");
 		log("\n");
 		log("Rules:\n");
 		for (auto &check : all_checks())
@@ -45,7 +48,8 @@ struct CheckRtlPass : public Pass {
 		log("        For 'unused', also report wires a frontend generated ('$' wires,\n");
 		log("        locals of inlined functions), wires named '*unused*', wires marked\n");
 		log("        (* keep *), and variables that are only read inside the process\n");
-		log("        that writes them.\n");
+		log("        that writes them.  For 'rdc', also report a crossing into a flop\n");
+		log("        with no asynchronous reset when the design has a single reset.\n");
 		log("\n");
 		log("    -max-pins <n>\n");
 		log("        Name at most <n> drivers or users per finding (default 3).\n");
@@ -149,40 +153,89 @@ struct CheckRtlPass : public Pass {
 			enabled = known;
 
 		log_header(design, "Executing CHECKRTL pass (structural checks on RTLIL).\n");
-
-		DesignGraph graph(design, design->selected_unboxed_modules());
-		DesignLiveness liveness(graph);
-		std::unique_ptr<DesignCombGraph> comb;
-		if (enabled.count("combloop") || enabled.count("cdc"))
-			comb = std::make_unique<DesignCombGraph>(graph);
-		std::unique_ptr<DesignSeq> seq;
-		std::unique_ptr<DesignCdc> cdc;
-		if (enabled.count("cdc")) {
-			seq = std::make_unique<DesignSeq>(graph, *comb, sync_modules);
-			cdc = std::make_unique<DesignCdc>(graph, *seq);
-			log("Clock domains of the design (%d instance%s):\n", int(cdc->instances().size()), cdc->instances().size() == 1 ? "" : "s");
-			for (DomainId d = 0; d < cdc->num_domains(); d++)
-				log("  %-30s %d register bit%s\n", cdc->domain_name(d), int(cdc->domain_register_bits(d)),
-				    cdc->domain_register_bits(d) == 1 ? "" : "s");
-			if (cdc->num_domains() == 0)
-				log("  none: the design has no register with an identified clock.\n");
-			if (cdc->unknown_clock_bits() > 0)
-				log("  %d register bits have a clock that could not be identified and are left out of 'cdc'.\n",
-				    int(cdc->unknown_clock_bits()));
-		}
-		CheckContext context{graph, liveness, comb.get(), cdc.get(), enabled, options};
 		Reporter reporter;
 		reporter.set_waivers(waivers);
 
+		// ---- Phase 1: the design-level graph --------------------------
+		// Connectivity of every module, what is observable from the top of
+		// the design, and the combinational dependencies, where a child
+		// instance stands as its own input-to-output dependencies.
+		log("\nPhase 1: building the design graph.\n");
+		DesignGraph graph(design, design->selected_unboxed_modules());
+		DesignLiveness liveness(graph);
+		DesignCombGraph comb(graph);
+		size_t wire_bits = 0, nodes = 0, comb_arcs = 0, unknown_pins = 0, tops = 0;
+		for (auto &module_graph : graph.modules()) {
+			wire_bits += module_graph->num_bits();
+			nodes += module_graph->nodes().size();
+			unknown_pins += module_graph->num_unknown_direction_pins();
+			tops += graph.instances_of(module_graph->module()).empty();
+			if (const CombGraph *cg = comb.of(module_graph.get()))
+				comb_arcs += cg->num_arcs();
+		}
+		log("  %d module%s (%d top), %d wire bits, %d cells, processes and ports, %d combinational arcs.\n",
+		    int(graph.modules().size()), graph.modules().size() == 1 ? "" : "s", int(tops), int(wire_bits), int(nodes), int(comb_arcs));
+		if (unknown_pins > 0)
+			log("  %d cell port bits have no known direction and are treated as both driver and user.\n", int(unknown_pins));
+
+		// ---- Phase 2: combinational loops -----------------------------
+		// Found first, and annotated on the graph: the tracing that follows
+		// walks the same graph and must know which nodes sit on a loop.
+		log("\nPhase 2: combinational loop analysis.\n");
+		DesignLoops loops(graph, comb);
+		CheckContext context{graph, liveness, &comb, &loops, nullptr, enabled, options};
+		for (auto &module_graph : graph.modules())
+			for (auto &check : checks)
+				if (check->phase() == 2)
+					check->run(context, *module_graph, reporter);
+		log("  %d combinational loop%s in %d module%s%s.\n", int(loops.num_loops()), loops.num_loops() == 1 ? "" : "s",
+		    int(loops.num_modules_with_loops()), loops.num_modules_with_loops() == 1 ? "" : "s",
+		    loops.num_loops() ? "; the nodes on them are marked on the graph" : "");
+
+		// ---- Phase 3: clock and reset tracing --------------------------
+		// The design is elaborated, and every clock and asynchronous reset
+		// is traced to the root it comes from.
+		log("\nPhase 3: clock and reset tracing.\n");
+		DesignSeq seq(graph, comb, sync_modules);
+		DesignCdc cdc(graph, seq);
+		log("  %d instance%s, %d flip-flop bits, %d clock domain%s.\n", int(cdc.instances().size()),
+		    cdc.instances().size() == 1 ? "" : "s", int(cdc.register_bits()), int(cdc.num_domains()), cdc.num_domains() == 1 ? "" : "s");
+		for (DomainId d = 0; d < cdc.num_domains(); d++) {
+			const DesignCdc::DomainInfo &info = cdc.domain(d);
+			std::string detail = stringf("%d on the clock itself", int(info.bits - info.divided_bits - info.gated_bits));
+			if (info.gated_bits)
+				detail += stringf(", %d on a gated clock", int(info.gated_bits));
+			if (info.divided_bits)
+				detail += stringf(", %d on a divided clock", int(info.divided_bits));
+			if (info.memories)
+				detail += stringf("; %d memory write port%s", int(info.memories), info.memories == 1 ? "" : "s");
+			log("    clock %-24s %6d flip-flop bits (%s)\n", cdc.domain_name(d), int(info.bits), detail);
+			for (auto &divider : info.dividers)
+				log("        divided clock from register %s\n", divider);
+			if (info.loop_bits)
+				log("        %d of them have a clock that goes through a combinational loop\n", int(info.loop_bits));
+		}
+		if (cdc.unknown_clock_bits() > 0)
+			log("    %d flip-flop bits have a clock that could not be identified; 'cdc' and 'rdc' leave them out.\n",
+			    int(cdc.unknown_clock_bits()));
+		log("  %d asynchronous reset domain%s.\n", int(cdc.num_domains(true)), cdc.num_domains(true) == 1 ? "" : "s");
+		for (DomainId d = 0; d < cdc.num_domains(true); d++)
+			log("    reset %-24s %6d flip-flop bits\n", cdc.domain_name(d, true), int(cdc.domain(d, true).bits));
+		if (cdc.no_async_reset_bits() > 0)
+			log("    %-30s %6d flip-flop bits\n", "no asynchronous reset", int(cdc.no_async_reset_bits()));
+
+		// ---- Phase 4: the checks ---------------------------------------
+		log("\nPhase 4: checks.\n");
+		cdc.find_crossings(enabled.count("cdc"), enabled.count("rdc"), options.report_all);
+		context.cdc = &cdc;
 		for (auto &module_graph : graph.modules()) {
 			log("Checking module %s (%d wire bits, %d graph nodes)...\n", module_graph->module()->name.unescape(),
 			    int(module_graph->num_bits()), int(module_graph->nodes().size()));
-			if (module_graph->num_unknown_direction_pins() > 0)
-				log("  %d cell port bits have no known direction and are treated as both driver and user.\n",
-				    int(module_graph->num_unknown_direction_pins()));
 			for (auto &check : checks)
-				check->run(context, *module_graph, reporter);
+				if (check->phase() == 4)
+					check->run(context, *module_graph, reporter);
 		}
+		log("\n");
 
 		for (auto &id : enabled) {
 			std::string waived = reporter.waived(id) ? stringf(" (%d more waived)", reporter.waived(id)) : std::string();

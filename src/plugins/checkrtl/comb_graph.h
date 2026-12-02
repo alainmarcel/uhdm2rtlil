@@ -79,6 +79,15 @@ public:
 	{
 		return Range<Arc>{in_arcs_.data() + in_start_[node], in_arcs_.data() + in_start_[node + 1]};
 	}
+	// The loop a node is on, as annotated by the loop analysis (loops.h):
+	// 0 when it is on none, or when that analysis has not run.
+	uint32_t loop_of(CombNode node) const { return loop_id_.empty() ? 0 : loop_id_[node]; }
+	void set_loop(CombNode node, uint32_t id)
+	{
+		if (loop_id_.empty())
+			loop_id_.assign(num_nodes(), 0);
+		loop_id_[node] = id;
+	}
 	// The cell or process a helper node stands for.
 	std::string describe_helper(CombNode node) const;
 
@@ -96,6 +105,7 @@ private:
 	std::vector<Arc> arcs_;
 	std::vector<uint32_t> in_start_;
 	std::vector<Arc> in_arcs_;
+	std::vector<uint32_t> loop_id_; // the one annotation added after construction
 	struct Helper {
 		RTLIL::Cell *cell;
 		RTLIL::Process *process;
@@ -113,6 +123,8 @@ public:
 	// nullptr while the module's graph is not built yet, or for a module
 	// outside the design graph.
 	const CombGraph *of(const ModuleGraph *graph) const;
+	// For the loop analysis, which annotates the graphs.
+	CombGraph *mutable_of(const ModuleGraph *graph);
 
 private:
 	std::unordered_map<const ModuleGraph *, std::unique_ptr<CombGraph>> graphs_;

@@ -202,6 +202,7 @@ std::vector<std::unique_ptr<Check>> all_checks()
 	checks.push_back(make_comb_loop_check());
 	checks.push_back(make_multi_driver_check());
 	checks.push_back(make_cdc_check());
+	checks.push_back(make_rdc_check());
 	return checks;
 }
 

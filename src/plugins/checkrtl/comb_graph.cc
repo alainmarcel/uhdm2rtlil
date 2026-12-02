@@ -556,5 +556,11 @@ const CombGraph *DesignCombGraph::of(const ModuleGraph *graph) const
 	return it == graphs_.end() ? nullptr : it->second.get();
 }
 
+CombGraph *DesignCombGraph::mutable_of(const ModuleGraph *graph)
+{
+	auto it = graphs_.find(graph);
+	return it == graphs_.end() ? nullptr : it->second.get();
+}
+
 } // namespace checkrtl
 YOSYS_NAMESPACE_END

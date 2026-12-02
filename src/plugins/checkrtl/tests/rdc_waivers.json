@@ -1,0 +1,6 @@
+{"waivers": [
+  {"rule": "rdc", "module": "rdc", "signal": "b4",
+   "reason": "soft reset is only issued while the block is idle"},
+  {"rule": "rdc", "module": "r_rx", "kind": "single_flop",
+   "reason": "the two resets are sequenced by the reset controller"}
+]}
