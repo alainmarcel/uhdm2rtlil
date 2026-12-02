@@ -94,6 +94,7 @@ std::vector<std::unique_ptr<Check>> all_checks()
 	std::vector<std::unique_ptr<Check>> checks;
 	checks.push_back(make_connectivity_check());
 	checks.push_back(make_comb_loop_check());
+	checks.push_back(make_multi_driver_check());
 	return checks;
 }
 

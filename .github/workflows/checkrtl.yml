@@ -11,7 +11,7 @@
 #
 # The sweep does NOT fail because a test design has findings: many of them are
 # written to have undriven or unused signals.  It fails when checkrtl crashes
-# or times out on a design, or when its loops and yosys's differ on a test
+# or times out on a design, or when its loops or multiple drivers and yosys's differ on a test
 # that test/checkrtl_sweep_expected.txt does not list.  The findings themselves
 # are published in the run summary and as an artifact.
 name: checkrtl

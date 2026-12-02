@@ -185,6 +185,8 @@ def cross_check(finding, text):
                                       + word + r"\s*=|\bgenvar\b[^;]*" + word, text) is not None
     if finding["rule"] == "combloop":
         verdict = "see yosys_loops"  # judged per test, against yosys `check`
+    elif finding["rule"] == "multidriven":
+        verdict = "see yosys_multi"
     elif finding["rule"] == "initonly":
         verdict = "confirmed" if assigned or re.search(r"\binitial\b", text) else "suspect"
     elif finding["rule"] == "undriven":
@@ -225,7 +227,7 @@ def run_test(test, out, timeout):
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
     res = {"test": test, "status": "ok", "modules": 0, "wire_bits": 0, "nodes": 0, "unknown_bits": 0,
-           "surelog_s": 0.0, "yosys_s": 0.0, "findings": [], "check_undriven": 0, "yosys_loops": 0, "detail": ""}
+           "surelog_s": 0.0, "yosys_s": 0.0, "findings": [], "check_undriven": 0, "yosys_loops": 0, "yosys_multi": 0, "detail": ""}
 
     srcs, top, flags, lang, formal = project(test_dir)
     if not srcs:
@@ -305,6 +307,9 @@ def run_test(test, out, timeout):
     res["yosys_loops"] = log_text.count("found logic loop in module")
     cut = log_text.find("Executing FLATTEN pass")
     log_text = log_text[:cut] if cut >= 0 else log_text
+    # yosys words a collision with a constant differently.
+    res["yosys_multi"] = (log_text.count("multiple conflicting drivers for") +
+                          log_text.count("Drivers conflicting with a constant"))
     check_wires = set(_CHECK_UNDRIVEN.findall(log_text))
     res["check_undriven"] = len(check_wires)
     # yosys prints an escaped name for `check`; ours are unescaped.
@@ -344,7 +349,7 @@ def report(out):
     p(f"Checked: {len(ok)} tests, {sum(int(r['modules']) for r in ok)} modules, "
       f"{sum(int(r['wire_bits']) for r in ok)} wire bits, {sum(int(r['nodes']) for r in ok)} graph nodes")
     p(f"Cell port bits with no known direction: {sum(int(r['unknown_bits']) for r in ok)}")
-    clean = sum(1 for r in ok if int(r["undriven"]) + int(r["initonly"]) + int(r["unused"]) + int(r["combloop"]) == 0)
+    clean = sum(1 for r in ok if int(r["undriven"]) + int(r["initonly"]) + int(r["unused"]) + int(r["combloop"]) + int(r["multidriven"]) == 0)
     p(f"Tests with no finding: {clean}")
     p("")
 
@@ -373,6 +378,16 @@ def report(out):
             p(f"  {name}: " + " ".join(sorted(tests)[:30]))
     p("")
 
+    ours = {r["test"] for r in ok if int(r["multidriven"]) > 0}
+    theirs = {r["test"] for r in ok if int(r["yosys_multi"]) > 0}
+    p(f"multidriven: {sum(int(r['multidriven']) for r in ok)} findings in {len(ours)} tests; "
+      f"yosys `check` reports multiple drivers in {len(theirs)} tests")
+    p(f"  both: {len(ours & theirs)}, checkrtl only: {len(ours - theirs)}, yosys only: {len(theirs - ours)}")
+    for name, tests in (("checkrtl only", ours - theirs), ("yosys only", theirs - ours)):
+        if tests:
+            p(f"  {name}: " + " ".join(sorted(tests)[:40]))
+    p("")
+
     only = sum(int(r["check_only"]) for r in ok)
     p(f"Wires yosys `check` calls undriven that checkrtl does not: {only}")
     p("")
@@ -393,14 +408,14 @@ BROKEN = ("checkrtl_fail", "harness_error", "yosys_timeout", "surelog_timeout")
 
 
 def read_expected():
-    """test -> 'checkrtl-only' | 'yosys-only', from checkrtl_sweep_expected.txt."""
+    """(rule, test) -> 'checkrtl-only' | 'yosys-only', from checkrtl_sweep_expected.txt."""
     expected = {}
     path = os.path.join(HERE, "checkrtl_sweep_expected.txt")
     if os.path.exists(path):
         for line in open(path):
             fields = line.split("#")[0].split()
-            if len(fields) >= 2:
-                expected[fields[0]] = fields[1]
+            if len(fields) >= 3:
+                expected[(fields[0], fields[1])] = fields[2]
     return expected
 
 
@@ -416,15 +431,17 @@ def strict_check(out):
     for r in rows:
         if r["status"] not in ("ok", "check_fail"):
             continue
-        ours, theirs = int(r["combloop"]) > 0, int(r["yosys_loops"]) > 0
-        if ours != theirs:
-            seen[r["test"]] = "checkrtl-only" if ours else "yosys-only"
-    for test, kind in sorted(seen.items()):
-        if expected.get(test) != kind:
-            problems.append(f"{test}: loops reported by {kind.split('-')[0]} only (not in checkrtl_sweep_expected.txt)")
-    for test, kind in sorted(expected.items()):
-        if test not in seen and any(r["test"] == test for r in rows):
-            problems.append(f"{test}: listed as {kind} in checkrtl_sweep_expected.txt, but the two now agree: remove the line")
+        for rule, theirs_col in (("combloop", "yosys_loops"), ("multidriven", "yosys_multi")):
+            ours, theirs = int(r[rule]) > 0, int(r[theirs_col]) > 0
+            if ours != theirs:
+                seen[(rule, r["test"])] = "checkrtl-only" if ours else "yosys-only"
+    for (rule, test), kind in sorted(seen.items()):
+        if expected.get((rule, test)) != kind:
+            problems.append(f"{test}: {rule} reported by {kind.split('-')[0]} only (not in checkrtl_sweep_expected.txt)")
+    tests = {r["test"] for r in rows}
+    for (rule, test), kind in sorted(expected.items()):
+        if (rule, test) not in seen and test in tests:
+            problems.append(f"{test}: {rule} listed as {kind} in checkrtl_sweep_expected.txt, but the two now agree: remove the line")
     print()
     if problems:
         print(f"STRICT: {len(problems)} problem(s)")
@@ -444,8 +461,9 @@ def main():
     ap.add_argument("--no-sv-tests", action="store_true", help="skip test/sv_tests/")
     ap.add_argument("--report-only", action="store_true", help="print the report of an earlier run")
     ap.add_argument("--strict", action="store_true",
-                    help="exit 1 when checkrtl crashes or times out on a test, or when its loops and "
-                         "yosys's differ on a test not listed in checkrtl_sweep_expected.txt")
+                    help="exit 1 when checkrtl crashes or times out on a test, or when its loops or "
+                         "multiple drivers and yosys's differ on a test not listed in "
+                         "checkrtl_sweep_expected.txt")
     args = ap.parse_args()
     out = os.path.abspath(args.out)
 
@@ -471,19 +489,19 @@ def main():
             except Exception as exc:  # a broken test must not stop the sweep
                 results.append({"test": futures[fut], "status": "harness_error", "detail": repr(exc)[:200],
                                 "modules": 0, "wire_bits": 0, "nodes": 0, "unknown_bits": 0, "surelog_s": 0.0,
-                                "yosys_s": 0.0, "findings": [], "check_undriven": 0, "yosys_loops": 0})
+                                "yosys_s": 0.0, "findings": [], "check_undriven": 0, "yosys_loops": 0, "yosys_multi": 0})
             if n % 100 == 0 or n == len(tests):
                 print(f"  {n}/{len(tests)} done, {time.time() - t0:.0f}s", flush=True)
 
     results.sort(key=lambda r: r["test"])
     cols = ["test", "status", "modules", "wire_bits", "nodes", "unknown_bits", "undriven", "initonly", "unused",
-            "combloop", "yosys_loops", "suspect", "check_undriven", "check_only", "surelog_s", "yosys_s", "detail"]
+            "combloop", "yosys_loops", "multidriven", "yosys_multi", "suspect", "check_undriven", "check_only", "surelog_s", "yosys_s", "detail"]
     with open(os.path.join(out, "results.tsv"), "w") as tsv, open(os.path.join(out, "findings.jsonl"), "w") as jl:
         tsv.write("\t".join(cols) + "\n")
         for r in results:
             fs = r["findings"]
             row = dict(r)
-            for rule in ("undriven", "initonly", "unused", "combloop"):
+            for rule in ("undriven", "initonly", "unused", "combloop", "multidriven"):
                 row[rule] = sum(1 for f in fs if f["rule"] == rule)
             row["suspect"] = sum(1 for f in fs if f["verdict"] == "suspect")
             row["check_only"] = len(r.get("check_only", []))

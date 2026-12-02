@@ -1,0 +1,11 @@
+# 7 signals with two drivers; 7 that have one driver, tri-state drivers, or
+# the same constant twice
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top multi
+checkrtl -rule multidriven -expect multidriven 7
+design -reset
+# and through read_verilog
+read_verilog -sv multi.sv
+hierarchy -check -top multi
+checkrtl -rule multidriven -expect multidriven 7

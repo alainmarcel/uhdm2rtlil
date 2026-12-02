@@ -1,0 +1,3 @@
+read_rtlil multi_net.il
+# flat[7:4] (written under two names) and tied (two bits of one cell)
+checkrtl -rule multidriven -expect multidriven 2

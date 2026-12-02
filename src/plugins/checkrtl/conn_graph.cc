@@ -323,13 +323,22 @@ RTLIL::SigBit ModuleGraph::sigbit(BitId id) const
 	return RTLIL::SigBit(wire, int(id - wire_base_.at(wire)));
 }
 
+// `name` for a 1-bit wire, `name [i]` (HDL index) otherwise.
+static std::string wire_bit_str(const RTLIL::Wire *wire, int offset)
+{
+	std::string name = wire->name.unescape();
+	if (wire->width == 1 && wire->start_offset == 0)
+		return name;
+	return stringf("%s [%d]", name, wire->upto ? wire->start_offset + wire->width - 1 - offset : wire->start_offset + offset);
+}
+
 std::string ModuleGraph::describe(const Pin &pin) const
 {
 	const Node &n = nodes_[pin.node];
 	switch (n.kind) {
 	case NodeKind::ModulePort:
 		return stringf("%s port %s", pin.role == PinRole::PortInput ? "module input" : "module output",
-			       n.port->name.unescape());
+			       wire_bit_str(n.port, pin.offset));
 	case NodeKind::Cell:
 		return stringf("port %s[%d] of cell %s (%s)", module_->twines().unescaped_str(pin.port), pin.offset,
 			       n.cell->name.unescape(), n.cell->type.unescape());

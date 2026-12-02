@@ -97,6 +97,7 @@ std::vector<std::unique_ptr<Check>> all_checks();
 // --- factories, one per file in checks/ ------------------------------------
 std::unique_ptr<Check> make_connectivity_check(); // undriven, initonly, unused
 std::unique_ptr<Check> make_comb_loop_check();    // combloop
+std::unique_ptr<Check> make_multi_driver_check(); // multidriven
 
 } // namespace checkrtl
 YOSYS_NAMESPACE_END

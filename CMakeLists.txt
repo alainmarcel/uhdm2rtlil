@@ -260,7 +260,8 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/liveness.cc
     ${CHECKRTL_DIR}/comb_graph.cc
     ${CHECKRTL_DIR}/checks/connectivity.cc
-    ${CHECKRTL_DIR}/checks/comb_loop.cc)
+    ${CHECKRTL_DIR}/checks/comb_loop.cc
+    ${CHECKRTL_DIR}/checks/multi_driver.cc)
 set(CHECKRTL_HEADERS
     ${CHECKRTL_DIR}/check.h
     ${CHECKRTL_DIR}/conn_graph.h

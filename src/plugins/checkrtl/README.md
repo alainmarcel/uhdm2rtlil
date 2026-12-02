@@ -19,6 +19,7 @@ the graph built from it.
 | `initonly` | The same, but the signal has a power-up value: an `init` attribute or an `initial` block. |
 | `unused` | A signal that is driven but never read, or a declaration that is not connected at all. |
 | `combloop` | A combinational loop: a signal that depends on itself with no register in between. |
+| `multidriven` | A signal with more than one driver. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -56,6 +57,7 @@ The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
 | `check.h`, `check.cc` | The `Check` interface, the `Reporter`, the list of checks. |
 | `checks/connectivity.cc` | Rules `undriven`, `initonly` and `unused`. |
 | `checks/comb_loop.cc` | Rule `combloop`. |
+| `checks/multi_driver.cc` | Rule `multidriven`. |
 | `tests/` | One `<name>.sv` or `.il` design and one `<name>.ys` script per test; `run_tests.sh` runs them all. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
 
 Build and test from the repository root:
@@ -197,6 +199,46 @@ Three things to know when reading a finding:
   (input bits x arcs above 2e8), a child's dependencies are computed per input
   port instead, which can add arcs that are not there.
 
+## Multiple drivers
+
+The unit is the net, so a driver on `\arr[3]` and another on `\arr [15:12]`
+collide when the two names are aliases. A net is reported once, at the signal
+the drivers meet on: an output port, else a wire the designer wrote, else an
+input port.
+
+One driver is:
+
+- one output bit of a cell;
+- a process, however many of its assignments target the bit (a default plus
+  conditional overrides, or an asynchronous reset next to the clocked update,
+  is one always block driving one variable);
+- a `connect` of a constant, where the same constant twice is still one
+  (`wire a = 1'b1; assign a = 1'b1;`);
+- the outside world, for one bit of a module input.
+
+Not counted:
+
+- an `initial` block, which gives a power-up value;
+- tri-state drivers: `$tribuf`, `$_TBUF_`, a `$mux` with an all-`z` arm
+  (`en ? v : 'z` before the `tribuf` pass), a constant `z`;
+- a port of unknown direction or an inout port, of a cell or of the module.
+
+So the findings are two always blocks assigning one variable, two continuous
+assignments, two instance outputs tied together, a constant and a signal, or
+the module driving one of its own inputs.
+
+Yosys `check` reports the same nets, with two differences: it counts a
+tri-state bus written as `en ? v : 'z` as a conflict, and it has a separate
+message for a collision with a constant.
+
+Two things to know:
+
+- A loop variable shared by two always blocks (`integer k;` used in the `for`
+  of both) is two processes writing one variable, and is reported.
+- A variable with a declaration initializer that is also assigned in an
+  `initial` block is reported: read_uhdm emits the initializer as a constant
+  driver.
+
 ## Limits
 
 - **A variable used only inside its own procedural block** cannot be told from
@@ -210,7 +252,6 @@ Three things to know when reading a finding:
 - **Unpacked arrays** are one wire per element in RTLIL. Findings on whole
   elements are grouped into one finding per array.
 - The `unused_bits` attribute is not read.
-- Multiple drivers are not checked. The graph already has the data.
 
 ## Adding a check
 
@@ -242,5 +283,5 @@ finding, with the cross-check fields), `summary.txt`.
 `.github/workflows/checkrtl.yml` runs the unit tests and then the sweep with
 `--strict` on every push to main and on pull requests that touch the plugin.
 Findings in the test designs do not fail it. It fails when `checkrtl` crashes
-or times out on a design, or when its loops and Yosys's differ on a test that
-`test/checkrtl_sweep_expected.txt` does not list.
+or times out on a design, or when its loops or multiple drivers and Yosys's
+differ on a test that `test/checkrtl_sweep_expected.txt` does not list.
