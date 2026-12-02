@@ -149,6 +149,7 @@ set(UHDM_FRONTEND_SOURCES
     src/frontends/uhdm/interface.cpp
     src/frontends/uhdm/interpreter.cpp
     src/frontends/uhdm/tagged.cpp
+    src/frontends/uhdm/assoc_eval.cpp
 )
 
 # Build as a shared library (Yosys plugin)

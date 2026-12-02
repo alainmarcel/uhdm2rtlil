@@ -1,0 +1,5 @@
+# Four $display calls, each a $print whose arguments are constants (no
+# argument bit is driven by a wire).
+read_uhdm slpp_all/surelog.uhdm
+select -assert-count 4 t:$print
+select -assert-none t:$print %ci1:+$print[ARGS] w:* %i

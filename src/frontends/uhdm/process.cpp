@@ -6453,6 +6453,13 @@ void UhdmImporter::import_initial(const process_stmt* uhdm_process, RTLIL::Proce
         }
     }
 
+    // A testbench block over associative arrays: evaluated at read time
+    // (assoc_eval.cpp); falls through when it uses anything not modelled.
+    if (import_initial_assoc_eval(uhdm_process)) {
+        in_initial_block = false;
+        return;
+    }
+
     interp_steps_ = 0;
     unroll_steps_ = 0;
     interp_budget_exceeded_ = false;
@@ -10236,7 +10243,7 @@ RTLIL::SigSpec UhdmImporter::map_to_temp_wire(RTLIL::SigSpec sig) {
 // Decode the escape sequences of a SystemVerilog string literal (LRM
 // 5.9.1).  Surelog hands the literal over with them still spelled out
 // (`STRING:a=%0d\tb`), and a $display format printed `\t` verbatim.
-static std::string decode_sv_string_escapes(std::string_view in)
+std::string decode_sv_string_escapes(std::string_view in)
 {
     std::string out;
     for (size_t i = 0; i < in.size(); i++) {
