@@ -186,8 +186,12 @@ jobs:
           # roots -- clock gating / muxing, SRAM, power management, and the
           # deprecated pulp_clock_* / pad / memory cells.  src/fpga is excluded
           # (duplicate module names + an undefined Xilinx BUFGMUX).  53 rows.
+          # 7 GB miter cap: generic_memory / tc_sram / tc_sram_impl SAT runs
+          # stay resident near the 12 GB default, and two at once got the
+          # 16 GB runner killed on 12-02 (exit 143, no shard report).
           - family: tech_cells_generic
             timeout: 330
+            mem_limit_kb: "7000000"
           # lowRISC/sonata-system @ 21e84afb: the CHERIoT-Ibex SoC -- the
           # system and its pinmux, the TL-UL crossbars and the peripheral set,
           # over vendored Ibex and the lowRISC prim / tlul libraries.  The
