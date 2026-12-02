@@ -27,6 +27,84 @@ USING_YOSYS_NAMESPACE
 
 using namespace UHDM;
 
+// A `program` block (IEEE 1800 clause 24) is a design unit like a module: it
+// holds variables, nets, ports, tasks and initial / final blocks.  Surelog
+// lists one that nothing instantiates under AllPrograms only -- never under
+// AllModules / TopModules -- so the importer, which walks modules, read a
+// file whose only unit is a program as an EMPTY design and `hierarchy
+// -auto-top` then failed with "Design has no top module" (40 Icarus ivtest
+// rows in chipsalliance/sv-tests: program_hello, sv_class*, sv_port_default*,
+// sv_package2/3, sv_for_variable, br_gh4).
+//
+// Wrap each such program in a module_inst that SHARES its members (the
+// vectors are the program's own, nothing is copied) and list it as a top.
+// A program that a module instantiates is left alone: its instance belongs to
+// that module's hierarchy, which the importer does not model for programs.
+static void promote_programs_to_modules(UHDM::design* d) {
+    if (!d || !d->AllPrograms() || d->AllPrograms()->empty()) return;
+    std::set<std::string> instantiated;
+    std::function<void(const UHDM::module_inst*)> walk = [&](const UHDM::module_inst* m) {
+        if (!m) return;
+        if (m->Programs())
+            for (auto p : *m->Programs()) instantiated.insert(std::string(p->VpiDefName()));
+        if (m->Program_arrays())
+            for (auto p : *m->Program_arrays()) instantiated.insert(std::string(p->VpiDefName()));
+        if (m->Modules())
+            for (auto c : *m->Modules()) walk(c);
+    };
+    if (d->AllModules()) for (auto m : *d->AllModules()) walk(m);
+    if (d->TopModules()) for (auto m : *d->TopModules()) walk(m);
+    UHDM::Serializer* s = d->GetSerializer();
+    if (!s) return;
+    std::set<std::string> done;
+    for (UHDM::program* p : *d->AllPrograms()) {
+        const std::string def(p->VpiDefName());
+        if (instantiated.count(def) || !done.insert(def).second) continue;
+        UHDM::module_inst* m = s->MakeModule_inst();
+        m->VpiName(p->VpiName());
+        m->VpiDefName(p->VpiDefName());
+        m->VpiFullName(p->VpiFullName());
+        m->VpiFile(p->VpiFile());
+        m->VpiLineNo(p->VpiLineNo());
+        m->VpiColumnNo(p->VpiColumnNo());
+        m->VpiEndLineNo(p->VpiEndLineNo());
+        m->VpiEndColumnNo(p->VpiEndColumnNo());
+        m->VpiParent(d);
+        m->VpiTop(true);
+        // scope
+        m->Variables(p->Variables());
+        m->Parameters(p->Parameters());
+        m->Param_assigns(p->Param_assigns());
+        m->Typespecs(p->Typespecs());
+        m->Named_events(p->Named_events());
+        m->Let_decls(p->Let_decls());
+        m->Property_decls(p->Property_decls());
+        m->Sequence_decls(p->Sequence_decls());
+        m->Concurrent_assertions(p->Concurrent_assertions());
+        m->Scopes(p->Scopes());
+        m->Instance_items(p->Instance_items());
+        m->Attributes(p->Attributes());
+        // instance
+        m->Task_funcs(p->Task_funcs());
+        m->Nets(p->Nets());
+        m->Array_nets(p->Array_nets());
+        m->Class_defns(p->Class_defns());
+        m->Assertions(p->Assertions());
+        // program / module
+        m->Ports(p->Ports());
+        m->Process(p->Process());
+        m->Cont_assigns(p->Cont_assigns());
+        m->Interfaces(p->Interfaces());
+        m->Interface_arrays(p->Interface_arrays());
+        m->Clocking_blocks(p->Clocking_blocks());
+        m->Gen_scope_arrays(p->Gen_scope_arrays());
+        if (!d->AllModules()) d->AllModules(s->MakeModule_instVec());
+        d->AllModules()->push_back(m);
+        if (!d->TopModules()) d->TopModules(s->MakeModule_instVec());
+        d->TopModules()->push_back(m);
+    }
+}
+
 // Main UHDM frontend pass
 struct ReadUHDMPass : public Frontend {
     ReadUHDMPass() : Frontend("=read_uhdm", "read UHDM design") {}
@@ -130,6 +208,7 @@ struct ReadUHDMPass : public Frontend {
         // read_verilog and read_slang accept it; refusing it failed 82 of
         // chipsalliance/sv-tests' 707 synthesis tests for no reason (every
         // chapter-18 randomization test is a class and a program block).
+        promote_programs_to_modules(uhdm_design);
         if (!uhdm_design->AllModules() || uhdm_design->AllModules()->empty()) {
             // A design with no modules is LEGAL and imports to nothing.  Both
             // other frontends accept it, and refusing it failed 46 of
@@ -310,6 +389,7 @@ struct ReadSVPass : public Pass {
         vpiHandle vpi_design = SURELOG::get_uhdm_design(compiler);
         UHDM::design* uhdm_design =
             vpi_design ? UhdmDesignFromVpiHandle(vpi_design) : nullptr;
+        promote_programs_to_modules(uhdm_design);
 
         if (!uhdm_design || !uhdm_design->AllModules()) {
             SURELOG::shutdown_compiler(compiler);

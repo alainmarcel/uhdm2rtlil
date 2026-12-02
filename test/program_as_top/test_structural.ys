@@ -1,0 +1,8 @@
+# The program is imported as the top module with its ports and logic.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -auto-top
+select -assert-mod-count 1 A:top
+select -assert-count 1 w:a
+select -assert-count 1 w:base
+proc; opt_clean
+sat -verify -set a 8'h12 -set b 8'h34 -prove y 8'h46 -prove k 7
