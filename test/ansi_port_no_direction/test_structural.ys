@@ -1,0 +1,7 @@
+# `integer y` inherits `output` and keeps its own 32-bit type: a value that
+# needs 17 bits reaches the top.
+read_uhdm slpp_all/surelog.uhdm
+select -assert-count 1 mh19/w:y o:* %i
+hierarchy -check -top dut
+proc; flatten; opt_clean
+sat -verify -prove ox 6'b111101 -prove oy 32'h12345
