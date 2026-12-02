@@ -142,6 +142,7 @@ std::unique_ptr<Check> make_multi_driver_check(); // multidriven
 std::unique_ptr<Check> make_latch_check();        // latch
 std::unique_ptr<Check> make_xsource_check();      // xsource
 std::unique_ptr<Check> make_stuck_check();        // stuck
+std::unique_ptr<Check> make_portwidth_check();    // portwidth
 
 // The rules that work on the elaborated design (checks/design_rules.cc).
 std::vector<std::unique_ptr<Check>> make_design_rule_checks();

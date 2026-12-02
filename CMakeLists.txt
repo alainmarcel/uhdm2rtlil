@@ -270,7 +270,8 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checks/clock_rules.cc
     ${CHECKRTL_DIR}/checks/reconv.cc
     ${CHECKRTL_DIR}/checks/xsource.cc
-    ${CHECKRTL_DIR}/checks/stuck.cc)
+    ${CHECKRTL_DIR}/checks/stuck.cc
+    ${CHECKRTL_DIR}/checks/portwidth.cc)
 set(CHECKRTL_HEADERS
     ${CHECKRTL_DIR}/check.h
     ${CHECKRTL_DIR}/conn_graph.h

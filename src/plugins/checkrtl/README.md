@@ -31,6 +31,7 @@ the graph built from it.
 | `cdcbus` | Bits of a bus synchronized one by one and then looked at together. |
 | `xsource` | An `x` assigned to a signal that can reach an output or a register. |
 | `stuck` | A register that only ever gets one constant, or its own value. |
+| `portwidth` | A signal connected to a wider port. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -529,6 +530,22 @@ it takes (an `int` holding a small enum) are reported. It is local to the
 process or flip-flop cell: a register fed by a signal that is constant for
 another reason is not found. Only registers that can reach something
 observable are reported; `-all` lifts that.
+
+## Port widths
+
+`hierarchy` repairs a width mismatch on a port, with a warning, and the UHDM
+frontend repairs some itself; by the time `checkrtl` runs, every connection
+has the width of its port. `portwidth` recognises the shape of the repair
+(`checks/portwidth.cc`):
+
+| Kind | Meaning |
+|---|---|
+| `output` | The upper bits of an output port go to a nameless wire that nothing reads, and the lower bits are exactly one whole wire: the port is wider than the signal, and its upper bits are lost. |
+| `input` | The upper bits of an input port are constant zeros (or copies of the sign bit of a signed signal), and the lower bits are exactly one whole wire. An explicit `{4'b0, n}` has the same shape and is reported too. |
+
+A signal wider than its port is cut to its lower bits, which looks like an
+ordinary part select and is not recognised; the bits cut off show up as
+`unused` or `undriven` when nothing else uses or drives them.
 
 ## Waivers
 

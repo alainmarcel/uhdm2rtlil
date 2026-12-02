@@ -1,0 +1,10 @@
+# 2 findings: a 4-bit signal on an 8-bit input and on an 8-bit output.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top portwidth
+checkrtl -rule portwidth -expect portwidth 2
+design -reset
+# and through read_verilog
+read_verilog -sv portwidth.sv
+hierarchy -check -top portwidth
+checkrtl -rule portwidth -expect portwidth 2
