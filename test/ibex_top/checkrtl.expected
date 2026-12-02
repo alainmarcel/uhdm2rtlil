@@ -13,82 +13,82 @@ Violations: 47
 
   depth: a combinational path with more levels of logic than -max-depth
     1. ibex_compressed_decoder#(RV32ZC=3,ResetAll=0,ADDR_W=32,BUS_SIZE=32,+53 more).cm_state_q [0]  [path]  ibex_compressed_decoder.sv:195.27-195.37
-        the longest combinational path into this register is 73 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 72 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on id_in_ready_i after
-        70 levels and goes through cm_state_d [0]; 2 more registers of this instance end a path from
-        the same start: cm_rlist_q (71), cm_sp_offset_q (71) (in instance
+        69 levels and goes through cm_state_d [0]; 2 more registers of this instance end a path from
+        the same start: cm_rlist_q (70), cm_sp_offset_q (70) (in instance
         u_ibex_core.if_stage_i.compressed_decoder_i)
     2. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).ctrl_fsm_cs [0]  [path]  ibex_controller.sv:117.14-117.25
-        the longest combinational path into this register is 70 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 69 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on csr_pipe_flush_i
-        after 56 levels and goes through halt_if, id_in_ready_o, ctrl_fsm_ns [0] (in instance
+        after 55 levels and goes through halt_if, id_in_ready_o, ctrl_fsm_ns [0] (in instance
         u_ibex_core.id_stage_i.controller_i)
     3. ibex_counter#(CounterWidth=64,ProvideValUpd=0).counter_q [0]  [path]  ibex_counter.sv:62.28-62.37
-        the longest combinational path into this register is 60 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 59 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on counter_we_i after
-        57 levels and goes through counter_d [0] (in instance
+        56 levels and goes through counter_d [0] (in instance
         u_ibex_core.cs_registers_i.mcycle_counter_i)
     4. ibex_counter#(CounterWidth=64,ProvideValUpd=1).counter_q [0]  [path]  ibex_counter.sv:62.28-62.37
-        the longest combinational path into this register is 60 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 59 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on counter_we_i after
-        57 levels and goes through counter_d [0] (in instance
+        56 levels and goes through counter_d [0] (in instance
         u_ibex_core.cs_registers_i.minstret_counter_i)
     5. ibex_cs_registers#(DbgTriggerEn=0,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+70 more).mcountinhibit_q [0]  [path]  ibex_cs_registers.sv:261.64-261.79
-        the longest combinational path into this register is 59 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on csr_op_en_i after
-        53 levels and goes through csr_we_int, mcountinhibit_we, mcountinhibit_d [0] (in instance
+        52 levels and goes through csr_we_int, mcountinhibit_we, mcountinhibit_d [0] (in instance
         u_ibex_core.cs_registers_i)
     6. ibex_csr#(Width=3,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
-        the longest combinational path into this register is 59 levels deep (limit 40); it starts at
-        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_data_i [0] after
-        59 levels (in instance u_ibex_core.cs_registers_i.u_mcounteren_csr)
-    7. ibex_csr#(Width=6,ShadowCopy=0,ResetValue=16).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
         the longest combinational path into this register is 58 levels deep (limit 40); it starts at
-        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 57
+        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_data_i [0] after
+        58 levels (in instance u_ibex_core.cs_registers_i.u_mcounteren_csr)
+    7. ibex_csr#(Width=6,ShadowCopy=0,ResetValue=16).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 56
         levels (in instance u_ibex_core.cs_registers_i.u_mstatus_csr)
     8. ibex_csr#(Width=7,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
-        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
-        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 57
+        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 56
         levels (in instance u_ibex_core.cs_registers_i.u_mcause_csr)
     9. ibex_csr#(Width=8,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
-        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
-        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 57
+        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 56
         levels (in instance u_ibex_core.cs_registers_i.u_cpuctrlsts_part_csr)
    10. ibex_csr#(Width=18,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
-        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
-        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 57
+        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 56
         levels (in instance u_ibex_core.cs_registers_i.u_mie_csr)
    11. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
-        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
-        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 57
+        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 56
         levels (in 6 instances, the first is u_ibex_core.cs_registers_i.u_dscratch1_csr)
    12. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
-        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
-        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 57
+        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 56
         levels (in instance u_ibex_core.cs_registers_i.u_mtvec_csr)
    13. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1073741827).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
-        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
-        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 57
+        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+        u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wr_en_i after 56
         levels (in instance u_ibex_core.cs_registers_i.u_dcsr_csr)
    14. ibex_fetch_fifo#(NUM_REQS=2,ResetAll=0).err_q [1]  [path]  ibex_fetch_fifo.sv:45.40-45.45
-        the longest combinational path into this register is 83 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 82 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on out_ready_i after
-        77 levels and goes through pop_fifo, entry_en [1]; 3 more registers of this instance end a
-        path from the same start: rdata_q (83), valid_q (81), instr_addr_q (80) (in instance
+        76 levels and goes through pop_fifo, entry_en [1]; 3 more registers of this instance end a
+        path from the same start: rdata_q (82), valid_q (80), instr_addr_q (79) (in instance
         u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i)
    15. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).branch_jump_set_done_q  [path]  ibex_id_stage.sv:213.16-213.38
-        the longest combinational path into this register is 66 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 65 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on branch_decision_i
-        after 44 levels and goes through csr_pipe_flush, instr_valid_clear_o,
+        after 43 levels and goes through csr_pipe_flush, instr_valid_clear_o,
         branch_jump_set_done_d; 4 more registers of this instance end a path from the same start:
-        id_fsm_q (47), g_branch_set_flop.branch_set_raw_q (45), imd_val_q[0] (45), imd_val_q[1] (43)
+        id_fsm_q (46), imd_val_q[0] (45), g_branch_set_flop.branch_set_raw_q (44), imd_val_q[1] (43)
         (in instance u_ibex_core.id_stage_i)
    16. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_gets_expanded_id_o [0]  [path]  ibex_if_stage.sv:75.39-75.63
-        the longest combinational path into this register is 73 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 72 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on id_in_ready_i after
-        69 levels and goes through instr_gets_expanded [0]; 11 more registers of this instance end a
-        path from the same start: illegal_c_insn_id_o (72), instr_expanded_id_o (72),
-        instr_fetch_err_o (72), instr_fetch_err_plus2_o (72), +7 more (in instance
+        68 levels and goes through instr_gets_expanded [0]; 11 more registers of this instance end a
+        path from the same start: illegal_c_insn_id_o (71), instr_expanded_id_o (71),
+        instr_fetch_err_o (71), instr_fetch_err_plus2_o (71), +7 more (in instance
         u_ibex_core.if_stage_i)
    17. ibex_load_store_unit#(MemECC=0,MemDataWidth=32).ls_fsm_cs [0]  [path]  ibex_load_store_unit.sv:109.12-109.21
         the longest combinational path into this register is 45 levels deep (limit 40); it starts at
@@ -109,11 +109,11 @@ Violations: 47
         the same start: stored_addr_q (44) (in instance
         u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i)
    20. ibex_register_file_ff#(RV32E=0,DataWidth=32,DummyInstructions=0,WordZeroVal=0).g_rf_flops[10].rf_reg_q [0]  [path]
-        the longest combinational path into this register is 52 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 50 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0], enters this instance on wdata_a_i [0] after
-        52 levels; 30 more registers of this instance end a path from the same start:
-        g_rf_flops[11].rf_reg_q (52), g_rf_flops[12].rf_reg_q (52), g_rf_flops[13].rf_reg_q (52),
-        g_rf_flops[14].rf_reg_q (52), +26 more (in instance gen_regfile_ff.register_file_i)
+        50 levels; 30 more registers of this instance end a path from the same start:
+        g_rf_flops[11].rf_reg_q (50), g_rf_flops[12].rf_reg_q (50), g_rf_flops[13].rf_reg_q (50),
+        g_rf_flops[14].rf_reg_q (50), +26 more (in instance gen_regfile_ff.register_file_i)
    21. ibex_top.instr_addr_o [2]  [path]  ibex_top.sv:80.72-80.84
         the longest combinational path to this output is 44 levels deep (limit 40); it starts at
         u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0] and goes through rf_raddr_a [0], rf_rdata_a

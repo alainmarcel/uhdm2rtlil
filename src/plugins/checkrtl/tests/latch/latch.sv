@@ -64,5 +64,14 @@ module latch (
             2'd2: h = d[2];
         endcase
 
-    assign y = a ^ {3'b0, b} ^ c ^ hold ^ e ^ {3'b0, f} ^ {3'b0, g} ^ {3'b0, h};
+    // fine: a casez whose items, with their don't-cares, are every value
+    logic k;
+    always_comb
+        casez (sel)
+            2'b1?: k = d[0];
+            2'b01: k = d[1];
+            2'b00: k = d[2];
+        endcase
+
+    assign y = a ^ {3'b0, b} ^ c ^ hold ^ e ^ {3'b0, f} ^ {3'b0, g} ^ {3'b0, h} ^ {3'b0, k};
 endmodule

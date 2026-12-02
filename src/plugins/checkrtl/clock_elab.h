@@ -15,8 +15,12 @@ namespace checkrtl {
 
 inline void add_all(std::vector<uint32_t> &into, const std::vector<uint32_t> &from)
 {
+	// Both are sorted: merge, do not sort again.
+	if (from.empty())
+		return;
+	size_t middle = into.size();
 	into.insert(into.end(), from.begin(), from.end());
-	std::sort(into.begin(), into.end());
+	std::inplace_merge(into.begin(), into.begin() + middle, into.end());
 	into.erase(std::unique(into.begin(), into.end()), into.end());
 }
 
@@ -45,6 +49,8 @@ void looppath_instance(DesignCdc::Elab &e, uint32_t ci);
 
 // checks/connspec.cc
 void connspec_run(DesignCdc::Elab &e);
+// checks/sdc_check.cc
+void sdc_run(DesignCdc::Elab &e);
 
 // checks/power.cc
 void power_run(DesignCdc::Elab &e);
@@ -145,11 +151,13 @@ struct DesignCdc::Elab {
 	}
 
 	// ------------------------------------------------------- global roots
-	uint32_t global_root(const std::string &name)
+	// (ci, bit): where the root is in the design, for a rule that reports it.
+	uint32_t global_root(const std::string &name, uint32_t ci, BitId bit)
 	{
 		auto it = root_ids.find(name);
 		if (it != root_ids.end())
 			return it->second;
+		dc.root_sites_.push_back({ci, bit});
 		dc.root_names_.push_back(name);
 		return root_ids[name] = uint32_t(dc.root_names_.size() - 1);
 	}
@@ -174,7 +182,7 @@ struct DesignCdc::Elab {
 		for (BitId bit : g.net_bits(g.net(bit_id)))
 			if (g.sigbit(bit).wire->name.isPublic() && !best.wire->name.isPublic())
 				best = g.sigbit(bit);
-		return global_root(qualified(ci, bit_name(best)));
+		return global_root(qualified(ci, bit_name(best)), ci, g.bit_id(best));
 	}
 
 	static void merge(GTrace &into, const GTrace &from)
@@ -210,7 +218,7 @@ struct DesignCdc::Elab {
 			if (child >= 0)
 				result = groot(uint32_t(child), r.child_root, mode);
 		} else if (inst.parent < 0) {
-			result.roots = {global_root(qualified(ci, bit_name(inst.seq->graph().sigbit(r.bit))))};
+			result.roots = {global_root(qualified(ci, bit_name(inst.seq->graph().sigbit(r.bit))), ci, r.bit)};
 			result.has_direct_root = result.all_direct = true;
 		} else {
 			// A pin of this instance: it is whatever the instance above
@@ -227,7 +235,7 @@ struct DesignCdc::Elab {
 				}
 			}
 			if (!connected) { // a pin left open
-				result.roots = {global_root(qualified(ci, bit_name(port_bit)))};
+				result.roots = {global_root(qualified(ci, bit_name(port_bit)), ci, r.bit)};
 				result.has_direct_root = result.all_direct = true;
 			}
 		}
@@ -375,7 +383,8 @@ struct DesignCdc::Elab {
 					std::string name;
 					for (uint32_t root : roots)
 						name += (name.empty() ? "" : ", ") + dc.root_names_[root];
-					if (roots.empty() || !sync.all_direct) {
+					bool local = roots.empty() || !sync.all_direct;
+					if (local) {
 						RTLIL::SigBit best;
 						for (BitId bit : seq->graph().net_bits(NetId(reg.sync_reset))) {
 							RTLIL::SigBit sig = seq->graph().sigbit(bit);
@@ -390,6 +399,7 @@ struct DesignCdc::Elab {
 					if (found == sync_reset_ids.end()) {
 						found = sync_reset_ids.emplace(name, dc.sync_resets_.size()).first;
 						dc.sync_resets_.push_back(DesignCdc::SyncResetInfo{name});
+						dc.sync_resets_.back().local = local;
 					}
 					DesignCdc::SyncResetInfo &info = dc.sync_resets_[found->second];
 					info.bits++;
@@ -991,6 +1001,9 @@ struct DesignCdc::Elab {
 		if (wants("depth"))
 			depth_run(*this, dc.max_depth);
 		profile.lap("4 depth");
+		if (wants("sdc"))
+			sdc_run(*this);
+		profile.lap("4 sdc");
 		if (wants("connspec"))
 			connspec_run(*this);
 		profile.lap("4 connspec");
@@ -1063,6 +1076,11 @@ struct DesignCdc::Elab {
 						for (DomainId d : sets[in.second.first])
 							if (d != to)
 								sources.insert(d);
+					// Nothing from another clock goes in: whatever the
+					// module is called, it synchronizes nothing here (a
+					// synchronous RAM named `mem_1rw_sync`).
+					if (sources.empty())
+						continue;
 					tags.push_back(SyncTag{sources.size() == 1 ? *sources.begin() : kNoDomain, to, qualified(ci, bit_name(g.sigbit(bit)))});
 					ctx[ci].out_seed[TAG][bit] = {set_id({DomainId(tags.size() - 1)}), true};
 				}

@@ -101,6 +101,8 @@ public:
 	// some paths only (an incomplete `if` or `case`), or by a level-sensitive
 	// rule, or the output of a latch cell.
 	bool is_latch(CombNode node) const { return !latch_.empty() && latch_[node]; }
+	// The net is held at a constant by `set_case_analysis` (constants.h).
+	bool is_const(CombNode node) const { return node < const_.size() && const_[node]; }
 	// The process that makes a net a latch, when it is one written by a
 	// process; nullptr for a latch cell.
 	RTLIL::Process *latch_process(CombNode node) const
@@ -139,6 +141,7 @@ private:
 	std::vector<Arc> in_arcs_;
 	std::vector<uint32_t> loop_id_; // the one annotation added after construction
 	std::vector<bool> latch_;
+	std::vector<bool> const_;
 	std::vector<uint8_t> x_source_;
 	std::unordered_map<CombNode, RTLIL::Process *> latch_process_;
 	struct Helper {

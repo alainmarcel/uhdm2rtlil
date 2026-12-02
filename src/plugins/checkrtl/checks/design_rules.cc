@@ -113,6 +113,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("depth", "a combinational path with more levels of logic than -max-depth");
 	add("connspec", "a connection required or forbidden by the -connections file");
 	add("power", "an output of a switchable power domain used with no isolation cell");
+	add("sdc", "a clock of the design and a clock of the -sdc constraint file that do not match");
 	return checks;
 }
 

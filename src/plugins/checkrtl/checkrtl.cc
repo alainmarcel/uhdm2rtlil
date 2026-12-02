@@ -12,6 +12,8 @@
 #include <thread>
 #include <fstream>
 
+#include "constants.h"
+#include "sdc.h"
 #include "check.h"
 
 USING_YOSYS_NAMESPACE
@@ -61,6 +63,14 @@ struct CheckRtlPass : public Pass {
 		log("        1), like the Surelog option of the same name.  The graphs of the\n");
 		log("        modules, the loop analysis and the module-level rules run in\n");
 		log("        parallel; the report does not depend on the number of threads.\n");
+		log("\n");
+		log("    -sdc <file.sdc>\n");
+		log("        The constraint file of the design.  Its 'set_case_analysis' commands\n");
+		log("        give the mode the design is analysed in: those signals are held at\n");
+		log("        their constant, which is pushed through the logic before any\n");
+		log("        analysis (a reset muxed with a scan reset then has one source).  Its\n");
+		log("        'create_clock' / 'create_generated_clock' commands are what rule\n");
+		log("        'sdc' compares with the clocks found in the design.\n");
 		log("\n");
 		log("    -max-violations <n>\n");
 		log("        List at most <n> violations of each rule in the report (default 100,\n");
@@ -128,6 +138,7 @@ struct CheckRtlPass : public Pass {
 		PowerSpec power;
 		std::vector<Waiver> waivers;
 		int threads = 1;
+		checkrtl_sdc::Sdc sdc;
 
 		auto rule_arg = [&](const std::string &id) {
 			if (!known.count(id))
@@ -167,6 +178,12 @@ struct CheckRtlPass : public Pass {
 				threads = value == "max" ? std::max(1, hardware) : atoi(value.c_str());
 				if (threads < 0 || threads > 512)
 					log_cmd_error("checkrtl -mt: the number of threads is 0 to 512, or `max`.\n");
+				continue;
+			}
+			if (args[argidx] == "-sdc" && argidx + 1 < args.size()) {
+				std::string error = checkrtl_sdc::load_sdc(args[++argidx], sdc);
+				if (!error.empty())
+					log_cmd_error("checkrtl -sdc: %s.\n", error);
 				continue;
 			}
 			if (args[argidx] == "-assert") {
@@ -210,8 +227,12 @@ struct CheckRtlPass : public Pass {
 		}
 		extra_args(args, argidx, design);
 
-		if (enabled.empty())
+		if (enabled.empty()) {
 			enabled = known;
+			// A rule about a file that was not given has nothing to say.
+			if (!sdc.loaded)
+				enabled.erase("sdc");
+		}
 
 		log_header(design, "Executing CHECKRTL pass (structural checks on RTLIL).\n");
 		Reporter reporter;
@@ -229,6 +250,23 @@ struct CheckRtlPass : public Pass {
 		profile.lap("1 connectivity graph");
 		DesignLiveness liveness(graph);
 		profile.lap("1 liveness");
+		// The mode the constraints put the design in, before any analysis
+		// of its logic.
+		std::unique_ptr<DesignConstants> constants;
+		if (sdc.loaded) {
+			for (auto &problem : sdc.problems)
+				log_warning("checkrtl -sdc: %s\n", problem);
+			constants = std::make_unique<DesignConstants>(graph, sdc);
+			for (auto &note : constants->notes())
+				log_warning("checkrtl -sdc: %s\n", note);
+			if (constants->seeds() > 0)
+				graph.set_constants(constants.get());
+			log("  %s: %d case-analysis bit%s applied, %d net%s constant; %d clock%s; %d other command%s not used.\n", sdc.file,
+			    int(constants->seeds()), constants->seeds() == 1 ? "" : "s", int(constants->constant_nets()),
+			    constants->constant_nets() == 1 ? "" : "s", int(sdc.clocks.size()), sdc.clocks.size() == 1 ? "" : "s",
+			    sdc.skipped_commands, sdc.skipped_commands == 1 ? "" : "s");
+			profile.lap("1 case analysis");
+		}
 		DesignCombGraph comb(graph);
 		profile.lap("1 combinational graph");
 		size_t wire_bits = 0, nodes = 0, comb_arcs = 0, unknown_pins = 0, tops = 0;
@@ -278,6 +316,17 @@ struct CheckRtlPass : public Pass {
 		log("\nPhase 4: checks.\n");
 		cdc.max_depth = options.max_depth;
 		cdc.conn_specs = conn_specs;
+		if (sdc.loaded) {
+			cdc.sdc = &sdc;
+			cdc.sdc_design = &graph;
+			cdc.sdc_summary = stringf("%d clock%s, %d case-analysis bit%s (%d net%s constant)", int(sdc.clocks.size()),
+						  sdc.clocks.size() == 1 ? "" : "s", int(constants->seeds()), constants->seeds() == 1 ? "" : "s",
+						  int(constants->constant_nets()), constants->constant_nets() == 1 ? "" : "s");
+			for (auto &problem : sdc.problems)
+				cdc.sdc_notes.push_back(problem);
+			for (auto &note : constants->notes())
+				cdc.sdc_notes.push_back(note);
+		}
 		cdc.power = power;
 		cdc.run_rules(enabled, options.report_all);
 		context.cdc = &cdc;

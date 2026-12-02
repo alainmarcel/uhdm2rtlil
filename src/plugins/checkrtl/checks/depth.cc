@@ -270,21 +270,29 @@ struct DesignDepth {
 				ins.push_back({base[ci] + leaf, tree.weight});
 			return true;
 		}
-		for (auto &arc : cg.in(n)) {
-			if (arc.latched)
-				continue;
-			int weight = arc.copy ? 0 : net ? 1 : cg.is_net(arc.to) ? 0 : 1;
-			ins.push_back({base[ci] + arc.to, weight});
-		}
-		if (!net)
-			return true;
-		// Out of an instance below.
+		// Out of an instance below: the path goes on inside it.  The arcs
+		// this module's own graph has into such a net stand for the
+		// instance (its outputs as a function of its inputs, the reset of
+		// a register output included): they are the same paths, summarised,
+		// and must not be followed a second time.
+		bool from_instance = false;
 		if (flags & ModuleInfo::kChildOut)
 			for (auto &out : m.child_out.find(n)->second) {
 				int child = e.ctx[ci].children[out.first];
-				if (child >= 0)
+				if (child >= 0) {
 					ins.push_back({base[child] + CombNode(e.dc.instances_[child].seq->graph().net(out.second)), 0});
+					from_instance = true;
+				}
 			}
+		if (!from_instance)
+			for (auto &arc : cg.in(n)) {
+				if (arc.latched)
+					continue;
+				int weight = arc.copy ? 0 : net ? 1 : cg.is_net(arc.to) ? 0 : 1;
+				ins.push_back({base[ci] + arc.to, weight});
+			}
+		if (!net)
+			return true;
 		// In from the instance above.
 		int parent = e.dc.instances_[ci].parent;
 		if (parent >= 0 && m.input_bit[n] >= 0) {

@@ -2,6 +2,7 @@
 // comb_graph.h.
 
 #include "comb_graph.h"
+#include "constants.h"
 
 #include <algorithm>
 #include <map>
@@ -119,8 +120,15 @@ struct CombGraph::Builder {
 
 	CombNode net_of(const RTLIL::SigBit &bit) const { return bit.wire ? CombNode(g.net(g.bit_id(bit))) : none; }
 
+	// Case-analysis constants of this module (constants.h), or nullptr.
+	const std::vector<uint8_t> *kconst = nullptr;
+	bool is_kconst(CombNode node) const { return kconst != nullptr && node < kconst->size() && (*kconst)[node] != DesignConstants::kUnknown; }
+
 	void edge(CombNode from, CombNode to, bool copy = false, bool latched = false)
 	{
+		// A constant depends on nothing, and nothing depends on it.
+		if (kconst != nullptr && (is_kconst(from) || is_kconst(to)))
+			return;
 		if (from != none && to != none)
 			edges.push_back({from, to, copy, latched});
 	}
@@ -150,6 +158,8 @@ struct CombGraph::Builder {
 	{
 		if (bit.wire == nullptr)
 			return bit.data;
+		if (is_kconst(net_of(bit)))
+			return (*kconst)[net_of(bit)] ? RTLIL::State::S1 : RTLIL::State::S0;
 		RTLIL::State value = RTLIL::State::Sm;
 		int drivers = 0;
 		for (BitId name : g.net_bits(g.net(g.bit_id(bit))))
@@ -338,23 +348,71 @@ struct CombGraph::Builder {
 			// 3 bits with its 8 items): a default after them is never
 			// taken.  Or the designer can say they cover everything
 			// (`unique case`, `full_case`).
+			// An item with don't-care bits (`casez`: `4'b1???`) covers
+			// every value those bits can take.
 			bool enumerated = false;
-			if (sw->signal.size() <= 12) {
-				std::set<std::string> values;
+			if (sw->signal.size() > 0 && sw->signal.size() <= 16) {
+				int width = sw->signal.size();
+				std::vector<bool> covered(size_t(1) << width, false);
+				size_t n_covered = 0;
 				for (auto sub : sw->cases)
-					for (auto &compare : sub->compare)
-						if (compare.is_fully_def() && compare.size() == sw->signal.size())
-							values.insert(compare.as_const().as_string());
-				enumerated = values.size() == (size_t(1) << sw->signal.size());
+					for (auto &compare : sub->compare) {
+						if (!compare.is_fully_const() || compare.size() != width)
+							continue;
+						uint32_t fixed = 0, free_mask = 0;
+						for (int b = 0; b < width; b++) {
+							RTLIL::State bit = compare[b].data;
+							if (bit == RTLIL::State::S1)
+								fixed |= 1u << b;
+							else if (bit != RTLIL::State::S0)
+								free_mask |= 1u << b;
+						}
+						// every subset of the free bits
+						for (uint32_t sub_mask = free_mask;; sub_mask = (sub_mask - 1) & free_mask) {
+							if (!covered[fixed | sub_mask]) {
+								covered[fixed | sub_mask] = true;
+								n_covered++;
+							}
+							if (sub_mask == 0)
+								break;
+						}
+					}
+				enumerated = n_covered == covered.size();
 			}
 			bool full = enumerated || sw->get_bool_attribute(ID::full_case);
 			std::vector<ReachMap> branches;
 			bool has_default = false;
+			// A selector held at a constant (case analysis) takes one item.
+			std::vector<RTLIL::State> selector_bits;
+			bool selector_known = kconst != nullptr && sw->signal.size() > 0;
+			for (auto bit : sw->signal) {
+				RTLIL::State v = selector_known ? const_value(bit) : RTLIL::State::Sm;
+				selector_known = selector_known && (v == RTLIL::State::S0 || v == RTLIL::State::S1);
+				selector_bits.push_back(v);
+			}
+			RTLIL::Const selector(selector_bits);
 			for (auto sub : sw->cases) {
 				if (has_default)
 					break; // unreachable after a default
 				if (enumerated && sub->compare.empty())
 					break; // unreachable: every value has its item
+				if (selector_known && !sub->compare.empty()) {
+					bool comparable = true, taken = false;
+					for (auto &compare : sub->compare) {
+						comparable = comparable && compare.is_fully_def();
+						taken = taken || (compare.is_fully_def() && compare.as_const() == selector);
+					}
+					if (comparable && !taken)
+						continue; // never taken in this mode
+					if (taken) {
+						// ... and nothing after it is
+						CombNode taken_scope = helper(nullptr, process);
+						edge(scope, taken_scope);
+						has_default = true;
+						branches.push_back(reach(*sub, taken_scope, process));
+						continue;
+					}
+				}
 				CombNode sub_scope = helper(nullptr, process);
 				edge(scope, sub_scope);
 				for (auto bit : sw->signal)
@@ -466,8 +524,17 @@ struct CombGraph::Builder {
 			if (g.module()->design->module(cell->type) != nullptr)
 				continue;
 			bool has_x = false;
+			// A mux whose select is a constant only gives its selected
+			// input: `(i == 0) ? first : prev[i-1]`, unrolled for i = 0,
+			// has an `x` on the input it never takes.
+			RTLIL::IdString only;
+			if (cell->type == ID($mux)) {
+				RTLIL::State sel = const_value(cell->getPort(ID::S)[0]);
+				if (sel == RTLIL::State::S0 || sel == RTLIL::State::S1)
+					only = sel == RTLIL::State::S1 ? ID::B : ID::A;
+			}
 			for (auto &conn : cell->connections())
-				if (cell->input(conn.first))
+				if (cell->input(conn.first) && (only.empty() || conn.first == only))
 					for (auto bit : conn.second)
 						has_x = has_x || (bit.wire == nullptr && bit.data == RTLIL::State::Sx);
 			if (!has_x)
@@ -681,6 +748,11 @@ struct CombGraph::Builder {
 CombGraph::CombGraph(const ModuleGraph &graph, const DesignGraph &design, const DesignCombGraph &children) : graph_(graph)
 {
 	Builder builder(*this);
+	if (design.constants() != nullptr && (builder.kconst = design.constants()->of(&graph)) != nullptr) {
+		const_.assign(graph.num_nets(), false);
+		for (size_t n = 0; n < graph.num_nets(); n++)
+			const_[n] = (*builder.kconst)[n] != DesignConstants::kUnknown;
+	}
 	builder.add_cells(design, children);
 	builder.add_processes();
 	builder.mark_latches();

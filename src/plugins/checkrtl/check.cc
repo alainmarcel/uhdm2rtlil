@@ -362,15 +362,42 @@ void Reporter::print(const std::map<std::string, std::string> &rules, const Desi
 			log("  %-28s %s (asynchronous, %s)\n", cdc->domain_name(d, true), bits_str(info.bits),
 			    polarity_str(info.high_bits, info.low_bits));
 		}
-		for (auto &info : sync_resets_by_name(*cdc)) {
+		// A design has a handful of resets and can have a thousand local
+		// clears (`if (start) cnt <= 0`): past a few, those are counted.
+		std::vector<DesignCdc::SyncResetInfo> sync_resets = sync_resets_by_name(*cdc);
+		size_t local_resets = 0, local_bits = 0;
+		for (auto &info : sync_resets)
+			if (info.local) {
+				local_resets++;
+				local_bits += info.bits;
+			}
+		const size_t kMaxLocalListed = 8;
+		for (auto &info : sync_resets) {
+			if (info.local && local_resets > kMaxLocalListed)
+				continue;
 			std::string detail = "synchronous, " + polarity_str(info.high_bits, info.low_bits);
 			if (info.also_async_bits)
 				detail += info.also_async_bits == info.bits ? std::string(info.bits == 1 ? "; it also has an asynchronous reset" : "; they also have an asynchronous reset")
 									    : stringf("; %d of them also have an asynchronous reset", int(info.also_async_bits));
 			log("  %-28s %s (%s)\n", info.name, bits_str(info.bits), detail);
 		}
+		if (local_resets > kMaxLocalListed) {
+			std::vector<const DesignCdc::SyncResetInfo *> largest;
+			for (auto &info : sync_resets)
+				if (info.local)
+					largest.push_back(&info);
+			std::sort(largest.begin(), largest.end(), [](auto a, auto b) { return a->bits != b->bits ? a->bits > b->bits : a->name < b->name; });
+			log("  %d synchronous clears computed from registers, %s; the largest:\n", int(local_resets), bits_str(local_bits));
+			for (size_t k = 0; k < 3 && k < largest.size(); k++)
+				log("      %s  %s\n", largest[k]->name, bits_str(largest[k]->bits));
+		}
 		if (cdc->no_reset_bits() > 0)
 			log("  %-28s %s\n", "(no reset)", bits_str(cdc->no_reset_bits()));
+		if (cdc->sdc != nullptr) {
+			log("\nConstraints: %s\n  %s\n", cdc->sdc->file, cdc->sdc_summary);
+			for (auto &note : cdc->sdc_notes)
+				log("  %s\n", note);
+		}
 	}
 
 	int waived_total = 0;

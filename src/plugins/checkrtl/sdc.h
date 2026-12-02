@@ -1,0 +1,70 @@
+// checkrtl: the part of an SDC file the checker uses.
+//
+// SDC is the constraint file a design is synthesized and timed with.  It is
+// Tcl; this reader takes the commands as they are usually written (one per
+// line, `\` to continue, `[get_ports x]` / `[get_pins u_a/x]` object
+// queries, `{a b}` lists) and does not run Tcl: no variables, no loops, no
+// procedures.  A command it does not use is counted and skipped.
+//
+//   set_case_analysis <0|1> <objects>      a signal held at a constant: the
+//                                          mode the design is analysed in
+//                                          (`test_en = 0`).  See constants.h.
+//   create_clock [-name n] [-period p] <objects>
+//   create_generated_clock [-name n] -source <object> <objects>
+//                                          the clocks the constraints know:
+//                                          rule `sdc` compares them with the
+//                                          clocks found in the design.
+//   set_clock_groups -asynchronous -group {a b} -group {c}
+//                                          read and kept for that rule.
+#ifndef CHECKRTL_SDC_H
+#define CHECKRTL_SDC_H
+
+#include <string>
+#include <vector>
+
+namespace checkrtl_sdc {
+
+// One object named in a command.
+struct Object {
+	enum Kind { Port, Pin, Net, Clock, Unknown } kind = Unknown;
+	std::string name; // `clk`, `u_a/u_b/q`, `data[3]`
+};
+
+struct CaseAnalysis {
+	bool value = false;
+	Object object;
+	int line = 0;
+};
+
+struct Clock {
+	std::string name;            // -name, or the first object
+	std::vector<Object> objects; // where it is defined; empty for a virtual clock
+	bool generated = false;
+	Object source; // -source of a generated clock
+	double period = 0;
+	int line = 0;
+};
+
+struct ClockGroups {
+	std::string relation; // asynchronous, logically_exclusive, physically_exclusive
+	std::vector<std::vector<std::string>> groups;
+	int line = 0;
+};
+
+struct Sdc {
+	std::string file;
+	std::vector<CaseAnalysis> cases;
+	std::vector<Clock> clocks;
+	std::vector<ClockGroups> groups;
+	int skipped_commands = 0; // commands the checker has no use for
+	std::vector<std::string> problems; // what could not be read, with its line
+	bool loaded = false;
+};
+
+// Reads `path` into `sdc`.  Returns an empty string, or why the file could
+// not be opened.  Commands that cannot be understood go to sdc.problems.
+std::string load_sdc(const std::string &path, Sdc &sdc);
+
+} // namespace checkrtl_sdc
+
+#endif

@@ -38,6 +38,7 @@ the graph built from it.
 | `dead` | An instance or a case item that can have no effect. |
 | `connspec` | A connection required or forbidden by the `-connections` file. |
 | `power` | An output of a switchable power domain used with no isolation cell. |
+| `sdc` | A clock of the design and a clock of the `-sdc` constraint file that do not match. Only with `-sdc`. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -49,6 +50,7 @@ Options (`help checkrtl` prints the same list):
 | `-connections <file.json>` | For `connspec`: the connections the design must or must not have. |
 | `-power <file.json>` | For `power`: the power domains and the isolation cell modules. |
 | `-max-depth <n>` | For `depth`: report combinational paths of more than `<n>` levels (default 40). |
+| `-sdc <file.sdc>` | The constraint file of the design: `set_case_analysis` gives the mode it is analysed in, the clocks are what rule `sdc` checks. See [Constraints](#constraints-sdc). |
 | `-mt <n>` | Use up to `<n>` threads (0 to 512, or `max`; default 1), like the Surelog option of the same name. See [Runtime and memory](#runtime-and-memory). |
 | `-max-pins <n>` | Name at most `n` drivers or users per finding (default 3). |
 | `-assert` | Fail if there is any finding. |
@@ -119,6 +121,9 @@ A synchronous reset that is a root of the design (an input, gated or not) is
 named by that root. One computed from registers (`if (start) cnt <= 0`) is a
 clear of its own and is named where it is, `u_uart.tx.start`: it is not the
 reset of the registers it is computed from.
+
+A design has a handful of resets and can have a thousand such clears: past
+eight, they are counted on one line, with the three largest.
 
 A clock that still reaches its root without going through a register is that
 clock, gated: the report counts its flops as "on a gated clock" and lists the
@@ -525,9 +530,13 @@ value" from being reported as a combinational loop.
   `read_uhdm` does not carry the mark yet, so through it an `always_latch`
   block is reported like the others.
 - A `case` with no `default` whose items are every value of the selector
-  (the 8 items of a 3-bit `case`) assigns on every path: no latch. So does a
+  (the 8 items of a 3-bit `case`, or fewer `casez` items whose don't-care
+  bits cover the rest) assigns on every path: no latch. So does a
   `unique case` / `priority case` (`full_case`): the designer says the items
   cover everything, and synthesis takes it so.
+- A latched variable that nothing observes is left out (shown by `-all`):
+  typically the index of a `for` loop in an `always_comb`, which a frontend
+  leaves behind as a wire once the loop is unrolled. `unused` reports it.
 - Latch cells are not reported.
 
 ## Clock usage
@@ -678,6 +687,73 @@ cone seen from each of its registers. This is an
 RTL estimate, not a timing analysis: a 64-bit adder and a 2-bit one are both
 one level. Loops unrolled by the frontend (`while`, `for` with `break`) are
 where the very long paths come from.
+
+## Constraints (SDC)
+
+`-sdc <file.sdc>` gives the checker the constraint file the design is
+synthesized and timed with. The reader (`sdc.cc`) takes the commands as they
+are usually written, one per line with `\` to continue, `[get_ports x]`,
+`[get_pins u_a/x]`, `[get_nets ...]` and `{a b}` lists. It does not run Tcl:
+no variables, loops or procedures. Commands it has no use for are counted and
+skipped.
+
+### The mode: `set_case_analysis`
+
+A design is analysed in a mode. Without one, a reset muxed with a scan reset
+has two sources and a clock behind a test mux is two clocks, and `cdc` and
+`rdc` report crossings that only exist in test mode.
+
+```tcl
+set_case_analysis 0 [get_ports test_en_i]
+```
+
+The constants are pushed through the design before the combinational graph
+is built (`constants.cc`), with three values (0, 1, unknown):
+
+- through cells: a mux with a known select gives its selected input, an AND
+  with a 0 is 0, a cell whose inputs are all known is evaluated;
+- through the constants of the RTL itself (`assign x = 1'b0`);
+- down into an instance, when every instance of the module gets the same
+  value on that input, and back up for outputs that became constant.
+
+The combinational graph then leaves out what the constants cut: no arc into
+a constant net, only the selected input of such a mux, only the taken branch
+of an `if` or `case` on a constant. Every analysis that follows sees the
+design in that mode: loops, clock and reset tracing, crossings, depth.
+
+On Ibex lockstep, where the reset of the shadow core is muxed with
+`scan_rst_ni` under `test_en_i`, this one line takes the reset domains from
+`{rst_ni, test_en_i, scan_rst_ni}` and `rst_ni` to `rst_ni` alone, and `rdc`
+from 29 findings to none.
+
+Limits: a value is kept per module, so a `set_case_analysis` on a pin of a
+module with several instances is not applied (a warning says so); logic in
+always blocks is not evaluated, only the branch a constant selects is kept.
+
+### The clocks: rule `sdc`
+
+Phase 3 traces every clock of the design to its root. Rule `sdc`
+(`checks/sdc_check.cc`) compares those roots with `create_clock` and
+`create_generated_clock`:
+
+| Kind | Meaning |
+| --- | --- |
+| `unconstrained` | A clock root of the design that no clock of the file is on: its flip-flops are not timed. A root held constant by `set_case_analysis` is not a clock in this mode. |
+| `not_a_clock` | A clock of the file is on a signal that clocks no flip-flop. |
+
+A clock whose object is not in the design has no signal to be reported on:
+it is a line of the `Constraints` section of the report, and a warning.
+
+```
+Constraints: mission.sdc
+  2 clocks, 1 case-analysis bit (7310 nets constant)
+  mission.sdc:5: clock stale: `clk_old_i` is not in the design (no signal `clk_old_i` in the top module)
+```
+
+Objects are compared by name: `[get_ports clk]` is the top-level port,
+`[get_pins u_pll/clk_o]` the signal `clk_o` of instance `u_pll`. Technology
+pin names of a netlist (`u_reg/Q`) are not known to RTL. `set_clock_groups`
+is read and not used yet.
 
 ## Runtime and memory
 

@@ -42,6 +42,12 @@ struct LatchCheck : Check {
 			// (or latches through a cell, which is deliberate).
 			auto latch_of = [&](int i) -> RTLIL::Process * {
 				CombNode net = CombNode(graph.net(base + i));
+				// A variable nothing observes holds nothing: the index of a
+				// `for` loop in an always_comb, left behind as a wire once
+				// the loop is unrolled.  (`unused` reports it; -all shows
+				// it here too.)
+				if (!context.options.report_all && !context.liveness.is_live(graph, base + i))
+					return nullptr;
 				return cg->is_latch(net) ? cg->latch_process(net) : nullptr;
 			};
 			for (int lo = 0; lo < wire->width;) {

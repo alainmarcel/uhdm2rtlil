@@ -1,95 +1,11 @@
 ==== checkrtl report ====
 
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
 
-Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   18 flip-flop bits
-
-Violations: 0
-
-Summary
-  rule           violations   waived
-  total                   0        0
-  no violation of: depth
-==== end of checkrtl report ====
-==== checkrtl report ====
-
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
-
-Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   18 flip-flop bits
-
-Violations: 1
-
-  depth: a combinational path with more levels of logic than -max-depth
-    1. depth_tree.y_two  [path]  depth_tree.sv:30.25-30.30
-        the longest combinational path into this register is 13 levels deep (limit 12); it starts at
-        a_q [0]
-
-Summary
-  rule           violations   waived
-  depth                   1        0
-  total                   1        0
-==== end of checkrtl report ====
-==== checkrtl report ====
-
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
-
-Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   18 flip-flop bits
-
-Violations: 2
-
-  depth: a combinational path with more levels of logic than -max-depth
-    1. depth_tree.y_two  [path]  depth_tree.sv:30.25-30.30
-        the longest combinational path into this register is 13 levels deep (limit 4); it starts at
-        a_q [0]
-    2. depth_tree.y_wide  [path]  depth_tree.sv:29.25-29.31
-        the longest combinational path into this register is 5 levels deep (limit 4); it starts at
-        sel_q [0]
-
-Summary
-  rule           violations   waived
-  depth                   2        0
-  total                   2        0
-==== end of checkrtl report ====
-==== checkrtl report ====
-
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
-
-Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   18 flip-flop bits
-
-Violations: 3
-
-  depth: a combinational path with more levels of logic than -max-depth
-    1. depth_tree.g1  [path]  depth_tree.sv:31.29-31.31
-        the longest combinational path into this register is 4 levels deep (limit 2); it starts at
-        b_q and goes through c1, c2, c3; 2 more registers of this instance end a path from the same
-        start: g2 (4), g0 (3)
-    2. depth_tree.y_two  [path]  depth_tree.sv:30.25-30.30
-        the longest combinational path into this register is 13 levels deep (limit 2); it starts at
-        a_q [0]
-    3. depth_tree.y_wide  [path]  depth_tree.sv:29.25-29.31
-        the longest combinational path into this register is 5 levels deep (limit 2); it starts at
-        sel_q [0]
-
-Summary
-  rule           violations   waived
-  depth                   3        0
-  total                   3        0
-==== end of checkrtl report ====
-==== checkrtl report ====
-
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
-
-Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   18 flip-flop bits
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
 
 Violations: 0
 
@@ -100,16 +16,140 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
 
-Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   18 flip-flop bits
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
 
 Violations: 1
 
   depth: a combinational path with more levels of logic than -max-depth
-    1. depth_tree.y_two  [path]  depth_tree.sv:30.25-30.30
+    1. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
+        the longest combinational path into this register is 13 levels deep (limit 12); it starts at
+        a_q [0]
+
+Summary
+  rule           violations   waived
+  depth                   1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
+
+Violations: 2
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
+        the longest combinational path into this register is 13 levels deep (limit 4); it starts at
+        a_q [0]
+    2. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
+        the longest combinational path into this register is 5 levels deep (limit 4); it starts at
+        sel_q [0]
+
+Summary
+  rule           violations   waived
+  depth                   2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
+
+Violations: 3
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. depth_tree.g1  [path]  depth_tree.sv:41.29-41.31
+        the longest combinational path into this register is 4 levels deep (limit 2); it starts at
+        b_q and goes through c1, c2, c3; 2 more registers of this instance end a path from the same
+        start: g2 (4), g0 (3)
+    2. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
+        the longest combinational path into this register is 13 levels deep (limit 2); it starts at
+        a_q [0]
+    3. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
+        the longest combinational path into this register is 5 levels deep (limit 2); it starts at
+        sel_q [0]
+
+Summary
+  rule           violations   waived
+  depth                   3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
+
+Violations: 5
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. areg.q  [path]  depth_tree.sv:26.78-26.79
+        the longest combinational path into this register is 2 levels deep (limit 1); it starts at
+        rst_n (in instance u_areg)
+    2. depth_tree.g1  [path]  depth_tree.sv:41.29-41.31
+        the longest combinational path into this register is 4 levels deep (limit 1); it starts at
+        b_q and goes through c1, c2, c3; 2 more registers of this instance end a path from the same
+        start: g2 (4), g0 (3)
+    3. depth_tree.y_areg  [path]  depth_tree.sv:34.25-34.31
+        the longest combinational path into this register is 2 levels deep (limit 1); it starts at
+        u_areg.q and goes through aq
+    4. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
+        the longest combinational path into this register is 13 levels deep (limit 1); it starts at
+        a_q [0]
+    5. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
+        the longest combinational path into this register is 5 levels deep (limit 1); it starts at
+        sel_q [0]
+
+Summary
+  rule           violations   waived
+  depth                   5        0
+  total                   5        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: depth
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
+
+Violations: 1
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
         the longest combinational path into this register is 13 levels deep (limit 12); it starts at
         a_q [0] and goes through two
 
@@ -120,19 +160,20 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
 
-Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   18 flip-flop bits
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
 
 Violations: 2
 
   depth: a combinational path with more levels of logic than -max-depth
-    1. depth_tree.y_two  [path]  depth_tree.sv:30.25-30.30
+    1. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
         the longest combinational path into this register is 13 levels deep (limit 4); it starts at
         a_q [0] and goes through two
-    2. depth_tree.y_wide  [path]  depth_tree.sv:29.25-29.31
+    2. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
         the longest combinational path into this register is 5 levels deep (limit 4); it starts at
         sel_q [0] and goes through wide
 
@@ -143,23 +184,24 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
 
-Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   18 flip-flop bits
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
 
 Violations: 3
 
   depth: a combinational path with more levels of logic than -max-depth
-    1. depth_tree.g1  [path]  depth_tree.sv:31.29-31.31
+    1. depth_tree.g1  [path]  depth_tree.sv:41.29-41.31
         the longest combinational path into this register is 4 levels deep (limit 2); it starts at
         b_q and goes through c1, c2, c3; 2 more registers of this instance end a path from the same
         start: g2 (4), g0 (3)
-    2. depth_tree.y_two  [path]  depth_tree.sv:30.25-30.30
+    2. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
         the longest combinational path into this register is 13 levels deep (limit 2); it starts at
         a_q [0] and goes through two
-    3. depth_tree.y_wide  [path]  depth_tree.sv:29.25-29.31
+    3. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
         the longest combinational path into this register is 5 levels deep (limit 2); it starts at
         sel_q [0] and goes through wide
 
@@ -167,4 +209,38 @@ Summary
   rule           violations   waived
   depth                   3        0
   total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   19 flip-flop bits
+
+Violations: 5
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. areg.q  [path]  depth_tree.sv:26.78-26.79
+        the longest combinational path into this register is 2 levels deep (limit 1); it starts at
+        rst_n (in instance u_areg)
+    2. depth_tree.g1  [path]  depth_tree.sv:41.29-41.31
+        the longest combinational path into this register is 4 levels deep (limit 1); it starts at
+        b_q and goes through c1, c2, c3; 2 more registers of this instance end a path from the same
+        start: g2 (4), g0 (3)
+    3. depth_tree.y_areg  [path]  depth_tree.sv:34.25-34.31
+        the longest combinational path into this register is 2 levels deep (limit 1); it starts at
+        u_areg.q and goes through aq
+    4. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
+        the longest combinational path into this register is 13 levels deep (limit 1); it starts at
+        a_q [0] and goes through two
+    5. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
+        the longest combinational path into this register is 5 levels deep (limit 1); it starts at
+        sel_q [0] and goes through wide
+
+Summary
+  rule           violations   waived
+  depth                   5        0
+  total                   5        0
 ==== end of checkrtl report ====

@@ -4,17 +4,12 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 1
-
-  latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. top.b  [inferred]  dut.sv:8.9-8.14
-        latch inferred (1 bit): process $proc$dut.sv:9$N does not assign it on every path
+Violations: 0
 
 Summary
   rule           violations   waived
-  latch                   1        0
-  total                   1        0
+  total                   0        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
-  xsource
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused, xsource
 ==== end of checkrtl report ====

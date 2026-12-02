@@ -34,8 +34,18 @@ bool SyncModules::matches(const RTLIL::Module *module) const
 	std::string name = module_base_name(module);
 	std::string lower = name;
 	std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return char(std::tolower(c)); });
-	if (lower.find("_sync") != std::string::npos)
-		return true;
+	// By name, unless it holds a memory: `bsg_mem_1rw_sync` is a synchronous
+	// RAM, not a synchronizer.  A pattern of the white list still names it.
+	if (lower.find("_sync") != std::string::npos) {
+		bool memory = !module->memories.empty();
+		for (auto cell : const_cast<RTLIL::Module *>(module)->cells())
+			memory = memory || cell->type.in(ID($mem), ID($mem_v2), ID($memrd), ID($memrd_v2), ID($memwr), ID($memwr_v2));
+		for (auto &proc : module->processes)
+			for (auto sync : proc.second->syncs)
+				memory = memory || !sync->mem_write_actions.empty();
+		if (!memory)
+			return true;
+	}
 	for (auto &pattern : patterns)
 		if (patmatch(pattern.c_str(), name.c_str()))
 			return true;
@@ -296,14 +306,25 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	Traced result;
 	// `direct`: the other trace is the same wire seen from further up (a
 	// port connection), as opposed to what clocks a register on the way.
+	// The three sets are collected unsorted and put in order once, at the
+	// end: the walk of a clock-gate enable goes through thousands of
+	// registers, and keeping the sets sorted after each one made the walk
+	// quadratic (OpenTitan Earlgrey: 20 minutes in this function).  A trace
+	// that was already merged adds nothing.
+	auto add_all = [](std::vector<uint32_t> &into, const std::vector<uint32_t> &from) { into.insert(into.end(), from.begin(), from.end()); };
+	std::set<std::pair<const Traced *, bool>> merged;
 	auto merge = [&](const Traced &other, bool direct) {
+		if (!merged.insert({&other, direct}).second)
+			return;
+		if (direct)
+			add_all(result.direct_roots, other.direct_roots);
+		if (merged.count({&other, !direct}))
+			return; // its roots and flags are already in
 		add_all(result.roots, other.roots);
 		add_all(result.dividers, other.dividers);
 		result.through_logic = result.through_logic || other.through_logic;
 		result.through_loop = result.through_loop || other.through_loop;
 		result.logic_then_register = result.logic_then_register || other.logic_then_register;
-		if (direct)
-			add_all(result.direct_roots, other.direct_roots);
 	};
 	bool saw_logic = false; // on this walk, before reaching the current node
 	std::set<CombNode> seen = {start};
@@ -368,9 +389,19 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 				}
 			}
 		}
+		// A net an instance drives was followed inside the instance.  The
+		// arcs this module's graph has into it stand for the instance (its
+		// outputs as a function of its inputs, the asynchronous reset of a
+		// register output included): following them too made every reset
+		// of a register on a clock-enable path a root of the clock.
+		if (from_child)
+			continue;
+		// Held at a constant by the constraints: no clock, no reset.
+		if (comb_.is_const(n))
+			continue;
 		Range<CombGraph::Arc> preds = comb_.in(n);
 		if (preds.empty()) {
-			if (!comb_.is_net(n) || from_child)
+			if (!comb_.is_net(n))
 				continue;
 			// Where the walk ends: a module input, or something with no
 			// combinational source (an undriven net, a black box output).
@@ -399,6 +430,10 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 			if (seen.insert(arc.to).second)
 				stack.push_back(arc.to);
 		}
+	}
+	for (auto set : {&result.roots, &result.dividers, &result.direct_roots}) {
+		std::sort(set->begin(), set->end());
+		set->erase(std::unique(set->begin(), set->end()), set->end());
 	}
 	trace_in_progress_[m].erase(start);
 	return trace_memo_[m][start] = result;

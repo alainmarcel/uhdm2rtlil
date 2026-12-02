@@ -264,6 +264,8 @@ private:
 
 // One ModuleGraph per module, plus where each module is instantiated.  The
 // instance table is what later cross-hierarchy checks will walk.
+class DesignConstants;
+
 class DesignGraph {
 public:
 	struct Instance {
@@ -274,6 +276,10 @@ public:
 	DesignGraph(RTLIL::Design *design, const std::vector<RTLIL::Module *> &modules);
 
 	RTLIL::Design *design() const { return design_; }
+	// Signals held at a constant (`set_case_analysis`), or nullptr: see
+	// constants.h.  Set before the combinational graph is built.
+	const DesignConstants *constants() const { return constants_; }
+	void set_constants(const DesignConstants *constants) { constants_ = constants; }
 	const std::vector<std::unique_ptr<ModuleGraph>> &modules() const { return graphs_; }
 	// nullptr when `module` was not part of the set the graph was built for.
 	const ModuleGraph *graph(const RTLIL::Module *module) const;
@@ -284,6 +290,7 @@ public:
 
 private:
 	RTLIL::Design *design_;
+	const DesignConstants *constants_ = nullptr;
 	std::vector<std::unique_ptr<ModuleGraph>> graphs_;
 	std::unordered_map<const RTLIL::Module *, const ModuleGraph *> by_module_;
 	std::unordered_map<const RTLIL::Module *, std::vector<Instance>> instances_;

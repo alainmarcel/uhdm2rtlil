@@ -21,7 +21,17 @@ module two_paths (
     assign y = s[12][0] ^ fast;
 endmodule
 
+// A register with an asynchronous reset, in a child: a path that reads its
+// output starts at the register, not at the reset.
+module areg (input logic clk, input logic rst_n, input logic d, output logic q);
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) q <= 1'b0;
+        else        q <= d;
+endmodule
+
 module depth_tree (
+    input  logic        rst_n,
+    output logic        y_areg,
     input  logic        clk,
     input  logic [3:0]  sel,
     input  logic [7:0]  a,
@@ -53,6 +63,10 @@ module depth_tree (
     assign f3 = f2 | a_q[2];
     two_paths u_two (.slow(a_q), .fast(f3), .y(two));
     always_ff @(posedge clk) y_two <= two;
+
+    logic aq;
+    areg u_areg (.clk(clk), .rst_n(rst_n), .d(b), .q(aq));
+    always_ff @(posedge clk) y_areg <= aq ^ sel_q[0] ^ sel_q[1];
 
     // one cone, three registers
     logic c1, c2, c3;

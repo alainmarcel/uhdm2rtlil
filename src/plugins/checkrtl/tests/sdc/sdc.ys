@@ -1,0 +1,16 @@
+# Without constraints: the reset of q has two sources, r is clocked by
+# {scan_clk, clk}, and s crosses from clk_b (1 cdc).
+# With sdc.sdc (test_en = 0): one reset, one clock for r, no crossing; rule
+# `sdc` reports clk_b (unconstrained) and d[0] (not a clock).  scan_clk clocks
+# nothing in that mode: not a clock either.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top sdc
+checkrtl -rule cdc -rule rdc -rule sdc -expect cdc 1 -expect sdc 0
+checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc.sdc -expect cdc 0 -expect sdc 3
+design -reset
+# and through read_verilog
+read_verilog -sv sdc.sv
+hierarchy -check -top sdc
+checkrtl -rule cdc -rule rdc -rule sdc -expect cdc 1 -expect sdc 0
+checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc.sdc -expect cdc 0 -expect sdc 3

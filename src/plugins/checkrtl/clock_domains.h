@@ -62,6 +62,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "sdc.h"
 #include "comb_graph.h"
 
 YOSYS_NAMESPACE_BEGIN
@@ -272,6 +273,7 @@ public:
 		std::string name;
 		size_t bits = 0, high_bits = 0, low_bits = 0;
 		size_t also_async_bits = 0; // ... of which also have an asynchronous reset
+		bool local = false;         // computed from registers: a clear, not a reset of the design
 	};
 	const std::vector<SyncResetInfo> &sync_resets() const { return sync_resets_; }
 	// Flip-flop bits with no reset at all, asynchronous or synchronous.
@@ -286,6 +288,13 @@ public:
 
 	// The `power` rule works from this.
 	PowerSpec power;
+	// The constraints of the design (`-sdc`), for rule `sdc`; may be null.
+	const checkrtl_sdc::Sdc *sdc = nullptr;
+	const DesignGraph *sdc_design = nullptr;
+	// What rule `sdc` has to say that is not a violation of a signal: for
+	// the report.
+	std::vector<std::string> sdc_notes;
+	std::string sdc_summary; // one line: what was read and applied
 	// The `connspec` rule checks these.
 	std::vector<ConnSpec> conn_specs;
 	// The `depth` rule reports combinational paths longer than this.
@@ -300,6 +309,7 @@ public:
 
 	std::vector<Instance> instances_;
 	std::vector<std::string> root_names_;
+	std::vector<std::pair<uint32_t, BitId>> root_sites_; // (instance, bit) of each root
 	std::vector<DomainInfo> domains_[2];
 	std::vector<DesignFinding> findings_;
 	std::unordered_map<const ModuleGraph *, std::vector<uint32_t>> by_module_;

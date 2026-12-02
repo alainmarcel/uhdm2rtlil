@@ -1,0 +1,276 @@
+// checkrtl: SDC reader.  See sdc.h.
+#include "sdc.h"
+
+#include <cstdlib>
+#include <fstream>
+#include <sstream>
+
+namespace checkrtl_sdc {
+
+namespace {
+
+// A word of a command: plain text, or a bracketed query / braced list with
+// its own words.
+struct Word {
+	enum Kind { Text, Query, List } kind = Text;
+	std::string text;        // Text
+	std::vector<Word> words; // Query: `get_ports` `x`; List: the elements
+};
+
+struct Lexer {
+	const std::string &s;
+	size_t i = 0;
+	std::string error;
+
+	explicit Lexer(const std::string &s) : s(s) {}
+
+	void skip_space()
+	{
+		while (i < s.size() && (s[i] == ' ' || s[i] == '\t'))
+			i++;
+	}
+
+	// Words up to `close` (0: the end of the command).
+	std::vector<Word> words(char close)
+	{
+		std::vector<Word> out;
+		for (;;) {
+			skip_space();
+			if (i >= s.size()) {
+				if (close != 0)
+					error = std::string("missing `") + close + "`";
+				return out;
+			}
+			char c = s[i];
+			if (c == close) {
+				i++;
+				return out;
+			}
+			Word w;
+			if (c == '[') {
+				i++;
+				w.kind = Word::Query;
+				w.words = words(']');
+			} else if (c == '{') {
+				i++;
+				w.kind = Word::List;
+				w.words = words('}');
+			} else if (c == '"') {
+				size_t end = s.find('"', i + 1);
+				if (end == std::string::npos) {
+					error = "missing closing quote";
+					return out;
+				}
+				// A quoted string is a list of its words.
+				std::string inner = s.substr(i + 1, end - i - 1);
+				i = end + 1;
+				Lexer sub(inner);
+				w.kind = Word::List;
+				w.words = sub.words(0);
+			} else {
+				// A bus index is part of the name: `data[3]`, `u/q[0]`.
+				size_t start = i;
+				while (i < s.size() && s[i] != ' ' && s[i] != '\t' && s[i] != ']' && s[i] != '}' && s[i] != '{') {
+					if (s[i] == '[') {
+						size_t end = s.find(']', i);
+						bool index = end != std::string::npos && end > i + 1 &&
+							     s.find_first_not_of("0123456789:*", i + 1) == end;
+						if (!index || i == start)
+							break;
+						i = end;
+					}
+					i++;
+				}
+				w.text = s.substr(start, i - start);
+				if (w.text.empty()) {
+					error = std::string("unexpected `") + s[i] + "`";
+					return out;
+				}
+			}
+			if (!error.empty())
+				return out;
+			out.push_back(std::move(w));
+		}
+	}
+};
+
+// The objects a word names: `[get_ports {a b}]`, `{a b}`, `a`.
+void objects_of(const Word &w, Object::Kind kind, std::vector<Object> &out)
+{
+	if (w.kind == Word::Text) {
+		std::string name = w.text;
+		// `\[` in a name is Tcl quoting of a bus index.
+		for (size_t p; (p = name.find('\\')) != std::string::npos;)
+			name.erase(p, 1);
+		out.push_back(Object{kind, name});
+		return;
+	}
+	if (w.kind == Word::List) {
+		for (auto &e : w.words)
+			objects_of(e, kind, out);
+		return;
+	}
+	if (w.words.empty() || w.words[0].kind != Word::Text)
+		return;
+	const std::string &query = w.words[0].text;
+	Object::Kind k = query == "get_ports" || query == "all_inputs" ? Object::Port
+			 : query == "get_pins" ? Object::Pin
+			 : query == "get_nets" ? Object::Net
+			 : query == "get_clocks" ? Object::Clock
+						 : Object::Unknown;
+	for (size_t a = 1; a < w.words.size(); a++) {
+		const Word &arg = w.words[a];
+		if (arg.kind == Word::Text && arg.text.size() > 1 && arg.text[0] == '-' && !isdigit((unsigned char)arg.text[1])) {
+			// -hierarchical, -quiet ...; -filter takes a value
+			if (arg.text == "-filter" || arg.text == "-of_objects" || arg.text == "-of")
+				a++;
+			continue;
+		}
+		objects_of(arg, k, out);
+	}
+}
+
+std::vector<std::string> names_of(const Word &w)
+{
+	std::vector<Object> objects;
+	objects_of(w, Object::Clock, objects);
+	std::vector<std::string> names;
+	for (auto &o : objects)
+		names.push_back(o.name);
+	return names;
+}
+
+} // namespace
+
+std::string load_sdc(const std::string &path, Sdc &sdc)
+{
+	std::ifstream in(path);
+	if (!in)
+		return "cannot read '" + path + "'";
+	sdc.file = path;
+	sdc.loaded = true;
+	std::string line, command;
+	int line_no = 0, command_line = 0;
+	auto problem = [&](const std::string &what) { sdc.problems.push_back(path + ":" + std::to_string(command_line) + ": " + what); };
+	auto run = [&]() {
+		// Drop a comment that follows a command: `; # ...` or ` # ...`.
+		std::string text = command;
+		command.clear();
+		int depth = 0;
+		for (size_t i = 0; i < text.size(); i++) {
+			if (text[i] == '[' || text[i] == '{')
+				depth++;
+			else if (text[i] == ']' || text[i] == '}')
+				depth--;
+			else if (depth == 0 && (text[i] == ';' || (text[i] == '#' && (i == 0 || text[i - 1] == ' ' || text[i - 1] == '\t')))) {
+				text.erase(i);
+				break;
+			}
+		}
+		Lexer lexer(text);
+		std::vector<Word> words = lexer.words(0);
+		if (!lexer.error.empty()) {
+			problem(lexer.error);
+			return;
+		}
+		if (words.empty() || words[0].kind != Word::Text)
+			return;
+		const std::string &name = words[0].text;
+		auto is_option = [&](const Word &w) { return w.kind == Word::Text && w.text.size() > 1 && w.text[0] == '-' && !isdigit((unsigned char)w.text[1]); };
+		if (name == "set_case_analysis") {
+			if (words.size() < 3 || words[1].kind != Word::Text) {
+				problem("set_case_analysis: expected a value and an object");
+				return;
+			}
+			const std::string &value = words[1].text;
+			if (value != "0" && value != "1" && value != "zero" && value != "one") {
+				problem("set_case_analysis: value `" + value + "` is not used (only 0 and 1)");
+				return;
+			}
+			std::vector<Object> objects;
+			for (size_t a = 2; a < words.size(); a++)
+				objects_of(words[a], Object::Unknown, objects);
+			for (auto &object : objects)
+				sdc.cases.push_back(CaseAnalysis{value == "1" || value == "one", object, command_line});
+			return;
+		}
+		if (name == "create_clock" || name == "create_generated_clock") {
+			Clock clock;
+			clock.generated = name == "create_generated_clock";
+			clock.line = command_line;
+			for (size_t a = 1; a < words.size(); a++) {
+				const Word &w = words[a];
+				if (!is_option(w)) {
+					objects_of(w, Object::Unknown, clock.objects);
+					continue;
+				}
+				if (w.text == "-add" || w.text == "-invert" || w.text == "-combinational")
+					continue;
+				if (a + 1 >= words.size()) {
+					problem(name + ": " + w.text + " has no value");
+					return;
+				}
+				const Word &value = words[++a];
+				if (w.text == "-name" && value.kind == Word::Text)
+					clock.name = value.text;
+				else if (w.text == "-period" && value.kind == Word::Text)
+					clock.period = atof(value.text.c_str());
+				else if (w.text == "-source") {
+					std::vector<Object> source;
+					objects_of(value, Object::Unknown, source);
+					if (!source.empty())
+						clock.source = source[0];
+				}
+				// -waveform, -divide_by, -multiply_by, -edges ...: a value, not used
+			}
+			if (clock.name.empty() && !clock.objects.empty())
+				clock.name = clock.objects[0].name;
+			if (clock.name.empty()) {
+				problem(name + ": no name and no object");
+				return;
+			}
+			sdc.clocks.push_back(std::move(clock));
+			return;
+		}
+		if (name == "set_clock_groups") {
+			ClockGroups groups;
+			groups.line = command_line;
+			for (size_t a = 1; a < words.size(); a++) {
+				const Word &w = words[a];
+				if (!is_option(w))
+					continue;
+				if (w.text == "-asynchronous" || w.text == "-logically_exclusive" || w.text == "-physically_exclusive")
+					groups.relation = w.text.substr(1);
+				else if (w.text == "-group" && a + 1 < words.size())
+					groups.groups.push_back(names_of(words[++a]));
+				else if (w.text == "-name" && a + 1 < words.size())
+					a++;
+			}
+			sdc.groups.push_back(std::move(groups));
+			return;
+		}
+		sdc.skipped_commands++;
+	};
+	while (std::getline(in, line)) {
+		line_no++;
+		if (!line.empty() && line.back() == '\r')
+			line.pop_back();
+		size_t first = line.find_first_not_of(" \t");
+		if (command.empty()) {
+			if (first == std::string::npos || line[first] == '#')
+				continue;
+			command_line = line_no;
+		}
+		if (!line.empty() && line.back() == '\\') {
+			command += line.substr(0, line.size() - 1) + " ";
+			continue;
+		}
+		command += line;
+		run();
+	}
+	if (!command.empty())
+		run();
+	return "";
+}
+
+} // namespace checkrtl_sdc
