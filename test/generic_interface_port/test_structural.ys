@@ -1,0 +1,6 @@
+# Both generic ports reach the connected interface: r = d + 1, p = d ^ r.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt_clean
+sat -verify -set d 4'h5 -prove r 4'h6 -prove p 4'h3
+sat -verify -set d 4'hf -prove r 4'h0 -prove p 4'hf
