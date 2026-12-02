@@ -96,6 +96,19 @@ struct ConnSpec {
 // Returns an error message, empty on success.
 std::string load_conn_specs(const std::string &filename, std::vector<ConnSpec> &specs);
 
+// Power intent, from `checkrtl -power <file.json>` (checks/power.cc).
+struct PowerSpec {
+	struct Domain {
+		std::string name;
+		std::vector<std::string> instances; // instance paths; `*`, `?` wildcards
+		bool switchable = true;
+	};
+	std::vector<Domain> domains;
+	std::vector<std::string> isolation; // module names of isolation cells
+};
+// Returns an error message, empty on success.
+std::string load_power_spec(const std::string &filename, PowerSpec &spec);
+
 // The context-free facts of one module.
 class ModuleSeq {
 public:
@@ -150,6 +163,8 @@ public:
 		auto it = regs_by_q_.find(node);
 		return it == regs_by_q_.end() ? nullptr : &it->second;
 	}
+	// The net is driven by an output of a child instance.
+	bool driven_by_child(CombNode node) const { return child_outputs_.count(node) != 0; }
 	CombNode net_of(const RTLIL::SigBit &bit) const { return bit.wire ? CombNode(graph_.net(graph_.bit_id(bit))) : none; }
 
 	// Where a net comes from when it is read as a clock, or as a reset.
@@ -252,6 +267,8 @@ public:
 	size_t unknown_clock_bits() const { return unknown_clock_bits_; }
 	size_t no_async_reset_bits() const { return no_async_reset_bits_; }
 
+	// The `power` rule works from this.
+	PowerSpec power;
 	// The `connspec` rule checks these.
 	std::vector<ConnSpec> conn_specs;
 	// The `depth` rule reports combinational paths longer than this.

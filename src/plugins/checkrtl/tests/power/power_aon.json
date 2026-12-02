@@ -1,0 +1,2 @@
+{"domains": [{"name": "PD_CORE", "instances": ["u_core"], "switchable": false}],
+ "isolation": ["*_iso"]}

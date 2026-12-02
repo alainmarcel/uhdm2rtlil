@@ -1,0 +1,15 @@
+# 3 findings: outputs of the switchable domain that reach an output of the
+# design, another module's register, and an operator in the top module, with
+# no isolation cell.  The one that goes through clamp_iso is fine.  A domain
+# that is not switchable needs none.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top power
+checkrtl -rule power -power power.json -expect power 3
+design -reset
+# and through read_verilog
+read_verilog -sv power.sv
+hierarchy -check -top power
+checkrtl -rule power -power power.json -expect power 3
+checkrtl -rule power -power power_aon.json -expect power 0
+checkrtl -rule power -expect power 0

@@ -37,6 +37,7 @@ the graph built from it.
 | `fsm` | A state that cannot be reached, or that no case item handles. |
 | `dead` | An instance or a case item that can have no effect. |
 | `connspec` | A connection required or forbidden by the `-connections` file. |
+| `power` | An output of a switchable power domain used with no isolation cell. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -46,6 +47,7 @@ Options (`help checkrtl` prints the same list):
 | `-public` | Report only wires with a public name (skip `$` wires). |
 | `-all` | Also report what the rules leave out by default; see below. |
 | `-connections <file.json>` | For `connspec`: the connections the design must or must not have. |
+| `-power <file.json>` | For `power`: the power domains and the isolation cell modules. |
 | `-max-depth <n>` | For `depth`: report combinational paths of more than `<n>` levels (default 40). |
 | `-max-pins <n>` | Name at most `n` drivers or users per finding (default 3). |
 | `-assert` | Fail if there is any finding. |
@@ -655,6 +657,36 @@ Findings are on the `to` signal: `missing` when an expected connection is not
 there (saying, for `direct`, whether there is logic on the way), `forbidden`
 when a path exists that should not. A name that does not exist in the design
 is an error. Without a file the rule checks nothing.
+
+## Power domains
+
+When a power domain is switched off, its outputs float; every signal that
+leaves it for logic that is still powered must go through an isolation cell.
+RTLIL carries no power intent, so the domains come from a file, `checkrtl
+-power <file.json>` (`checks/power.cc`):
+
+```json
+{"domains": [
+   {"name": "PD_CORE", "instances": ["u_core", "u_dbg.u_trace*"]},
+   {"name": "PD_AON",  "instances": ["u_pmu"], "switchable": false}
+ ],
+ "isolation": ["*_iso", "iso_*"]}
+```
+
+A domain is a set of instances, by their path from the top module (`*` and
+`?` are wildcards); everything below such an instance belongs to the domain,
+unless it is given to another one. What is in no domain is the top domain,
+always on. `isolation` lists the modules that are isolation cells.
+
+For every output of a switchable domain, `power` follows the wire, up and
+down the hierarchy, until it is used: by an operator, a condition, a
+register, or an output of the design. A use inside an isolation cell is what
+should happen; a use anywhere else outside the domain is a `no_isolation`
+finding on the output of the domain, naming the first such use.
+
+Not checked: that the isolation cell is in a domain that stays on, its
+enable, level shifters, and retention. A domain no instance belongs to is an
+error. Without a file the rule checks nothing.
 
 ## Waivers
 

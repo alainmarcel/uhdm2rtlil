@@ -45,6 +45,9 @@ void looppath_instance(DesignCdc::Elab &e, uint32_t ci);
 // checks/connspec.cc
 void connspec_run(DesignCdc::Elab &e);
 
+// checks/power.cc
+void power_run(DesignCdc::Elab &e);
+
 // checks/depth.cc
 void depth_run(DesignCdc::Elab &e, int max_depth);
 
@@ -929,6 +932,8 @@ struct DesignCdc::Elab {
 			depth_run(*this, dc.max_depth);
 		if (wants("connspec"))
 			connspec_run(*this);
+		if (wants("power"))
+			power_run(*this);
 		bool want_tags = wants("reconv") || wants("cdcbus");
 		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || want_tags;
 		bool want_reset = wants("rdc");

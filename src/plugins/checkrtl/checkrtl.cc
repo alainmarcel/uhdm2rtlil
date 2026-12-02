@@ -64,6 +64,11 @@ struct CheckRtlPass : public Pass {
 		log("    -expect <id> <n>\n");
 		log("        Fail with an error unless rule <id> has exactly <n> findings.\n");
 		log("\n");
+		log("    -power <file.json>\n");
+		log("        For 'power': the power domains, as sets of instances, and the\n");
+		log("        modules that are isolation cells: {\"domains\": [{\"name\": \"PD_CORE\",\n");
+		log("        \"instances\": [\"u_core\"]}], \"isolation\": [\"*_iso\"]}.\n");
+		log("\n");
 		log("    -connections <file.json>\n");
 		log("        For 'connspec': connections the design must or must not have,\n");
 		log("        {\"connections\": [{\"from\": \"u_a.irq\", \"to\": \"u_b.irq_in[3]\",\n");
@@ -106,6 +111,7 @@ struct CheckRtlPass : public Pass {
 		std::string json_file;
 		SyncModules sync_modules;
 		std::vector<ConnSpec> conn_specs;
+		PowerSpec power;
 		std::vector<Waiver> waivers;
 
 		auto rule_arg = [&](const std::string &id) {
@@ -143,6 +149,12 @@ struct CheckRtlPass : public Pass {
 			if (args[argidx] == "-expect" && argidx + 2 < args.size()) {
 				std::string id = rule_arg(args[++argidx]);
 				expected[id] = atoi(args[++argidx].c_str());
+				continue;
+			}
+			if (args[argidx] == "-power" && argidx + 1 < args.size()) {
+				std::string error = load_power_spec(args[++argidx], power);
+				if (!error.empty())
+					log_cmd_error("checkrtl -power: %s.\n", error);
 				continue;
 			}
 			if (args[argidx] == "-connections" && argidx + 1 < args.size()) {
@@ -250,6 +262,7 @@ struct CheckRtlPass : public Pass {
 		log("\nPhase 4: checks.\n");
 		cdc.max_depth = options.max_depth;
 		cdc.conn_specs = conn_specs;
+		cdc.power = power;
 		cdc.run_rules(enabled, options.report_all);
 		context.cdc = &cdc;
 		for (auto &module_graph : graph.modules()) {
