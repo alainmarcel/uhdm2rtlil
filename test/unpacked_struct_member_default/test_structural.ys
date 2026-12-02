@@ -1,0 +1,8 @@
+# Member defaults are the struct variables' init values, and the initial
+# write of p1.hi merges on top of p1.lo's default.
+read_uhdm slpp_all/surelog.uhdm
+select -assert-count 1 w:p1 a:init=8'b01011010 %i
+select -assert-count 1 w:p2 a:init=8'b00111001 %i
+hierarchy -check -top dut
+proc; opt_clean
+sat -verify -prove lo 4'h5 -prove hi 4'ha -prove l2 4'h9

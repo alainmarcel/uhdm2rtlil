@@ -7091,6 +7091,55 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
         uhdm_trace("UHDM: Finished importing all nets\n");
         log_flush();
     }
+
+    // Members of an unpacked structure can have default values (LRM 7.2.2):
+    // `struct { bit [3:0] lo = c; bit [3:0] hi; } p1;` initializes p1.lo.
+    // Surelog models such a declaration as a logic_net (or a struct_var)
+    // typed by the struct; the defaults live only on the typespec members,
+    // so p1.lo read X (sv-tests unpacked-structures-members-default-value).
+    // Record them as the wire's \init (members without one stay X), so a
+    // later initial-block write of another member merges on top.
+    {
+        auto apply_member_defaults = [&](const UHDM::any* obj, const UHDM::ref_typespec* rts) {
+            if (!obj || !rts || !rts->Actual_typespec()) return;
+            auto st = dynamic_cast<const UHDM::struct_typespec*>(rts->Actual_typespec());
+            if (!st || !st->Members()) return;
+            RTLIL::Wire* wire = module->wire(RTLIL::escape_id(std::string(obj->VpiName())));
+            if (!wire || wire->attributes.count(ID::init)) return;
+            RTLIL::Const init(RTLIL::State::Sx, wire->width);
+            bool any_default = false;
+            int msb = wire->width;   // the first member is at the MSB end
+            for (auto m : *st->Members()) {
+                int mw = 0;
+                if (m->Typespec() && m->Typespec()->Actual_typespec())
+                    mw = get_width_from_typespec(m->Typespec()->Actual_typespec(), nullptr);
+                if (mw <= 0 || mw > msb) return;
+                msb -= mw;
+                if (const expr* dv = m->Default_value()) {
+                    RTLIL::SigSpec val = import_expression(dv);
+                    if (!val.is_fully_const() || val.size() == 0) return;
+                    RTLIL::Const c = val.as_const();
+                    c.resize(mw, RTLIL::State::S0);
+                    for (int b = 0; b < mw; b++) init.set(msb + b, c[b]);
+                    any_default = true;
+                }
+            }
+            if (msb != 0 || !any_default) return;
+            wire->attributes[ID::init] = init;
+            uhdm_trace("UHDM: struct member defaults give '%s' init %s\n",
+                wire->name.str().c_str(), log_const(init));
+        };
+        if (uhdm_module->Nets())
+            for (auto n : *uhdm_module->Nets())
+                if (auto ln = dynamic_cast<const UHDM::logic_net*>(n))
+                    apply_member_defaults(ln, ln->Typespec());
+        if (uhdm_module->Variables())
+            for (auto v : *uhdm_module->Variables())
+                if (v->UhdmType() == uhdmstruct_var) {
+                    auto sv = any_cast<const UHDM::struct_var*>(v);
+                    if (!sv->Expr()) apply_member_defaults(sv, sv->Typespec());
+                }
+    }
     
     // Pre-scan processes to detect shift registers
     // This must be done BEFORE creating memories or importing array_nets

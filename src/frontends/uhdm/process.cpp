@@ -5429,6 +5429,17 @@ static bool initial_is_const_slice_writes(const any* stmt) {
                     return expr_is_compile_time(ips->Base_expr()) &&
                            expr_is_compile_time(ips->Width_expr());
                 }
+                case vpiHierPath: {
+                    // A struct member (`p1.hi = 4'ha`): a constant slice of the
+                    // struct's wire when every path element is a plain name.
+                    // As a comb write it drove the whole struct continuously
+                    // and dropped the other members' defaults.
+                    auto hp = any_cast<const hier_path*>(a->Lhs());
+                    if (!hp->Path_elems() || hp->Path_elems()->size() < 2) return false;
+                    for (auto e : *hp->Path_elems())
+                        if (e->VpiType() != vpiRefObj) return false;
+                    return true;
+                }
                 default:
                     return false;
             }
@@ -6866,12 +6877,23 @@ void UhdmImporter::import_initial_comb(const process_stmt* uhdm_process, RTLIL::
     for (const auto& [sig_name_t, tw_t] : signal_temp_wires)
         comb_signal_temp_map[sig_name_t] = tw_t;
 
-    // Initialize temp wires with current signal values
+    // Initialize temp wires with current signal values.  An initial block
+    // runs at time 0, where a variable holds its INITIAL value: a whole wire
+    // with an \init (struct member defaults, `reg r = 5`) starts from it, so
+    // `p1.hi = 4'ha; $display(p1.lo)` reads the default, not X (sv-tests
+    // unpacked-structures-members-default-value).
     for (const auto& [sig_name, temp_wire] : signal_temp_wires) {
         if (signal_specs.count(sig_name)) {
             RTLIL::SigSpec lhs_spec = signal_specs[sig_name];
+            RTLIL::SigSpec start = lhs_spec;
+            if (lhs_spec.is_wire()) {
+                RTLIL::Wire* w = lhs_spec.as_wire();
+                auto it = w->attributes.find(ID::init);
+                if (it != w->attributes.end() && it->second.size() == w->width)
+                    start = RTLIL::SigSpec(it->second);
+            }
             yosys_proc->root_case.actions.push_back(
-                RTLIL::SigSig(RTLIL::SigSpec(temp_wire), lhs_spec)
+                RTLIL::SigSig(RTLIL::SigSpec(temp_wire), start)
             );
         }
     }
