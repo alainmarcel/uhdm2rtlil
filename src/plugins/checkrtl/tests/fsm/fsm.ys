@@ -1,0 +1,11 @@
+# 2 findings: a state with a case item that is never assigned, and a state
+# that is entered with no case item and no default.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top fsm
+checkrtl -rule fsm -expect fsm 2
+design -reset
+# and through read_verilog
+read_verilog -sv fsm.sv
+hierarchy -check -top fsm
+checkrtl -rule fsm -expect fsm 2

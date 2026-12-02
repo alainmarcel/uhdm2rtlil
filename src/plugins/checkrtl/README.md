@@ -34,6 +34,7 @@ the graph built from it.
 | `portwidth` | A signal connected to a wider port. |
 | `tristate` | Tri-state drivers that can fight, or that are not at a port. |
 | `depth` | A combinational path with more levels of logic than `-max-depth`. |
+| `fsm` | A state that cannot be reached, or that no case item handles. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -588,6 +589,23 @@ captured signal, on its worst bit, with where the path comes from. This is an
 RTL estimate, not a timing analysis: a 64-bit adder and a 2-bit one are both
 one level. Loops unrolled by the frontend (`while`, `for` with `break`) are
 where the very long paths come from.
+
+## State machines
+
+`fsm` finds state registers by what they hold, not by their name: a register
+of two bits or more that is only ever assigned constants (the states) or its
+own value, and that the design compares with constants (`case (state)`, or
+`state == S`). The next state may go through other variables on the way
+(`state <= next_state`, with `next_state` set in an `always_comb`)
+(`checks/fsm.cc`).
+
+| Kind | Meaning |
+|---|---|
+| `unreachable` | A state is tested (a `case` item, or a comparison) but never assigned, and is not the reset or initial value: the logic for it is dead. |
+| `unhandled` | A state is assigned but no `case` item tests it, and the `case` has no `default`, or an empty one. Only reported when every test of the state is a `case` item. |
+
+Not recognised: one-hot machines written as `case (1'b1)`, state held in a
+struct field or an array element, and a next state computed by arithmetic.
 
 ## Waivers
 
