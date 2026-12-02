@@ -927,8 +927,13 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
     for (auto module : design->modules()) {
         if (defs_with_tf.count(def_name_of(module->name.str()))) continue;
         bool has_internal_wire = false;
+        // A port with an initializer (`output reg [31:0] x = 1`) is content
+        // too: read_slang drives it, and a black box would drop the value.
         for (auto w : module->wires())
-            if (!w->port_input && !w->port_output) { has_internal_wire = true; break; }
+            if ((!w->port_input && !w->port_output) || w->attributes.count(ID::init)) {
+                has_internal_wire = true;
+                break;
+            }
         if (has_internal_wire) continue;
         // A module is considered blackbox if it has no implementation:
         // no processes, no cells, no memories, and no connections (continuous assignments)
@@ -7723,11 +7728,34 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
             }
         }
     }
-    if (is_top_module && uhdm_module->Ports()) {
+    // A submodule imported from its DEFINITION (not an elaborated instance)
+    // has no parent wiring on its ports: a CONSTANT High_conn there is the
+    // initialiser too (`output reg [31:0] x = 1, y = 2` in a child, Icarus
+    // ivtest module_output_port_list_def -- x and y read X).
+    // Surelog keeps the initialiser on the DEFINITION's port only: an
+    // elaborated instance's output port has no high_conn for it (Surelog
+    // #4350 -- it used to, and that constant was then connected to the
+    // output of every unconnected instance).  Read it from the definition.
+    const module_inst* init_def = nullptr;
+    if (uhdm_design && uhdm_design->AllModules())
+        for (auto m : *uhdm_design->AllModules())
+            if (m != uhdm_module && m->VpiDefName() == uhdm_module->VpiDefName()) {
+                init_def = m;
+                break;
+            }
+    auto def_port_init = [&](const port* p) -> const any* {
+        if (!init_def || !init_def->Ports()) return nullptr;
+        for (auto dp : *init_def->Ports())
+            if (dp->VpiName() == p->VpiName()) return dp->High_conn();
+        return nullptr;
+    };
+    if ((is_top_module || !self_is_elab) && uhdm_module->Ports()) {
         for (auto port : *uhdm_module->Ports()) {
             const any* hc = port->High_conn();
+            if (!hc && port->VpiDirection() == vpiOutput) hc = def_port_init(port);
             if (!hc) continue;
             if (port->VpiDirection() != vpiOutput) continue;
+            if (!is_top_module && hc->UhdmType() != uhdmconstant) continue;
             // Skip interface/ref_obj wiring already handled elsewhere
             // (interface ports, generate-block port hookups, default
             // input/inout passthroughs).

@@ -1,0 +1,7 @@
+# The unconnected instance elaborates, and the child's outputs carry their
+# initial values.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt_clean
+select -assert-count 1 w:px a:init=1 %i
+select -assert-count 1 w:py a:init=2 %i
