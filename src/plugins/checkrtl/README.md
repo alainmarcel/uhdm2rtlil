@@ -93,8 +93,9 @@ Phase 3: clock and reset tracing.
 | `checks/connectivity.cc` | Rules `undriven`, `initonly` and `unused`. |
 | `checks/comb_loop.cc` | Rule `combloop`. |
 | `checks/multi_driver.cc` | Rule `multidriven`. |
-| `checks/cdc.cc` | Rules `cdc` and `rdc`. |
-| `tests/` | One `<name>.sv` or `.il` design and one `<name>.ys` script per test; `run_tests.sh` runs them all. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
+| `clock_elab.h` | Internal: the elaboration behind `DesignCdc`, shared by the rule files that work on the elaborated design. |
+| `checks/design_rules.cc` | The rules that work on the elaborated design (`cdc`, `rdc` ...): one shared path from per-instance findings to reports. |
+| `tests/` | One subdirectory per rule; in it, one `<name>.sv` or `.il` design and one `<name>.ys` script per test. `run_tests.sh` runs them all. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
 
 Build and test from the repository root:
 
@@ -446,7 +447,7 @@ misspelt waiver does not go unnoticed.
 2. Declare its factory at the bottom of `check.h` and add it to `all_checks()`
    in `check.cc`.
 3. Add the file to `CHECKRTL_SOURCES` in the top-level `CMakeLists.txt`.
-4. Add `tests/<name>.sv` and `tests/<name>.ys`, ending the script with
+4. Add `tests/<rule>/<name>.sv` and `tests/<rule>/<name>.ys`, ending the script with
    `checkrtl -expect <rule> <n>`.
 
 ## Sweep over the repository's tests

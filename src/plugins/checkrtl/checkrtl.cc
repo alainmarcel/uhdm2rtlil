@@ -226,7 +226,7 @@ struct CheckRtlPass : public Pass {
 
 		// ---- Phase 4: the checks ---------------------------------------
 		log("\nPhase 4: checks.\n");
-		cdc.find_crossings(enabled.count("cdc"), enabled.count("rdc"), options.report_all);
+		cdc.run_rules(enabled, options.report_all);
 		context.cdc = &cdc;
 		for (auto &module_graph : graph.modules()) {
 			log("Checking module %s (%d wire bits, %d graph nodes)...\n", module_graph->module()->name.unescape(),
@@ -253,7 +253,7 @@ struct CheckRtlPass : public Pass {
 			std::ofstream out(json_file);
 			if (!out)
 				log_cmd_error("checkrtl: cannot write '%s'.\n", json_file);
-			reporter.write_json(out, graph);
+			reporter.write_json(out, graph, enabled);
 		}
 
 		for (auto &it : expected)

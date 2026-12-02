@@ -97,7 +97,8 @@ public:
 	int total() const { return total_; }
 	const std::vector<Finding> &findings() const { return findings_; }
 	// Machine-readable copy of every finding, for scripts.
-	void write_json(std::ostream &out, const DesignGraph &design) const;
+	// `rules` is the list of rule ids that ran.
+	void write_json(std::ostream &out, const DesignGraph &design, const std::set<std::string> &rules) const;
 
 private:
 	std::vector<Finding> findings_;
@@ -133,8 +134,8 @@ std::vector<std::unique_ptr<Check>> all_checks();
 std::unique_ptr<Check> make_connectivity_check(); // undriven, initonly, unused
 std::unique_ptr<Check> make_comb_loop_check();    // combloop
 std::unique_ptr<Check> make_multi_driver_check(); // multidriven
-std::unique_ptr<Check> make_cdc_check();          // cdc
-std::unique_ptr<Check> make_rdc_check();          // rdc
+// The rules that work on the elaborated design (checks/design_rules.cc).
+std::vector<std::unique_ptr<Check>> make_design_rule_checks();
 
 } // namespace checkrtl
 YOSYS_NAMESPACE_END

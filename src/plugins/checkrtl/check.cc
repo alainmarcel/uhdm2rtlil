@@ -159,9 +159,15 @@ std::string json_str(const std::string &s)
 
 } // namespace
 
-void Reporter::write_json(std::ostream &out, const DesignGraph &design) const
+void Reporter::write_json(std::ostream &out, const DesignGraph &design, const std::set<std::string> &rules) const
 {
-	out << "{\n  \"modules\": [";
+	out << "{\n  \"rules\": [";
+	bool first_rule = true;
+	for (auto &rule : rules) {
+		out << (first_rule ? "" : ", ") << json_str(rule);
+		first_rule = false;
+	}
+	out << "],\n  \"modules\": [";
 	bool first = true;
 	for (auto &graph : design.modules()) {
 		out << (first ? "\n" : ",\n") << "    {\"name\": " << json_str(graph->module()->name.unescape())
@@ -201,8 +207,8 @@ std::vector<std::unique_ptr<Check>> all_checks()
 	checks.push_back(make_connectivity_check());
 	checks.push_back(make_comb_loop_check());
 	checks.push_back(make_multi_driver_check());
-	checks.push_back(make_cdc_check());
-	checks.push_back(make_rdc_check());
+	for (auto &check : make_design_rule_checks())
+		checks.push_back(std::move(check));
 	return checks;
 }
 

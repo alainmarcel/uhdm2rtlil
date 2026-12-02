@@ -178,20 +178,15 @@ private:
 	std::unordered_map<const ModuleGraph *, std::unique_ptr<ModuleSeq>> seqs_;
 };
 
-struct CdcCrossing {
-	enum Kind {
-		SingleFlop, // captured directly, but the flop's output is used at once
-		Logic,      // captured through combinational logic
-		Memory,     // a memory written in one clock, read through a clocked port in another
-	};
-	Kind kind;
-	bool reset;                 // a reset domain crossing; a clock one otherwise
-	uint32_t instance;          // index into DesignCdc::instances()
-	BitId dest;                 // the capturing register bit (in the instance's module)
-	std::vector<DomainId> from; // launch domains other than `to`
-	DomainId to;
-	std::string source; // a launching register or memory, empty if not found
-	std::string why;    // what makes it illegal
+// A finding of a rule that works on the elaborated design: on one bit, in one
+// instance.  The rule file groups them and hands them to the Reporter.
+struct DesignFinding {
+	std::string rule;
+	std::string kind;
+	uint32_t instance; // index into DesignCdc::instances()
+	BitId dest;        // a bit of the instance's module
+	std::string text;
+	std::vector<std::string> pins;
 };
 
 // The design, elaborated.
@@ -208,16 +203,15 @@ public:
 	// Elaborates the design and traces its clocks and resets.
 	DesignCdc(const DesignGraph &design, const DesignSeq &seq);
 	~DesignCdc();
-	// Then finds the clock (`cdc`) and / or reset (`rdc`) domain crossings.
-	// A reset crossing into a flop with NO asynchronous reset is reported
-	// only when the launching reset is partial (other resettable flops are
-	// not reset with it), unless `every_unreset_flop` asks for all of them.
-	void find_crossings(bool cdc, bool rdc, bool every_unreset_flop);
+	// Then runs the rules that work on the elaborated design: `cdc`, `rdc`
+	// and the others listed in checks/design_rules.cc.  With `all`, also what
+	// the rules leave out by default.
+	void run_rules(const std::set<std::string> &rules, bool all);
 
 	const std::vector<Instance> &instances() const { return instances_; }
-	const std::vector<CdcCrossing> &crossings() const { return crossings_; }
-	// Crossings whose capturing register is in `graph`'s module.
-	const std::vector<uint32_t> &crossings_in(const ModuleGraph *graph) const;
+	const std::vector<DesignFinding> &findings() const { return findings_; }
+	// Findings whose bit is in `graph`'s module.
+	const std::vector<uint32_t> &findings_in(const ModuleGraph *graph) const;
 
 	// What the tracing found, for the report.  Index 0: clocks, 1: resets.
 	struct DomainInfo {
@@ -244,7 +238,7 @@ private:
 	std::vector<Instance> instances_;
 	std::vector<std::string> root_names_;
 	std::vector<DomainInfo> domains_[2];
-	std::vector<CdcCrossing> crossings_;
+	std::vector<DesignFinding> findings_;
 	std::unordered_map<const ModuleGraph *, std::vector<uint32_t>> by_module_;
 	std::vector<uint32_t> none_;
 	size_t register_bits_ = 0, unknown_clock_bits_ = 0, no_async_reset_bits_ = 0;

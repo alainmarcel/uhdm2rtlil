@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Run every checkrtl test script in this directory.  Each <name>.ys loads a
-# design and ends with `checkrtl ... -expect <rule> <n>`, so yosys itself
-# fails when the findings are not the expected ones.
+# Run every checkrtl test.  Tests live in one subdirectory per rule
+# (connectivity/, combloop/, cdc/ ...).  Each <dir>/<name>.ys loads a design
+# and ends with `checkrtl ... -expect <rule> <n>`, so yosys itself fails when
+# the findings are not the expected ones.  A script runs from its own
+# directory, so it names its files without a path.
 #
 # A script that contains `read_uhdm @UHDM@` also goes through the UHDM
 # frontend: Surelog compiles <name>.sv into a scratch directory and @UHDM@ is
@@ -16,37 +18,41 @@ yosys=${1:-$root/out/current/bin/yosys}
 plugin=${2:-$root/build/checkrtl.so}
 surelog=${3:-$root/build/third_party/Surelog/bin/surelog}
 uhdm_plugin=${4:-$root/build/uhdm2rtlil.so}
-cd "$here" || exit 1
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 fail=0
-for script in *.ys; do
+for path in "$here"/*/*.ys; do
+    dir=$(dirname "$path")
+    script=$(basename "$path")
     name=${script%.ys}
+    label=$(basename "$dir")/$name
+    cd "$dir" || exit 1
     plugins=(-m "$plugin")
     run=$script
     if grep -q '@UHDM@' "$script"; then
         if [ ! -x "$surelog" ] || [ ! -f "$uhdm_plugin" ]; then
-            echo "SKIP $name  (needs Surelog and uhdm2rtlil.so)"
+            echo "SKIP $label  (needs Surelog and uhdm2rtlil.so)"
             continue
         fi
-        "$surelog" -parse -nobuiltin -nocache -DSYNTHESIS -d uhdm -sv "$name.sv" -o "$scratch/$name" \
-            >"$scratch/$name.surelog.log" 2>&1
-        uhdm=$scratch/$name/slpp_all/surelog.uhdm
+        mkdir -p "$scratch/$label"
+        "$surelog" -parse -nobuiltin -nocache -DSYNTHESIS -d uhdm -sv "$name.sv" -o "$scratch/$label" \
+            >"$scratch/$label.surelog.log" 2>&1
+        uhdm=$scratch/$label/slpp_all/surelog.uhdm
         if [ ! -f "$uhdm" ]; then
-            cp "$scratch/$name.surelog.log" "$name.log"
-            echo "FAIL $name  (Surelog wrote no UHDM, see $here/$name.log)"
+            cp "$scratch/$label.surelog.log" "$name.log"
+            echo "FAIL $label  (Surelog wrote no UHDM, see $dir/$name.log)"
             fail=1
             continue
         fi
-        run=$scratch/$script
+        run=$scratch/$label.ys
         sed "s|@UHDM@|$uhdm|" "$script" >"$run"
         plugins+=(-m "$uhdm_plugin")
     fi
     if "$yosys" -q "${plugins[@]}" -s "$run" >"$name.log" 2>&1; then
-        echo "PASS $name"
+        echo "PASS $label"
         rm -f "$name.log"
     else
-        echo "FAIL $name  (see $here/$name.log)"
+        echo "FAIL $label  (see $dir/$name.log)"
         fail=1
     fi
 done

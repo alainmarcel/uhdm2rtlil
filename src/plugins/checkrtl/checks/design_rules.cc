@@ -1,0 +1,111 @@
+// checkrtl: the rules that work on the elaborated design.
+//
+// Their analyses run on every instance of the design, with its clocks and
+// resets traced to the design's roots (clock_domains.h, clock_elab.h), and
+// record one DesignFinding per bit and per instance.  This file turns those
+// into the findings a user sees, the same way for every such rule:
+//
+//   * a finding is placed on a wire of the module that declares it;
+//   * adjacent bits of a wire with the same story are one finding;
+//   * the same finding in several instances of a module is one finding that
+//     names the first instance and says how many there are.
+
+#include <algorithm>
+#include <map>
+
+#include "../check.h"
+
+YOSYS_NAMESPACE_BEGIN
+namespace checkrtl {
+
+namespace {
+
+struct DesignRuleCheck : Check {
+	std::string rule, description;
+	DesignRuleCheck(const std::string &rule, const std::string &description) : rule(rule), description(description) {}
+
+	std::vector<Rule> rules() const override { return {{rule, description}}; }
+
+	void run(const CheckContext &context, const ModuleGraph &graph, Reporter &reporter) const override
+	{
+		if (!context.enabled.count(rule) || context.cdc == nullptr)
+			return;
+		const DesignCdc &cdc = *context.cdc;
+
+		// One record per bit and per instance.  Order them so that the bits
+		// of one wire in one instance are next to each other.
+		std::vector<uint32_t> order;
+		for (uint32_t i : cdc.findings_in(&graph))
+			if (cdc.findings()[i].rule == rule)
+				order.push_back(i);
+		auto key = [&](uint32_t i) {
+			const DesignFinding &f = cdc.findings()[i];
+			RTLIL::SigBit dest = graph.sigbit(f.dest);
+			return std::make_tuple(f.instance, graph.wire_base(dest.wire), f.kind, f.text, dest.offset);
+		};
+		std::sort(order.begin(), order.end(), [&](uint32_t a, uint32_t b) { return key(a) < key(b); });
+
+		struct Group {
+			const DesignFinding *first;
+			RTLIL::Wire *wire;
+			int lo, hi;
+		};
+		std::vector<Group> groups;
+		for (uint32_t i : order) {
+			const DesignFinding &f = cdc.findings()[i];
+			RTLIL::SigBit dest = graph.sigbit(f.dest);
+			Group *g = groups.empty() ? nullptr : &groups.back();
+			if (g != nullptr && g->first->instance == f.instance && g->wire == dest.wire && dest.offset == g->hi + 1 &&
+			    g->first->kind == f.kind && g->first->text == f.text)
+				g->hi = dest.offset;
+			else
+				groups.push_back({&f, dest.wire, dest.offset, dest.offset});
+		}
+
+		// The same finding in several instances of the module.
+		struct Report {
+			Finding finding;
+			std::string first_path;
+			int instances = 0;
+		};
+		std::vector<Report> reports;
+		std::map<std::string, size_t> seen;
+		for (auto &group : groups) {
+			const DesignFinding &d = *group.first;
+			int bits = group.hi - group.lo + 1;
+			Finding f{rule, d.kind, graph.module(), group.wire, group.lo, group.hi, d.text, d.pins, "", 1, bits};
+			std::string id = stringf("%s|%d|%d|%s|%s", group.wire->name.unescape(), group.lo, group.hi, d.kind, d.text);
+			auto it = seen.find(id);
+			if (it == seen.end()) {
+				seen[id] = reports.size();
+				reports.push_back({std::move(f), cdc.instances()[d.instance].path, 1});
+			} else {
+				reports[it->second].instances++;
+			}
+		}
+
+		for (auto &report : reports) {
+			if (!report.first_path.empty()) {
+				report.finding.pins.push_back("instance " + report.first_path);
+				report.finding.text += report.instances == 1
+							       ? stringf(" (in instance %s)", report.first_path)
+							       : stringf(" (in %d instances, the first is %s)", report.instances, report.first_path);
+			}
+			reporter.report(std::move(report.finding));
+		}
+	}
+};
+
+} // namespace
+
+std::vector<std::unique_ptr<Check>> make_design_rule_checks()
+{
+	std::vector<std::unique_ptr<Check>> checks;
+	auto add = [&](const char *rule, const char *description) { checks.push_back(std::make_unique<DesignRuleCheck>(rule, description)); };
+	add("cdc", "a signal that crosses to another clock domain without a synchronizer");
+	add("rdc", "a signal that crosses to another reset domain without a synchronizer");
+	return checks;
+}
+
+} // namespace checkrtl
+YOSYS_NAMESPACE_END
