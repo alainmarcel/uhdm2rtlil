@@ -231,8 +231,11 @@ public:
 	size_t unknown_clock_bits() const { return unknown_clock_bits_; }
 	size_t no_async_reset_bits() const { return no_async_reset_bits_; }
 
-private:
+	// Internal: the elaboration (clock_elab.h).  Public so that the rule
+	// files can work on it.
 	struct Elab;
+
+	// Internal as well: filled in by the elaboration and the rule files.
 	std::unique_ptr<Elab> elab_;
 
 	std::vector<Instance> instances_;

@@ -1,0 +1,15 @@
+# 2 findings: raw_rst_n used raw in two clocks (shared), and soft_a, generated
+# in clk_a, resetting a clk_b flop (unsynchronized).
+# Legal: por_n through a reset synchronizer per clock, and a reset generated
+# and used in the same clock.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top rstsync
+checkrtl -rule rstsync -expect rstsync 2
+design -reset
+# and through read_verilog
+read_verilog -sv rstsync.sv
+hierarchy -check -top rstsync
+checkrtl -rule rstsync -expect rstsync 2
+# -all adds nothing here: por_n only reaches synchronizer flops
+checkrtl -all -rule rstsync -expect rstsync 2

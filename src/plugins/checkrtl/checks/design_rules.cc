@@ -104,6 +104,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	auto add = [&](const char *rule, const char *description) { checks.push_back(std::make_unique<DesignRuleCheck>(rule, description)); };
 	add("cdc", "a signal that crosses to another clock domain without a synchronizer");
 	add("rdc", "a signal that crosses to another reset domain without a synchronizer");
+	add("rstsync", "an asynchronous reset that reaches flip-flops without a reset synchronizer of their clock");
 	return checks;
 }
 

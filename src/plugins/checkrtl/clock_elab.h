@@ -19,6 +19,23 @@ inline void add_all(std::vector<uint32_t> &into, const std::vector<uint32_t> &fr
 	into.erase(std::unique(into.begin(), into.end()), into.end());
 }
 
+// The launch domains of every node of one instance.
+struct ElabLaunch {
+	std::vector<uint32_t> set; // per node: index into sets
+	std::vector<bool> point;   // the node is the untouched output of a launching register
+	// A name to report instead of the node's own: "memory mem" for read
+	// data, the design-level name of a register in another instance.
+	std::unordered_map<CombNode, std::string> label;
+};
+
+// --- rules implemented in their own file -----------------------------------
+// `*_instance` is called for every instance that is not inside a trusted
+// synchronizer, with its launch domains; `*_finish` once at the end.
+
+// checks/rstsync.cc
+void rstsync_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &clocks);
+void rstsync_finish(DesignCdc::Elab &e);
+
 struct DesignCdc::Elab {
 	DesignCdc &dc;
 	static const CombNode none = CombNode(-1);
@@ -331,13 +348,7 @@ struct DesignCdc::Elab {
 		return union_memo[key] = set_id(merged);
 	}
 
-	struct Launch {
-		std::vector<uint32_t> set; // per node: index into sets
-		std::vector<bool> point;   // the node is the untouched output of a launching register
-		// A name to report instead of the node's own: "memory mem" for read
-		// data, the design-level name of a register in another instance.
-		std::unordered_map<CombNode, std::string> label;
-	};
+	using Launch = ElabLaunch;
 
 	// The launch domains of every node of one instance, for clocks or for
 	// resets.  Without `with_inputs` only what is launched inside the
@@ -803,28 +814,50 @@ struct DesignCdc::Elab {
 	{
 		enabled = rules;
 		report_all = all_unreset = all;
-		bool want_cdc = wants("cdc"), want_rdc = wants("rdc");
 		find_partial_resets();
-		bool want[2] = {want_cdc || want_rdc, want_rdc}; // the reset analysis needs the clock launch
+		// Every rule here needs the clock launch domains; `rdc` also needs
+		// the reset ones.
+		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync");
+		bool want_reset = wants("rdc");
+		if (!want_clock)
+			return;
 		// An instance comes after the one above it, so walking backwards
 		// handles every instance before the one that contains it.
-		for (int which = 0; which < 2; which++)
-			if (want[which])
-				for (uint32_t ci = uint32_t(ctx.size()); ci-- > 0;)
-					summarize_outputs(ci, which);
-		for (uint32_t ci = 0; ci < ctx.size(); ci++) {
-			Launch clocks = propagate(ci, CLOCK, true);
-			if (want_cdc && !dc.instances_[ci].trusted)
-				find_crossings(ci, CLOCK, clocks, clocks);
-			seed_children(ci, CLOCK, clocks);
-			if (!want_rdc)
-				continue;
-			Launch resets = propagate(ci, RESET, true);
-			if (!dc.instances_[ci].trusted)
-				find_crossings(ci, RESET, resets, clocks);
-			seed_children(ci, RESET, resets);
+		for (uint32_t ci = uint32_t(ctx.size()); ci-- > 0;) {
+			summarize_outputs(ci, CLOCK);
+			if (want_reset)
+				summarize_outputs(ci, RESET);
 		}
+		for (uint32_t ci = 0; ci < ctx.size(); ci++) {
+			bool trusted = dc.instances_[ci].trusted;
+			Launch clocks = propagate(ci, CLOCK, true);
+			seed_children(ci, CLOCK, clocks);
+			Launch resets;
+			if (want_reset) {
+				resets = propagate(ci, RESET, true);
+				seed_children(ci, RESET, resets);
+			}
+			if (trusted)
+				continue;
+			if (wants("cdc"))
+				find_crossings(ci, CLOCK, clocks, clocks);
+			if (wants("rdc"))
+				find_crossings(ci, RESET, resets, clocks);
+			if (wants("rstsync"))
+				rstsync_instance(*this, ci, clocks);
+		}
+		if (wants("rstsync"))
+			rstsync_finish(*this);
 	}
+
+	// Scratch space of the rules in their own files.
+	struct RstSyncUse {
+		size_t bits = 0;
+		uint32_t instance = 0;
+		BitId bit = 0;
+	};
+	// (reset roots, generating clock or kNoDomain, clock of the flops) -> use
+	std::map<std::tuple<std::vector<uint32_t>, DomainId, DomainId>, RstSyncUse> rstsync_uses;
 };
 
 } // namespace checkrtl

@@ -264,7 +264,8 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checks/connectivity.cc
     ${CHECKRTL_DIR}/checks/comb_loop.cc
     ${CHECKRTL_DIR}/checks/multi_driver.cc
-    ${CHECKRTL_DIR}/checks/design_rules.cc)
+    ${CHECKRTL_DIR}/checks/design_rules.cc
+    ${CHECKRTL_DIR}/checks/rstsync.cc)
 set(CHECKRTL_HEADERS
     ${CHECKRTL_DIR}/check.h
     ${CHECKRTL_DIR}/conn_graph.h
