@@ -30,6 +30,7 @@ the graph built from it.
 | `reconv` | Signals synchronized separately from one clock domain and then combined. |
 | `cdcbus` | Bits of a bus synchronized one by one and then looked at together. |
 | `xsource` | An `x` assigned to a signal that can reach an output or a register. |
+| `stuck` | A register that only ever gets one constant, or its own value. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -511,6 +512,23 @@ can disagree. Only signals that can reach something observable are reported
 (`-all` lifts that), once per net, under the designer's own wire rather than
 a port it is connected to. One finding per wire and kind, listing the bit
 ranges when there are several.
+
+## Stuck registers
+
+`stuck` reports registers that cannot change (`checks/stuck.cc`):
+
+| Kind | Meaning |
+|---|---|
+| `constant` | Every assignment to the register, reset included, gives it the same constant, and its initial value, if it has one, is that constant too. |
+| `hold` | The register is only ever assigned its own value: it keeps whatever it starts with. |
+
+A register that is assigned two different constants (a flag that is set and
+cleared, or reset to 0 and later set to 1) changes, and is not reported. The
+analysis is per bit, so the upper bits of a register wider than the values
+it takes (an `int` holding a small enum) are reported. It is local to the
+process or flip-flop cell: a register fed by a signal that is constant for
+another reason is not found. Only registers that can reach something
+observable are reported; `-all` lifts that.
 
 ## Waivers
 

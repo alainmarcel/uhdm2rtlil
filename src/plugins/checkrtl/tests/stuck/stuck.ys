@@ -1,0 +1,12 @@
+# 4 findings: a register with a reset value and nothing else, one that gets
+# the same constant on every path, one that only holds, and two constant bits
+# of a wider register.  A set/clear flag, a sticky flag and data are fine.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top stuck
+checkrtl -rule stuck -expect stuck 4
+design -reset
+# and through read_verilog
+read_verilog -sv stuck.sv
+hierarchy -check -top stuck
+checkrtl -rule stuck -expect stuck 4
