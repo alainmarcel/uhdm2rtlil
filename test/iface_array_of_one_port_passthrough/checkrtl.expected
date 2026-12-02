@@ -9,8 +9,7 @@ Violations: 4
   unused: a signal that is driven but never read, or not connected at all
     1. adapter#(REGISTERS=1,LOCAL_ADDRESS_WIDTH=16).bus_if.read_data [31:0]  [unused]  dut.sv:18.29-18.38
         wire is driven but never used (32 bits); driven by: port bus_if.read_data[0] of cell
-        u_adapter_common
-        ($paramod\adapter_common\REGISTERS=s32'00000000000000000000000000000001\ERROR_STATUS=s32'00000000000000000000000000000000)
+        u_adapter_common (adapter_common#(REGISTERS=1,ERROR_STATUS=0))
     2. adapter_common#(REGISTERS=1,ERROR_STATUS=0).bus_if.address [15:0]  [unused]  dut.sv:17.29-17.36
         input port is never used (16 bits)
     3. adapter_common#(REGISTERS=1,ERROR_STATUS=0).bus_if.read_data [31:0]  [unused]  dut.sv:18.29-18.38

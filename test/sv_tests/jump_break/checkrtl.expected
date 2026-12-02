@@ -4,20 +4,18 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 2
+Violations: 1
 
   depth: a combinational path with more levels of logic than -max-depth
     1. jump_tb.i_o [0]  [path]  dut.sv:6.44-6.47
-        the longest combinational path to this output is 566 levels deep (limit 40); it comes from
-        $auto$process.cpp:import_statement_comb$N
-    2. jump_tb.n [0]  [path]  dut.sv:6.76-6.77
-        the longest combinational path to this output is 564 levels deep (limit 40); it comes from
-        $auto$process.cpp:import_statement_comb$N
+        the longest combinational path to this output is 566 levels deep (limit 40); it starts at
+        $auto$process.cpp:import_statement_comb$N; 1 more output of this instance ends a path
+        from the same start: n (564)
 
 Summary
   rule           violations   waived
-  depth                   2        0
-  total                   2        0
+  depth                   1        0
+  total                   1        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
   looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
   xsource

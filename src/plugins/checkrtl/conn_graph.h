@@ -28,9 +28,11 @@
 #ifndef CHECKRTL_CONN_GRAPH_H
 #define CHECKRTL_CONN_GRAPH_H
 
+#include <atomic>
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <thread>
 #include <unordered_map>
 #include <vector>
 
@@ -74,6 +76,64 @@ enum class PinRole : uint8_t {
 };
 
 const char *pin_role_name(PinRole role);
+
+// The number of threads the per-module work may use (`checkrtl -mt <n>`);
+// 1 runs everything on the calling thread.
+int thread_count();
+void set_thread_count(int threads);
+
+// fn(i) for every i in [0, n), on thread_count() threads.  The calls must
+// not depend on each other, must not log, and must only write to what
+// belongs to their own i.
+template <typename Fn> void parallel_for(size_t n, Fn fn)
+{
+	size_t threads = std::min(size_t(thread_count()), n);
+	if (threads <= 1) {
+		for (size_t i = 0; i < n; i++)
+			fn(i);
+		return;
+	}
+	std::atomic<size_t> next{0};
+	auto worker = [&]() {
+		for (size_t i = next.fetch_add(1); i < n; i = next.fetch_add(1))
+			fn(i);
+	};
+	std::vector<std::thread> pool;
+	for (size_t t = 1; t < threads; t++)
+		pool.emplace_back(worker);
+	worker();
+	for (auto &thread : pool)
+		thread.join();
+}
+
+// log_signal() as a string, callable from several threads (log_signal
+// itself formats into a buffer the whole process shares).
+std::string sig_str(const RTLIL::SigSpec &sig);
+
+// Where the time and the memory of a run go: one line per step, printed
+// after the report.  lap() closes the step that started at the previous
+// lap() (or at start()); steps of the same name add up.
+class Profile {
+public:
+	static Profile &get();
+	void start();
+	void lap(const std::string &step);
+	void print() const;
+
+private:
+	struct Step {
+		std::string name;
+		double seconds = 0;
+		long grown_kb = 0; // resident memory, after minus before
+	};
+	std::vector<Step> steps_;
+	double t0_ = 0, last_ = 0;
+	long last_rss_ = 0;
+};
+
+// `$paramod\fifo\W=s32'...` as `fifo#(W=8)`: a module or cell type the way
+// the designer wrote it.  Any other name is returned unchanged.
+std::string readable_type_name(const std::string &name);
 
 struct Node {
 	NodeKind kind;

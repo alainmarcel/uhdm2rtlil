@@ -81,10 +81,10 @@ struct DeadCheck : Check {
 				if (all_duplicate) {
 					kind = "case";
 					text = stringf("case item %s can never be taken: an earlier item of the same case has that value",
-						       log_signal(cs->compare[0]));
+						       sig_str(cs->compare[0]));
 				} else if (context.options.report_all && (never || (taken && sw->signal.is_fully_def()))) {
 					kind = "constant";
-					text = stringf("branch can never be taken: the condition is the constant %s", log_signal(sw->signal));
+					text = stringf("branch can never be taken: the condition is the constant %s", sig_str(sw->signal));
 				}
 				if (kind != nullptr && (!cs->actions.empty() || !cs->switches.empty())) {
 					RTLIL::Wire *wire = user_wire(module, assigned_wire(*cs));

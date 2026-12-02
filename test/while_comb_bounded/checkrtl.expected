@@ -8,7 +8,7 @@ Violations: 1
 
   depth: a combinational path with more levels of logic than -max-depth
     1. while_comb_bounded.ZeroCnt [0]  [path]  dut.sv:16.38-16.45
-        the longest combinational path to this output is 259 levels deep (limit 40); it comes from
+        the longest combinational path to this output is 259 levels deep (limit 40); it starts at
         num [0]
 
 Summary

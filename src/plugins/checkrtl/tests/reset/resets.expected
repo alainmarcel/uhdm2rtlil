@@ -1,13 +1,14 @@
 ==== checkrtl report ====
 
-Clocks: 1 domain, 6 flip-flop bits
-  clk                          6 flip-flop bits (6 on the clock itself)
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
 
-Resets: 2 asynchronous, 2 synchronous
-  arst                         1 flip-flop bit (asynchronous, active high)
+Resets: 2 asynchronous, 3 synchronous
+  arst                         3 flip-flop bits (asynchronous, active high)
   arst_n                       2 flip-flop bits (asynchronous, active low)
   srst                         1 flip-flop bit (synchronous, active high)
   srst_n                       1 flip-flop bit (synchronous, active low)
+  start                        1 flip-flop bit (synchronous, active high; it also has an asynchronous reset)
   (no reset)                   1 flip-flop bit
 
 Violations: 0
@@ -19,14 +20,15 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 6 flip-flop bits
-  clk                          6 flip-flop bits (6 on the clock itself)
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
 
-Resets: 2 asynchronous, 2 synchronous
-  arst                         1 flip-flop bit (asynchronous, active high)
+Resets: 2 asynchronous, 3 synchronous
+  arst                         3 flip-flop bits (asynchronous, active high)
   arst_n                       2 flip-flop bits (asynchronous, active low)
   srst                         1 flip-flop bit (synchronous, active high)
   srst_n                       1 flip-flop bit (synchronous, active low)
+  start                        1 flip-flop bit (synchronous, active high; it also has an asynchronous reset)
   (no reset)                   1 flip-flop bit
 
 Violations: 0

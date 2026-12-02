@@ -50,8 +50,10 @@ bool is_sync_stage(const Elab &e, uint32_t ci, uint32_t reg_index, int depth = 0
 	CombNode cur = reg.d, own_q = CombNode(seq->graph().net(reg.q));
 	for (int steps = 0; steps < 64; steps++) {
 		// Is `cur` the output of a register?
-		for (uint32_t other = 0; other < seq->regs().size(); other++) {
-			if (CombNode(seq->graph().net(seq->regs()[other].q)) != cur || other == reg_index)
+		// (asked for every register: the index, not a scan of them all)
+		const std::vector<uint32_t> *drivers = seq->regs_driving(cur);
+		for (uint32_t other : drivers ? *drivers : std::vector<uint32_t>()) {
+			if (other == reg_index)
 				continue;
 			return e.ctx[ci].reg_domain[Elab::CLOCK][other] == e.ctx[ci].reg_domain[Elab::CLOCK][reg_index] &&
 			       e.ctx[ci].reg_domain[Elab::RESET][other] == e.ctx[ci].reg_domain[Elab::RESET][reg_index] &&
@@ -92,7 +94,7 @@ void rstsync_instance(Elab &e, uint32_t ci, const ElabLaunch &clocks)
 		for (CombNode control : reg.async) {
 			if (control == Elab::none)
 				continue;
-			std::vector<uint32_t> roots = e.gtrace(ci, control, ModuleSeq::Trace::Reset).roots;
+			const std::vector<uint32_t> &roots = e.gtrace(ci, control, ModuleSeq::Trace::Reset).roots;
 			if (roots.empty())
 				continue;
 			const std::vector<DomainId> &launched = e.sets[clocks.set[control]];

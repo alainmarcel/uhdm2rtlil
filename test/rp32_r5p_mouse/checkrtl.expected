@@ -6,7 +6,7 @@ Clocks: 1 domain, 103 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst                          103 flip-flop bits (asynchronous, active high)
 
-Violations: 24
+Violations: 23
 
   unused: a signal that is driven but never read, or not connected at all
     1. r5p_mouse.bus_err  [unused]  r5p_mouse.sv:159.29-159.36
@@ -54,20 +54,18 @@ Violations: 24
         a procedural assignment gives it `x` on some path
    15. r5p_mouse.log_val [31:0]  [assign]  r5p_mouse.sv:200.29-200.36
         a procedural assignment gives it `x` on some path
-   16. r5p_mouse.shf_ext [32:0]  [assign]  r5p_mouse.sv:206.29-206.36
+   16. r5p_mouse.shf_op1 [31:0]  [assign]  r5p_mouse.sv:203.29-203.36
         a procedural assignment gives it `x` on some path
-   17. r5p_mouse.shf_op1 [31:0]  [assign]  r5p_mouse.sv:203.29-203.36
+   17. r5p_mouse.shf_op2 [4:0]  [assign]  r5p_mouse.sv:204.29-204.36
         a procedural assignment gives it `x` on some path
-   18. r5p_mouse.shf_op2 [4:0]  [assign]  r5p_mouse.sv:204.29-204.36
-        a procedural assignment gives it `x` on some path
-   19. r5p_mouse.shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
+   18. r5p_mouse.shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
         a procedural assignment gives it `x` on some path
 
 Summary
   rule           violations   waived
   unused                  5        0
-  xsource                19        0
-  total                  24        0
+  xsource                18        0
+  total                  23        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
   latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
 ==== end of checkrtl report ====

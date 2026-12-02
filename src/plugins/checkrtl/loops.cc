@@ -167,12 +167,14 @@ std::vector<CombNode> ModuleLoops::cycle_through(CombNode start, const std::vect
 
 DesignLoops::DesignLoops(const DesignGraph &design, DesignCombGraph &comb)
 {
-	for (auto &graph : design.modules()) {
-		CombGraph *cg = comb.mutable_of(graph.get());
-		if (cg == nullptr)
-			continue;
-		loops_[graph.get()] = std::make_unique<ModuleLoops>(*cg);
-		size_t n = loops_[graph.get()]->loops().size();
+	// The loops of a module are found in its own graph, and marked on it.
+	std::vector<std::pair<CombGraph *, std::unique_ptr<ModuleLoops> *>> work;
+	for (auto &graph : design.modules())
+		if (CombGraph *cg = comb.mutable_of(graph.get()))
+			work.push_back({cg, &loops_[graph.get()]});
+	parallel_for(work.size(), [&](size_t i) { *work[i].second = std::make_unique<ModuleLoops>(*work[i].first); });
+	for (auto &it : work) {
+		size_t n = (*it.second)->loops().size();
 		num_loops_ += n;
 		modules_with_loops_ += n > 0;
 	}

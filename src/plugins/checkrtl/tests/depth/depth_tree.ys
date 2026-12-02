@@ -1,0 +1,19 @@
+# y_wide: the 16-term OR is 5 levels (a balanced tree), not 16.
+# y_two: 13 levels, from the child's `slow` input; the 3 levels in front of
+#        its `fast` input do not add to them.
+# g0, g1, g2 (3, 4 and 4 levels) share one cone: one finding.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top depth_tree
+checkrtl -rule depth -max-depth 13 -expect depth 0
+checkrtl -rule depth -max-depth 12 -expect depth 1
+checkrtl -rule depth -max-depth 4 -expect depth 2
+checkrtl -rule depth -max-depth 2 -expect depth 3
+design -reset
+# and through read_verilog
+read_verilog -sv depth_tree.sv
+hierarchy -check -top depth_tree
+checkrtl -rule depth -max-depth 13 -expect depth 0
+checkrtl -rule depth -max-depth 12 -expect depth 1
+checkrtl -rule depth -max-depth 4 -expect depth 2
+checkrtl -rule depth -max-depth 2 -expect depth 3

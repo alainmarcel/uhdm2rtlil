@@ -17,13 +17,7 @@ Resets: 0 asynchronous, 11 synchronous
   {rstn, mriscvcore_inst1.MULT_inst.cont3 [4], mriscvcore_inst1.MULT_inst.cont3 [3], mriscvcore_inst1.MULT_inst.cont3 [2], mriscvcore_inst1.MULT_inst.cont3 [1], mriscvcore_inst1.MULT_inst.cont3 [0]} 5 flip-flop bits (synchronous, active high)
   (no reset)                   456 flip-flop bits
 
-Violations: 128
-
-  latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. FSM_Booth#(COUNT_BIT=5,BITS_BOOTH=16).nextState [1:0]  [inferred]  MULT.v:13.17-13.26
-        latch inferred (2 bits): process $proc$MULT.v:17$N does not assign it on every path
-    2. FSM_Booth#(COUNT_BIT=5,BITS_BOOTH=17).nextState [1:0]  [inferred]  MULT.v:13.17-13.26
-        latch inferred (2 bits): process $proc$MULT.v:17$N does not assign it on every path
+Violations: 126
 
   multidriven: a signal with more than one driver
     1. mriscvcore.rd [31:0]  [multidriven]  mriscvcore.v:43.13-43.15
@@ -213,53 +207,42 @@ Violations: 128
         wire is neither driven nor used (1 bit)
    48. mriscvcore.ARdata [31:0]  [unused]  mriscvcore.v:22.19-22.25
         output port is not read by any instance of the module (32 bits); driven by: port ARdata[0]
-        of cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        of cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    49. mriscvcore.ARprot [2:0]  [unused]  mriscvcore.v:28.18-28.24
         output port is not read by any instance of the module (3 bits); driven by: port arprot[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    50. mriscvcore.ARvalid  [unused]  mriscvcore.v:24.12-24.19
         output port is not read by any instance of the module (1 bit); driven by: port ARvalid[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    51. mriscvcore.AWdata [31:0]  [unused]  mriscvcore.v:21.19-21.25
         output port is not read by any instance of the module (32 bits); driven by: port AWdata[0]
-        of cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        of cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    52. mriscvcore.AWprot [2:0]  [unused]  mriscvcore.v:28.25-28.31
         output port is not read by any instance of the module (3 bits); driven by: port awprot[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    53. mriscvcore.AWvalid  [unused]  mriscvcore.v:26.12-26.19
         output port is not read by any instance of the module (1 bit); driven by: port AWvalid[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    54. mriscvcore.Bready  [unused]  mriscvcore.v:29.12-29.18
         output port is not read by any instance of the module (1 bit); driven by: port Bready[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    55. mriscvcore.RReady  [unused]  mriscvcore.v:25.12-25.18
         output port is not read by any instance of the module (1 bit); driven by: port RReady[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    56. mriscvcore.Wdata [31:0]  [unused]  mriscvcore.v:23.19-23.24
         output port is not read by any instance of the module (32 bits); driven by: port Wdata[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    57. mriscvcore.Wstrb [3:0]  [unused]  mriscvcore.v:30.18-30.23
         output port is not read by any instance of the module (4 bits); driven by: port Wstrb[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    58. mriscvcore.Wvalid  [unused]  mriscvcore.v:27.12-27.18
         output port is not read by any instance of the module (1 bit); driven by: port Wvalid[0] of
-        cell MEMORY_INTERFACE_inst
-        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+        cell MEMORY_INTERFACE_inst (MEMORY_INTERFACE#(reposo=0,inicioR=1,SR1=2,SR2=3,+5 more))
    59. mriscvcore.addrm [31:0]  [unused]  mriscvcore.v:51.19-51.24
         wire is driven but never used (32 bits); driven by: port addrm[0] of cell IRQ_inst (IRQ)
    60. mriscvcore.carry  [unused]  mriscvcore.v:62.11-62.16
         wire is driven but never used (1 bit); driven by: port carry[0] of cell ALU_inst
-        ($paramod\ALU\REG_ALU=s32'00000000000000000000000000000001\REG_OUT=s32'00000000000000000000000000000001)
+        (ALU#(REG_ALU=1,REG_OUT=1))
    61. mriscvcore.enableDec  [unconnected]  mriscvcore.v:58.6-58.15
         wire is neither driven nor used (1 bit)
    62. mriscvcore.flag  [unused]  mriscvcore.v:52.6-52.10
@@ -269,8 +252,7 @@ Violations: 128
         of cell IRQ_inst (IRQ)
    64. mriscvcore.trap  [unused]  mriscvcore.v:36.12-36.16
         output port is not read by any instance of the module (1 bit); driven by: port trap[0] of
-        cell FSM_inst
-        ($paramod\FSM\S0_fetch=s32'00000000000000000000000000000000\S1_decode=s32'00000000000000000000000000000001\S2_exec=s32'00000000000000000000000000000010\S3_memory=s32'00000000000000000000000000000011\S4_trap=s32'00000000000000000000000000000100\SW0_fetch_wait=s32'00000000000000000000000000000101\SW3_mem_wait=s32'00000000000000000000000000000110)
+        cell FSM_inst (FSM#(S0_fetch=0,S1_decode=1,S2_exec=2,S3_memory=3,+3 more))
    65. mriscvcore_top_s2qed.mem_axi_araddr0  [unused]  mriscvcore_top_s2qed.v:61.13-61.28
         wire is driven but never used (1 bit) [same net as
         $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port ARdata[0] of
@@ -369,14 +351,13 @@ Violations: 128
 
 Summary
   rule           violations   waived
-  latch                   2        0
   multidriven             2        0
   portwidth              16        0
   stuck                   3        0
   undriven               12        0
   unused                 88        0
   xsource                 5        0
-  total                 128        0
+  total                 126        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  looppath, power, rdc, reconv, rstsync, tristate
+  latch, looppath, power, rdc, reconv, rstsync, tristate
 ==== end of checkrtl report ====

@@ -8,10 +8,10 @@ Violations: 2
 
   depth: a combinational path with more levels of logic than -max-depth
     1. jump_tb.n [0]  [path]  dut.sv:6.80-6.81
-        the longest combinational path to this output is 765 levels deep (limit 40); it comes from
+        the longest combinational path to this output is 765 levels deep (limit 40); it starts at
         $auto$process.cpp:import_statement_comb$N
     2. jump_tb.reached [0]  [path]  dut.sv:6.44-6.51
-        the longest combinational path to this output is 257 levels deep (limit 40); it comes from
+        the longest combinational path to this output is 257 levels deep (limit 40); it starts at
         $auto$process.cpp:import_statement_comb$N
 
 Summary

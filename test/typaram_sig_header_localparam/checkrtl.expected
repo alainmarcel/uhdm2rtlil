@@ -11,8 +11,7 @@ Violations: 2
         input port is never used (1 bit)
     2. dut.gen_lanes[1].active_lane.lane_tag [3:0]  [unused]
         wire is driven but never used (4 bits); driven by: port tag_o[0] of cell
-        gen_lanes[1].active_lane.lane_instance
-        ($paramod\leaf\FpFormat=s32'00000000000000000000000000000001$typaram_48_4_16_4)
+        gen_lanes[1].active_lane.lane_instance (leaf#(FpFormat=50'b0000000000000000...))
 
 Summary
   rule           violations   waived

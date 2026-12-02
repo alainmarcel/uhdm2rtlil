@@ -1,5 +1,6 @@
 # The reset report: two asynchronous resets (active low, active high), two
-# synchronous ones (active high, active low), and a flop with none.  No
+# synchronous ones (active high, active low), a flop with none, and one
+# cleared by a register (`start`), reported under that name.  No
 # violation; resets.expected holds the report.
 # through the UHDM frontend (run_tests.sh replaces @UHDM@)
 read_uhdm @UHDM@

@@ -334,11 +334,27 @@ struct CombGraph::Builder {
 			}
 		}
 		for (auto sw : rule.switches) {
+			// The items can cover every value of the selector (a `case` on
+			// 3 bits with its 8 items): a default after them is never
+			// taken.  Or the designer can say they cover everything
+			// (`unique case`, `full_case`).
+			bool enumerated = false;
+			if (sw->signal.size() <= 12) {
+				std::set<std::string> values;
+				for (auto sub : sw->cases)
+					for (auto &compare : sub->compare)
+						if (compare.is_fully_def() && compare.size() == sw->signal.size())
+							values.insert(compare.as_const().as_string());
+				enumerated = values.size() == (size_t(1) << sw->signal.size());
+			}
+			bool full = enumerated || sw->get_bool_attribute(ID::full_case);
 			std::vector<ReachMap> branches;
 			bool has_default = false;
 			for (auto sub : sw->cases) {
 				if (has_default)
 					break; // unreachable after a default
+				if (enumerated && sub->compare.empty())
+					break; // unreachable: every value has its item
 				CombNode sub_scope = helper(nullptr, process);
 				edge(scope, sub_scope);
 				for (auto bit : sw->signal)
@@ -360,7 +376,7 @@ struct CombGraph::Builder {
 					merged[it.first].x = merged[it.first].x || it.second.x;
 				}
 			for (auto &it : merged) {
-				bool every_path = has_default && assigned_in[it.first] == int(branches.size());
+				bool every_path = (has_default || full) && assigned_in[it.first] == int(branches.size());
 				Reach &dst = cur[it.first];
 				if (every_path) {
 					dst.deps = std::move(it.second.deps);
@@ -695,8 +711,32 @@ const std::vector<BitId> &CombGraph::output_deps(BitId output_bit) const
 
 DesignCombGraph::DesignCombGraph(const DesignGraph &design)
 {
-	for (auto graph : design.bottom_up())
-		graphs_[graph] = std::make_unique<CombGraph>(*graph, design, *this);
+	// A module needs the graphs of the modules it instantiates (an instance
+	// stands as its input-to-output dependencies), and nothing else: the
+	// modules of one level of the hierarchy are built together, the leaves
+	// first.  Every slot exists before the first thread starts, so the map
+	// itself is only read.
+	std::vector<const ModuleGraph *> order = design.bottom_up();
+	std::unordered_map<const ModuleGraph *, int> level;
+	std::vector<std::vector<const ModuleGraph *>> levels;
+	for (auto graph : order) {
+		int l = 0;
+		for (auto cell : graph->module()->cells())
+			if (RTLIL::Module *child = graph->module()->design->module(cell->type))
+				if (const ModuleGraph *child_graph = design.graph(child))
+					l = std::max(l, level[child_graph] + 1);
+		level[graph] = l;
+		if (size_t(l) >= levels.size())
+			levels.resize(l + 1);
+		levels[l].push_back(graph);
+		graphs_[graph] = nullptr;
+	}
+	for (auto &same_level : levels) {
+		std::vector<std::unique_ptr<CombGraph> *> slots;
+		for (auto graph : same_level)
+			slots.push_back(&graphs_[graph]);
+		parallel_for(same_level.size(), [&](size_t i) { *slots[i] = std::make_unique<CombGraph>(*same_level[i], design, *this); });
+	}
 }
 
 const CombGraph *DesignCombGraph::of(const ModuleGraph *graph) const

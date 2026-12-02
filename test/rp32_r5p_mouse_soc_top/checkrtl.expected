@@ -5,15 +5,10 @@ Clocks: 1 domain, 961 flip-flop bits
 
 Resets: 1 asynchronous, 1 synchronous
   rst                          536 flip-flop bits (asynchronous, active high)
-  rst                          14 flip-flop bits (synchronous, active high; 14 of them also have an asynchronous reset)
+  gen_uart.uart.uart.tx_ser.str_trn 14 flip-flop bits (synchronous, active high; they also have an asynchronous reset)
   (no reset)                   425 flip-flop bits
 
-Violations: 164
-
-  latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [inferred]  tcb_dev_gpio.sv:50.33-50.40
-        latch inferred (32 bits): process $proc$tcb_dev_gpio.sv:160$N does not assign it on every
-        path
+Violations: 162
 
   portwidth: a signal connected to a wider port
     1. r5p_mouse_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
@@ -69,18 +64,14 @@ Violations: 164
   undriven: a signal that is read but has no driver
     1. r5p_mouse_soc_top.tcb_cpu.req [35:32]  [undriven]  tcb_lite_if.sv:64.11-64.14
         wire has no driver (4 bits) [same net as \tcb_cpu.req_dly [32]]; used by: port sub.req[32]
-        of cell tcb_lsu_demux
-        ($paramod\tcb_lite_lib_demultiplexer\IFN=s32'00000000000000000000000000000010); port
-        mon.req[32] of cell tcb_lsu_dec
-        ($paramod\tcb_lite_lib_decoder\ADR=s32'00000000000000000000000000100000\IFN=s32'00000000000000000000000000000010\DAM=s32'00000000000000000100000000000001);
-        process assignment value in clocked process $proc$tcb_lite_if.sv:107$N
+        of cell tcb_lsu_demux (tcb_lite_lib_demultiplexer#(IFN=2)); port mon.req[32] of cell
+        tcb_lsu_dec (tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385)); process assignment value in
+        clocked process $proc$tcb_lite_if.sv:107$N
     2. r5p_mouse_soc_top.tcb_cpu.req [71:70]  [undriven]  tcb_lite_if.sv:64.11-64.14
         wire has no driver (2 bits) [same net as \tcb_cpu.req_dly [70]]; used by: port sub.req[70]
-        of cell tcb_lsu_demux
-        ($paramod\tcb_lite_lib_demultiplexer\IFN=s32'00000000000000000000000000000010); port
-        mon.req[70] of cell tcb_lsu_dec
-        ($paramod\tcb_lite_lib_decoder\ADR=s32'00000000000000000000000000100000\IFN=s32'00000000000000000000000000000010\DAM=s32'00000000000000000100000000000001);
-        process assignment value in clocked process $proc$tcb_lite_if.sv:107$N
+        of cell tcb_lsu_demux (tcb_lite_lib_demultiplexer#(IFN=2)); port mon.req[70] of cell
+        tcb_lsu_dec (tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385)); process assignment value in
+        clocked process $proc$tcb_lite_if.sv:107$N
 
   unused: a signal that is driven but never read, or not connected at all
     1. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_err  [unused]  r5p_mouse.sv:159.29-159.36
@@ -121,19 +112,18 @@ Violations: 164
         by: process assignment target in clocked process $proc$tcb_dev_gpio_cdc__generic.sv:52$N
    17. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_bus_vld  [unused]  tcb_dev_uart.sv:73.38-73.48
         wire is driven but never used (1 bit); driven by: port sto_vld[0] of cell rx_fifo
-        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+        (tcb_dev_uart_fifo#(SIZ=32,DAT=8))
    18. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_str_rdy  [unused]  tcb_dev_uart.sv:80.38-80.48
         wire is driven but never used (1 bit); driven by: port sti_rdy[0] of cell rx_fifo
-        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+        (tcb_dev_uart_fifo#(SIZ=32,DAT=8))
    19. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_wdt [31:8]  [unused]  tcb_dev_uart.sv:50.32-50.39
         input port is never used (24 bits)
    20. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_bus_rdy  [unused]  tcb_dev_uart.sv:75.26-75.36
         wire is driven but never used (1 bit); driven by: port sti_rdy[0] of cell tx_fifo
-        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+        (tcb_dev_uart_fifo#(SIZ=32,DAT=8))
    21. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).irq  [unused]  tcb_lite_dev_gpio.sv:46.18-46.21
         output port is not read by any instance of the module (1 bit); driven by: port irq[0] of
-        cell gpio
-        ($paramod\tcb_dev_gpio\GPIO_DAT=s32'00000000000000000000000000100000\GPIO_CDC=s32'00000000000000000000000000000010\SYS_DAT=s32'00000000000000000000000000100000\SYS_IEN=s32'00000000000000000000000000000000\SYS_IRQ=s32'11111111111111111111111111111111\SYS_MIN=s32'00000000000000000000000000000001)
+        cell gpio (tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more))
    22. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
    23. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req [39:32]  [unused]  tcb_lite_if.sv:64.11-64.14
@@ -152,12 +142,10 @@ Violations: 164
         input port is never used (1 bit)
    30. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).irq_rx  [unused]  tcb_lite_dev_uart.sv:43.18-43.24
         output port is not read by any instance of the module (1 bit); driven by: port irq_rx[0] of
-        cell uart
-        ($paramod\tcb_dev_uart\UART_BDR=s32'00000000000000000000000000001001\UART_DAT=s32'00000000000000000000000000001000\FIFO_SIZ=s32'00000000000000000000000000100000\CFG_TX_BDR_WEN=s32'00000000000000000000000000000000\CFG_TX_BDR_RST=s32'00000000000000000000000110110010\CFG_TX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_TX_IRQ_RST=s32'0000000000000000000000000000000x\CFG_RX_BDR_WEN=s32'00000000000000000000000000000000\CFG_RX_BDR_RST=s32'00000000000000000000000110110010\CFG_RX_SMP_WEN=s32'00000000000000000000000000000000\CFG_RX_SMP_RST=s32'00000000000000000000000011011001\CFG_RX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_RX_IRQ_RST=s32'0000000000000000000000000000000x\SYS_DAT=s32'00000000000000000000000000100000\SYS_MIN=s32'00000000000000000000000000000001)
+        cell uart (tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more))
    31. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).irq_tx  [unused]  tcb_lite_dev_uart.sv:42.18-42.24
         output port is not read by any instance of the module (1 bit); driven by: port irq_tx[0] of
-        cell uart
-        ($paramod\tcb_dev_uart\UART_BDR=s32'00000000000000000000000000001001\UART_DAT=s32'00000000000000000000000000001000\FIFO_SIZ=s32'00000000000000000000000000100000\CFG_TX_BDR_WEN=s32'00000000000000000000000000000000\CFG_TX_BDR_RST=s32'00000000000000000000000110110010\CFG_TX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_TX_IRQ_RST=s32'0000000000000000000000000000000x\CFG_RX_BDR_WEN=s32'00000000000000000000000000000000\CFG_RX_BDR_RST=s32'00000000000000000000000110110010\CFG_RX_SMP_WEN=s32'00000000000000000000000000000000\CFG_RX_SMP_RST=s32'00000000000000000000000011011001\CFG_RX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_RX_IRQ_RST=s32'0000000000000000000000000000000x\SYS_DAT=s32'00000000000000000000000000100000\SYS_MIN=s32'00000000000000000000000000000001)
+        cell uart (tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more))
    32. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
    33. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req [39:32]  [unused]  tcb_lite_if.sv:64.11-64.14
@@ -333,42 +321,39 @@ Violations: 164
         a procedural assignment gives it `x` on some path
    15. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).log_val [31:0]  [assign]  r5p_mouse.sv:200.29-200.36
         a procedural assignment gives it `x` on some path
-   16. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_ext [32:0]  [assign]  r5p_mouse.sv:206.29-206.36
+   16. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op1 [31:0]  [assign]  r5p_mouse.sv:203.29-203.36
         a procedural assignment gives it `x` on some path
-   17. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op1 [31:0]  [assign]  r5p_mouse.sv:203.29-203.36
+   17. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op2 [4:0]  [assign]  r5p_mouse.sv:204.29-204.36
         a procedural assignment gives it `x` on some path
-   18. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op2 [4:0]  [assign]  r5p_mouse.sv:204.29-204.36
+   18. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
         a procedural assignment gives it `x` on some path
-   19. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
-        a procedural assignment gives it `x` on some path
-   20. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).memrd_mem_DATA [31:0]  [cell]
+   19. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).memrd_mem_DATA [31:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   21. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rsp [34:3]  [cell]  tcb_lite_if.sv:65.11-65.14
+   20. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rsp [34:3]  [cell]  tcb_lite_if.sv:65.11-65.14
         it is computed by an operator with a constant `x` operand
-   22. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [cell]  tcb_dev_gpio.sv:50.33-50.40
+   21. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [cell]  tcb_dev_gpio.sv:50.33-50.40
         it is computed by an operator with a constant `x` operand
-   23. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.38-70.48
+   22. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.38-70.48
         a procedural assignment gives it `x` on some path
-   24. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_rdt [31:0]  [assign]  tcb_dev_uart.sv:54.32-54.39
+   23. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_rdt [31:0]  [assign]  tcb_dev_uart.sv:54.32-54.39
         a procedural assignment gives it `x` on some path
-   25. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.26-70.36
+   24. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.26-70.36
         a procedural assignment gives it `x` on some path
-   26. tcb_dev_uart_fifo#(SIZ=32,DAT=8).memrd_mem_DATA [7:0]  [cell]
+   25. tcb_dev_uart_fifo#(SIZ=32,DAT=8).memrd_mem_DATA [7:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   27. tcb_lite_lib_demultiplexer#(IFN=2).man[0].req [75:0]  [cell]
+   26. tcb_lite_lib_demultiplexer#(IFN=2).man[0].req [75:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   28. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
+   27. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
         it is computed by an operator with a constant `x` operand
 
 Summary
   rule           violations   waived
-  latch                   1        0
   portwidth              12        0
   stuck                   7        0
   undriven                2        0
   unused                114        0
-  xsource                28        0
-  total                 164        0
+  xsource                27        0
+  total                 162        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  looppath, multidriven, power, rdc, reconv, rstsync, tristate
+  latch, looppath, multidriven, power, rdc, reconv, rstsync, tristate
 ==== end of checkrtl report ====

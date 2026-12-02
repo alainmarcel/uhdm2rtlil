@@ -6,7 +6,7 @@ Clocks: 1 domain, 80 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst                          80 flip-flop bits (asynchronous, active high)
 
-Violations: 59
+Violations: 58
 
   undriven: a signal that is read but has no driver
     1. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [35:32]  [undriven]
@@ -79,10 +79,12 @@ Violations: 59
         wire is driven but never used (32 bits); driven by: constant in connect \csr_tvec = 32'x
    31. r5p_degu.lsu_mal  [unused]  r5p_degu.sv:113.18-113.25
         wire is driven but never used (1 bit); driven by: port mal[0] of cell lsu
-        ($paramod\r5p_lsu\XLEN=s32'00000000000000000000000000100000\CFG_VLD_ILL=s32'0000000000000000000000000000000x\CFG_WEN_ILL=s32'0000000000000000000000000000000x\CFG_WEN_IDL=s32'0000000000000000000000000000000x\CFG_REN_ILL=s32'0000000000000000000000000000000x\CFG_REN_IDL=s32'0000000000000000000000000000000x\CFG_BEN_IDL=s32'0000000000000000000000000000000x\CFG_BEN_ILL=s32'0000000000000000000000000000000x)
+        (r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4
+        more))
    32. r5p_degu.lsu_rdy  [unused]  r5p_degu.sv:114.18-114.25
         wire is driven but never used (1 bit); driven by: port rdy[0] of cell lsu
-        ($paramod\r5p_lsu\XLEN=s32'00000000000000000000000000100000\CFG_VLD_ILL=s32'0000000000000000000000000000000x\CFG_WEN_ILL=s32'0000000000000000000000000000000x\CFG_WEN_IDL=s32'0000000000000000000000000000000x\CFG_REN_ILL=s32'0000000000000000000000000000000x\CFG_REN_IDL=s32'0000000000000000000000000000000x\CFG_BEN_IDL=s32'0000000000000000000000000000000x\CFG_BEN_ILL=s32'0000000000000000000000000000000x)
+        (r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4
+        more))
    33. r5p_degu.tcb_ifu.clk  [unused]
         input port is never used (1 bit)
    34. r5p_degu.tcb_ifu.idl  [unused]  tcb_lite_if.sv:74.11-74.14
@@ -113,37 +115,35 @@ Violations: 59
         a procedural assignment gives it `x` on some path
     7. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).mux_op2 [31:0]  [assign]  r5p_alu.sv:57.27-57.34
         a procedural assignment gives it `x` on some path
-    8. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_ext [32:0]  [assign]  r5p_alu.sv:80.27-80.34
+    8. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_tmp [31:0]  [assign]  r5p_alu.sv:79.27-79.34
         a procedural assignment gives it `x` on some path
-    9. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_tmp [31:0]  [assign]  r5p_alu.sv:79.27-79.34
+    9. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).val [31:0]  [assign]  r5p_alu.sv:84.20-84.23
         a procedural assignment gives it `x` on some path
-   10. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).val [31:0]  [assign]  r5p_alu.sv:84.20-84.23
-        a procedural assignment gives it `x` on some path
-   11. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).memrd_gpr_DATA [31:0]  [cell]
+   10. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).memrd_gpr_DATA [31:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   12. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).memrd_gpr_DATA_1 [31:0]  [cell]
+   11. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).memrd_gpr_DATA_1 [31:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   13. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).rdt [31:0]  [assign]  r5p_lsu.sv:43.29-43.32
+   12. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).rdt [31:0]  [assign]  r5p_lsu.sv:43.29-43.32
         a procedural assignment gives it `x` on some path
-   14. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [74:73]  [assign]
+   13. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [74:73]  [assign]
         a procedural assignment gives it `x` on some path
-   15. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.vld  [assign]  tcb_lite_if.sv:60.11-60.14
+   14. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.vld  [assign]  tcb_lite_if.sv:60.11-60.14
         a procedural assignment gives it `x` on some path
-   16. r5p_wbu#(XLEN=32).dat [31:0]  [assign]  r5p_wbu.sv:39.27-39.30
+   15. r5p_wbu#(XLEN=32).dat [31:0]  [assign]  r5p_wbu.sv:39.27-39.30
         a procedural assignment gives it `x` on some path
-   17. r5p_wbu#(XLEN=32).tmp [31:0]  [assign]  r5p_wbu.sv:43.18-43.21
+   16. r5p_wbu#(XLEN=32).tmp [31:0]  [assign]  r5p_wbu.sv:43.18-43.21
         a procedural assignment gives it `x` on some path
-   18. r5p_degu.ifu_tkn  [assign]  r5p_degu.sv:76.18-76.25
+   17. r5p_degu.ifu_tkn  [assign]  r5p_degu.sv:76.18-76.25
         a procedural assignment gives it `x` on some path
-   19. r5p_degu.tcb_ifu.req [35:0]  [constant]
+   18. r5p_degu.tcb_ifu.req [35:0]  [constant]
         it is assigned the constant `x`
 
 Summary
   rule           violations   waived
   undriven                1        0
   unused                 39        0
-  xsource                19        0
-  total                  59        0
+  xsource                18        0
+  total                  58        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
   latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate
 ==== end of checkrtl report ====

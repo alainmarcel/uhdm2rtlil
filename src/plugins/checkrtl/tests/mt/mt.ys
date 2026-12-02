@@ -1,0 +1,15 @@
+# The same design with 1, 4 and `max` threads: mt.expected holds the three
+# reports, which are the same.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top mt
+checkrtl -expect latch 1 -expect combloop 1 -expect undriven 1
+checkrtl -mt 4 -expect latch 1 -expect combloop 1 -expect undriven 1
+checkrtl -mt max -expect latch 1 -expect combloop 1 -expect undriven 1
+design -reset
+# and through read_verilog
+read_verilog -sv mt.sv
+hierarchy -check -top mt
+checkrtl -expect latch 1 -expect combloop 1 -expect undriven 1
+checkrtl -mt 4 -expect latch 1 -expect combloop 1 -expect undriven 1
+checkrtl -mt max -expect latch 1 -expect combloop 1 -expect undriven 1

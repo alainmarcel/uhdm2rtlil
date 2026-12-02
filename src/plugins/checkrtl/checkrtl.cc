@@ -9,6 +9,7 @@
 //
 // Layout of this directory: see README.md.
 
+#include <thread>
 #include <fstream>
 
 #include "check.h"
@@ -54,6 +55,12 @@ struct CheckRtlPass : public Pass {
 		log("    -max-depth <n>\n");
 		log("        For 'depth': report combinational paths of more than <n> levels of\n");
 		log("        logic (default 40).\n");
+		log("\n");
+		log("    -mt <n>\n");
+		log("        Use up to <n> threads (0 to 512, or 'max' for one per core; default\n");
+		log("        1), like the Surelog option of the same name.  The graphs of the\n");
+		log("        modules, the loop analysis and the module-level rules run in\n");
+		log("        parallel; the report does not depend on the number of threads.\n");
 		log("\n");
 		log("    -max-violations <n>\n");
 		log("        List at most <n> violations of each rule in the report (default 100,\n");
@@ -120,6 +127,7 @@ struct CheckRtlPass : public Pass {
 		std::vector<ConnSpec> conn_specs;
 		PowerSpec power;
 		std::vector<Waiver> waivers;
+		int threads = 1;
 
 		auto rule_arg = [&](const std::string &id) {
 			if (!known.count(id))
@@ -151,6 +159,14 @@ struct CheckRtlPass : public Pass {
 			}
 			if (args[argidx] == "-max-pins" && argidx + 1 < args.size()) {
 				options.max_pins = atoi(args[++argidx].c_str());
+				continue;
+			}
+			if (args[argidx] == "-mt" && argidx + 1 < args.size()) {
+				std::string value = args[++argidx];
+				int hardware = int(std::thread::hardware_concurrency());
+				threads = value == "max" ? std::max(1, hardware) : atoi(value.c_str());
+				if (threads < 0 || threads > 512)
+					log_cmd_error("checkrtl -mt: the number of threads is 0 to 512, or `max`.\n");
 				continue;
 			}
 			if (args[argidx] == "-assert") {
@@ -206,9 +222,15 @@ struct CheckRtlPass : public Pass {
 		// the design, and the combinational dependencies, where a child
 		// instance stands as its own input-to-output dependencies.
 		log("\nPhase 1: building the design graph.\n");
+		Profile &profile = Profile::get();
+		profile.start();
+		set_thread_count(threads);
 		DesignGraph graph(design, design->selected_unboxed_modules());
+		profile.lap("1 connectivity graph");
 		DesignLiveness liveness(graph);
+		profile.lap("1 liveness");
 		DesignCombGraph comb(graph);
+		profile.lap("1 combinational graph");
 		size_t wire_bits = 0, nodes = 0, comb_arcs = 0, unknown_pins = 0, tops = 0;
 		for (auto &module_graph : graph.modules()) {
 			wire_bits += module_graph->num_bits();
@@ -228,11 +250,13 @@ struct CheckRtlPass : public Pass {
 		// walks the same graph and must know which nodes sit on a loop.
 		log("\nPhase 2: combinational loop analysis.\n");
 		DesignLoops loops(graph, comb);
+		profile.lap("2 loop analysis");
 		CheckContext context{graph, liveness, &comb, &loops, nullptr, enabled, options};
 		for (auto &module_graph : graph.modules())
 			for (auto &check : checks)
 				if (check->phase() == 2)
 					check->run(context, *module_graph, reporter);
+		profile.lap("2 combloop");
 		log("  %d combinational loop%s in %d module%s%s.\n", int(loops.num_loops()), loops.num_loops() == 1 ? "" : "s",
 		    int(loops.num_modules_with_loops()), loops.num_modules_with_loops() == 1 ? "" : "s",
 		    loops.num_loops() ? "; the nodes on them are marked on the graph" : "");
@@ -242,7 +266,9 @@ struct CheckRtlPass : public Pass {
 		// is traced to the root it comes from.
 		log("\nPhase 3: clock and reset tracing.\n");
 		DesignSeq seq(graph, comb, sync_modules);
+		profile.lap("3 registers");
 		DesignCdc cdc(graph, seq);
+		profile.lap("3 elaboration and tracing");
 		log("  %d instance%s, %d flip-flop bits, %d clock domain%s, %d asynchronous and %d synchronous reset%s.\n",
 		    int(cdc.instances().size()), cdc.instances().size() == 1 ? "" : "s", int(cdc.register_bits()), int(cdc.num_domains()),
 		    cdc.num_domains() == 1 ? "" : "s", int(cdc.num_domains(true)), int(cdc.sync_resets().size()),
@@ -255,17 +281,31 @@ struct CheckRtlPass : public Pass {
 		cdc.power = power;
 		cdc.run_rules(enabled, options.report_all);
 		context.cdc = &cdc;
-		for (auto &module_graph : graph.modules()) {
+		for (auto &module_graph : graph.modules())
 			log("Checking module %s (%d wire bits, %d graph nodes)...\n", module_graph->module()->name.unescape(),
 			    int(module_graph->num_bits()), int(module_graph->nodes().size()));
-			for (auto &check : checks)
-				if (check->phase() == 4)
-					check->run(context, *module_graph, reporter);
+		if (thread_count() > 1) {
+			// A module check reads the graphs and reports: the modules
+			// are independent, and the report is sorted afterwards.
+			parallel_for(graph.modules().size(), [&](size_t i) {
+				for (auto &check : checks)
+					if (check->phase() == 4)
+						check->run(context, *graph.modules()[i], reporter);
+			});
+			profile.lap("4 module rules");
+		} else {
+			for (auto &module_graph : graph.modules())
+				for (auto &check : checks)
+					if (check->phase() == 4) {
+						check->run(context, *module_graph, reporter);
+						profile.lap("4 " + check->rules()[0].id);
+					}
 		}
 		std::map<std::string, std::string> ran;
 		for (auto &id : enabled)
 			ran[id] = descriptions[id];
 		reporter.print(ran, &cdc, options.max_listed);
+		profile.lap("report");
 		for (auto &id : enabled) {
 			design->scratchpad_set_int("checkrtl." + id, reporter.count(id));
 			design->scratchpad_set_int("checkrtl." + id + ".waived", reporter.waived(id));
@@ -285,6 +325,9 @@ struct CheckRtlPass : public Pass {
 				log_cmd_error("checkrtl: cannot write '%s'.\n", json_file);
 			reporter.write_json(out, graph, ran, &cdc);
 		}
+
+		profile.lap("json");
+		profile.print();
 
 		for (auto &it : expected)
 			if (reporter.count(it.first) != it.second)

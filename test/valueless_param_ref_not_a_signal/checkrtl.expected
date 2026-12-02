@@ -14,7 +14,7 @@ Violations: 2
         $auto$rtlil.cc:Xor$N [1]]; driven by: port Y[1] of cell $xor$dut.sv:15$N ($xor)
     2. top.way [1]  [unused]  dut.sv:22.24-22.27
         wire is driven but never used (1 bit); driven by: port way_o[1] of cell replacement_4k
-        ($paramod\repl\scheme_p="lru")
+        (repl#(scheme_p="lru"))
 
 Summary
   rule           violations   waived

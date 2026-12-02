@@ -3,6 +3,7 @@
 #include "conn_graph.h"
 
 #include <algorithm>
+#include <mutex>
 
 YOSYS_NAMESPACE_BEGIN
 namespace checkrtl {
@@ -341,14 +342,14 @@ std::string ModuleGraph::describe(const Pin &pin) const
 			       wire_bit_str(n.port, pin.offset));
 	case NodeKind::Cell:
 		return stringf("port %s[%d] of cell %s (%s)", module_->twines().unescaped_str(pin.port), pin.offset,
-			       n.cell->name.unescape(), n.cell->type.unescape());
+			       n.cell->name.unescape(), readable_type_name(n.cell->type.unescape()));
 	case NodeKind::Connect: {
 		auto &conn = module_->connections()[n.connect_index];
 		// A wide constant (a string, a table) is named by its width: nobody
 		// reads 2000 digits, and a string can hold a path of this machine.
 		if (conn.second.is_fully_const() && conn.second.size() > 64)
-			return stringf("constant in connect %s = a %d-bit constant", log_signal(conn.first), conn.second.size());
-		return stringf("constant in connect %s = %s", log_signal(conn.first), log_signal(conn.second));
+			return stringf("constant in connect %s = a %d-bit constant", sig_str(conn.first), conn.second.size());
+		return stringf("constant in connect %s = %s", sig_str(conn.first), sig_str(conn.second));
 	}
 	case NodeKind::Process: {
 		bool clocked = false;
@@ -362,12 +363,27 @@ std::string ModuleGraph::describe(const Pin &pin) const
 	return "?";
 }
 
+namespace {
+int g_threads = 1;
+std::mutex g_sig_str_mutex;
+} // namespace
+
+int thread_count() { return g_threads; }
+void set_thread_count(int threads) { g_threads = std::max(1, threads); }
+
+std::string sig_str(const RTLIL::SigSpec &sig)
+{
+	std::lock_guard<std::mutex> lock(g_sig_str_mutex);
+	return std::string(log_signal(sig));
+}
+
 DesignGraph::DesignGraph(RTLIL::Design *design, const std::vector<RTLIL::Module *> &modules) : design_(design)
 {
-	for (auto module : modules) {
-		graphs_.push_back(std::make_unique<ModuleGraph>(module));
-		by_module_[module] = graphs_.back().get();
-	}
+	// One graph per module, each built from its own module only.
+	graphs_.resize(modules.size());
+	parallel_for(modules.size(), [&](size_t i) { graphs_[i] = std::make_unique<ModuleGraph>(modules[i]); });
+	for (size_t i = 0; i < modules.size(); i++)
+		by_module_[modules[i]] = graphs_[i].get();
 	for (auto module : modules)
 		for (auto cell : module->cells())
 			if (RTLIL::Module *child = design->module(cell->type))

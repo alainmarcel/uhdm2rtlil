@@ -263,6 +263,7 @@ public:
 		size_t loop_bits = 0;           // ... of which behind a combinational loop
 		size_t memories = 0;            // memory write ports clocked in the domain
 		std::set<std::string> dividers; // the dividing registers, by design name
+		std::set<std::string> enables;  // registers the enable of a gated clock is computed from
 		// Reset domains: flip-flop bits where the reset is asserted high / low.
 		size_t high_bits = 0, low_bits = 0;
 	};

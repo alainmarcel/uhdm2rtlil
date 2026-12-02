@@ -9,7 +9,7 @@ Violations: 1
   undriven: a signal that is read but has no driver
     1. top.key_init_we[1] [7:0]  [undriven]  dut.sv:11.16-11.27
         wire has no driver (8 bits); used by: port we_i[8] of cell u_reg_status_key_init
-        ($paramod\aes_reg_status\Width=s32'00000000000000000000000000010000)
+        (aes_reg_status#(Width=16))
 
 Summary
   rule           violations   waived

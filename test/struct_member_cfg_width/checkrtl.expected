@@ -9,7 +9,7 @@ Violations: 4
   undriven: a signal that is read but has no driver
     1. tb.pa [63:0]  [undriven]  dut.sv:35.18-35.20
         wire has no driver (64 bits); used by: port pa[0] of cell t
-        ($paramod\struct_member_cfg_width\CFG=s32'00000000000000000000000000000011)
+        (struct_member_cfg_width#(CFG=3))
 
   unused: a signal that is driven but never read, or not connected at all
     1. struct_member_cfg_width#(CFG=3).o [63:0]  [unused]  dut.sv:23.25-23.26
@@ -19,7 +19,7 @@ Violations: 4
         input port is never used (67 bits)
     3. tb.o [63:0]  [unused]  dut.sv:35.22-35.23
         wire is driven but never used (64 bits); driven by: port o[0] of cell t
-        ($paramod\struct_member_cfg_width\CFG=s32'00000000000000000000000000000011)
+        (struct_member_cfg_width#(CFG=3))
 
 Summary
   rule           violations   waived

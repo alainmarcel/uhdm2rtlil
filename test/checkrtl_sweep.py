@@ -278,6 +278,9 @@ def compare_reports(out, tests, update):
     return changed
 
 
+CHECKRTL_MT = 0  # --mt
+
+
 def run_test(test, out, timeout):
     test_dir = os.path.join(HERE, test)
     work = os.path.join(out, "work", test)
@@ -310,7 +313,7 @@ def run_test(test, out, timeout):
     script = "\n".join([
         f"read_uhdm {'-formal ' if formal == '1' else ''}{uhdm}",
         hier,
-        f"checkrtl -json {os.path.join(work, 'checkrtl.json')}",
+        f"checkrtl{' -mt ' + str(CHECKRTL_MT) if CHECKRTL_MT else ''} -json {os.path.join(work, 'checkrtl.json')}",
         "check",
         # Second opinion on loops: yosys `check` sees them only once the
         # processes are gone and the hierarchy is flat.
@@ -545,6 +548,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=os.path.join(ROOT, "build", "checkrtl_sweep"))
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 4) // 2))
+    ap.add_argument("--mt", type=int, default=0,
+                    help="run checkrtl with -mt <n>; the reports must be the same as without")
     ap.add_argument("--timeout", type=int, default=600, help="seconds, for surelog and for yosys separately")
     ap.add_argument("--tests", nargs="*", help="run only these test directories")
     ap.add_argument("--no-sv-tests", action="store_true", help="skip test/sv_tests/")
@@ -576,6 +581,8 @@ def main():
 
     tests = args.tests if args.tests else discover(not args.no_sv_tests)
     os.makedirs(out, exist_ok=True)
+    global CHECKRTL_MT
+    CHECKRTL_MT = args.mt
     print(f"checkrtl sweep: {len(tests)} tests, {args.jobs} jobs, output in {out}", flush=True)
 
     results = []

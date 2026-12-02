@@ -6,7 +6,7 @@ Clocks: 1 domain, 131074 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst                          131074 flip-flop bits (asynchronous, active high)
 
-Violations: 8
+Violations: 7
 
   fsm: a state that cannot be reached, or that no case item handles
     1. r5p_csr.level [1:0]  [unreachable]  r5p_csr.sv:59.13-59.18
@@ -22,17 +22,14 @@ Violations: 8
         process $proc$r5p_csr.sv:174$N
 
   xsource: an `x` assigned to a signal that can reach an output or a register
-    1. r5p_csr.cause [31:0]  [assign]  r5p_csr.sv:147.13-147.18
-        a procedural assignment gives it `x` on some path, for 6 bits in 2 places: cause [4:0],
-        cause [31]
-    2. r5p_csr.csr_map [131040:0]  [assign]  r5p_csr.sv:37.27-37.34
+    1. r5p_csr.csr_map [131040:0]  [assign]  r5p_csr.sv:37.27-37.34
         a procedural assignment gives it `x` on some path, for 4096 bits in 4096 places: csr_map
         [0], csr_map [32], csr_map [64], csr_map [96], ...
-    3. r5p_csr.csr_msk [31:0]  [assign]  r5p_csr.sv:102.18-102.25
+    2. r5p_csr.csr_msk [31:0]  [assign]  r5p_csr.sv:102.18-102.25
         a procedural assignment gives it `x` on some path
-    4. r5p_csr.epc_o [31:0]  [assign]  r5p_csr.sv:46.27-46.32
+    3. r5p_csr.epc_o [31:0]  [assign]  r5p_csr.sv:46.27-46.32
         a procedural assignment gives it `x` on some path
-    5. r5p_csr.tvec_o [31:0]  [assign]  r5p_csr.sv:47.27-47.33
+    4. r5p_csr.tvec_o [31:0]  [assign]  r5p_csr.sv:47.27-47.33
         a procedural assignment gives it `x` on some path
 
 Summary
@@ -40,8 +37,8 @@ Summary
   fsm                     1        0
   stuck                   1        0
   unused                  1        0
-  xsource                 5        0
-  total                   8        0
+  xsource                 4        0
+  total                   7        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, initonly, latch,
   looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven
 ==== end of checkrtl report ====

@@ -13,9 +13,8 @@ Violations: 20
         wire is neither driven nor used (1 bit)
     3. err_enum_inout_rules.ctl  [unused]  dut.sv:67.22-67.25
         wire is driven but never used (1 bit) [same net as \a [1], \bus [1]]; driven by: port w[1]
-        of cell u_conn2 ($paramod\eir_conn\W=s32'00000000000000000000000000001000); port w[1] of
-        cell u_conn ($paramod\eir_conn\W=s32'00000000000000000000000000001000); port io2[1] of cell
-        u_sub (eir_sub)
+        of cell u_conn2 (eir_conn#(W=8)); port w[1] of cell u_conn (eir_conn#(W=8)); port io2[1] of
+        cell u_sub (eir_sub)
     4. err_enum_inout_rules.e1 [31:0]  [unconnected]  dut.sv:40.25-40.27
         wire is neither driven nor used (32 bits)
     5. err_enum_inout_rules.e2 [31:0]  [unconnected]  dut.sv:42.23-42.25
@@ -48,9 +47,8 @@ Violations: 20
         wire is neither driven nor used (1 bit)
    19. err_enum_inout_rules.w1  [unused]  dut.sv:67.14-67.16
         wire is driven but never used (1 bit) [same net as \a [0], \bus [0]]; driven by: port w[0]
-        of cell u_conn2 ($paramod\eir_conn\W=s32'00000000000000000000000000001000); port w[0] of
-        cell u_conn ($paramod\eir_conn\W=s32'00000000000000000000000000001000); port io2[0] of cell
-        u_sub (eir_sub)
+        of cell u_conn2 (eir_conn#(W=8)); port w[0] of cell u_conn (eir_conn#(W=8)); port io2[0] of
+        cell u_sub (eir_sub)
    20. err_enum_inout_rules.w2  [unconnected]  dut.sv:67.18-67.20
         wire is neither driven nor used (1 bit)
 

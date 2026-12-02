@@ -5,7 +5,7 @@ Clocks: 1 domain, 24 flip-flop bits
 
 Resets: 1 asynchronous, 1 synchronous
   rst_ni                       24 flip-flop bits (asynchronous, active low)
-  flush_i                      24 flip-flop bits (synchronous, active high; 24 of them also have an asynchronous reset)
+  flush_i                      24 flip-flop bits (synchronous, active high; they also have an asynchronous reset)
 
 Violations: 1
 

@@ -5,7 +5,7 @@ Clocks: 1 domain, 105 flip-flop bits
 
 Resets: 1 asynchronous, 1 synchronous
   rst_n                        105 flip-flop bits (asynchronous, active low)
-  rst_n                        1 flip-flop bit (synchronous, active high; 1 of them also have an asynchronous reset)
+  sub_inst.$eq$dut.sv:91$N_Y  1 flip-flop bit (synchronous, active high; it also has an asynchronous reset)
 
 Violations: 0
 

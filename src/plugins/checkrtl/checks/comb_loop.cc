@@ -68,7 +68,7 @@ struct CombLoopCheck : Check {
 					group.wire = start_sig.wire;
 					group.signals = signals;
 					for (CombNode v : finder.cycle_through(start, component))
-						group.path.push_back(cg->is_net(v) ? std::string(log_signal(finder.best_name(v))) : cg->describe_helper(v));
+						group.path.push_back(cg->is_net(v) ? (sig_str(finder.best_name(v))) : cg->describe_helper(v));
 				}
 				group.lo = std::min(group.lo, start_sig.offset);
 				group.hi = std::max(group.hi, start_sig.offset);

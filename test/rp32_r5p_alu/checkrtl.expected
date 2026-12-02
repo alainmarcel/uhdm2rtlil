@@ -4,7 +4,7 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 15
+Violations: 14
 
   unused: a signal that is driven but never read, or not connected at all
     1. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).clk  [unused]  r5p_alu.sv:42.27-42.30
@@ -33,18 +33,16 @@ Violations: 15
         a procedural assignment gives it `x` on some path
     5. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).log_val [31:0]  [assign]  r5p_alu.sv:74.27-74.34
         a procedural assignment gives it `x` on some path
-    6. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_ext [32:0]  [assign]  r5p_alu.sv:80.27-80.34
+    6. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_tmp [31:0]  [assign]  r5p_alu.sv:79.27-79.34
         a procedural assignment gives it `x` on some path
-    7. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_tmp [31:0]  [assign]  r5p_alu.sv:79.27-79.34
-        a procedural assignment gives it `x` on some path
-    8. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).val [31:0]  [assign]  r5p_alu.sv:84.20-84.23
+    7. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).val [31:0]  [assign]  r5p_alu.sv:84.20-84.23
         a procedural assignment gives it `x` on some path
 
 Summary
   rule           violations   waived
   unused                  7        0
-  xsource                 8        0
-  total                  15        0
+  xsource                 7        0
+  total                  14        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
   latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
 ==== end of checkrtl report ====

@@ -92,7 +92,7 @@ void clkdata_instance(Elab &e, uint32_t ci)
 		const ModuleSeq::Reg &reg = seq->regs()[r];
 		if (reg.clock == Elab::none)
 			continue;
-		Elab::GTrace clock = e.gtrace(ci, reg.clock, ModuleSeq::Trace::Clock);
+		const Elab::GTrace &clock = e.gtrace(ci, reg.clock, ModuleSeq::Trace::Clock);
 		if (!clock.logic_then_register || clock.has_direct_root || clock.dividers.empty())
 			continue;
 		std::string from;

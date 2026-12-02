@@ -4,26 +4,18 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 4
+Violations: 1
 
   depth: a combinational path with more levels of logic than -max-depth
-    1. func_loop_break_return_var.lzc [0]  [path]  dut.sv:26.25-26.28
-        the longest combinational path to this output is 48 levels deep (limit 40); it comes from x
-        [22]
-    2. func_loop_break_return_var.lzc_int [0]  [path]  dut.sv:27.25-27.32
-        the longest combinational path to this output is 48 levels deep (limit 40); it comes from x
-        [22]
-    3. func_loop_break_return_var.lzc_ret [0]  [path]  dut.sv:28.25-28.32
-        the longest combinational path to this output is 50 levels deep (limit 40); it comes from x
-        [22]
-    4. func_loop_break_return_var.neg_lzc [0]  [path]  dut.sv:25.25-25.32
-        the longest combinational path to this output is 49 levels deep (limit 40); it comes from x
-        [22]
+    1. func_loop_break_return_var.lzc_ret [0]  [path]  dut.sv:28.25-28.32
+        the longest combinational path to this output is 50 levels deep (limit 40); it starts at x
+        [22]; 3 more outputs of this instance end a path from the same start: neg_lzc (49), lzc
+        (48), lzc_int (48)
 
 Summary
   rule           violations   waived
-  depth                   4        0
-  total                   4        0
+  depth                   1        0
+  total                   1        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
   looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
   xsource

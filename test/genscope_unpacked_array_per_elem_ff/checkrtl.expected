@@ -5,8 +5,8 @@ Clocks: 1 domain, 2 flip-flop bits
 
 Resets: 1 asynchronous, 2 synchronous
   rst_ni                       2 flip-flop bits (asynchronous, active low)
-  set_i [0]                    1 flip-flop bit (synchronous, active high; 1 of them also have an asynchronous reset)
-  set_i [1]                    1 flip-flop bit (synchronous, active high; 1 of them also have an asynchronous reset)
+  set_i [0]                    1 flip-flop bit (synchronous, active high; it also has an asynchronous reset)
+  set_i [1]                    1 flip-flop bit (synchronous, active high; it also has an asynchronous reset)
 
 Violations: 0
 

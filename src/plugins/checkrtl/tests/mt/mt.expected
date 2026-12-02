@@ -1,0 +1,186 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 3
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. leaf_c.q [3:0]  [combloop]  mt.sv:15.56-15.57
+        4 combinational loops, one per bit, each through 1 signal bit: \q [0] -> \q [0]
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. leaf_b.q [3:0]  [inferred]  mt.sv:10.72-10.73
+        latch inferred (4 bits): process $proc$mt.sv:11$N does not assign it on every path
+
+  undriven: a signal that is read but has no driver
+    1. mid.undriven_m [3:0]  [undriven]  mt.sv:22.26-22.36
+        wire has no driver (4 bits); used by: port B[0] of cell $xor$mt.sv:26$N ($xor)
+
+Summary
+  rule           violations   waived
+  combloop                1        0
+  latch                   1        0
+  undriven                1        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, depth, fsm, initonly, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 3
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. leaf_c.q [3:0]  [combloop]  mt.sv:15.56-15.57
+        4 combinational loops, one per bit, each through 1 signal bit: \q [0] -> \q [0]
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. leaf_b.q [3:0]  [inferred]  mt.sv:10.72-10.73
+        latch inferred (4 bits): process $proc$mt.sv:11$N does not assign it on every path
+
+  undriven: a signal that is read but has no driver
+    1. mid.undriven_m [3:0]  [undriven]  mt.sv:22.26-22.36
+        wire has no driver (4 bits); used by: port B[0] of cell $xor$mt.sv:26$N ($xor)
+
+Summary
+  rule           violations   waived
+  combloop                1        0
+  latch                   1        0
+  undriven                1        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, depth, fsm, initonly, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 3
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. leaf_c.q [3:0]  [combloop]  mt.sv:15.56-15.57
+        4 combinational loops, one per bit, each through 1 signal bit: \q [0] -> \q [0]
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. leaf_b.q [3:0]  [inferred]  mt.sv:10.72-10.73
+        latch inferred (4 bits): process $proc$mt.sv:11$N does not assign it on every path
+
+  undriven: a signal that is read but has no driver
+    1. mid.undriven_m [3:0]  [undriven]  mt.sv:22.26-22.36
+        wire has no driver (4 bits); used by: port B[0] of cell $xor$mt.sv:26$N ($xor)
+
+Summary
+  rule           violations   waived
+  combloop                1        0
+  latch                   1        0
+  undriven                1        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, depth, fsm, initonly, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 3
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. leaf_c.q [3:0]  [combloop]  mt.sv:15.56-15.57
+        4 combinational loops, one per bit, each through 1 signal bit: \q [0] -> \q [0]
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. leaf_b.q [3:0]  [inferred]  mt.sv:10.72-10.73
+        latch inferred (4 bits): process $mt.sv:11$proc$N does not assign it on every path
+
+  undriven: a signal that is read but has no driver
+    1. mid.undriven_m [3:0]  [undriven]  mt.sv:22.26-22.36
+        wire has no driver (4 bits); used by: port B[0] of cell $mt.sv:26$xor$N ($xor)
+
+Summary
+  rule           violations   waived
+  combloop                1        0
+  latch                   1        0
+  undriven                1        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, depth, fsm, initonly, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 3
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. leaf_c.q [3:0]  [combloop]  mt.sv:15.56-15.57
+        4 combinational loops, one per bit, each through 1 signal bit: \q [0] -> \q [0]
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. leaf_b.q [3:0]  [inferred]  mt.sv:10.72-10.73
+        latch inferred (4 bits): process $mt.sv:11$proc$N does not assign it on every path
+
+  undriven: a signal that is read but has no driver
+    1. mid.undriven_m [3:0]  [undriven]  mt.sv:22.26-22.36
+        wire has no driver (4 bits); used by: port B[0] of cell $mt.sv:26$xor$N ($xor)
+
+Summary
+  rule           violations   waived
+  combloop                1        0
+  latch                   1        0
+  undriven                1        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, depth, fsm, initonly, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 3
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. leaf_c.q [3:0]  [combloop]  mt.sv:15.56-15.57
+        4 combinational loops, one per bit, each through 1 signal bit: \q [0] -> \q [0]
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. leaf_b.q [3:0]  [inferred]  mt.sv:10.72-10.73
+        latch inferred (4 bits): process $mt.sv:11$proc$N does not assign it on every path
+
+  undriven: a signal that is read but has no driver
+    1. mid.undriven_m [3:0]  [undriven]  mt.sv:22.26-22.36
+        wire has no driver (4 bits); used by: port B[0] of cell $mt.sv:26$xor$N ($xor)
+
+Summary
+  rule           violations   waived
+  combloop                1        0
+  latch                   1        0
+  undriven                1        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, depth, fsm, initonly, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
+==== end of checkrtl report ====

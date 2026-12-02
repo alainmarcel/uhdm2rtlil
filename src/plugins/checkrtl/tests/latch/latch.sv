@@ -45,5 +45,24 @@ module latch (
             default: f = d[2];
         endcase
 
-    assign y = a ^ {3'b0, b} ^ c ^ hold ^ e ^ {3'b0, f};
+    // fine: no default, but the four items are every value of `sel`
+    logic g;
+    always_comb
+        case (sel)
+            2'd0: g = d[0];
+            2'd1: g = d[1];
+            2'd2: g = d[2];
+            2'd3: g = d[3];
+        endcase
+
+    // fine: `unique case` says the items cover everything
+    logic h;
+    always_comb
+        unique case (sel)
+            2'd0: h = d[0];
+            2'd1: h = d[1];
+            2'd2: h = d[2];
+        endcase
+
+    assign y = a ^ {3'b0, b} ^ c ^ hold ^ e ^ {3'b0, f} ^ {3'b0, g} ^ {3'b0, h};
 endmodule

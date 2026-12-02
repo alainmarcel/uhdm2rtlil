@@ -6,7 +6,7 @@ Clocks: 1 domain, 148 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst                          148 flip-flop bits (asynchronous, active high)
 
-Violations: 25
+Violations: 23
 
   stuck: a register that only ever gets one constant, or its own value
     1. r5p_hamster.gpr_wad [4:0]  [constant]  r5p_hamster.sv:125.25-125.32
@@ -39,37 +39,33 @@ Violations: 25
         a procedural assignment gives it `x` on some path
     7. r5p_hamster.bus_wdt [0]  [assign]  r5p_hamster.sv:66.25-66.32
         a procedural assignment gives it `x` on some path
-    8. r5p_hamster.gpr_rad [4:0]  [assign]  r5p_hamster.sv:126.25-126.32
+    8. r5p_hamster.gpr_rad [0]  [assign]  r5p_hamster.sv:126.25-126.32
         a procedural assignment gives it `x` on some path
-    9. r5p_hamster.gpr_ren  [assign]  r5p_hamster.sv:124.25-124.32
+    9. r5p_hamster.gpr_wad [0]  [assign]  r5p_hamster.sv:125.25-125.32
         a procedural assignment gives it `x` on some path
-   10. r5p_hamster.gpr_wad [0]  [assign]  r5p_hamster.sv:125.25-125.32
+   10. r5p_hamster.gpr_wdt [31:0]  [assign]  r5p_hamster.sv:127.25-127.32
         a procedural assignment gives it `x` on some path
-   11. r5p_hamster.gpr_wdt [31:0]  [assign]  r5p_hamster.sv:127.25-127.32
+   11. r5p_hamster.log_op1 [31:0]  [assign]  r5p_hamster.sv:139.25-139.32
         a procedural assignment gives it `x` on some path
-   12. r5p_hamster.log_op1 [31:0]  [assign]  r5p_hamster.sv:139.25-139.32
+   12. r5p_hamster.log_op2 [31:0]  [assign]  r5p_hamster.sv:140.25-140.32
         a procedural assignment gives it `x` on some path
-   13. r5p_hamster.log_op2 [31:0]  [assign]  r5p_hamster.sv:140.25-140.32
+   13. r5p_hamster.log_val [31:0]  [assign]  r5p_hamster.sv:141.25-141.32
         a procedural assignment gives it `x` on some path
-   14. r5p_hamster.log_val [31:0]  [assign]  r5p_hamster.sv:141.25-141.32
+   14. r5p_hamster.rdm_fn3 [0]  [assign]  r5p_hamster.sv:159.25-159.32
         a procedural assignment gives it `x` on some path
-   15. r5p_hamster.rdm_fn3 [0]  [assign]  r5p_hamster.sv:159.25-159.32
+   15. r5p_hamster.shf_op1 [31:0]  [assign]  r5p_hamster.sv:144.25-144.32
         a procedural assignment gives it `x` on some path
-   16. r5p_hamster.shf_ext [32:0]  [assign]  r5p_hamster.sv:147.25-147.32
+   16. r5p_hamster.shf_op2 [4:0]  [assign]  r5p_hamster.sv:145.25-145.32
         a procedural assignment gives it `x` on some path
-   17. r5p_hamster.shf_op1 [31:0]  [assign]  r5p_hamster.sv:144.25-144.32
-        a procedural assignment gives it `x` on some path
-   18. r5p_hamster.shf_op2 [4:0]  [assign]  r5p_hamster.sv:145.25-145.32
-        a procedural assignment gives it `x` on some path
-   19. r5p_hamster.shf_tmp [31:0]  [assign]  r5p_hamster.sv:146.25-146.32
+   17. r5p_hamster.shf_tmp [31:0]  [assign]  r5p_hamster.sv:146.25-146.32
         a procedural assignment gives it `x` on some path
 
 Summary
   rule           violations   waived
   stuck                   2        0
   unused                  4        0
-  xsource                19        0
-  total                  25        0
+  xsource                17        0
+  total                  23        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
   latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven
 ==== end of checkrtl report ====

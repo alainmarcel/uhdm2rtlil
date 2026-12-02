@@ -13,12 +13,9 @@ Violations: 3
         input port is never used (7 bits)
     3. dut.storage_datapath [63:0]  [unused]  dut.sv:26.21-26.37
         wire is driven but never used (64 bits) [same net as \storage [0], \storage[0] [0] and 1
-        more]; driven by: port s_o[0] of cell round_gen[0].u_p
-        ($paramod\stage\Width=s32'00000000000000000000000000010000\Share=s32'00000000000000000000000000000001);
-        port s_o[0] of cell round_gen[1].u_p
-        ($paramod\stage\Width=s32'00000000000000000000000000010000\Share=s32'00000000000000000000000000000001);
-        port s_o[0] of cell round_gen[2].u_p
-        ($paramod\stage\Width=s32'00000000000000000000000000010000\Share=s32'00000000000000000000000000000001)
+        more]; driven by: port s_o[0] of cell round_gen[0].u_p (stage#(Width=16,Share=1)); port
+        s_o[0] of cell round_gen[1].u_p (stage#(Width=16,Share=1)); port s_o[0] of cell
+        round_gen[2].u_p (stage#(Width=16,Share=1))
 
 Summary
   rule           violations   waived

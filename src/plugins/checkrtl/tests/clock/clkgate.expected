@@ -1,8 +1,8 @@
 ==== checkrtl report ====
 
 Clocks: 1 domain, 7 flip-flop bits
-  clk                          7 flip-flop bits (2 on the clock itself, 1 on a gated clock, 4 on a divided clock)
-      divided clock from register en_q
+  clk                          7 flip-flop bits (2 on the clock itself, 5 on a gated clock)
+      clock gate enable computed from register en_q
 
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   7 flip-flop bits
@@ -28,8 +28,8 @@ Summary
 ==== checkrtl report ====
 
 Clocks: 1 domain, 7 flip-flop bits
-  clk                          7 flip-flop bits (2 on the clock itself, 1 on a gated clock, 4 on a divided clock)
-      divided clock from register en_q
+  clk                          7 flip-flop bits (2 on the clock itself, 5 on a gated clock)
+      clock gate enable computed from register en_q
 
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   7 flip-flop bits

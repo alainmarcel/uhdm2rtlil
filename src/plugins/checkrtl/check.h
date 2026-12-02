@@ -10,6 +10,7 @@
 #include <map>
 #include <ostream>
 #include <memory>
+#include <mutex>
 #include <set>
 #include <string>
 #include <vector>
@@ -116,6 +117,7 @@ public:
 			const DesignCdc *cdc) const;
 
 private:
+	std::mutex mutex_; // report() is called from the threads of the module checks
 	std::vector<Finding> findings_;
 	std::vector<Waiver> waivers_;
 	std::map<std::string, int> counts_, waived_;

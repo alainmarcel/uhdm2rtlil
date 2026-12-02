@@ -1,9 +1,9 @@
 ==== checkrtl report ====
 
 Clocks: 2 domains, 32 flip-flop bits
-  clk_a                        10 flip-flop bits (8 on the clock itself, 2 on a divided clock)
-      divided clock from register a_q2
+  clk_a                        10 flip-flop bits (8 on the clock itself, 1 on a gated clock, 1 on a divided clock)
       divided clock from register div
+      clock gate enable computed from register a_q2
   clk_b                        22 flip-flop bits (22 on the clock itself)
 
 Resets: 1 asynchronous, 0 synchronous
@@ -43,9 +43,9 @@ Summary
 ==== checkrtl report ====
 
 Clocks: 2 domains, 32 flip-flop bits
-  clk_a                        10 flip-flop bits (8 on the clock itself, 2 on a divided clock)
-      divided clock from register a_q2
+  clk_a                        10 flip-flop bits (8 on the clock itself, 1 on a gated clock, 1 on a divided clock)
       divided clock from register div
+      clock gate enable computed from register a_q2
   clk_b                        22 flip-flop bits (22 on the clock itself)
 
 Resets: 1 asynchronous, 0 synchronous
@@ -82,9 +82,9 @@ Summary
 ==== checkrtl report ====
 
 Clocks: 2 domains, 32 flip-flop bits
-  clk_a                        10 flip-flop bits (8 on the clock itself, 2 on a divided clock)
-      divided clock from register a_q2
+  clk_a                        10 flip-flop bits (8 on the clock itself, 1 on a gated clock, 1 on a divided clock)
       divided clock from register div
+      clock gate enable computed from register a_q2
   clk_b                        22 flip-flop bits (22 on the clock itself)
 
 Resets: 1 asynchronous, 0 synchronous
@@ -124,9 +124,9 @@ Summary
 ==== checkrtl report ====
 
 Clocks: 2 domains, 32 flip-flop bits
-  clk_a                        10 flip-flop bits (8 on the clock itself, 2 on a divided clock)
-      divided clock from register a_q2
+  clk_a                        10 flip-flop bits (8 on the clock itself, 1 on a gated clock, 1 on a divided clock)
       divided clock from register div
+      clock gate enable computed from register a_q2
   clk_b                        22 flip-flop bits (22 on the clock itself)
 
 Resets: 1 asynchronous, 0 synchronous

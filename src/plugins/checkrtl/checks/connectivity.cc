@@ -355,7 +355,7 @@ std::string alias_note(const ModuleGraph &graph, BitId bit)
 		if (name == bit)
 			continue;
 		if (++count <= 2)
-			text += (text.empty() ? "" : ", ") + std::string(log_signal(graph.sigbit(name)));
+			text += (text.empty() ? "" : ", ") + (sig_str(graph.sigbit(name)));
 	}
 	if (count == 0)
 		return "";

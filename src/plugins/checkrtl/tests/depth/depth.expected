@@ -10,8 +10,8 @@ Violations: 1
 
   depth: a combinational path with more levels of logic than -max-depth
     1. depth.y_long [0]  [path]  depth.sv:22.24-22.30
-        the longest combinational path into this register is 11 levels deep (limit 10); it comes
-        from l [0], which is already 2 levels deep and goes through s1 [0], s2 [0]
+        the longest combinational path into this register is 11 levels deep (limit 10); it starts at
+        u_l.r [0] and goes through l [0], s1 [0], s2 [0]
 
 Summary
   rule           violations   waived
@@ -60,8 +60,8 @@ Violations: 1
 
   depth: a combinational path with more levels of logic than -max-depth
     1. depth.y_long [0]  [path]  depth.sv:22.24-22.30
-        the longest combinational path into this register is 11 levels deep (limit 10); it comes
-        from l [0], which is already 2 levels deep and goes through s2 [0], s3 [0]
+        the longest combinational path into this register is 11 levels deep (limit 10); it starts at
+        u_l.r [0] and goes through s1 [0], s2 [0], s3 [0]
 
 Summary
   rule           violations   waived
@@ -95,10 +95,10 @@ Violations: 2
 
   depth: a combinational path with more levels of logic than -max-depth
     1. depth.y_long [0]  [path]  depth.sv:22.24-22.30
-        the longest combinational path into this register is 11 levels deep (limit 0); it comes from
-        l [0], which is already 2 levels deep and goes through s2 [0], s3 [0]
+        the longest combinational path into this register is 11 levels deep (limit 0); it starts at
+        u_l.r [0] and goes through s1 [0], s2 [0], s3 [0]
     2. depth.y_short [0]  [path]  depth.sv:23.24-23.31
-        the longest combinational path into this register is 1 level deep (limit 0); it comes from d
+        the longest combinational path into this register is 1 level deep (limit 0); it starts at d
         [0]
 
 Summary

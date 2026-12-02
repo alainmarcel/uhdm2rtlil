@@ -7,7 +7,7 @@ Resets: 1 asynchronous, 0 synchronous
   rst                          168 flip-flop bits (asynchronous, active high)
   (no reset)                   174 flip-flop bits
 
-Violations: 32
+Violations: 31
 
   unused: a signal that is driven but never read, or not connected at all
     1. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_err  [unused]  r5p_mouse.sv:159.29-159.36
@@ -31,13 +31,13 @@ Violations: 32
         process $proc$r5p_mouse_soc_simple_top.sv:126$N
     8. r5p_mouse_soc_simple_top.tcb_ren  [unused]  r5p_mouse_soc_simple_top.sv:69.22-69.29
         wire is driven but never used (1 bit); driven by: port tcb_ren[0] of cell cpu
-        ($paramod\r5p_mouse\IMP_NOP=s32'00000000000000000000000000000000\IMP_FENCE=s32'00000000000000000000000000000001\IMP_CSR=s32'00000000000000000000000000000000\IFU_RST=s32'10000000000000000000000000000000\IFU_MSK=s32'10000000000000000011111111111111\GPR_ADR=s32'10000000000000000011111110000000\LSU_MSK=s32'10000000000000110011111111111111)
+        (r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more))
     9. r5p_mouse_soc_simple_top.tcb_siz [1:0]  [unused]  r5p_mouse_soc_simple_top.sv:73.22-73.29
         wire is driven but never used (2 bits); driven by: port tcb_siz[0] of cell cpu
-        ($paramod\r5p_mouse\IMP_NOP=s32'00000000000000000000000000000000\IMP_FENCE=s32'00000000000000000000000000000001\IMP_CSR=s32'00000000000000000000000000000000\IFU_RST=s32'10000000000000000000000000000000\IFU_MSK=s32'10000000000000000011111111111111\GPR_ADR=s32'10000000000000000011111110000000\LSU_MSK=s32'10000000000000110011111111111111)
+        (r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more))
    10. r5p_mouse_soc_simple_top.tcb_xen  [unused]  r5p_mouse_soc_simple_top.sv:71.22-71.29
         wire is driven but never used (1 bit); driven by: port tcb_xen[0] of cell cpu
-        ($paramod\r5p_mouse\IMP_NOP=s32'00000000000000000000000000000000\IMP_FENCE=s32'00000000000000000000000000000001\IMP_CSR=s32'00000000000000000000000000000000\IFU_RST=s32'10000000000000000000000000000000\IFU_MSK=s32'10000000000000000011111111111111\GPR_ADR=s32'10000000000000000011111110000000\LSU_MSK=s32'10000000000000110011111111111111)
+        (r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more))
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).add_inc  [assign]  r5p_mouse.sv:190.29-190.36
@@ -70,26 +70,24 @@ Violations: 32
         a procedural assignment gives it `x` on some path
    15. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).log_val [31:0]  [assign]  r5p_mouse.sv:200.29-200.36
         a procedural assignment gives it `x` on some path
-   16. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_ext [32:0]  [assign]  r5p_mouse.sv:206.29-206.36
+   16. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op1 [31:0]  [assign]  r5p_mouse.sv:203.29-203.36
         a procedural assignment gives it `x` on some path
-   17. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op1 [31:0]  [assign]  r5p_mouse.sv:203.29-203.36
+   17. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op2 [4:0]  [assign]  r5p_mouse.sv:204.29-204.36
         a procedural assignment gives it `x` on some path
-   18. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op2 [4:0]  [assign]  r5p_mouse.sv:204.29-204.36
+   18. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
         a procedural assignment gives it `x` on some path
-   19. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
-        a procedural assignment gives it `x` on some path
-   20. r5p_mouse_soc_simple_top.mem_rdt [31:0]  [cell]  r5p_mouse_soc_simple_top.sv:117.25-117.32
+   19. r5p_mouse_soc_simple_top.mem_rdt [31:0]  [cell]  r5p_mouse_soc_simple_top.sv:117.25-117.32
         it is computed by an operator with a constant `x` operand
-   21. r5p_mouse_soc_simple_top.memrd_mem_DATA [31:0]  [cell]
+   20. r5p_mouse_soc_simple_top.memrd_mem_DATA [31:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   22. r5p_mouse_soc_simple_top.per_rdt [31:0]  [assign]  r5p_mouse_soc_simple_top.sv:121.25-121.32
+   21. r5p_mouse_soc_simple_top.per_rdt [31:0]  [assign]  r5p_mouse_soc_simple_top.sv:121.25-121.32
         a procedural assignment gives it `x` on some path
 
 Summary
   rule           violations   waived
   unused                 10        0
-  xsource                22        0
-  total                  32        0
+  xsource                21        0
+  total                  31        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
   latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
 ==== end of checkrtl report ====

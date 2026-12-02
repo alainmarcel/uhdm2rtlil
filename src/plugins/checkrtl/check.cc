@@ -1,5 +1,8 @@
 // checkrtl: finding reporter and the list of checks.  See check.h.
 
+#include <chrono>
+#include <cstring>
+#include <fstream>
 #include "check.h"
 #include "clock_domains.h"
 
@@ -53,6 +56,7 @@ static bool waived_by_attribute(const RTLIL::Wire *wire, const std::string &rule
 
 void Reporter::report(Finding finding)
 {
+	std::lock_guard<std::mutex> lock(mutex_);
 	if (finding.bits == 0)
 		finding.bits = finding.hi - finding.lo + 1;
 	std::string module = module_base_name(finding.module);
@@ -87,9 +91,69 @@ void Reporter::report(Finding finding)
 	findings_.push_back(std::move(finding));
 }
 
+namespace {
+
+double now_seconds()
+{
+	return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+
+// `VmRSS` / `VmHWM` of /proc/self/status, in kB; 0 where there is no /proc.
+long status_kb(const char *field)
+{
+	std::ifstream in("/proc/self/status");
+	std::string line;
+	while (std::getline(in, line))
+		if (line.compare(0, strlen(field), field) == 0)
+			return atol(line.c_str() + strlen(field) + 1);
+	return 0;
+}
+
+} // namespace
+
+Profile &Profile::get()
+{
+	static Profile profile;
+	return profile;
+}
+
+void Profile::start()
+{
+	steps_.clear();
+	t0_ = last_ = now_seconds();
+	last_rss_ = status_kb("VmRSS");
+}
+
+void Profile::lap(const std::string &step)
+{
+	double now = now_seconds();
+	long rss = status_kb("VmRSS");
+	auto it = std::find_if(steps_.begin(), steps_.end(), [&](const Step &s) { return s.name == step; });
+	if (it == steps_.end()) {
+		steps_.push_back(Step{step});
+		it = steps_.end() - 1;
+	}
+	it->seconds += now - last_;
+	it->grown_kb += rss - last_rss_;
+	last_ = now;
+	last_rss_ = rss;
+}
+
+void Profile::print() const
+{
+	log("\ncheckrtl resources: %.2f s, peak memory of the process %ld MB\n", now_seconds() - t0_, status_kb("VmHWM") / 1024);
+	for (auto &step : steps_)
+		if (step.seconds >= 0.005 || step.grown_kb >= 1024 || step.grown_kb <= -1024)
+			log("  %-34s %8.2f s  %+7ld MB\n", step.name, step.seconds, step.grown_kb / 1024);
+}
+
 std::string readable_module_name(const RTLIL::Module *module)
 {
-	std::string name = module->name.unescape();
+	return readable_type_name(module->name.unescape());
+}
+
+std::string readable_type_name(const std::string &name)
+{
 	if (name.rfind("$paramod", 0) != 0)
 		return name;
 	std::string rest = name.substr(8);
@@ -238,6 +302,34 @@ std::vector<const Finding *> sorted_findings(const std::vector<Finding> &finding
 
 } // namespace
 
+// "q [0]", "q [1]", "q [3]" -> "q [0..1]", "q [3]": one line per register
+// rather than one per bit.
+static std::vector<std::string> merge_bit_names(const std::set<std::string> &names)
+{
+	std::map<std::string, std::set<int>> by_base;
+	std::vector<std::string> merged;
+	for (auto &name : names) {
+		size_t open = name.rfind(" [");
+		if (open == std::string::npos || name.back() != ']' ||
+		    name.find_first_not_of("0123456789", open + 2) != name.size() - 1)
+			merged.push_back(name);
+		else
+			by_base[name.substr(0, open)].insert(atoi(name.c_str() + open + 2));
+	}
+	for (auto &it : by_base) {
+		std::string ranges;
+		for (auto b = it.second.begin(); b != it.second.end();) {
+			int lo = *b, hi = lo;
+			for (++b; b != it.second.end() && *b == hi + 1; ++b)
+				hi = *b;
+			ranges += (ranges.empty() ? "" : ", ") + (lo == hi ? stringf("%d", lo) : stringf("%d..%d", lo, hi));
+		}
+		merged.push_back(it.first + " [" + ranges + "]");
+	}
+	std::sort(merged.begin(), merged.end());
+	return merged;
+}
+
 void Reporter::print(const std::map<std::string, std::string> &rules, const DesignCdc *cdc, int max_listed) const
 {
 	log("\n==== checkrtl report ====\n");
@@ -253,8 +345,10 @@ void Reporter::print(const std::map<std::string, std::string> &rules, const Desi
 			if (info.memories)
 				detail += stringf("; %d memory write port%s", int(info.memories), info.memories == 1 ? "" : "s");
 			log("  %-28s %s (%s)\n", cdc->domain_name(d), bits_str(info.bits), detail);
-			for (auto &divider : info.dividers)
+			for (auto &divider : merge_bit_names(info.dividers))
 				log("      divided clock from register %s\n", divider);
+			for (auto &enable : merge_bit_names(info.enables))
+				log("      clock gate enable computed from register %s\n", enable);
 			if (info.loop_bits)
 				log("      %d of them have a clock that goes through a combinational loop\n", int(info.loop_bits));
 		}
@@ -271,7 +365,8 @@ void Reporter::print(const std::map<std::string, std::string> &rules, const Desi
 		for (auto &info : sync_resets_by_name(*cdc)) {
 			std::string detail = "synchronous, " + polarity_str(info.high_bits, info.low_bits);
 			if (info.also_async_bits)
-				detail += stringf("; %d of them also have an asynchronous reset", int(info.also_async_bits));
+				detail += info.also_async_bits == info.bits ? std::string(info.bits == 1 ? "; it also has an asynchronous reset" : "; they also have an asynchronous reset")
+									    : stringf("; %d of them also have an asynchronous reset", int(info.also_async_bits));
 			log("  %-28s %s (%s)\n", info.name, bits_str(info.bits), detail);
 		}
 		if (cdc->no_reset_bits() > 0)
@@ -433,6 +528,12 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 			for (auto &divider : info.dividers) {
 				out << (first_divider ? "" : ", ") << json_str(divider);
 				first_divider = false;
+			}
+			out << "], \"gate_enables\": [";
+			bool first_enable = true;
+			for (auto &enable : info.enables) {
+				out << (first_enable ? "" : ", ") << json_str(enable);
+				first_enable = false;
 			}
 			out << "]}";
 			first_clock = false;
