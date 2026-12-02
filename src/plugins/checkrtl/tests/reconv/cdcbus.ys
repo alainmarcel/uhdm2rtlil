@@ -1,0 +1,13 @@
+# 2 findings: the bits of a synchronized counter compared as a number, and
+# the same on a Gray-coded bus, which is safe by encoding only.  A bus passed
+# on as a bus and a single bit are fine.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdcbus
+checkrtl -rule cdcbus -rule reconv -rule cdc -expect cdcbus 2 -expect reconv 0 -expect cdc 0
+design -reset
+# and through read_verilog
+read_verilog -sv cdcbus.sv
+hierarchy -check -top cdcbus
+checkrtl -rule cdcbus -rule reconv -rule cdc -expect cdcbus 2 -expect reconv 0 -expect cdc 0
+checkrtl -rule cdcbus -waivers cdcbus_waivers.json -expect cdcbus 0

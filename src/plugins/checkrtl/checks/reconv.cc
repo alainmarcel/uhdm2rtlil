@@ -13,8 +13,12 @@
 // and module ports.  A register that captures a function of two or more
 // synchronized signals from the same source domain is a finding.
 //
-// Bits of one bus that are synchronized separately and recombined are the
-// same problem with its own name; the `cdcbus` rule reports those.
+// `cdcbus` is the same problem inside one signal: the bits of a bus go
+// through a synchronizer each and are then looked at together (compared,
+// decoded, added).  That is only safe when the bus changes one bit at a time,
+// which is what a Gray-coded pointer does and what the structure cannot show.
+// A bus that is synchronized bit by bit and merely passed on as a bus is not
+// reported: nothing has combined its bits yet.
 
 #include "../clock_elab.h"
 
@@ -55,9 +59,16 @@ void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced)
 			}
 			if (int(it.second.size()) > 4)
 				names += stringf(" and %d more", int(it.second.size()) - 4);
-			if (wires.size() < 2)
-				continue; // bits of one bus: the `cdcbus` rule
 			std::string from = it.first == kNoDomain ? "another clock" : "clock " + e.dc.domain_name(it.first);
+			if (wires.size() < 2) {
+				// Every one of them is a bit of the same signal.
+				e.add_finding("cdcbus", "recombined", ci, reg.q,
+					      stringf("register combines %d bits of %s that were synchronized one by one from %s into clock %s: unless "
+						      "the bus changes one bit at a time (Gray code), it can be seen with old and new bits mixed",
+						      int(it.second.size()), *wires.begin(), from, e.dc.domain_name(clock)),
+					      {"bus " + *wires.begin(), "from " + from});
+				continue;
+			}
 			e.add_finding("reconv", "reconvergence", ci, reg.q,
 				      stringf("register combines %d signals that were synchronized separately from %s into clock %s (%s): they can "
 					      "arrive in different cycles",

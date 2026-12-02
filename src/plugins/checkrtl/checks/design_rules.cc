@@ -109,6 +109,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("clkgate", "a clock gated by an enable that no latch holds");
 	add("looppath", "a clock or an asynchronous reset that goes through a combinational loop");
 	add("reconv", "signals synchronized separately from one clock domain and then combined");
+	add("cdcbus", "bits of a bus synchronized one by one and then looked at together");
 	return checks;
 }
 

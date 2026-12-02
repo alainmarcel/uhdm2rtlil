@@ -28,6 +28,7 @@ the graph built from it.
 | `clkgate` | A clock gated by an enable that no latch holds. |
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
 | `reconv` | Signals synchronized separately from one clock domain and then combined. |
+| `cdcbus` | Bits of a bus synchronized one by one and then looked at together. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -485,6 +486,13 @@ Signals from different source domains are not a reconvergence. For a
 synchronizer module, the source domain is the one other clock domain that
 reaches its inputs. The tracking stops at registers, so a recombination after
 a further register stage is not seen.
+
+**`cdcbus`** is the same problem inside one signal: the bits of a bus go
+through a synchronizer each and are then looked at together (compared,
+decoded, added). That is only safe when the bus changes one bit at a time,
+which is what a Gray-coded pointer does and what the structure cannot show; a
+Gray-coded bus is therefore reported too, and waived. A bus that is
+synchronized bit by bit and merely passed on as a bus is not reported.
 
 ## Waivers
 

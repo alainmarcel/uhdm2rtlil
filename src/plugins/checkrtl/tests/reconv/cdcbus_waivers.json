@@ -1,0 +1,4 @@
+{"waivers": [
+  {"rule": "cdcbus", "module": "cdcbus", "signal": "y",
+   "reason": "a_gray is Gray-coded: one bit changes per clk_a cycle"}
+]}

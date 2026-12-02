@@ -919,7 +919,7 @@ struct DesignCdc::Elab {
 		for (uint32_t ci = 0; ci < ctx.size(); ci++)
 			if (wants("looppath"))
 				looppath_instance(*this, ci);
-		bool want_tags = wants("reconv");
+		bool want_tags = wants("reconv") || wants("cdcbus");
 		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || want_tags;
 		bool want_reset = wants("rdc");
 		if (!want_clock)
