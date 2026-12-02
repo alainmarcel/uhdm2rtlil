@@ -1,0 +1,2 @@
+read_rtlil unknown_cell.il
+checkrtl -expect undriven 0 -expect unused 1

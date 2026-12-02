@@ -1,0 +1,11 @@
+# 5 loops through procedural code (if, case selector, case item, two blocks,
+# a function); 5 blocks that read their own variables without looping
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top loop_proc
+checkrtl -rule combloop -expect combloop 5
+design -reset
+# and through read_verilog
+read_verilog -sv loop_proc.sv
+hierarchy -check -top loop_proc
+checkrtl -rule combloop -expect combloop 5

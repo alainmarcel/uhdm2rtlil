@@ -1,0 +1,5 @@
+read_verilog -sv slices.sv
+hierarchy -check -top slices
+checkrtl -expect undriven 2 -expect unused 4 -expect initonly 0
+# -all also reports the wire named *unused*, the (* keep *) wire and the `$` wires
+checkrtl -all -public -expect unused 6

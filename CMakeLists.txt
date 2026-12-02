@@ -248,6 +248,38 @@ add_custom_command(
 )
 add_custom_target(extract_clocks_resets ALL DEPENDS ${EXTRACT_CR_SO})
 
+# Yosys plugin: checkrtl.  Structural checks on word-level RTLIL, run after
+# `hierarchy` and before synthesis (src/plugins/checkrtl/README.md).  Built
+# like extract_clocks_resets, and for the same reason it depends on the
+# installed yosys binary: the .so must be rebuilt whenever yosys changes.
+set(CHECKRTL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src/plugins/checkrtl)
+set(CHECKRTL_SOURCES
+    ${CHECKRTL_DIR}/checkrtl.cc
+    ${CHECKRTL_DIR}/check.cc
+    ${CHECKRTL_DIR}/conn_graph.cc
+    ${CHECKRTL_DIR}/liveness.cc
+    ${CHECKRTL_DIR}/comb_graph.cc
+    ${CHECKRTL_DIR}/checks/connectivity.cc
+    ${CHECKRTL_DIR}/checks/comb_loop.cc)
+set(CHECKRTL_HEADERS
+    ${CHECKRTL_DIR}/check.h
+    ${CHECKRTL_DIR}/conn_graph.h
+    ${CHECKRTL_DIR}/liveness.h
+    ${CHECKRTL_DIR}/comb_graph.h)
+set(CHECKRTL_SO ${CMAKE_CURRENT_BINARY_DIR}/checkrtl.so)
+add_custom_command(
+    OUTPUT ${CHECKRTL_SO}
+    COMMAND ${YOSYS_CONFIG} --build ${CHECKRTL_SO} ${CHECKRTL_SOURCES} -Wall -Werror
+    DEPENDS ${CHECKRTL_SOURCES} ${CHECKRTL_HEADERS} yosys ${INSTALL_DIR}/bin/yosys
+    COMMENT "Building checkrtl Yosys plugin"
+)
+add_custom_target(checkrtl ALL DEPENDS ${CHECKRTL_SO})
+add_custom_target(test-checkrtl
+    COMMAND ${CHECKRTL_DIR}/tests/run_tests.sh ${INSTALL_DIR}/bin/yosys ${CHECKRTL_SO}
+            $<TARGET_FILE:surelog-bin> $<TARGET_FILE:uhdm2rtlil>
+    DEPENDS checkrtl uhdm2rtlil surelog-bin
+    COMMENT "Running checkrtl tests")
+
 # ---------------------------------------------------------------------------
 # vcd-mcp: indexed VCD inspector for the co-sim internal-probe flow.
 #

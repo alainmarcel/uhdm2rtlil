@@ -1,0 +1,6 @@
+read_verilog -sv hier.sv
+hierarchy -check -top hier
+# undriven: feed[3:2], e[1].  unused: a[3], f0, dropped.
+checkrtl -expect undriven 2 -expect unused 3 -expect initonly 0
+# -all adds ghost, which has no driver but only feeds unused logic
+checkrtl -all -public -rule undriven -expect undriven 3

@@ -1,0 +1,3 @@
+read_rtlil array.il
+# 11 unconnected elements -> one finding; 4 driven-but-unused elements -> one finding
+checkrtl -expect undriven 0 -expect unused 2

@@ -1,0 +1,502 @@
+#!/usr/bin/env python3
+"""Run the checkrtl plugin over every test design in this repository.
+
+For each test directory (one with dut.sv, dut.v or a project.f filelist, under
+test/ or test/sv_tests/):
+
+  1. surelog -parse ...            -> UHDM, written under <out>/work/<test>/
+  2. yosys: read_uhdm; hierarchy -check; checkrtl -json; check;
+            flatten; proc; check   (a second opinion on loops)
+  3. every checkrtl finding is cross-checked against the design's RTL source
+
+Nothing is written into the test directories.
+
+The RTL cross-check is a text heuristic, meant to rank findings for a human,
+not to prove them.  For the identifier a finding names, it looks in the test's
+source files (comments stripped) for
+
+  src_refs       how many times the identifier appears as a whole word
+  src_assigned   whether it appears as an assignment target
+                 (`x = ...`, `x <= ...`, `x[i] <= ...`)
+
+and gives each finding a verdict:
+
+  undriven
+    confirmed      the source never assigns the identifier
+    partial        assigned in the source, but the finding covers only part of
+                   the wire: the source may assign only some bits
+    suspect        assigned in the source and the whole wire is reported:
+                   either the reader dropped a driver or checkrtl is wrong
+  initonly
+    confirmed      the source has an `initial` block
+  unused
+    confirmed      the identifier appears once (its declaration), or the
+                   finding is a port / a slice
+    suspect        the whole wire is reported but the source names it more
+                   than once outside assignment targets
+    loop variable  the identifier is a `for` loop variable or a genvar: the
+                   frontend evaluates it, so nothing reads the wire it leaves
+    generated      the wire has a private (`$`) name: created by the reader
+
+Yosys's own `check` runs on the same netlist as a second opinion.  The sweep
+records the undriven wires only one of the two reports.  Two differences are
+expected: `check` does not count a `switch` signal as a use, and checkrtl
+leaves out an undriven wire that only feeds unused logic.
+
+Usage:
+  python3 checkrtl_sweep.py --jobs 16 --out ../build/checkrtl_sweep
+  python3 checkrtl_sweep.py --tests simple_counter cs_registers
+  python3 checkrtl_sweep.py --report-only          # re-read an earlier run
+  python3 checkrtl_sweep.py --strict               # what CI runs: see --help
+
+Writes, under <out>:
+  results.tsv      one line per test: status, sizes, finding counts, times
+  findings.jsonl   one JSON object per finding, with the cross-check fields
+  summary.txt      the totals printed at the end
+  work/<test>/     surelog log, yosys log, checkrtl.json for each test
+"""
+import argparse
+import collections
+import concurrent.futures as cf
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SURELOG = os.path.join(ROOT, "build/third_party/Surelog/bin/surelog")
+YOSYS = os.path.join(ROOT, "out/current/bin/yosys")
+UHDM_PLUGIN = os.path.join(ROOT, "build/uhdm2rtlil.so")
+CHECKRTL_PLUGIN = os.path.join(ROOT, "build/checkrtl.so")
+
+# Same flags as test_uhdm_workflow.sh.
+SURELOG_FLAGS = ["-parse", "-nobuiltin", "-nocache", "-DSYNTHESIS", "-filterprotected", "-d", "uhdm"]
+
+
+# --------------------------------------------------------------------------
+# Test discovery (mirrors run_all_tests.sh and project_files.sh)
+# --------------------------------------------------------------------------
+def read_skipped():
+    skipped = set()
+    path = os.path.join(HERE, "skipped_tests.txt")
+    if os.path.exists(path):
+        for line in open(path):
+            line = line.split("#")[0].strip()
+            if line:
+                skipped.add(line)
+    return skipped
+
+
+def discover(with_sv_tests):
+    skipped = read_skipped()
+    tests = []
+    roots = [""] + (["sv_tests"] if with_sv_tests else [])
+    for sub in roots:
+        base = os.path.join(HERE, sub)
+        if not os.path.isdir(base):
+            continue
+        for name in sorted(os.listdir(base)):
+            rel = os.path.join(sub, name) if sub else name
+            path = os.path.join(HERE, rel)
+            if rel in ("run", "sv_tests") or rel in skipped or not os.path.isdir(path):
+                continue
+            if any(os.path.exists(os.path.join(path, f)) for f in ("dut.sv", "dut.v", "project.f")):
+                tests.append(rel)
+    return tests
+
+
+def project(test_dir):
+    """Sources, top, surelog flags, language flag and formal flag of a test."""
+    srcs, top, flags, lang, formal = [], "", [], "", ""
+    pf = os.path.join(test_dir, "project.f")
+    if os.path.exists(pf):
+        for raw in open(pf, errors="replace"):
+            line = raw.rstrip("\r\n")
+            if not line.strip():
+                continue
+            m = re.match(r"\s*#\s*([a-z]+)\s*:\s*(.*)$", line)
+            if m:
+                key, val = m.group(1), m.group(2).strip()
+                if key == "top":
+                    top = val
+                elif key == "surelog":
+                    flags = val.split()
+                elif key == "lang":
+                    lang = val
+                elif key == "formal":
+                    formal = val
+                continue
+            if line.lstrip().startswith("#"):
+                continue
+            srcs += line.split()
+    if not srcs:
+        for cand in ("dut.sv", "dut.v"):
+            if os.path.exists(os.path.join(test_dir, cand)):
+                srcs = [cand]
+                break
+    if any(s.endswith(".sv") for s in srcs):
+        lang = "-sv"
+    return srcs, top, flags, lang, formal
+
+
+# --------------------------------------------------------------------------
+# RTL cross-check
+# --------------------------------------------------------------------------
+_COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
+_source_cache = {}
+
+
+def source_text(test_dir, srcs):
+    key = (test_dir, tuple(srcs))
+    if key not in _source_cache:
+        text = ""
+        for src in srcs:
+            path = os.path.join(test_dir, src)
+            if os.path.isfile(path):
+                try:
+                    text += open(path, errors="replace").read() + "\n"
+                except OSError:
+                    pass
+        _source_cache[key] = _COMMENT.sub(" ", text)
+    return _source_cache[key]
+
+
+def leaf_identifier(wire):
+    """`gen[2].u.sig` -> `sig`, `mem[3][1]` -> `mem`."""
+    name = wire.split(".")[-1]
+    return re.sub(r"(\[[^\]]*\])+$", "", name)
+
+
+def cross_check(finding, text):
+    ident = leaf_identifier(finding["array"] or finding["wire"])
+    refs, assigned, word = 0, False, None
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_$]*", ident):
+        word = r"(?<![A-Za-z0-9_$])" + re.escape(ident) + r"(?![A-Za-z0-9_$])"
+        refs = len(re.findall(word, text))
+        # x = ..., x <= ..., x[i][j] <= ..., x.f = ...   (not ==, not a port connection)
+        assigned = re.search(word + r"\s*(?:\[[^\]]*\]\s*|\.\w+\s*)*(?:<=|=(?!=))", text) is not None
+    whole = finding["lo"] == 0 and finding["hi"] == finding["width"] - 1
+    # for (int i = ...), for (i = ...), genvar i: evaluated at elaboration.
+    loop_var = refs > 0 and re.search(r"\bfor\s*\(\s*(?:(?:int|integer|genvar|bit|logic|reg|byte|shortint|longint)\b[^;=]*?)?"
+                                      + word + r"\s*=|\bgenvar\b[^;]*" + word, text) is not None
+    if finding["rule"] == "combloop":
+        verdict = "see yosys_loops"  # judged per test, against yosys `check`
+    elif finding["rule"] == "initonly":
+        verdict = "confirmed" if assigned or re.search(r"\binitial\b", text) else "suspect"
+    elif finding["rule"] == "undriven":
+        lhs_attr = "uhdm_src_lhs" in finding["attrs"]
+        if not assigned and not lhs_attr:
+            verdict = "confirmed"
+        elif not whole:
+            verdict = "partial"
+        else:
+            verdict = "suspect"
+    else:
+        if not finding["public"] or "$func$" in finding["wire"]:
+            verdict = "generated"
+        elif loop_var:
+            verdict = "loop variable"
+        elif finding["port"] or not whole or refs <= 1:
+            verdict = "confirmed"
+        else:
+            # An assignment target is a mention, not a use.
+            targets = len(re.findall(word + r"\s*(?:\[[^\]]*\]\s*|\.\w+\s*)*(?:<=|=(?!=))", text)) if refs else 0
+            verdict = "suspect" if refs - targets > 1 else "confirmed"
+    finding["ident"] = ident
+    finding["src_refs"] = refs
+    finding["src_assigned"] = assigned
+    finding["whole_wire"] = whole
+    finding["verdict"] = verdict
+
+
+# --------------------------------------------------------------------------
+# One test
+# --------------------------------------------------------------------------
+_CHECK_UNDRIVEN = re.compile(r"Warning: Wire (\S+?)\.(\S+)(?: \[\d+\])? is used but has no driver")
+
+
+def run_test(test, out, timeout):
+    test_dir = os.path.join(HERE, test)
+    work = os.path.join(out, "work", test)
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(work)
+    res = {"test": test, "status": "ok", "modules": 0, "wire_bits": 0, "nodes": 0, "unknown_bits": 0,
+           "surelog_s": 0.0, "yosys_s": 0.0, "findings": [], "check_undriven": 0, "yosys_loops": 0, "detail": ""}
+
+    srcs, top, flags, lang, formal = project(test_dir)
+    if not srcs:
+        res["status"] = "no_sources"
+        return res
+
+    cmd = [SURELOG] + SURELOG_FLAGS + ([lang] if lang else []) + flags + srcs + ["-o", work]
+    t0 = time.time()
+    try:
+        with open(os.path.join(work, "surelog.log"), "w") as log:
+            subprocess.run(cmd, cwd=test_dir, stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        res["status"] = "surelog_timeout"
+        return res
+    finally:
+        res["surelog_s"] = time.time() - t0
+    uhdm = os.path.join(work, "slpp_all", "surelog.uhdm")
+    if not os.path.exists(uhdm):
+        res["status"] = "surelog_fail"
+        return res
+
+    hier = f"hierarchy -check -top {top}" if top else "hierarchy -check -auto-top"
+    script = "\n".join([
+        f"read_uhdm {'-formal ' if formal == '1' else ''}{uhdm}",
+        hier,
+        f"checkrtl -json {os.path.join(work, 'checkrtl.json')}",
+        "check",
+        # Second opinion on loops: yosys `check` sees them only once the
+        # processes are gone and the hierarchy is flat.
+        "flatten",
+        "proc",
+        "check",
+    ]) + "\n"
+    ys = os.path.join(work, "run.ys")
+    open(ys, "w").write(script)
+    t0 = time.time()
+    log_path = os.path.join(work, "yosys.log")
+    try:
+        with open(log_path, "w") as log:
+            proc = subprocess.run([YOSYS, "-m", UHDM_PLUGIN, "-m", CHECKRTL_PLUGIN, "-s", ys], cwd=test_dir,
+                                  stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        res["status"] = "yosys_timeout"
+        return res
+    finally:
+        res["yosys_s"] = time.time() - t0
+
+    log_text = open(log_path, errors="replace").read()
+    json_path = os.path.join(work, "checkrtl.json")
+    if not os.path.exists(json_path):
+        # Which command stopped the run?
+        m = re.search(r"^ERROR: (.*)$", log_text, re.M)
+        res["detail"] = m.group(1)[:200] if m else f"exit {proc.returncode}"
+        if "Executing CHECKRTL" in log_text:
+            res["status"] = "checkrtl_fail"
+        elif "Executing HIERARCHY" in log_text:
+            res["status"] = "hierarchy_fail"
+        else:
+            res["status"] = "read_fail"
+        return res
+    if proc.returncode != 0:
+        res["status"] = "check_fail"  # yosys `check` (or exit) failed after checkrtl wrote its file
+        m = re.search(r"^ERROR: (.*)$", log_text, re.M)
+        res["detail"] = m.group(1)[:200] if m else f"exit {proc.returncode}"
+
+    data = json.load(open(json_path))
+    res["modules"] = len(data["modules"])
+    res["wire_bits"] = sum(m["wire_bits"] for m in data["modules"])
+    res["nodes"] = sum(m["nodes"] for m in data["modules"])
+    res["unknown_bits"] = sum(m["unknown_direction_bits"] for m in data["modules"])
+
+    # Split the log: the first `check` is on the netlist checkrtl saw, the
+    # second on the flattened, proc'ed one.
+    # Loops are counted over both: yosys prints an identical warning once, so
+    # a loop the first `check` already saw (one made of cells only) is not
+    # repeated by the second.
+    res["yosys_loops"] = log_text.count("found logic loop in module")
+    cut = log_text.find("Executing FLATTEN pass")
+    log_text = log_text[:cut] if cut >= 0 else log_text
+    check_wires = set(_CHECK_UNDRIVEN.findall(log_text))
+    res["check_undriven"] = len(check_wires)
+    # yosys prints an escaped name for `check`; ours are unescaped.
+    check_wires = {(m.lstrip("\\"), w.lstrip("\\")) for m, w in check_wires}
+
+    text = source_text(test_dir, srcs)
+    ours = set()
+    for f in data["findings"]:
+        f["test"] = test
+        cross_check(f, text)
+        if f["rule"] in ("undriven", "initonly"):
+            ours.add((f["module"], f["wire"]))
+            f["yosys_check_agrees"] = (f["module"], f["wire"]) in check_wires
+        res["findings"].append(f)
+    # A grouped array finding names its first element; `check` names them all.
+    arrays = {(f["module"], f["array"]) for f in data["findings"] if f["array"]}
+    res["check_only"] = sorted(f"{m}.{w}" for m, w in check_wires - ours
+                               if (m, re.sub(r"(\[\d+\])+$", "", w)) not in arrays)
+    return res
+
+
+# --------------------------------------------------------------------------
+# Report
+# --------------------------------------------------------------------------
+def report(out):
+    rows = [line.rstrip("\n").split("\t") for line in open(os.path.join(out, "results.tsv"))]
+    header, rows = rows[0], [dict(zip(rows[0], r)) for r in rows[1:]]
+    findings = [json.loads(line) for line in open(os.path.join(out, "findings.jsonl"))]
+    lines = []
+    p = lines.append
+
+    status = collections.Counter(r["status"] for r in rows)
+    p(f"Tests: {len(rows)}")
+    for s, n in status.most_common():
+        p(f"  {s:18s} {n}")
+    ok = [r for r in rows if r["status"] in ("ok", "check_fail")]
+    p(f"Checked: {len(ok)} tests, {sum(int(r['modules']) for r in ok)} modules, "
+      f"{sum(int(r['wire_bits']) for r in ok)} wire bits, {sum(int(r['nodes']) for r in ok)} graph nodes")
+    p(f"Cell port bits with no known direction: {sum(int(r['unknown_bits']) for r in ok)}")
+    clean = sum(1 for r in ok if int(r["undriven"]) + int(r["initonly"]) + int(r["unused"]) + int(r["combloop"]) == 0)
+    p(f"Tests with no finding: {clean}")
+    p("")
+
+    for rule in ("undriven", "initonly", "unused"):
+        fs = [f for f in findings if f["rule"] == rule]
+        bits = sum(f["bits"] for f in fs)
+        p(f"{rule}: {len(fs)} findings, {bits} bits, in {len({f['test'] for f in fs})} tests")
+        for label, key in (("verdict", lambda f: f["verdict"]),
+                           ("kind", lambda f: f["kind"]),
+                           ("wire", lambda f: ("public " if f["public"] else "private ") + (f["port"] + " port" if f["port"] else "wire")),
+                           ("extent", lambda f: "whole wire" if f["whole_wire"] else "slice")):
+            counts = collections.Counter(key(f) for f in fs)
+            p(f"  by {label:8s} " + ", ".join(f"{k}: {n}" for k, n in counts.most_common()))
+        if rule == "undriven":
+            agree = sum(1 for f in fs if f.get("yosys_check_agrees"))
+            p(f"  yosys `check` reports the same wire for {agree} of {len(fs)}")
+        p("")
+
+    ours = {r["test"] for r in ok if int(r["combloop"]) > 0}
+    theirs = {r["test"] for r in ok if int(r["yosys_loops"]) > 0}
+    p(f"combloop: {sum(int(r['combloop']) for r in ok)} findings in {len(ours)} tests; "
+      f"yosys `check` (before and after `flatten; proc`) finds loops in {len(theirs)} tests")
+    p(f"  both: {len(ours & theirs)}, checkrtl only: {len(ours - theirs)}, yosys only: {len(theirs - ours)}")
+    for name, tests in (("checkrtl only", ours - theirs), ("yosys only", theirs - ours)):
+        if tests:
+            p(f"  {name}: " + " ".join(sorted(tests)[:30]))
+    p("")
+
+    only = sum(int(r["check_only"]) for r in ok)
+    p(f"Wires yosys `check` calls undriven that checkrtl does not: {only}")
+    p("")
+    for rule in ("undriven", "initonly", "unused"):
+        sus = [f for f in findings if f["rule"] == rule and f["verdict"] == "suspect"]
+        p(f"Suspect {rule} findings ({len(sus)}), first 40:")
+        for f in sus[:40]:
+            p(f"  {f['test']}: {f['module'][:40]}.{f['array'] or f['range']}  refs={f['src_refs']} assigned={f['src_assigned']}  {f['text'][:110]}")
+        p("")
+    text = "\n".join(lines)
+    open(os.path.join(out, "summary.txt"), "w").write(text + "\n")
+    print(text)
+
+
+# Statuses that mean the tooling broke, as opposed to "this test is rejected
+# on purpose" (read_fail, hierarchy_fail) or "yosys `check` stopped".
+BROKEN = ("checkrtl_fail", "harness_error", "yosys_timeout", "surelog_timeout")
+
+
+def read_expected():
+    """test -> 'checkrtl-only' | 'yosys-only', from checkrtl_sweep_expected.txt."""
+    expected = {}
+    path = os.path.join(HERE, "checkrtl_sweep_expected.txt")
+    if os.path.exists(path):
+        for line in open(path):
+            fields = line.split("#")[0].split()
+            if len(fields) >= 2:
+                expected[fields[0]] = fields[1]
+    return expected
+
+
+def strict_check(out):
+    rows = [line.rstrip("\n").split("\t") for line in open(os.path.join(out, "results.tsv"))]
+    rows = [dict(zip(rows[0], r)) for r in rows[1:]]
+    problems = []
+    for r in rows:
+        if r["status"] in BROKEN:
+            problems.append(f"{r['test']}: {r['status']} {r['detail']}")
+    expected = read_expected()
+    seen = {}
+    for r in rows:
+        if r["status"] not in ("ok", "check_fail"):
+            continue
+        ours, theirs = int(r["combloop"]) > 0, int(r["yosys_loops"]) > 0
+        if ours != theirs:
+            seen[r["test"]] = "checkrtl-only" if ours else "yosys-only"
+    for test, kind in sorted(seen.items()):
+        if expected.get(test) != kind:
+            problems.append(f"{test}: loops reported by {kind.split('-')[0]} only (not in checkrtl_sweep_expected.txt)")
+    for test, kind in sorted(expected.items()):
+        if test not in seen and any(r["test"] == test for r in rows):
+            problems.append(f"{test}: listed as {kind} in checkrtl_sweep_expected.txt, but the two now agree: remove the line")
+    print()
+    if problems:
+        print(f"STRICT: {len(problems)} problem(s)")
+        for line in problems:
+            print("  " + line)
+        return 1
+    print("STRICT: ok")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", default=os.path.join(ROOT, "build", "checkrtl_sweep"))
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 4) // 2))
+    ap.add_argument("--timeout", type=int, default=600, help="seconds, for surelog and for yosys separately")
+    ap.add_argument("--tests", nargs="*", help="run only these test directories")
+    ap.add_argument("--no-sv-tests", action="store_true", help="skip test/sv_tests/")
+    ap.add_argument("--report-only", action="store_true", help="print the report of an earlier run")
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 1 when checkrtl crashes or times out on a test, or when its loops and "
+                         "yosys's differ on a test not listed in checkrtl_sweep_expected.txt")
+    args = ap.parse_args()
+    out = os.path.abspath(args.out)
+
+    if args.report_only:
+        report(out)
+        return strict_check(out) if args.strict else 0
+
+    for tool in (SURELOG, YOSYS, UHDM_PLUGIN, CHECKRTL_PLUGIN):
+        if not os.path.exists(tool):
+            sys.exit(f"missing {tool}: build the project first")
+
+    tests = args.tests if args.tests else discover(not args.no_sv_tests)
+    os.makedirs(out, exist_ok=True)
+    print(f"checkrtl sweep: {len(tests)} tests, {args.jobs} jobs, output in {out}", flush=True)
+
+    results = []
+    t0 = time.time()
+    with cf.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        futures = {pool.submit(run_test, t, out, args.timeout): t for t in tests}
+        for n, fut in enumerate(cf.as_completed(futures), 1):
+            try:
+                results.append(fut.result())
+            except Exception as exc:  # a broken test must not stop the sweep
+                results.append({"test": futures[fut], "status": "harness_error", "detail": repr(exc)[:200],
+                                "modules": 0, "wire_bits": 0, "nodes": 0, "unknown_bits": 0, "surelog_s": 0.0,
+                                "yosys_s": 0.0, "findings": [], "check_undriven": 0, "yosys_loops": 0})
+            if n % 100 == 0 or n == len(tests):
+                print(f"  {n}/{len(tests)} done, {time.time() - t0:.0f}s", flush=True)
+
+    results.sort(key=lambda r: r["test"])
+    cols = ["test", "status", "modules", "wire_bits", "nodes", "unknown_bits", "undriven", "initonly", "unused",
+            "combloop", "yosys_loops", "suspect", "check_undriven", "check_only", "surelog_s", "yosys_s", "detail"]
+    with open(os.path.join(out, "results.tsv"), "w") as tsv, open(os.path.join(out, "findings.jsonl"), "w") as jl:
+        tsv.write("\t".join(cols) + "\n")
+        for r in results:
+            fs = r["findings"]
+            row = dict(r)
+            for rule in ("undriven", "initonly", "unused", "combloop"):
+                row[rule] = sum(1 for f in fs if f["rule"] == rule)
+            row["suspect"] = sum(1 for f in fs if f["verdict"] == "suspect")
+            row["check_only"] = len(r.get("check_only", []))
+            row["surelog_s"] = f"{r['surelog_s']:.1f}"
+            row["yosys_s"] = f"{r['yosys_s']:.1f}"
+            row["detail"] = (r.get("detail") or " ".join(r.get("check_only", [])[:5])).replace("\t", " ")
+            tsv.write("\t".join(str(row[c]) for c in cols) + "\n")
+            for f in fs:
+                jl.write(json.dumps(f) + "\n")
+    print(f"sweep finished in {time.time() - t0:.0f}s\n", flush=True)
+    report(out)
+    return strict_check(out) if args.strict else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

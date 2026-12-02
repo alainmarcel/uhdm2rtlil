@@ -1,0 +1,6 @@
+read_verilog -sv intermediate.sv
+hierarchy -check -top intermediate
+# stale is a dead register.  t and acc are read inside their own block; lost is
+# not read at all, but RTLIL cannot tell it from t, so it is left to -all.
+checkrtl -expect undriven 0 -expect unused 1
+checkrtl -all -public -expect unused 4

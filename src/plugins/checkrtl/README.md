@@ -1,0 +1,246 @@
+# checkrtl
+
+A Yosys command that checks structural properties of RTLIL **after `hierarchy`
+and before synthesis**, while the design still has its vectors, its arithmetic
+operators over slices of signals, and its processes.
+
+```
+yosys -m build/checkrtl.so -p "read_uhdm slpp_all/surelog.uhdm; hierarchy -check -top top; checkrtl"
+```
+
+`checkrtl` never modifies the design. RTLIL is treated as immutable, and so is
+the graph built from it.
+
+## Rules
+
+| Rule | Finding |
+|---|---|
+| `undriven` | A signal that is read, can reach something observable, and has no driver. |
+| `initonly` | The same, but the signal has a power-up value: an `init` attribute or an `initial` block. |
+| `unused` | A signal that is driven but never read, or a declaration that is not connected at all. |
+| `combloop` | A combinational loop: a signal that depends on itself with no register in between. |
+
+Options (`help checkrtl` prints the same list):
+
+| Option | Effect |
+|---|---|
+| `-rule <id>` | Run only this rule. Repeatable. Default: all rules. |
+| `-public` | Report only wires with a public name (skip `$` wires). |
+| `-all` | Also report what the rules leave out by default; see below. |
+| `-max-pins <n>` | Name at most `n` drivers or users per finding (default 3). |
+| `-assert` | Fail if there is any finding. |
+| `-expect <id> <n>` | Fail unless rule `<id>` has exactly `n` findings. Used by the tests. |
+| `-json <file>` | Also write every finding, with the attributes of its wire, to `<file>`. |
+
+The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
+
+### What is left out by default
+
+`-all` reports these too. Each has its own `kind` in the JSON output.
+
+| Left out | Kind under `-all` | Why |
+|---|---|---|
+| An undriven signal that only feeds unused logic | `undriven_dead`, `initonly_dead` | It cannot corrupt a result. Frontends leave such logic behind, for example a comparison on a loop variable after the loop was unrolled. |
+| A wire whose only drivers are combinational processes, with no reader | `unread_variable` | A variable written and then read inside one `always_comb` block has no reader in RTLIL, because the frontend substitutes the value at each read. On the test suite four out of five such wires are block-local intermediates. |
+| Names the designer did not write | `unused` | `$` wires, locals of inlined functions (`f$func$...`), Surelog's `unnamed_object`, and `\arr[3]` when a flat `\arr` exists. |
+| Names containing `unused`, and wires marked `(* keep *)` | `unused` | The Verilator convention. A signal copied into such a name (`assign unused_x = x;`) counts as used. |
+
+## Layout
+
+| File | Content |
+|---|---|
+| `checkrtl.cc` | The Yosys `Pass`: options, module loop, summary. |
+| `conn_graph.h`, `conn_graph.cc` | The connectivity graph (`ModuleGraph`, `DesignGraph`). |
+| `liveness.h`, `liveness.cc` | Which nets can reach something observable (`DesignLiveness`). |
+| `comb_graph.h`, `comb_graph.cc` | The combinational dependency graph (`CombGraph`, `DesignCombGraph`). |
+| `check.h`, `check.cc` | The `Check` interface, the `Reporter`, the list of checks. |
+| `checks/connectivity.cc` | Rules `undriven`, `initonly` and `unused`. |
+| `checks/comb_loop.cc` | Rule `combloop`. |
+| `tests/` | One `<name>.sv` or `.il` design and one `<name>.ys` script per test; `run_tests.sh` runs them all. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
+
+Build and test from the repository root:
+
+```
+cd build && make checkrtl        # build/checkrtl.so
+cd build && make test-checkrtl   # runs tests/run_tests.sh
+```
+
+`test/checkrtl_sweep.py` runs the command over every test design of the
+repository and cross-checks the findings against the RTL; see the end of this
+file.
+
+## The connectivity graph
+
+RTLIL does not record who drives or reads a wire. That information is spread
+over cell ports, module-level `connect` statements and processes.
+`ModuleGraph` collects it once per module.
+
+- **A bit** is one bit of one wire. Bits of a module are numbered densely
+  (`BitId` = wire base + RTLIL offset), so per-bit data is a flat array.
+- **A node** is anything that drives or reads bits: a module port (the outside
+  world), a cell, a process, or a `connect` of a constant.
+- **A pin** attaches a node to a bit. It records the node, its role
+  (`CellOutput`, `ProcSwitch` ...), the cell port name, and the bit index
+  inside that port or signal.
+- **A net** is a set of bits joined by wire-to-wire `connect`s: several names
+  of one signal. The graph keeps the alias edges and the net of every bit.
+- **A copy** is a process assignment that moves a wire bit unchanged
+  (`update \q $0\q`). Copies are directed and kept per destination bit.
+- **Storage** is compressed adjacency arrays indexed by bit (drivers, readers,
+  alias edges, copy sources) and by net (member bits). Because the graph is
+  never updated, there is no per-bit allocation.
+
+`DesignGraph` holds one `ModuleGraph` per module, plus the list of cells that
+instantiate each module.
+
+### Choices that affect the results
+
+- **`connect a b` between two wires is an alias, not a direction.**
+  uhdm2rtlil writes `connect \arr[3] \arr [15:12]` whether the element or the
+  flat array is the side that gets written, so the order of the operands says
+  nothing about who drives whom. A check finds the driven end of a net by
+  looking for its real drivers, then walks outward from there.
+- **A net with no driver is reported once**, under one of its names, with the
+  other names listed. Yosys `check` reports the same nets; it differs in that
+  it does not count a `switch` signal as a use, so it misses an undriven case
+  selector.
+- **Processes are read directly.** Case actions and sync updates are drivers
+  of their left-hand side. Assignment values, `switch` signals, `case` values,
+  sync signals and memory-write operands are readers. A process with an `init`
+  rule is an `initial` block: what it assigns is a power-up value, not a
+  driver. (`read_verilog` in this Yosys emits an `initial` block as an ordinary
+  always-active process, so `initonly` needs `read_uhdm`.)
+- **Cell port direction** comes from `Cell::input()` / `Cell::output()`, which
+  is why `hierarchy` must have run. A port with no known direction counts as
+  both driver and reader. The pass prints how many such bits each module has.
+- **Module ports**: an input is driven from outside, an output is read from
+  outside.
+- **Constants** are not bits of the graph. A wire driven by a constant,
+  including an all-`x` constant, is driven.
+
+## Liveness
+
+A net is live when its value can reach a module output, a live register, a
+memory write, an assertion or `$display`, or an instance input that is live
+inside the instantiated module. `DesignLiveness` computes it per module,
+children before parents.
+
+It errs in one direction only: a module's outputs are assumed to be used by
+whoever instantiates it, so a dead net may be called live, never the reverse.
+One consequence: an undriven signal in a testbench that feeds the design under
+test is reported even when the testbench has no outputs.
+
+## Combinational loops
+
+`CombGraph` holds one arc A -> B for "B depends on A with no clock edge in
+between". Its nodes are the nets, plus helper nodes for logic whose
+input-to-output pairs would be too many to list. It is built only when
+`combloop` is enabled.
+
+Where the arcs come from:
+
+- **Internal cells**: Yosys's per-bit arcs (`kernel/celledges.h`), the source
+  `check` uses. Bit 3 of an `$and` output depends on bit 3 of its inputs only,
+  so `assign c = {c[2:0], d} & m;` is a chain, not a loop. A flip-flop
+  contributes its asynchronous paths only.
+- **Processes**: each assigned bit depends on the bit assigned to it and on
+  every `switch` signal and `case` value guarding the assignment. An
+  assignment overwritten later in the same branch, or by every branch of a
+  full `switch`, does not count; without this the usual
+  `n = q; if (en) n = q + 1;` would be fine but a default the frontend adds
+  and then overrides would look like feedback. A sync rule on a clock edge is
+  a register and contributes nothing.
+- **Asynchronous controls**: a process with several edge-triggered rules is a
+  flip-flop with an asynchronous reset or set
+  (`always_ff @(posedge clk or negedge rst_n)`). Its outputs depend on those
+  controls immediately, so a flop whose output gates its own reset is a loop.
+  The controls are recognised the way `proc_arst` does: the body tests them
+  first, in nested `if`s, possibly through `!rst_n` or `rst == 1'b1`. An edge
+  the body does not test is taken as the clock.
+- **Constants**: a shift or a mux whose amount or select is a constant, or a
+  wire tied to one (`assign idx = 2;`), picks fixed input bits.
+- **Instances**: the child's own input-to-output dependencies, computed
+  children first, so a loop that closes through a combinational child is
+  found and one through a registered child is not. An instance of a module
+  that is not in the design has no arcs.
+
+The search (`checks/comb_loop.cc`):
+
+1. Delete, repeatedly, every node with no incoming arc left and every node
+   with no outgoing arc left. Logic fed only from primary inputs, or only
+   feeding primary outputs, cannot be on a loop.
+2. What remains is the loops, plus any logic sitting between two loops.
+3. The strongly connected components of the remainder are the loops.
+
+A component whose arcs are all plain copies (`\q -> $0\q -> \q`) is how RTLIL
+writes "keep the old value". That is a latch and is not reported. A latch
+whose kept value goes through logic (`if (st) q[8*sel +: 8] = d;`) is
+reported, as Yosys `check` does after `proc`.
+
+The `tests/loop_*.sv` designs hold twenty loops and sixteen look-alikes,
+grouped by how the loop closes (asynchronous controls, procedural code,
+instances, bits of a vector), and run through both `read_uhdm` and
+`read_verilog`.
+
+One loop is one finding, with one shortest cycle through it. A bus where every
+bit has its own identical loop is one finding for the bus.
+
+Three things to know when reading a finding:
+
+- The loop is structural. A selector over a vector whose index is computed
+  (not a constant, and not a wire tied to one) is taken to read every bit of
+  the vector, including the one being assigned.
+- A loop can exist before `proc` and not after. Reading an uninitialized local
+  of a function (`r = r + x;`) makes the frontend feed a temporary into its own
+  adder; `proc` then folds it away because the default value is `x`.
+- On a module where one forward search per input bit would cost too much
+  (input bits x arcs above 2e8), a child's dependencies are computed per input
+  port instead, which can add arcs that are not there.
+
+## Limits
+
+- **A variable used only inside its own procedural block** cannot be told from
+  an unused one in RTLIL. Combinational variables are therefore left to `-all`.
+  Loop variables and block-local variables that the frontend evaluates away
+  still show up as `unused` declarations (about 60 findings on the test suite).
+  Removing both needs the frontend to mark the wires the source reads, the way
+  it already marks the ones the source assigns (`uhdm_src_lhs`).
+- **A use that a parameter disables** is no use: `x` in
+  `assign y = (P != 0) ? f(x) : '0` is reported as unused when `P` is 0.
+- **Unpacked arrays** are one wire per element in RTLIL. Findings on whole
+  elements are grouped into one finding per array.
+- The `unused_bits` attribute is not read.
+- Multiple drivers are not checked. The graph already has the data.
+
+## Adding a check
+
+1. Implement `Check` in `checks/<name>.cc`: list the rules it owns in
+   `rules()`, and report through the `Reporter` in `run()`.
+2. Declare its factory at the bottom of `check.h` and add it to `all_checks()`
+   in `check.cc`.
+3. Add the file to `CHECKRTL_SOURCES` in the top-level `CMakeLists.txt`.
+4. Add `tests/<name>.sv` and `tests/<name>.ys`, ending the script with
+   `checkrtl -expect <rule> <n>`.
+
+## Sweep over the repository's tests
+
+```
+cd test && python3 checkrtl_sweep.py --jobs 16     # writes build/checkrtl_sweep/
+python3 checkrtl_sweep.py --report-only            # print the last run again
+```
+
+For each test it runs Surelog, `read_uhdm`, `hierarchy -check`, `checkrtl
+-json` and Yosys `check`, then `flatten; proc; check` as a second opinion on
+loops, without writing into the test directories. It then
+compares each finding with the RTL source by text (is the identifier assigned,
+is it named more than once, is it a loop variable) to rank findings for a
+human, and records where `checkrtl` and `check` disagree.
+
+Outputs: `results.tsv` (one line per test), `findings.jsonl` (one line per
+finding, with the cross-check fields), `summary.txt`.
+
+`.github/workflows/checkrtl.yml` runs the unit tests and then the sweep with
+`--strict` on every push to main and on pull requests that touch the plugin.
+Findings in the test designs do not fail it. It fails when `checkrtl` crashes
+or times out on a design, or when its loops and Yosys's differ on a test that
+`test/checkrtl_sweep_expected.txt` does not list.

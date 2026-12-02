@@ -1,0 +1,131 @@
+# checkrtl: structural checks on RTLIL (src/plugins/checkrtl/).
+#
+# Two things run here:
+#
+#   1. the plugin's own tests (`make test-checkrtl`): small designs with an
+#      exact expected number of findings per rule;
+#   2. every rule on every local test design (test/checkrtl_sweep.py --strict):
+#      Surelog, read_uhdm, hierarchy, then `checkrtl` with undriven, initonly,
+#      unused and combloop, cross-checked against the RTL source and against
+#      yosys `check`.
+#
+# The sweep does NOT fail because a test design has findings: many of them are
+# written to have undriven or unused signals.  It fails when checkrtl crashes
+# or times out on a design, or when its loops and yosys's differ on a test
+# that test/checkrtl_sweep_expected.txt does not list.  The findings themselves
+# are published in the run summary and as an artifact.
+name: checkrtl
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    paths:
+      - 'src/plugins/checkrtl/**'
+      - 'test/checkrtl_sweep.py'
+      - 'test/checkrtl_sweep_expected.txt'
+      - 'CMakeLists.txt'
+      - '.github/workflows/checkrtl.yml'
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Concurrent tests in the sweep"
+        required: false
+        default: "4"
+
+concurrency:
+  group: checkrtl-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checkrtl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential cmake git python3 python3-pip pkg-config \
+          libssl-dev zlib1g-dev libtcmalloc-minimal4 uuid-dev tcl-dev \
+          libffi-dev libreadline-dev bison flex libfl-dev libunwind-dev \
+          libgoogle-perftools-dev ccache help2man
+
+    - name: Setup GCC-13
+      run: |
+        sudo apt install -y g++-13
+        sudo ln -sf /usr/bin/g++-13 /usr/bin/g++
+        sudo ln -sf /usr/bin/gcc-13 /usr/bin/gcc
+        sudo ln -sf /usr/bin/gcov-13 /usr/bin/gcov
+
+    - name: Setup ccache
+      uses: hendrikmuhs/ccache-action@v1.2
+      with:
+        # Shares the warm cache with ci.yml / regression-sharded.
+        key: uhdm2rtlil-build-${{ runner.os }}
+        restore-keys: |
+          uhdm2rtlil-build-
+        max-size: 2G
+
+    - name: Build project
+      run: |
+        pip3 install orderedmultidict
+        echo "CC=ccache gcc" >> $GITHUB_ENV
+        echo "CXX=ccache g++" >> $GITHUB_ENV
+        ccache --set-config=max_size=2G
+        ccache --set-config=compression=true
+        rm -rf build/CMakeCache.txt build/CMakeFiles/
+        make -j4 CC="ccache gcc" CXX="ccache g++" CPU_CORES=4
+
+    - name: checkrtl unit tests
+      run: |
+        cd build
+        make test-checkrtl
+
+    - name: Run every check on every local test
+      # `shell: bash` turns on pipefail, so the sweep's exit status is not
+      # hidden by `tee`.
+      shell: bash
+      run: |
+        cd test
+        python3 checkrtl_sweep.py --strict \
+          --jobs "${{ github.event.inputs.jobs || '4' }}" \
+          --out ../build/checkrtl_sweep | tee ../build/checkrtl_sweep_console.txt
+
+    - name: Publish summary
+      if: always()
+      run: |
+        {
+          echo '## checkrtl on every local test'
+          echo
+          if [ -f build/checkrtl_sweep/summary.txt ]; then
+            echo '```'
+            head -c 60000 build/checkrtl_sweep/summary.txt
+            echo '```'
+          else
+            echo 'The sweep did not produce a summary.'
+          fi
+          if [ -f build/checkrtl_sweep_console.txt ]; then
+            echo
+            echo '```'
+            sed -n '/^STRICT:/,$p' build/checkrtl_sweep_console.txt | head -100
+            echo '```'
+          fi
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: checkrtl-sweep
+        path: |
+          build/checkrtl_sweep/results.tsv
+          build/checkrtl_sweep/findings.jsonl
+          build/checkrtl_sweep/summary.txt
+        if-no-files-found: ignore
+        retention-days: 14

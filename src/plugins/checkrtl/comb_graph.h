@@ -1,0 +1,99 @@
+// checkrtl: combinational dependency graph.
+//
+// An arc A -> B means "the value of B depends on A with no clock edge in
+// between".  The nodes are the nets of a ModuleGraph, plus helper nodes that
+// stand for a piece of logic when spelling out every input-to-output pair
+// would cost too much.
+//
+// Where the arcs come from:
+//
+//  * internal cells: Yosys's own per-bit timing arcs (kernel/celledges.h), the
+//    same source `check` uses.  Bit 3 of an `$and` output depends on bit 3 of
+//    its inputs only; a flip-flop contributes its asynchronous paths only.
+//  * processes (`proc` has not run): each assigned bit depends on the bit
+//    assigned to it and on every `switch` signal and `case` value that guards
+//    the assignment.  An assignment overwritten later in the same branch, or
+//    by every branch of a full `switch`, does not count.  A sync rule on a
+//    clock edge is a register: no arc.  A process with several edges is a
+//    flip-flop with asynchronous controls; its outputs depend on those.
+//  * constants: a shift or mux whose amount / select is a constant, or a wire
+//    tied to one, picks fixed input bits.
+//  * instances: the child module's own input-to-output dependencies, computed
+//    first.  An instance of a module that is not in the design has no arcs.
+//
+// A COPY arc is a process assignment that moves a bit unchanged.  A cycle made
+// only of copy arcs (`\q -> $0\q -> \q`) is how RTLIL writes "keep the old
+// value": a latch, not a loop.
+
+#ifndef CHECKRTL_COMB_GRAPH_H
+#define CHECKRTL_COMB_GRAPH_H
+
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+#include "conn_graph.h"
+
+YOSYS_NAMESPACE_BEGIN
+namespace checkrtl {
+
+// A NetId, or num_nets() + the index of a helper node.
+using CombNode = uint32_t;
+
+class DesignCombGraph;
+
+class CombGraph {
+public:
+	struct Arc {
+		CombNode to;
+		bool copy;
+	};
+
+	CombGraph(const ModuleGraph &graph, const DesignGraph &design, const DesignCombGraph &children);
+
+	const ModuleGraph &graph() const { return graph_; }
+	size_t num_nodes() const { return out_start_.size() - 1; }
+	bool is_net(CombNode node) const { return node < graph_.num_nets(); }
+	Range<Arc> out(CombNode node) const
+	{
+		return Range<Arc>{arcs_.data() + out_start_[node], arcs_.data() + out_start_[node + 1]};
+	}
+	size_t num_arcs() const { return arcs_.size(); }
+	// The cell or process a helper node stands for.
+	std::string describe_helper(CombNode node) const;
+
+	// For a bit of an output port: the bits of input ports it depends on.
+	const std::vector<BitId> &output_deps(BitId output_bit) const;
+
+private:
+	struct Builder;
+
+	const ModuleGraph &graph_;
+	std::vector<uint32_t> out_start_;
+	std::vector<Arc> arcs_;
+	struct Helper {
+		RTLIL::Cell *cell;
+		RTLIL::Process *process;
+	};
+	std::vector<Helper> helpers_;
+	std::unordered_map<BitId, std::vector<BitId>> output_deps_;
+	std::vector<BitId> no_deps_;
+};
+
+// One CombGraph per module, built children first.
+class DesignCombGraph {
+public:
+	explicit DesignCombGraph(const DesignGraph &design);
+	// nullptr while the module's graph is not built yet, or for a module
+	// outside the design graph.
+	const CombGraph *of(const ModuleGraph *graph) const;
+
+private:
+	std::unordered_map<const ModuleGraph *, std::unique_ptr<CombGraph>> graphs_;
+};
+
+} // namespace checkrtl
+YOSYS_NAMESPACE_END
+
+#endif

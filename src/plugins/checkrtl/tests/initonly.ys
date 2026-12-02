@@ -1,0 +1,3 @@
+read_rtlil initonly.il
+# seed and k are initonly; nothing is undriven
+checkrtl -expect undriven 1 -expect initonly 2 -expect unused 0

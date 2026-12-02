@@ -1,0 +1,5 @@
+read_verilog -sv waiver.sv
+hierarchy -check -top waiver
+checkrtl -expect undriven 0 -expect unused 1
+# -all ignores the naming convention: probe, unused_probe and orphan
+checkrtl -all -public -expect unused 3

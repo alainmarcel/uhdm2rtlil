@@ -1,0 +1,10 @@
+# 5 loops, each through an asynchronous reset or set; 3 flops that are fine
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top loop_async
+checkrtl -rule combloop -expect combloop 5
+design -reset
+# and through read_verilog
+read_verilog -sv loop_async.sv
+hierarchy -check -top loop_async
+checkrtl -rule combloop -expect combloop 5

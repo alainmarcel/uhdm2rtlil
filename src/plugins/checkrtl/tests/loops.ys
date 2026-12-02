@@ -1,0 +1,6 @@
+read_verilog -sv loops.sv
+hierarchy -check -top loops
+# a/b, acc, v/w (one finding for the 4 bits), hx/hy through a child,
+# aq/arst through an asynchronous reset, s/t through a condition,
+# wx/wy through two levels of hierarchy
+checkrtl -rule combloop -expect combloop 7

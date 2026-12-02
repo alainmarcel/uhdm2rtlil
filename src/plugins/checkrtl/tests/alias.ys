@@ -1,0 +1,4 @@
+read_rtlil alias.il
+# flat[3:0] has no driver (one finding, under the port name, not under flat[0]);
+# copy and view are unused names; flat[1] and flat[7:4] are fine.
+checkrtl -expect undriven 1 -expect unused 2

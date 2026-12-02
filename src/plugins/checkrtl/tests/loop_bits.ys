@@ -1,0 +1,12 @@
+# 5 loops on slices and single bits of vectors; 5 vectors where the bits
+# that are read are not the bits that are written.  LOOP 5 is pure wiring once
+# `proc` has run, so yosys `check` does not report that one.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top loop_bits
+checkrtl -rule combloop -expect combloop 5
+design -reset
+# and through read_verilog
+read_verilog -sv loop_bits.sv
+hierarchy -check -top loop_bits
+checkrtl -rule combloop -expect combloop 5

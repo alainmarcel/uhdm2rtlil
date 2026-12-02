@@ -1,0 +1,491 @@
+// checkrtl: construction of the combinational dependency graph.  See
+// comb_graph.h.
+
+#include "comb_graph.h"
+
+#include <algorithm>
+#include <map>
+
+#include "kernel/celledges.h"
+#include "kernel/celltypes.h"
+
+YOSYS_NAMESPACE_BEGIN
+namespace checkrtl {
+
+struct CombGraph::Builder {
+	CombGraph &cg;
+	const ModuleGraph &g;
+	struct Edge {
+		CombNode from, to;
+		bool copy;
+	};
+	std::vector<Edge> edges;
+
+	Builder(CombGraph &cg) : cg(cg), g(cg.graph_) {}
+
+	static const CombNode none = CombNode(-1);
+
+	CombNode net_of(const RTLIL::SigBit &bit) const { return bit.wire ? CombNode(g.net(g.bit_id(bit))) : none; }
+
+	void edge(CombNode from, CombNode to, bool copy = false)
+	{
+		if (from != none && to != none)
+			edges.push_back({from, to, copy});
+	}
+
+	CombNode helper(RTLIL::Cell *cell, RTLIL::Process *process)
+	{
+		cg.helpers_.push_back({cell, process});
+		return CombNode(g.num_nets() + cg.helpers_.size() - 1);
+	}
+
+	// ----------------------------------------------------------------- cells
+	struct EdgesDb : AbstractCellEdgesDatabase {
+		Builder &b;
+		explicit EdgesDb(Builder &b) : b(b) {}
+		void add_edge(RTLIL::Cell *cell, RTLIL::IdString from_port, int from_bit, RTLIL::IdString to_port, int to_bit, int) override
+		{
+			const RTLIL::SigSpec &from = cell->getPort(from_port), &to = cell->getPort(to_port);
+			if (from_bit < from.size() && to_bit < to.size())
+				b.edge(b.net_of(from[from_bit]), b.net_of(to[to_bit]));
+		}
+	};
+
+	// The value of a bit when it is a constant: a literal, or a wire whose
+	// net has exactly one driver and that driver is a `connect` of a constant
+	// (`assign idx = 2;`).  Returns Sm ("marker") when the value is unknown.
+	RTLIL::State const_value(const RTLIL::SigBit &bit) const
+	{
+		if (bit.wire == nullptr)
+			return bit.data;
+		RTLIL::State value = RTLIL::State::Sm;
+		int drivers = 0;
+		for (BitId name : g.net_bits(g.net(g.bit_id(bit))))
+			for (auto &pin : g.drivers(name)) {
+				drivers++;
+				if (pin.role == PinRole::ConnectConst) {
+					auto &conn = g.module()->connections()[g.node(pin.node).connect_index];
+					value = conn.second[pin.offset].data;
+				}
+			}
+		return drivers == 1 ? value : RTLIL::State::Sm;
+	}
+
+	// The integer a signal holds when every bit is a known 0 or 1.
+	bool const_int(const RTLIL::SigSpec &sig, bool is_signed, long long &value) const
+	{
+		value = 0;
+		for (int i = 0; i < sig.size(); i++) {
+			RTLIL::State bit = const_value(sig[i]);
+			if (bit != RTLIL::State::S0 && bit != RTLIL::State::S1)
+				return false;
+			if (bit == RTLIL::State::S1) {
+				if (i >= 40)
+					return false; // an absurd amount: leave it to the general case
+				value |= 1LL << i;
+			}
+		}
+		if (is_signed && sig.size() > 0 && sig.size() <= 40 && (value >> (sig.size() - 1)) & 1)
+			value -= 1LL << sig.size();
+		return true;
+	}
+
+	// A selector whose select input is a constant picks fixed bits of its
+	// data input: bit i of the output depends on one input bit, not on all
+	// of them.  Without this, `x[r][i] = x[r-1][P[r][i]]` with a constant
+	// table `P` reads as "every bit of x depends on every bit of x".
+	// Returns false when the cell is not such a selector.
+	bool add_constant_selector(RTLIL::Cell *cell)
+	{
+		if (cell->type == ID($mux)) {
+			RTLIL::State sel = const_value(cell->getPort(ID::S)[0]);
+			if (sel != RTLIL::State::S0 && sel != RTLIL::State::S1)
+				return false;
+			const RTLIL::SigSpec &data = cell->getPort(sel == RTLIL::State::S1 ? ID::B : ID::A), &y = cell->getPort(ID::Y);
+			for (int i = 0; i < y.size() && i < data.size(); i++)
+				edge(net_of(data[i]), net_of(y[i]));
+			return true;
+		}
+		bool right = cell->type.in(ID($shr), ID($sshr), ID($shift), ID($shiftx));
+		if (!right && !cell->type.in(ID($shl), ID($sshl)))
+			return false;
+		bool b_signed = cell->type.in(ID($shift), ID($shiftx)) && cell->getParam(ID::B_SIGNED).as_bool();
+		long long amount;
+		if (!const_int(cell->getPort(ID::B), b_signed, amount))
+			return false;
+		if (!right)
+			amount = -amount;
+		const RTLIL::SigSpec &a = cell->getPort(ID::A), &y = cell->getPort(ID::Y);
+		// Bits shifted in from beyond the top are copies of the sign bit for
+		// an arithmetic shift of a signed operand, constants otherwise.
+		bool sign_fill = cell->type.in(ID($sshr), ID($shift)) && cell->getParam(ID::A_SIGNED).as_bool() && a.size() > 0;
+		for (int i = 0; i < y.size(); i++) {
+			long long src = i + amount;
+			if (src >= 0 && src < a.size())
+				edge(net_of(a[int(src)]), net_of(y[i]));
+			else if (src >= a.size() && sign_fill)
+				edge(net_of(a[a.size() - 1]), net_of(y[i]));
+		}
+		return true;
+	}
+
+	// Cells whose per-bit arcs grow with the product of their port widths:
+	// past a size, one helper node between inputs and outputs is used.
+	static bool costly(RTLIL::Cell *cell)
+	{
+		if (!cell->type.in(ID($add), ID($sub), ID($shl), ID($shr), ID($sshl), ID($sshr), ID($shift), ID($shiftx), ID($pmux), ID($bmux)))
+			return false;
+		int in = 0, out = 0;
+		for (auto &conn : cell->connections()) {
+			if (cell->input(conn.first))
+				in += conn.second.size();
+			if (cell->output(conn.first))
+				out += conn.second.size();
+		}
+		return in + out >= 1024 || in * out >= 1024;
+	}
+
+	void all_inputs_to_all_outputs(RTLIL::Cell *cell)
+	{
+		CombNode h = helper(cell, nullptr);
+		for (auto &conn : cell->connections()) {
+			if (cell->input(conn.first))
+				for (auto bit : conn.second)
+					edge(net_of(bit), h);
+			if (cell->output(conn.first))
+				for (auto bit : conn.second)
+					edge(h, net_of(bit));
+		}
+	}
+
+	void add_instance(RTLIL::Cell *cell, const CombGraph &child)
+	{
+		const ModuleGraph &cgraph = child.graph();
+		for (auto &conn : cell->connections()) {
+			RTLIL::Wire *port = cgraph.module()->wire(conn.first);
+			if (port == nullptr || !port->port_output)
+				continue;
+			BitId base = cgraph.wire_base(port);
+			for (int i = 0; i < conn.second.size() && i < port->width; i++) {
+				CombNode to = net_of(conn.second[i]);
+				if (to == none)
+					continue;
+				for (BitId in : child.output_deps(base + i)) {
+					RTLIL::SigBit child_in = cgraph.sigbit(in);
+					if (!cell->hasPort(child_in.wire->name))
+						continue;
+					const RTLIL::SigSpec &actual = cell->getPort(child_in.wire->name);
+					if (child_in.offset < actual.size())
+						edge(net_of(actual[child_in.offset]), to);
+				}
+			}
+		}
+	}
+
+	void add_cells(const DesignGraph &design, const DesignCombGraph &children)
+	{
+		EdgesDb db(*this);
+		for (auto cell : g.module()->cells()) {
+			if (RTLIL::Module *type = design.design()->module(cell->type)) {
+				if (const CombGraph *child = children.of(design.graph(type)))
+					add_instance(cell, *child);
+				continue;
+			}
+			bool timed = yosys_celltypes.cell_evaluable(cell->type) || cell->is_builtin_ff() ||
+				     cell->type.in(ID($mem_v2), ID($memrd), ID($memrd_v2), ID($barrier));
+			if (!timed)
+				continue;
+			if (add_constant_selector(cell))
+				continue;
+			if (costly(cell) || !db.add_edges_from_cell(cell))
+				all_inputs_to_all_outputs(cell);
+		}
+	}
+
+	// ------------------------------------------------------------- processes
+	// What reaches one assigned bit at the end of a case body.
+	struct Reach {
+		// (source node, is a plain copy)
+		std::vector<std::pair<CombNode, bool>> deps;
+		bool always = false; // assigned on every path through the body
+	};
+	using ReachMap = std::map<BitId, Reach>;
+
+	static void merge(std::vector<std::pair<CombNode, bool>> &into, const std::vector<std::pair<CombNode, bool>> &from)
+	{
+		into.insert(into.end(), from.begin(), from.end());
+	}
+
+	// `scope` is the helper node that carries every condition guarding this
+	// case body (none at the root).
+	ReachMap reach(const RTLIL::CaseRule &rule, CombNode scope, RTLIL::Process *process)
+	{
+		ReachMap cur;
+		for (auto &action : rule.actions) {
+			int width = std::min(action.first.size(), action.second.size());
+			for (int k = 0; k < width; k++) {
+				RTLIL::SigBit l = action.first[k];
+				if (l.wire == nullptr)
+					continue;
+				Reach r;
+				r.always = true;
+				if (scope != none)
+					r.deps.push_back({scope, false});
+				CombNode src = net_of(action.second[k]);
+				if (src != none)
+					r.deps.push_back({src, true});
+				cur[g.bit_id(l)] = std::move(r); // a later assignment overwrites
+			}
+		}
+		for (auto sw : rule.switches) {
+			std::vector<ReachMap> branches;
+			bool has_default = false;
+			for (auto sub : sw->cases) {
+				if (has_default)
+					break; // unreachable after a default
+				CombNode sub_scope = helper(nullptr, process);
+				edge(scope, sub_scope);
+				for (auto bit : sw->signal)
+					edge(net_of(bit), sub_scope);
+				for (auto &compare : sub->compare)
+					for (auto bit : compare)
+						edge(net_of(bit), sub_scope);
+				has_default = sub->compare.empty();
+				branches.push_back(reach(*sub, sub_scope, process));
+			}
+			std::map<BitId, int> assigned_in;
+			for (auto &branch : branches)
+				for (auto &it : branch)
+					assigned_in[it.first] += it.second.always ? 1 : 0;
+			ReachMap merged;
+			for (auto &branch : branches)
+				for (auto &it : branch)
+					merge(merged[it.first].deps, it.second.deps);
+			for (auto &it : merged) {
+				bool every_path = has_default && assigned_in[it.first] == int(branches.size());
+				Reach &dst = cur[it.first];
+				if (every_path) {
+					dst.deps = std::move(it.second.deps);
+					dst.always = true;
+				} else {
+					merge(dst.deps, it.second.deps);
+				}
+			}
+		}
+		return cur;
+	}
+
+	// Follow a 1-bit condition back through the cells a frontend puts between
+	// a reset pin and the `switch` that tests it (`!rst_n`, `rst == 1'b1`).
+	// Returns the net the condition is a function of, or none.
+	CombNode condition_source(RTLIL::SigBit bit, const std::vector<CombNode> &targets) const
+	{
+		for (int hops = 0; hops < 4; hops++) {
+			CombNode net = net_of(bit);
+			if (net == none)
+				return none;
+			if (std::find(targets.begin(), targets.end(), net) != targets.end())
+				return net;
+			RTLIL::Cell *driver = nullptr;
+			for (BitId name : g.net_bits(NetId(net)))
+				for (auto &pin : g.drivers(name))
+					if (pin.role == PinRole::CellOutput)
+						driver = g.node(pin.node).cell;
+			if (driver == nullptr)
+				return none;
+			RTLIL::SigSpec next;
+			if (driver->type.in(ID($not), ID($logic_not), ID($reduce_bool), ID($reduce_or), ID($reduce_and), ID($pos)))
+				next = driver->getPort(ID::A);
+			else if (driver->type.in(ID($eq), ID($ne), ID($eqx), ID($nex)))
+				next = driver->getPort(ID::A).is_fully_const() ? driver->getPort(ID::B) : driver->getPort(ID::A);
+			if (next.size() != 1)
+				return none;
+			bit = next[0];
+		}
+		return none;
+	}
+
+	// A process with several edge-triggered rules is a flip-flop with
+	// asynchronous controls: `always_ff @(posedge clk or negedge rst_n)`.
+	// One of the edges is the clock; the others act immediately, so the
+	// outputs depend on them combinationally.  The asynchronous ones are
+	// recognised the way `proc_arst` does it: the body tests them first, in
+	// nested `if`s.  An edge the body does not test is taken as the clock.
+	void add_async_controls(RTLIL::Process *proc)
+	{
+		std::vector<CombNode> edges_nets;
+		std::vector<CombNode> outputs;
+		for (auto sync : proc->syncs) {
+			if (sync->type != RTLIL::SyncType::STp && sync->type != RTLIL::SyncType::STn && sync->type != RTLIL::SyncType::STe)
+				continue;
+			if (sync->signal.size() == 1)
+				edges_nets.push_back(net_of(sync->signal[0]));
+			for (auto &action : sync->actions)
+				for (auto bit : action.first)
+					outputs.push_back(net_of(bit));
+		}
+		if (edges_nets.size() < 2)
+			return;
+		const RTLIL::CaseRule *body = &proc->root_case;
+		for (size_t found = 0; found + 1 < edges_nets.size() && !body->switches.empty(); found++) {
+			const RTLIL::SwitchRule *sw = body->switches[0];
+			if (sw->signal.size() != 1 || sw->cases.empty())
+				break;
+			CombNode control = condition_source(sw->signal[0], edges_nets);
+			if (control == none)
+				break;
+			for (CombNode out : outputs)
+				edge(control, out);
+			body = sw->cases.back(); // the branch where this control is inactive
+		}
+	}
+
+	void add_processes()
+	{
+		for (auto &it : g.module()->processes) {
+			RTLIL::Process *proc = it.second;
+			bool is_init = false;
+			for (auto sync : proc->syncs)
+				is_init = is_init || sync->type == RTLIL::SyncType::STi;
+			if (is_init)
+				continue;
+			for (auto &r : reach(proc->root_case, none, proc)) {
+				CombNode to = CombNode(g.net(r.first));
+				for (auto &dep : r.second.deps)
+					edge(dep.first, to, dep.second);
+			}
+			add_async_controls(proc);
+			for (auto sync : proc->syncs) {
+				bool level = sync->type == RTLIL::SyncType::ST0 || sync->type == RTLIL::SyncType::ST1;
+				if (sync->type != RTLIL::SyncType::STa && !level)
+					continue; // a clock edge: a register
+				for (auto &action : sync->actions) {
+					int width = std::min(action.first.size(), action.second.size());
+					for (int k = 0; k < width; k++) {
+						CombNode to = net_of(action.first[k]);
+						edge(net_of(action.second[k]), to, true);
+						if (level)
+							for (auto bit : sync->signal)
+								edge(net_of(bit), to);
+					}
+				}
+			}
+		}
+	}
+
+	// -------------------------------------------------------------- finish
+	void pack()
+	{
+		size_t nodes = g.num_nets() + cg.helpers_.size();
+		cg.out_start_.assign(nodes + 1, 0);
+		for (auto &e : edges)
+			cg.out_start_[e.from + 1]++;
+		for (size_t i = 0; i < nodes; i++)
+			cg.out_start_[i + 1] += cg.out_start_[i];
+		cg.arcs_.resize(edges.size());
+		std::vector<uint32_t> next(cg.out_start_.begin(), cg.out_start_.end() - 1);
+		for (auto &e : edges)
+			cg.arcs_[next[e.from]++] = Arc{e.to, e.copy};
+		edges.clear();
+		edges.shrink_to_fit();
+	}
+
+	// Which input port bits each output port bit depends on: one forward
+	// search per input bit.  On a module where that would cost too much the
+	// search is done once per input PORT, and an output is then said to
+	// depend on every bit of the port (more arcs than there really are).
+	void summarize()
+	{
+		std::vector<RTLIL::Wire *> inputs;
+		std::vector<std::vector<BitId>> outputs_of_net(g.num_nets());
+		size_t input_bits = 0;
+		for (auto wire : g.wires()) {
+			if (wire->port_input) {
+				inputs.push_back(wire);
+				input_bits += wire->width;
+			}
+			if (wire->port_output)
+				for (int i = 0; i < wire->width; i++)
+					outputs_of_net[g.net(g.wire_base(wire) + i)].push_back(g.wire_base(wire) + i);
+		}
+		bool per_port = double(input_bits) * double(cg.arcs_.size() + 1) > 2e8;
+		std::vector<uint32_t> seen(cg.num_nodes(), 0);
+		uint32_t stamp = 0;
+		std::vector<CombNode> stack;
+		auto search = [&](const std::vector<BitId> &from) {
+			stamp++;
+			stack.clear();
+			for (BitId bit : from) {
+				CombNode n = CombNode(g.net(bit));
+				if (seen[n] != stamp) {
+					seen[n] = stamp;
+					stack.push_back(n);
+				}
+			}
+			while (!stack.empty()) {
+				CombNode n = stack.back();
+				stack.pop_back();
+				if (cg.is_net(n))
+					for (BitId out : outputs_of_net[n])
+						for (BitId in : from)
+							if (in != out)
+								cg.output_deps_[out].push_back(in);
+				for (auto &arc : cg.out(n))
+					if (seen[arc.to] != stamp) {
+						seen[arc.to] = stamp;
+						stack.push_back(arc.to);
+					}
+			}
+		};
+		for (auto wire : inputs) {
+			BitId base = g.wire_base(wire);
+			if (per_port) {
+				std::vector<BitId> all;
+				for (int i = 0; i < wire->width; i++)
+					all.push_back(base + i);
+				search(all);
+			} else {
+				for (int i = 0; i < wire->width; i++)
+					search({base + i});
+			}
+		}
+	}
+};
+
+CombGraph::CombGraph(const ModuleGraph &graph, const DesignGraph &design, const DesignCombGraph &children) : graph_(graph)
+{
+	Builder builder(*this);
+	builder.add_cells(design, children);
+	builder.add_processes();
+	builder.pack();
+	builder.summarize();
+}
+
+std::string CombGraph::describe_helper(CombNode node) const
+{
+	const Helper &h = helpers_[node - graph_.num_nets()];
+	if (h.cell != nullptr)
+		return stringf("cell %s (%s)", h.cell->name.unescape(), h.cell->type.unescape());
+	return stringf("process %s", h.process->name.unescape());
+}
+
+const std::vector<BitId> &CombGraph::output_deps(BitId output_bit) const
+{
+	auto it = output_deps_.find(output_bit);
+	return it == output_deps_.end() ? no_deps_ : it->second;
+}
+
+DesignCombGraph::DesignCombGraph(const DesignGraph &design)
+{
+	for (auto graph : design.bottom_up())
+		graphs_[graph] = std::make_unique<CombGraph>(*graph, design, *this);
+}
+
+const CombGraph *DesignCombGraph::of(const ModuleGraph *graph) const
+{
+	auto it = graphs_.find(graph);
+	return it == graphs_.end() ? nullptr : it->second.get();
+}
+
+} // namespace checkrtl
+YOSYS_NAMESPACE_END

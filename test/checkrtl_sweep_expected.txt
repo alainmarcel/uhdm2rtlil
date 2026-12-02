@@ -1,0 +1,16 @@
+# Tests where checkrtl's `combloop` rule and yosys `check` (run before and
+# after `flatten; proc`) are EXPECTED to differ.  `checkrtl_sweep.py --strict`
+# fails on any other difference, and on a line here that no longer applies.
+#
+# Format: <test> <checkrtl-only | yosys-only>   # why
+
+# The index of the selector is a constant table held in a wire, so the
+# selector does not read the bits it assigns.  yosys agrees once constants are
+# propagated (`proc; opt; check` reports no loop).
+nested_pattern_2d_unpacked_order    yosys-only
+typedef_2d_unpacked_elem_select     yosys-only
+
+# An uninitialized local of a function is read before it is written
+# (`int_result = int_result + round_up`); read_uhdm feeds the temporary into
+# its own adder.  `proc` folds the loop away because the default value is x.
+func_local_read_before_write_loop   checkrtl-only
