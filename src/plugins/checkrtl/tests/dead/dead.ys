@@ -1,0 +1,11 @@
+# 4 findings: an instance feeding an unread wire, an instance feeding a
+# register nothing reads, the instance inside it, and a duplicate case item.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top dead
+checkrtl -rule dead -expect dead 4
+design -reset
+# and through read_verilog
+read_verilog -sv dead.sv
+hierarchy -check -top dead
+checkrtl -rule dead -expect dead 4

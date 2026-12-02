@@ -147,6 +147,7 @@ std::unique_ptr<Check> make_stuck_check();        // stuck
 std::unique_ptr<Check> make_portwidth_check();    // portwidth
 std::unique_ptr<Check> make_tristate_check();     // tristate
 std::unique_ptr<Check> make_fsm_check();          // fsm
+std::unique_ptr<Check> make_dead_check();         // dead
 
 // The rules that work on the elaborated design (checks/design_rules.cc).
 std::vector<std::unique_ptr<Check>> make_design_rule_checks();

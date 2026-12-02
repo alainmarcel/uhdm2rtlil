@@ -35,6 +35,7 @@ the graph built from it.
 | `tristate` | Tri-state drivers that can fight, or that are not at a port. |
 | `depth` | A combinational path with more levels of logic than `-max-depth`. |
 | `fsm` | A state that cannot be reached, or that no case item handles. |
+| `dead` | An instance or a case item that can have no effect. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -606,6 +607,19 @@ own value, and that the design compares with constants (`case (state)`, or
 
 Not recognised: one-hot machines written as `case (1'b1)`, state held in a
 struct field or an array element, and a next state computed by arithmetic.
+
+## Dead logic
+
+`unused` reports signals nothing reads. `dead` reports the pieces of design
+behind them (`checks/dead.cc`):
+
+| Kind | Meaning |
+|---|---|
+| `instance` | An instance of a module of the design none of whose outputs can reach anything observable. Design-level: an output counts as used when it is used anywhere down the line, in any module. An instance of a module with no output at all (a checker) is not reported. |
+| `case` | A `case` item that can never be taken, because an earlier item of the same `case` has the same value. |
+| `constant` | With `-all`: a branch that can never be taken because the condition is a constant. Parameterised code is full of them on purpose. |
+
+Branches in code a frontend generates (an inlined function) are not reported.
 
 ## Waivers
 
