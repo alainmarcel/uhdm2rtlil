@@ -14925,6 +14925,12 @@ RTLIL::SigSpec UhdmImporter::import_part_select(const part_select* uhdm_part, co
 // instead of 14+op_mod and every int-to-int cast spuriously took the
 // overflow-special path (result forced to all-ones).
 RTLIL::SigSpec UhdmImporter::import_bit_select(const bit_select* uhdm_bit, const UHDM::scope* inst, const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
+    // A module-level dynamic array / queue that nothing ever populates holds
+    // no element: every read returns the element default (see
+    // unpopulated_dyn_array_read).  Decided before any wire lookup, because
+    // the declaration may have left a placeholder wire of the wrong width.
+    if (RTLIL::SigSpec d = unpopulated_dyn_array_read(uhdm_bit->Actual_group()); d.size())
+        return d;
     int saved_ctx = expression_context_width;
     expression_context_width = 0;
     RTLIL::SigSpec r = import_bit_select_inner(uhdm_bit, inst, input_mapping);

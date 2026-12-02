@@ -17,6 +17,10 @@
 #include <uhdm/uhdm_types.h>
 #include <uhdm/union_typespec.h>
 #include <uhdm/packed_array_typespec.h>
+#include <uhdm/array_typespec.h>
+#include <uhdm/method_func_call.h>
+#include <uhdm/method_task_call.h>
+#include <uhdm/task_call.h>
 #include <uhdm/packed_array_net.h>
 #include <uhdm/ExprEval.h>
 #include <uhdm/func_call.h>
@@ -2516,6 +2520,89 @@ static void confine_listener_to_def(UHDM::UhdmListener& l, const UHDM::design* d
         for (auto pg : *d->AllPrograms()) if (pg != def) v.insert(pg);
     if (d->AllUdps())
         for (auto u : *d->AllUdps()) if (u != def) v.insert(u);
+}
+
+// LRM 7.4.6 / 7.10.1: reading a dynamic array, queue or associative array
+// at an index it does not hold returns the element type's DEFAULT value --
+// 0 for a 2-state element, X for a 4-state one.  An array that is never
+// allocated, assigned, pushed to or passed to a subroutine anywhere in its
+// module holds no element at all, so EVERY read of it is such a read.
+// Returns that default (sized to the element) for such an array, or an
+// empty SigSpec when the array may hold elements -- the caller keeps its
+// "Could not find wire" error then, since there is no model of a populated
+// queue to read from (Icarus ivtest sv_darray_oob_vec2/4, sv_queue_oob_vec2/4).
+RTLIL::SigSpec UhdmImporter::unpopulated_dyn_array_read(const UHDM::any* target) {
+    auto av = dynamic_cast<const UHDM::array_var*>(target);
+    if (!av) return RTLIL::SigSpec();
+    const int at = av->VpiArrayType();
+    if (at != vpiDynamicArray && at != vpiQueueArray && at != vpiAssocArray)
+        return RTLIL::SigSpec();
+    if (av->Expr()) return RTLIL::SigSpec();  // declaration initializer
+    const std::string name(av->VpiName());
+    if (name.empty() || src_lhs_names.count(name) || dyn_array_new_size.count(name))
+        return RTLIL::SigSpec();
+    // Module-level arrays only: a subroutine-local or formal array has a
+    // caller that may fill it.
+    const UHDM::any* owner = av->VpiParent();
+    if (!owner || owner->UhdmType() != UHDM::uhdmmodule_inst) return RTLIL::SigSpec();
+    auto cached = unpopulated_dyn_cache_.find(av);
+    if (cached != unpopulated_dyn_cache_.end()) return cached->second;
+    RTLIL::SigSpec& result = unpopulated_dyn_cache_[av];
+    // Any method call on it (push_back, insert, delete, ...) or any mention as
+    // a subroutine argument (an output / ref formal may fill it) counts as a
+    // possible write.
+    struct UseFinder : public UHDM::UhdmListener {
+        std::string name;
+        bool used = false;
+        static std::string base(const UHDM::any* a) {
+            if (!a) return "";
+            std::string b(a->VpiName());
+            size_t br = b.find('[');
+            return br == std::string::npos ? b : b.substr(0, br);
+        }
+        void enterMethod_func_call(const UHDM::method_func_call* const o) override {
+            if (base(o->Prefix()) == name) used = true;
+            check_args(o->Tf_call_args());
+        }
+        void enterMethod_task_call(const UHDM::method_task_call* const o) override {
+            if (base(o->Prefix()) == name) used = true;
+            check_args(o->Tf_call_args());
+        }
+        void enterFunc_call(const UHDM::func_call* const o) override { check_args(o->Tf_call_args()); }
+        void enterTask_call(const UHDM::task_call* const o) override { check_args(o->Tf_call_args()); }
+        void check_args(const UHDM::VectorOfany* args) {
+            if (!args) return;
+            for (auto a : *args)
+                if (a && a->UhdmType() == UHDM::uhdmref_obj && base(a) == name) used = true;
+        }
+    };
+    UseFinder f;
+    f.name = name;
+    confine_listener_to_def(f, uhdm_design, owner);
+    f.listenAny(owner);
+    if (f.used) return result;
+    const UHDM::any* elem = nullptr;
+    if (auto rts = av->Typespec())
+        if (auto ts = rts->Actual_typespec())
+            if (auto ats = dynamic_cast<const UHDM::array_typespec*>(ts))
+                if (ats->Elem_typespec()) elem = ats->Elem_typespec()->Actual_typespec();
+    // Surelog may leave the array_typespec bare and type the element var
+    // instead (`bit [7:0] d[]` -> a bit_var under the array_var).
+    if (!elem && av->Variables() && !av->Variables()->empty())
+        if (auto ev = dynamic_cast<const UHDM::expr*>(av->Variables()->at(0)))
+            if (ev->Typespec()) elem = ev->Typespec()->Actual_typespec();
+    if (!elem) return result;
+    int w = get_width_from_typespec(elem, nullptr);
+    if (w <= 0) return result;
+    bool two_state = false;
+    switch (elem->UhdmType()) {
+        case UHDM::uhdmbit_typespec: case UHDM::uhdmint_typespec: case UHDM::uhdmbyte_typespec:
+        case UHDM::uhdmshort_int_typespec: case UHDM::uhdmlong_int_typespec:
+            two_state = true; break;
+        default: break;
+    }
+    result = RTLIL::SigSpec(RTLIL::Const(two_state ? RTLIL::State::S0 : RTLIL::State::Sx, w));
+    return result;
 }
 
 RTLIL::SigSpec UhdmImporter::reeval_stamped_param_assign(const UHDM::param_assign* pa) {

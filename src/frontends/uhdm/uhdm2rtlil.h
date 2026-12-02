@@ -798,6 +798,9 @@ struct UhdmImporter {
     // `[0:unsized]`); the reader models it as a fixed array of this many
     // elements.  Absent: never allocated with a constant size.
     std::map<std::string, int> dyn_array_new_size;
+    // unpopulated_dyn_array_read() verdict per array_var (empty = may hold
+    // elements); cleared with dyn_array_new_size.
+    std::map<const UHDM::any*, RTLIL::SigSpec> unpopulated_dyn_cache_;
     // Initial-block interpreter statement budget.  A nested compile-time
     // loop is capped per loop (100k) but not in total: Icarus ivtest
     // pow_reg_signed interpreted 65535 x 127 iterations (its `disable` exit
@@ -2043,6 +2046,7 @@ struct UhdmImporter {
 
     // Width extraction helpers
     int get_width_from_typespec(const UHDM::any* typespec, const UHDM::scope* inst = nullptr);
+    RTLIL::SigSpec unpopulated_dyn_array_read(const UHDM::any* target);
     const UHDM::module_inst* declaring_instance_of_typeparam_default(
         const UHDM::any* typespec);
     // AllModules type-parameter DEFAULT typespec -> the VpiDefName of the

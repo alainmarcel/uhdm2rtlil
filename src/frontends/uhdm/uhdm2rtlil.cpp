@@ -3873,6 +3873,7 @@ void UhdmImporter::collect_proc_elem_written(const module_inst* uhdm_module) {
     proc_elem_written.clear();
     src_lhs_names.clear();
     dyn_array_new_size.clear();
+    unpopulated_dyn_cache_.clear();
     if (!uhdm_module) return;
     // `arr = new[N]` / `arr = new[N](src)` with a constant N: remember the
     // largest N per array (see dyn_array_new_size).

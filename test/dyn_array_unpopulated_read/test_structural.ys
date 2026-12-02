@@ -1,0 +1,7 @@
+# 2-state elements read 0, 4-state elements read X.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; opt_clean
+sat -verify -enable_undef -prove y2 8'h00 -prove z2 8'h00 -prove zi 0
+sat -verify -set a 8'h5a -prove s 8'h5a
+sat -verify -enable_undef -prove y4 8'hxx -prove z4 8'hxx
