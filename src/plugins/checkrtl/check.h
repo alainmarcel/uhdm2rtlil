@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include "clock_domains.h"
 #include "comb_graph.h"
 #include "conn_graph.h"
 #include "liveness.h"
@@ -37,6 +38,7 @@ struct CheckContext {
 	const DesignLiveness &liveness;
 	// Built only when a rule that needs it is enabled; nullptr otherwise.
 	const DesignCombGraph *comb;
+	const DesignClocks *clocks;
 	const std::set<std::string> &enabled; // rule ids to run
 	const CheckOptions &options;
 };
@@ -98,6 +100,7 @@ std::vector<std::unique_ptr<Check>> all_checks();
 std::unique_ptr<Check> make_connectivity_check(); // undriven, initonly, unused
 std::unique_ptr<Check> make_comb_loop_check();    // combloop
 std::unique_ptr<Check> make_multi_driver_check(); // multidriven
+std::unique_ptr<Check> make_cdc_check();          // cdc
 
 } // namespace checkrtl
 YOSYS_NAMESPACE_END

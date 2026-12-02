@@ -12,6 +12,83 @@
 YOSYS_NAMESPACE_BEGIN
 namespace checkrtl {
 
+namespace {
+
+// Follow a 1-bit condition back through the cells a frontend puts between a
+// reset pin and the `switch` that tests it (`!rst_n`, `rst == 1'b1`).  Returns
+// the index in `targets` of the net the condition is a function of, or -1.
+int condition_source(const ModuleGraph &g, RTLIL::SigBit bit, const std::vector<NetId> &targets)
+{
+	for (int hops = 0; hops < 4; hops++) {
+		if (bit.wire == nullptr)
+			return -1;
+		NetId net = g.net(g.bit_id(bit));
+		for (size_t i = 0; i < targets.size(); i++)
+			if (targets[i] == net)
+				return int(i);
+		RTLIL::Cell *driver = nullptr;
+		for (BitId name : g.net_bits(net))
+			for (auto &pin : g.drivers(name))
+				if (pin.role == PinRole::CellOutput)
+					driver = g.node(pin.node).cell;
+		if (driver == nullptr)
+			return -1;
+		RTLIL::SigSpec next;
+		if (driver->type.in(ID($not), ID($logic_not), ID($reduce_bool), ID($reduce_or), ID($reduce_and), ID($pos)))
+			next = driver->getPort(ID::A);
+		else if (driver->type.in(ID($eq), ID($ne), ID($eqx), ID($nex)))
+			next = driver->getPort(ID::A).is_fully_const() ? driver->getPort(ID::B) : driver->getPort(ID::A);
+		if (next.size() != 1)
+			return -1;
+		bit = next[0];
+	}
+	return -1;
+}
+
+} // namespace
+
+// A process with several edge-triggered rules is a flip-flop with asynchronous
+// controls: `always_ff @(posedge clk or negedge rst_n)`.  One of the edges is
+// the clock; the others act immediately.  The asynchronous ones are recognised
+// the way `proc_arst` does it: the body tests them first, in nested `if`s.
+// The clock is the edge that is left, when exactly one is.
+ProcessTiming process_timing(const ModuleGraph &g, const RTLIL::Process *proc)
+{
+	ProcessTiming timing;
+	std::vector<RTLIL::SigBit> edges;
+	std::vector<NetId> nets;
+	for (auto sync : proc->syncs) {
+		if (sync->type != RTLIL::SyncType::STp && sync->type != RTLIL::SyncType::STn && sync->type != RTLIL::SyncType::STe)
+			continue;
+		timing.clocked = true;
+		if (sync->signal.size() == 1 && sync->signal[0].wire != nullptr) {
+			edges.push_back(sync->signal[0]);
+			nets.push_back(g.net(g.bit_id(sync->signal[0])));
+		}
+	}
+	std::vector<bool> is_async(edges.size(), false);
+	const RTLIL::CaseRule *body = &proc->root_case;
+	for (size_t found = 0; found + 1 < edges.size() && !body->switches.empty(); found++) {
+		const RTLIL::SwitchRule *sw = body->switches[0];
+		if (sw->signal.size() != 1 || sw->cases.empty())
+			break;
+		int which = condition_source(g, sw->signal[0], nets);
+		if (which < 0 || is_async[which])
+			break;
+		is_async[which] = true;
+		timing.async_controls.push_back(edges[which]);
+		body = sw->cases.back(); // the branch where this control is inactive
+	}
+	int clocks = 0;
+	for (size_t i = 0; i < edges.size(); i++)
+		if (!is_async[i]) {
+			timing.clock = edges[i];
+			clocks++;
+		}
+	timing.clock_known = clocks == 1;
+	return timing;
+}
+
 struct CombGraph::Builder {
 	CombGraph &cg;
 	const ModuleGraph &g;
@@ -275,68 +352,20 @@ struct CombGraph::Builder {
 		return cur;
 	}
 
-	// Follow a 1-bit condition back through the cells a frontend puts between
-	// a reset pin and the `switch` that tests it (`!rst_n`, `rst == 1'b1`).
-	// Returns the net the condition is a function of, or none.
-	CombNode condition_source(RTLIL::SigBit bit, const std::vector<CombNode> &targets) const
-	{
-		for (int hops = 0; hops < 4; hops++) {
-			CombNode net = net_of(bit);
-			if (net == none)
-				return none;
-			if (std::find(targets.begin(), targets.end(), net) != targets.end())
-				return net;
-			RTLIL::Cell *driver = nullptr;
-			for (BitId name : g.net_bits(NetId(net)))
-				for (auto &pin : g.drivers(name))
-					if (pin.role == PinRole::CellOutput)
-						driver = g.node(pin.node).cell;
-			if (driver == nullptr)
-				return none;
-			RTLIL::SigSpec next;
-			if (driver->type.in(ID($not), ID($logic_not), ID($reduce_bool), ID($reduce_or), ID($reduce_and), ID($pos)))
-				next = driver->getPort(ID::A);
-			else if (driver->type.in(ID($eq), ID($ne), ID($eqx), ID($nex)))
-				next = driver->getPort(ID::A).is_fully_const() ? driver->getPort(ID::B) : driver->getPort(ID::A);
-			if (next.size() != 1)
-				return none;
-			bit = next[0];
-		}
-		return none;
-	}
-
-	// A process with several edge-triggered rules is a flip-flop with
-	// asynchronous controls: `always_ff @(posedge clk or negedge rst_n)`.
-	// One of the edges is the clock; the others act immediately, so the
-	// outputs depend on them combinationally.  The asynchronous ones are
-	// recognised the way `proc_arst` does it: the body tests them first, in
-	// nested `if`s.  An edge the body does not test is taken as the clock.
+	// The outputs of a flip-flop depend on its asynchronous controls with no
+	// clock edge in between.
 	void add_async_controls(RTLIL::Process *proc)
 	{
-		std::vector<CombNode> edges_nets;
-		std::vector<CombNode> outputs;
+		ProcessTiming timing = process_timing(g, proc);
+		if (timing.async_controls.empty())
+			return;
 		for (auto sync : proc->syncs) {
 			if (sync->type != RTLIL::SyncType::STp && sync->type != RTLIL::SyncType::STn && sync->type != RTLIL::SyncType::STe)
 				continue;
-			if (sync->signal.size() == 1)
-				edges_nets.push_back(net_of(sync->signal[0]));
 			for (auto &action : sync->actions)
 				for (auto bit : action.first)
-					outputs.push_back(net_of(bit));
-		}
-		if (edges_nets.size() < 2)
-			return;
-		const RTLIL::CaseRule *body = &proc->root_case;
-		for (size_t found = 0; found + 1 < edges_nets.size() && !body->switches.empty(); found++) {
-			const RTLIL::SwitchRule *sw = body->switches[0];
-			if (sw->signal.size() != 1 || sw->cases.empty())
-				break;
-			CombNode control = condition_source(sw->signal[0], edges_nets);
-			if (control == none)
-				break;
-			for (CombNode out : outputs)
-				edge(control, out);
-			body = sw->cases.back(); // the branch where this control is inactive
+					for (auto &control : timing.async_controls)
+						edge(net_of(control), net_of(bit));
 		}
 	}
 
@@ -386,6 +415,16 @@ struct CombGraph::Builder {
 		std::vector<uint32_t> next(cg.out_start_.begin(), cg.out_start_.end() - 1);
 		for (auto &e : edges)
 			cg.arcs_[next[e.from]++] = Arc{e.to, e.copy};
+		// The same arcs, by destination.
+		cg.in_start_.assign(nodes + 1, 0);
+		for (auto &e : edges)
+			cg.in_start_[e.to + 1]++;
+		for (size_t i = 0; i < nodes; i++)
+			cg.in_start_[i + 1] += cg.in_start_[i];
+		cg.in_arcs_.resize(edges.size());
+		next.assign(cg.in_start_.begin(), cg.in_start_.end() - 1);
+		for (auto &e : edges)
+			cg.in_arcs_[next[e.to]++] = Arc{e.from, e.copy};
 		edges.clear();
 		edges.shrink_to_fit();
 	}

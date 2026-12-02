@@ -56,6 +56,11 @@ struct CheckRtlPass : public Pass {
 		log("    -expect <id> <n>\n");
 		log("        Fail with an error unless rule <id> has exactly <n> findings.\n");
 		log("\n");
+		log("    -sync-modules <file.json>\n");
+		log("        For 'cdc': module names to trust as synchronizers, as a JSON list\n");
+		log("        (or {\"synchronizers\": [...]}).  '*' and '?' are wildcards.  A\n");
+		log("        module whose name contains '_sync' is always trusted.\n");
+		log("\n");
 		log("    -json <file>\n");
 		log("        Also write every finding, with the attributes of its wire, to <file>.\n");
 		log("\n");
@@ -76,6 +81,7 @@ struct CheckRtlPass : public Pass {
 		bool assert_clean = false;
 		std::map<std::string, int> expected;
 		std::string json_file;
+		SyncModules sync_modules;
 
 		auto rule_arg = [&](const std::string &id) {
 			if (!known.count(id))
@@ -110,6 +116,12 @@ struct CheckRtlPass : public Pass {
 				expected[id] = atoi(args[++argidx].c_str());
 				continue;
 			}
+			if (args[argidx] == "-sync-modules" && argidx + 1 < args.size()) {
+				std::string error = sync_modules.load_json(args[++argidx]);
+				if (!error.empty())
+					log_cmd_error("checkrtl: %s\n", error);
+				continue;
+			}
 			if (args[argidx] == "-json" && argidx + 1 < args.size()) {
 				json_file = args[++argidx];
 				continue;
@@ -126,9 +138,12 @@ struct CheckRtlPass : public Pass {
 		DesignGraph graph(design, design->selected_unboxed_modules());
 		DesignLiveness liveness(graph);
 		std::unique_ptr<DesignCombGraph> comb;
-		if (enabled.count("combloop"))
+		if (enabled.count("combloop") || enabled.count("cdc"))
 			comb = std::make_unique<DesignCombGraph>(graph);
-		CheckContext context{graph, liveness, comb.get(), enabled, options};
+		std::unique_ptr<DesignClocks> clocks;
+		if (enabled.count("cdc"))
+			clocks = std::make_unique<DesignClocks>(graph, *comb, sync_modules);
+		CheckContext context{graph, liveness, comb.get(), clocks.get(), enabled, options};
 		Reporter reporter;
 
 		for (auto &module_graph : graph.modules()) {
@@ -137,6 +152,18 @@ struct CheckRtlPass : public Pass {
 			if (module_graph->num_unknown_direction_pins() > 0)
 				log("  %d cell port bits have no known direction and are treated as both driver and user.\n",
 				    int(module_graph->num_unknown_direction_pins()));
+			if (clocks != nullptr)
+				if (const ModuleClocks *mc = clocks->of(module_graph.get())) {
+					std::string names;
+					for (DomainId d = 0; d < mc->num_domains(); d++)
+						names += (d ? ", " : "") + mc->domain_name(d);
+					if (!mc->registers().empty())
+						log("  %d register bits in %d clock domain%s%s%s.\n", int(mc->registers().size()), int(mc->num_domains()),
+						    mc->num_domains() == 1 ? "" : "s", names.empty() ? "" : ": ", names);
+					if (mc->num_unknown_clock_bits() > 0)
+						log("  %d register bits have a clock that could not be identified and are left out of 'cdc'.\n",
+						    int(mc->num_unknown_clock_bits()));
+				}
 			for (auto &check : checks)
 				check->run(context, *module_graph, reporter);
 		}

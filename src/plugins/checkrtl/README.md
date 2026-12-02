@@ -20,6 +20,7 @@ the graph built from it.
 | `unused` | A signal that is driven but never read, or a declaration that is not connected at all. |
 | `combloop` | A combinational loop: a signal that depends on itself with no register in between. |
 | `multidriven` | A signal with more than one driver. |
+| `cdc` | A signal that crosses to another clock domain without a synchronizer. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -31,6 +32,7 @@ Options (`help checkrtl` prints the same list):
 | `-max-pins <n>` | Name at most `n` drivers or users per finding (default 3). |
 | `-assert` | Fail if there is any finding. |
 | `-expect <id> <n>` | Fail unless rule `<id>` has exactly `n` findings. Used by the tests. |
+| `-sync-modules <file.json>` | For `cdc`: module names to trust as synchronizers. |
 | `-json <file>` | Also write every finding, with the attributes of its wire, to `<file>`. |
 
 The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
@@ -54,10 +56,12 @@ The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
 | `conn_graph.h`, `conn_graph.cc` | The connectivity graph (`ModuleGraph`, `DesignGraph`). |
 | `liveness.h`, `liveness.cc` | Which nets can reach something observable (`DesignLiveness`). |
 | `comb_graph.h`, `comb_graph.cc` | The combinational dependency graph (`CombGraph`, `DesignCombGraph`). |
+| `clock_domains.h`, `clock_domains.cc` | Registers, clock domains, launch domains, crossings (`ModuleClocks`, `DesignClocks`). |
 | `check.h`, `check.cc` | The `Check` interface, the `Reporter`, the list of checks. |
 | `checks/connectivity.cc` | Rules `undriven`, `initonly` and `unused`. |
 | `checks/comb_loop.cc` | Rule `combloop`. |
 | `checks/multi_driver.cc` | Rule `multidriven`. |
+| `checks/cdc.cc` | Rule `cdc`. |
 | `tests/` | One `<name>.sv` or `.il` design and one `<name>.ys` script per test; `run_tests.sh` runs them all. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
 
 Build and test from the repository root:
@@ -238,6 +242,75 @@ Two things to know:
 - A variable with a declaration initializer that is also assigned in an
   `initial` block is reported: read_uhdm emits the initializer as a constant
   driver.
+
+## Clock domain crossings
+
+`cdc` reports a register, or an input of a child instance, that captures a
+signal launched from another clock domain, unless the capture is a legal
+synchronizer.
+
+**Registers and clocks.** A register is a bit updated on a clock edge, by a
+process or by a flip-flop cell. In a process with several edges
+(`@(posedge clk or negedge rst_n)`) the asynchronous controls are recognised
+as for `combloop`, and the edge that is left is the clock.
+
+**Domains.** A clock is followed back to the module inputs it comes from:
+through gating logic, and through a register when the clock is the output of
+one, because a divided clock is synchronous to the clock that divides it. So
+`clk & en` and a `clk`-divided-by-two are both in the domain of `clk`. When
+several roots remain, the one that also clocks something on its own is taken
+as the clock and the others as its enables; if that does not single one out
+(a clock multiplexer), the set of roots is a domain of its own. The pass
+prints the registers and domains it found in each module.
+
+**Launch domains.** Every signal carries the domains of the registers whose
+outputs reach it through combinational logic. A memory is storage too: what a
+read port returns is launched from the clock that writes the memory.
+
+**Legal synchronizers.**
+
+- An instance of a synchronizer module: its name contains `_sync`, or matches
+  a pattern in the file given with `-sync-modules`. The file is a JSON list of
+  names, or `{"synchronizers": [...]}`; `*` and `?` are wildcards; names are
+  matched without the parameter suffix of a parameterized module.
+- Flip-flops back to back with no combinational logic between them: the
+  launching flop feeds a first flop of the receiving domain directly, and that
+  one feeds nothing but a second flop of the receiving domain, directly. More
+  stages are fine. An asynchronous reset on the flops, or an enable from the
+  receiving domain, does not count as logic.
+
+**Findings**, by `kind` in the JSON output:
+
+| Kind | Meaning |
+|---|---|
+| `single_flop` | Captured directly by one flop whose output is then used (by logic, an instance, an output port, another domain) instead of going to a second flop. |
+| `logic` | Captured through combinational logic, as a condition, as an enable or reset of a flip-flop cell, or after a choice among sources. |
+| `instance_input` | Enters a child instance that captures it without a synchronizer. |
+| `memory` | A memory written in one clock and read through a clocked port in another. |
+
+**Hierarchy.** Domains are per module and symbolic: a module's clock inputs are
+its roots. A child's domains are translated into the parent's through the
+instance's port connections, so a crossing between two instances, or between
+the parent and an instance, is found in the parent. A signal that enters a
+module through an input port has no domain there, and nothing is reported on
+it in that module.
+
+What this means in practice:
+
+- A module with two clock inputs is analysed as if they were two clocks, even
+  if every parent ties them together.
+- The inputs of the top module have no domain, so a top-level input captured
+  in two domains is not reported.
+- Data read from a dual-clock RAM or an asynchronous FIFO is reported. It is
+  safe by protocol, not by structure; the designer waives it.
+- A bus whose bits each go through their own two-flop synchronizer is legal
+  here. Whether the bus is Gray-coded is not checked, and neither is
+  reconvergence of separately synchronized signals.
+- Asynchronous resets are not checked as crossings.
+- A register whose clock cannot be identified (two edges, neither tested by
+  the body) is left out; the pass prints how many.
+- On a module where one forward search per input bit would cost too much, the
+  captures behind its inputs are not summarised, and a parent then sees none.
 
 ## Limits
 

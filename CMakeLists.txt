@@ -259,14 +259,17 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/conn_graph.cc
     ${CHECKRTL_DIR}/liveness.cc
     ${CHECKRTL_DIR}/comb_graph.cc
+    ${CHECKRTL_DIR}/clock_domains.cc
     ${CHECKRTL_DIR}/checks/connectivity.cc
     ${CHECKRTL_DIR}/checks/comb_loop.cc
-    ${CHECKRTL_DIR}/checks/multi_driver.cc)
+    ${CHECKRTL_DIR}/checks/multi_driver.cc
+    ${CHECKRTL_DIR}/checks/cdc.cc)
 set(CHECKRTL_HEADERS
     ${CHECKRTL_DIR}/check.h
     ${CHECKRTL_DIR}/conn_graph.h
     ${CHECKRTL_DIR}/liveness.h
-    ${CHECKRTL_DIR}/comb_graph.h)
+    ${CHECKRTL_DIR}/comb_graph.h
+    ${CHECKRTL_DIR}/clock_domains.h)
 set(CHECKRTL_SO ${CMAKE_CURRENT_BINARY_DIR}/checkrtl.so)
 add_custom_command(
     OUTPUT ${CHECKRTL_SO}

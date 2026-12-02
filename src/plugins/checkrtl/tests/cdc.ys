@@ -1,0 +1,13 @@
+# 6 illegal crossings and 7 legal structures.  `handshake_cell` is a seventh
+# finding unless the whitelist names it.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc
+checkrtl -rule cdc -expect cdc 7
+checkrtl -rule cdc -sync-modules cdc_sync.json -expect cdc 6
+design -reset
+# and through read_verilog
+read_verilog -sv cdc.sv
+hierarchy -check -top cdc
+checkrtl -rule cdc -expect cdc 7
+checkrtl -rule cdc -sync-modules cdc_sync.json -expect cdc 6

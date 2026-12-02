@@ -187,6 +187,8 @@ def cross_check(finding, text):
         verdict = "see yosys_loops"  # judged per test, against yosys `check`
     elif finding["rule"] == "multidriven":
         verdict = "see yosys_multi"
+    elif finding["rule"] == "cdc":
+        verdict = "no oracle"  # yosys has no clock-domain check to compare with
     elif finding["rule"] == "initonly":
         verdict = "confirmed" if assigned or re.search(r"\binitial\b", text) else "suspect"
     elif finding["rule"] == "undriven":
@@ -349,7 +351,7 @@ def report(out):
     p(f"Checked: {len(ok)} tests, {sum(int(r['modules']) for r in ok)} modules, "
       f"{sum(int(r['wire_bits']) for r in ok)} wire bits, {sum(int(r['nodes']) for r in ok)} graph nodes")
     p(f"Cell port bits with no known direction: {sum(int(r['unknown_bits']) for r in ok)}")
-    clean = sum(1 for r in ok if int(r["undriven"]) + int(r["initonly"]) + int(r["unused"]) + int(r["combloop"]) + int(r["multidriven"]) == 0)
+    clean = sum(1 for r in ok if int(r["undriven"]) + int(r["initonly"]) + int(r["unused"]) + int(r["combloop"]) + int(r["multidriven"]) + int(r["cdc"]) == 0)
     p(f"Tests with no finding: {clean}")
     p("")
 
@@ -386,6 +388,11 @@ def report(out):
     for name, tests in (("checkrtl only", ours - theirs), ("yosys only", theirs - ours)):
         if tests:
             p(f"  {name}: " + " ".join(sorted(tests)[:40]))
+    p("")
+
+    cdc = [f for f in findings if f["rule"] == "cdc"]
+    p(f"cdc: {len(cdc)} findings in {len({f['test'] for f in cdc})} tests (no yosys check to compare with)")
+    p("  by kind  " + ", ".join(f"{k}: {n}" for k, n in collections.Counter(f["kind"] for f in cdc).most_common()))
     p("")
 
     only = sum(int(r["check_only"]) for r in ok)
@@ -495,13 +502,13 @@ def main():
 
     results.sort(key=lambda r: r["test"])
     cols = ["test", "status", "modules", "wire_bits", "nodes", "unknown_bits", "undriven", "initonly", "unused",
-            "combloop", "yosys_loops", "multidriven", "yosys_multi", "suspect", "check_undriven", "check_only", "surelog_s", "yosys_s", "detail"]
+            "combloop", "yosys_loops", "multidriven", "yosys_multi", "cdc", "suspect", "check_undriven", "check_only", "surelog_s", "yosys_s", "detail"]
     with open(os.path.join(out, "results.tsv"), "w") as tsv, open(os.path.join(out, "findings.jsonl"), "w") as jl:
         tsv.write("\t".join(cols) + "\n")
         for r in results:
             fs = r["findings"]
             row = dict(r)
-            for rule in ("undriven", "initonly", "unused", "combloop", "multidriven"):
+            for rule in ("undriven", "initonly", "unused", "combloop", "multidriven", "cdc"):
                 row[rule] = sum(1 for f in fs if f["rule"] == rule)
             row["suspect"] = sum(1 for f in fs if f["verdict"] == "suspect")
             row["check_only"] = len(r.get("check_only", []))

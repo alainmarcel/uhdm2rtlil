@@ -1,0 +1,11 @@
+# An asynchronous FIFO.  The two Gray-pointer synchronizers are legal; the one
+# finding is the data read from the memory, which the write clock stores.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc_fifo
+checkrtl -rule cdc -expect cdc 1
+design -reset
+# and through read_verilog
+read_verilog -sv cdc_fifo.sv
+hierarchy -check -top cdc_fifo
+checkrtl -rule cdc -expect cdc 1

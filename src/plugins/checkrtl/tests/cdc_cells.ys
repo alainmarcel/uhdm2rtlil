@@ -1,0 +1,3 @@
+read_rtlil cdc_cells.il
+# b_bad is one flop followed by logic; s1/s2 is a two-flop synchronizer
+checkrtl -rule cdc -expect cdc 1

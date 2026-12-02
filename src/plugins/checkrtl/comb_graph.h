@@ -38,6 +38,20 @@
 YOSYS_NAMESPACE_BEGIN
 namespace checkrtl {
 
+// What kind of storage, if any, a process describes.
+struct ProcessTiming {
+	// The process has an edge-triggered rule: it is a flip-flop.
+	bool clocked = false;
+	// The clock, when it could be told apart from the asynchronous controls.
+	bool clock_known = false;
+	RTLIL::SigBit clock;
+	// Asynchronous reset / set: the edges the body tests first, in nested
+	// `if`s, the way `proc_arst` recognises them.
+	std::vector<RTLIL::SigBit> async_controls;
+};
+
+ProcessTiming process_timing(const ModuleGraph &graph, const RTLIL::Process *process);
+
 // A NetId, or num_nets() + the index of a helper node.
 using CombNode = uint32_t;
 
@@ -60,6 +74,11 @@ public:
 		return Range<Arc>{arcs_.data() + out_start_[node], arcs_.data() + out_start_[node + 1]};
 	}
 	size_t num_arcs() const { return arcs_.size(); }
+	// The arcs INTO a node; `to` is then the node the arc comes from.
+	Range<Arc> in(CombNode node) const
+	{
+		return Range<Arc>{in_arcs_.data() + in_start_[node], in_arcs_.data() + in_start_[node + 1]};
+	}
 	// The cell or process a helper node stands for.
 	std::string describe_helper(CombNode node) const;
 
@@ -72,6 +91,8 @@ private:
 	const ModuleGraph &graph_;
 	std::vector<uint32_t> out_start_;
 	std::vector<Arc> arcs_;
+	std::vector<uint32_t> in_start_;
+	std::vector<Arc> in_arcs_;
 	struct Helper {
 		RTLIL::Cell *cell;
 		RTLIL::Process *process;
