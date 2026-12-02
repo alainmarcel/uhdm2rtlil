@@ -1,0 +1,9 @@
+{"connections": [
+  {"from": "u_timer.irq", "to": "u_intc.irq_in[3]", "expect": "direct",
+   "reason": "timer is interrupt 3"},
+  {"from": "d",           "to": "y",                "expect": "direct"},
+  {"from": "d",           "to": "irq",              "expect": "comb"},
+  {"from": "secret",      "to": "dbg",              "expect": "none",
+   "reason": "key material must not be observable"},
+  {"from": "scan_en",     "to": "irq",              "expect": "any"}
+]}

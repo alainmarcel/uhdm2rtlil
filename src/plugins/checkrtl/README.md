@@ -36,6 +36,7 @@ the graph built from it.
 | `depth` | A combinational path with more levels of logic than `-max-depth`. |
 | `fsm` | A state that cannot be reached, or that no case item handles. |
 | `dead` | An instance or a case item that can have no effect. |
+| `connspec` | A connection required or forbidden by the `-connections` file. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -44,6 +45,7 @@ Options (`help checkrtl` prints the same list):
 | `-rule <id>` | Run only this rule. Repeatable. Default: all rules. |
 | `-public` | Report only wires with a public name (skip `$` wires). |
 | `-all` | Also report what the rules leave out by default; see below. |
+| `-connections <file.json>` | For `connspec`: the connections the design must or must not have. |
 | `-max-depth <n>` | For `depth`: report combinational paths of more than `<n>` levels (default 40). |
 | `-max-pins <n>` | Name at most `n` drivers or users per finding (default 3). |
 | `-assert` | Fail if there is any finding. |
@@ -620,6 +622,39 @@ behind them (`checks/dead.cc`):
 | `constant` | With `-all`: a branch that can never be taken because the condition is a constant. Parameterised code is full of them on purpose. |
 
 Branches in code a frontend generates (an inlined function) are not reported.
+
+## Connectivity specification
+
+Some connections are part of the specification of a chip: this interrupt goes
+to that pin of the controller, the scan enable reaches every wrapper, nothing
+in the secure block reaches the debug port. `checkrtl -connections
+<file.json>` takes a list of them, and `connspec` checks each one on the
+elaborated design (`checks/connspec.cc`):
+
+```json
+{"connections": [
+  {"from": "u_timer.irq",  "to": "u_intc.irq_in[3]", "expect": "direct"},
+  {"from": "u_fifo.full",  "to": "ready",            "expect": "comb"},
+  {"from": "d",            "to": "q",                "expect": "any"},
+  {"from": "u_key.secret", "to": "debug_out",        "expect": "none",
+   "reason": "key material must not be observable"}
+]}
+```
+
+A name is a path of instance names from the top module, then a signal of that
+instance, then an optional bit or range: `u_a.u_b.sig`, `sig[3]`, `sig[7:4]`.
+
+| `expect` | Meaning |
+|---|---|
+| `direct` | The same wire: `to` is `from`, bit for bit, through module ports, continuous assignments and plain copies only. |
+| `comb` | A combinational path from some bit of `from` to some bit of `to`. |
+| `any` | A path, through logic and registers. |
+| `none` | No path at all. |
+
+Findings are on the `to` signal: `missing` when an expected connection is not
+there (saying, for `direct`, whether there is logic on the way), `forbidden`
+when a path exists that should not. A name that does not exist in the design
+is an error. Without a file the rule checks nothing.
 
 ## Waivers
 

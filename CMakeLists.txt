@@ -275,7 +275,8 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checks/tristate.cc
     ${CHECKRTL_DIR}/checks/depth.cc
     ${CHECKRTL_DIR}/checks/fsm.cc
-    ${CHECKRTL_DIR}/checks/dead.cc)
+    ${CHECKRTL_DIR}/checks/dead.cc
+    ${CHECKRTL_DIR}/checks/connspec.cc)
 set(CHECKRTL_HEADERS
     ${CHECKRTL_DIR}/check.h
     ${CHECKRTL_DIR}/conn_graph.h

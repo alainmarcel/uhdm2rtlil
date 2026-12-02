@@ -1,0 +1,8 @@
+{"connections": [
+  {"from": "u_timer.irq", "to": "u_intc.irq_in[2]", "expect": "direct"},
+  {"from": "scan_en",     "to": "u_wrap.se",        "expect": "direct"},
+  {"from": "u_timer.irq", "to": "irq",              "expect": "comb"},
+  {"from": "d",           "to": "irq",              "expect": "any"},
+  {"from": "d",           "to": "y",                "expect": "comb"},
+  {"from": "scan_en",     "to": "dbg",              "expect": "none"}
+]}

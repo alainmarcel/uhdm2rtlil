@@ -111,6 +111,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("reconv", "signals synchronized separately from one clock domain and then combined");
 	add("cdcbus", "bits of a bus synchronized one by one and then looked at together");
 	add("depth", "a combinational path with more levels of logic than -max-depth");
+	add("connspec", "a connection required or forbidden by the -connections file");
 	return checks;
 }
 

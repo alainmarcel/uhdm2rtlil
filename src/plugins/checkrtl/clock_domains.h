@@ -86,6 +86,16 @@ std::string module_base_name(const RTLIL::Module *module);
 
 class DesignSeq;
 
+// One line of a connectivity specification (checks/connspec.cc).
+struct ConnSpec {
+	std::string from, to; // `u_a.u_b.sig`, `sig[3]`, `sig[7:4]`
+	std::string expect;   // direct, comb, any, none
+	std::string reason;
+};
+// Reads `{"connections": [{"from": ..., "to": ..., "expect": ...}, ...]}`.
+// Returns an error message, empty on success.
+std::string load_conn_specs(const std::string &filename, std::vector<ConnSpec> &specs);
+
 // The context-free facts of one module.
 class ModuleSeq {
 public:
@@ -242,6 +252,8 @@ public:
 	size_t unknown_clock_bits() const { return unknown_clock_bits_; }
 	size_t no_async_reset_bits() const { return no_async_reset_bits_; }
 
+	// The `connspec` rule checks these.
+	std::vector<ConnSpec> conn_specs;
 	// The `depth` rule reports combinational paths longer than this.
 	int max_depth = 40;
 

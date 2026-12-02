@@ -64,6 +64,13 @@ struct CheckRtlPass : public Pass {
 		log("    -expect <id> <n>\n");
 		log("        Fail with an error unless rule <id> has exactly <n> findings.\n");
 		log("\n");
+		log("    -connections <file.json>\n");
+		log("        For 'connspec': connections the design must or must not have,\n");
+		log("        {\"connections\": [{\"from\": \"u_a.irq\", \"to\": \"u_b.irq_in[3]\",\n");
+		log("        \"expect\": \"direct\"}, ...]}.  'expect' is direct (the same wire),\n");
+		log("        comb (a combinational path), any (a path, registers included) or\n");
+		log("        none (no path).\n");
+		log("\n");
 		log("    -sync-modules <file.json>\n");
 		log("        For 'cdc': module names to trust as synchronizers, as a JSON list\n");
 		log("        (or {\"synchronizers\": [...]}).  '*' and '?' are wildcards.  A\n");
@@ -98,6 +105,7 @@ struct CheckRtlPass : public Pass {
 		std::map<std::string, int> expected;
 		std::string json_file;
 		SyncModules sync_modules;
+		std::vector<ConnSpec> conn_specs;
 		std::vector<Waiver> waivers;
 
 		auto rule_arg = [&](const std::string &id) {
@@ -135,6 +143,12 @@ struct CheckRtlPass : public Pass {
 			if (args[argidx] == "-expect" && argidx + 2 < args.size()) {
 				std::string id = rule_arg(args[++argidx]);
 				expected[id] = atoi(args[++argidx].c_str());
+				continue;
+			}
+			if (args[argidx] == "-connections" && argidx + 1 < args.size()) {
+				std::string error = load_conn_specs(args[++argidx], conn_specs);
+				if (!error.empty())
+					log_cmd_error("checkrtl -connections: %s.\n", error);
 				continue;
 			}
 			if (args[argidx] == "-sync-modules" && argidx + 1 < args.size()) {
@@ -235,6 +249,7 @@ struct CheckRtlPass : public Pass {
 		// ---- Phase 4: the checks ---------------------------------------
 		log("\nPhase 4: checks.\n");
 		cdc.max_depth = options.max_depth;
+		cdc.conn_specs = conn_specs;
 		cdc.run_rules(enabled, options.report_all);
 		context.cdc = &cdc;
 		for (auto &module_graph : graph.modules()) {

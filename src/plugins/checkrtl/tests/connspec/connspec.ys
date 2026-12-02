@@ -1,0 +1,17 @@
+# spec_ok.json: 6 connections, all as specified.
+# spec_bad.json: 5 findings: the timer is on the wrong interrupt line, d
+# reaches y through logic and irq through a register, the secret reaches the
+# debug port, and scan_en does not reach irq.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top connspec
+checkrtl -rule connspec -connections spec_ok.json -expect connspec 0
+checkrtl -rule connspec -connections spec_bad.json -expect connspec 5
+design -reset
+# and through read_verilog
+read_verilog -sv connspec.sv
+hierarchy -check -top connspec
+checkrtl -rule connspec -connections spec_ok.json -expect connspec 0
+checkrtl -rule connspec -connections spec_bad.json -expect connspec 5
+# without a file the rule has nothing to check
+checkrtl -rule connspec -expect connspec 0
