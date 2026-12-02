@@ -1,0 +1,30 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. inst_arr_dyn_read.arr[0] [15:8]  [undriven]  dut.sv:18.16-18.19
+        wire has no driver (8 bits); used by: port B[8] of cell
+        $auto$expression.cpp:import_expression$N ($mux)
+    2. inst_arr_dyn_read.arr[1] [15:8]  [undriven]  dut.sv:18.16-18.19
+        wire has no driver (8 bits); used by: port B[8] of cell
+        $auto$expression.cpp:import_expression$N ($mux)
+    3. inst_arr_dyn_read.arr[2] [15:8]  [undriven]  dut.sv:18.16-18.19
+        wire has no driver (8 bits); used by: port B[8] of cell
+        $auto$expression.cpp:import_expression$N ($mux)
+    4. inst_arr_dyn_read.arr[3] [15:8]  [undriven]  dut.sv:18.16-18.19
+        wire has no driver (8 bits); used by: port B[8] of cell
+        $auto$expression.cpp:import_expression$N ($mux)
+
+Summary
+  rule           violations   waived
+  undriven                4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
+  xsource
+==== end of checkrtl report ====

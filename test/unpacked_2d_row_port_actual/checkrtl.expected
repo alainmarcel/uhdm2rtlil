@@ -1,0 +1,30 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. stage#(Width=16,Share=1).clk  [unused]  dut.sv:10.28-10.31
+        input port is never used (1 bit)
+    2. stage#(Width=16,Share=1).rnd [7:1]  [unused]  dut.sv:11.28-11.31
+        input port is never used (7 bits)
+    3. dut.storage_datapath [63:0]  [unused]  dut.sv:26.21-26.37
+        wire is driven but never used (64 bits) [same net as \storage [0], \storage[0] [0] and 1
+        more]; driven by: port s_o[0] of cell round_gen[0].u_p
+        ($paramod\stage\Width=s32'00000000000000000000000000010000\Share=s32'00000000000000000000000000000001);
+        port s_o[0] of cell round_gen[1].u_p
+        ($paramod\stage\Width=s32'00000000000000000000000000010000\Share=s32'00000000000000000000000000000001);
+        port s_o[0] of cell round_gen[2].u_p
+        ($paramod\stage\Width=s32'00000000000000000000000000010000\Share=s32'00000000000000000000000000000001)
+
+Summary
+  rule           violations   waived
+  unused                  3        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

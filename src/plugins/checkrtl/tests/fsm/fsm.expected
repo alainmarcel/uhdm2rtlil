@@ -1,0 +1,46 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        6 flip-flop bits (asynchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 2
+
+  fsm: a state that cannot be reached, or that no case item handles
+    1. fsm.a_q [1:0]  [unreachable]  fsm.sv:11.9-11.12
+        state machine with 3 states: 2'b11 is tested but never assigned
+    2. fsm.b_q [1:0]  [unhandled]  fsm.sv:27.17-27.20
+        state machine with 3 states: 2'b10 is assigned but no case item handles it, and there is no
+        default
+
+Summary
+  rule           violations   waived
+  fsm                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        6 flip-flop bits (asynchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 2
+
+  fsm: a state that cannot be reached, or that no case item handles
+    1. fsm.a_q [1:0]  [unreachable]  fsm.sv:11.9-11.12
+        state machine with 3 states: 2'b11 is tested but never assigned
+    2. fsm.b_q [1:0]  [unhandled]  fsm.sv:27.17-27.20
+        state machine with 3 states: 2'b10 is assigned but no case item handles it, and there is no
+        default
+
+Summary
+  rule           violations   waived
+  fsm                     2        0
+  total                   2        0
+==== end of checkrtl report ====

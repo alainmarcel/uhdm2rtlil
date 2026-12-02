@@ -1,0 +1,40 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  tristate: tri-state drivers that can fight, or that are not at a port
+    1. tristate.bus1  [contention]  tristate.sv:7.23-7.27
+        2 tri-state drivers whose enables are not known to be exclusive: en_a, en_b
+    2. tristate.inner  [internal]  tristate.sv:30.10-30.15
+        tri-state driver on a signal that is not a port of the module
+
+Summary
+  rule           violations   waived
+  tristate                2        0
+  total                   2        0
+  no violation of: multidriven
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  tristate: tri-state drivers that can fight, or that are not at a port
+    1. tristate.bus1  [contention]  tristate.sv:7.23-7.27
+        2 tri-state drivers whose enables are not known to be exclusive: en_a, en_b
+    2. tristate.inner  [internal]  tristate.sv:30.10-30.15
+        tri-state driver on a signal that is not a port of the module
+
+Summary
+  rule           violations   waived
+  tristate                2        0
+  total                   2        0
+  no violation of: multidriven
+==== end of checkrtl report ====

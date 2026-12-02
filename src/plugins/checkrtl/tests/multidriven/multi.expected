@@ -1,0 +1,70 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 7
+
+  multidriven: a signal with more than one driver
+    1. multi.a  [multidriven]  multi.sv:19.10-19.11
+        signal has 2 drivers (1 bit): module input port d [0]; module input port d [1]
+    2. multi.b  [multidriven]  multi.sv:24.9-24.10
+        signal has 2 drivers (1 bit): process assignment target in combinational process
+        $proc$multi.sv:25$N; process assignment target in combinational process
+        $proc$multi.sv:26$N
+    3. multi.c  [multidriven]  multi.sv:29.9-29.10
+        signal has 2 drivers (1 bit): process assignment target in clocked process
+        $proc$multi.sv:30$N; process assignment target in combinational process
+        $proc$multi.sv:31$N
+    4. multi.d [8]  [multidriven]  multi.sv:13.24-13.25
+        input port has 2 drivers (1 bit): module input port d [8]; module input port pin_in
+    5. multi.e  [multidriven]  multi.sv:34.10-34.11
+        signal has 2 drivers (1 bit): port o[0] of cell u2 (mbuf); port o[0] of cell u1 (mbuf)
+    6. multi.k  [multidriven]  multi.sv:47.10-47.11
+        signal has 2 drivers (1 bit): module input port d [17]; constant in connect \k = 1'0
+    7. multi.v [3:2]  [multidriven]  multi.sv:42.16-42.17
+        signal has 2 drivers (2 bits): module input port d [11]; module input port d [13]
+
+Summary
+  rule           violations   waived
+  multidriven             7        0
+  total                   7        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 7
+
+  multidriven: a signal with more than one driver
+    1. multi.a  [multidriven]  multi.sv:19.10-19.11
+        signal has 2 drivers (1 bit): module input port d [0]; module input port d [1]
+    2. multi.b  [multidriven]  multi.sv:24.9-24.10
+        signal has 2 drivers (1 bit): process assignment target in combinational process
+        $multi.sv:25$proc$N; process assignment target in combinational process $multi.sv:26$proc$N
+    3. multi.c  [multidriven]  multi.sv:29.9-29.10
+        signal has 2 drivers (1 bit): process assignment target in clocked process
+        $multi.sv:30$proc$N; process assignment target in combinational process $multi.sv:31$proc$N
+    4. multi.d [8]  [multidriven]  multi.sv:13.24-13.25
+        input port has 2 drivers (1 bit): module input port d [8]; module input port pin_in
+    5. multi.e  [multidriven]  multi.sv:34.10-34.11
+        signal has 2 drivers (1 bit): port o[0] of cell u2 (mbuf); port o[0] of cell u1 (mbuf)
+    6. multi.k  [multidriven]  multi.sv:47.10-47.11
+        signal has 2 drivers (1 bit): module input port d [17]; constant in connect \k = 1'0
+    7. multi.v [3:2]  [multidriven]  multi.sv:42.16-42.17
+        signal has 2 drivers (2 bits): module input port d [11]; module input port d [13]
+
+Summary
+  rule           violations   waived
+  multidriven             7        0
+  total                   7        0
+==== end of checkrtl report ====

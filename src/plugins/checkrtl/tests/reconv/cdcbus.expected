@@ -1,0 +1,82 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 34 flip-flop bits
+  clk_a                        9 flip-flop bits (9 on the clock itself)
+  clk_b                        25 flip-flop bits (25 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   34 flip-flop bits
+
+Violations: 2
+
+  cdcbus: bits of a bus synchronized one by one and then looked at together
+    1. cdcbus.y [0]  [recombined]  cdcbus.sv:6.24-6.25
+        register combines 4 bits of a_cnt that were synchronized one by one from clock clk_a into
+        clock clk_b: unless the bus changes one bit at a time (Gray code), it can be seen with old
+        and new bits mixed
+    2. cdcbus.y [1]  [recombined]  cdcbus.sv:6.24-6.25
+        register combines 4 bits of a_gray that were synchronized one by one from clock clk_a into
+        clock clk_b: unless the bus changes one bit at a time (Gray code), it can be seen with old
+        and new bits mixed
+
+Summary
+  rule           violations   waived
+  cdcbus                  2        0
+  total                   2        0
+  no violation of: cdc, reconv
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 34 flip-flop bits
+  clk_a                        9 flip-flop bits (9 on the clock itself)
+  clk_b                        25 flip-flop bits (25 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   34 flip-flop bits
+
+Violations: 2
+
+  cdcbus: bits of a bus synchronized one by one and then looked at together
+    1. cdcbus.y [0]  [recombined]  cdcbus.sv:6.24-6.25
+        register combines 4 bits of a_cnt that were synchronized one by one from clock clk_a into
+        clock clk_b: unless the bus changes one bit at a time (Gray code), it can be seen with old
+        and new bits mixed
+    2. cdcbus.y [1]  [recombined]  cdcbus.sv:6.24-6.25
+        register combines 4 bits of a_gray that were synchronized one by one from clock clk_a into
+        clock clk_b: unless the bus changes one bit at a time (Gray code), it can be seen with old
+        and new bits mixed
+
+Summary
+  rule           violations   waived
+  cdcbus                  2        0
+  total                   2        0
+  no violation of: cdc, reconv
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 34 flip-flop bits
+  clk_a                        9 flip-flop bits (9 on the clock itself)
+  clk_b                        25 flip-flop bits (25 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   34 flip-flop bits
+
+Violations: 0, 2 waived
+
+  cdcbus: bits of a bus synchronized one by one and then looked at together
+     - cdcbus.y [0]  [recombined]  WAIVED  cdcbus.sv:6.24-6.25
+        register combines 4 bits of a_cnt that were synchronized one by one from clock clk_a into
+        clock clk_b: unless the bus changes one bit at a time (Gray code), it can be seen with old
+        and new bits mixed
+        waiver: a_gray is Gray-coded: one bit changes per clk_a cycle
+     - cdcbus.y [1]  [recombined]  WAIVED  cdcbus.sv:6.24-6.25
+        register combines 4 bits of a_gray that were synchronized one by one from clock clk_a into
+        clock clk_b: unless the bus changes one bit at a time (Gray code), it can be seen with old
+        and new bits mixed
+        waiver: a_gray is Gray-coded: one bit changes per clk_a cycle
+
+Summary
+  rule           violations   waived
+  cdcbus                  0        2
+  total                   0        2
+==== end of checkrtl report ====

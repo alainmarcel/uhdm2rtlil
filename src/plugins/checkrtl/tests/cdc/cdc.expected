@@ -1,0 +1,162 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 32 flip-flop bits
+  clk_a                        10 flip-flop bits (8 on the clock itself, 2 on a divided clock)
+      divided clock from register a_q2
+      divided clock from register div
+  clk_b                        22 flip-flop bits (22 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        3 flip-flop bits (asynchronous, active low)
+  (no reset)                   29 flip-flop bits
+
+Violations: 7
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc.b1  [single_flop]  cdc.sv:53.11-53.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+    2. cdc.b2  [logic]  cdc.sv:58.11-58.13
+        register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    3. cdc.b3  [logic]  cdc.sv:65.11-65.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    4. cdc.b6  [logic]  cdc.sv:80.11-80.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    5. cdc.b_bus [3:0]  [single_flop]  cdc.sv:72.17-72.22
+        register in clock clk_b captures a_bus, from clock clk_a, with no synchronizer: its output
+        is used by logic
+    6. consumer.r  [single_flop]  cdc.sv:22.11-22.12
+        register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_consumer)
+    7. handshake_cell.m  [single_flop]  cdc.sv:15.11-15.12
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_hs)
+
+Summary
+  rule           violations   waived
+  cdc                     7        0
+  total                   7        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 32 flip-flop bits
+  clk_a                        10 flip-flop bits (8 on the clock itself, 2 on a divided clock)
+      divided clock from register a_q2
+      divided clock from register div
+  clk_b                        22 flip-flop bits (22 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        3 flip-flop bits (asynchronous, active low)
+  (no reset)                   29 flip-flop bits
+
+Violations: 6
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc.b1  [single_flop]  cdc.sv:53.11-53.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+    2. cdc.b2  [logic]  cdc.sv:58.11-58.13
+        register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    3. cdc.b3  [logic]  cdc.sv:65.11-65.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    4. cdc.b6  [logic]  cdc.sv:80.11-80.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    5. cdc.b_bus [3:0]  [single_flop]  cdc.sv:72.17-72.22
+        register in clock clk_b captures a_bus, from clock clk_a, with no synchronizer: its output
+        is used by logic
+    6. consumer.r  [single_flop]  cdc.sv:22.11-22.12
+        register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_consumer)
+
+Summary
+  rule           violations   waived
+  cdc                     6        0
+  total                   6        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 32 flip-flop bits
+  clk_a                        10 flip-flop bits (8 on the clock itself, 2 on a divided clock)
+      divided clock from register a_q2
+      divided clock from register div
+  clk_b                        22 flip-flop bits (22 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        3 flip-flop bits (asynchronous, active low)
+  (no reset)                   29 flip-flop bits
+
+Violations: 7
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc.b1  [single_flop]  cdc.sv:53.11-53.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+    2. cdc.b2  [logic]  cdc.sv:58.11-58.13
+        register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    3. cdc.b3  [logic]  cdc.sv:65.11-65.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it is used as
+        a condition
+    4. cdc.b6  [logic]  cdc.sv:80.11-80.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    5. cdc.b_bus [3:0]  [single_flop]  cdc.sv:72.17-72.22
+        register in clock clk_b captures a_bus, from clock clk_a, with no synchronizer: its output
+        is used by logic
+    6. consumer.r  [single_flop]  cdc.sv:22.11-22.12
+        register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_consumer)
+    7. handshake_cell.m  [single_flop]  cdc.sv:15.11-15.12
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_hs)
+
+Summary
+  rule           violations   waived
+  cdc                     7        0
+  total                   7        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 32 flip-flop bits
+  clk_a                        10 flip-flop bits (8 on the clock itself, 2 on a divided clock)
+      divided clock from register a_q2
+      divided clock from register div
+  clk_b                        22 flip-flop bits (22 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        3 flip-flop bits (asynchronous, active low)
+  (no reset)                   29 flip-flop bits
+
+Violations: 6
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc.b1  [single_flop]  cdc.sv:53.11-53.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+    2. cdc.b2  [logic]  cdc.sv:58.11-58.13
+        register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    3. cdc.b3  [logic]  cdc.sv:65.11-65.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it is used as
+        a condition
+    4. cdc.b6  [logic]  cdc.sv:80.11-80.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+    5. cdc.b_bus [3:0]  [single_flop]  cdc.sv:72.17-72.22
+        register in clock clk_b captures a_bus, from clock clk_a, with no synchronizer: its output
+        is used by logic
+    6. consumer.r  [single_flop]  cdc.sv:22.11-22.12
+        register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_consumer)
+
+Summary
+  rule           violations   waived
+  cdc                     6        0
+  total                   6        0
+==== end of checkrtl report ====

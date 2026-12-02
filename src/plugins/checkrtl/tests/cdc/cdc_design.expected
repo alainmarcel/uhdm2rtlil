@@ -1,0 +1,56 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 25 flip-flop bits
+  clk_a                        13 flip-flop bits (11 on the clock itself, 1 on a gated clock, 1 on a divided clock)
+      divided clock from register u_div.t
+  clk_b                        12 flip-flop bits (12 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   25 flip-flop bits
+
+Violations: 3
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. rx.s1  [logic]  cdc_design.sv:56.11-56.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first (in instance u_rx3)
+    2. rx.s1  [logic]  cdc_design.sv:56.11-56.13
+        register in clock clk_b captures u_tx4.r, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first (in instance u_rx4)
+    3. two_clk.r2  [single_flop]  cdc_design.sv:7.15-7.17
+        register in clock clk_b captures r1, from clock clk_a, with no synchronizer: its output is
+        used by logic (in 2 instances, the first is u_diff2)
+
+Summary
+  rule           violations   waived
+  cdc                     3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 25 flip-flop bits
+  clk_a                        13 flip-flop bits (11 on the clock itself, 1 on a gated clock, 1 on a divided clock)
+      divided clock from register u_div.t
+  clk_b                        12 flip-flop bits (12 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   25 flip-flop bits
+
+Violations: 3
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. rx.s1  [logic]  cdc_design.sv:56.11-56.13
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first (in instance u_rx3)
+    2. rx.s1  [logic]  cdc_design.sv:56.11-56.13
+        register in clock clk_b captures u_tx4.r, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first (in instance u_rx4)
+    3. two_clk.r2  [single_flop]  cdc_design.sv:7.15-7.17
+        register in clock clk_b captures r1, from clock clk_a, with no synchronizer: its output is
+        used by logic (in 2 instances, the first is u_diff2)
+
+Summary
+  rule           violations   waived
+  cdc                     3        0
+  total                   3        0
+==== end of checkrtl report ====

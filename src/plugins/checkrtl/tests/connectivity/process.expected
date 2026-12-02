@@ -1,0 +1,34 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 16 flip-flop bits
+  clk                          16 flip-flop bits (16 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          8 flip-flop bits (synchronous, active high)
+  (no reset)                   8 flip-flop bits
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. process.mask [7:0]  [undriven]  process.sv:11.17-11.21
+        wire has no driver (8 bits); used by: port B[0] of cell $process.sv:18$and$N ($and)
+    2. process.mode  [undriven]  process.sv:12.17-12.21
+        wire has no driver (1 bit); used by: process switch signal in combinational process
+        $process.sv:15$proc$N
+    3. process.nib [3:2]  [undriven]  process.sv:13.17-13.20
+        wire has no driver (2 bits); used by: process assignment value in combinational process
+        $process.sv:15$proc$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. process.shadow [7:0]  [unused]  process.sv:10.17-10.23
+        wire is driven but never used (8 bits); driven by: process assignment target in clocked
+        process $process.sv:26$proc$N
+
+Summary
+  rule           violations   waived
+  undriven                3        0
+  unused                  1        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

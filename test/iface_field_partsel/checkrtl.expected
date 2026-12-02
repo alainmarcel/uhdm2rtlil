@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. lsu.dec [4:0]  [unused]  dut.sv:10.44-10.47
+        input port is never used (5 bits)
+    2. lsu.dec [12:7]  [unused]  dut.sv:10.44-10.47
+        input port is never used (6 bits)
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

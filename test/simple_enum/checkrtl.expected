@@ -1,0 +1,37 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 34 flip-flop bits
+  clk                          34 flip-flop bits (34 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          34 flip-flop bits (synchronous, active high)
+
+Violations: 4
+
+  fsm: a state that cannot be reached, or that no case item handles
+    1. enum_simple.state [1:0]  [unreachable]  dut.sv:8.11-8.16
+        state machine with 3 states: 2'b11 is tested but never assigned
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. enum_simple.enum_const [1:0]  [initonly]  dut.sv:10.11-10.21
+        wire has an initial value but no driver (2 bits); used by: port A[0] of cell
+        $eq$dut.sv:45$N ($eq)
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. enum_simple.test_enum [31:2]  [constant]  dut.sv:4.24-4.33
+        the register only ever gets one constant
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. enum_simple.state1 [1:0]  [unconnected]  dut.sv:9.11-9.17
+        wire is neither driven nor used (2 bits)
+
+Summary
+  rule           violations   waived
+  fsm                     1        0
+  initonly                1        0
+  stuck                   1        0
+  unused                  1        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, latch, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, xsource
+==== end of checkrtl report ====

@@ -1,0 +1,53 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 86 flip-flop bits
+  clk_i                        86 flip-flop bits (86 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_ni                       86 flip-flop bits (asynchronous, active low)
+
+Violations: 10
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).ctrl_fsm_cs [0]  [path]  ibex_controller.sv:117.14-117.25
+        the longest combinational path into this register is 61 levels deep (limit 40); it comes
+        from controller_i.csr_pipe_flush_i, which is already 48 levels deep and goes through
+        id_in_ready_o, ctrl_fsm_ns [0] (in instance controller_i)
+    2. ibex_id_stage.branch_jump_set_done_q  [path]  ibex_id_stage.sv:213.16-213.38
+        the longest combinational path into this register is 62 levels deep (limit 40); it comes
+        from instr_rdata_i [0] and goes through instr_valid_clear_o, branch_jump_set_done_d
+    3. ibex_id_stage.csr_op_en_o  [path]  ibex_id_stage.sv:100.37-100.48
+        the longest combinational path to this output is 45 levels deep (limit 40); it comes from
+        instr_rdata_i [0] and goes through stall_id, en_wb_o
+    4. ibex_id_stage.en_wb_o  [path]  ibex_id_stage.sv:178.37-178.44
+        the longest combinational path to this output is 44 levels deep (limit 40); it comes from
+        instr_rdata_i [0] and goes through stall_mem, stall_id
+    5. ibex_id_stage.id_in_ready_o  [path]  ibex_id_stage.sv:47.37-47.50
+        the longest combinational path to this output is 65 levels deep (limit 40); it comes from
+        instr_rdata_i [0] and goes through csr_op_en_o, csr_pipe_flush
+    6. ibex_id_stage.instr_id_done_o  [path]  ibex_id_stage.sv:193.37-193.52
+        the longest combinational path to this output is 44 levels deep (limit 40); it comes from
+        instr_rdata_i [0] and goes through stall_mem, stall_id
+    7. ibex_id_stage.instr_valid_clear_o  [path]  ibex_id_stage.sv:46.37-46.56
+        the longest combinational path to this output is 60 levels deep (limit 40); it comes from
+        instr_rdata_i [0] and goes through csr_op_en_o, csr_pipe_flush
+    8. ibex_id_stage.pc_set_o  [path]  ibex_id_stage.sv:55.37-55.45
+        the longest combinational path to this output is 44 levels deep (limit 40); it comes from
+        id_fsm_q and goes through jump_set_raw, jump_set
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).branch_not_set_i  [unused]  ibex_controller.sv:72.33-72.49
+        input port is never used (1 bit)
+    2. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).id_exception_o  [unused]  ibex_controller.sv:67.33-67.47
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_controller.sv:221$N
+        ($and)
+
+Summary
+  rule           violations   waived
+  depth                   8        0
+  unused                  2        0
+  total                  10        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

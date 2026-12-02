@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 112 flip-flop bits
+  clk                          112 flip-flop bits (112 on the clock itself)
+
+Resets: 1 asynchronous, 1 synchronous
+  rst_n                        112 flip-flop bits (asynchronous, active low)
+  clr                          112 flip-flop bits (synchronous, active high; 112 of them also have an asynchronous reset)
+
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. ff_array_reset_default_elem_writes.buf_q [111:0]  [unused]  dut.sv:4.16-4.21
+        wire is driven but never used (112 bits) [same net as \qf [0], \buf_q[0] [0]]; driven by:
+        process assignment target in clocked process $proc$dut.sv:5$N
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

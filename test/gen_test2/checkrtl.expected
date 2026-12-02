@@ -1,0 +1,31 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 50 flip-flop bits
+  clk                          50 flip-flop bits (50 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   50 flip-flop bits
+
+Violations: 3
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. gen_test2.y [7]  [path]  dut.sv:1.29-1.30
+        the longest combinational path into this register is 41 levels deep (limit 40); it comes
+        from b [0]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. gen_test2.carry [0]  [unused]  dut.sv:8.11-8.16
+        wire is driven but never used (1 bit); driven by: process assignment target in clocked
+        process $proc$dut.sv:10$N
+    2. gen_test2.i [31:0]  [unused]  dut.sv:7.9-7.10
+        wire is driven but never used (32 bits); driven by: process assignment target in clocked
+        process $proc$dut.sv:10$N
+
+Summary
+  rule           violations   waived
+  depth                   1        0
+  unused                  2        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

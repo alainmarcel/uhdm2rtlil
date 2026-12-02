@@ -1,0 +1,108 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 24 flip-flop bits
+  clk                          24 flip-flop bits (24 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   24 flip-flop bits
+
+Violations: 1
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. depth.y_long [0]  [path]  depth.sv:22.24-22.30
+        the longest combinational path into this register is 11 levels deep (limit 10); it comes
+        from l [0], which is already 2 levels deep and goes through s1 [0], s2 [0]
+
+Summary
+  rule           violations   waived
+  depth                   1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 24 flip-flop bits
+  clk                          24 flip-flop bits (24 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   24 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: depth
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 24 flip-flop bits
+  clk                          24 flip-flop bits (24 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   24 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: depth
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 24 flip-flop bits
+  clk                          24 flip-flop bits (24 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   24 flip-flop bits
+
+Violations: 1
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. depth.y_long [0]  [path]  depth.sv:22.24-22.30
+        the longest combinational path into this register is 11 levels deep (limit 10); it comes
+        from l [0], which is already 2 levels deep and goes through s2 [0], s3 [0]
+
+Summary
+  rule           violations   waived
+  depth                   1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 24 flip-flop bits
+  clk                          24 flip-flop bits (24 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   24 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: depth
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 24 flip-flop bits
+  clk                          24 flip-flop bits (24 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   24 flip-flop bits
+
+Violations: 2
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. depth.y_long [0]  [path]  depth.sv:22.24-22.30
+        the longest combinational path into this register is 11 levels deep (limit 0); it comes from
+        l [0], which is already 2 levels deep and goes through s2 [0], s3 [0]
+    2. depth.y_short [0]  [path]  depth.sv:23.24-23.31
+        the longest combinational path into this register is 1 level deep (limit 0); it comes from d
+        [0]
+
+Summary
+  rule           violations   waived
+  depth                   2        0
+  total                   2        0
+==== end of checkrtl report ====

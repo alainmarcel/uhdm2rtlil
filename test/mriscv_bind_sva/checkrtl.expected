@@ -1,0 +1,382 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 3196 flip-flop bits
+  clk                          3196 flip-flop bits (3196 on the clock itself; 2 memory write ports)
+
+Resets: 0 asynchronous, 11 synchronous
+  rstn                         2634 flip-flop bits (synchronous, active low)
+  {rstn, mriscvcore_inst0.FSM_inst.enable_exec} 5 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst0.IRQ_inst.timer_counter.enable_int} 33 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst0.MULT_inst.cont1 [4], mriscvcore_inst0.MULT_inst.cont1 [3], mriscvcore_inst0.MULT_inst.cont1 [2], mriscvcore_inst0.MULT_inst.cont1 [1], mriscvcore_inst0.MULT_inst.cont1 [0]} 5 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst0.MULT_inst.cont2 [4], mriscvcore_inst0.MULT_inst.cont2 [3], mriscvcore_inst0.MULT_inst.cont2 [2], mriscvcore_inst0.MULT_inst.cont2 [1], mriscvcore_inst0.MULT_inst.cont2 [0]} 5 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst0.MULT_inst.cont3 [4], mriscvcore_inst0.MULT_inst.cont3 [3], mriscvcore_inst0.MULT_inst.cont3 [2], mriscvcore_inst0.MULT_inst.cont3 [1], mriscvcore_inst0.MULT_inst.cont3 [0]} 5 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst1.FSM_inst.enable_exec} 5 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst1.IRQ_inst.timer_counter.enable_int} 33 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst1.MULT_inst.cont1 [4], mriscvcore_inst1.MULT_inst.cont1 [3], mriscvcore_inst1.MULT_inst.cont1 [2], mriscvcore_inst1.MULT_inst.cont1 [1], mriscvcore_inst1.MULT_inst.cont1 [0]} 5 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst1.MULT_inst.cont2 [4], mriscvcore_inst1.MULT_inst.cont2 [3], mriscvcore_inst1.MULT_inst.cont2 [2], mriscvcore_inst1.MULT_inst.cont2 [1], mriscvcore_inst1.MULT_inst.cont2 [0]} 5 flip-flop bits (synchronous, active high)
+  {rstn, mriscvcore_inst1.MULT_inst.cont3 [4], mriscvcore_inst1.MULT_inst.cont3 [3], mriscvcore_inst1.MULT_inst.cont3 [2], mriscvcore_inst1.MULT_inst.cont3 [1], mriscvcore_inst1.MULT_inst.cont3 [0]} 5 flip-flop bits (synchronous, active high)
+  (no reset)                   456 flip-flop bits
+
+Violations: 128
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. FSM_Booth#(COUNT_BIT=5,BITS_BOOTH=16).nextState [1:0]  [inferred]  MULT.v:13.17-13.26
+        latch inferred (2 bits): process $proc$MULT.v:17$N does not assign it on every path
+    2. FSM_Booth#(COUNT_BIT=5,BITS_BOOTH=17).nextState [1:0]  [inferred]  MULT.v:13.17-13.26
+        latch inferred (2 bits): process $proc$MULT.v:17$N does not assign it on every path
+
+  multidriven: a signal with more than one driver
+    1. mriscvcore.rd [31:0]  [multidriven]  mriscvcore.v:43.13-43.15
+        signal has 5 drivers (32 bits): port rd[0] of cell UTILITY_inst (UTILITY); port rd[0] of
+        cell MULT_inst (MULT); port rd[0] of cell IRQ_inst (IRQ) (and 2 more)
+    2. mriscvcore_top_s2qed.trap  [multidriven]  mriscvcore_top_s2qed.v:48.13-48.17
+        signal has 2 drivers (1 bit): port trap[0] of cell mriscvcore_inst1 (mriscvcore); port
+        trap[0] of cell mriscvcore_inst0 (mriscvcore)
+
+  portwidth: a signal connected to a wider port
+    1. mriscvcore_top_s2qed.irq0  [input]  mriscvcore_top_s2qed.v:67.13-67.17
+        1 bit wide, connected to the 32-bit input port mriscvcore_inst0.inirr: extended by 31 bits
+    2. mriscvcore_top_s2qed.irq1  [input]  mriscvcore_top_s2qed.v:92.13-92.17
+        1 bit wide, connected to the 32-bit input port mriscvcore_inst1.inirr: extended by 31 bits
+    3. mriscvcore_top_s2qed.mem_axi_araddr0  [output]  mriscvcore_top_s2qed.v:61.13-61.28
+        1 bit wide, connected to the 32-bit output port mriscvcore_inst0.ARdata: the upper 31 bits
+        of the port are lost
+    4. mriscvcore_top_s2qed.mem_axi_araddr1  [output]  mriscvcore_top_s2qed.v:86.13-86.28
+        1 bit wide, connected to the 32-bit output port mriscvcore_inst1.ARdata: the upper 31 bits
+        of the port are lost
+    5. mriscvcore_top_s2qed.mem_axi_arprot0  [output]  mriscvcore_top_s2qed.v:62.13-62.28
+        1 bit wide, connected to the 3-bit output port mriscvcore_inst0.ARprot: the upper 2 bits of
+        the port are lost
+    6. mriscvcore_top_s2qed.mem_axi_arprot1  [output]  mriscvcore_top_s2qed.v:87.13-87.28
+        1 bit wide, connected to the 3-bit output port mriscvcore_inst1.ARprot: the upper 2 bits of
+        the port are lost
+    7. mriscvcore_top_s2qed.mem_axi_awaddr0  [output]  mriscvcore_top_s2qed.v:51.13-51.28
+        1 bit wide, connected to the 32-bit output port mriscvcore_inst0.AWdata: the upper 31 bits
+        of the port are lost
+    8. mriscvcore_top_s2qed.mem_axi_awaddr1  [output]  mriscvcore_top_s2qed.v:76.13-76.28
+        1 bit wide, connected to the 32-bit output port mriscvcore_inst1.AWdata: the upper 31 bits
+        of the port are lost
+    9. mriscvcore_top_s2qed.mem_axi_awprot0  [output]  mriscvcore_top_s2qed.v:52.13-52.28
+        1 bit wide, connected to the 3-bit output port mriscvcore_inst0.AWprot: the upper 2 bits of
+        the port are lost
+   10. mriscvcore_top_s2qed.mem_axi_awprot1  [output]  mriscvcore_top_s2qed.v:77.13-77.28
+        1 bit wide, connected to the 3-bit output port mriscvcore_inst1.AWprot: the upper 2 bits of
+        the port are lost
+   11. mriscvcore_top_s2qed.mem_axi_rdata0  [input]  mriscvcore_top_s2qed.v:65.13-65.27
+        1 bit wide, connected to the 32-bit input port mriscvcore_inst0.Rdata: extended by 31 bits
+   12. mriscvcore_top_s2qed.mem_axi_rdata1  [input]  mriscvcore_top_s2qed.v:90.13-90.27
+        1 bit wide, connected to the 32-bit input port mriscvcore_inst1.Rdata: extended by 31 bits
+   13. mriscvcore_top_s2qed.mem_axi_wdata0  [output]  mriscvcore_top_s2qed.v:55.13-55.27
+        1 bit wide, connected to the 32-bit output port mriscvcore_inst0.Wdata: the upper 31 bits of
+        the port are lost
+   14. mriscvcore_top_s2qed.mem_axi_wdata1  [output]  mriscvcore_top_s2qed.v:80.13-80.27
+        1 bit wide, connected to the 32-bit output port mriscvcore_inst1.Wdata: the upper 31 bits of
+        the port are lost
+   15. mriscvcore_top_s2qed.mem_axi_wstrb0  [output]  mriscvcore_top_s2qed.v:56.13-56.27
+        1 bit wide, connected to the 4-bit output port mriscvcore_inst0.Wstrb: the upper 3 bits of
+        the port are lost
+   16. mriscvcore_top_s2qed.mem_axi_wstrb1  [output]  mriscvcore_top_s2qed.v:81.13-81.27
+        1 bit wide, connected to the 4-bit output port mriscvcore_inst1.Wstrb: the upper 3 bits of
+        the port are lost
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. ALU#(REG_ALU=1,REG_OUT=1).SLTU_Alu [31:1]  [constant]  ALU.v:34.16-34.24
+        the register only ever gets one constant
+    2. ALU#(REG_ALU=1,REG_OUT=1).SLT_Alu [31:1]  [constant]  ALU.v:33.16-33.23
+        the register only ever gets one constant
+    3. FSM#(S0_fetch=0,S1_decode=1,S2_exec=2,S3_memory=3,+3 more).state [3]  [constant]  FSM.v:54.22-54.27
+        the register only ever gets the constant 1'b0
+
+  undriven: a signal that is read but has no driver
+    1. mriscvcore_top_s2qed.mem_axi_arready0  [undriven]  mriscvcore_top_s2qed.v:60.13-60.29
+        wire has no driver (1 bit); used by: port ARready[0] of cell mriscvcore_inst0 (mriscvcore)
+    2. mriscvcore_top_s2qed.mem_axi_arready1  [undriven]  mriscvcore_top_s2qed.v:85.13-85.29
+        wire has no driver (1 bit); used by: port ARready[0] of cell mriscvcore_inst1 (mriscvcore)
+    3. mriscvcore_top_s2qed.mem_axi_awready0  [undriven]  mriscvcore_top_s2qed.v:50.13-50.29
+        wire has no driver (1 bit); used by: port AWready[0] of cell mriscvcore_inst0 (mriscvcore)
+    4. mriscvcore_top_s2qed.mem_axi_awready1  [undriven]  mriscvcore_top_s2qed.v:75.13-75.29
+        wire has no driver (1 bit); used by: port AWready[0] of cell mriscvcore_inst1 (mriscvcore)
+    5. mriscvcore_top_s2qed.mem_axi_bvalid0  [undriven]  mriscvcore_top_s2qed.v:57.13-57.28
+        wire has no driver (1 bit); used by: port Bvalid[0] of cell mriscvcore_inst0 (mriscvcore)
+    6. mriscvcore_top_s2qed.mem_axi_bvalid1  [undriven]  mriscvcore_top_s2qed.v:82.13-82.28
+        wire has no driver (1 bit); used by: port Bvalid[0] of cell mriscvcore_inst1 (mriscvcore)
+    7. mriscvcore_top_s2qed.mem_axi_rdata0  [undriven]  mriscvcore_top_s2qed.v:65.13-65.27
+        wire has no driver (1 bit); used by: port Rdata[0] of cell mriscvcore_inst0 (mriscvcore)
+    8. mriscvcore_top_s2qed.mem_axi_rdata1  [undriven]  mriscvcore_top_s2qed.v:90.13-90.27
+        wire has no driver (1 bit); used by: port Rdata[0] of cell mriscvcore_inst1 (mriscvcore)
+    9. mriscvcore_top_s2qed.mem_axi_rvalid0  [undriven]  mriscvcore_top_s2qed.v:63.13-63.28
+        wire has no driver (1 bit); used by: port Rvalid[0] of cell mriscvcore_inst0 (mriscvcore)
+   10. mriscvcore_top_s2qed.mem_axi_rvalid1  [undriven]  mriscvcore_top_s2qed.v:88.13-88.28
+        wire has no driver (1 bit); used by: port Rvalid[0] of cell mriscvcore_inst1 (mriscvcore)
+   11. mriscvcore_top_s2qed.mem_axi_wready0  [undriven]  mriscvcore_top_s2qed.v:54.13-54.28
+        wire has no driver (1 bit); used by: port Wready[0] of cell mriscvcore_inst0 (mriscvcore)
+   12. mriscvcore_top_s2qed.mem_axi_wready1  [undriven]  mriscvcore_top_s2qed.v:79.13-79.28
+        wire has no driver (1 bit); used by: port Wready[0] of cell mriscvcore_inst1 (mriscvcore)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. ALU_beq#(REG_ALU=1,REG_OUT=1).clk  [unused]  ALU.v:550.11-550.14
+        input port is never used (1 bit)
+    2. ALU_beq#(REG_ALU=1,REG_OUT=1).reset  [unused]  ALU.v:551.11-551.16
+        input port is never used (1 bit)
+    3. ALU_blt#(REG_ALU=1,REG_OUT=1).clk  [unused]  ALU.v:568.11-568.14
+        input port is never used (1 bit)
+    4. ALU_blt#(REG_ALU=1,REG_OUT=1).reset  [unused]  ALU.v:569.11-569.16
+        input port is never used (1 bit)
+    5. ALU_bltu#(REG_ALU=1,REG_OUT=1).clk  [unused]  ALU.v:586.11-586.14
+        input port is never used (1 bit)
+    6. ALU_bltu#(REG_ALU=1,REG_OUT=1).reset  [unused]  ALU.v:587.11-587.16
+        input port is never used (1 bit)
+    7. ALU_sXXx#(REG_ALU=1,REG_OUT=1).oper2 [31:5]  [unused]  ALU.v:607.18-607.23
+        input port is never used (27 bits)
+    8. Alg_Booth#(SWORD=17).address2 [34:0]  [unconnected]  MULT.v:59.19-59.27
+        wire is neither driven nor used (35 bits)
+    9. Alg_Booth#(SWORD=17).subres2 [34:0]  [unconnected]  MULT.v:59.28-59.35
+        wire is neither driven nor used (35 bits)
+   10. Alg_Booth#(SWORD=18).address2 [36:0]  [unconnected]  MULT.v:59.19-59.27
+        wire is neither driven nor used (37 bits)
+   11. Alg_Booth#(SWORD=18).subres2 [36:0]  [unconnected]  MULT.v:59.28-59.35
+        wire is neither driven nor used (37 bits)
+   12. FSM#(S0_fetch=0,S1_decode=1,S2_exec=2,S3_memory=3,+3 more).busy_mem  [unused]  FSM.v:12.11-12.19
+        input port is never used (1 bit)
+   13. FSM#(S0_fetch=0,S1_decode=1,S2_exec=2,S3_memory=3,+3 more).codif [11:10]  [unused]  FSM.v:9.18-9.23
+        input port is never used (2 bits)
+   14. FSM#(S0_fetch=0,S1_decode=1,S2_exec=2,S3_memory=3,+3 more).is_exec  [unused]  FSM.v:16.11-16.18
+        input port is never used (1 bit)
+   15. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).clk  [unused]  jg_bind_wrapper.sv:10.9-10.12
+        input port is never used (1 bit)
+   16. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_codif [4:0]  [unused]  jg_bind_wrapper.sv:28.15-28.25
+        input port is never used (5 bits)
+   17. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_imm [4:0]  [unused]  jg_bind_wrapper.sv:26.15-26.23
+        input port is never used (5 bits)
+   18. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_inst [31:0]  [unused]  jg_bind_wrapper.sv:12.16-12.25
+        input port is never used (32 bits) [same net as \cpu0_opcode [0]]
+   19. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_opcode [6:0]  [unused]  jg_bind_wrapper.sv:90.16-90.27
+        wire is never used (7 bits) [same net as \cpu0_inst [0]]
+   20. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_rdi [4:0]  [unused]  jg_bind_wrapper.sv:24.15-24.23
+        input port is never used (5 bits)
+   21. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_reg [1023:0]  [unused]  jg_bind_wrapper.sv:14.16-14.24
+        input port is never used (1024 bits) [same net as \cpu0_reg[0] [0]]
+   22. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_rs1i [4:0]  [unused]  jg_bind_wrapper.sv:20.15-20.24
+        input port is never used (5 bits)
+   23. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_rs2i [4:0]  [unused]  jg_bind_wrapper.sv:22.15-22.24
+        input port is never used (5 bits)
+   24. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu0_state [3:0]  [unused]  jg_bind_wrapper.sv:16.15-16.25
+        input port is never used (4 bits)
+   25. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_codif [4:0]  [unused]  jg_bind_wrapper.sv:29.15-29.25
+        input port is never used (5 bits)
+   26. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_imm [4:0]  [unused]  jg_bind_wrapper.sv:27.15-27.23
+        input port is never used (5 bits)
+   27. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_inst [31:0]  [unused]  jg_bind_wrapper.sv:13.16-13.25
+        input port is never used (32 bits) [same net as \cpu1_opcode [0]]
+   28. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_opcode [6:0]  [unused]  jg_bind_wrapper.sv:91.16-91.27
+        wire is never used (7 bits) [same net as \cpu1_inst [0]]
+   29. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_rdi [4:0]  [unused]  jg_bind_wrapper.sv:25.15-25.23
+        input port is never used (5 bits)
+   30. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_reg [1023:0]  [unused]  jg_bind_wrapper.sv:15.16-15.24
+        input port is never used (1024 bits) [same net as \cpu1_reg[0] [0]]
+   31. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_rs1i [4:0]  [unused]  jg_bind_wrapper.sv:21.15-21.24
+        input port is never used (5 bits)
+   32. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_rs2i [4:0]  [unused]  jg_bind_wrapper.sv:23.15-23.24
+        input port is never used (5 bits)
+   33. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).cpu1_state [3:0]  [unused]  jg_bind_wrapper.sv:17.15-17.25
+        input port is never used (4 bits)
+   34. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).is_illisn0  [unused]  jg_bind_wrapper.sv:18.9-18.19
+        input port is never used (1 bit)
+   35. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).is_illisn1  [unused]  jg_bind_wrapper.sv:19.9-19.19
+        input port is never used (1 bit)
+   36. s2qed#(S0_fetch=0,S1_decode=1,S2_exec=2,S4_trap=4).rstn  [unused]  jg_bind_wrapper.sv:11.9-11.13
+        input port is never used (1 bit)
+   37. IRQ.addrm [31:0]  [unused]  IRQ.v:118.23-118.28
+        output port is not read by any instance of the module (32 bits) [same net as \addrm_q [0]];
+        driven by: process assignment target in clocked process $proc$IRQ.v:255$N
+   38. IRQ.any_regirr  [unused]  IRQ.v:123.20-123.30
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Mux$N [0]]; driven
+        by: port Y[0] of cell $mux$IRQ.v:181$N ($mux)
+   39. IRQ.flag  [unused]  IRQ.v:119.12-119.16
+        output port is not read by any instance of the module (1 bit) [same net as \flag_q]; driven
+        by: process assignment target in clocked process $proc$IRQ.v:208$N
+   40. IRQ.imm_chg  [unconnected]  IRQ.v:123.56-123.63
+        wire is neither driven nor used (1 bit)
+   41. IRQ.immt [31:0]  [unconnected]  IRQ.v:125.60-125.64
+        wire is neither driven nor used (32 bits)
+   42. IRQ.m6 [31:0]  [unconnected]  IRQ.v:125.52-125.54
+        wire is neither driven nor used (32 bits)
+   43. IRQ.rs1_chg  [unconnected]  IRQ.v:123.31-123.38
+        wire is neither driven nor used (1 bit)
+   44. IRQ.rs1t [31:0]  [unconnected]  IRQ.v:125.55-125.59
+        wire is neither driven nor used (32 bits)
+   45. IRQ.ss2 [31:0]  [unconnected]  IRQ.v:124.17-124.20
+        wire is neither driven nor used (32 bits)
+   46. MULT.Op [11:0]  [unconnected]  MULT.v:128.13-128.15
+        wire is neither driven nor used (12 bits)
+   47. MULT.signo  [unconnected]  MULT.v:127.10-127.15
+        wire is neither driven nor used (1 bit)
+   48. mriscvcore.ARdata [31:0]  [unused]  mriscvcore.v:22.19-22.25
+        output port is not read by any instance of the module (32 bits); driven by: port ARdata[0]
+        of cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   49. mriscvcore.ARprot [2:0]  [unused]  mriscvcore.v:28.18-28.24
+        output port is not read by any instance of the module (3 bits); driven by: port arprot[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   50. mriscvcore.ARvalid  [unused]  mriscvcore.v:24.12-24.19
+        output port is not read by any instance of the module (1 bit); driven by: port ARvalid[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   51. mriscvcore.AWdata [31:0]  [unused]  mriscvcore.v:21.19-21.25
+        output port is not read by any instance of the module (32 bits); driven by: port AWdata[0]
+        of cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   52. mriscvcore.AWprot [2:0]  [unused]  mriscvcore.v:28.25-28.31
+        output port is not read by any instance of the module (3 bits); driven by: port awprot[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   53. mriscvcore.AWvalid  [unused]  mriscvcore.v:26.12-26.19
+        output port is not read by any instance of the module (1 bit); driven by: port AWvalid[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   54. mriscvcore.Bready  [unused]  mriscvcore.v:29.12-29.18
+        output port is not read by any instance of the module (1 bit); driven by: port Bready[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   55. mriscvcore.RReady  [unused]  mriscvcore.v:25.12-25.18
+        output port is not read by any instance of the module (1 bit); driven by: port RReady[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   56. mriscvcore.Wdata [31:0]  [unused]  mriscvcore.v:23.19-23.24
+        output port is not read by any instance of the module (32 bits); driven by: port Wdata[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   57. mriscvcore.Wstrb [3:0]  [unused]  mriscvcore.v:30.18-30.23
+        output port is not read by any instance of the module (4 bits); driven by: port Wstrb[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   58. mriscvcore.Wvalid  [unused]  mriscvcore.v:27.12-27.18
+        output port is not read by any instance of the module (1 bit); driven by: port Wvalid[0] of
+        cell MEMORY_INTERFACE_inst
+        ($paramod\MEMORY_INTERFACE\reposo=s32'00000000000000000000000000000000\inicioR=s32'00000000000000000000000000000001\SR1=s32'00000000000000000000000000000010\SR2=s32'00000000000000000000000000000011\inicioW=s32'00000000000000000000000000000100\SW0=s32'00000000000000000000000000000101\SW1=s32'00000000000000000000000000000110\SW2=s32'00000000000000000000000000000111\SWB=s32'00000000000000000000000000001000)
+   59. mriscvcore.addrm [31:0]  [unused]  mriscvcore.v:51.19-51.24
+        wire is driven but never used (32 bits); driven by: port addrm[0] of cell IRQ_inst (IRQ)
+   60. mriscvcore.carry  [unused]  mriscvcore.v:62.11-62.16
+        wire is driven but never used (1 bit); driven by: port carry[0] of cell ALU_inst
+        ($paramod\ALU\REG_ALU=s32'00000000000000000000000000000001\REG_OUT=s32'00000000000000000000000000000001)
+   61. mriscvcore.enableDec  [unconnected]  mriscvcore.v:58.6-58.15
+        wire is neither driven nor used (1 bit)
+   62. mriscvcore.flag  [unused]  mriscvcore.v:52.6-52.10
+        wire is driven but never used (1 bit); driven by: port flag[0] of cell IRQ_inst (IRQ)
+   63. mriscvcore.outirr [31:0]  [unused]  mriscvcore.v:35.19-35.25
+        output port is not read by any instance of the module (32 bits); driven by: port outirr[0]
+        of cell IRQ_inst (IRQ)
+   64. mriscvcore.trap  [unused]  mriscvcore.v:36.12-36.16
+        output port is not read by any instance of the module (1 bit); driven by: port trap[0] of
+        cell FSM_inst
+        ($paramod\FSM\S0_fetch=s32'00000000000000000000000000000000\S1_decode=s32'00000000000000000000000000000001\S2_exec=s32'00000000000000000000000000000010\S3_memory=s32'00000000000000000000000000000011\S4_trap=s32'00000000000000000000000000000100\SW0_fetch_wait=s32'00000000000000000000000000000101\SW3_mem_wait=s32'00000000000000000000000000000110)
+   65. mriscvcore_top_s2qed.mem_axi_araddr0  [unused]  mriscvcore_top_s2qed.v:61.13-61.28
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port ARdata[0] of
+        cell mriscvcore_inst0 (mriscvcore)
+   66. mriscvcore_top_s2qed.mem_axi_araddr1  [unused]  mriscvcore_top_s2qed.v:86.13-86.28
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port ARdata[0] of
+        cell mriscvcore_inst1 (mriscvcore)
+   67. mriscvcore_top_s2qed.mem_axi_arprot0  [unused]  mriscvcore_top_s2qed.v:62.13-62.28
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port ARprot[0] of
+        cell mriscvcore_inst0 (mriscvcore)
+   68. mriscvcore_top_s2qed.mem_axi_arprot1  [unused]  mriscvcore_top_s2qed.v:87.13-87.28
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port ARprot[0] of
+        cell mriscvcore_inst1 (mriscvcore)
+   69. mriscvcore_top_s2qed.mem_axi_arvalid0  [unused]  mriscvcore_top_s2qed.v:59.13-59.29
+        wire is driven but never used (1 bit); driven by: port ARvalid[0] of cell mriscvcore_inst0
+        (mriscvcore)
+   70. mriscvcore_top_s2qed.mem_axi_arvalid1  [unused]  mriscvcore_top_s2qed.v:84.13-84.29
+        wire is driven but never used (1 bit); driven by: port ARvalid[0] of cell mriscvcore_inst1
+        (mriscvcore)
+   71. mriscvcore_top_s2qed.mem_axi_awaddr0  [unused]  mriscvcore_top_s2qed.v:51.13-51.28
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port AWdata[0] of
+        cell mriscvcore_inst0 (mriscvcore)
+   72. mriscvcore_top_s2qed.mem_axi_awaddr1  [unused]  mriscvcore_top_s2qed.v:76.13-76.28
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port AWdata[0] of
+        cell mriscvcore_inst1 (mriscvcore)
+   73. mriscvcore_top_s2qed.mem_axi_awprot0  [unused]  mriscvcore_top_s2qed.v:52.13-52.28
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port AWprot[0] of
+        cell mriscvcore_inst0 (mriscvcore)
+   74. mriscvcore_top_s2qed.mem_axi_awprot1  [unused]  mriscvcore_top_s2qed.v:77.13-77.28
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port AWprot[0] of
+        cell mriscvcore_inst1 (mriscvcore)
+   75. mriscvcore_top_s2qed.mem_axi_awvalid0  [unused]  mriscvcore_top_s2qed.v:49.13-49.29
+        wire is driven but never used (1 bit); driven by: port AWvalid[0] of cell mriscvcore_inst0
+        (mriscvcore)
+   76. mriscvcore_top_s2qed.mem_axi_awvalid1  [unused]  mriscvcore_top_s2qed.v:74.13-74.29
+        wire is driven but never used (1 bit); driven by: port AWvalid[0] of cell mriscvcore_inst1
+        (mriscvcore)
+   77. mriscvcore_top_s2qed.mem_axi_bready0  [unused]  mriscvcore_top_s2qed.v:58.13-58.28
+        wire is driven but never used (1 bit); driven by: port Bready[0] of cell mriscvcore_inst0
+        (mriscvcore)
+   78. mriscvcore_top_s2qed.mem_axi_bready1  [unused]  mriscvcore_top_s2qed.v:83.13-83.28
+        wire is driven but never used (1 bit); driven by: port Bready[0] of cell mriscvcore_inst1
+        (mriscvcore)
+   79. mriscvcore_top_s2qed.mem_axi_rready0  [unused]  mriscvcore_top_s2qed.v:64.13-64.28
+        wire is driven but never used (1 bit); driven by: port RReady[0] of cell mriscvcore_inst0
+        (mriscvcore)
+   80. mriscvcore_top_s2qed.mem_axi_rready1  [unused]  mriscvcore_top_s2qed.v:89.13-89.28
+        wire is driven but never used (1 bit); driven by: port RReady[0] of cell mriscvcore_inst1
+        (mriscvcore)
+   81. mriscvcore_top_s2qed.mem_axi_wdata0  [unused]  mriscvcore_top_s2qed.v:55.13-55.27
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port Wdata[0] of
+        cell mriscvcore_inst0 (mriscvcore)
+   82. mriscvcore_top_s2qed.mem_axi_wdata1  [unused]  mriscvcore_top_s2qed.v:80.13-80.27
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port Wdata[0] of
+        cell mriscvcore_inst1 (mriscvcore)
+   83. mriscvcore_top_s2qed.mem_axi_wstrb0  [unused]  mriscvcore_top_s2qed.v:56.13-56.27
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port Wstrb[0] of
+        cell mriscvcore_inst0 (mriscvcore)
+   84. mriscvcore_top_s2qed.mem_axi_wstrb1  [unused]  mriscvcore_top_s2qed.v:81.13-81.27
+        wire is driven but never used (1 bit) [same net as
+        $auto$uhdm2rtlil.cpp:import_module_hierarchy$N [0]]; driven by: port Wstrb[0] of
+        cell mriscvcore_inst1 (mriscvcore)
+   85. mriscvcore_top_s2qed.mem_axi_wvalid0  [unused]  mriscvcore_top_s2qed.v:53.13-53.28
+        wire is driven but never used (1 bit); driven by: port Wvalid[0] of cell mriscvcore_inst0
+        (mriscvcore)
+   86. mriscvcore_top_s2qed.mem_axi_wvalid1  [unused]  mriscvcore_top_s2qed.v:78.13-78.28
+        wire is driven but never used (1 bit); driven by: port Wvalid[0] of cell mriscvcore_inst1
+        (mriscvcore)
+   87. mriscvcore_top_s2qed.trap  [unused]  mriscvcore_top_s2qed.v:48.13-48.17
+        wire is driven but never used (1 bit); driven by: port trap[0] of cell mriscvcore_inst1
+        (mriscvcore); port trap[0] of cell mriscvcore_inst0 (mriscvcore)
+   88. true_dpram_sclk.rst  [unused]  REG_FILE.v:21.19-21.22
+        input port is never used (1 bit)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. ALU#(REG_ALU=1,REG_OUT=1).OUT_Alu [31:0]  [assign]  ALU.v:27.16-27.23
+        a procedural assignment gives it `x` on some path
+    2. ALU#(REG_ALU=1,REG_OUT=1).oper2 [31:0]  [assign]  ALU.v:24.16-24.21
+        a procedural assignment gives it `x` on some path
+    3. MULT.srd [31:0]  [assign]  MULT.v:123.21-123.24
+        a procedural assignment gives it `x` on some path
+    4. true_dpram_sclk.memrd_ram_DATA [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    5. true_dpram_sclk.memrd_ram_DATA_1 [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  latch                   2        0
+  multidriven             2        0
+  portwidth              16        0
+  stuck                   3        0
+  undriven               12        0
+  unused                 88        0
+  xsource                 5        0
+  total                 128        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  looppath, power, rdc, reconv, rstsync, tristate
+==== end of checkrtl report ====

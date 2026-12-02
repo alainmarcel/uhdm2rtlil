@@ -120,6 +120,11 @@ public:
 		std::vector<CombNode> controls; // synchronous enable / reset of a flip-flop cell
 		CombNode clock;                 // none when the clock could not be identified
 		std::vector<CombNode> async;    // asynchronous reset / set
+		std::vector<bool> async_high;   // for each: asserted high or low
+		// A synchronous reset: the signal the clocked logic tests first, to
+		// give the register a constant.  none when there is none.
+		CombNode sync_reset = CombNode(-1);
+		bool sync_high = true;
 	};
 	struct Inst {
 		RTLIL::Cell *cell;
@@ -258,7 +263,18 @@ public:
 		size_t loop_bits = 0;           // ... of which behind a combinational loop
 		size_t memories = 0;            // memory write ports clocked in the domain
 		std::set<std::string> dividers; // the dividing registers, by design name
+		// Reset domains: flip-flop bits where the reset is asserted high / low.
+		size_t high_bits = 0, low_bits = 0;
 	};
+	// A synchronous reset, traced to its root like an asynchronous one.
+	struct SyncResetInfo {
+		std::string name;
+		size_t bits = 0, high_bits = 0, low_bits = 0;
+		size_t also_async_bits = 0; // ... of which also have an asynchronous reset
+	};
+	const std::vector<SyncResetInfo> &sync_resets() const { return sync_resets_; }
+	// Flip-flop bits with no reset at all, asynchronous or synchronous.
+	size_t no_reset_bits() const { return no_reset_bits_; }
 	size_t num_domains(bool reset = false) const { return domains_[reset].size(); }
 	const DomainInfo &domain(DomainId id, bool reset = false) const { return domains_[reset][id]; }
 	// `clk_a`, `u_pll.osc`, or `{clk_a, sel}` for a domain with several roots.
@@ -287,7 +303,8 @@ public:
 	std::vector<DesignFinding> findings_;
 	std::unordered_map<const ModuleGraph *, std::vector<uint32_t>> by_module_;
 	std::vector<uint32_t> none_;
-	size_t register_bits_ = 0, unknown_clock_bits_ = 0, no_async_reset_bits_ = 0;
+	size_t register_bits_ = 0, unknown_clock_bits_ = 0, no_async_reset_bits_ = 0, no_reset_bits_ = 0;
+	std::vector<SyncResetInfo> sync_resets_;
 };
 
 } // namespace checkrtl

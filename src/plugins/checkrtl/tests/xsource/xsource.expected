@@ -1,0 +1,65 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. xsource.a  [assign]  xsource.sv:9.11-9.12
+        a procedural assignment gives it `x` on some path
+    2. xsource.b  [constant]  xsource.sv:18.11-18.12
+        it is assigned the constant `x`
+    3. xsource.c  [cell]  xsource.sv:22.11-22.12
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  xsource                 3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. xsource.a  [assign]  xsource.sv:9.11-9.12
+        a procedural assignment gives it `x` on some path
+    2. xsource.b  [constant]  xsource.sv:18.11-18.12
+        it is assigned the constant `x`
+    3. xsource.c  [cell]  xsource.sv:22.11-22.12
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  xsource                 3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. xsource.a  [assign]  xsource.sv:9.11-9.12
+        a procedural assignment gives it `x` on some path
+    2. xsource.b  [constant]  xsource.sv:18.11-18.12
+        it is assigned the constant `x`
+    3. xsource.c  [cell]  xsource.sv:22.11-22.12
+        it is computed by an operator with a constant `x` operand
+    4. xsource.dead  [constant]  xsource.sv:34.11-34.15
+        it is assigned the constant `x`
+
+Summary
+  rule           violations   waived
+  xsource                 4        0
+  total                   4        0
+==== end of checkrtl report ====

@@ -55,6 +55,10 @@ struct CheckRtlPass : public Pass {
 		log("        For 'depth': report combinational paths of more than <n> levels of\n");
 		log("        logic (default 40).\n");
 		log("\n");
+		log("    -max-violations <n>\n");
+		log("        List at most <n> violations of each rule in the report (default 100,\n");
+		log("        0 for all).  The counts and the JSON file are always complete.\n");
+		log("\n");
 		log("    -max-pins <n>\n");
 		log("        Name at most <n> drivers or users per finding (default 3).\n");
 		log("\n");
@@ -101,9 +105,12 @@ struct CheckRtlPass : public Pass {
 	{
 		auto checks = all_checks();
 		std::set<std::string> known, enabled;
+		std::map<std::string, std::string> descriptions;
 		for (auto &check : checks)
-			for (auto &rule : check->rules())
+			for (auto &rule : check->rules()) {
 				known.insert(rule.id);
+				descriptions[rule.id] = rule.description;
+			}
 
 		CheckOptions options;
 		bool assert_clean = false;
@@ -132,6 +139,10 @@ struct CheckRtlPass : public Pass {
 			}
 			if (args[argidx] == "-all") {
 				options.report_all = true;
+				continue;
+			}
+			if (args[argidx] == "-max-violations" && argidx + 1 < args.size()) {
+				options.max_listed = atoi(args[++argidx].c_str());
 				continue;
 			}
 			if (args[argidx] == "-max-depth" && argidx + 1 < args.size()) {
@@ -232,31 +243,10 @@ struct CheckRtlPass : public Pass {
 		log("\nPhase 3: clock and reset tracing.\n");
 		DesignSeq seq(graph, comb, sync_modules);
 		DesignCdc cdc(graph, seq);
-		log("  %d instance%s, %d flip-flop bits, %d clock domain%s.\n", int(cdc.instances().size()),
-		    cdc.instances().size() == 1 ? "" : "s", int(cdc.register_bits()), int(cdc.num_domains()), cdc.num_domains() == 1 ? "" : "s");
-		for (DomainId d = 0; d < cdc.num_domains(); d++) {
-			const DesignCdc::DomainInfo &info = cdc.domain(d);
-			std::string detail = stringf("%d on the clock itself", int(info.bits - info.divided_bits - info.gated_bits));
-			if (info.gated_bits)
-				detail += stringf(", %d on a gated clock", int(info.gated_bits));
-			if (info.divided_bits)
-				detail += stringf(", %d on a divided clock", int(info.divided_bits));
-			if (info.memories)
-				detail += stringf("; %d memory write port%s", int(info.memories), info.memories == 1 ? "" : "s");
-			log("    clock %-24s %6d flip-flop bits (%s)\n", cdc.domain_name(d), int(info.bits), detail);
-			for (auto &divider : info.dividers)
-				log("        divided clock from register %s\n", divider);
-			if (info.loop_bits)
-				log("        %d of them have a clock that goes through a combinational loop\n", int(info.loop_bits));
-		}
-		if (cdc.unknown_clock_bits() > 0)
-			log("    %d flip-flop bits have a clock that could not be identified; 'cdc' and 'rdc' leave them out.\n",
-			    int(cdc.unknown_clock_bits()));
-		log("  %d asynchronous reset domain%s.\n", int(cdc.num_domains(true)), cdc.num_domains(true) == 1 ? "" : "s");
-		for (DomainId d = 0; d < cdc.num_domains(true); d++)
-			log("    reset %-24s %6d flip-flop bits\n", cdc.domain_name(d, true), int(cdc.domain(d, true).bits));
-		if (cdc.no_async_reset_bits() > 0)
-			log("    %-30s %6d flip-flop bits\n", "no asynchronous reset", int(cdc.no_async_reset_bits()));
+		log("  %d instance%s, %d flip-flop bits, %d clock domain%s, %d asynchronous and %d synchronous reset%s.\n",
+		    int(cdc.instances().size()), cdc.instances().size() == 1 ? "" : "s", int(cdc.register_bits()), int(cdc.num_domains()),
+		    cdc.num_domains() == 1 ? "" : "s", int(cdc.num_domains(true)), int(cdc.sync_resets().size()),
+		    cdc.sync_resets().size() == 1 ? "" : "s");
 
 		// ---- Phase 4: the checks ---------------------------------------
 		log("\nPhase 4: checks.\n");
@@ -272,14 +262,17 @@ struct CheckRtlPass : public Pass {
 				if (check->phase() == 4)
 					check->run(context, *module_graph, reporter);
 		}
-		log("\n");
-
+		std::map<std::string, std::string> ran;
+		for (auto &id : enabled)
+			ran[id] = descriptions[id];
+		reporter.print(ran, &cdc, options.max_listed);
 		for (auto &id : enabled) {
-			std::string waived = reporter.waived(id) ? stringf(" (%d more waived)", reporter.waived(id)) : std::string();
-			log("checkrtl: %d %s finding%s%s.\n", reporter.count(id), id, reporter.count(id) == 1 ? "" : "s", waived);
 			design->scratchpad_set_int("checkrtl." + id, reporter.count(id));
 			design->scratchpad_set_int("checkrtl." + id + ".waived", reporter.waived(id));
 		}
+		// One warning for the whole run: the report above has the details.
+		if (reporter.total() > 0)
+			log_warning("checkrtl: %d violation%s.\n", reporter.total(), reporter.total() == 1 ? "" : "s");
 		// A waiver that covers nothing is stale, or misspelt.
 		for (auto &w : reporter.waivers())
 			if (w.used == 0 && (w.rule.find_first_of("*?") != std::string::npos || enabled.count(w.rule)))
@@ -290,7 +283,7 @@ struct CheckRtlPass : public Pass {
 			std::ofstream out(json_file);
 			if (!out)
 				log_cmd_error("checkrtl: cannot write '%s'.\n", json_file);
-			reporter.write_json(out, graph, enabled);
+			reporter.write_json(out, graph, ran, &cdc);
 		}
 
 		for (auto &it : expected)

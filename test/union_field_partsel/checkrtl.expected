@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. union_field_partsel.instr [19:0]  [unused]  dut.sv:38.17-38.22
+        wire is never used (20 bits) [same net as \instr_i [0]]
+    2. union_field_partsel.instr [31:25]  [unused]  dut.sv:38.17-38.22
+        wire is never used (7 bits) [same net as \instr_i [25]]
+    3. union_field_partsel.instr_i [19:0]  [unused]  dut.sv:32.25-32.32
+        input port is never used (20 bits) [same net as \instr [0]]
+    4. union_field_partsel.instr_i [31:25]  [unused]  dut.sv:32.25-32.32
+        input port is never used (7 bits) [same net as \instr [25]]
+
+Summary
+  rule           violations   waived
+  unused                  4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

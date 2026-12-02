@@ -1,0 +1,42 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 12
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. top.a  [initonly]  dut.sv:1.25-1.26
+        output port has an initial value but no driver (1 bit)
+    2. top.b  [initonly]  dut.sv:1.28-1.29
+        output port has an initial value but no driver (1 bit)
+    3. top.c  [initonly]  dut.sv:1.31-1.32
+        output port has an initial value but no driver (1 bit)
+    4. top.d  [initonly]  dut.sv:1.34-1.35
+        output port has an initial value but no driver (1 bit)
+    5. top.e  [initonly]  dut.sv:1.37-1.38
+        output port has an initial value but no driver (1 bit)
+    6. top.f  [initonly]  dut.sv:1.40-1.41
+        output port has an initial value but no driver (1 bit)
+    7. top.g  [initonly]  dut.sv:1.43-1.44
+        output port has an initial value but no driver (1 bit)
+    8. top.h  [initonly]  dut.sv:1.46-1.47
+        output port has an initial value but no driver (1 bit)
+    9. top.i  [initonly]  dut.sv:1.49-1.50
+        output port has an initial value but no driver (1 bit)
+   10. top.j  [initonly]  dut.sv:1.52-1.53
+        output port has an initial value but no driver (1 bit)
+   11. top.k  [initonly]  dut.sv:1.55-1.56
+        output port has an initial value but no driver (1 bit)
+   12. top.l  [initonly]  dut.sv:1.58-1.59
+        output port has an initial value but no driver (1 bit)
+
+Summary
+  rule           violations   waived
+  initonly               12        0
+  total                  12        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

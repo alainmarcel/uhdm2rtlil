@@ -1,0 +1,54 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 7 flip-flop bits
+  clk                          7 flip-flop bits (2 on the clock itself, 1 on a gated clock, 4 on a divided clock)
+      divided clock from register en_q
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   7 flip-flop bits
+
+Violations: 3
+
+  clkgate: a clock gated by an enable that no latch holds
+    1. clkgate.y [0]  [no_latch]  clkgate.sv:20.24-20.25
+        1 flip-flop bit is clocked by g1, a clock of domain clk gated by en_q with no latch to hold
+        the enable; this is the first of them
+    2. clkgate.y [1]  [no_latch]  clkgate.sv:20.24-20.25
+        1 flip-flop bit is clocked by g2, a clock of domain clk gated by en with no latch to hold
+        the enable; this is the first of them
+    3. clkgate.y [2]  [no_latch]  clkgate.sv:20.24-20.25
+        1 flip-flop bit is clocked by g3, a clock of domain clk gated by en_q with no latch to hold
+        the enable; this is the first of them
+
+Summary
+  rule           violations   waived
+  clkgate                 3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 7 flip-flop bits
+  clk                          7 flip-flop bits (2 on the clock itself, 1 on a gated clock, 4 on a divided clock)
+      divided clock from register en_q
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   7 flip-flop bits
+
+Violations: 3
+
+  clkgate: a clock gated by an enable that no latch holds
+    1. clkgate.y [0]  [no_latch]  clkgate.sv:20.24-20.25
+        1 flip-flop bit is clocked by g1, a clock of domain clk gated by en_q with no latch to hold
+        the enable; this is the first of them
+    2. clkgate.y [1]  [no_latch]  clkgate.sv:20.24-20.25
+        1 flip-flop bit is clocked by g2, a clock of domain clk gated by en with no latch to hold
+        the enable; this is the first of them
+    3. clkgate.y [2]  [no_latch]  clkgate.sv:20.24-20.25
+        1 flip-flop bit is clocked by g3, a clock of domain clk gated by en_q with no latch to hold
+        the enable; this is the first of them
+
+Summary
+  rule           violations   waived
+  clkgate                 3        0
+  total                   3        0
+==== end of checkrtl report ====

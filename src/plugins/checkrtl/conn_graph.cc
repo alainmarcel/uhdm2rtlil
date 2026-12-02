@@ -344,6 +344,10 @@ std::string ModuleGraph::describe(const Pin &pin) const
 			       n.cell->name.unescape(), n.cell->type.unescape());
 	case NodeKind::Connect: {
 		auto &conn = module_->connections()[n.connect_index];
+		// A wide constant (a string, a table) is named by its width: nobody
+		// reads 2000 digits, and a string can hold a path of this machine.
+		if (conn.second.is_fully_const() && conn.second.size() > 64)
+			return stringf("constant in connect %s = a %d-bit constant", log_signal(conn.first), conn.second.size());
 		return stringf("constant in connect %s = %s", log_signal(conn.first), log_signal(conn.second));
 	}
 	case NodeKind::Process: {

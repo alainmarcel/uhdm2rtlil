@@ -1,0 +1,34 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 8
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.arr_i [11:0]  [unused]  dut.sv:22.25-22.30
+        input port is never used (12 bits) [same net as \av [0]]
+    2. dut.av [11:0]  [unused]  dut.sv:31.12-31.14
+        wire is never used (12 bits) [same net as \arr_i [0]]
+    3. dut.value [21:1]  [unused]  dut.sv:30.12-30.17
+        wire is never used (21 bits) [same net as \word_i [1]]
+    4. dut.value [29:23]  [unused]  dut.sv:30.12-30.17
+        wire is never used (7 bits) [same net as \word_i [23]]
+    5. dut.value [31]  [unused]  dut.sv:30.12-30.17
+        wire is never used (1 bit) [same net as \word_i [31]]
+    6. dut.word_i [21:1]  [unused]  dut.sv:21.25-21.31
+        input port is never used (21 bits) [same net as \value [1]]
+    7. dut.word_i [29:23]  [unused]  dut.sv:21.25-21.31
+        input port is never used (7 bits) [same net as \value [23]]
+    8. dut.word_i [31]  [unused]  dut.sv:21.25-21.31
+        input port is never used (1 bit) [same net as \value [31]]
+
+Summary
+  rule           violations   waived
+  unused                  8        0
+  total                   8        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

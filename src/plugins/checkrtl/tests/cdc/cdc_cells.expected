@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 4 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        3 flip-flop bits (3 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_cells.b_bad  [single_flop]
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====

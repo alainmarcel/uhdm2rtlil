@@ -1,0 +1,50 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 4
+
+  dead: an instance or a case item that can have no effect
+    1. dead.mid [3:0]  [instance]  dead.sv:28.17-28.20
+        instance u_chain (pass): none of its outputs can reach anything observable
+    2. dead.nowhere [3:0]  [instance]  dead.sv:22.17-22.24
+        instance u_dead (leaf): none of its outputs can reach anything observable
+    3. dead.z [3:0]  [case]  dead.sv:16.24-16.25
+        case item 2'01 can never be taken: an earlier item of the same case has that value
+    4. pass.y [3:0]  [instance]  dead.sv:7.54-7.55
+        instance u_leaf (leaf): none of its outputs can reach anything observable
+
+Summary
+  rule           violations   waived
+  dead                    4        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 4
+
+  dead: an instance or a case item that can have no effect
+    1. dead.mid [3:0]  [instance]  dead.sv:28.17-28.20
+        instance u_chain (pass): none of its outputs can reach anything observable
+    2. dead.nowhere [3:0]  [instance]  dead.sv:22.17-22.24
+        instance u_dead (leaf): none of its outputs can reach anything observable
+    3. dead.z [3:0]  [case]  dead.sv:16.24-16.25
+        case item 2'01 can never be taken: an earlier item of the same case has that value
+    4. pass.y [3:0]  [instance]  dead.sv:7.54-7.55
+        instance u_leaf (leaf): none of its outputs can reach anything observable
+
+Summary
+  rule           violations   waived
+  dead                    4        0
+  total                   4        0
+==== end of checkrtl report ====

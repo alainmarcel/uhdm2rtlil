@@ -1,0 +1,75 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 148 flip-flop bits
+  clk                          148 flip-flop bits (148 on the clock itself; 1 memory write port)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst                          148 flip-flop bits (asynchronous, active high)
+
+Violations: 25
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. r5p_hamster.gpr_wad [4:0]  [constant]  r5p_hamster.sv:125.25-125.32
+        the register only ever gets the constant 5'b00000
+    2. r5p_hamster.rdm_fn3 [2:0]  [constant]  r5p_hamster.sv:159.25-159.32
+        the register only ever gets the constant 3'b000
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. r5p_gpr_1r1w#(AW=5,XLEN=32,WBYP=1).e_rs  [unused]  r5p_gpr_1r1w.sv:35.27-35.31
+        input port is never used (1 bit)
+    2. r5p_gpr_1r1w#(AW=5,XLEN=32,WBYP=1).rst  [unused]  r5p_gpr_1r1w.sv:30.27-30.30
+        input port is never used (1 bit)
+    3. r5p_hamster.bus_err  [unused]  r5p_hamster.sv:68.25-68.32
+        input port is never used (1 bit)
+    4. r5p_hamster.idu_vld  [unconnected]  r5p_hamster.sv:120.25-120.32
+        wire is neither driven nor used (1 bit)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. r5p_gpr_1r1w#(AW=5,XLEN=32,WBYP=1).memrd_gpr_DATA [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. r5p_hamster.add_inc  [assign]  r5p_hamster.sv:131.25-131.32
+        a procedural assignment gives it `x` on some path
+    3. r5p_hamster.add_op1 [32:0]  [assign]  r5p_hamster.sv:132.25-132.32
+        a procedural assignment gives it `x` on some path
+    4. r5p_hamster.add_op2 [32:0]  [assign]  r5p_hamster.sv:133.25-133.32
+        a procedural assignment gives it `x` on some path
+    5. r5p_hamster.alu_out [31:0]  [assign]  r5p_hamster.sv:151.25-151.32
+        a procedural assignment gives it `x` on some path
+    6. r5p_hamster.bru_tkn  [assign]  r5p_hamster.sv:162.25-162.32
+        a procedural assignment gives it `x` on some path
+    7. r5p_hamster.bus_wdt [0]  [assign]  r5p_hamster.sv:66.25-66.32
+        a procedural assignment gives it `x` on some path
+    8. r5p_hamster.gpr_rad [4:0]  [assign]  r5p_hamster.sv:126.25-126.32
+        a procedural assignment gives it `x` on some path
+    9. r5p_hamster.gpr_ren  [assign]  r5p_hamster.sv:124.25-124.32
+        a procedural assignment gives it `x` on some path
+   10. r5p_hamster.gpr_wad [0]  [assign]  r5p_hamster.sv:125.25-125.32
+        a procedural assignment gives it `x` on some path
+   11. r5p_hamster.gpr_wdt [31:0]  [assign]  r5p_hamster.sv:127.25-127.32
+        a procedural assignment gives it `x` on some path
+   12. r5p_hamster.log_op1 [31:0]  [assign]  r5p_hamster.sv:139.25-139.32
+        a procedural assignment gives it `x` on some path
+   13. r5p_hamster.log_op2 [31:0]  [assign]  r5p_hamster.sv:140.25-140.32
+        a procedural assignment gives it `x` on some path
+   14. r5p_hamster.log_val [31:0]  [assign]  r5p_hamster.sv:141.25-141.32
+        a procedural assignment gives it `x` on some path
+   15. r5p_hamster.rdm_fn3 [0]  [assign]  r5p_hamster.sv:159.25-159.32
+        a procedural assignment gives it `x` on some path
+   16. r5p_hamster.shf_ext [32:0]  [assign]  r5p_hamster.sv:147.25-147.32
+        a procedural assignment gives it `x` on some path
+   17. r5p_hamster.shf_op1 [31:0]  [assign]  r5p_hamster.sv:144.25-144.32
+        a procedural assignment gives it `x` on some path
+   18. r5p_hamster.shf_op2 [4:0]  [assign]  r5p_hamster.sv:145.25-145.32
+        a procedural assignment gives it `x` on some path
+   19. r5p_hamster.shf_tmp [31:0]  [assign]  r5p_hamster.sv:146.25-146.32
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  stuck                   2        0
+  unused                  4        0
+  xsource                19        0
+  total                  25        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven
+==== end of checkrtl report ====

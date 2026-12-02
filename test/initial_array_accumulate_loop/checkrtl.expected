@@ -1,0 +1,30 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 5
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. initial_array_accumulate_loop.y [31:0]  [initonly]  dut.sv:9.56-9.57
+        output port has an initial value but no driver (32 bits)
+    2. initial_array_accumulate_loop.z [31:0]  [initonly]  dut.sv:9.77-9.78
+        output port has an initial value but no driver (32 bits)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. initial_array_accumulate_loop.acc  [unconnected]  dut.sv:11.11-11.14
+        2 of 2 array elements are neither driven nor used (64 bits): [0-1]
+    2. initial_array_accumulate_loop.hist  [unconnected]  dut.sv:10.11-10.15
+        4 of 4 array elements are neither driven nor used (128 bits): [0-3]
+    3. initial_array_accumulate_loop.i [31:0]  [unconnected]  dut.sv:12.11-12.12
+        wire is neither driven nor used (32 bits)
+
+Summary
+  rule           violations   waived
+  initonly                2        0
+  unused                  3        0
+  total                   5        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

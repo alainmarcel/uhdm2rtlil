@@ -2,18 +2,23 @@
 #
 # Two things run here:
 #
-#   1. the plugin's own tests (`make test-checkrtl`): small designs with an
-#      exact expected number of findings per rule;
+#   1. the plugin's own tests (`make test-checkrtl`): small designs, each
+#      with the report it must produce (<name>.expected);
 #   2. every rule on every local test design (test/checkrtl_sweep.py --strict):
-#      Surelog, read_uhdm, hierarchy, then `checkrtl` with undriven, initonly,
-#      unused and combloop, cross-checked against the RTL source and against
-#      yosys `check`.
+#      Surelog, read_uhdm, hierarchy, then `checkrtl`, cross-checked against
+#      the RTL source and against yosys `check`.
 #
-# The sweep does NOT fail because a test design has findings: many of them are
-# written to have undriven or unused signals.  It fails when checkrtl crashes
-# or times out on a design, or when its loops or multiple drivers and yosys's differ on a test
-# that test/checkrtl_sweep_expected.txt does not list.  The findings themselves
-# are published in the run summary and as an artifact.
+# Both check themselves.  The sweep does NOT fail because a test design has
+# violations: many are written to have them.  It fails when checkrtl crashes
+# or times out on a design, when the report of a design is not the one in its
+# test/<test>/checkrtl.expected, or when its loops or multiple drivers and
+# yosys's differ on a test that test/checkrtl_sweep_expected.txt does not
+# list.  When a report differs: look at the difference (the deviations.txt
+# artifact), then fix the code, or record the new report with
+# `checkrtl_sweep.py --update-expected`.
+#
+# A frontend change can change a report, so this runs on every pull request
+# that touches the sources or the tests.
 name: checkrtl
 
 on:
@@ -21,9 +26,9 @@ on:
     branches: [ main ]
   pull_request:
     paths:
-      - 'src/plugins/checkrtl/**'
-      - 'test/checkrtl_sweep.py'
-      - 'test/checkrtl_sweep_expected.txt'
+      - 'src/**'
+      - 'test/**'
+      - 'third_party/**'
       - 'CMakeLists.txt'
       - '.github/workflows/checkrtl.yml'
   workflow_dispatch:
@@ -127,5 +132,6 @@ jobs:
           build/checkrtl_sweep/results.tsv
           build/checkrtl_sweep/findings.jsonl
           build/checkrtl_sweep/summary.txt
+          build/checkrtl_sweep/deviations.txt
         if-no-files-found: ignore
         retention-days: 14

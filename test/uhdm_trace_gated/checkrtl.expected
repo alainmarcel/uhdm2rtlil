@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.pr [7:0]  [unused]  dut.sv:17.25-17.27
+        input port is never used (8 bits)
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

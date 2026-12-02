@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 80 flip-flop bits
+  clk                          80 flip-flop bits (80 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        80 flip-flop bits (asynchronous, active low)
+
+Violations: 3
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. perelem_struct_field_write.arr[1] [19]  [constant]  dut.sv:22.7-22.10
+        the register only ever gets the constant 1'b0
+    2. perelem_struct_field_write.arr[2] [19]  [constant]  dut.sv:22.7-22.10
+        the register only ever gets the constant 1'b0
+    3. perelem_struct_field_write.arr[3] [19]  [constant]  dut.sv:22.7-22.10
+        the register only ever gets the constant 1'b0
+
+Summary
+  rule           violations   waived
+  stuck                   3        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

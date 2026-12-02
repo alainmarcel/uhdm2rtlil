@@ -1,0 +1,40 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 5
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. top.o.b.j [63:32]  [inferred]  dut.sv:19.27-19.53
+        latch inferred (32 bits): process $proc$dut.sv:21$N does not assign it on every path
+
+  multidriven: a signal with more than one driver
+    1. top.o.b.j [63:32]  [multidriven]  dut.sv:19.27-19.53
+        signal has 2 drivers (32 bits): constant in connect \o.b.j =
+        64'0000000000000000000001000101011100000000000000000000100010101110; process assignment
+        target in combinational process $proc$dut.sv:21$N
+    2. top.o1 [31:0]  [multidriven]  dut.sv:16.29-16.31
+        signal has 2 drivers (32 bits): constant in connect \o.b.j =
+        64'0000000000000000000001000101011100000000000000000000100010101110; process assignment
+        target in combinational process $proc$dut.sv:21$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.uct_obj [31:1]  [unused]  dut.sv:20.17-20.34
+        wire is driven but never used (31 bits); driven by: constant in connect \uct_obj = 9999
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. top.o2 [0]  [constant]  dut.sv:16.44-16.46
+        it is assigned the constant `x`
+
+Summary
+  rule           violations   waived
+  latch                   1        0
+  multidriven             2        0
+  unused                  1        0
+  xsource                 1        0
+  total                   5        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

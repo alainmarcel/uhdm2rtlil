@@ -1,0 +1,30 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 6
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.state_n [2:0]  [unconnected]  dut.sv:2.40-2.47
+        wire is neither driven nor used (3 bits)
+    2. dut.state_r [2:0]  [unconnected]  dut.sv:2.49-2.56
+        wire is neither driven nor used (3 bits)
+    3. top.state_n [2:0]  [unconnected]  dut.sv:6.40-6.47
+        wire is neither driven nor used (3 bits)
+    4. top.state_n2 [3:0]  [unconnected]  dut.sv:7.42-7.50
+        wire is neither driven nor used (4 bits)
+    5. top.state_r [2:0]  [unconnected]  dut.sv:6.49-6.56
+        wire is neither driven nor used (3 bits)
+    6. top.state_r2 [3:0]  [unconnected]  dut.sv:7.52-7.60
+        wire is neither driven nor used (4 bits)
+
+Summary
+  rule           violations   waived
+  unused                  6        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

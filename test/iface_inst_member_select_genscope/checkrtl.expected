@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.g_rbr.bit_field_if.mask [31:8]  [unused]
+        wire is never used (24 bits) [same net as \i_mask [8]]
+    2. top.i_mask [31:8]  [unused]  dut.sv:23.23-23.29
+        input port is never used (24 bits) [same net as \g_rbr.bit_field_if.mask [8]]
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

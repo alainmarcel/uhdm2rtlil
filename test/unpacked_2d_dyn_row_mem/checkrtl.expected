@@ -1,0 +1,39 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 0 flip-flop bits
+  clk                          0 flip-flop bits (0 on the clock itself; 13 memory write ports)
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 10
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA_1 [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    3. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA_2 [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    4. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA_3 [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    5. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA_4 [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    6. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA_5 [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    7. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA_6 [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    8. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA_7 [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    9. unpacked_2d_dyn_row_mem.memrd_srcRegNum_DATA_8 [2:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   10. unpacked_2d_dyn_row_mem.regs_p [23:0]  [cell]  dut.sv:26.25-26.31
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  xsource                10        0
+  total                  10        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused
+==== end of checkrtl report ====

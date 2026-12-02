@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. mid#(FpFmtMask=48'b0000000000000000...).tag_o [3:0]  [unused]  dut.sv:24.79-24.84
+        output port is not read by any instance of the module (4 bits); driven by: port tag_o[0] of
+        cell gen_merged.i_leaf
+        ($paramod\leaf\FpFmtConfig=s32'00000000000000000000000000011100$typaram_3_4_1_4)
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

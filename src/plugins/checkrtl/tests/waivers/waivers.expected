@@ -1,0 +1,96 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 12 flip-flop bits
+  clk_a                        4 flip-flop bits (4 on the clock itself)
+  clk_b                        8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   12 flip-flop bits
+
+Violations: 5, 2 waived
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. waivers.leak [3:0]  [single_flop]  waivers.sv:21.17-21.21
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+    2. waivers.quasi_static [3:0]  [single_flop]  waivers.sv:18.17-18.29
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+
+  undriven: a signal that is read but has no driver
+    1. waivers.open_out  [undriven]  waivers.sv:8.24-8.32
+        output port has no driver (1 bit)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. waivers.dropped [3:0]  [unused]  waivers.sv:11.17-11.24
+        wire is driven but never used (4 bits) [same net as $waivers.sv:25$and$N_Y [0]]; driven by:
+        port Y[0] of cell $waivers.sv:25$and$N ($and)
+    2. waivers.spare_in  [unused]  waivers.sv:6.24-6.32
+        input port is never used (1 bit)
+     - waivers.dbg [3:0]  [unused]  WAIVED  waivers.sv:10.49-10.52
+        wire is driven but never used (4 bits) [same net as $waivers.sv:24$xor$N_Y [0]]; driven by:
+        port Y[0] of cell $waivers.sv:24$xor$N ($xor)
+        waiver: (* checkrtl_waive *) on the signal
+     - waivers.status  [unused]  WAIVED  waivers.sv:12.32-12.38
+        wire is driven but never used (1 bit) [same net as $waivers.sv:26$reduce_xor$N_Y]; driven
+        by: port Y[0] of cell $waivers.sv:26$reduce_xor$N ($reduce_xor)
+        waiver: (* checkrtl_waive *) on the signal
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  undriven                1        0
+  unused                  2        2
+  total                   5        2
+  no violation of: cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 12 flip-flop bits
+  clk_a                        4 flip-flop bits (4 on the clock itself)
+  clk_b                        8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   12 flip-flop bits
+
+Violations: 3, 4 waived
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. waivers.leak [3:0]  [single_flop]  waivers.sv:21.17-21.21
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+     - waivers.quasi_static [3:0]  [single_flop]  WAIVED  waivers.sv:18.17-18.29
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+        waiver: configuration register, written once before clk_b starts
+
+  undriven: a signal that is read but has no driver
+    1. waivers.open_out  [undriven]  waivers.sv:8.24-8.32
+        output port has no driver (1 bit)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. waivers.dropped [3:0]  [unused]  waivers.sv:11.17-11.24
+        wire is driven but never used (4 bits) [same net as $waivers.sv:25$and$N_Y [0]]; driven by:
+        port Y[0] of cell $waivers.sv:25$and$N ($and)
+     - waivers.dbg [3:0]  [unused]  WAIVED  waivers.sv:10.49-10.52
+        wire is driven but never used (4 bits) [same net as $waivers.sv:24$xor$N_Y [0]]; driven by:
+        port Y[0] of cell $waivers.sv:24$xor$N ($xor)
+        waiver: (* checkrtl_waive *) on the signal
+     - waivers.spare_in  [unused]  WAIVED  waivers.sv:6.24-6.32
+        input port is never used (1 bit)
+        waiver: reserved pins
+     - waivers.status  [unused]  WAIVED  waivers.sv:12.32-12.38
+        wire is driven but never used (1 bit) [same net as $waivers.sv:26$reduce_xor$N_Y]; driven
+        by: port Y[0] of cell $waivers.sv:26$reduce_xor$N ($reduce_xor)
+        waiver: (* checkrtl_waive *) on the signal
+
+Summary
+  rule           violations   waived
+  cdc                     1        1
+  undriven                1        0
+  unused                  1        3
+  total                   3        4
+  no violation of: cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

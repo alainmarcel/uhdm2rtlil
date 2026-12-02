@@ -1,0 +1,29 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 40 flip-flop bits
+  clk                          40 flip-flop bits (40 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   40 flip-flop bits
+
+Violations: 2
+
+  multidriven: a signal with more than one driver
+    1. forloops.k [31:0]  [multidriven]  dut.sv:2.10-2.11
+        signal has 2 drivers (32 bits): process assignment target in clocked process
+        $proc$dut.sv:3$N; process assignment target in combinational process $proc$dut.sv:8$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. forloops.k [31:0]  [unused]  dut.sv:2.10-2.11
+        wire is driven but never used (32 bits); driven by: process assignment target in clocked
+        process $proc$dut.sv:3$N; process assignment target in combinational process
+        $proc$dut.sv:8$N
+
+Summary
+  rule           violations   waived
+  multidriven             1        0
+  unused                  1        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

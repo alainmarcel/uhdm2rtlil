@@ -1,0 +1,81 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 64 flip-flop bits
+  clk_i                        64 flip-flop bits (64 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_ni                       32 flip-flop bits (asynchronous, active low)
+  (no reset)                   32 flip-flop bits
+
+Violations: 22
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. ibex_tracer.$eq$ibex_tracer.sv:869$N_Y  [combloop]  ibex_tracer.sv:869.11-869.22
+        combinational loop through 33 signal bits: $eq$ibex_tracer.sv:869$N_Y -> process
+        $proc$ibex_tracer.sv:863$N -> $unnamed_block$N.fh [0] -> $eq$ibex_tracer.sv:869$N_Y
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. ibex_tracer.trace_log_enable  [inferred]  ibex_tracer.sv:101.9-101.25
+        latch inferred (1 bit): process $proc$ibex_tracer.sv:102$N does not assign it on every
+        path
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. ibex_tracer.file_handle [31:1]  [constant]  ibex_tracer.sv:86.16-86.27
+        the register only ever gets one constant
+
+  undriven: a signal that is read but has no driver
+    1. ibex_tracer.file_name  [undriven]  ibex_tracer.sv:87.16-87.25
+        wire has no driver (1 bit); used by: port B[0] of cell
+        $auto$process.cpp:thread_comb_if$N ($mux); port ARGS[0] of cell
+        $print$$display$N$N ($print); process assignment value in clocked process
+        $proc$ibex_tracer.sv:863$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. ibex_tracer.fh  [unconnected]
+        wire is neither driven nor used (1 bit)
+    2. ibex_tracer.file_name_base  [unconnected]
+        wire is neither driven nor used (1 bit)
+    3. ibex_tracer.hart_id_i [31:0]  [unused]  ibex_tracer.sv:41.22-41.31
+        input port is never used (32 bits)
+    4. ibex_tracer.rvfi_ext_expanded_insn [15:0]  [unused]  ibex_tracer.sv:70.22-70.44
+        input port is never used (16 bits)
+    5. ibex_tracer.rvfi_ext_expanded_insn_valid  [unused]  ibex_tracer.sv:69.22-69.50
+        input port is never used (1 bit)
+    6. ibex_tracer.rvfi_mem_addr [31:0]  [unused]  ibex_tracer.sv:64.22-64.35
+        input port is never used (32 bits)
+    7. ibex_tracer.rvfi_mem_rdata [31:0]  [unused]  ibex_tracer.sv:67.22-67.36
+        input port is never used (32 bits)
+    8. ibex_tracer.rvfi_mem_rmask [3:0]  [unused]  ibex_tracer.sv:65.22-65.36
+        input port is never used (4 bits)
+    9. ibex_tracer.rvfi_mem_wdata [31:0]  [unused]  ibex_tracer.sv:68.22-68.36
+        input port is never used (32 bits)
+   10. ibex_tracer.rvfi_mem_wmask [3:0]  [unused]  ibex_tracer.sv:66.22-66.36
+        input port is never used (4 bits)
+   11. ibex_tracer.rvfi_pc_wdata [31:0]  [unused]  ibex_tracer.sv:63.22-63.35
+        input port is never used (32 bits)
+   12. ibex_tracer.rvfi_rd_addr [4:0]  [unused]  ibex_tracer.sv:60.22-60.34
+        input port is never used (5 bits)
+   13. ibex_tracer.rvfi_rd_wdata [31:0]  [unused]  ibex_tracer.sv:61.22-61.35
+        input port is never used (32 bits)
+   14. ibex_tracer.rvfi_rs1_addr [4:0]  [unused]  ibex_tracer.sv:54.22-54.35
+        input port is never used (5 bits)
+   15. ibex_tracer.rvfi_rs1_rdata [31:0]  [unused]  ibex_tracer.sv:57.22-57.36
+        input port is never used (32 bits)
+   16. ibex_tracer.rvfi_rs2_rdata [31:0]  [unused]  ibex_tracer.sv:58.22-58.36
+        input port is never used (32 bits)
+   17. ibex_tracer.rvfi_rs3_addr [4:0]  [unused]  ibex_tracer.sv:56.22-56.35
+        input port is never used (5 bits)
+   18. ibex_tracer.rvfi_rs3_rdata [31:0]  [unused]  ibex_tracer.sv:59.22-59.36
+        input port is never used (32 bits)
+
+Summary
+  rule           violations   waived
+  combloop                1        0
+  latch                   1        0
+  stuck                   1        0
+  undriven                1        0
+  unused                 18        0
+  total                  22        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, depth, fsm, initonly, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, tristate, xsource
+==== end of checkrtl report ====

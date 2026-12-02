@@ -1,0 +1,29 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  dead: an instance or a case item that can have no effect
+    1. case_expr_const.g  [case]  dut.sv:5.34-5.35
+        case item 3'000 can never be taken: an earlier item of the same case has that value
+    2. case_expr_const.h  [case]  dut.sv:5.37-5.38
+        case item 3'000 can never be taken: an earlier item of the same case has that value
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. case_expr_const.b  [inferred]  dut.sv:5.19-5.20
+        latch inferred (1 bit): process $proc$dut.sv:7$N does not assign it on every path
+    2. case_expr_const.c  [inferred]  dut.sv:5.22-5.23
+        latch inferred (1 bit): process $proc$dut.sv:7$N does not assign it on every path
+
+Summary
+  rule           violations   waived
+  dead                    2        0
+  latch                   2        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, depth, fsm, initonly,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

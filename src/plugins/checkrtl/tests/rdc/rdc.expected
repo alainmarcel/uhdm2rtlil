@@ -1,0 +1,103 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 23 flip-flop bits
+  clk                          23 flip-flop bits (23 on the clock itself)
+
+Resets: 4 asynchronous, 0 synchronous
+  rst_a_n                      13 flip-flop bits (asynchronous, active low)
+  rst_b_n                      5 flip-flop bits (asynchronous, active low)
+  soft_rst                     1 flip-flop bit (asynchronous, active high)
+  {rst_b_n, rst_a_n}           1 flip-flop bit (asynchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 4
+
+  rdc: a signal that crosses to another reset domain without a synchronizer
+    1. r_rx.r  [single_flop]  rdc.sv:14.11-14.12
+        register reset by rst_b_n captures u_tx3.q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic (in instance u_rx3)
+    2. rdc.b1  [single_flop]  rdc.sv:64.11-64.13
+        register reset by rst_b_n captures a_q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic
+    3. rdc.b2  [logic]  rdc.sv:71.11-71.13
+        register with no asynchronous reset captures a_q, which rst_a_n resets, with no
+        synchronizer: it goes through combinational logic first
+    4. rdc.b4  [single_flop]  rdc.sv:84.11-84.13
+        register reset by soft_rst captures a_q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic
+
+Summary
+  rule           violations   waived
+  rdc                     4        0
+  total                   4        0
+  no violation of: cdc
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 23 flip-flop bits
+  clk                          23 flip-flop bits (23 on the clock itself)
+
+Resets: 4 asynchronous, 0 synchronous
+  rst_a_n                      13 flip-flop bits (asynchronous, active low)
+  rst_b_n                      5 flip-flop bits (asynchronous, active low)
+  soft_rst                     1 flip-flop bit (asynchronous, active high)
+  {rst_b_n, rst_a_n}           1 flip-flop bit (asynchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 2, 2 waived
+
+  rdc: a signal that crosses to another reset domain without a synchronizer
+    1. rdc.b1  [single_flop]  rdc.sv:64.11-64.13
+        register reset by rst_b_n captures a_q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic
+    2. rdc.b2  [logic]  rdc.sv:71.11-71.13
+        register with no asynchronous reset captures a_q, which rst_a_n resets, with no
+        synchronizer: it goes through combinational logic first
+     - r_rx.r  [single_flop]  WAIVED  rdc.sv:14.11-14.12
+        register reset by rst_b_n captures u_tx3.q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic (in instance u_rx3)
+        waiver: the two resets are sequenced by the reset controller
+     - rdc.b4  [single_flop]  WAIVED  rdc.sv:84.11-84.13
+        register reset by soft_rst captures a_q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic
+        waiver: soft reset is only issued while the block is idle
+
+Summary
+  rule           violations   waived
+  rdc                     2        2
+  total                   2        2
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 23 flip-flop bits
+  clk                          23 flip-flop bits (23 on the clock itself)
+
+Resets: 4 asynchronous, 0 synchronous
+  rst_a_n                      13 flip-flop bits (asynchronous, active low)
+  rst_b_n                      5 flip-flop bits (asynchronous, active low)
+  soft_rst                     1 flip-flop bit (asynchronous, active high)
+  {rst_b_n, rst_a_n}           1 flip-flop bit (asynchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 4
+
+  rdc: a signal that crosses to another reset domain without a synchronizer
+    1. r_rx.r  [single_flop]  rdc.sv:14.11-14.12
+        register reset by rst_b_n captures u_tx3.q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic (in instance u_rx3)
+    2. rdc.b1  [single_flop]  rdc.sv:64.11-64.13
+        register reset by rst_b_n captures a_q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic
+    3. rdc.b2  [logic]  rdc.sv:71.11-71.13
+        register with no asynchronous reset captures a_q, which rst_a_n resets, with no
+        synchronizer: it goes through combinational logic first
+    4. rdc.b4  [single_flop]  rdc.sv:84.11-84.13
+        register reset by soft_rst captures a_q, which rst_a_n resets, with no synchronizer: its
+        output is used by logic
+
+Summary
+  rule           violations   waived
+  rdc                     4        0
+  total                   4        0
+  no violation of: cdc
+==== end of checkrtl report ====

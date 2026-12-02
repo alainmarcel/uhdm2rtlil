@@ -1,0 +1,50 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 10
+
+  dead: an instance or a case item that can have no effect
+    1. top.m1.q [31:0]  [instance]
+        instance m1 (M): none of its outputs can reach anything observable
+    2. top.m2.q [31:0]  [instance]
+        instance m2 (M): none of its outputs can reach anything observable
+    3. top.n1.v [31:0]  [instance]
+        instance n1 (N$typaram): none of its outputs can reach anything observable
+    4. top.n2.v [31:0]  [instance]
+        instance n2 (N$typaram): none of its outputs can reach anything observable
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. top.m1.e [31:0]  [inferred]
+        latch inferred (32 bits): process $proc$dut.sv:37$N does not assign it on every path
+    2. top.n1.v [31:0]  [inferred]
+        latch inferred (32 bits): process $proc$dut.sv:37$N does not assign it on every path
+
+  multidriven: a signal with more than one driver
+    1. top.m1.e [31:0]  [multidriven]
+        signal has 2 drivers (32 bits): port e[0] of cell m1 (M); process assignment target in
+        combinational process $proc$dut.sv:37$N
+    2. top.m1.q [31:0]  [multidriven]
+        signal has 2 drivers (32 bits): port q[0] of cell m1 (M); process assignment target in
+        combinational process $proc$dut.sv:37$N
+    3. top.n1.v [31:0]  [multidriven]
+        signal has 2 drivers (32 bits): port v[0] of cell n1 (N$typaram); process assignment target
+        in combinational process $proc$dut.sv:37$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.m1.q [31:0]  [unused]
+        wire is driven but never used (32 bits); driven by: port q[0] of cell m1 (M); process
+        assignment target in combinational process $proc$dut.sv:37$N
+
+Summary
+  rule           violations   waived
+  dead                    4        0
+  latch                   2        0
+  multidriven             3        0
+  unused                  1        0
+  total                  10        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, depth, fsm, initonly,
+  looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

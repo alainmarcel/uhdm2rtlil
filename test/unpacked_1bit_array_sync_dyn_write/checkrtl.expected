@@ -1,0 +1,31 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 0 flip-flop bits
+  clk                          0 flip-flop bits (0 on the clock itself; 2 memory write ports)
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 5
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. unpacked_1bit_array_sync_dyn_write.i [31:0]  [unconnected]  dut.sv:22.11-22.12
+        wire is neither driven nor used (32 bits)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. unpacked_1bit_array_sync_dyn_write.memrd_t2_DATA [1:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. unpacked_1bit_array_sync_dyn_write.memrd_t_DATA  [cell]
+        it is computed by an operator with a constant `x` operand
+    3. unpacked_1bit_array_sync_dyn_write.q  [cell]  dut.sv:17.22-17.23
+        it is computed by an operator with a constant `x` operand
+    4. unpacked_1bit_array_sync_dyn_write.q2 [1:0]  [cell]  dut.sv:18.22-18.24
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  xsource                 4        0
+  total                   5        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

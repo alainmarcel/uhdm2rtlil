@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.n [127:64]  [unused]  dut.sv:9.7-9.8
+        wire is driven but never used (64 bits); driven by: constant in connect \n [95:64] = 4;
+        constant in connect \n [127:96] = 5
+    2. top.n [351:224]  [unused]  dut.sv:9.7-9.8
+        wire is driven but never used (128 bits); driven by: constant in connect \n [255:224] = 5;
+        constant in connect \n [287:256] = 4; constant in connect \n [319:288] = 5 (and 1 more)
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

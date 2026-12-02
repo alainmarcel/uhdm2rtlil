@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. gold.w [31:0]  [initonly]  dut.sv:21.13-21.14
+        output port has an initial value but no driver (32 bits)
+    2. gold.x [31:0]  [initonly]  dut.sv:21.16-21.17
+        output port has an initial value but no driver (32 bits)
+    3. gold.y [31:0]  [initonly]  dut.sv:21.19-21.20
+        output port has an initial value but no driver (32 bits)
+    4. gold.z [31:0]  [initonly]  dut.sv:21.22-21.23
+        output port has an initial value but no driver (32 bits)
+
+Summary
+  rule           violations   waived
+  initonly                4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,50 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 15
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).clk  [unused]  r5p_alu.sv:42.27-42.30
+        input port is never used (1 bit)
+    2. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [16:0]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (17 bits)
+    3. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [112:81]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (32 bits)
+    4. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [231:209]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (23 bits)
+    5. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [233]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (1 bit)
+    6. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [305:242]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (64 bits)
+    7. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).rst  [unused]  r5p_alu.sv:43.27-43.30
+        input port is never used (1 bit)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).add_inv  [assign]  r5p_alu.sv:60.27-60.34
+        a procedural assignment gives it `x` on some path
+    2. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).add_op1 [31:0]  [assign]  r5p_alu.sv:64.27-64.34
+        a procedural assignment gives it `x` on some path
+    3. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).add_uns  [assign]  r5p_alu.sv:61.27-61.34
+        a procedural assignment gives it `x` on some path
+    4. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).log_op2 [31:0]  [assign]  r5p_alu.sv:73.27-73.34
+        a procedural assignment gives it `x` on some path
+    5. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).log_val [31:0]  [assign]  r5p_alu.sv:74.27-74.34
+        a procedural assignment gives it `x` on some path
+    6. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_ext [32:0]  [assign]  r5p_alu.sv:80.27-80.34
+        a procedural assignment gives it `x` on some path
+    7. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_tmp [31:0]  [assign]  r5p_alu.sv:79.27-79.34
+        a procedural assignment gives it `x` on some path
+    8. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).val [31:0]  [assign]  r5p_alu.sv:84.20-84.23
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  unused                  7        0
+  xsource                 8        0
+  total                  15        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

@@ -1,0 +1,74 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   17 flip-flop bits
+
+Violations: 19
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. top.wide_a [2:0]  [constant]  dut.sv:18.11-18.26
+        the register only ever gets the constant 3'b101
+    2. top.wide_b [0]  [constant]  dut.sv:19.11-19.22
+        the register only ever gets the constant 1'b0
+    3. top.wide_b [2:1]  [hold]  dut.sv:19.11-19.22
+        the register is only ever assigned its own value
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.a_fell  [unused]  dut.sv:24.6-24.12
+        wire is driven but never used (1 bit) [same net as \a_o, \a and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+    2. top.a_rose  [unused]  dut.sv:25.6-25.12
+        wire is driven but never used (1 bit) [same net as \a_o, \a and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+    3. top.a_stable  [unused]  dut.sv:26.6-26.14
+        wire is driven but never used (1 bit) [same net as \a_o, \a and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+    4. top.b_fell  [unused]  dut.sv:28.6-28.12
+        wire is driven but never used (1 bit) [same net as \b_o, \b and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+    5. top.b_rose  [unused]  dut.sv:29.6-29.12
+        wire is driven but never used (1 bit) [same net as \b_o, \b and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+    6. top.b_stable  [unused]  dut.sv:30.6-30.14
+        wire is driven but never used (1 bit) [same net as \b_o, \b and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+    7. top.c_fell  [unused]  dut.sv:32.6-32.12
+        wire is driven but never used (1 bit) [same net as \c_o, \c and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+    8. top.c_rose  [unused]  dut.sv:33.6-33.12
+        wire is driven but never used (1 bit) [same net as \c_o, \c and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+    9. top.c_stable  [unused]  dut.sv:34.6-34.14
+        wire is driven but never used (1 bit) [same net as \c_o, \c and 2 more]; driven by: process
+        assignment target in clocked process $proc$dut.sv:47$N
+   10. top.wide_a_stable  [unused]  dut.sv:36.6-36.19
+        wire is driven but never used (1 bit) [same net as \wide_a_o [0], \wide_a [0]]; driven by:
+        process assignment target in clocked process $proc$dut.sv:47$N
+   11. top.wide_b_stable  [unused]  dut.sv:37.6-37.19
+        wire is driven but never used (1 bit) [same net as \wide_b_o [0], \wide_b [0]]; driven by:
+        process assignment target in clocked process $proc$dut.sv:47$N
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. top.a  [assign]  dut.sv:15.5-15.10
+        a procedural assignment gives it `x` on some path
+    2. top.b  [assign]  dut.sv:16.5-16.10
+        a procedural assignment gives it `x` on some path
+    3. top.c  [assign]  dut.sv:17.5-17.6
+        a procedural assignment gives it `x` on some path
+    4. top.wide_a [2:0]  [assign]  dut.sv:18.11-18.26
+        a procedural assignment gives it `x` on some path
+    5. top.wide_b [2:0]  [assign]  dut.sv:19.11-19.22
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  stuck                   3        0
+  unused                 11        0
+  xsource                 5        0
+  total                  19        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven
+==== end of checkrtl report ====

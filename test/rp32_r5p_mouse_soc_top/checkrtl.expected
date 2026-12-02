@@ -1,0 +1,374 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 961 flip-flop bits
+  clk                          961 flip-flop bits (961 on the clock itself; 6 memory write ports)
+
+Resets: 1 asynchronous, 1 synchronous
+  rst                          536 flip-flop bits (asynchronous, active high)
+  rst                          14 flip-flop bits (synchronous, active high; 14 of them also have an asynchronous reset)
+  (no reset)                   425 flip-flop bits
+
+Violations: 164
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [inferred]  tcb_dev_gpio.sv:50.33-50.40
+        latch inferred (32 bits): process $proc$tcb_dev_gpio.sv:160$N does not assign it on every
+        path
+
+  portwidth: a signal connected to a wider port
+    1. r5p_mouse_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port tcb_lsu_register.man.req_dly: extended by
+        76 bits
+    2. r5p_mouse_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.sub.req_dly: extended by 76
+        bits
+    3. r5p_mouse_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port tcb_lsu_register.man.trn_dly: extended by 1
+        bit
+    4. r5p_mouse_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.sub.trn_dly: extended by 1 bit
+    5. r5p_mouse_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port gen_gpio.gpio.sub.req_dly: extended by 76
+        bits
+    6. r5p_mouse_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.man[0].req_dly: extended by
+        76 bits
+    7. r5p_mouse_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port gen_gpio.gpio.sub.trn_dly: extended by 1 bit
+    8. r5p_mouse_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.man[0].trn_dly: extended by 1
+        bit
+    9. r5p_mouse_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port gen_uart.uart.sub.req_dly: extended by 76
+        bits
+   10. r5p_mouse_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.man[1].req_dly: extended by
+        76 bits
+   11. r5p_mouse_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port gen_uart.uart.sub.trn_dly: extended by 1 bit
+   12. r5p_mouse_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.man[1].trn_dly: extended by 1
+        bit
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.38-65.48
+        the register only ever gets the constant 9'b110110010
+    2. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [0]  [hold]  tcb_dev_uart.sv:70.38-70.48
+        the register is only ever assigned its own value
+    3. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [5:1]  [constant]  tcb_dev_uart.sv:70.38-70.48
+        the register only ever gets the constant 5'b00000
+    4. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_smp [8:0]  [constant]  tcb_dev_uart.sv:66.38-66.48
+        the register only ever gets the constant 9'b011011001
+    5. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.26-65.36
+        the register only ever gets the constant 9'b110110010
+    6. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [0]  [hold]  tcb_dev_uart.sv:70.26-70.36
+        the register is only ever assigned its own value
+    7. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [5:1]  [constant]  tcb_dev_uart.sv:70.26-70.36
+        the register only ever gets the constant 5'b00000
+
+  undriven: a signal that is read but has no driver
+    1. r5p_mouse_soc_top.tcb_cpu.req [35:32]  [undriven]  tcb_lite_if.sv:64.11-64.14
+        wire has no driver (4 bits) [same net as \tcb_cpu.req_dly [32]]; used by: port sub.req[32]
+        of cell tcb_lsu_demux
+        ($paramod\tcb_lite_lib_demultiplexer\IFN=s32'00000000000000000000000000000010); port
+        mon.req[32] of cell tcb_lsu_dec
+        ($paramod\tcb_lite_lib_decoder\ADR=s32'00000000000000000000000000100000\IFN=s32'00000000000000000000000000000010\DAM=s32'00000000000000000100000000000001);
+        process assignment value in clocked process $proc$tcb_lite_if.sv:107$N
+    2. r5p_mouse_soc_top.tcb_cpu.req [71:70]  [undriven]  tcb_lite_if.sv:64.11-64.14
+        wire has no driver (2 bits) [same net as \tcb_cpu.req_dly [70]]; used by: port sub.req[70]
+        of cell tcb_lsu_demux
+        ($paramod\tcb_lite_lib_demultiplexer\IFN=s32'00000000000000000000000000000010); port
+        mon.req[70] of cell tcb_lsu_dec
+        ($paramod\tcb_lite_lib_decoder\ADR=s32'00000000000000000000000000100000\IFN=s32'00000000000000000000000000000010\DAM=s32'00000000000000000100000000000001);
+        process assignment value in clocked process $proc$tcb_lite_if.sv:107$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_err  [unused]  r5p_mouse.sv:159.29-159.36
+        wire is never used (1 bit) [same net as \tcb_err]
+    2. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).dec_fn7 [4:0]  [unused]  r5p_mouse.sv:180.29-180.36
+        wire is driven but never used (5 bits) [same net as $auto$rtlil.cc:Mux$N [25],
+        \dec_imb [5] and 5 more]; driven by: port Y[25] of cell $mux$r5p_mouse.sv:224$N ($mux)
+    3. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).dec_fn7 [6]  [unused]  r5p_mouse.sv:180.29-180.36
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Mux$N [31],
+        \dec_imb [12] and 75 more]; driven by: port Y[31] of cell $mux$r5p_mouse.sv:224$N ($mux)
+    4. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).ifu_mux [1:0]  [unused]  r5p_mouse.sv:172.29-172.36
+        wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
+        driven by: port Y[0] of cell $mux$r5p_mouse.sv:224$N ($mux)
+    5. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).tcb_err  [unused]  r5p_mouse.sv:48.29-48.36
+        input port is never used (1 bit) [same net as \bus_err]
+    6. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+    7. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.req [39:36]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (4 bits)
+    8. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.req [72:52]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (21 bits)
+    9. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (1 bit)
+   10. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   11. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+   12. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   13. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   14. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   15. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_ren  [unused]  tcb_dev_gpio.sv:48.33-48.40
+        input port is never used (1 bit)
+   16. tcb_dev_gpio_cdc#(DAT=32,CDC=2,IEN=0).gpio_t [63:32]  [unused]  tcb_dev_gpio_cdc__generic.sv:49.21-49.27
+        wire is driven but never used (32 bits) [same net as \gpio_r [0], \gpio_t[1] [0]]; driven
+        by: process assignment target in clocked process $proc$tcb_dev_gpio_cdc__generic.sv:52$N
+   17. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_bus_vld  [unused]  tcb_dev_uart.sv:73.38-73.48
+        wire is driven but never used (1 bit); driven by: port sto_vld[0] of cell rx_fifo
+        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+   18. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_str_rdy  [unused]  tcb_dev_uart.sv:80.38-80.48
+        wire is driven but never used (1 bit); driven by: port sti_rdy[0] of cell rx_fifo
+        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+   19. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_wdt [31:8]  [unused]  tcb_dev_uart.sv:50.32-50.39
+        input port is never used (24 bits)
+   20. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_bus_rdy  [unused]  tcb_dev_uart.sv:75.26-75.36
+        wire is driven but never used (1 bit); driven by: port sti_rdy[0] of cell tx_fifo
+        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+   21. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).irq  [unused]  tcb_lite_dev_gpio.sv:46.18-46.21
+        output port is not read by any instance of the module (1 bit); driven by: port irq[0] of
+        cell gpio
+        ($paramod\tcb_dev_gpio\GPIO_DAT=s32'00000000000000000000000000100000\GPIO_CDC=s32'00000000000000000000000000000010\SYS_DAT=s32'00000000000000000000000000100000\SYS_IEN=s32'00000000000000000000000000000000\SYS_IRQ=s32'11111111111111111111111111111111\SYS_MIN=s32'00000000000000000000000000000001)
+   22. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   23. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req [39:32]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (8 bits)
+   24. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req [72:42]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (31 bits)
+   25. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (1 bit)
+   26. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   27. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   28. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   29. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   30. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).irq_rx  [unused]  tcb_lite_dev_uart.sv:43.18-43.24
+        output port is not read by any instance of the module (1 bit); driven by: port irq_rx[0] of
+        cell uart
+        ($paramod\tcb_dev_uart\UART_BDR=s32'00000000000000000000000000001001\UART_DAT=s32'00000000000000000000000000001000\FIFO_SIZ=s32'00000000000000000000000000100000\CFG_TX_BDR_WEN=s32'00000000000000000000000000000000\CFG_TX_BDR_RST=s32'00000000000000000000000110110010\CFG_TX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_TX_IRQ_RST=s32'0000000000000000000000000000000x\CFG_RX_BDR_WEN=s32'00000000000000000000000000000000\CFG_RX_BDR_RST=s32'00000000000000000000000110110010\CFG_RX_SMP_WEN=s32'00000000000000000000000000000000\CFG_RX_SMP_RST=s32'00000000000000000000000011011001\CFG_RX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_RX_IRQ_RST=s32'0000000000000000000000000000000x\SYS_DAT=s32'00000000000000000000000000100000\SYS_MIN=s32'00000000000000000000000000000001)
+   31. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).irq_tx  [unused]  tcb_lite_dev_uart.sv:42.18-42.24
+        output port is not read by any instance of the module (1 bit); driven by: port irq_tx[0] of
+        cell uart
+        ($paramod\tcb_dev_uart\UART_BDR=s32'00000000000000000000000000001001\UART_DAT=s32'00000000000000000000000000001000\FIFO_SIZ=s32'00000000000000000000000000100000\CFG_TX_BDR_WEN=s32'00000000000000000000000000000000\CFG_TX_BDR_RST=s32'00000000000000000000000110110010\CFG_TX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_TX_IRQ_RST=s32'0000000000000000000000000000000x\CFG_RX_BDR_WEN=s32'00000000000000000000000000000000\CFG_RX_BDR_RST=s32'00000000000000000000000110110010\CFG_RX_SMP_WEN=s32'00000000000000000000000000000000\CFG_RX_SMP_RST=s32'00000000000000000000000011011001\CFG_RX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_RX_IRQ_RST=s32'0000000000000000000000000000000x\SYS_DAT=s32'00000000000000000000000000100000\SYS_MIN=s32'00000000000000000000000000000001)
+   32. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   33. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req [39:32]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (8 bits)
+   34. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req [72:44]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (29 bits)
+   35. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (1 bit)
+   36. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   37. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   38. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   39. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   40. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:Not$N]; driven by: port Y[0] of cell
+        $not$tcb_lite_lib_decoder.sv:77$N ($not)
+   41. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+        input port is never used (1 bit)
+   42. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   43. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
+        input port is never used (1 bit)
+   44. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (38 bits)
+   45. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.req [75:70]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (6 bits)
+   46. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   47. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.rsp [34:0]  [unused]  tcb_lite_if.sv:65.11-65.14
+        input port is never used (35 bits)
+   48. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+   49. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   50. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.trn  [unused]  tcb_lite_if.sv:72.11-72.14
+        input port is never used (1 bit)
+   51. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   52. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   53. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:Not$N]; driven by: port Y[0] of cell
+        $not$tcb_lite_lib_decoder.sv:77$N ($not)
+   54. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+        input port is never used (1 bit)
+   55. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   56. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
+        input port is never used (1 bit)
+   57. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (38 bits)
+   58. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req [75:70]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (6 bits)
+   59. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req_dly [75:0]  [unused]
+        input port is never used (76 bits)
+   60. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.rsp [34:0]  [unused]  tcb_lite_if.sv:65.11-65.14
+        input port is never used (35 bits)
+   61. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+   62. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   63. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.trn  [unused]  tcb_lite_if.sv:72.11-72.14
+        input port is never used (1 bit)
+   64. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (1 bit)
+   65. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   66. tcb_lite_lib_demultiplexer#(IFN=2).man[0].clk  [unused]
+        input port is never used (1 bit)
+   67. tcb_lite_lib_demultiplexer#(IFN=2).man[0].idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   68. tcb_lite_lib_demultiplexer#(IFN=2).man[0].req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   69. tcb_lite_lib_demultiplexer#(IFN=2).man[0].rst  [unused]
+        input port is never used (1 bit)
+   70. tcb_lite_lib_demultiplexer#(IFN=2).man[0].stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   71. tcb_lite_lib_demultiplexer#(IFN=2).man[0].trn  [unused]  tcb_lite_if.sv:72.11-72.14
+        input port is never used (1 bit)
+   72. tcb_lite_lib_demultiplexer#(IFN=2).man[0].trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   73. tcb_lite_lib_demultiplexer#(IFN=2).man[1].clk  [unused]
+        input port is never used (1 bit)
+   74. tcb_lite_lib_demultiplexer#(IFN=2).man[1].idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   75. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   76. tcb_lite_lib_demultiplexer#(IFN=2).man[1].rst  [unused]
+        input port is never used (1 bit)
+   77. tcb_lite_lib_demultiplexer#(IFN=2).man[1].stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   78. tcb_lite_lib_demultiplexer#(IFN=2).man[1].trn  [unused]  tcb_lite_if.sv:72.11-72.14
+        input port is never used (1 bit)
+   79. tcb_lite_lib_demultiplexer#(IFN=2).man[1].trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   80. tcb_lite_lib_demultiplexer#(IFN=2).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   81. tcb_lite_lib_demultiplexer#(IFN=2).sub.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   82. tcb_lite_lib_demultiplexer#(IFN=2).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   83. tcb_lite_lib_demultiplexer#(IFN=2).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   84. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+        input port is never used (1 bit)
+   85. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   86. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   87. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+   88. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   89. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.trn  [unused]  tcb_lite_if.sv:72.11-72.14
+        input port is never used (1 bit)
+   90. tcb_lite_lib_logsize2byteena#(ALIGNED=1).man.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   91. tcb_lite_lib_logsize2byteena#(ALIGNED=1).req_ndn  [unused]  tcb_lite_lib_logsize2byteena.sv:66.33-66.40
+        wire is never used (1 bit) [same net as \sub.req_dly [72]]
+   92. tcb_lite_lib_logsize2byteena#(ALIGNED=1).rsp_ndn  [unused]  tcb_lite_lib_logsize2byteena.sv:66.42-66.49
+        wire is never used (1 bit) [same net as \sub.req_dly [148]]
+   93. tcb_lite_lib_logsize2byteena#(ALIGNED=1).rsp_siz [1:0]  [unused]  tcb_lite_lib_logsize2byteena.sv:68.42-68.49
+        wire is never used (2 bits) [same net as \sub.req_dly [112]]
+   94. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+        input port is never used (1 bit)
+   95. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   96. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.req [35:32]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (4 bits)
+   97. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.req_dly [35:0]  [unused]
+        input port is never used (36 bits)
+   98. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.req_dly [113:40]  [unused]
+        input port is never used (74 bits)
+   99. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.req_dly [151:116]  [unused]
+        input port is never used (36 bits)
+  100. tcb_lite_lib_logsize2byteena#(ALIGNED=1).sub.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+       ... and 14 more (-max-violations 100; the JSON file has them all)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).add_inc  [assign]  r5p_mouse.sv:190.29-190.36
+        a procedural assignment gives it `x` on some path
+    2. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).add_op1 [32:0]  [assign]  r5p_mouse.sv:191.29-191.36
+        a procedural assignment gives it `x` on some path
+    3. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).add_op2 [32:0]  [assign]  r5p_mouse.sv:192.29-192.36
+        a procedural assignment gives it `x` on some path
+    4. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bru_tkn  [assign]  r5p_mouse.sv:216.29-216.36
+        a procedural assignment gives it `x` on some path
+    5. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_adr [31:0]  [assign]  r5p_mouse.sv:155.29-155.36
+        a procedural assignment gives it `x` on some path
+    6. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_gpr  [assign]  r5p_mouse.sv:153.29-153.36
+        a procedural assignment gives it `x` on some path
+    7. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_siz [1:0]  [assign]  r5p_mouse.sv:156.29-156.36
+        a procedural assignment gives it `x` on some path
+    8. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_vld  [assign]  r5p_mouse.sv:148.29-148.36
+        a procedural assignment gives it `x` on some path
+    9. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_wdt [31:0]  [assign]  r5p_mouse.sv:157.29-157.36
+        a procedural assignment gives it `x` on some path
+   10. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).bus_xrw [2:0]  [assign]  r5p_mouse.sv:154.29-154.36
+        a procedural assignment gives it `x` on some path
+   11. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).ctl_nxt [1:0]  [assign]  r5p_mouse.sv:165.29-165.36
+        a procedural assignment gives it `x` on some path
+   12. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).ifu_pcn [31:0]  [assign]  r5p_mouse.sv:170.29-170.36
+        a procedural assignment gives it `x` on some path
+   13. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).log_op1 [31:0]  [assign]  r5p_mouse.sv:198.29-198.36
+        a procedural assignment gives it `x` on some path
+   14. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).log_op2 [31:0]  [assign]  r5p_mouse.sv:199.29-199.36
+        a procedural assignment gives it `x` on some path
+   15. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).log_val [31:0]  [assign]  r5p_mouse.sv:200.29-200.36
+        a procedural assignment gives it `x` on some path
+   16. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_ext [32:0]  [assign]  r5p_mouse.sv:206.29-206.36
+        a procedural assignment gives it `x` on some path
+   17. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op1 [31:0]  [assign]  r5p_mouse.sv:203.29-203.36
+        a procedural assignment gives it `x` on some path
+   18. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_op2 [4:0]  [assign]  r5p_mouse.sv:204.29-204.36
+        a procedural assignment gives it `x` on some path
+   19. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
+        a procedural assignment gives it `x` on some path
+   20. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).memrd_mem_DATA [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   21. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rsp [34:3]  [cell]  tcb_lite_if.sv:65.11-65.14
+        it is computed by an operator with a constant `x` operand
+   22. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [cell]  tcb_dev_gpio.sv:50.33-50.40
+        it is computed by an operator with a constant `x` operand
+   23. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.38-70.48
+        a procedural assignment gives it `x` on some path
+   24. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_rdt [31:0]  [assign]  tcb_dev_uart.sv:54.32-54.39
+        a procedural assignment gives it `x` on some path
+   25. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.26-70.36
+        a procedural assignment gives it `x` on some path
+   26. tcb_dev_uart_fifo#(SIZ=32,DAT=8).memrd_mem_DATA [7:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   27. tcb_lite_lib_demultiplexer#(IFN=2).man[0].req [75:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   28. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  latch                   1        0
+  portwidth              12        0
+  stuck                   7        0
+  undriven                2        0
+  unused                114        0
+  xsource                28        0
+  total                 164        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  looppath, multidriven, power, rdc, reconv, rstsync, tristate
+==== end of checkrtl report ====

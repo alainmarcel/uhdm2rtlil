@@ -54,9 +54,72 @@ Options (`help checkrtl` prints the same list):
 | `-expect <id> <n>` | Fail unless rule `<id>` has exactly `n` findings. Used by the tests. |
 | `-sync-modules <file.json>` | For `cdc`: module names to trust as synchronizers. |
 | `-waivers <file.json>` | Findings that are known and accepted; see "Waivers". |
-| `-json <file>` | Also write every finding, with the attributes of its wire, to `<file>`. |
+| `-json <file>` | Also write the report to `<file>` as JSON; see "Output". |
+| `-max-violations <n>` | List at most `n` violations of each rule in the printed report (default 100, 0 for all). The counts and the JSON file are always complete. |
 
 The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
+
+### Output
+
+The command ends with a report, between two marker lines. It lists the clocks
+and the resets of the design, then every violation, grouped by rule and in a
+fixed order (module, signal, bit), then the counts. Waived violations are
+listed after the others of their rule, marked `WAIVED`, with the reason.
+
+```
+==== checkrtl report ====
+
+Clocks: 2 domains, 12 flip-flop bits
+  clk_a                        4 flip-flop bits (4 on the clock itself)
+  clk_b                        8 flip-flop bits (8 on the clock itself)
+
+Resets: 1 asynchronous, 1 synchronous
+  rst_n                        8 flip-flop bits (asynchronous, active low)
+  clear                        4 flip-flop bits (synchronous, active high)
+  (no reset)                   2 flip-flop bits
+
+Violations: 2, 1 waived
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. top.leak [3:0]  [single_flop]  top.sv:21.17-21.21
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.spare_in  [unused]  top.sv:6.24-6.32
+        input port is never used (1 bit)
+     - top.dbg [3:0]  [unused]  WAIVED  top.sv:10.49-10.52
+        wire is driven but never used (4 bits)
+        waiver: (* checkrtl_waive *) on the signal
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  unused                  1        1
+  total                   2        1
+  no violation of: combloop, initonly, multidriven, rdc, undriven
+==== end of checkrtl report ====
+```
+
+Each violation has its place (`module.signal [bits]`), its kind in brackets,
+and the source location of the signal. A parameterised module is named
+`fifo#(W=8,D=16)`. Yosys gets one warning for the run, with the number of
+violations.
+
+A reset is listed with its nature. An asynchronous reset is one in the
+sensitivity list (or the asynchronous pin of a flip-flop cell); it is active
+high when the flop reacts to its rising edge. A synchronous reset is the
+signal a clocked block tests first, with a branch that only assigns
+constants (`if (rst) q <= 0; else ...`), or the synchronous reset pin of a
+flip-flop cell; a synchronous set or clear written that way is listed too.
+The level is the one of the signal the designer wrote: `if (!rst_n)` is
+`rst_n`, active low, looking through inverters of the same module.
+
+`-json <file>` writes the same content for scripts: `rules`, `summary` (the
+counts, with the description of each rule), `clocks`, `resets` (name, `type`
+`asynchronous` or `synchronous`, bits active high and low), `modules`, and
+`findings`: one object per violation, waived or not, with rule, kind, module,
+wire, range, source location, the attributes of the wire, and the text.
 
 ### Phases
 
@@ -70,21 +133,12 @@ The command always works in this order, and prints what each phase found.
    and annotated on the graph: every node on a loop carries the loop's id
    (`CombGraph::loop_of`), for the phases that follow.
 3. **Clock and reset tracing.** The design is elaborated and every clock and
-   asynchronous reset is traced to its root. The report lists the clock
-   domains with their flip-flop bits, how many of those are on the clock
-   itself, on a gated clock, or on a divided clock (and the registers that
-   divide it), the memory write ports, and the reset domains.
-4. **Checks.** `undriven`, `initonly`, `unused`, `multidriven`, `cdc`, `rdc`.
-
-```
-Phase 3: clock and reset tracing.
-  20 instances, 25 flip-flop bits, 2 clock domains.
-    clock clk_b      12 flip-flop bits (12 on the clock itself)
-    clock clk_a      13 flip-flop bits (11 on the clock itself, 1 on a gated clock, 1 on a divided clock)
-        divided clock from register u_div.t
-  0 asynchronous reset domains.
-    no asynchronous reset   25 flip-flop bits
-```
+   reset is traced to its root: the clock domains with their flip-flop bits
+   (on the clock itself, on a gated clock, on a divided clock, and the
+   registers that divide it), the memory write ports, and the resets,
+   asynchronous and synchronous, with their active level. The report at the
+   end lists them.
+4. **Checks.** Every rule that is enabled, then the report.
 
 ### What is left out by default
 
@@ -114,7 +168,7 @@ Phase 3: clock and reset tracing.
 | `checks/multi_driver.cc` | Rule `multidriven`. |
 | `clock_elab.h` | Internal: the elaboration behind `DesignCdc`, shared by the rule files that work on the elaborated design. |
 | `checks/design_rules.cc` | The rules that work on the elaborated design (`cdc`, `rdc` ...): one shared path from per-instance findings to reports. |
-| `tests/` | One subdirectory per rule; in it, one `<name>.sv` or `.il` design and one `<name>.ys` script per test. `run_tests.sh` runs them all. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
+| `tests/` | One subdirectory per rule; in it, per test, a `<name>.sv` or `.il` design, a `<name>.ys` script, and `<name>.expected`: the reports the script must produce. `run_tests.sh` runs them all and compares. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
 
 Build and test from the repository root:
 
@@ -122,6 +176,13 @@ Build and test from the repository root:
 cd build && make checkrtl        # build/checkrtl.so
 cd build && make test-checkrtl   # runs tests/run_tests.sh
 ```
+
+The tests check themselves: a test passes when its script succeeds and the
+report of every `checkrtl` run in it is the one in `<name>.expected`. When a
+report differs, the runner shows the difference. Look at it; if the new
+report is right, record it with `tests/run_tests.sh --update`, and if it is
+not, fix the code. The numbers in names a frontend makes up (`$and$12`) are
+not compared.
 
 `test/checkrtl_sweep.py` runs the command over every test design of the
 repository and cross-checks the findings against the RTL; see the end of this
@@ -734,7 +795,8 @@ misspelt waiver does not go unnoticed.
    in `check.cc`.
 3. Add the file to `CHECKRTL_SOURCES` in the top-level `CMakeLists.txt`.
 4. Add `tests/<rule>/<name>.sv` and `tests/<rule>/<name>.ys`, ending the script with
-   `checkrtl -expect <rule> <n>`.
+   `checkrtl -expect <rule> <n>`; create `<name>.expected` with
+   `tests/run_tests.sh --update`, and read it before committing it.
 
 ## Sweep over the repository's tests
 
@@ -753,8 +815,23 @@ human, and records where `checkrtl` and `check` disagree.
 Outputs: `results.tsv` (one line per test), `findings.jsonl` (one line per
 finding, with the cross-check fields), `summary.txt`.
 
+The sweep checks itself too. Every test directory has a `checkrtl.expected`:
+the report `checkrtl` prints for that design. With `--strict`, a test whose
+report differs fails, and the differences are written to
+`build/checkrtl_sweep/deviations.txt`. Look at them; if the new reports are
+right, record them, and if not, fix the code:
+
+```
+python3 checkrtl_sweep.py --strict                          # run and compare
+python3 checkrtl_sweep.py --report-only --update-expected   # accept the last run
+```
+
+A change to the frontend that changes what a design looks like in RTLIL can
+change a report: the same rule applies.
+
 `.github/workflows/checkrtl.yml` runs the unit tests and then the sweep with
-`--strict` on every push to main and on pull requests that touch the plugin.
-Findings in the test designs do not fail it. It fails when `checkrtl` crashes
-or times out on a design, or when its loops or multiple drivers and Yosys's
-differ on a test that `test/checkrtl_sweep_expected.txt` does not list.
+`--strict` on every push to main and on pull requests that touch the sources
+or the tests. It fails when `checkrtl` crashes or times out on a design, when
+a report is not the expected one, or when its loops or multiple drivers and
+Yosys's differ on a test that `test/checkrtl_sweep_expected.txt` does not
+list.

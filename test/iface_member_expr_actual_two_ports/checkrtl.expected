@@ -1,0 +1,25 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 0 asynchronous, 2 synchronous
+  rst                          1 flip-flop bit (synchronous, active high)
+  {rst, d.flReset}             8 flip-flop bits (synchronous, active high)
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. leaf.pb.clk  [unused]  dut.sv:11.27-11.30
+        input port is never used (1 bit)
+    2. leaf.pb.rst  [unused]  dut.sv:11.32-11.35
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

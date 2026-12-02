@@ -1,0 +1,31 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. err_xz_size_argcount.q  [undriven]
+        wire has no driver (1 bit); used by: port B[0] of cell $add$dut.sv:15$N ($add); port B[0]
+        of cell $add$dut.sv:15$N ($add); port B[0] of cell $add$dut.sv:15$N ($add) (and 1 more)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. err_xz_size_argcount.bad_range [2:0]  [unused]  dut.sv:28.17-28.26
+        wire is driven but never used (3 bits); driven by: constant in connect \bad_range = 3'000
+    2. err_xz_size_argcount.data_x [3:0]  [unused]  dut.sv:24.15-24.21
+        wire is driven but never used (4 bits); driven by: constant in connect \data_x = 4'x
+    3. err_xz_size_argcount.z2 [7:0]  [unused]  dut.sv:31.15-31.17
+        wire is driven but never used (8 bits) [same net as
+        $auto$expression.cpp:import_operation$N [0]]; driven by: port Y[0] of cell
+        $add$dut.sv:15$N ($add)
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  unused                  3        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

@@ -1,0 +1,522 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 17152
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:25$N
+        ($eq)
+    2. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:24$N
+        ($eq)
+    3. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:25$N
+        ($eq)
+    4. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:24$N
+        ($eq)
+    5. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:25$N
+        ($eq)
+    6. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:24$N
+        ($eq)
+    7. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:25$N
+        ($eq)
+    8. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:24$N
+        ($eq)
+    9. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   10. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell $eq$dut.sv:24$N
+        ($eq)
+   11. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   12. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   13. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   14. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   15. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   16. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   17. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   18. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   19. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   20. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   21. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   22. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   23. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   24. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   25. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   26. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   27. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   28. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   29. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   30. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   31. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   32. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   33. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   34. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   35. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   36. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   37. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   38. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   39. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   40. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   41. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   42. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   43. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   44. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   45. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   46. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   47. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   48. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   49. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   50. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   51. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   52. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   53. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   54. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   55. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   56. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   57. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   58. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   59. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   60. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   61. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   62. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   63. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_FUNC  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   64. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).C_WIRE  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   65. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   66. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   67. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   68. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   69. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   70. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   71. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   72. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   73. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   74. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   75. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   76. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   77. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   78. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   79. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   80. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   81. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   82. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   83. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   84. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   85. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   86. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   87. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   88. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   89. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   90. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   91. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   92. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   93. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   94. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   95. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   96. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   97. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+   98. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+   99. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_FUNC [1:0]  [initonly]  dut.sv:22.25-22.31
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:25$N ($eq)
+  100. evil#(HI=1,LO=0,SPAN=1,A_VAL=0,+2 more).C_WIRE [1:0]  [initonly]  dut.sv:22.17-22.23
+        wire has an initial value but no driver (2 bits); used by: port B[0] of cell
+        $eq$dut.sv:24$N ($eq)
+       ... and 4188 more (-max-violations 100; the JSON file has them all)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+    2. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+    3. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+    4. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+    5. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+    6. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+    7. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+    8. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+    9. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   10. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   11. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   12. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   13. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   14. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   15. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   16. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   17. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   18. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   19. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   20. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   21. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   22. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   23. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   24. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   25. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   26. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   27. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   28. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   29. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   30. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   31. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   32. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   33. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   34. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   35. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   36. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   37. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   38. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   39. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   40. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   41. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   42. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   43. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   44. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   45. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   46. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   47. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   48. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   49. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   50. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   51. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   52. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   53. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   54. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   55. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   56. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   57. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   58. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   59. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   60. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   61. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   62. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   63. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   64. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   65. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   66. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   67. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   68. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   69. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   70. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   71. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   72. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   73. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   74. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   75. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   76. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   77. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   78. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   79. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   80. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   81. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   82. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   83. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   84. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   85. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   86. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   87. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   88. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   89. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   90. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   91. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   92. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   93. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+   94. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+   95. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.F_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   96. evil#(HI=0,LO=0,SPAN=1,A_VAL=0,+2 more).blk.i [31:0]  [unconnected]
+        wire is neither driven nor used (32 bits)
+   97. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).blk.A_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   98. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).blk.B_WIRE  [unconnected]
+        wire is neither driven nor used (1 bit)
+   99. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).blk.D  [unconnected]
+        wire is neither driven nor used (1 bit)
+  100. evil#(HI=0,LO=0,SPAN=1,A_VAL=1,+2 more).blk.E  [unconnected]
+        wire is neither driven nor used (1 bit)
+       ... and 12764 more (-max-violations 100; the JSON file has them all)
+
+Summary
+  rule           violations   waived
+  initonly             4288        0
+  unused              12864        0
+  total               17152        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

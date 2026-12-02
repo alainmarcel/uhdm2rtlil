@@ -1,0 +1,73 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 103 flip-flop bits
+  clk                          103 flip-flop bits (103 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst                          103 flip-flop bits (asynchronous, active high)
+
+Violations: 24
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. r5p_mouse.bus_err  [unused]  r5p_mouse.sv:159.29-159.36
+        wire is never used (1 bit) [same net as \tcb_err]
+    2. r5p_mouse.dec_fn7 [4:0]  [unused]  r5p_mouse.sv:180.29-180.36
+        wire is driven but never used (5 bits) [same net as $auto$rtlil.cc:Mux$N [25], \dec_imb
+        [5] and 5 more]; driven by: port Y[25] of cell $mux$r5p_mouse.sv:224$N ($mux)
+    3. r5p_mouse.dec_fn7 [6]  [unused]  r5p_mouse.sv:180.29-180.36
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Mux$N [31], \dec_imb
+        [12] and 75 more]; driven by: port Y[31] of cell $mux$r5p_mouse.sv:224$N ($mux)
+    4. r5p_mouse.ifu_mux [1:0]  [unused]  r5p_mouse.sv:172.29-172.36
+        wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]]; driven
+        by: port Y[0] of cell $mux$r5p_mouse.sv:224$N ($mux)
+    5. r5p_mouse.tcb_err  [unused]  r5p_mouse.sv:48.29-48.36
+        input port is never used (1 bit) [same net as \bus_err]
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. r5p_mouse.add_inc  [assign]  r5p_mouse.sv:190.29-190.36
+        a procedural assignment gives it `x` on some path
+    2. r5p_mouse.add_op1 [32:0]  [assign]  r5p_mouse.sv:191.29-191.36
+        a procedural assignment gives it `x` on some path
+    3. r5p_mouse.add_op2 [32:0]  [assign]  r5p_mouse.sv:192.29-192.36
+        a procedural assignment gives it `x` on some path
+    4. r5p_mouse.bru_tkn  [assign]  r5p_mouse.sv:216.29-216.36
+        a procedural assignment gives it `x` on some path
+    5. r5p_mouse.bus_adr [31:0]  [assign]  r5p_mouse.sv:155.29-155.36
+        a procedural assignment gives it `x` on some path
+    6. r5p_mouse.bus_gpr  [assign]  r5p_mouse.sv:153.29-153.36
+        a procedural assignment gives it `x` on some path
+    7. r5p_mouse.bus_siz [1:0]  [assign]  r5p_mouse.sv:156.29-156.36
+        a procedural assignment gives it `x` on some path
+    8. r5p_mouse.bus_vld  [assign]  r5p_mouse.sv:148.29-148.36
+        a procedural assignment gives it `x` on some path
+    9. r5p_mouse.bus_wdt [31:0]  [assign]  r5p_mouse.sv:157.29-157.36
+        a procedural assignment gives it `x` on some path
+   10. r5p_mouse.bus_xrw [2:0]  [assign]  r5p_mouse.sv:154.29-154.36
+        a procedural assignment gives it `x` on some path
+   11. r5p_mouse.ctl_nxt [1:0]  [assign]  r5p_mouse.sv:165.29-165.36
+        a procedural assignment gives it `x` on some path
+   12. r5p_mouse.ifu_pcn [31:0]  [assign]  r5p_mouse.sv:170.29-170.36
+        a procedural assignment gives it `x` on some path
+   13. r5p_mouse.log_op1 [31:0]  [assign]  r5p_mouse.sv:198.29-198.36
+        a procedural assignment gives it `x` on some path
+   14. r5p_mouse.log_op2 [31:0]  [assign]  r5p_mouse.sv:199.29-199.36
+        a procedural assignment gives it `x` on some path
+   15. r5p_mouse.log_val [31:0]  [assign]  r5p_mouse.sv:200.29-200.36
+        a procedural assignment gives it `x` on some path
+   16. r5p_mouse.shf_ext [32:0]  [assign]  r5p_mouse.sv:206.29-206.36
+        a procedural assignment gives it `x` on some path
+   17. r5p_mouse.shf_op1 [31:0]  [assign]  r5p_mouse.sv:203.29-203.36
+        a procedural assignment gives it `x` on some path
+   18. r5p_mouse.shf_op2 [4:0]  [assign]  r5p_mouse.sv:204.29-204.36
+        a procedural assignment gives it `x` on some path
+   19. r5p_mouse.shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  unused                  5        0
+  xsource                19        0
+  total                  24        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

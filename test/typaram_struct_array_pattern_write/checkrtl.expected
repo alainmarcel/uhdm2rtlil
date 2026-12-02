@@ -1,0 +1,25 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 86 flip-flop bits
+  clk_i                        86 flip-flop bits (86 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_ni                       86 flip-flop bits (asynchronous, active low)
+
+Violations: 2
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. producer$typaram_1_1_32_43.resp_o[0] [42]  [constant]  dut.sv:25.24-25.30
+        the register only ever gets the constant 1'b0
+    2. producer$typaram_1_1_32_43.resp_o[1] [41:0]  [constant]  dut.sv:25.24-25.30
+        the register only ever gets the constant 2'b00, for 2 bits in 2 places: resp_o[1] [0],
+        resp_o[1] [41]
+
+Summary
+  rule           violations   waived
+  stuck                   2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,35 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   9 flip-flop bits
+
+Violations: 4
+
+  multidriven: a signal with more than one driver
+    1. err_nonconst_select.row [7:0]  [multidriven]  dut.sv:11.15-11.18
+        signal has 2 drivers (8 bits): module input port d [4]; port Y[4] of cell
+        $auto$expression.cpp:import_bit_select_inner$N ($mux)
+
+  undriven: a signal that is read but has no driver
+    1. err_nonconst_select.tgt  [undriven]  dut.sv:26.15-26.18
+        8 of 8 array elements have no driver (64 bits): [0-7]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. err_nonconst_select.acc [8:0]  [unused]  dut.sv:12.16-12.19
+        wire is driven but never used (9 bits); driven by: process assignment target in clocked
+        process $proc$dut.sv:21$N
+    2. err_nonconst_select.acc [15:9]  [unconnected]  dut.sv:12.16-12.19
+        wire is neither driven nor used (7 bits)
+
+Summary
+  rule           violations   waived
+  multidriven             1        0
+  undriven                1        0
+  unused                  2        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

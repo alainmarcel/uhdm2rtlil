@@ -1,0 +1,28 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 32 flip-flop bits
+  clk                          32 flip-flop bits (32 on the clock itself; 2 memory write ports)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   32 flip-flop bits
+
+Violations: 4
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. genscope_memory_byte_enable_write.genblk1[0].q_reg [15:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. genscope_memory_byte_enable_write.genblk1[1].q_reg [15:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    3. genscope_memory_byte_enable_write.memrd_mem_reg_DATA [15:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    4. genscope_memory_byte_enable_write.memrd_mem_reg_DATA_1 [15:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  xsource                 4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused
+==== end of checkrtl report ====

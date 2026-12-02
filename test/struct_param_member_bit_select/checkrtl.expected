@@ -1,0 +1,32 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 7
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.d_i [0]  [unused]  dut.sv:35.22-35.25
+        input port is never used (1 bit)
+    2. dut.d_i [2]  [unused]  dut.sv:35.22-35.25
+        input port is never used (1 bit)
+    3. dut.d_i [5]  [unused]  dut.sv:35.22-35.25
+        input port is never used (1 bit)
+    4. dut.d_i [7]  [unused]  dut.sv:35.22-35.25
+        input port is never used (1 bit)
+    5. dut.q_i [1]  [unused]  dut.sv:36.22-36.25
+        input port is never used (1 bit)
+    6. dut.q_i [4:3]  [unused]  dut.sv:36.22-36.25
+        input port is never used (2 bits)
+    7. dut.q_i [6]  [unused]  dut.sv:36.22-36.25
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                  7        0
+  total                   7        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,74 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 4 flip-flop bits
+  clk                          3 flip-flop bits (2 on the clock itself, 1 on a gated clock)
+      1 of them have a clock that goes through a combinational loop
+  en                           1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+      1 of them have a clock that goes through a combinational loop
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        2 flip-flop bits (asynchronous, active high on 1 bits, low on 1)
+  (no reset)                   2 flip-flop bits
+
+Violations: 6
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. looppath.fb  [combloop]  looppath.sv:15.11-15.13
+        combinational loop through 1 signal bit: \fb -> \fb
+    2. looppath.osc  [combloop]  looppath.sv:10.11-10.14
+        combinational loop through 2 signal bits: \osc -> $auto$rtlil.cc:Not$N -> \osc
+    3. looppath.sticky  [combloop]  looppath.sv:21.11-21.17
+        combinational loop through 1 signal bit: \sticky -> \sticky
+
+  looppath: a clock or an asynchronous reset that goes through a combinational loop
+    1. looppath.y [0]  [clock]  looppath.sv:7.24-7.25
+        clock osc of 1 flip-flop bit goes through a combinational loop; this is the first of them
+    2. looppath.y [1]  [clock]  looppath.sv:7.24-7.25
+        clock gated of 1 flip-flop bit goes through a combinational loop; this is the first of them
+    3. looppath.y [2]  [reset]  looppath.sv:7.24-7.25
+        asynchronous reset sticky of 1 flip-flop bit goes through a combinational loop; this is the
+        first of them
+
+Summary
+  rule           violations   waived
+  combloop                3        0
+  looppath                3        0
+  total                   6        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 4 flip-flop bits
+  clk                          3 flip-flop bits (2 on the clock itself, 1 on a gated clock)
+      1 of them have a clock that goes through a combinational loop
+  en                           1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+      1 of them have a clock that goes through a combinational loop
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        2 flip-flop bits (asynchronous, active high on 1 bits, low on 1)
+  (no reset)                   2 flip-flop bits
+
+Violations: 6
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. looppath.fb  [combloop]  looppath.sv:15.11-15.13
+        combinational loop through 1 signal bit: \fb -> \fb
+    2. looppath.osc  [combloop]  looppath.sv:10.11-10.14
+        combinational loop through 2 signal bits: \osc -> $looppath.sv:11$not$N_Y -> \osc
+    3. looppath.sticky  [combloop]  looppath.sv:21.11-21.17
+        combinational loop through 1 signal bit: \sticky -> \sticky
+
+  looppath: a clock or an asynchronous reset that goes through a combinational loop
+    1. looppath.y [0]  [clock]  looppath.sv:7.24-7.25
+        clock osc of 1 flip-flop bit goes through a combinational loop; this is the first of them
+    2. looppath.y [1]  [clock]  looppath.sv:7.24-7.25
+        clock gated of 1 flip-flop bit goes through a combinational loop; this is the first of them
+    3. looppath.y [2]  [reset]  looppath.sv:7.24-7.25
+        asynchronous reset sticky of 1 flip-flop bit goes through a combinational loop; this is the
+        first of them
+
+Summary
+  rule           violations   waived
+  combloop                3        0
+  looppath                3        0
+  total                   6        0
+==== end of checkrtl report ====

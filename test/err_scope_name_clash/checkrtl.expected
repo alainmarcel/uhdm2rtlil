@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. err_scope_name_clash.acc [3:0]  [unused]  dut.sv:8.15-8.18
+        wire is never used (4 bits) [same net as \a [0], \y [0] and 1 more]
+    2. err_scope_name_clash.named  [unused]  dut.sv:7.9-7.14
+        wire is never used (1 bit) [same net as \a [0], \y [0] and 1 more]
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

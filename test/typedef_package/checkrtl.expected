@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. top.b_enum [7:0]  [initonly]  dut.sv:12.26-12.42
+        wire has an initial value but no driver (8 bits); used by: port A[0] of cell $eq$dut.sv:15$N
+        ($eq)
+
+Summary
+  rule           violations   waived
+  initonly                1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

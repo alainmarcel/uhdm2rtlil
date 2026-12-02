@@ -1,0 +1,34 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 8
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. matcher.register_if[0].value [31:0]  [unused]  dut.sv:17.16-17.21
+        input port is never used (32 bits)
+    2. matcher.register_if[1].value [31:0]  [unused]  dut.sv:17.16-17.21
+        input port is never used (32 bits)
+    3. matcher.register_if[2].value [31:0]  [unused]  dut.sv:17.16-17.21
+        input port is never used (32 bits)
+    4. matcher.register_if[3].value [7:0]  [unused]  dut.sv:17.16-17.21
+        input port is never used (8 bits)
+    5. matcher.register_if[3].value [31:12]  [unused]  dut.sv:17.16-17.21
+        input port is never used (20 bits)
+    6. matcher.register_if[4].value [31:0]  [unused]  dut.sv:17.16-17.21
+        input port is never used (32 bits)
+    7. matcher.register_if[5].value [6:0]  [unused]  dut.sv:17.16-17.21
+        input port is never used (7 bits)
+    8. matcher.register_if[5].value [31:8]  [unused]  dut.sv:17.16-17.21
+        input port is never used (24 bits)
+
+Summary
+  rule           violations   waived
+  unused                  8        0
+  total                   8        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

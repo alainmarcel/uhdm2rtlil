@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  undriven: a signal that is read but has no driver
+    1. top.a[3] [1:0]  [undriven]  dut.sv:6.16-6.17
+        wire has no driver (2 bits) [same net as \o [0]]; used by: process assignment value in
+        combinational process $auto$expression.cpp:import_expression$N
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
+  xsource
+==== end of checkrtl report ====

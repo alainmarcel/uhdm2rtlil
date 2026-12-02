@@ -1,0 +1,20 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. top.a  [initonly]  dut.sv:1.25-1.26
+        output port has an initial value but no driver (1 bit)
+
+Summary
+  rule           violations   waived
+  initonly                1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

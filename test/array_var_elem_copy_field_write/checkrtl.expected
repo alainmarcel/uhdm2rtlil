@@ -1,0 +1,27 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  multidriven: a signal with more than one driver
+    1. array_var_elem_copy_field_write.cycle  [multidriven]
+        signal has 2 drivers (1 bit): process assignment target in combinational process
+        $proc$dut.sv:41$N; process assignment target in combinational process $proc$dut.sv:47$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. array_var_elem_copy_field_write.predec_dyn [2:1]  [unused]  dut.sv:55.12-55.22
+        wire is driven but never used (2 bits) [same net as
+        $auto$expression.cpp:import_expression$N [1]]; driven by: port Y[1] of cell
+        $auto$expression.cpp:import_expression$N ($shiftx)
+
+Summary
+  rule           violations   waived
+  multidriven             1        0
+  unused                  1        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

@@ -1,0 +1,25 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 44 flip-flop bits
+  clk                          44 flip-flop bits (44 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   44 flip-flop bits
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. sync_nested_for_in_conditional.i [31:0]  [unconnected]  dut.sv:18.11-18.12
+        wire is neither driven nor used (32 bits)
+    2. sync_nested_for_in_conditional.j [31:0]  [unused]  dut.sv:18.14-18.15
+        wire is driven but never used (32 bits); driven by: process assignment target in clocked
+        process $proc$dut.sv:19$N
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

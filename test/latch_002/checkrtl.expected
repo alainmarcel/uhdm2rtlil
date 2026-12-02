@@ -1,0 +1,46 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 9
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. latch_002.dword [7:0]  [combloop]  dut.sv:3.4-3.9
+        8 combinational loops, one per bit, each through 3 signal bits: \dword [0] -> $N\dword [0]
+        -> \dword [0]
+    2. latch_002.dword [15:8]  [combloop]  dut.sv:3.4-3.9
+        8 combinational loops, one per bit, each through 3 signal bits: \dword [8] -> $N\dword [8]
+        -> \dword [8]
+    3. latch_002.dword [23:16]  [combloop]  dut.sv:3.4-3.9
+        8 combinational loops, one per bit, each through 3 signal bits: \dword [16] -> $N\dword [16]
+        -> \dword [16]
+    4. latch_002.dword [31:24]  [combloop]  dut.sv:3.4-3.9
+        8 combinational loops, one per bit, each through 3 signal bits: \dword [24] -> $N\dword [24]
+        -> \dword [24]
+    5. latch_002.dword [39:32]  [combloop]  dut.sv:3.4-3.9
+        8 combinational loops, one per bit, each through 3 signal bits: \dword [32] -> $N\dword [32]
+        -> \dword [32]
+    6. latch_002.dword [47:40]  [combloop]  dut.sv:3.4-3.9
+        8 combinational loops, one per bit, each through 3 signal bits: \dword [40] -> $N\dword [40]
+        -> \dword [40]
+    7. latch_002.dword [55:48]  [combloop]  dut.sv:3.4-3.9
+        8 combinational loops, one per bit, each through 3 signal bits: \dword [48] -> $N\dword [48]
+        -> \dword [48]
+    8. latch_002.dword [63:56]  [combloop]  dut.sv:3.4-3.9
+        8 combinational loops, one per bit, each through 3 signal bits: \dword [56] -> $N\dword [56]
+        -> \dword [56]
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. latch_002.dword [63:0]  [inferred]  dut.sv:3.4-3.9
+        latch inferred (64 bits): process $proc$dut.sv:9$N does not assign it on every path
+
+Summary
+  rule           violations   waived
+  combloop                8        0
+  latch                   1        0
+  total                   9        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, depth, fsm, initonly, looppath,
+  multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused, xsource
+==== end of checkrtl report ====

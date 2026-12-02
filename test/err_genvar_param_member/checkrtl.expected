@@ -1,0 +1,39 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 10
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. err_gpm_child#(B=1,D=4).o [-1:0]  [unused]  dut.sv:8.24-8.25
+        output port is not read by any instance of the module (2 bits); driven by: constant in
+        connect \o = 2'00
+    2. err_genvar_param_member.bm [64:0]  [unconnected]  dut.sv:71.16-71.18
+        wire is neither driven nor used (65 bits)
+    3. err_genvar_param_member.k [31:0]  [unconnected]  dut.sv:40.11-40.12
+        wire is neither driven nor used (32 bits)
+    4. err_genvar_param_member.outer[0].inner[0].shadow[0].t  [unconnected]
+        wire is neither driven nor used (1 bit)
+    5. err_genvar_param_member.outer[1].inner[0].shadow[0].t  [unconnected]
+        wire is neither driven nor used (1 bit)
+    6. err_genvar_param_member.reuse[0].again[0].u  [unconnected]
+        wire is neither driven nor used (1 bit)
+    7. err_genvar_param_member.rr  [unconnected]  dut.sv:75.5-75.7
+        wire is neither driven nor used (1 bit)
+    8. err_genvar_param_member.uu [2:0]  [unconnected]  dut.sv:68.5-68.7
+        wire is neither driven nor used (3 bits)
+    9. err_gpm_gen.loop[0].r  [unconnected]
+        wire is neither driven nor used (1 bit)
+   10. err_gpm_gen.loop[1].r [1:0]  [unconnected]
+        wire is neither driven nor used (2 bits)
+
+Summary
+  rule           violations   waived
+  unused                 10        0
+  total                  10        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

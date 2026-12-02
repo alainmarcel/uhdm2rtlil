@@ -1,0 +1,78 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  i_clk                        8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 19
+
+  multidriven: a signal with more than one driver
+    1. test.l_reg  [multidriven]  dut.sv:22.7-22.12
+        signal has 3 drivers (1 bit): port Y[0] of cell $logic_not$dut.sv:35.16-35.22$N
+        ($logic_not); port Y[0] of cell $logic_not$dut.sv:25.16-25.22$N ($logic_not); process
+        assignment target in clocked process $proc$dut.sv:27$N
+    2. test.o_reg  [multidriven]  dut.sv:5.30-5.35
+        signal has 2 drivers (1 bit): port o_out[0] of cell sm_inst (sub_mod); process assignment
+        target in clocked process $proc$dut.sv:27$N
+
+  undriven: a signal that is read but has no driver
+    1. test.ml1[0]  [undriven]  dut.sv:48.8-48.11
+        wire has no driver (1 bit); used by: port B[0] of cell
+        $auto$expression.cpp:import_bit_select_inner$N ($mux)
+    2. test.mr1  [undriven]  dut.sv:45.8-45.11
+        2 of 2 array elements have no driver (2 bits): [0-1]
+    3. test.mw1[0]  [undriven]  dut.sv:42.8-42.11
+        wire has no driver (1 bit); used by: port B[0] of cell
+        $auto$expression.cpp:import_bit_select_inner$N ($mux)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. test.i_reg  [unused]  dut.sv:5.23-5.28
+        input port is never used (1 bit)
+    2. test.l_reg  [unused]  dut.sv:22.7-22.12
+        wire is driven but never used (1 bit) [same net as $logic_not$dut.sv:25.16-25.22$N_Y,
+        $logic_not$dut.sv:35.16-35.22$N_Y]; driven by: port Y[0] of cell
+        $logic_not$dut.sv:25.16-25.22$N ($logic_not); port Y[0] of cell
+        $logic_not$dut.sv:35.16-35.22$N ($logic_not); process assignment target in clocked process
+        $proc$dut.sv:27$N
+    3. test.ml2[0]  [unused]  dut.sv:49.8-49.11
+        wire is driven but never used (1 bit); driven by: process assignment target in clocked
+        process $proc$dut.sv:59$N
+    4. test.ml2[1]  [unconnected]  dut.sv:49.8-49.11
+        wire is neither driven nor used (1 bit)
+    5. test.ml3[0]  [unused]  dut.sv:50.8-50.11
+        wire is driven but never used (1 bit); driven by: process assignment target in clocked
+        process $proc$dut.sv:66$N
+    6. test.ml3[1]  [unconnected]  dut.sv:50.8-50.11
+        wire is neither driven nor used (1 bit)
+    7. test.mr2[0]  [unused]  dut.sv:46.8-46.11
+        wire is driven but never used (1 bit); driven by: process assignment target in clocked
+        process $proc$dut.sv:59$N
+    8. test.mr2[1]  [unconnected]  dut.sv:46.8-46.11
+        wire is neither driven nor used (1 bit)
+    9. test.mr3[0]  [unused]  dut.sv:47.8-47.11
+        wire is driven but never used (1 bit); driven by: process assignment target in clocked
+        process $proc$dut.sv:66$N
+   10. test.mr3[1]  [unconnected]  dut.sv:47.8-47.11
+        wire is neither driven nor used (1 bit)
+   11. test.mw2[0]  [unused]  dut.sv:43.8-43.11
+        wire is driven but never used (1 bit); driven by: process assignment target in clocked
+        process $proc$dut.sv:59$N
+   12. test.mw2[1]  [unconnected]  dut.sv:43.8-43.11
+        wire is neither driven nor used (1 bit)
+   13. test.mw3[0]  [unused]  dut.sv:44.8-44.11
+        wire is driven but never used (1 bit); driven by: process assignment target in clocked
+        process $proc$dut.sv:66$N
+   14. test.mw3[1]  [unconnected]  dut.sv:44.8-44.11
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  multidriven             2        0
+  undriven                3        0
+  unused                 14        0
+  total                  19        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

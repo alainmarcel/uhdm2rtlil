@@ -1,0 +1,38 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 9
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.in8  [unconnected]  dut.sv:36.15-36.18
+        7 of 8 array elements are neither driven nor used (28 bits): [1-7]
+    2. dut.ms_bad  [unconnected]  dut.sv:40.8-40.14
+        2 of 2 array elements are neither driven nor used (128 bits): [0-1]
+    3. dut.ms_ok  [unused]  dut.sv:41.8-41.13
+        2 of 2 array elements are driven but never used (128 bits): [0-1]
+    4. dut.out8  [unused]  dut.sv:37.15-37.19
+        4 of 8 array elements are driven but never used (16 bits): [0-3]
+    5. dut.sa [1]  [unused]  dut.sv:32.15-32.17
+        wire is driven but never used (1 bit) [same net as \sa[1], \sx [1] and 1 more]; driven by:
+        constant in connect \sa = { 1'0 \sx[0] }
+    6. dut.sx [0]  [unconnected]  dut.sv:33.15-33.17
+        wire is neither driven nor used (1 bit) [same net as \sa [0], \sa[0] and 1 more]
+    7. dut.sx [1]  [unused]  dut.sv:33.15-33.17
+        wire is driven but never used (1 bit) [same net as \sa [1], \sa[1] and 1 more]; driven by:
+        constant in connect \sa = { 1'0 \sx[0] }
+    8. dut.y4  [unconnected]  dut.sv:30.15-30.17
+        4 of 4 array elements are neither driven nor used (8 bits): [0-3]
+    9. dut.ye [63:0]  [unconnected]  dut.sv:35.23-35.25
+        wire is neither driven nor used (64 bits) [same net as \wi [0], \wi[0] [0] and 1 more]
+
+Summary
+  rule           violations   waived
+  unused                  9        0
+  total                   9        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

@@ -147,7 +147,7 @@ struct DeadCheck : Check {
 				continue;
 			std::string name = cell->name.unescape();
 			Finding f{"dead", "instance", module, anchor, 0, anchor->width - 1, "", {name}, "", 1, anchor->width};
-			f.text = stringf("instance %s (%s): none of its outputs can reach anything observable", name, child->name.unescape());
+			f.text = stringf("instance %s (%s): none of its outputs can reach anything observable", name, readable_module_name(child));
 			reporter.report(std::move(f));
 		}
 	}

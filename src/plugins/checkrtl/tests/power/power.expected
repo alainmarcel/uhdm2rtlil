@@ -1,0 +1,82 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   20 flip-flop bits
+
+Violations: 3
+
+  power: an output of a switchable power domain used with no isolation cell
+    1. core.b [0]  [no_isolation]  power.sv:2.93-2.94
+        output of switchable domain PD_CORE is used outside it with no isolation cell (4 bits);
+        first use: output port yb [0] of the design (in instance u_core)
+    2. core.c [0]  [no_isolation]  power.sv:3.33-3.34
+        output of switchable domain PD_CORE is used outside it with no isolation cell (4 bits);
+        first use: u_user.x [0] in the top domain (in instance u_core)
+    3. core.loop [0]  [no_isolation]  power.sv:3.55-3.59
+        output of switchable domain PD_CORE is used outside it with no isolation cell (4 bits);
+        first use: loop [0] in the top domain (in instance u_core)
+
+Summary
+  rule           violations   waived
+  power                   3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   20 flip-flop bits
+
+Violations: 3
+
+  power: an output of a switchable power domain used with no isolation cell
+    1. core.b [0]  [no_isolation]  power.sv:2.93-2.94
+        output of switchable domain PD_CORE is used outside it with no isolation cell (4 bits);
+        first use: output port yb [0] of the design (in instance u_core)
+    2. core.c [0]  [no_isolation]  power.sv:3.33-3.34
+        output of switchable domain PD_CORE is used outside it with no isolation cell (4 bits);
+        first use: u_user.x [0] in the top domain (in instance u_core)
+    3. core.loop [0]  [no_isolation]  power.sv:3.55-3.59
+        output of switchable domain PD_CORE is used outside it with no isolation cell (4 bits);
+        first use: loop [0] in the top domain (in instance u_core)
+
+Summary
+  rule           violations   waived
+  power                   3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   20 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: power
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   20 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: power
+==== end of checkrtl report ====

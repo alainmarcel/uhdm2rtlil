@@ -57,6 +57,7 @@ ProcessTiming process_timing(const ModuleGraph &g, const RTLIL::Process *proc)
 {
 	ProcessTiming timing;
 	std::vector<RTLIL::SigBit> edges;
+	std::vector<bool> rising;
 	std::vector<NetId> nets;
 	for (auto sync : proc->syncs) {
 		if (sync->type != RTLIL::SyncType::STp && sync->type != RTLIL::SyncType::STn && sync->type != RTLIL::SyncType::STe)
@@ -64,6 +65,7 @@ ProcessTiming process_timing(const ModuleGraph &g, const RTLIL::Process *proc)
 		timing.clocked = true;
 		if (sync->signal.size() == 1 && sync->signal[0].wire != nullptr) {
 			edges.push_back(sync->signal[0]);
+			rising.push_back(sync->type != RTLIL::SyncType::STn);
 			nets.push_back(g.net(g.bit_id(sync->signal[0])));
 		}
 	}
@@ -78,8 +80,10 @@ ProcessTiming process_timing(const ModuleGraph &g, const RTLIL::Process *proc)
 			break;
 		is_async[which] = true;
 		timing.async_controls.push_back(edges[which]);
+		timing.async_active_high.push_back(rising[which]);
 		body = sw->cases.back(); // the branch where this control is inactive
 	}
+	timing.clocked_body = body;
 	int clocks = 0;
 	for (size_t i = 0; i < edges.size(); i++)
 		if (!is_async[i]) {

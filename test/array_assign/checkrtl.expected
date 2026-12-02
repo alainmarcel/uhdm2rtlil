@@ -1,0 +1,34 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 6
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.a5  [unconnected]  dut.sv:40.15-40.17
+        4 of 4 array elements are neither driven nor used (32 bits): [0-3]
+    2. top.a6 [47:0]  [unconnected]  dut.sv:46.15-46.17
+        wire is neither driven nor used (48 bits) [same net as \a6[0] [0], \b6 [0] and 1 more]
+    3. top.out1  [unused]
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Mux$N [0]]; driven
+        by: port Y[0] of cell $mux$dut.sv:12$N ($mux)
+    4. top.out2  [unused]
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Mux$N [0]]; driven
+        by: port Y[0] of cell $mux$dut.sv:20$N ($mux)
+    5. top.out3 [7:0]  [unused]  dut.sv:26.10-26.14
+        wire is driven but never used (8 bits) [same net as $auto$rtlil.cc:Mux$N [0],
+        \out3[0]]; driven by: port Y[0] of cell $mux$dut.sv:28$N ($mux)
+    6. top.out4 [47:0]  [unused]  dut.sv:34.16-34.20
+        wire is driven but never used (48 bits) [same net as $auto$rtlil.cc:Mux$N [0], \out4[0]
+        [0]]; driven by: port Y[0] of cell $mux$dut.sv:36$N ($mux)
+
+Summary
+  rule           violations   waived
+  unused                  6        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

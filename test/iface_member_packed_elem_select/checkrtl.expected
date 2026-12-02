@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. iccm_mem#(pt=151062020).addr_bank_inc [0]  [unused]  dut.sv:35.28-35.41
+        wire is driven but never used (1 bit) [same net as
+        $auto$expression.cpp:import_operation$N [0]]; driven by: port Y[0] of cell
+        $add$dut.sv:38$N ($add)
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,56 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 2 flip-flop bits
+  clk                          2 flip-flop bits (2 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst                          2 flip-flop bits (asynchronous, active high)
+
+Violations: 14
+
+  undriven: a signal that is read but has no driver
+    1. SubModule2.u_MyInterfaceFromTopDown.other_setting [2:0]  [undriven]  dut.sv:38.21-38.34
+        output port has no driver (3 bits)
+    2. SubModule2.u_MyInterfaceFromTopDown.passThrough [15:0]  [undriven]  dut.sv:42.16-42.27
+        output port has no driver (16 bits)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. SubModule1.MyInterfaceInstanceInSub  [unconnected]
+        wire is neither driven nor used (1 bit)
+    2. SubModule1.MyInterfaceInstanceInSub.passThrough [15:0]  [unused]  dut.sv:42.16-42.27
+        wire is driven but never used (16 bits); driven by: port u_MyInterfaceInSub3.passThrough[0]
+        of cell u_SubModule2 (SubModule2)
+    3. SubModule1.u_MyInterface.other_setting [3:0]  [unused]  dut.sv:38.21-38.34
+        output port is not read by any instance of the module (4 bits); driven by: port
+        u_MyInterfaceInSub2.other_setting[0] of cell u_SubModule2 (SubModule2)
+    4. SubModule2.clk  [unused]  dut.sv:101.17-101.20
+        input port is never used (1 bit)
+    5. SubModule2.rst  [unused]  dut.sv:102.17-102.20
+        input port is never used (1 bit)
+    6. SubModule2.u_MyInterfaceFromTopDown.setting  [unused]  dut.sv:37.9-37.16
+        input port is never used (1 bit)
+    7. SubModule2.u_MyInterfaceInSub2.mysig_out [1:0]  [unused]  dut.sv:40.15-40.24
+        input port is never used (2 bits)
+    8. SubModule2.u_MyInterfaceInSub2.setting  [unused]  dut.sv:37.9-37.16
+        input port is never used (1 bit)
+    9. SubModule2.u_MyInterfaceInSub3.passThrough [15:0]  [unconnected]  dut.sv:42.16-42.27
+        wire is neither driven nor used (16 bits)
+   10. SubModule2.u_MyInterfaceInSub3.setting  [unused]  dut.sv:37.9-37.16
+        input port is never used (1 bit)
+   11. TopModule.MyInterfaceInstance.other_setting [3:0]  [unused]  dut.sv:38.21-38.34
+        wire is driven but never used (4 bits); driven by: port u_MyInterface.other_setting[0] of
+        cell u_SubModule1 (SubModule1)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. SubModule2.u_MyInterfaceFromTopDown.mysig_out [1:0]  [cell]  dut.sv:40.15-40.24
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  undriven                2        0
+  unused                 11        0
+  xsource                 1        0
+  total                  14        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate
+==== end of checkrtl report ====

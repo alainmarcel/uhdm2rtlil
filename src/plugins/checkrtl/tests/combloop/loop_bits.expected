@@ -1,0 +1,52 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 5
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. loop_bits.r1 [7:4]  [combloop]  loop_bits.sv:9.17-9.19
+        4 combinational loops, one per bit, each through 2 signal bits: \r1 [4] -> \r1 [0] -> \r1
+        [4]
+    2. loop_bits.r10 [7:4]  [combloop]  loop_bits.sv:63.17-63.20
+        4 combinational loops, one per bit, each through 1 signal bit: \r10 [4] -> \r10 [4]
+    3. loop_bits.r2 [5]  [combloop]  loop_bits.sv:14.17-14.19
+        combinational loop through 2 signal bits: \r2 [5] -> $auto$rtlil.cc:Not$N -> \r2 [5]
+    4. loop_bits.r3 [3:0]  [combloop]  loop_bits.sv:20.17-20.19
+        4 combinational loops, one per bit, each through 1 signal bit: \r3 [0] -> \r3 [0]
+    5. loop_bits.r4 [1]  [combloop]  loop_bits.sv:25.17-25.19
+        combinational loop through 1 signal bit: \r4 [1] -> \r4 [1]
+
+Summary
+  rule           violations   waived
+  combloop                5        0
+  total                   5        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 5
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. loop_bits.r1 [3:0]  [combloop]  loop_bits.sv:9.17-9.19
+        4 combinational loops, one per bit, each through 2 signal bits: \r1 [0] -> \r1 [4] -> \r1
+        [0]
+    2. loop_bits.r10 [7:4]  [combloop]  loop_bits.sv:63.17-63.20
+        4 combinational loops, one per bit, each through 1 signal bit: \r10 [4] -> \r10 [4]
+    3. loop_bits.r2 [5]  [combloop]  loop_bits.sv:14.17-14.19
+        combinational loop through 2 signal bits: \r2 [5] -> $loop_bits.sv:16$not$N_Y -> \r2 [5]
+    4. loop_bits.r3 [3:0]  [combloop]  loop_bits.sv:20.17-20.19
+        4 combinational loops, one per bit, each through 1 signal bit: \r3 [0] -> \r3 [0]
+    5. loop_bits.r4 [1]  [combloop]  loop_bits.sv:25.17-25.19
+        combinational loop through 1 signal bit: \r4 [1] -> \r4 [1]
+
+Summary
+  rule           violations   waived
+  combloop                5        0
+  total                   5        0
+==== end of checkrtl report ====

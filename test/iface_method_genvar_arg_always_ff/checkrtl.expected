@@ -1,0 +1,32 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 6
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.f [6:0]  [unused]  dut.sv:23.70-23.71
+        input port is never used (7 bits) [same net as \fifo_out_if.flit [0]]
+    2. top.f [14:8]  [unused]  dut.sv:23.70-23.71
+        input port is never used (7 bits) [same net as \fifo_out_if.flit [8]]
+    3. top.fifo_out_if.flit [6:0]  [unused]  dut.sv:10.22-10.26
+        wire is never used (7 bits) [same net as \f [0]]
+    4. top.fifo_out_if.flit [14:8]  [unused]  dut.sv:10.22-10.26
+        wire is never used (7 bits) [same net as \f [8]]
+    5. top.g_routing[0].channel  [unconnected]
+        wire is neither driven nor used (1 bit)
+    6. top.g_routing[1].channel  [unconnected]
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                  6        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

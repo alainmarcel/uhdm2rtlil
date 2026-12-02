@@ -1,0 +1,445 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 1124 flip-flop bits
+  clk                          1124 flip-flop bits (1124 on the clock itself; 11 memory write ports)
+
+Resets: 1 asynchronous, 1 synchronous
+  rst                          513 flip-flop bits (asynchronous, active high)
+  rst                          14 flip-flop bits (synchronous, active high; 14 of them also have an asynchronous reset)
+  (no reset)                   611 flip-flop bits
+
+Violations: 252
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).idu_vld  [path]  r5p_degu.sv:85.18-85.25
+        the longest combinational path into this register is 61 levels deep (limit 40); it comes
+        from cpu.tcb_lsu.rdy, which is already 56 levels deep and goes through stall (in instance
+        cpu)
+    2. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).ifu_pc [0]  [path]  r5p_degu.sv:77.18-77.24
+        the longest combinational path into this register is 62 levels deep (limit 40); it comes
+        from cpu.tcb_lsu.rdy, which is already 56 levels deep and goes through stall (in instance
+        cpu)
+    3. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).dly_fn3 [0]  [path]  r5p_lsu.sv:86.14-86.21
+        the longest combinational path into this register is 59 levels deep (limit 40); it comes
+        from cpu.lsu.tcb.trn, which is already 57 levels deep (in instance cpu.lsu)
+    4. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rsp [3]  [path]  tcb_lite_if.sv:65.11-65.14
+        the longest combinational path into this register is 63 levels deep (limit 40); it comes
+        from imem.sub.req [40], which is already 62 levels deep and goes through memrd_mem_DATA [0]
+        (in instance imem)
+    5. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.rsp [3]  [path]  tcb_lite_if.sv:65.11-65.14
+        the longest combinational path into this register is 59 levels deep (limit 40); it comes
+        from dmem.sub.trn, which is already 57 levels deep (in instance dmem)
+    6. r5p_wbu#(XLEN=32).tmp [0]  [path]  r5p_wbu.sv:43.18-43.21
+        the longest combinational path into this register is 58 levels deep (limit 40); it comes
+        from cpu.wbu.pcs [0], which is already 58 levels deep (in instance cpu.wbu)
+    7. tcb_lite_lib_demultiplexer#(IFN=2).rsp_sel  [path]  tcb_lite_lib_demultiplexer.sv:55.21-55.28
+        the longest combinational path into this register is 58 levels deep (limit 40); it comes
+        from tcb_lsu_demux.sub.trn, which is already 57 levels deep (in instance tcb_lsu_demux)
+    8. tcb_lite_lib_register_request#(OPT="POWER").man.req [24]  [path]  tcb_lite_if.sv:64.11-64.14
+        the longest combinational path into this register is 60 levels deep (limit 40); it comes
+        from tcb_lsu_register.sub.trn, which is already 57 levels deep (in instance
+        tcb_lsu_register)
+    9. tcb_lite_lib_register_request#(OPT="POWER").man.vld  [path]  tcb_lite_if.sv:60.11-60.14
+        the longest combinational path into this register is 56 levels deep (limit 40); it comes
+        from tcb_lsu_register.sub.vld, which is already 56 levels deep (in instance
+        tcb_lsu_register)
+   10. r5p_degu_soc_top.tcb_ifm.dly[1].req_tmp [0]  [path]
+        the longest combinational path into this register is 69 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_ifu.req [38], tcb_ifm.req [0]
+   11. r5p_degu_soc_top.tcb_ifu.dly[1].req_tmp [38]  [path]
+        the longest combinational path into this register is 62 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsu.rsp [3], tcb_ifu.req [38]
+   12. r5p_degu_soc_top.tcb_lsd[0].dly[1].req_tmp [0]  [path]
+        the longest combinational path into this register is 58 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsd[0].vld, tcb_lsd[0].trn
+   13. r5p_degu_soc_top.tcb_lsd[0].dly[1].trn_tmp  [path]
+        the longest combinational path into this register is 57 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsd[0].vld, tcb_lsd[0].trn
+   14. r5p_degu_soc_top.tcb_lsd[1].dly[1].req_tmp [0]  [path]
+        the longest combinational path into this register is 58 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsd[1].vld, tcb_lsd[1].trn
+   15. r5p_degu_soc_top.tcb_lsd[1].dly[1].trn_tmp  [path]
+        the longest combinational path into this register is 57 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsd[1].vld, tcb_lsd[1].trn
+   16. r5p_degu_soc_top.tcb_lsm.dly[1].req_tmp [0]  [path]
+        the longest combinational path into this register is 61 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsd[0].req [36], tcb_lsm.req [0]
+   17. r5p_degu_soc_top.tcb_lsm.dly[1].trn_tmp  [path]
+        the longest combinational path into this register is 57 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsm.vld, tcb_lsm.trn
+   18. r5p_degu_soc_top.tcb_lsu.dly[1].req_tmp [0]  [path]
+        the longest combinational path into this register is 58 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsu.rdy, tcb_lsu.trn
+   19. r5p_degu_soc_top.tcb_lsu.dly[1].trn_tmp  [path]
+        the longest combinational path into this register is 57 levels deep (limit 40); it comes
+        from tcb_pb0.req [38] and goes through tcb_lsu.rdy, tcb_lsu.trn
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [inferred]  tcb_dev_gpio.sv:50.33-50.40
+        latch inferred (32 bits): process $proc$tcb_dev_gpio.sv:160$N does not assign it on every
+        path
+
+  portwidth: a signal connected to a wider port
+    1. r5p_degu_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port tcb_lsu_register.man.req_dly: extended by
+        76 bits
+    2. r5p_degu_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.sub.req_dly: extended by 76
+        bits
+    3. r5p_degu_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port tcb_lsu_register.man.trn_dly: extended by 1
+        bit
+    4. r5p_degu_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.sub.trn_dly: extended by 1 bit
+    5. r5p_degu_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port gen_gpio.gpio.sub.req_dly: extended by 76
+        bits
+    6. r5p_degu_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.man[0].req_dly: extended by
+        76 bits
+    7. r5p_degu_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port gen_gpio.gpio.sub.trn_dly: extended by 1 bit
+    8. r5p_degu_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.man[0].trn_dly: extended by 1
+        bit
+    9. r5p_degu_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port gen_uart.uart.sub.req_dly: extended by 76
+        bits
+   10. r5p_degu_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
+        76 bits wide, connected to the 152-bit input port tcb_pb0_demux.man[1].req_dly: extended by
+        76 bits
+   11. r5p_degu_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port gen_uart.uart.sub.trn_dly: extended by 1 bit
+   12. r5p_degu_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
+        1 bit wide, connected to the 2-bit input port tcb_pb0_demux.man[1].trn_dly: extended by 1
+        bit
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.38-65.48
+        the register only ever gets the constant 9'b110110010
+    2. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [0]  [hold]  tcb_dev_uart.sv:70.38-70.48
+        the register is only ever assigned its own value
+    3. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [5:1]  [constant]  tcb_dev_uart.sv:70.38-70.48
+        the register only ever gets the constant 5'b00000
+    4. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_smp [8:0]  [constant]  tcb_dev_uart.sv:66.38-66.48
+        the register only ever gets the constant 9'b011011001
+    5. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.26-65.36
+        the register only ever gets the constant 9'b110110010
+    6. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [0]  [hold]  tcb_dev_uart.sv:70.26-70.36
+        the register is only ever assigned its own value
+    7. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [5:1]  [constant]  tcb_dev_uart.sv:70.26-70.36
+        the register only ever gets the constant 5'b00000
+
+  undriven: a signal that is read but has no driver
+    1. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [35:32]  [undriven]
+        output port has no driver (4 bits); used by: port A[32] of cell
+        $auto$process.cpp:thread_comb_if$N ($mux); port B[32] of cell
+        $auto$process.cpp:thread_comb_if$N ($mux); port B[32] of cell
+        $auto$process.cpp:thread_comb_case$N ($mux) (and 2 more)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).clk  [unused]  r5p_alu.sv:42.27-42.30
+        input port is never used (1 bit)
+    2. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [16:0]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (17 bits)
+    3. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [112:81]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (32 bits)
+    4. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [231:209]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (23 bits)
+    5. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [233]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (1 bit)
+    6. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).dec [305:242]  [unused]  r5p_alu.sv:45.27-45.30
+        input port is never used (64 bits)
+    7. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).rst  [unused]  r5p_alu.sv:43.27-43.30
+        input port is never used (1 bit)
+    8. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).csr_epc [31:0]  [unused]  r5p_degu.sv:107.18-107.25
+        wire is driven but never used (32 bits); driven by: constant in connect \csr_epc = 32'x
+    9. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).csr_tvec [31:0]  [unused]  r5p_degu.sv:106.18-106.26
+        wire is driven but never used (32 bits); driven by: constant in connect \csr_tvec = 32'x
+   10. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).lsu_mal  [unused]  r5p_degu.sv:113.18-113.25
+        wire is driven but never used (1 bit); driven by: port mal[0] of cell lsu
+        ($paramod\r5p_lsu\XLEN=s32'00000000000000000000000000100000\CFG_VLD_ILL=s32'0000000000000000000000000000000x\CFG_WEN_ILL=s32'0000000000000000000000000000000x\CFG_WEN_IDL=s32'0000000000000000000000000000000x\CFG_REN_ILL=s32'0000000000000000000000000000000x\CFG_REN_IDL=s32'0000000000000000000000000000000x\CFG_BEN_IDL=s32'0000000000000000000000000000000x\CFG_BEN_ILL=s32'0000000000000000000000000000000x)
+   11. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).lsu_rdy  [unused]  r5p_degu.sv:114.18-114.25
+        wire is driven but never used (1 bit); driven by: port rdy[0] of cell lsu
+        ($paramod\r5p_lsu\XLEN=s32'00000000000000000000000000100000\CFG_VLD_ILL=s32'0000000000000000000000000000000x\CFG_WEN_ILL=s32'0000000000000000000000000000000x\CFG_WEN_IDL=s32'0000000000000000000000000000000x\CFG_REN_ILL=s32'0000000000000000000000000000000x\CFG_REN_IDL=s32'0000000000000000000000000000000x\CFG_BEN_IDL=s32'0000000000000000000000000000000x\CFG_BEN_ILL=s32'0000000000000000000000000000000x)
+   12. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).tcb_ifu.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+        input port is never used (1 bit)
+   13. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).tcb_ifu.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   14. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).tcb_ifu.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   15. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).tcb_ifu.rsp [2:0]  [unused]  tcb_lite_if.sv:65.11-65.14
+        input port is never used (3 bits)
+   16. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).tcb_ifu.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+   17. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).tcb_ifu.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   18. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).tcb_ifu.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   19. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).e_rs1  [unused]  r5p_gpr_2r1w.sv:34.29-34.34
+        input port is never used (1 bit)
+   20. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).e_rs2  [unused]  r5p_gpr_2r1w.sv:35.29-35.34
+        input port is never used (1 bit)
+   21. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).rst  [unused]  r5p_gpr_2r1w.sv:30.29-30.32
+        input port is never used (1 bit)
+   22. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).dec [233:0]  [unused]  r5p_lsu.sv:37.29-37.32
+        input port is never used (234 bits)
+   23. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).dec [305:242]  [unused]  r5p_lsu.sv:37.29-37.32
+        input port is never used (64 bits)
+   24. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).mal  [unused]  r5p_lsu.sv:44.29-44.32
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \mal = 1'0
+   25. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).rdy  [unused]  r5p_lsu.sv:45.29-45.32
+        output port is not read by any instance of the module (1 bit) [same net as \tcb.rdy]
+   26. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.clk  [unused]
+        input port is never used (1 bit)
+   27. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   28. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
+        input port is never used (1 bit) [same net as \rdy]
+   29. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   30. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.rsp [2:0]  [unused]
+        input port is never used (3 bits)
+   31. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.rst  [unused]
+        input port is never used (1 bit)
+   32. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   33. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   34. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   35. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.req [39:36]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (4 bits)
+   36. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.req [72:52]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (21 bits)
+   37. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (1 bit)
+   38. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   39. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+   40. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   41. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   42. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   43. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   44. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.req [39:36]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (4 bits)
+   45. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.req [72:52]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (21 bits)
+   46. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (1 bit)
+   47. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   48. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+   49. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   50. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   51. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   52. r5p_wbu#(XLEN=32).csr [31:0]  [unused]  r5p_wbu.sv:34.27-34.30
+        input port is never used (32 bits)
+   53. r5p_wbu#(XLEN=32).dec [210:0]  [unused]  r5p_wbu.sv:28.27-28.30
+        input port is never used (211 bits)
+   54. r5p_wbu#(XLEN=32).dec [221:212]  [unused]  r5p_wbu.sv:28.27-28.30
+        input port is never used (10 bits)
+   55. r5p_wbu#(XLEN=32).dec [236:227]  [unused]  r5p_wbu.sv:28.27-28.30
+        input port is never used (10 bits)
+   56. r5p_wbu#(XLEN=32).dec [305:242]  [unused]  r5p_wbu.sv:28.27-28.30
+        input port is never used (64 bits)
+   57. r5p_wbu#(XLEN=32).mul [31:0]  [unused]  r5p_wbu.sv:35.27-35.30
+        input port is never used (32 bits)
+   58. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_ren  [unused]  tcb_dev_gpio.sv:48.33-48.40
+        input port is never used (1 bit)
+   59. tcb_dev_gpio_cdc#(DAT=32,CDC=2,IEN=0).gpio_t [63:32]  [unused]  tcb_dev_gpio_cdc__generic.sv:49.21-49.27
+        wire is driven but never used (32 bits) [same net as \gpio_r [0], \gpio_t[1] [0]]; driven
+        by: process assignment target in clocked process $proc$tcb_dev_gpio_cdc__generic.sv:52$N
+   60. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_bus_vld  [unused]  tcb_dev_uart.sv:73.38-73.48
+        wire is driven but never used (1 bit); driven by: port sto_vld[0] of cell rx_fifo
+        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+   61. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_str_rdy  [unused]  tcb_dev_uart.sv:80.38-80.48
+        wire is driven but never used (1 bit); driven by: port sti_rdy[0] of cell rx_fifo
+        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+   62. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_wdt [31:8]  [unused]  tcb_dev_uart.sv:50.32-50.39
+        input port is never used (24 bits)
+   63. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_bus_rdy  [unused]  tcb_dev_uart.sv:75.26-75.36
+        wire is driven but never used (1 bit); driven by: port sti_rdy[0] of cell tx_fifo
+        ($paramod\tcb_dev_uart_fifo\SIZ=s32'00000000000000000000000000100000\DAT=s32'00000000000000000000000000001000)
+   64. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).irq  [unused]  tcb_lite_dev_gpio.sv:46.18-46.21
+        output port is not read by any instance of the module (1 bit); driven by: port irq[0] of
+        cell gpio
+        ($paramod\tcb_dev_gpio\GPIO_DAT=s32'00000000000000000000000000100000\GPIO_CDC=s32'00000000000000000000000000000010\SYS_DAT=s32'00000000000000000000000000100000\SYS_IEN=s32'00000000000000000000000000000000\SYS_IRQ=s32'11111111111111111111111111111111\SYS_MIN=s32'00000000000000000000000000000001)
+   65. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   66. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req [39:32]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (8 bits)
+   67. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req [72:42]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (31 bits)
+   68. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (1 bit)
+   69. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   70. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   71. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   72. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   73. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).irq_rx  [unused]  tcb_lite_dev_uart.sv:43.18-43.24
+        output port is not read by any instance of the module (1 bit); driven by: port irq_rx[0] of
+        cell uart
+        ($paramod\tcb_dev_uart\UART_BDR=s32'00000000000000000000000000001001\UART_DAT=s32'00000000000000000000000000001000\FIFO_SIZ=s32'00000000000000000000000000100000\CFG_TX_BDR_WEN=s32'00000000000000000000000000000000\CFG_TX_BDR_RST=s32'00000000000000000000000110110010\CFG_TX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_TX_IRQ_RST=s32'0000000000000000000000000000000x\CFG_RX_BDR_WEN=s32'00000000000000000000000000000000\CFG_RX_BDR_RST=s32'00000000000000000000000110110010\CFG_RX_SMP_WEN=s32'00000000000000000000000000000000\CFG_RX_SMP_RST=s32'00000000000000000000000011011001\CFG_RX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_RX_IRQ_RST=s32'0000000000000000000000000000000x\SYS_DAT=s32'00000000000000000000000000100000\SYS_MIN=s32'00000000000000000000000000000001)
+   74. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).irq_tx  [unused]  tcb_lite_dev_uart.sv:42.18-42.24
+        output port is not read by any instance of the module (1 bit); driven by: port irq_tx[0] of
+        cell uart
+        ($paramod\tcb_dev_uart\UART_BDR=s32'00000000000000000000000000001001\UART_DAT=s32'00000000000000000000000000001000\FIFO_SIZ=s32'00000000000000000000000000100000\CFG_TX_BDR_WEN=s32'00000000000000000000000000000000\CFG_TX_BDR_RST=s32'00000000000000000000000110110010\CFG_TX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_TX_IRQ_RST=s32'0000000000000000000000000000000x\CFG_RX_BDR_WEN=s32'00000000000000000000000000000000\CFG_RX_BDR_RST=s32'00000000000000000000000110110010\CFG_RX_SMP_WEN=s32'00000000000000000000000000000000\CFG_RX_SMP_RST=s32'00000000000000000000000011011001\CFG_RX_IRQ_WEN=s32'00000000000000000000000000000000\CFG_RX_IRQ_RST=s32'0000000000000000000000000000000x\SYS_DAT=s32'00000000000000000000000000100000\SYS_MIN=s32'00000000000000000000000000000001)
+   75. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   76. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req [39:32]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (8 bits)
+   77. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req [72:44]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (29 bits)
+   78. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (1 bit)
+   79. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   80. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   81. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   82. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   83. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:Not$N]; driven by: port Y[0] of cell
+        $not$tcb_lite_lib_decoder.sv:77$N ($not)
+   84. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+        input port is never used (1 bit)
+   85. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   86. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
+        input port is never used (1 bit)
+   87. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (38 bits)
+   88. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.req [75:70]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (6 bits)
+   89. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.req_dly [151:0]  [unused]
+        input port is never used (152 bits)
+   90. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.rsp [34:0]  [unused]  tcb_lite_if.sv:65.11-65.14
+        input port is never used (35 bits)
+   91. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+        input port is never used (1 bit)
+   92. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+        input port is never used (1 bit)
+   93. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.trn  [unused]  tcb_lite_if.sv:72.11-72.14
+        input port is never used (1 bit)
+   94. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (2 bits)
+   95. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+        input port is never used (1 bit)
+   96. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:Not$N]; driven by: port Y[0] of cell
+        $not$tcb_lite_lib_decoder.sv:77$N ($not)
+   97. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+        input port is never used (1 bit)
+   98. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+        input port is never used (1 bit)
+   99. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
+        input port is never used (1 bit)
+  100. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
+        input port is never used (38 bits)
+       ... and 77 more (-max-violations 100; the JSON file has them all)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).add_inv  [assign]  r5p_alu.sv:60.27-60.34
+        a procedural assignment gives it `x` on some path
+    2. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).add_op1 [31:0]  [assign]  r5p_alu.sv:64.27-64.34
+        a procedural assignment gives it `x` on some path
+    3. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).add_uns  [assign]  r5p_alu.sv:61.27-61.34
+        a procedural assignment gives it `x` on some path
+    4. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).log_op1 [31:0]  [assign]  r5p_alu.sv:72.27-72.34
+        a procedural assignment gives it `x` on some path
+    5. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).log_op2 [31:0]  [assign]  r5p_alu.sv:73.27-73.34
+        a procedural assignment gives it `x` on some path
+    6. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).log_val [31:0]  [assign]  r5p_alu.sv:74.27-74.34
+        a procedural assignment gives it `x` on some path
+    7. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).mux_op2 [31:0]  [assign]  r5p_alu.sv:57.27-57.34
+        a procedural assignment gives it `x` on some path
+    8. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_ext [32:0]  [assign]  r5p_alu.sv:80.27-80.34
+        a procedural assignment gives it `x` on some path
+    9. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).shf_tmp [31:0]  [assign]  r5p_alu.sv:79.27-79.34
+        a procedural assignment gives it `x` on some path
+   10. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).val [31:0]  [assign]  r5p_alu.sv:84.20-84.23
+        a procedural assignment gives it `x` on some path
+   11. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).gen_d16.idu_tmp [236:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   12. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).gen_d16.idu_tmp [305:237]  [cell]
+        it is computed by an operator with a constant `x` operand, for 37 bits in 2 places:
+        gen_d16.idu_tmp [241:237], gen_d16.idu_tmp [305:274]
+   13. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).gen_d16.idu_tmp [273:242]  [assign]
+        a procedural assignment gives it `x` on some path
+   14. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).ifu_tkn  [assign]  r5p_degu.sv:76.18-76.25
+        a procedural assignment gives it `x` on some path
+   15. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).tcb_ifu.req [35:0]  [constant]  tcb_lite_if.sv:64.11-64.14
+        it is assigned the constant `x`
+   16. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).memrd_gpr_DATA [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   17. r5p_gpr_2r1w#(AW=5,XLEN=32,WBYP=1).memrd_gpr_DATA_1 [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   18. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).rdt [31:0]  [assign]  r5p_lsu.sv:43.29-43.32
+        a procedural assignment gives it `x` on some path
+   19. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [74:73]  [assign]
+        a procedural assignment gives it `x` on some path
+   20. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.vld  [assign]  tcb_lite_if.sv:60.11-60.14
+        a procedural assignment gives it `x` on some path
+   21. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).memrd_mem_DATA [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   22. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rsp [34:3]  [cell]  tcb_lite_if.sv:65.11-65.14
+        it is computed by an operator with a constant `x` operand
+   23. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).memrd_mem_DATA [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   24. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.rsp [34:3]  [cell]  tcb_lite_if.sv:65.11-65.14
+        it is computed by an operator with a constant `x` operand
+   25. r5p_wbu#(XLEN=32).dat [31:0]  [assign]  r5p_wbu.sv:39.27-39.30
+        a procedural assignment gives it `x` on some path
+   26. r5p_wbu#(XLEN=32).tmp [31:0]  [assign]  r5p_wbu.sv:43.18-43.21
+        a procedural assignment gives it `x` on some path
+   27. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [cell]  tcb_dev_gpio.sv:50.33-50.40
+        it is computed by an operator with a constant `x` operand
+   28. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.38-70.48
+        a procedural assignment gives it `x` on some path
+   29. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_rdt [31:0]  [assign]  tcb_dev_uart.sv:54.32-54.39
+        a procedural assignment gives it `x` on some path
+   30. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.26-70.36
+        a procedural assignment gives it `x` on some path
+   31. tcb_dev_uart_fifo#(SIZ=32,DAT=8).memrd_mem_DATA [7:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   32. tcb_lite_lib_demultiplexer#(IFN=2).man[0].req [75:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   33. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   34. tcb_lite_lib_logsize2byteena#(ALIGNED=0).man_wdt [31:0]  [assign]  tcb_lite_lib_logsize2byteena.sv:71.49-71.56
+        a procedural assignment gives it `x` on some path
+   35. tcb_lite_lib_logsize2byteena#(ALIGNED=0).sub_rdt [31:0]  [assign]  tcb_lite_lib_logsize2byteena.sv:72.40-72.47
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  depth                  19        0
+  latch                   1        0
+  portwidth              12        0
+  stuck                   7        0
+  undriven                1        0
+  unused                177        0
+  xsource                35        0
+  total                 252        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, looppath,
+  multidriven, power, rdc, reconv, rstsync, tristate
+==== end of checkrtl report ====

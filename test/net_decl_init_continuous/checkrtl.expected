@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. net_decl_init_continuous.a [3:0]  [unused]  dut.sv:14.14-14.15
+        wire is driven but never used (4 bits); driven by: constant in connect \a = 8'1101x001;
+        constant in connect \a = 8'1101x001
+    2. net_decl_init_continuous.b [3:0]  [unused]  dut.sv:15.14-15.15
+        wire is driven but never used (4 bits); driven by: constant in connect \b = 8'1101x000;
+        constant in connect \b = 8'1101x000
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

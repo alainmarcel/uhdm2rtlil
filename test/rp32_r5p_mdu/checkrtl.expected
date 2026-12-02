@@ -1,0 +1,46 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 13
+
+  undriven: a signal that is read but has no driver
+    1. r5p_mdu.rd [31:0]  [undriven]  r5p_mdu.sv:33.27-33.29
+        output port has no driver (32 bits)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. r5p_mdu.clk  [unused]  r5p_mdu.sv:26.27-26.30
+        input port is never used (1 bit)
+    2. r5p_mdu.ctl [305:0]  [unused]  r5p_mdu.sv:29.27-29.30
+        input port is never used (306 bits)
+    3. r5p_mdu.div [31:0]  [unconnected]  r5p_mdu.sv:44.34-44.37
+        wire is neither driven nor used (32 bits)
+    4. r5p_mdu.divs [31:0]  [unconnected]  r5p_mdu.sv:43.34-43.38
+        wire is neither driven nor used (32 bits)
+    5. r5p_mdu.divu [31:0]  [unconnected]  r5p_mdu.sv:42.34-42.38
+        wire is neither driven nor used (32 bits)
+    6. r5p_mdu.mul [63:0]  [unconnected]  r5p_mdu.sv:41.34-41.37
+        wire is neither driven nor used (64 bits)
+    7. r5p_mdu.rem [31:0]  [unconnected]  r5p_mdu.sv:47.34-47.37
+        wire is neither driven nor used (32 bits)
+    8. r5p_mdu.rems [31:0]  [unconnected]  r5p_mdu.sv:46.34-46.38
+        wire is neither driven nor used (32 bits)
+    9. r5p_mdu.remu [31:0]  [unconnected]  r5p_mdu.sv:45.34-45.38
+        wire is neither driven nor used (32 bits)
+   10. r5p_mdu.rs1 [31:0]  [unused]  r5p_mdu.sv:31.27-31.30
+        input port is never used (32 bits)
+   11. r5p_mdu.rs2 [31:0]  [unused]  r5p_mdu.sv:32.27-32.30
+        input port is never used (32 bits)
+   12. r5p_mdu.rst  [unused]  r5p_mdu.sv:27.27-27.30
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  unused                 12        0
+  total                  13        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

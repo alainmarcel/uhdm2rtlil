@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 24 flip-flop bits
+  clk_i                        24 flip-flop bits (24 on the clock itself)
+
+Resets: 1 asynchronous, 1 synchronous
+  rst_ni                       24 flip-flop bits (asynchronous, active low)
+  flush_i                      24 flip-flop bits (synchronous, active high; 24 of them also have an asynchronous reset)
+
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. unpacked_struct_2d.i  [unused]
+        wire is driven but never used (1 bit); driven by: process assignment target in clocked
+        process $proc$dut.sv:40$N
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

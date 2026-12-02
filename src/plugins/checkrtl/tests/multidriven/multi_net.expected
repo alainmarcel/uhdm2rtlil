@@ -1,0 +1,19 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  multidriven: a signal with more than one driver
+    1. multi_net.flat [7:4]  [multidriven]
+        signal has 2 drivers (4 bits): port Y[0] of cell $n2 ($not); port Y[0] of cell $n1 ($not)
+    2. multi_net.tied  [multidriven]
+        signal has 2 drivers (1 bit): port Y[0] of cell $n4 ($not); port Y[1] of cell $n4 ($not)
+
+Summary
+  rule           violations   waived
+  multidriven             2        0
+  total                   2        0
+==== end of checkrtl report ====

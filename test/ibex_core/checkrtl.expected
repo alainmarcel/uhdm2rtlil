@@ -1,0 +1,316 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 1054 flip-flop bits
+  clk_i                        1054 flip-flop bits (1054 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_ni                       716 flip-flop bits (asynchronous, active low)
+  (no reset)                   338 flip-flop bits
+
+Violations: 75
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. ibex_compressed_decoder#(RV32ZC=3,ResetAll=0,ADDR_W=32,BUS_SIZE=32,+53 more).cm_rlist_q [0]  [path]  ibex_compressed_decoder.sv:193.27-193.37
+        the longest combinational path into this register is 126 levels deep (limit 40); it comes
+        from if_stage_i.compressed_decoder_i.id_in_ready_i, which is already 125 levels deep and
+        goes through cm_rlist_d [0] (in instance if_stage_i.compressed_decoder_i)
+    2. ibex_compressed_decoder#(RV32ZC=3,ResetAll=0,ADDR_W=32,BUS_SIZE=32,+53 more).cm_sp_offset_q [0]  [path]  ibex_compressed_decoder.sv:194.31-194.45
+        the longest combinational path into this register is 126 levels deep (limit 40); it comes
+        from if_stage_i.compressed_decoder_i.id_in_ready_i, which is already 125 levels deep and
+        goes through cm_sp_offset_d [0] (in instance if_stage_i.compressed_decoder_i)
+    3. ibex_compressed_decoder#(RV32ZC=3,ResetAll=0,ADDR_W=32,BUS_SIZE=32,+53 more).cm_state_q [0]  [path]  ibex_compressed_decoder.sv:195.27-195.37
+        the longest combinational path into this register is 128 levels deep (limit 40); it comes
+        from if_stage_i.compressed_decoder_i.id_in_ready_i, which is already 125 levels deep and
+        goes through cm_state_d [0] (in instance if_stage_i.compressed_decoder_i)
+    4. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).ctrl_fsm_cs [0]  [path]  ibex_controller.sv:117.14-117.25
+        the longest combinational path into this register is 80 levels deep (limit 40); it comes
+        from id_stage_i.controller_i.illegal_insn_i, which is already 63 levels deep and goes
+        through id_in_ready_o, ctrl_fsm_ns [0] (in instance id_stage_i.controller_i)
+    5. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).exc_req_q  [path]  ibex_controller.sv:124.9-124.18
+        the longest combinational path into this register is 67 levels deep (limit 40); it comes
+        from id_stage_i.controller_i.illegal_insn_i, which is already 63 levels deep and goes
+        through illegal_insn_d, exc_req_d (in instance id_stage_i.controller_i)
+    6. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).illegal_insn_q  [path]  ibex_controller.sv:125.9-125.23
+        the longest combinational path into this register is 64 levels deep (limit 40); it comes
+        from id_stage_i.controller_i.illegal_insn_i, which is already 63 levels deep and goes
+        through illegal_insn_d (in instance id_stage_i.controller_i)
+    7. ibex_counter#(CounterWidth=64,ProvideValUpd=0).counter_q [0]  [path]  ibex_counter.sv:62.28-62.37
+        the longest combinational path into this register is 68 levels deep (limit 40); it comes
+        from cs_registers_i.mcycle_counter_i.counter_we_i, which is already 65 levels deep and goes
+        through counter_d [0] (in instance cs_registers_i.mcycle_counter_i)
+    8. ibex_counter#(CounterWidth=64,ProvideValUpd=1).counter_q [0]  [path]  ibex_counter.sv:62.28-62.37
+        the longest combinational path into this register is 103 levels deep (limit 40); it comes
+        from cs_registers_i.minstret_counter_i.counter_inc_i, which is already 102 levels deep and
+        goes through counter_d [0] (in instance cs_registers_i.minstret_counter_i)
+    9. ibex_cs_registers#(DbgTriggerEn=0,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+70 more).mcountinhibit_q [0]  [path]  ibex_cs_registers.sv:261.64-261.79
+        the longest combinational path into this register is 67 levels deep (limit 40); it comes
+        from cs_registers_i.csr_op_en_i, which is already 61 levels deep and goes through
+        mcountinhibit_we, mcountinhibit_d [0] (in instance cs_registers_i)
+   10. ibex_csr#(Width=3,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 67 levels deep (limit 40); it comes
+        from cs_registers_i.u_mcounteren_csr.wr_data_i [0], which is already 67 levels deep (in
+        instance cs_registers_i.u_mcounteren_csr)
+   11. ibex_csr#(Width=6,ShadowCopy=0,ResetValue=16).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_mstatus_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_mstatus_csr)
+   12. ibex_csr#(Width=7,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_mcause_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_mcause_csr)
+   13. ibex_csr#(Width=8,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_cpuctrlsts_part_csr.wr_en_i, which is already 65 levels deep (in
+        instance cs_registers_i.u_cpuctrlsts_part_csr)
+   14. ibex_csr#(Width=18,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_mie_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_mie_csr)
+   15. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_depc_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_depc_csr)
+   16. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_dscratch0_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_dscratch0_csr)
+   17. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_dscratch1_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_dscratch1_csr)
+   18. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_mepc_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_mepc_csr)
+   19. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_mscratch_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_mscratch_csr)
+   20. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_mtval_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_mtval_csr)
+   21. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_mtvec_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_mtvec_csr)
+   22. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1073741827).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it comes
+        from cs_registers_i.u_dcsr_csr.wr_en_i, which is already 65 levels deep (in instance
+        cs_registers_i.u_dcsr_csr)
+   23. ibex_fetch_fifo#(NUM_REQS=2,ResetAll=0).err_q [1]  [path]  ibex_fetch_fifo.sv:45.40-45.45
+        the longest combinational path into this register is 143 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.out_ready_i, which is already
+        137 levels deep and goes through pop_fifo, entry_en [1] (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i)
+   24. ibex_fetch_fifo#(NUM_REQS=2,ResetAll=0).instr_addr_q [0]  [path]  ibex_fetch_fifo.sv:60.43-60.55
+        the longest combinational path into this register is 140 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.out_ready_i, which is already
+        137 levels deep and goes through instr_addr_en (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i)
+   25. ibex_fetch_fifo#(NUM_REQS=2,ResetAll=0).rdata_q [32]  [path]  ibex_fetch_fifo.sv:44.40-44.47
+        the longest combinational path into this register is 143 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.out_ready_i, which is already
+        137 levels deep and goes through pop_fifo, entry_en [1] (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i)
+   26. ibex_fetch_fifo#(NUM_REQS=2,ResetAll=0).valid_q [0]  [path]  ibex_fetch_fifo.sv:46.40-46.47
+        the longest combinational path into this register is 141 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.out_ready_i, which is already
+        137 levels deep and goes through valid_popped [0], valid_d [0] (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i)
+   27. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).branch_jump_set_done_q  [path]  ibex_id_stage.sv:213.16-213.38
+        the longest combinational path into this register is 77 levels deep (limit 40); it comes
+        from id_stage_i.illegal_csr_insn_i, which is already 59 levels deep and goes through
+        instr_valid_clear_o, branch_jump_set_done_d (in instance id_stage_i)
+   28. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).illegal_c_insn_id_o  [path]  ibex_if_stage.sv:84.39-84.58
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   29. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_expanded_id_o [0]  [path]  ibex_if_stage.sv:78.39-78.58
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   30. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_fetch_err_o  [path]  ibex_if_stage.sv:82.39-82.56
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   31. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_fetch_err_plus2_o  [path]  ibex_if_stage.sv:83.39-83.62
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   32. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_gets_expanded_id_o [0]  [path]  ibex_if_stage.sv:75.39-75.63
+        the longest combinational path into this register is 133 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        instr_gets_expanded [0] (in instance if_stage_i)
+   33. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_is_compressed_id_o  [path]  ibex_if_stage.sv:73.39-73.63
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   34. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_new_id_q  [path]  ibex_if_stage.sv:130.38-130.52
+        the longest combinational path into this register is 126 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   35. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_rdata_alu_id_o [0]  [path]  ibex_if_stage.sv:68.39-68.59
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   36. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_rdata_c_id_o [0]  [path]  ibex_if_stage.sv:70.39-70.57
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   37. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_rdata_id_o [0]  [path]  ibex_if_stage.sv:67.39-67.55
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   38. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_valid_id_q  [path]  ibex_if_stage.sv:129.40-129.56
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        instr_valid_id_d (in instance if_stage_i)
+   39. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).pc_id_o [0]  [path]  ibex_if_stage.sv:88.39-88.46
+        the longest combinational path into this register is 127 levels deep (limit 40); it comes
+        from if_stage_i.id_in_ready_i, which is already 124 levels deep and goes through
+        if_id_pipe_reg_we (in instance if_stage_i)
+   40. ibex_prefetch_buffer#(ResetAll=0).branch_discard_q [0]  [path]  ibex_prefetch_buffer.sv:48.60-48.76
+        the longest combinational path into this register is 58 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.branch_i, which is already 48 levels
+        deep and goes through branch_discard_n [1], branch_discard_s [0] (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i)
+   41. ibex_prefetch_buffer#(ResetAll=0).discard_req_q  [path]  ibex_prefetch_buffer.sv:46.39-46.52
+        the longest combinational path into this register is 50 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.branch_i, which is already 48 levels
+        deep and goes through discard_req_d (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i)
+   42. ibex_prefetch_buffer#(ResetAll=0).fetch_addr_q [0]  [path]  ibex_prefetch_buffer.sv:53.38-53.50
+        the longest combinational path into this register is 54 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.branch_i, which is already 48 levels
+        deep and goes through valid_new_req, fetch_addr_en (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i)
+   43. ibex_prefetch_buffer#(ResetAll=0).rdata_outstanding_q [0]  [path]  ibex_prefetch_buffer.sv:47.66-47.85
+        the longest combinational path into this register is 56 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.branch_i, which is already 48 levels
+        deep and goes through rdata_outstanding_n [1], rdata_outstanding_s [0] (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i)
+   44. ibex_prefetch_buffer#(ResetAll=0).stored_addr_q [0]  [path]  ibex_prefetch_buffer.sv:51.39-51.52
+        the longest combinational path into this register is 54 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.branch_i, which is already 48 levels
+        deep and goes through valid_new_req, stored_addr_en (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i)
+   45. ibex_prefetch_buffer#(ResetAll=0).valid_req_q  [path]  ibex_prefetch_buffer.sv:45.37-45.48
+        the longest combinational path into this register is 53 levels deep (limit 40); it comes
+        from if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.branch_i, which is already 48 levels
+        deep and goes through instr_req_o, valid_req_d (in instance
+        if_stage_i.gen_prefetch_buffer.prefetch_buffer_i)
+   46. ibex_core.core_busy_o [0]  [path]  ibex_core.sv:175.40-175.51
+        the longest combinational path to this output is 60 levels deep (limit 40); it comes from
+        rst_ni and goes through pc_set, if_busy
+   47. ibex_core.instr_addr_o [2]  [path]  ibex_core.sv:69.40-69.52
+        the longest combinational path to this output is 51 levels deep (limit 40); it comes from
+        rst_ni and goes through irq_pending_o, pc_set
+   48. ibex_core.instr_req_o  [path]  ibex_core.sv:66.40-66.51
+        the longest combinational path to this output is 56 levels deep (limit 40); it comes from
+        rst_ni and goes through irq_pending_o, pc_set
+   49. ibex_core.rf_wdata_wb_ecc_o [0]  [path]  ibex_core.sv:91.40-91.57
+        the longest combinational path to this output is 100 levels deep (limit 40); it comes from
+        instr_rdata_id [0] and goes through illegal_csr_insn_id, rf_we_id
+   50. ibex_core.rf_we_wb_o  [path]  ibex_core.sv:90.40-90.50
+        the longest combinational path to this output is 99 levels deep (limit 40); it comes from
+        instr_rdata_id [0] and goes through illegal_csr_insn_id, rf_we_id
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. ibex_alu#(RV32B=0,ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,+52 more).bfp_len [4:0]  [unused]  ibex_alu.sv:259.16-259.23
+        wire is driven but never used (5 bits) [same net as \operand_b_i [24]]; driven by: port Y[0]
+        of cell $not$ibex_alu.sv:267$N ($not)
+    2. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).branch_not_set_i  [unused]  ibex_controller.sv:72.33-72.49
+        input port is never used (1 bit)
+    3. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).id_exception_o  [unused]  ibex_controller.sv:67.33-67.47
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_controller.sv:221$N
+        ($and)
+    4. ibex_counter#(CounterWidth=64,ProvideValUpd=0).counter_val_upd_o [63:0]  [unused]  ibex_counter.sv:20.23-20.40
+        output port is not read by any instance of the module (64 bits); driven by: constant in
+        connect \counter_val_upd_o =
+        64'0000000000000000000000000000000000000000000000000000000000000000
+    5. ibex_cs_registers#(DbgTriggerEn=0,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+70 more).csr_pmp_addr_o [135:0]  [unused]  ibex_cs_registers.sv:74.34-74.48
+        output port is not read by any instance of the module (136 bits) [same net as
+        \csr_pmp_addr_o[0] [0]]; driven by: constant in connect \csr_pmp_addr_o[0] =
+        34'0000000000000000000000000000000000; constant in connect \csr_pmp_addr_o[1] =
+        34'0000000000000000000000000000000000; constant in connect \csr_pmp_addr_o[2] =
+        34'0000000000000000000000000000000000 (and 1 more)
+    6. ibex_cs_registers#(DbgTriggerEn=0,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+70 more).csr_pmp_cfg_o [23:0]  [unused]  ibex_cs_registers.sv:73.34-73.47
+        output port is not read by any instance of the module (24 bits) [same net as
+        \csr_pmp_cfg_o[0] [0]]; driven by: constant in connect \csr_pmp_cfg_o[0] = 6'000000;
+        constant in connect \csr_pmp_cfg_o[1] = 6'000000; constant in connect \csr_pmp_cfg_o[2] =
+        6'000000 (and 1 more)
+    7. ibex_cs_registers#(DbgTriggerEn=0,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+70 more).csr_pmp_mseccfg_o [2:0]  [unused]  ibex_cs_registers.sv:75.34-75.51
+        output port is not read by any instance of the module (3 bits) [same net as \pmp_mseccfg
+        [0]]; driven by: constant in connect \pmp_mseccfg = 3'000
+    8. ibex_cs_registers#(DbgTriggerEn=0,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+70 more).pmp_mseccfg [2:0]  [unused]  ibex_cs_registers.sv:256.32-256.43
+        wire is driven but never used (3 bits) [same net as \csr_pmp_mseccfg_o [0]]; driven by:
+        constant in connect \pmp_mseccfg = 3'000
+    9. ibex_cs_registers#(DbgTriggerEn=0,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+70 more).priv_mode_lsu_o [1:0]  [unused]  ibex_cs_registers.sv:44.32-44.47
+        output port is not read by any instance of the module (2 bits) [same net as
+        $auto$rtlil.cc:Mux$N [0]]; driven by: port Y[0] of cell
+        $mux$ibex_cs_registers.sv:860$N ($mux)
+   10. ibex_csr#(Width=3,ShadowCopy=0,ResetValue=0).rd_error_o  [unused]  ibex_csr.sv:23.28-23.38
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \rd_error_o = 1'0
+   11. ibex_csr#(Width=3,ShadowCopy=0,ResetValue=4).rd_error_o  [unused]  ibex_csr.sv:23.28-23.38
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \rd_error_o = 1'0
+   12. ibex_csr#(Width=7,ShadowCopy=0,ResetValue=0).rd_error_o  [unused]  ibex_csr.sv:23.28-23.38
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \rd_error_o = 1'0
+   13. ibex_csr#(Width=18,ShadowCopy=0,ResetValue=0).rd_error_o  [unused]  ibex_csr.sv:23.28-23.38
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \rd_error_o = 1'0
+   14. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rd_error_o  [unused]  ibex_csr.sv:23.28-23.38
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \rd_error_o = 1'0
+   15. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1073741827).rd_error_o  [unused]  ibex_csr.sv:23.28-23.38
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \rd_error_o = 1'0
+   16. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).expecting_load_resp_o  [unused]  ibex_id_stage.sv:140.37-140.58
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_id_stage.sv:1048$N
+        ($and)
+   17. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).expecting_store_resp_o  [unused]  ibex_id_stage.sv:141.37-141.59
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_id_stage.sv:1049$N
+        ($and)
+   18. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).rf_rd_a_wb_match_o  [unused]  ibex_id_stage.sv:170.37-170.55
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \rf_rd_a_wb_match_o = 1'0
+   19. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).rf_rd_b_wb_match_o  [unused]  ibex_id_stage.sv:171.37-171.55
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \rf_rd_b_wb_match_o = 1'0
+   20. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).rf_ren_a  [unused]  ibex_id_stage.sv:252.16-252.24
+        wire is driven but never used (1 bit) [same net as \rf_ren_a_o,
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_id_stage.sv:256$N
+        ($and)
+   21. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).rf_ren_a_o  [unused]  ibex_id_stage.sv:163.37-163.47
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:And$N, \rf_ren_a]; driven by: port Y[0] of cell
+        $and$ibex_id_stage.sv:256$N ($and)
+   22. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).rf_ren_b  [unused]  ibex_id_stage.sv:252.26-252.34
+        wire is driven but never used (1 bit) [same net as \rf_ren_b_o,
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_id_stage.sv:257$N
+        ($and)
+   23. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).rf_ren_b_o  [unused]  ibex_id_stage.sv:164.37-164.47
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:And$N, \rf_ren_b]; driven by: port Y[0] of cell
+        $and$ibex_id_stage.sv:257$N ($and)
+   24. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_new_id_o  [unused]  ibex_if_stage.sv:66.39-66.53
+        output port is not read by any instance of the module (1 bit) [same net as \instr_new_id_q];
+        driven by: process assignment target in clocked process $proc$ibex_if_stage.sv:505$N
+   25. ibex_wb_stage#(ResetAll=0,WritebackStage=0,DummyInstructions=0,ADDR_W=32,+54 more).instr_done_wb_o  [unused]  ibex_wb_stage.sv:61.36-61.51
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \instr_done_wb_o = 1'0
+
+Summary
+  rule           violations   waived
+  depth                  50        0
+  unused                 25        0
+  total                  75        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

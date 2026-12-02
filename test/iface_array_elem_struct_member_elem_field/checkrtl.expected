@@ -1,0 +1,44 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 13
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.f[0].flit [29:0]  [unused]  dut.sv:20.19-20.23
+        wire is never used (30 bits) [same net as \i_flit [0]]
+    2. top.f[0].flit [31]  [unused]  dut.sv:20.19-20.23
+        wire is never used (1 bit) [same net as \i_flit [31]]
+    3. top.f[0].valid [1:0]  [unused]  dut.sv:19.19-19.24
+        wire is never used (2 bits) [same net as \i_valid [0]]
+    4. top.f[1].flit [31:14]  [unused]  dut.sv:20.19-20.23
+        wire is never used (18 bits) [same net as \i_flit [46]]
+    5. top.f[1].valid [1:0]  [unused]  dut.sv:19.19-19.24
+        wire is never used (2 bits) [same net as \i_valid [2]]
+    6. top.f[2].flit [13:0]  [unused]  dut.sv:20.19-20.23
+        wire is never used (14 bits) [same net as \i_flit [64]]
+    7. top.f[2].flit [31:15]  [unused]  dut.sv:20.19-20.23
+        wire is never used (17 bits) [same net as \i_flit [79]]
+    8. top.f[2].valid [1:0]  [unused]  dut.sv:19.19-19.24
+        wire is never used (2 bits) [same net as \i_valid [4]]
+    9. top.i_flit [29:0]  [unused]  dut.sv:32.33-32.39
+        input port is never used (30 bits) [same net as \f[0].flit [0]]
+   10. top.i_flit [31]  [unused]  dut.sv:32.33-32.39
+        input port is never used (1 bit) [same net as \f[0].flit [31]]
+   11. top.i_flit [77:46]  [unused]  dut.sv:32.33-32.39
+        input port is never used (32 bits) [same net as \f[1].flit [14]]
+   12. top.i_flit [95:79]  [unused]  dut.sv:32.33-32.39
+        input port is never used (17 bits) [same net as \f[2].flit [15]]
+   13. top.i_valid [5:0]  [unused]  dut.sv:31.33-31.40
+        input port is never used (6 bits) [same net as \f[0].valid [0]]
+
+Summary
+  rule           violations   waived
+  unused                 13        0
+  total                  13        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

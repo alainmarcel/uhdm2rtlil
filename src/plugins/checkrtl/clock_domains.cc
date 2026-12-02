@@ -78,11 +78,11 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 	: graph_(graph), comb_(comb)
 {
 	auto add_reg = [&](const RTLIL::SigBit &q, const RTLIL::SigBit &d, CombNode clock, std::vector<CombNode> controls,
-			   const std::vector<CombNode> &async) {
+			   const std::vector<CombNode> &async, const std::vector<bool> &async_high) {
 		if (q.wire == nullptr)
 			return;
 		uint32_t index = uint32_t(regs_.size());
-		regs_.push_back(Reg{graph_.bit_id(q), net_of(d), std::move(controls), clock, async});
+		regs_.push_back(Reg{graph_.bit_id(q), net_of(d), std::move(controls), clock, async, async_high});
 		const Reg &reg = regs_.back();
 		regs_by_q_[net_of(q)].push_back(index);
 		if (reg.d != none)
@@ -90,6 +90,70 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 		for (CombNode control : reg.controls)
 			if (control != none)
 				regs_by_d_[control].push_back(index);
+	};
+
+	// `!rst_n` -> `rst_n`, with the level flipped: a reset is named by the
+	// signal the designer wrote, not by the inverter in front of the test.
+	auto through_inverters = [&](RTLIL::SigBit &bit, bool &high) {
+		for (int depth = 0; depth < 8 && bit.wire != nullptr; depth++) {
+			RTLIL::Cell *driver = nullptr;
+			for (BitId name : graph_.net_bits(graph_.net(graph_.bit_id(bit))))
+				for (auto &pin : graph_.drivers(name))
+					if (pin.role == PinRole::CellOutput)
+						driver = graph_.node(pin.node).cell;
+			if (driver == nullptr)
+				return;
+			RTLIL::SigSpec a = driver->hasPort(ID::A) ? driver->getPort(ID::A) : RTLIL::SigSpec();
+			if (driver->type.in(ID($not), ID($logic_not), ID($_NOT_)) && a.size() == 1) {
+				high = !high;
+				bit = a[0];
+			} else if (driver->type.in(ID($reduce_bool), ID($reduce_or), ID($pos)) && a.size() == 1) {
+				bit = a[0];
+			} else if (driver->type.in(ID($eq), ID($ne)) && a.size() == 1 && driver->getPort(ID::B).is_fully_def() &&
+				   driver->getPort(ID::B).size() == 1) {
+				// `rst == 1'b0`, `rst != 1'b1`
+				if (driver->getPort(ID::B).as_bool() != (driver->type == ID($eq)))
+					high = !high;
+				bit = a[0];
+			} else {
+				return;
+			}
+		}
+	};
+	// A synchronous reset is the first thing the clocked body tests, with a
+	// branch that only gives constants: `if (rst) q <= 0; else ...`.
+	// Returns the bits that branch assigns.
+	auto find_sync_reset = [&](const RTLIL::CaseRule *body, RTLIL::SigBit &signal, bool &high) {
+		std::set<RTLIL::SigBit> targets;
+		if (body == nullptr || body->switches.empty())
+			return targets;
+		const RTLIL::SwitchRule *sw = body->switches[0];
+		if (sw->signal.size() != 1 || sw->signal[0].wire == nullptr || sw->cases.size() < 2)
+			return targets;
+		for (auto cs : sw->cases) {
+			if (cs->compare.size() != 1 || !cs->compare[0].is_fully_def() || cs->actions.empty() || !cs->switches.empty())
+				continue;
+			bool constants = true;
+			for (auto &action : cs->actions)
+				constants = constants && action.second.is_fully_const();
+			if (!constants)
+				continue;
+			// The other branches must do something else, or it is just a
+			// register loaded with a constant.
+			bool other = false;
+			for (auto alt : sw->cases)
+				other = other || (alt != cs && (!alt->actions.empty() || !alt->switches.empty()));
+			if (!other)
+				continue;
+			signal = sw->signal[0];
+			high = cs->compare[0].as_bool();
+			through_inverters(signal, high);
+			for (auto &action : cs->actions)
+				for (auto bit : action.first)
+					targets.insert(bit);
+			return targets;
+		}
+		return targets;
 	};
 
 	// --- registers and memory writes described by processes
@@ -102,6 +166,9 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 		std::vector<CombNode> async;
 		for (auto &control : timing.async_controls)
 			async.push_back(net_of(control));
+		RTLIL::SigBit sync_signal;
+		bool sync_high = true;
+		std::set<RTLIL::SigBit> sync_targets = find_sync_reset(timing.clocked_body, sync_signal, sync_high);
 		bool first = true;
 		for (auto sync : proc->syncs) {
 			if (!is_edge(sync->type))
@@ -110,8 +177,13 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 			if (first)
 				for (auto &action : sync->actions) {
 					int width = std::min(action.first.size(), action.second.size());
-					for (int k = 0; k < width; k++)
-						add_reg(action.first[k], action.second[k], clock, {}, async);
+					for (int k = 0; k < width; k++) {
+						add_reg(action.first[k], action.second[k], clock, {}, async, timing.async_active_high);
+						if (action.first[k].wire != nullptr && sync_targets.count(action.second[k])) {
+							regs_.back().sync_reset = net_of(sync_signal);
+							regs_.back().sync_high = sync_high;
+						}
+					}
 				}
 			first = false;
 			for (auto &memwr : sync->mem_write_actions)
@@ -134,17 +206,32 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 				for (auto bit : ff.sig_srst)
 					controls.push_back(net_of(bit));
 			std::vector<CombNode> async;
-			if (ff.has_arst)
+			std::vector<bool> async_high;
+			if (ff.has_arst) {
 				async.push_back(net_of(ff.sig_arst[0]));
-			if (ff.has_aload)
+				async_high.push_back(ff.pol_arst);
+			}
+			if (ff.has_aload) {
 				async.push_back(net_of(ff.sig_aload[0]));
+				async_high.push_back(ff.pol_aload);
+			}
 			for (int k = 0; k < ff.sig_q.size() && k < ff.sig_d.size(); k++) {
 				std::vector<CombNode> bit_async = async;
+				std::vector<bool> bit_high = async_high;
 				if (ff.has_sr) {
 					bit_async.push_back(net_of(ff.sig_set[k]));
+					bit_high.push_back(ff.pol_set);
 					bit_async.push_back(net_of(ff.sig_clr[k]));
+					bit_high.push_back(ff.pol_clr);
 				}
-				add_reg(ff.sig_q[k], ff.sig_d[k], net_of(ff.sig_clk[0]), controls, bit_async);
+				add_reg(ff.sig_q[k], ff.sig_d[k], net_of(ff.sig_clk[0]), controls, bit_async, bit_high);
+				if (ff.has_srst && ff.sig_q[k].wire != nullptr) {
+					RTLIL::SigBit signal = ff.sig_srst[0];
+					bool high = ff.pol_srst;
+					through_inverters(signal, high);
+					regs_.back().sync_reset = net_of(signal);
+					regs_.back().sync_high = high;
+				}
 			}
 			continue;
 		}

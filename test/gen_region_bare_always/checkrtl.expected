@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 32 flip-flop bits
+  clk                          32 flip-flop bits (32 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        32 flip-flop bits (asynchronous, active low)
+
+Violations: 2
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. gen_region_bare_always.mem [7:0]  [constant]  dut.sv:15.22-15.25
+        the register only ever gets the constant 8'b00000000
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. gen_region_bare_always.we [0]  [unused]  dut.sv:9.24-9.26
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  stuck                   1        0
+  unused                  1        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, xsource
+==== end of checkrtl report ====

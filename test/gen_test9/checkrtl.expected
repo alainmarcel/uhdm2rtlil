@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. gen_test9.A.x [1:0]  [unused]
+        wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Xor$N [0]]; driven
+        by: port Y[0] of cell $xor$dut.sv:40$N ($xor)
+    2. gen_test9.w [1:0]  [unused]  dut.sv:10.13-10.14
+        wire is driven but never used (2 bits); driven by: constant in connect \w = 2'11
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

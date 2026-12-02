@@ -1,0 +1,38 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 5
+
+  multidriven: a signal with more than one driver
+    1. array_elem_field_write_whole_default.$auto$expression.cpp:import_hier_path$N [9:8]  [multidriven]
+        signal has 2 drivers (2 bits): port Y[8] of cell
+        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
+        combinational process $proc$dut.sv:94$N
+    2. array_elem_field_write_whole_default.$auto$expression.cpp:import_hier_path$N [9:8]  [multidriven]
+        signal has 2 drivers (2 bits): port Y[8] of cell
+        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
+        combinational process $proc$dut.sv:94$N
+    3. array_elem_field_write_whole_default.$auto$expression.cpp:import_hier_path$N [9:8]  [multidriven]
+        signal has 2 drivers (2 bits): port Y[8] of cell
+        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
+        combinational process $proc$dut.sv:94$N
+    4. array_elem_field_write_whole_default.$auto$expression.cpp:import_hier_path$N [9:8]  [multidriven]
+        signal has 2 drivers (2 bits): port Y[8] of cell
+        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
+        combinational process $proc$dut.sv:94$N
+    5. array_elem_field_write_whole_default.c  [multidriven]
+        signal has 3 drivers (1 bit): process assignment target in combinational process
+        $proc$dut.sv:73$N; process assignment target in combinational process $proc$dut.sv:83$N;
+        process assignment target in combinational process $proc$dut.sv:94$N
+
+Summary
+  rule           violations   waived
+  multidriven             5        0
+  total                   5        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

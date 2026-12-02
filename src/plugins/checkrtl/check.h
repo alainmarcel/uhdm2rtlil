@@ -31,6 +31,8 @@ struct CheckOptions {
 	bool report_all = false;
 	// How many drivers / readers to name in one finding.
 	int max_pins = 3;
+	// How many violations of one rule the printed report lists.
+	int max_listed = 100;
 	// `depth`: the longest combinational path accepted, in levels.
 	int max_depth = 40;
 };
@@ -82,6 +84,8 @@ struct Waiver {
 std::string load_waivers(const std::string &filename, std::vector<Waiver> &waivers);
 
 // Collects findings, prints them as warnings and counts them per rule.
+class DesignCdc;
+
 class Reporter {
 public:
 	// Findings covered by one of these are recorded as waived: they are not
@@ -98,9 +102,18 @@ public:
 	int waived(const std::string &rule) const;
 	int total() const { return total_; }
 	const std::vector<Finding> &findings() const { return findings_; }
-	// Machine-readable copy of every finding, for scripts.
-	// `rules` is the list of rule ids that ran.
-	void write_json(std::ostream &out, const DesignGraph &design, const std::set<std::string> &rules) const;
+	// The report a person reads: the clocks and resets of the design, then
+	// every violation, grouped by rule and in a fixed order, then a table of
+	// the counts.  `rules` maps the id of each rule that ran to its one-line
+	// description.  The text between the first and the last line is stable
+	// from run to run, so a test can keep it as its expected result.
+	// At most `max_listed` violations of each rule are listed (0: all); the
+	// counts are always complete, and so is the JSON file.
+	void print(const std::map<std::string, std::string> &rules, const DesignCdc *cdc, int max_listed) const;
+	// The same content for scripts: the rules that ran, the clocks and
+	// resets, every violation with the attributes of its wire, the counts.
+	void write_json(std::ostream &out, const DesignGraph &design, const std::map<std::string, std::string> &rules,
+			const DesignCdc *cdc) const;
 
 private:
 	std::vector<Finding> findings_;
@@ -108,6 +121,11 @@ private:
 	std::map<std::string, int> counts_, waived_;
 	int total_ = 0;
 };
+
+// A module name a person can read: `$paramod\fifo\W=s32'0000...1000\D=...`
+// becomes `fifo#(W=8,D=16)`, and `$paramod$<hash>\fifo` becomes
+// `fifo#(<first 8 digits of the hash>)`.
+std::string readable_module_name(const RTLIL::Module *module);
 
 // `\bus [7:4]` in HDL indices (honours start_offset and upto); just the name
 // when the range is the whole of a single-bit wire.

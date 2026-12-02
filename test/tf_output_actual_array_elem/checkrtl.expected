@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. tf_output_actual_array_elem.a [7:0]  [unused]  dut.sv:12.55-12.56
+        input port is never used (8 bits)
+    2. tf_output_actual_array_elem.b [7:0]  [unused]  dut.sv:12.77-12.78
+        input port is never used (8 bits)
+    3. tf_output_actual_array_elem.dirty [1:0]  [unused]  dut.sv:12.98-12.103
+        input port is never used (2 bits)
+
+Summary
+  rule           violations   waived
+  unused                  3        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

@@ -49,6 +49,11 @@ struct ProcessTiming {
 	// Asynchronous reset / set: the edges the body tests first, in nested
 	// `if`s, the way `proc_arst` recognises them.
 	std::vector<RTLIL::SigBit> async_controls;
+	// For each of them: asserted high (`posedge rst`) or low (`negedge rst_n`).
+	std::vector<bool> async_active_high;
+	// What the process does when no asynchronous control is active: the
+	// body, past the `if`s that test them.
+	const RTLIL::CaseRule *clocked_body = nullptr;
 };
 
 ProcessTiming process_timing(const ModuleGraph &graph, const RTLIL::Process *process);

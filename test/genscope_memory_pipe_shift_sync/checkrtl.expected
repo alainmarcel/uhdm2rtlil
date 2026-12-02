@@ -1,0 +1,42 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 6 flip-flop bits
+  clk                          6 flip-flop bits (6 on the clock itself; 6 memory write ports)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   6 flip-flop bits
+
+Violations: 10
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. genscope_memory_pipe_shift_sync.rd_cmd_addr [3]  [unused]  dut.sv:17.46-17.57
+        input port is never used (1 bit)
+    2. genscope_memory_pipe_shift_sync.rd_cmd_addr [7]  [unused]  dut.sv:17.46-17.57
+        input port is never used (1 bit)
+    3. genscope_memory_pipe_shift_sync.wr_cmd_addr [3]  [unused]  dut.sv:15.98-15.109
+        input port is never used (1 bit)
+    4. genscope_memory_pipe_shift_sync.wr_cmd_addr [7]  [unused]  dut.sv:15.98-15.109
+        input port is never used (1 bit)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. genscope_memory_pipe_shift_sync.memrd_mem_reg_DATA [127:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. genscope_memory_pipe_shift_sync.memrd_mem_reg_DATA_1 [127:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    3. genscope_memory_pipe_shift_sync.memrd_rd_resp_data_pipe_reg_DATA [127:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    4. genscope_memory_pipe_shift_sync.memrd_rd_resp_data_pipe_reg_DATA_1 [127:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    5. genscope_memory_pipe_shift_sync.memrd_rd_resp_data_pipe_reg_DATA_2 [127:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    6. genscope_memory_pipe_shift_sync.memrd_rd_resp_data_pipe_reg_DATA_3 [127:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  unused                  4        0
+  xsource                 6        0
+  total                  10        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

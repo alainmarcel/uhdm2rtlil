@@ -1,0 +1,27 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  undriven: a signal that is read but has no driver
+    1. dut.$enc_sel$func$dut.sv:41$N$local_e [2:1]  [undriven]
+        wire has no driver (2 bits); used by: process assignment value in combinational process
+        $proc$dut.sv:41$N
+    2. dut.$enc_sel$func$dut.sv:43$N$local_e [2:1]  [undriven]
+        wire has no driver (2 bits); used by: process assignment value in combinational process
+        $proc$dut.sv:43$N
+    3. dut.$enc_whole$func$dut.sv:42$N$local_e [2:1]  [undriven]
+        wire has no driver (2 bits); used by: process assignment value in combinational process
+        $proc$dut.sv:42$N
+
+Summary
+  rule           violations   waived
+  undriven                3        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
+  xsource
+==== end of checkrtl report ====

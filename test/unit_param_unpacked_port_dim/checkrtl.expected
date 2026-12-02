@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. unit_param_unpacked_port_dim.x [1]  [unused]  dut.sv:18.29-18.30
+        input port is never used (1 bit) [same net as $unpacked\x [1], \x[1]]
+    2. unit_param_unpacked_port_dim.xin [1]  [unused]  dut.sv:16.29-16.32
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

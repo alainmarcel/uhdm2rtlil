@@ -1,0 +1,65 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 7
+
+  undriven: a signal that is read but has no driver
+    1. gated.cfg  [undriven]  hier.sv:12.42-12.45
+        input port is not connected in any instance of the module (1 bit); used by: port B[0] of
+        cell $hier.sv:13$and$N ($and)
+    2. hier.e [1]  [undriven]  hier.sv:25.17-25.18
+        wire has no driver (1 bit) [same net as \arr [1]]; used by: port A[1] of cell
+        $hier.sv:36$reduce_xor$N ($reduce_xor)
+    3. hier.feed [3:2]  [undriven]  hier.sv:22.17-22.21
+        wire has no driver (2 bits); used by: port i[2] of cell u0 (leaf)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. hier.a [3]  [unused]  hier.sv:17.24-17.25
+        input port is never used (1 bit)
+    2. hier.dropped  [unused]  hier.sv:49.11-49.18
+        wire is driven but never used (1 bit) [same net as $hier.sv:50$not$N_Y]; driven by: port
+        Y[0] of cell $hier.sv:50$not$N ($not)
+    3. hier.f0  [unused]  hier.sv:24.17-24.19
+        wire is driven but never used (1 bit); driven by: port flag[0] of cell u0 (leaf)
+    4. leaf.flag  [unused]  hier.sv:5.24-5.28
+        output port is not read by any instance of the module (1 bit) [same net as
+        $hier.sv:8$reduce_and$N_Y]; driven by: port Y[0] of cell $hier.sv:8$reduce_and$N
+        ($reduce_and)
+
+Summary
+  rule           violations   waived
+  undriven                3        0
+  unused                  4        0
+  total                   7        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. gated.cfg  [undriven]  hier.sv:12.42-12.45
+        input port is not connected in any instance of the module (1 bit); used by: port B[0] of
+        cell $hier.sv:13$and$N ($and)
+    2. hier.e [1]  [undriven]  hier.sv:25.17-25.18
+        wire has no driver (1 bit) [same net as \arr [1]]; used by: port A[1] of cell
+        $hier.sv:36$reduce_xor$N ($reduce_xor)
+    3. hier.feed [3:2]  [undriven]  hier.sv:22.17-22.21
+        wire has no driver (2 bits); used by: port i[2] of cell u0 (leaf)
+    4. hier.ghost  [undriven_dead]  hier.sv:48.11-48.16
+        wire has no driver, and only feeds unused logic (1 bit); used by: port A[0] of cell
+        $hier.sv:50$not$N ($not)
+
+Summary
+  rule           violations   waived
+  undriven                4        0
+  total                   4        0
+==== end of checkrtl report ====

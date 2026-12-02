@@ -1,0 +1,27 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. Multiplier_2D.PP[0] [7:5]  [unused]  dut.sv:82.16-82.18
+        wire is driven but never used (3 bits); driven by: constant in connect \PP[0] = { 4'0000
+        $auto$rtlil.cc:And$N }
+    2. Multiplier_2D.PP[1] [7:6]  [unused]  dut.sv:82.16-82.18
+        wire is driven but never used (2 bits); driven by: constant in connect \PP[1] = { 2'00
+        \addPartialProduct[1].Cout \addPartialProduct[1].gS }
+    3. Multiplier_2D.PP[2] [7]  [unused]  dut.sv:82.16-82.18
+        wire is driven but never used (1 bit); driven by: constant in connect \PP[2] = { 1'0
+        \addPartialProduct[2].Cout \addPartialProduct[2].gS }
+
+Summary
+  rule           violations   waived
+  unused                  3        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

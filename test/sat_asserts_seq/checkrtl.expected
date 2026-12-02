@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 2 flip-flop bits
+  clk                          2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   2 flip-flop bits
+
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. test_005.assertion  [unused]  dut.sv:79.10-79.19
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Ne$N]; driven by:
+        port Y[0] of cell $ne$dut.sv:79$N ($ne)
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

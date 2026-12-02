@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. set_param#(VALUE=32'b0000000000000000...).out [63:0]  [constant]  dut.sv:11.25-11.28
+        it is assigned the constant `x`
+    2. top.l03_o [63:0]  [constant]  dut.sv:25.39-25.44
+        it is assigned the constant `x`
+    3. top.o03 [63:0]  [constant]  dut.sv:33.19-33.22
+        it is assigned the constant `x`
+    4. top.o07 [2:0]  [constant]  dut.sv:34.19-34.22
+        it is assigned the constant `x`
+
+Summary
+  rule           violations   waived
+  xsource                 4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused
+==== end of checkrtl report ====

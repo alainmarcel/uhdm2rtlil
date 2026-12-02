@@ -1,0 +1,34 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 16 flip-flop bits
+  clkA                         0 flip-flop bits (0 on the clock itself; 1 memory write port)
+  clkB                         16 flip-flop bits (16 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   16 flip-flop bits
+
+Violations: 5
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. asym_ram_sdp_read_wider.readB [15:0]  [logic]  dut.sv:50.19-50.24
+        register in clock clkB captures memory RAM, from clock clkA, with no synchronizer: it goes
+        through combinational logic first
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. asym_ram_sdp_read_wider.memrd_RAM_DATA_10 [3:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. asym_ram_sdp_read_wider.memrd_RAM_DATA_14 [3:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    3. asym_ram_sdp_read_wider.memrd_RAM_DATA_18 [3:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    4. asym_ram_sdp_read_wider.memrd_RAM_DATA_22 [3:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  xsource                 4        0
+  total                   5        0
+  no violation of: cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused
+==== end of checkrtl report ====

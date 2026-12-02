@@ -1,0 +1,31 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. tb.arr [95:0]  [undriven]  dut.sv:12.16-12.19
+        wire has no driver (96 bits); used by: port arr_i[0] of cell d
+        (packed_array_struct_port_sel$typaram_192_64)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. packed_array_struct_port_sel$typaram_192_64.arr_i [191:96]  [unused]  dut.sv:5.20-5.25
+        input port is never used (96 bits)
+    2. packed_array_struct_port_sel$typaram_192_64.o [63:0]  [unused]  dut.sv:6.25-6.26
+        output port is not read by any instance of the module (64 bits); driven by: port o[0] of
+        cell c (child)
+    3. tb.o [63:0]  [unused]  dut.sv:13.18-13.19
+        wire is driven but never used (64 bits); driven by: port o[0] of cell d
+        (packed_array_struct_port_sel$typaram_192_64)
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  unused                  3        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

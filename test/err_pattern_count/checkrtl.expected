@@ -1,0 +1,27 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  undriven: a signal that is read but has no driver
+    1. err_pattern_count.arr  [undriven]  dut.sv:17.16-17.19
+        4 of 4 array elements have no driver (32 bits): [0-3]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. err_pattern_count.a [7:2]  [unused]  dut.sv:5.22-5.23
+        input port is never used (6 bits)
+    2. err_pattern_count.ps [19:8]  [unused]  dut.sv:18.16-18.40
+        wire is driven but never used (12 bits); driven by: constant in connect \ps =
+        20'00000011110000000000
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  unused                  2        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

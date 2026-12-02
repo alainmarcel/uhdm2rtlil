@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. loop_index_blocking_local.o_inline [0]  [path]  dut.sv:30.22-30.30
+        the longest combinational path to this output is 128 levels deep (limit 40); it comes from
+        idx_i [0]
+    2. loop_index_blocking_local.o_via [0]  [path]  dut.sv:29.22-29.27
+        the longest combinational path to this output is 128 levels deep (limit 40); it comes from
+        idx_i [0]
+
+Summary
+  rule           violations   waived
+  depth                   2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

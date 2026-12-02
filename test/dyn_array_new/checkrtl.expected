@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. dyn_array_new.memb[4] [7:0]  [inferred]  dut.sv:13.13-13.17
+        latch inferred (8 bits): process $proc$dut.sv:17$N does not assign it on every path
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. dyn_array_new.a[2]  [assign]  dut.sv:10.7-10.8
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  latch                   1        0
+  xsource                 1        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused
+==== end of checkrtl report ====

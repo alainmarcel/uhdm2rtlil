@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 48 flip-flop bits
+  clk_i                        48 flip-flop bits (48 on the clock itself; 6 memory write ports)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_ni                       48 flip-flop bits (asynchronous, active low)
+
+Violations: 2
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. genif_array_comb_slice_write_child_inst.memrd_r_DATA [23:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. genif_array_comb_slice_write_child_inst.memrd_r_DATA_1 [23:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  xsource                 2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused
+==== end of checkrtl report ====

@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. initonly.k [3:0]  [initonly]
+        output port has an initial value but no driver (4 bits)
+    2. initonly.seed [3:0]  [initonly]
+        wire has an initial value but no driver (4 bits); used by: port B[0] of cell $add1 ($add)
+
+  undriven: a signal that is read but has no driver
+    1. initonly.nothing [3:0]  [undriven]
+        wire has no driver (4 bits); used by: port B[0] of cell $add2 ($add)
+
+Summary
+  rule           violations   waived
+  initonly                2        0
+  undriven                1        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
+==== end of checkrtl report ====

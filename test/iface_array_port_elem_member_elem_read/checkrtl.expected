@@ -1,0 +1,28 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  portwidth: a signal connected to a wider port
+    1. top.receiver_if[0].valid  [input]  dut.sv:14.19-14.24
+        1 bit wide, connected to the 2-bit input port dut.receiver_if[0].valid: extended by 1 bit
+    2. top.receiver_if[1].valid  [input]  dut.sv:14.19-14.24
+        1 bit wide, connected to the 2-bit input port dut.receiver_if[1].valid: extended by 1 bit
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. vc_mux.receiver_if[0].valid [1]  [unused]  dut.sv:14.19-14.24
+        input port is never used (1 bit)
+    2. vc_mux.receiver_if[1].valid [1]  [unused]  dut.sv:14.19-14.24
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  portwidth               2        0
+  unused                  2        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

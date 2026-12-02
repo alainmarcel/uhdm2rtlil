@@ -1,0 +1,56 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 10 flip-flop bits
+  clk_a                        9 flip-flop bits (5 on the clock itself, 1 on a gated clock, 3 on a divided clock)
+      divided clock from register q1
+      divided clock from register q2
+      divided clock from register t
+  clk_b                        1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   10 flip-flop bits
+
+Violations: 3
+
+  clkdata: a clock sampled as data, or a clock computed from register outputs
+    1. clkdata.g_q [0]  [data_as_clock]  clkdata.sv:27.17-27.20
+        2 flip-flop bits are clocked by a signal computed from the register outputs q2, q1: it can
+        glitch; this is the first of them
+    2. clkdata.s1  [clock_as_data]  clkdata.sv:13.11-13.13
+        register samples clk_b, which is used as a clock in this module
+    3. clkdata.s2  [clock_as_data]  clkdata.sv:17.11-17.13
+        register samples clk_b, which is used as a clock in this module
+
+Summary
+  rule           violations   waived
+  clkdata                 3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 10 flip-flop bits
+  clk_a                        9 flip-flop bits (5 on the clock itself, 1 on a gated clock, 3 on a divided clock)
+      divided clock from register q1
+      divided clock from register q2
+      divided clock from register t
+  clk_b                        1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   10 flip-flop bits
+
+Violations: 3
+
+  clkdata: a clock sampled as data, or a clock computed from register outputs
+    1. clkdata.g_q [0]  [data_as_clock]  clkdata.sv:27.17-27.20
+        2 flip-flop bits are clocked by a signal computed from the register outputs q2, q1: it can
+        glitch; this is the first of them
+    2. clkdata.s1  [clock_as_data]  clkdata.sv:13.11-13.13
+        register samples clk_b, which is used as a clock in this module
+    3. clkdata.s2  [clock_as_data]  clkdata.sv:17.11-17.13
+        register samples clk_b, which is used as a clock in this module
+
+Summary
+  rule           violations   waived
+  clkdata                 3        0
+  total                   3        0
+==== end of checkrtl report ====

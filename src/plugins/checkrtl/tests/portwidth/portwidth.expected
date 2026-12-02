@@ -1,0 +1,40 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  portwidth: a signal connected to a wider port
+    1. portwidth.n [3:0]  [input]  portwidth.sv:7.25-7.26
+        4 bits wide, connected to the 8-bit input port u_narrow.a: extended by 4 bits
+    2. portwidth.t1 [3:0]  [output]  portwidth.sv:15.17-15.19
+        4 bits wide, connected to the 8-bit output port u_narrow.y: the upper 4 bits of the port are
+        lost
+
+Summary
+  rule           violations   waived
+  portwidth               2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  portwidth: a signal connected to a wider port
+    1. portwidth.n [3:0]  [input]  portwidth.sv:7.25-7.26
+        4 bits wide, connected to the 8-bit input port u_narrow.a: extended by 4 bits
+    2. portwidth.t1 [3:0]  [output]  portwidth.sv:15.17-15.19
+        4 bits wide, connected to the 8-bit output port u_narrow.y: the upper 4 bits of the port are
+        lost
+
+Summary
+  rule           violations   waived
+  portwidth               2        0
+  total                   2        0
+==== end of checkrtl report ====

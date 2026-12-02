@@ -1,0 +1,62 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 48 flip-flop bits
+  clk                          48 flip-flop bits (48 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   48 flip-flop bits
+
+Violations: 15
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. dut.o2_8 [15:0]  [inferred]  dut.sv:11.17-11.21
+        latch inferred (16 bits): process $proc$dut.sv:30$N does not assign it on every path
+
+  multidriven: a signal with more than one driver
+    1. dut.$N\o2_8 [15:0]  [multidriven]  dut.sv:28.3-29.40
+        signal has 2 drivers (16 bits): process assignment target in combinational process
+        $proc$dut.sv:28$N; process assignment target in combinational process $proc$dut.sv:30$N
+    2. dut.o2_8 [15:0]  [multidriven]  dut.sv:11.17-11.21
+        signal has 2 drivers (16 bits): process assignment target in combinational process
+        $proc$dut.sv:28$N; process assignment target in combinational process $proc$dut.sv:30$N
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. dut.o3_4 [7:4]  [constant]  dut.sv:6.16-6.20
+        the register only ever gets the constant 4'b0100
+    2. dut.o3_8 [15:4]  [constant]  dut.sv:12.17-12.21
+        the register only ever gets the constant 8'b01001000, for 8 bits in 2 places: o3_8 [7:4],
+        o3_8 [15:12]
+    3. dut.o3_8 [11:8]  [hold]  dut.sv:12.17-12.21
+        the register is only ever assigned its own value
+    4. dut.o4_4 [7:4]  [constant]  dut.sv:7.16-7.20
+        the register only ever gets the constant 4'b0100
+    5. dut.o4_8 [15:4]  [constant]  dut.sv:13.17-13.21
+        the register only ever gets the constant 8'b01001000, for 8 bits in 2 places: o4_8 [7:4],
+        o4_8 [15:12]
+    6. dut.o4_8 [11:8]  [hold]  dut.sv:13.17-13.21
+        the register is only ever assigned its own value
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. dut.o1_8 [11:8]  [assign]  dut.sv:10.17-10.21
+        a procedural assignment gives it `x` on some path
+    2. dut.o2_8 [11:8]  [assign]  dut.sv:11.17-11.21
+        a procedural assignment gives it `x` on some path
+    3. dut.o3_8 [11:8]  [assign]  dut.sv:12.17-12.21
+        a procedural assignment gives it `x` on some path
+    4. dut.o4_8 [11:8]  [assign]  dut.sv:13.17-13.21
+        a procedural assignment gives it `x` on some path
+    5. dut.o5_8 [11:8]  [assign]  dut.sv:14.17-14.21
+        a procedural assignment gives it `x` on some path
+    6. dut.o6_8 [11:8]  [assign]  dut.sv:15.17-15.21
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  latch                   1        0
+  multidriven             2        0
+  stuck                   6        0
+  xsource                 6        0
+  total                  15        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  looppath, portwidth, power, rdc, reconv, rstsync, tristate, undriven, unused
+==== end of checkrtl report ====

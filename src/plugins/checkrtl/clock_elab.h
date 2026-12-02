@@ -7,6 +7,7 @@
 
 #include <algorithm>
 
+#include "check.h"
 #include "clock_domains.h"
 
 YOSYS_NAMESPACE_BEGIN
@@ -99,6 +100,7 @@ struct DesignCdc::Elab {
 	std::vector<Ctx> ctx;
 
 	std::map<std::string, uint32_t> root_ids;
+	std::map<std::string, size_t> sync_reset_ids;
 	std::set<uint32_t> clock_candidates; // global roots that are the only root of some clock
 	std::map<std::vector<uint32_t>, DomainId> domain_ids[2];
 	std::vector<std::vector<DomainId>> sets; // interned sets of domains; sets[0] is empty
@@ -339,10 +341,38 @@ struct DesignCdc::Elab {
 				}
 				DomainId rdomain = reset_domain(ci, reg);
 				ctx[ci].reg_domain[RESET][r] = rdomain;
-				if (rdomain == kNoDomain)
+				if (rdomain == kNoDomain) {
 					dc.no_async_reset_bits_++;
-				else
-					dc.domains_[RESET][rdomain].bits++;
+				} else {
+					DomainInfo &info = dc.domains_[RESET][rdomain];
+					info.bits++;
+					bool high = false, low = false;
+					for (size_t k = 0; k < reg.async.size() && k < reg.async_high.size(); k++)
+						if (reg.async[k] != none)
+							(reg.async_high[k] ? high : low) = true;
+					info.high_bits += high;
+					info.low_bits += low;
+				}
+				if (reg.sync_reset != none) {
+					std::vector<uint32_t> roots = gtrace(ci, reg.sync_reset, Trace::Reset).roots;
+					std::string name;
+					for (uint32_t root : roots)
+						name += (name.empty() ? "" : ", ") + dc.root_names_[root];
+					if (roots.size() != 1)
+						name = roots.empty() ? qualified(ci, bit_name(seq->graph().sigbit(seq->graph().net_bits(NetId(reg.sync_reset))[0]))) : "{" + name + "}";
+					auto found = sync_reset_ids.find(name);
+					if (found == sync_reset_ids.end()) {
+						found = sync_reset_ids.emplace(name, dc.sync_resets_.size()).first;
+						dc.sync_resets_.push_back(DesignCdc::SyncResetInfo{name});
+					}
+					DesignCdc::SyncResetInfo &info = dc.sync_resets_[found->second];
+					info.bits++;
+					(reg.sync_high ? info.high_bits : info.low_bits)++;
+					if (rdomain != kNoDomain)
+						info.also_async_bits++;
+				} else if (rdomain == kNoDomain) {
+					dc.no_reset_bits_++;
+				}
 			}
 			for (auto &it : seq->mem_write_clocks())
 				for (CombNode clock : it.second) {
@@ -904,7 +934,7 @@ struct DesignCdc::Elab {
 				if (const ModuleSeq *seq = seqs.of(graph.get()))
 					tops.push_back(seq);
 		for (auto top : tops)
-			add_instance(top, -1, 0, tops.size() > 1 ? top->graph().module()->name.unescape() : "", false);
+			add_instance(top, -1, 0, tops.size() > 1 ? readable_module_name(top->graph().module()) : "", false);
 		assign_domains();
 	}
 

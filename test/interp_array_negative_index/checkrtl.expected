@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. interp_array_negative_index.y [31:0]  [initonly]  dut.sv:8.54-8.55
+        output port has an initial value but no driver (32 bits)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. interp_array_negative_index.hist  [unconnected]  dut.sv:9.11-9.15
+        4 of 4 array elements are neither driven nor used (128 bits): [0-3]
+
+Summary
+  rule           violations   waived
+  initonly                1        0
+  unused                  1        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

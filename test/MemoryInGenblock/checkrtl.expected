@@ -1,0 +1,50 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 13
+
+  undriven: a signal that is read but has no driver
+    1. top.$unpacked\data_i [255:0]  [undriven]  dut.sv:5.19-5.25
+        wire has no driver (256 bits) [same net as \data_i [224], \data_i[0] [0]]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.data_buf_c  [unused]  dut.sv:11.18-11.28
+        7 of 8 array elements are driven but never used (224 bits): [1-7]
+    2. top.data_buf_c[0] [31:1]  [unused]  dut.sv:11.18-11.28
+        wire is driven but never used (31 bits); driven by: constant in connect { \data_buf_c[7]
+        \data_buf_c[6] \data_buf_c[5] \data_buf_c[4] \data_buf_c[3] \data_buf_c[2] \data_buf_c[1]
+        \data_buf_c[0] } = {
+        255'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        \gen_test_a[0].gen_input_bufs[0].gen_data_bufs[0].gen_buf.data_buf_a }
+    3. top.gen_test_a[0].gen_input_bufs[0].gen_data_bufs[0].gen_buf.data_buf_a  [unconnected]
+        wire is neither driven nor used (1 bit) [same net as \data_buf_c[0] [0]]
+    4. top.gen_test_a[0].gen_input_bufs[0].gen_data_bufs[0].req_buf_a [7:0]  [unconnected]
+        wire is neither driven nor used (8 bits)
+    5. top.gen_test_a[0].gen_input_bufs[0].gen_data_bufs[1].req_buf_a [7:0]  [unconnected]
+        wire is neither driven nor used (8 bits)
+    6. top.gen_test_a[0].gen_input_bufs[1].gen_data_bufs[0].req_buf_a [7:0]  [unconnected]
+        wire is neither driven nor used (8 bits)
+    7. top.gen_test_a[0].gen_input_bufs[1].gen_data_bufs[1].req_buf_a [7:0]  [unconnected]
+        wire is neither driven nor used (8 bits)
+    8. top.gen_test_a[1].gen_input_bufs[0].gen_data_bufs[0].req_buf_a [7:0]  [unconnected]
+        wire is neither driven nor used (8 bits)
+    9. top.gen_test_a[1].gen_input_bufs[0].gen_data_bufs[1].req_buf_a [7:0]  [unconnected]
+        wire is neither driven nor used (8 bits)
+   10. top.gen_test_a[1].gen_input_bufs[1].gen_data_bufs[0].req_buf_a [7:0]  [unconnected]
+        wire is neither driven nor used (8 bits)
+   11. top.gen_test_a[1].gen_input_bufs[1].gen_data_bufs[1].req_buf_a [7:0]  [unconnected]
+        wire is neither driven nor used (8 bits)
+   12. top.mem  [unconnected]  dut.sv:9.18-9.21
+        8 of 8 array elements are neither driven nor used (256 bits): [0-7]
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  unused                 12        0
+  total                  13        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

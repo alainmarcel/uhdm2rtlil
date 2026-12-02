@@ -1,0 +1,34 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 97 flip-flop bits
+  clk                          97 flip-flop bits (97 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst                          97 flip-flop bits (asynchronous, active high)
+
+Violations: 6
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. tcb_gpio#(GW=32).bus.adr [14:4]  [unused]  tcb_if.sv:35.18-35.21
+        input port is never used (11 bits)
+    2. tcb_gpio#(GW=32).bus.ben [3:0]  [unused]  tcb_if.sv:36.18-36.21
+        input port is never used (4 bits)
+    3. tcb_gpio#(GW=32).bus.idl  [unused]  tcb_if.sv:44.18-44.21
+        input port is never used (1 bit)
+    4. tcb_gpio#(GW=32).bus.rsp  [unused]  tcb_if.sv:45.18-45.21
+        input port is never used (1 bit)
+    5. tcb_gpio#(GW=32).bus.vld  [unused]  tcb_if.sv:33.18-33.21
+        input port is never used (1 bit)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. tcb_gpio#(GW=32).bus.rdt [31:0]  [assign]  tcb_if.sv:38.18-38.21
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  unused                  5        0
+  xsource                 1        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

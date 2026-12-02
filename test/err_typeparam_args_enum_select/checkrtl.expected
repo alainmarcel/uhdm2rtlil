@@ -1,0 +1,40 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 64 flip-flop bits
+  clk                          64 flip-flop bits (64 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   64 flip-flop bits
+
+Violations: 6
+
+  multidriven: a signal with more than one driver
+    1. dut.r [31:0]  [multidriven]  dut.sv:9.71-9.72
+        signal has 2 drivers (32 bits): process assignment target in combinational process
+        $proc$dut.sv:28$N; process assignment target in clocked process $proc$dut.sv:42$N
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. dut.r [31:8]  [constant]  dut.sv:9.71-9.72
+        the register only ever gets one constant
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. child$typaram_32.x [31:0]  [unused]  dut.sv:4.5-4.6
+        wire is driven but never used (32 bits); driven by: constant in connect \x = 0
+    2. child$typaram_32.y [31:0]  [unused]  dut.sv:5.5-5.6
+        wire is driven but never used (32 bits); driven by: constant in connect \y = 0
+    3. dut.declared_sig [15:8]  [unused]  dut.sv:39.16-39.28
+        wire is driven but never used (8 bits); driven by: constant in connect \declared_sig =
+        16'0001001000110100
+    4. dut.s [31:0]  [unused]  dut.sv:27.7-27.8
+        wire is driven but never used (32 bits); driven by: process assignment target in clocked
+        process $proc$dut.sv:41$N
+
+Summary
+  rule           violations   waived
+  multidriven             1        0
+  stuck                   1        0
+  unused                  4        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, tristate, undriven, xsource
+==== end of checkrtl report ====

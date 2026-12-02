@@ -1,0 +1,73 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 6
+
+  undriven: a signal that is read but has no driver
+    1. slices.half [7:4]  [undriven]  slices.sv:9.17-9.21
+        wire has no driver (4 bits); used by: port A[4] of cell $slices.sv:16$add$N ($add)
+    2. slices.no_drv_out  [undriven]  slices.sv:7.24-7.34
+        output port has no driver (1 bit)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. slices.dead [7:0]  [unused]  slices.sv:10.17-10.21
+        wire is driven but never used (8 bits) [same net as $slices.sv:17$and$N_Y [0]]; driven by:
+        port Y[0] of cell $slices.sv:17$and$N ($and)
+    2. slices.floating  [unconnected]  slices.sv:12.17-12.25
+        wire is neither driven nor used (1 bit)
+    3. slices.part [7:2]  [unused]  slices.sv:11.17-11.21
+        wire is driven but never used (6 bits) [same net as $slices.sv:18$xor$N_Y [2]]; driven by:
+        port Y[2] of cell $slices.sv:18$xor$N ($xor)
+    4. slices.spare_in  [unused]  slices.sv:5.24-5.32
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  undriven                2        0
+  unused                  4        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 8
+
+  undriven: a signal that is read but has no driver
+    1. slices.half [7:4]  [undriven]  slices.sv:9.17-9.21
+        wire has no driver (4 bits); used by: port A[4] of cell $slices.sv:16$add$N ($add)
+    2. slices.no_drv_out  [undriven]  slices.sv:7.24-7.34
+        output port has no driver (1 bit)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. slices.dead [7:0]  [unused]  slices.sv:10.17-10.21
+        wire is driven but never used (8 bits) [same net as $slices.sv:17$and$N_Y [0]]; driven by:
+        port Y[0] of cell $slices.sv:17$and$N ($and)
+    2. slices.floating  [unconnected]  slices.sv:12.17-12.25
+        wire is neither driven nor used (1 bit)
+    3. slices.kept  [unused]  slices.sv:13.22-13.26
+        wire is never used (1 bit) [same net as \a [0], \half [0]]
+    4. slices.part [7:2]  [unused]  slices.sv:11.17-11.21
+        wire is driven but never used (6 bits) [same net as $slices.sv:18$xor$N_Y [2]]; driven by:
+        port Y[2] of cell $slices.sv:18$xor$N ($xor)
+    5. slices.spare_in  [unused]  slices.sv:5.24-5.32
+        input port is never used (1 bit)
+    6. slices.unused_sum  [unused]  slices.sv:23.11-23.21
+        wire is driven but never used (1 bit) [same net as $slices.sv:24$reduce_xor$N_Y]; driven by:
+        port Y[0] of cell $slices.sv:24$reduce_xor$N ($reduce_xor)
+
+Summary
+  rule           violations   waived
+  undriven                2        0
+  unused                  6        0
+  total                   8        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

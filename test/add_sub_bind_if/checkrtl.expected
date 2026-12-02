@@ -1,0 +1,31 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   9 flip-flop bits
+
+Violations: 5
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. ADD_SUB.add_sub_if0.a [7:0]  [unused]  dut.sv:28.15-28.16
+        wire is never used (8 bits) [same net as \a0 [0]]
+    2. ADD_SUB.add_sub_if0.b [7:0]  [unused]  dut.sv:29.15-29.16
+        wire is never used (8 bits) [same net as \b0 [0]]
+    3. ADD_SUB.add_sub_if0.clk  [unused]  dut.sv:27.13-27.16
+        wire is never used (1 bit) [same net as \clk]
+    4. ADD_SUB.add_sub_if0.doAdd  [unused]  dut.sv:30.15-30.20
+        wire is never used (1 bit) [same net as \doAdd0]
+    5. ADD_SUB.add_sub_if0.result [8:0]  [unused]  dut.sv:31.15-31.21
+        wire is driven but never used (9 bits) [same net as \result0 [0]]; driven by: process
+        assignment target in clocked process $proc$dut.sv:16$N
+
+Summary
+  rule           violations   waived
+  unused                  5        0
+  total                   5        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

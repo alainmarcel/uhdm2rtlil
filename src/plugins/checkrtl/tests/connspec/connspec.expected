@@ -1,0 +1,103 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 5 flip-flop bits
+  clk                          5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   5 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: connspec
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 5 flip-flop bits
+  clk                          5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   5 flip-flop bits
+
+Violations: 5
+
+  connspec: a connection required or forbidden by the -connections file
+    1. connspec.dbg [0]  [forbidden]  connspec.sv:23.24-23.27
+        dbg must not be reachable from secret, but there is a path (key material must not be
+        observable)
+    2. connspec.irq  [missing]  connspec.sv:21.24-21.27
+        there must be a combinational path from d to irq, and there is none
+    3. connspec.irq  [missing]  connspec.sv:21.24-21.27
+        there must be a path from scan_en to irq, and there is none
+    4. connspec.y [0]  [missing]  connspec.sv:22.24-22.25
+        y must be connected directly to d, but it is not: there is logic on the way
+    5. intc.irq_in [3]  [missing]  connspec.sv:6.32-6.38
+        u_intc.irq_in[3] must be connected directly to u_timer.irq, but it is not (timer is
+        interrupt 3) (in instance u_intc)
+
+Summary
+  rule           violations   waived
+  connspec                5        0
+  total                   5        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 5 flip-flop bits
+  clk                          5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   5 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: connspec
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 5 flip-flop bits
+  clk                          5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   5 flip-flop bits
+
+Violations: 5
+
+  connspec: a connection required or forbidden by the -connections file
+    1. connspec.dbg [0]  [forbidden]  connspec.sv:23.24-23.27
+        dbg must not be reachable from secret, but there is a path (key material must not be
+        observable)
+    2. connspec.irq  [missing]  connspec.sv:21.24-21.27
+        there must be a combinational path from d to irq, and there is none
+    3. connspec.irq  [missing]  connspec.sv:21.24-21.27
+        there must be a path from scan_en to irq, and there is none
+    4. connspec.y [0]  [missing]  connspec.sv:22.24-22.25
+        y must be connected directly to d, but it is not: there is logic on the way
+    5. intc.irq_in [3]  [missing]  connspec.sv:6.32-6.38
+        u_intc.irq_in[3] must be connected directly to u_timer.irq, but it is not (timer is
+        interrupt 3) (in instance u_intc)
+
+Summary
+  rule           violations   waived
+  connspec                5        0
+  total                   5        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 5 flip-flop bits
+  clk                          5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   5 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: connspec
+==== end of checkrtl report ====

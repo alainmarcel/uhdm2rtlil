@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.qi  [unused]  dut.sv:13.15-13.17
+        wire is driven but never used (1 bit); driven by: constant in connect \qi = 1'0
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. dut.y4 [7:0]  [assign]  dut.sv:7.56-7.58
+        a procedural assignment gives it `x` on some path
+    2. dut.z4 [7:0]  [assign]  dut.sv:7.64-7.66
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  xsource                 2        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

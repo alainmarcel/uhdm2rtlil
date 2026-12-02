@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 5 flip-flop bits
+  clock                        5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  reset                        5 flip-flop bits (synchronous, active high)
+
+Violations: 1
+
+  undriven: a signal that is read but has no driver
+    1. fsm_using_function.$N\fsm_function$func$dut.sv:29$N.$result$N [2:0]  [undriven]  dut.sv:38.24-42.18
+        wire has no driver (3 bits); used by: process assignment value in combinational process
+        $proc$dut.sv:29$N
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
+  xsource
+==== end of checkrtl report ====

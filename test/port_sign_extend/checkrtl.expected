@@ -1,0 +1,38 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 9
+
+  portwidth: a signal connected to a wider port
+    1. act.$auto$rtlil.cc:Not$N [2:0]  [input]
+        3 bits wide, connected to the 4-bit input port pt7.a: extended by 1 bit
+    2. act.$auto$rtlil.cc:Xor$N [1:0]  [input]
+        2 bits wide, connected to the 4-bit input port pt5.a: extended by 2 bits
+    3. act.$auto$rtlil.cc:Mux$N [2:0]  [input]
+        3 bits wide, connected to the 4-bit input port pt6.a: extended by 1 bit
+    4. act.$auto$uhdm2rtlil.cpp:import_module_hierarchy$N  [input]
+        1 bit wide, connected to the 4-bit input port pt3.a: extended by 3 bits
+    5. act.tmp2  [input]  dut.v:34.7-34.11
+        1 bit wide, connected to the 4-bit input port pt2.a: extended by 3 bits
+    6. act.tmp4  [input]  dut.v:42.14-42.18
+        1 bit wide, connected to the 4-bit input port pt4.a: extended by 3 bits
+    7. act.tmp8[0] [2:0]  [input]  dut.v:58.19-58.23
+        3 bits wide, connected to the 4-bit input port pt8.a: extended by 1 bit
+    8. act.tmp9b [1:0]  [input]  dut.v:63.20-63.25
+        2 bits wide, connected to the 4-bit input port pt9.a: extended by 2 bits
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. act.tmp9a [2:0]  [unused]  dut.v:62.20-62.25
+        wire is driven but never used (3 bits); driven by: constant in connect \tmp9a = 3'100
+
+Summary
+  rule           violations   waived
+  portwidth               8        0
+  unused                  1        0
+  total                   9        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

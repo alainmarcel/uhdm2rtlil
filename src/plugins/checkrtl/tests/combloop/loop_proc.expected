@@ -1,0 +1,66 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 5
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. loop_proc.c1  [combloop]  loop_proc.sv:15.11-15.13
+        combinational loop through 3 signal bits: \c1 -> process $proc$loop_proc.sv:16$N -> $N\s1
+        -> \s1 -> \c1
+    2. loop_proc.f5 [3:0]  [combloop]  loop_proc.sv:51.17-51.19
+        4 combinational loops, one per bit, each through 3 signal bits: \f5 [0] ->
+        $auto$expression.cpp:import_operation$N [0] -> $N\f5 [0] -> \f5 [0]
+    3. loop_proc.item3 [1]  [combloop]  loop_proc.sv:34.17-34.22
+        combinational loop through 2 signal bits: \item3 [1] -> process $proc$loop_proc.sv:36$N ->
+        $N\s3 -> \item3 [1]
+    4. loop_proc.k2 [1]  [combloop]  loop_proc.sv:23.17-23.19
+        combinational loop through 2 signal bits: \k2 [1] -> process $proc$loop_proc.sv:25$N ->
+        $N\s2 -> \k2 [1]
+    5. loop_proc.p4 [3:0]  [combloop]  loop_proc.sv:46.17-46.19
+        4 combinational loops, one per bit, each through 6 signal bits: \p4 [0] ->
+        $auto$rtlil.cc:And$N [0] -> $N\r4 [0] -> \r4 [0] -> $auto$rtlil.cc:Xor$N [0] ->
+        $N\p4 [0] -> \p4 [0]
+
+Summary
+  rule           violations   waived
+  combloop                5        0
+  total                   5        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 5
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. loop_proc.c1  [combloop]  loop_proc.sv:15.11-15.13
+        combinational loop through 4 signal bits: \c1 -> process $loop_proc.sv:16$proc$N ->
+        $N\s1[0:0] -> $N\s1[0:0] -> \s1 -> \c1
+    2. loop_proc.f5 [3:0]  [combloop]  loop_proc.sv:51.17-51.19
+        4 combinational loops, one per bit, each through 3 signal bits: \f5 [0] ->
+        $loop_proc.sv:11$add$N_Y [0] -> $N\f5[3:0] [0] -> \f5 [0]
+    3. loop_proc.item3 [1]  [combloop]  loop_proc.sv:34.17-34.22
+        combinational loop through 3 signal bits: \item3 [1] -> process $loop_proc.sv:36$proc$N ->
+        $N\s3[0:0] -> $N\s3[0:0] -> \item3 [1]
+    4. loop_proc.k2 [1]  [combloop]  loop_proc.sv:23.17-23.19
+        combinational loop through 3 signal bits: \k2 [1] -> process $loop_proc.sv:25$proc$N ->
+        $N\s2[0:0] -> $N\s2[0:0] -> \k2 [1]
+    5. loop_proc.p4 [3:0]  [combloop]  loop_proc.sv:46.17-46.19
+        4 combinational loops, one per bit, each through 6 signal bits: \p4 [0] ->
+        $loop_proc.sv:48$and$N_Y [0] -> $N\r4[3:0] [0] -> \r4 [0] -> $loop_proc.sv:47$xor$N_Y [0]
+        -> $N\p4[3:0] [0] -> \p4 [0]
+
+Summary
+  rule           violations   waived
+  combloop                5        0
+  total                   5        0
+==== end of checkrtl report ====

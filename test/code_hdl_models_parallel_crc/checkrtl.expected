@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 16 flip-flop bits
+  clk                          16 flip-flop bits (16 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  reset                        16 flip-flop bits (synchronous, active high)
+
+Violations: 1
+
+  undriven: a signal that is read but has no driver
+    1. code_hdl_models_parallel_crc.next_crc [15:12]  [undriven]  dut.sv:25.14-25.22
+        wire has no driver (4 bits); used by: process assignment value in clocked process
+        $proc$dut.sv:29$N
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
+  xsource
+==== end of checkrtl report ====

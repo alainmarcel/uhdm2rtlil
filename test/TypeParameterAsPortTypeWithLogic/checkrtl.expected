@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  undriven: a signal that is read but has no driver
+    1. top.foo_inst [2:0]  [undriven]  dut.sv:19.12-19.20
+        wire has no driver (3 bits); used by: port state_i[0] of cell inst3 (test_module$typaram_3);
+        port state_i[0] of cell inst2 (test_module$typaram_3)
+    2. top.state_d  [undriven]  dut.sv:10.11-10.18
+        wire has no driver (1 bit); used by: port state_i[0] of cell inst1 (test_module$typaram_1)
+
+Summary
+  rule           violations   waived
+  undriven                2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. test_union.dec [6:0]  [unused]  test_union.sv:31.8-31.11
+        wire is never used (7 bits) [same net as \ins [0]]
+    2. test_union.dec [14:12]  [unused]  test_union.sv:31.8-31.11
+        wire is never used (3 bits) [same net as \ins [12]]
+    3. test_union.ins [6:0]  [unused]  test_union.sv:23.25-23.28
+        input port is never used (7 bits) [same net as \dec [0]]
+    4. test_union.ins [14:12]  [unused]  test_union.sv:23.25-23.28
+        input port is never used (3 bits) [same net as \dec [12]]
+
+Summary
+  rule           violations   waived
+  unused                  4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

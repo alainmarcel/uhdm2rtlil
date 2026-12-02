@@ -1,0 +1,32 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 7
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. iface_array_elem_member_partsel.a0 [31:15]  [unused]  dut.sv:35.23-35.25
+        input port is never used (17 bits) [same net as \resp[0].haddr [15]]
+    2. iface_array_elem_member_partsel.a1 [31:12]  [unused]  dut.sv:36.23-36.25
+        input port is never used (20 bits) [same net as \resp[1].haddr [12]]
+    3. iface_array_elem_member_partsel.a3 [31:12]  [unused]  dut.sv:37.23-37.25
+        input port is never used (20 bits) [same net as \resp[3].haddr [12]]
+    4. iface_array_elem_member_partsel.resp[0].haddr [31:15]  [unused]  dut.sv:24.16-24.21
+        wire is never used (17 bits) [same net as \a0 [15]]
+    5. iface_array_elem_member_partsel.resp[1].haddr [31:12]  [unused]  dut.sv:24.16-24.21
+        wire is never used (20 bits) [same net as \a1 [12]]
+    6. iface_array_elem_member_partsel.resp[2].haddr [31:0]  [unconnected]  dut.sv:24.16-24.21
+        wire is neither driven nor used (32 bits)
+    7. iface_array_elem_member_partsel.resp[3].haddr [31:12]  [unused]  dut.sv:24.16-24.21
+        wire is never used (20 bits) [same net as \a3 [12]]
+
+Summary
+  rule           violations   waived
+  unused                  7        0
+  total                   7        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,32 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 64 flip-flop bits
+  clk_i                        64 flip-flop bits (64 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_ni                       64 flip-flop bits (asynchronous, active low)
+
+Violations: 6
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. struct_member_dyn_indexed_partsel.mst_resp [13:0]  [unused]  dut.sv:35.10-35.18
+        wire is never used (14 bits) [same net as \mst_resp_i [0]]
+    2. struct_member_dyn_indexed_partsel.mst_resp [49:46]  [unused]  dut.sv:35.10-35.18
+        wire is never used (4 bits) [same net as \mst_resp_i [46]]
+    3. struct_member_dyn_indexed_partsel.mst_resp_i [13:0]  [unused]  dut.sv:25.23-25.33
+        input port is never used (14 bits) [same net as \mst_resp [0]]
+    4. struct_member_dyn_indexed_partsel.mst_resp_i [49:46]  [unused]  dut.sv:25.23-25.33
+        input port is never used (4 bits) [same net as \mst_resp [46]]
+    5. struct_member_dyn_indexed_partsel.r_i [11:0]  [unused]  dut.sv:26.23-26.26
+        input port is never used (12 bits)
+    6. struct_member_dyn_indexed_partsel.r_i [47:44]  [unused]  dut.sv:26.23-26.26
+        input port is never used (4 bits)
+
+Summary
+  rule           violations   waived
+  unused                  6        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

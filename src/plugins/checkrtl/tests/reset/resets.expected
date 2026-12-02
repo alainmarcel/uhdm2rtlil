@@ -1,0 +1,38 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 6 flip-flop bits
+  clk                          6 flip-flop bits (6 on the clock itself)
+
+Resets: 2 asynchronous, 2 synchronous
+  arst                         1 flip-flop bit (asynchronous, active high)
+  arst_n                       2 flip-flop bits (asynchronous, active low)
+  srst                         1 flip-flop bit (synchronous, active high)
+  srst_n                       1 flip-flop bit (synchronous, active low)
+  (no reset)                   1 flip-flop bit
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: rdc, rstsync
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 6 flip-flop bits
+  clk                          6 flip-flop bits (6 on the clock itself)
+
+Resets: 2 asynchronous, 2 synchronous
+  arst                         1 flip-flop bit (asynchronous, active high)
+  arst_n                       2 flip-flop bits (asynchronous, active low)
+  srst                         1 flip-flop bit (synchronous, active high)
+  srst_n                       1 flip-flop bit (synchronous, active low)
+  (no reset)                   1 flip-flop bit
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: rdc, rstsync
+==== end of checkrtl report ====

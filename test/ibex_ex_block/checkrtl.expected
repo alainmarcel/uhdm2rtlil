@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 75 flip-flop bits
+  clk_i                        75 flip-flop bits (75 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_ni                       75 flip-flop bits (asynchronous, active low)
+
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. ibex_alu#(RV32B=0,ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,+52 more).bfp_len [4:0]  [unused]  ibex_alu.sv:259.16-259.23
+        wire is driven but never used (5 bits) [same net as \operand_b_i [24]]; driven by: port Y[0]
+        of cell $not$ibex_alu.sv:267$N ($not)
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

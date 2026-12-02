@@ -10,8 +10,25 @@
 # replaced by the database it wrote.  Such a test is skipped when Surelog or
 # the uhdm2rtlil plugin has not been built.
 #
-#   ./run_tests.sh [yosys] [checkrtl.so] [surelog] [uhdm2rtlil.so]
+# The tests check themselves.  Next to <name>.ys is <name>.expected: the
+# report of every `checkrtl` run of the script (the clocks and resets, every
+# violation, the counts), as the tool prints it.  A test passes when yosys
+# succeeds AND the reports are the expected ones.  When they differ the
+# difference is shown; look at it, then either fix the code or, if the new
+# report is right, record it:
+#
+#   ./run_tests.sh --update [yosys] ...     rewrite every <name>.expected
+#
+# Numbers a frontend puts in the names it makes up (`$auto$...$12`) are not
+# compared.
+#
+#   ./run_tests.sh [--update] [yosys] [checkrtl.so] [surelog] [uhdm2rtlil.so]
 set -u
+update=0
+if [ "${1:-}" = "--update" ]; then
+    update=1
+    shift
+fi
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../.." && pwd)
 yosys=${1:-$root/out/current/bin/yosys}
@@ -27,6 +44,7 @@ for path in "$here"/*/*.ys; do
     name=${script%.ys}
     label=$(basename "$dir")/$name
     cd "$dir" || exit 1
+    mkdir -p "$scratch/$(basename "$dir")"
     plugins=(-m "$plugin")
     run=$script
     if grep -q '@UHDM@' "$script"; then
@@ -48,11 +66,32 @@ for path in "$here"/*/*.ys; do
         sed "s|@UHDM@|$uhdm|" "$script" >"$run"
         plugins+=(-m "$uhdm_plugin")
     fi
-    if "$yosys" -q "${plugins[@]}" -s "$run" >"$name.log" 2>&1; then
+    if ! "$yosys" -q -l "$name.log" "${plugins[@]}" -s "$run" >"$scratch/$label.out" 2>&1; then
+        cat "$scratch/$label.out" >>"$name.log"
+        echo "FAIL $label  (see $dir/$name.log)"
+        fail=1
+        continue
+    fi
+    # The reports, without the numbers of generated names.
+    sed -n '/^==== checkrtl report ====/,/^==== end of checkrtl report ====/p' "$name.log" |
+        sed -E 's/\$[0-9]+/$N/g; s/\.(cpp|cc|h):[0-9]+:/.\1:/g' >"$scratch/$label.actual"
+    if [ $update = 1 ]; then
+        if ! cmp -s "$scratch/$label.actual" "$name.expected"; then
+            cp "$scratch/$label.actual" "$name.expected"
+            echo "UPDATED $label"
+        else
+            echo "PASS $label"
+        fi
+        rm -f "$name.log"
+    elif [ ! -f "$name.expected" ]; then
+        echo "FAIL $label  (no $name.expected; run with --update and check the result)"
+        fail=1
+    elif diff -u "$name.expected" "$scratch/$label.actual" >"$scratch/$label.diff"; then
         echo "PASS $label"
         rm -f "$name.log"
     else
-        echo "FAIL $label  (see $dir/$name.log)"
+        echo "FAIL $label  (the report is not the expected one; < expected, > actual)"
+        sed -n '3,60p' "$scratch/$label.diff"
         fail=1
     fi
 done

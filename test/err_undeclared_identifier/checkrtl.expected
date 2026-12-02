@@ -1,0 +1,29 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. err_undeclared_identifier.missing  [undriven]
+        wire has no driver (1 bit) [same net as \y [0]]
+    2. err_undeclared_identifier.value  [undriven]
+        wire has no driver (1 bit); used by: process assignment value in combinational process
+        $proc$dut.sv:16$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. err_undeclared_identifier.a [3:0]  [unused]  dut.sv:9.52-9.53
+        input port is never used (4 bits) [same net as \imp]
+    2. err_undeclared_identifier.imp  [unused]
+        wire is never used (1 bit) [same net as \a [0]]
+
+Summary
+  rule           violations   waived
+  undriven                2        0
+  unused                  2        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

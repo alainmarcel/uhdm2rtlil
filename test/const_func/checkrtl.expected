@@ -1,0 +1,32 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 6
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. Example#(OUTPUT="BAR").outD  [initonly]  dut.sv:1.34-1.38
+        output port has an initial value but no driver (1 bit)
+    2. Example#(OUTPUT="BAZ").outD  [initonly]  dut.sv:1.34-1.38
+        output port has an initial value but no driver (1 bit)
+    3. Example#(OUTPUT="FOO").outD  [initonly]  dut.sv:1.34-1.38
+        output port has an initial value but no driver (1 bit)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. Example#(OUTPUT="BAR").j [31:0]  [unconnected]  dut.sv:30.13-30.14
+        wire is neither driven nor used (32 bits)
+    2. Example#(OUTPUT="BAZ").j [31:0]  [unconnected]  dut.sv:30.13-30.14
+        wire is neither driven nor used (32 bits)
+    3. Example#(OUTPUT="FOO").j [31:0]  [unconnected]  dut.sv:30.13-30.14
+        wire is neither driven nor used (32 bits)
+
+Summary
+  rule           violations   waived
+  initonly                3        0
+  unused                  3        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+==== end of checkrtl report ====

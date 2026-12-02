@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. top.blk1.blk2[0].blk3[0].c  [undriven]
+        2 of 2 array elements have no driver (64 bits): [0-1]
+    2. top.blk1.blk2[0].blk3[1].c  [undriven]
+        2 of 2 array elements have no driver (64 bits): [0-1]
+    3. top.blk1.blk2[1].blk3[0].c  [undriven]
+        2 of 2 array elements have no driver (64 bits): [0-1]
+    4. top.blk1.blk2[1].blk3[1].c  [undriven]
+        2 of 2 array elements have no driver (64 bits): [0-1]
+
+Summary
+  rule           violations   waived
+  undriven                4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
+  xsource
+==== end of checkrtl report ====

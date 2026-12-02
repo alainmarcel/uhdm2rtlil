@@ -1,0 +1,12 @@
+# The reset report: two asynchronous resets (active low, active high), two
+# synchronous ones (active high, active low), and a flop with none.  No
+# violation; resets.expected holds the report.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top resets
+checkrtl -rule rdc -rule rstsync -expect rdc 0
+design -reset
+# and through read_verilog
+read_verilog -sv resets.sv
+hierarchy -check -top resets
+checkrtl -rule rdc -rule rstsync -expect rdc 0

@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.clk_i  [unused]  dut.sv:42.35-42.40
+        input port is never used (1 bit)
+    2. dut.gen_lanes[1].active_lane.lane_tag [3:0]  [unused]
+        wire is driven but never used (4 bits); driven by: port tag_o[0] of cell
+        gen_lanes[1].active_lane.lane_instance
+        ($paramod\leaf\FpFormat=s32'00000000000000000000000000000001$typaram_48_4_16_4)
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

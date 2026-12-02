@@ -1,0 +1,25 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. top.i  [inferred]
+        latch inferred (1 bit): process $proc$dut.sv:18$N does not assign it on every path
+
+  multidriven: a signal with more than one driver
+    1. top.i  [multidriven]
+        signal has 2 drivers (1 bit): process assignment target in combinational process
+        $proc$dut.sv:18$N; process assignment target in combinational process $proc$dut.sv:8$N
+
+Summary
+  rule           violations   waived
+  latch                   1        0
+  multidriven             1        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused, xsource
+==== end of checkrtl report ====

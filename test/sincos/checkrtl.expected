@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 167 flip-flop bits
+  clock                        167 flip-flop bits (167 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  reset                        167 flip-flop bits (asynchronous, active high)
+
+Violations: 1
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. d.dz [19:18]  [constant]  dut.sv:48.25-48.27
+        the register only ever gets the constant 2'b00
+
+Summary
+  rule           violations   waived
+  stuck                   1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,28 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. blockrom.i [31:0]  [unconnected]  dut.sv:13.10-13.11
+        wire is neither driven nor used (32 bits)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. blockrom.data_out_r [7:0]  [cell]  dut.sv:10.15-10.25
+        it is computed by an operator with a constant `x` operand
+    2. blockrom.memrd_memory_DATA [7:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  xsource                 2        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

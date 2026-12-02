@@ -1,0 +1,319 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 768
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. gen_test5.steps[1].outer[0].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [0], \steps[1].outer[0].inner[1].temp
+        and 4 more]
+    2. gen_test5.steps[1].outer[0].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [0], \steps[1].outer[0].inner[0].temp
+        and 4 more]
+    3. gen_test5.steps[1].outer[0].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [0], \steps[1].outer[0].inner[0].temp
+        and 4 more]
+    4. gen_test5.steps[1].outer[100].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [100],
+        \steps[1].outer[100].inner[1].temp and 4 more]
+    5. gen_test5.steps[1].outer[100].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [100],
+        \steps[1].outer[100].inner[0].temp and 4 more]
+    6. gen_test5.steps[1].outer[100].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [100],
+        \steps[1].outer[100].inner[0].temp and 4 more]
+    7. gen_test5.steps[1].outer[101].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [101],
+        \steps[1].outer[101].inner[1].temp and 3 more]
+    8. gen_test5.steps[1].outer[101].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [101],
+        \steps[1].outer[101].inner[0].temp and 3 more]
+    9. gen_test5.steps[1].outer[101].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [101],
+        \steps[1].outer[101].inner[0].temp and 3 more]
+   10. gen_test5.steps[1].outer[102].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [102],
+        \steps[1].outer[102].inner[1].temp and 3 more]
+   11. gen_test5.steps[1].outer[102].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [102],
+        \steps[1].outer[102].inner[0].temp and 3 more]
+   12. gen_test5.steps[1].outer[102].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [102],
+        \steps[1].outer[102].inner[0].temp and 3 more]
+   13. gen_test5.steps[1].outer[103].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [103],
+        \steps[1].outer[103].inner[1].temp and 3 more]
+   14. gen_test5.steps[1].outer[103].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [103],
+        \steps[1].outer[103].inner[0].temp and 3 more]
+   15. gen_test5.steps[1].outer[103].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [103],
+        \steps[1].outer[103].inner[0].temp and 3 more]
+   16. gen_test5.steps[1].outer[104].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [104],
+        \steps[1].outer[104].inner[1].temp and 4 more]
+   17. gen_test5.steps[1].outer[104].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [104],
+        \steps[1].outer[104].inner[0].temp and 4 more]
+   18. gen_test5.steps[1].outer[104].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [104],
+        \steps[1].outer[104].inner[0].temp and 4 more]
+   19. gen_test5.steps[1].outer[105].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [105],
+        \steps[1].outer[105].inner[1].temp and 3 more]
+   20. gen_test5.steps[1].outer[105].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [105],
+        \steps[1].outer[105].inner[0].temp and 3 more]
+   21. gen_test5.steps[1].outer[105].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [105],
+        \steps[1].outer[105].inner[0].temp and 3 more]
+   22. gen_test5.steps[1].outer[106].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [106],
+        \steps[1].outer[106].inner[1].temp and 3 more]
+   23. gen_test5.steps[1].outer[106].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [106],
+        \steps[1].outer[106].inner[0].temp and 3 more]
+   24. gen_test5.steps[1].outer[106].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [106],
+        \steps[1].outer[106].inner[0].temp and 3 more]
+   25. gen_test5.steps[1].outer[107].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [107],
+        \steps[1].outer[107].inner[1].temp and 3 more]
+   26. gen_test5.steps[1].outer[107].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [107],
+        \steps[1].outer[107].inner[0].temp and 3 more]
+   27. gen_test5.steps[1].outer[107].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [107],
+        \steps[1].outer[107].inner[0].temp and 3 more]
+   28. gen_test5.steps[1].outer[108].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [108],
+        \steps[1].outer[108].inner[1].temp and 4 more]
+   29. gen_test5.steps[1].outer[108].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [108],
+        \steps[1].outer[108].inner[0].temp and 4 more]
+   30. gen_test5.steps[1].outer[108].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [108],
+        \steps[1].outer[108].inner[0].temp and 4 more]
+   31. gen_test5.steps[1].outer[109].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [109],
+        \steps[1].outer[109].inner[1].temp and 3 more]
+   32. gen_test5.steps[1].outer[109].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [109],
+        \steps[1].outer[109].inner[0].temp and 3 more]
+   33. gen_test5.steps[1].outer[109].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [109],
+        \steps[1].outer[109].inner[0].temp and 3 more]
+   34. gen_test5.steps[1].outer[10].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [10], \steps[1].outer[10].inner[1].temp
+        and 3 more]
+   35. gen_test5.steps[1].outer[10].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [10], \steps[1].outer[10].inner[0].temp
+        and 3 more]
+   36. gen_test5.steps[1].outer[10].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [10], \steps[1].outer[10].inner[0].temp
+        and 3 more]
+   37. gen_test5.steps[1].outer[110].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [110],
+        \steps[1].outer[110].inner[1].temp and 3 more]
+   38. gen_test5.steps[1].outer[110].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [110],
+        \steps[1].outer[110].inner[0].temp and 3 more]
+   39. gen_test5.steps[1].outer[110].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [110],
+        \steps[1].outer[110].inner[0].temp and 3 more]
+   40. gen_test5.steps[1].outer[111].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [111],
+        \steps[1].outer[111].inner[1].temp and 3 more]
+   41. gen_test5.steps[1].outer[111].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [111],
+        \steps[1].outer[111].inner[0].temp and 3 more]
+   42. gen_test5.steps[1].outer[111].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [111],
+        \steps[1].outer[111].inner[0].temp and 3 more]
+   43. gen_test5.steps[1].outer[112].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [112],
+        \steps[1].outer[112].inner[1].temp and 4 more]
+   44. gen_test5.steps[1].outer[112].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [112],
+        \steps[1].outer[112].inner[0].temp and 4 more]
+   45. gen_test5.steps[1].outer[112].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [112],
+        \steps[1].outer[112].inner[0].temp and 4 more]
+   46. gen_test5.steps[1].outer[113].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [113],
+        \steps[1].outer[113].inner[1].temp and 3 more]
+   47. gen_test5.steps[1].outer[113].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [113],
+        \steps[1].outer[113].inner[0].temp and 3 more]
+   48. gen_test5.steps[1].outer[113].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [113],
+        \steps[1].outer[113].inner[0].temp and 3 more]
+   49. gen_test5.steps[1].outer[114].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [114],
+        \steps[1].outer[114].inner[1].temp and 3 more]
+   50. gen_test5.steps[1].outer[114].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [114],
+        \steps[1].outer[114].inner[0].temp and 3 more]
+   51. gen_test5.steps[1].outer[114].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [114],
+        \steps[1].outer[114].inner[0].temp and 3 more]
+   52. gen_test5.steps[1].outer[115].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [115],
+        \steps[1].outer[115].inner[1].temp and 3 more]
+   53. gen_test5.steps[1].outer[115].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [115],
+        \steps[1].outer[115].inner[0].temp and 3 more]
+   54. gen_test5.steps[1].outer[115].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [115],
+        \steps[1].outer[115].inner[0].temp and 3 more]
+   55. gen_test5.steps[1].outer[116].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [116],
+        \steps[1].outer[116].inner[1].temp and 4 more]
+   56. gen_test5.steps[1].outer[116].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [116],
+        \steps[1].outer[116].inner[0].temp and 4 more]
+   57. gen_test5.steps[1].outer[116].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [116],
+        \steps[1].outer[116].inner[0].temp and 4 more]
+   58. gen_test5.steps[1].outer[117].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [117],
+        \steps[1].outer[117].inner[1].temp and 3 more]
+   59. gen_test5.steps[1].outer[117].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [117],
+        \steps[1].outer[117].inner[0].temp and 3 more]
+   60. gen_test5.steps[1].outer[117].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [117],
+        \steps[1].outer[117].inner[0].temp and 3 more]
+   61. gen_test5.steps[1].outer[118].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [118],
+        \steps[1].outer[118].inner[1].temp and 3 more]
+   62. gen_test5.steps[1].outer[118].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [118],
+        \steps[1].outer[118].inner[0].temp and 3 more]
+   63. gen_test5.steps[1].outer[118].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [118],
+        \steps[1].outer[118].inner[0].temp and 3 more]
+   64. gen_test5.steps[1].outer[119].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [119],
+        \steps[1].outer[119].inner[1].temp and 3 more]
+   65. gen_test5.steps[1].outer[119].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [119],
+        \steps[1].outer[119].inner[0].temp and 3 more]
+   66. gen_test5.steps[1].outer[119].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [119],
+        \steps[1].outer[119].inner[0].temp and 3 more]
+   67. gen_test5.steps[1].outer[11].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [11], \steps[1].outer[11].inner[1].temp
+        and 3 more]
+   68. gen_test5.steps[1].outer[11].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [11], \steps[1].outer[11].inner[0].temp
+        and 3 more]
+   69. gen_test5.steps[1].outer[11].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [11], \steps[1].outer[11].inner[0].temp
+        and 3 more]
+   70. gen_test5.steps[1].outer[120].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [120],
+        \steps[1].outer[120].inner[1].temp and 4 more]
+   71. gen_test5.steps[1].outer[120].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [120],
+        \steps[1].outer[120].inner[0].temp and 4 more]
+   72. gen_test5.steps[1].outer[120].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [120],
+        \steps[1].outer[120].inner[0].temp and 4 more]
+   73. gen_test5.steps[1].outer[121].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [121],
+        \steps[1].outer[121].inner[1].temp and 3 more]
+   74. gen_test5.steps[1].outer[121].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [121],
+        \steps[1].outer[121].inner[0].temp and 3 more]
+   75. gen_test5.steps[1].outer[121].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [121],
+        \steps[1].outer[121].inner[0].temp and 3 more]
+   76. gen_test5.steps[1].outer[122].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [122],
+        \steps[1].outer[122].inner[1].temp and 3 more]
+   77. gen_test5.steps[1].outer[122].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [122],
+        \steps[1].outer[122].inner[0].temp and 3 more]
+   78. gen_test5.steps[1].outer[122].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [122],
+        \steps[1].outer[122].inner[0].temp and 3 more]
+   79. gen_test5.steps[1].outer[123].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [123],
+        \steps[1].outer[123].inner[1].temp and 3 more]
+   80. gen_test5.steps[1].outer[123].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [123],
+        \steps[1].outer[123].inner[0].temp and 3 more]
+   81. gen_test5.steps[1].outer[123].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [123],
+        \steps[1].outer[123].inner[0].temp and 3 more]
+   82. gen_test5.steps[1].outer[124].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [124],
+        \steps[1].outer[124].inner[1].temp and 4 more]
+   83. gen_test5.steps[1].outer[124].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [124],
+        \steps[1].outer[124].inner[0].temp and 4 more]
+   84. gen_test5.steps[1].outer[124].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [124],
+        \steps[1].outer[124].inner[0].temp and 4 more]
+   85. gen_test5.steps[1].outer[125].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [125],
+        \steps[1].outer[125].inner[1].temp and 3 more]
+   86. gen_test5.steps[1].outer[125].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [125],
+        \steps[1].outer[125].inner[0].temp and 3 more]
+   87. gen_test5.steps[1].outer[125].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [125],
+        \steps[1].outer[125].inner[0].temp and 3 more]
+   88. gen_test5.steps[1].outer[126].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [126],
+        \steps[1].outer[126].inner[1].temp and 3 more]
+   89. gen_test5.steps[1].outer[126].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [126],
+        \steps[1].outer[126].inner[0].temp and 3 more]
+   90. gen_test5.steps[1].outer[126].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [126],
+        \steps[1].outer[126].inner[0].temp and 3 more]
+   91. gen_test5.steps[1].outer[127].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [127],
+        \steps[1].outer[127].inner[1].temp and 3 more]
+   92. gen_test5.steps[1].outer[127].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [127],
+        \steps[1].outer[127].inner[0].temp and 3 more]
+   93. gen_test5.steps[1].outer[127].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [127],
+        \steps[1].outer[127].inner[0].temp and 3 more]
+   94. gen_test5.steps[1].outer[128].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [128],
+        \steps[1].outer[128].inner[1].temp and 4 more]
+   95. gen_test5.steps[1].outer[128].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [128],
+        \steps[1].outer[128].inner[0].temp and 4 more]
+   96. gen_test5.steps[1].outer[128].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [128],
+        \steps[1].outer[128].inner[0].temp and 4 more]
+   97. gen_test5.steps[1].outer[129].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [129],
+        \steps[1].outer[129].inner[1].temp and 3 more]
+   98. gen_test5.steps[1].outer[129].inner[1].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [129],
+        \steps[1].outer[129].inner[0].temp and 3 more]
+   99. gen_test5.steps[1].outer[129].inner[2].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [129],
+        \steps[1].outer[129].inner[0].temp and 3 more]
+  100. gen_test5.steps[1].outer[12].inner[0].temp  [unused]
+        wire is never used (1 bit) [same net as \input_bits [12], \steps[1].outer[12].inner[1].temp
+        and 4 more]
+       ... and 668 more (-max-violations 100; the JSON file has them all)
+
+Summary
+  rule           violations   waived
+  unused                768        0
+  total                 768        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

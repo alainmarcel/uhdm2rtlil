@@ -1,0 +1,20 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. latch_csr_armlocal.index$N [11:0]  [inferred]  dut.sv:23.32-23.37
+        latch inferred (12 bits): process $proc$dut.sv:14$N does not assign it on every path
+
+Summary
+  rule           violations   waived
+  latch                   1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

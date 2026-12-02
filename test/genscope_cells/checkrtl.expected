@@ -1,0 +1,68 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst                          20 flip-flop bits (asynchronous, active low)
+
+Violations: 8
+
+  undriven: a signal that is read but has no driver
+    1. dut.clk  [undriven]  dut.sv:5.7-5.10
+        wire has no driver (1 bit); used by: port clk_i[0] of cell gen_modules[1].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010); port clk_i[0] of
+        cell gen_modules[0].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010)
+    2. dut.counter_inc_i [1:0]  [undriven]  dut.sv:7.24-7.37
+        wire has no driver (2 bits); used by: port counter_inc_i[0] of cell
+        gen_modules[0].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010); port
+        counter_inc_i[0] of cell gen_modules[1].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010)
+    3. dut.counter_val_i [63:0]  [undriven]  dut.sv:10.31-10.44
+        wire has no driver (64 bits); used by: port counter_val_i[0] of cell
+        gen_modules[0].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010); port
+        counter_val_i[0] of cell gen_modules[1].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010)
+    4. dut.counter_we_i [1:0]  [undriven]  dut.sv:9.24-9.36
+        wire has no driver (2 bits); used by: port counter_we_i[0] of cell
+        gen_modules[0].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010); port
+        counter_we_i[0] of cell gen_modules[1].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010)
+    5. dut.counterh_we_i [1:0]  [undriven]  dut.sv:8.24-8.37
+        wire has no driver (2 bits); used by: port counterh_we_i[0] of cell
+        gen_modules[0].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010); port
+        counterh_we_i[0] of cell gen_modules[1].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010)
+    6. dut.rst  [undriven]  dut.sv:6.7-6.10
+        wire has no driver (1 bit); used by: port rst_ni[0] of cell
+        gen_modules[1].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010); port rst_ni[0] of
+        cell gen_modules[0].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. ibex_counter#(CounterWidth=10).counter_val_o [63:0]  [unused]  dut.sv:38.23-38.36
+        output port is not read by any instance of the module (64 bits) [same net as \counter [0],
+        \counter_q [0]]; driven by: process assignment target in clocked process $proc$dut.sv:86$N;
+        constant in connect \counter [63:10] =
+        54'000000000000000000000000000000000000000000000000000000
+    2. dut.counter_val_o [127:0]  [unused]  dut.sv:11.31-11.44
+        wire is driven but never used (128 bits); driven by: port counter_val_o[0] of cell
+        gen_modules[0].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010); port
+        counter_val_o[0] of cell gen_modules[1].module_in_genscope
+        ($paramod\ibex_counter\CounterWidth=s32'00000000000000000000000000001010)
+
+Summary
+  rule           violations   waived
+  undriven                6        0
+  unused                  2        0
+  total                   8        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

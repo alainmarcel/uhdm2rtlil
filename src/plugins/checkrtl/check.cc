@@ -1,6 +1,7 @@
 // checkrtl: finding reporter and the list of checks.  See check.h.
 
 #include "check.h"
+#include "clock_domains.h"
 
 #include <algorithm>
 #include <fstream>
@@ -75,15 +76,255 @@ void Reporter::report(Finding finding)
 	std::string src = finding.wire->get_src_attribute();
 	std::string where = stringf("%s.%s", finding.module->name.unescape(),
 				    finding.array.empty() ? wire_range_str(finding.wire, finding.lo, finding.hi) : finding.array);
+	// Nothing is printed here: the report at the end lists every violation,
+	// in a fixed order (Reporter::print).
 	if (finding.waived) {
 		waived_[finding.rule]++;
-		log("checkrtl [%s] waived: %s: %s (%s)\n", finding.rule, where, finding.text, finding.waiver_reason);
 	} else {
 		counts_[finding.rule]++;
 		total_++;
-		log_warning("checkrtl [%s] %s: %s%s%s\n", finding.rule, where, finding.text, src.empty() ? "" : " at ", src);
 	}
 	findings_.push_back(std::move(finding));
+}
+
+std::string readable_module_name(const RTLIL::Module *module)
+{
+	std::string name = module->name.unescape();
+	if (name.rfind("$paramod", 0) != 0)
+		return name;
+	std::string rest = name.substr(8);
+	if (rest.empty())
+		return name;
+	if (rest[0] == '$') {
+		size_t slash = rest.find('\\');
+		if (slash == std::string::npos)
+			return name;
+		return rest.substr(slash + 1) + "#(" + rest.substr(1, std::min<size_t>(8, slash - 1)) + ")";
+	}
+	// `\name\P=s32'0101\Q=...`
+	std::vector<std::string> parts;
+	for (size_t pos = 1; pos <= rest.size();) {
+		size_t end = rest.find('\\', pos);
+		if (end == std::string::npos)
+			end = rest.size();
+		parts.push_back(rest.substr(pos, end - pos));
+		pos = end + 1;
+	}
+	if (parts.empty())
+		return name;
+	std::string result = parts[0] + "#(";
+	for (size_t i = 1; i < parts.size(); i++) {
+		// A package's worth of parameters is not a name: the first few.
+		if (i > 4) {
+			result += stringf(",+%d more", int(parts.size() - i));
+			break;
+		}
+		std::string param = parts[i];
+		size_t eq = param.find('=');
+		std::string value = eq == std::string::npos ? "" : param.substr(eq + 1);
+		size_t quote = value.find('\'');
+		if (eq != std::string::npos && quote != std::string::npos) {
+			// `s32'0101`: a (signed) binary constant
+			bool is_signed = value[0] == 's';
+			std::string bits = value.substr(quote + 1);
+			bool binary = !bits.empty() && bits.find_first_not_of("01") == std::string::npos;
+			if (binary && bits.size() <= 64) {
+				unsigned long long n = 0;
+				for (char bit : bits)
+					n = (n << 1) | (unsigned long long)(bit == '1');
+				if (is_signed && bits[0] == '1' && bits.size() < 64)
+					value = stringf("-%llu", (1ull << bits.size()) - n);
+				else
+					value = stringf("%llu", n);
+			} else if (bits.size() > 24) {
+				value = stringf("%d'b%s...", int(bits.size()), bits.substr(0, 16));
+			}
+			param = param.substr(0, eq + 1) + value;
+		} else if (param.size() > 40) {
+			param = param.substr(0, 37) + "...";
+		}
+		result += (i > 1 ? "," : "") + param;
+	}
+	return result + ")";
+}
+
+namespace {
+
+std::string finding_where(const Finding &f)
+{
+	return stringf("%s.%s", readable_module_name(f.module), f.array.empty() ? wire_range_str(f.wire, f.lo, f.hi) : f.array);
+}
+
+// `a.sv:3.1-3.9|b.sv:7.1-7.4` -> `a.sv:3.1-3.9`
+std::string finding_src(const Finding &f)
+{
+	std::string src = f.wire->get_src_attribute();
+	return src.substr(0, src.find('|'));
+}
+
+// Prints `text` in lines of at most `width` columns, all indented by
+// `indent` spaces.
+void log_wrapped(const std::string &text, int indent, int width = 100)
+{
+	std::string line;
+	size_t pos = 0;
+	while (pos < text.size()) {
+		size_t end = text.find(' ', pos);
+		if (end == std::string::npos)
+			end = text.size();
+		std::string word = text.substr(pos, end - pos);
+		if (!line.empty() && int(line.size() + 1 + word.size()) > width - indent) {
+			log("%*s%s\n", indent, "", line);
+			line.clear();
+		}
+		line += (line.empty() ? "" : " ") + word;
+		pos = end + 1;
+	}
+	if (!line.empty())
+		log("%*s%s\n", indent, "", line);
+}
+
+std::string bits_str(size_t n) { return stringf("%d flip-flop bit%s", int(n), n == 1 ? "" : "s"); }
+
+std::string polarity_str(size_t high, size_t low)
+{
+	if (high && low)
+		return stringf("active high on %d bits, low on %d", int(high), int(low));
+	return high ? "active high" : "active low";
+}
+
+// Clock or reset domains, in the order they are listed: by name.
+std::vector<DomainId> domains_by_name(const DesignCdc &cdc, bool reset)
+{
+	std::vector<DomainId> order;
+	for (DomainId d = 0; d < cdc.num_domains(reset); d++)
+		order.push_back(d);
+	std::sort(order.begin(), order.end(), [&](DomainId a, DomainId b) { return cdc.domain_name(a, reset) < cdc.domain_name(b, reset); });
+	return order;
+}
+
+std::vector<DesignCdc::SyncResetInfo> sync_resets_by_name(const DesignCdc &cdc)
+{
+	std::vector<DesignCdc::SyncResetInfo> order = cdc.sync_resets();
+	std::sort(order.begin(), order.end(),
+		  [](const DesignCdc::SyncResetInfo &a, const DesignCdc::SyncResetInfo &b) { return a.name < b.name; });
+	return order;
+}
+
+// The findings in the order they are reported: by rule, then module, signal
+// and bit, then text.
+std::vector<const Finding *> sorted_findings(const std::vector<Finding> &findings)
+{
+	std::vector<const Finding *> sorted;
+	for (auto &f : findings)
+		sorted.push_back(&f);
+	std::stable_sort(sorted.begin(), sorted.end(), [](const Finding *a, const Finding *b) {
+		if (a->rule != b->rule)
+			return a->rule < b->rule;
+		std::string ma = a->module->name.unescape(), mb = b->module->name.unescape();
+		if (ma != mb)
+			return ma < mb;
+		std::string wa = a->array.empty() ? a->wire->name.unescape() : a->array, wb = b->array.empty() ? b->wire->name.unescape() : b->array;
+		if (wa != wb)
+			return wa < wb;
+		if (a->lo != b->lo)
+			return a->lo < b->lo;
+		if (a->kind != b->kind)
+			return a->kind < b->kind;
+		return a->text < b->text;
+	});
+	return sorted;
+}
+
+} // namespace
+
+void Reporter::print(const std::map<std::string, std::string> &rules, const DesignCdc *cdc, int max_listed) const
+{
+	log("\n==== checkrtl report ====\n");
+	if (cdc != nullptr) {
+		log("\nClocks: %d domain%s, %s\n", int(cdc->num_domains()), cdc->num_domains() == 1 ? "" : "s", bits_str(cdc->register_bits()));
+		for (DomainId d : domains_by_name(*cdc, false)) {
+			const DesignCdc::DomainInfo &info = cdc->domain(d);
+			std::string detail = stringf("%d on the clock itself", int(info.bits - info.divided_bits - info.gated_bits));
+			if (info.gated_bits)
+				detail += stringf(", %d on a gated clock", int(info.gated_bits));
+			if (info.divided_bits)
+				detail += stringf(", %d on a divided clock", int(info.divided_bits));
+			if (info.memories)
+				detail += stringf("; %d memory write port%s", int(info.memories), info.memories == 1 ? "" : "s");
+			log("  %-28s %s (%s)\n", cdc->domain_name(d), bits_str(info.bits), detail);
+			for (auto &divider : info.dividers)
+				log("      divided clock from register %s\n", divider);
+			if (info.loop_bits)
+				log("      %d of them have a clock that goes through a combinational loop\n", int(info.loop_bits));
+		}
+		if (cdc->unknown_clock_bits() > 0)
+			log("  %-28s %s; 'cdc' and 'rdc' leave them out\n", "(clock not identified)", bits_str(cdc->unknown_clock_bits()));
+		// Asynchronous resets are domains (the `rdc` rule works on them);
+		// synchronous ones are listed with them, by the signal they come from.
+		log("\nResets: %d asynchronous, %d synchronous\n", int(cdc->num_domains(true)), int(cdc->sync_resets().size()));
+		for (DomainId d : domains_by_name(*cdc, true)) {
+			const DesignCdc::DomainInfo &info = cdc->domain(d, true);
+			log("  %-28s %s (asynchronous, %s)\n", cdc->domain_name(d, true), bits_str(info.bits),
+			    polarity_str(info.high_bits, info.low_bits));
+		}
+		for (auto &info : sync_resets_by_name(*cdc)) {
+			std::string detail = "synchronous, " + polarity_str(info.high_bits, info.low_bits);
+			if (info.also_async_bits)
+				detail += stringf("; %d of them also have an asynchronous reset", int(info.also_async_bits));
+			log("  %-28s %s (%s)\n", info.name, bits_str(info.bits), detail);
+		}
+		if (cdc->no_reset_bits() > 0)
+			log("  %-28s %s\n", "(no reset)", bits_str(cdc->no_reset_bits()));
+	}
+
+	int waived_total = 0;
+	for (auto &it : waived_)
+		waived_total += it.second;
+	std::string waived_note = waived_total ? stringf(", %d waived", waived_total) : std::string();
+	log("\nViolations: %d%s\n", total_, waived_note);
+	std::vector<const Finding *> sorted = sorted_findings(findings_);
+	for (auto &rule : rules) {
+		int shown = count(rule.first), hidden = waived(rule.first);
+		if (shown + hidden == 0)
+			continue;
+		log("\n  %s: %s\n", rule.first, rule.second);
+		int index = 0;
+		for (int pass = 0; pass < 2; pass++) { // the violations, then the waived ones
+			int listed = 0, left_out = 0;
+			for (const Finding *f : sorted) {
+				if (f->rule != rule.first || f->waived != (pass == 1))
+					continue;
+				if (max_listed > 0 && listed == max_listed) {
+					left_out++;
+					continue;
+				}
+				listed++;
+				std::string src = finding_src(*f);
+				std::string number = pass == 0 ? stringf("%3d.", ++index) : std::string("   -");
+				log("  %s %s  [%s]%s%s%s\n", number, finding_where(*f), f->kind, pass == 1 ? "  WAIVED" : "", src.empty() ? "" : "  ", src);
+				log_wrapped(f->text, 8);
+				if (pass == 1)
+					log_wrapped("waiver: " + f->waiver_reason, 8);
+			}
+			if (left_out > 0)
+				log("       ... and %d more%s (-max-violations %d; the JSON file has them all)\n", left_out,
+				    pass == 1 ? " waived" : "", max_listed);
+		}
+	}
+	log("\nSummary\n");
+	log("  %-14s %10s %8s\n", "rule", "violations", "waived");
+	std::string clean;
+	for (auto &rule : rules) {
+		if (count(rule.first) + waived(rule.first) == 0)
+			clean += (clean.empty() ? "" : ", ") + rule.first;
+		else
+			log("  %-14s %10d %8d\n", rule.first, count(rule.first), waived(rule.first));
+	}
+	log("  %-14s %10d %8d\n", "total", total_, waived_total);
+	if (!clean.empty())
+		log_wrapped("no violation of: " + clean, 2);
+	log("==== end of checkrtl report ====\n\n");
 }
 
 int Reporter::count(const std::string &rule) const
@@ -160,15 +401,60 @@ std::string json_str(const std::string &s)
 
 } // namespace
 
-void Reporter::write_json(std::ostream &out, const DesignGraph &design, const std::set<std::string> &rules) const
+void Reporter::write_json(std::ostream &out, const DesignGraph &design, const std::map<std::string, std::string> &rules,
+			  const DesignCdc *cdc) const
 {
 	out << "{\n  \"rules\": [";
 	bool first_rule = true;
 	for (auto &rule : rules) {
-		out << (first_rule ? "" : ", ") << json_str(rule);
+		out << (first_rule ? "" : ", ") << json_str(rule.first);
 		first_rule = false;
 	}
-	out << "],\n  \"modules\": [";
+	int waived_total = 0;
+	for (auto &it : waived_)
+		waived_total += it.second;
+	out << "],\n  \"summary\": {\"violations\": " << total_ << ", \"waived\": " << waived_total << ", \"rules\": [";
+	first_rule = true;
+	for (auto &rule : rules) {
+		out << (first_rule ? "\n" : ",\n") << "    {\"rule\": " << json_str(rule.first) << ", \"description\": " << json_str(rule.second)
+		    << ", \"violations\": " << count(rule.first) << ", \"waived\": " << waived(rule.first) << "}";
+		first_rule = false;
+	}
+	out << "\n  ]},\n";
+	if (cdc != nullptr) {
+		out << "  \"flip_flop_bits\": " << cdc->register_bits() << ",\n  \"clocks\": [";
+		bool first_clock = true;
+		for (DomainId d : domains_by_name(*cdc, false)) {
+			const DesignCdc::DomainInfo &info = cdc->domain(d);
+			out << (first_clock ? "\n" : ",\n") << "    {\"name\": " << json_str(cdc->domain_name(d)) << ", \"bits\": " << info.bits
+			    << ", \"gated_bits\": " << info.gated_bits << ", \"divided_bits\": " << info.divided_bits
+			    << ", \"loop_bits\": " << info.loop_bits << ", \"memory_write_ports\": " << info.memories << ", \"dividers\": [";
+			bool first_divider = true;
+			for (auto &divider : info.dividers) {
+				out << (first_divider ? "" : ", ") << json_str(divider);
+				first_divider = false;
+			}
+			out << "]}";
+			first_clock = false;
+		}
+		out << "\n  ],\n  \"unknown_clock_bits\": " << cdc->unknown_clock_bits() << ",\n  \"resets\": [";
+		bool first_reset = true;
+		for (DomainId d : domains_by_name(*cdc, true)) {
+			const DesignCdc::DomainInfo &info = cdc->domain(d, true);
+			out << (first_reset ? "\n" : ",\n") << "    {\"name\": " << json_str(cdc->domain_name(d, true))
+			    << ", \"type\": \"asynchronous\", \"bits\": " << info.bits << ", \"active_high_bits\": " << info.high_bits
+			    << ", \"active_low_bits\": " << info.low_bits << "}";
+			first_reset = false;
+		}
+		for (auto &info : sync_resets_by_name(*cdc)) {
+			out << (first_reset ? "\n" : ",\n") << "    {\"name\": " << json_str(info.name) << ", \"type\": \"synchronous\", \"bits\": "
+			    << info.bits << ", \"active_high_bits\": " << info.high_bits << ", \"active_low_bits\": " << info.low_bits
+			    << ", \"also_asynchronous_bits\": " << info.also_async_bits << "}";
+			first_reset = false;
+		}
+		out << "\n  ],\n  \"no_reset_bits\": " << cdc->no_reset_bits() << ",\n";
+	}
+	out << "  \"modules\": [";
 	bool first = true;
 	for (auto &graph : design.modules()) {
 		out << (first ? "\n" : ",\n") << "    {\"name\": " << json_str(graph->module()->name.unescape())
@@ -178,7 +464,8 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 	}
 	out << "\n  ],\n  \"findings\": [";
 	first = true;
-	for (auto &f : findings_) {
+	for (const Finding *sorted : sorted_findings(findings_)) {
+		const Finding &f = *sorted;
 		RTLIL::Wire *w = f.wire;
 		const char *port = w->port_input && w->port_output ? "inout" : w->port_input ? "input" : w->port_output ? "output" : "";
 		out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"kind\": " << json_str(f.kind)

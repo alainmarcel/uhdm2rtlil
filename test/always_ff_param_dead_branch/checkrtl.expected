@@ -1,0 +1,31 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        8 flip-flop bits (asynchronous, active low)
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. always_ff_param_dead_branch.fflags_q [4:0]  [undriven]  dut.sv:22.15-22.23
+        wire has no driver (5 bits); used by: port B[0] of cell $mux$dut.sv:53$N ($mux); process
+        assignment value in combinational process $proc$dut.sv:26$N
+    2. always_ff_param_dead_branch.mstatus_fs_q [1:0]  [undriven]  dut.sv:23.15-23.27
+        wire has no driver (2 bits); used by: port B[0] of cell $mux$dut.sv:54$N ($mux)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. always_ff_param_dead_branch.fflags_i [4:0]  [unused]  dut.sv:14.24-14.32
+        input port is never used (5 bits)
+    2. always_ff_param_dead_branch.fflags_we_i  [unused]  dut.sv:15.24-15.35
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  undriven                2        0
+  unused                  2        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
+==== end of checkrtl report ====

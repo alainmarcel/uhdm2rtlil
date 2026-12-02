@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. dut.mem[0] [31:0]  [inferred]  dut.sv:19.22-19.25
+        latch inferred (32 bits): process $proc$dut.sv:29$N does not assign it on every path
+    2. dut.mem[1] [31:0]  [inferred]  dut.sv:19.22-19.25
+        latch inferred (32 bits): process $proc$dut.sv:29$N does not assign it on every path
+    3. dut.mem[2] [31:0]  [inferred]  dut.sv:19.22-19.25
+        latch inferred (32 bits): process $proc$dut.sv:29$N does not assign it on every path
+    4. dut.mem[3] [31:0]  [inferred]  dut.sv:19.22-19.25
+        latch inferred (32 bits): process $proc$dut.sv:29$N does not assign it on every path
+
+Summary
+  rule           violations   waived
+  latch                   4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,50 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 12
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. err_operand_decl_rules.N [31:0]  [unconnected]  dut.sv:85.11-85.12
+        wire is neither driven nor used (32 bits)
+    2. err_operand_decl_rules.ival [7:0]  [unused]  dut.sv:30.13-30.32
+        wire is driven but never used (8 bits) [same net as
+        $auto$expression.cpp:import_expression$N [0]]; driven by: constant in connect
+        $auto$expression.cpp:import_expression$N = 1
+    3. err_operand_decl_rules.sv [3:0]  [unused]  dut.sv:32.14-32.16
+        wire is never used (4 bits) [same net as \a [0], \y [0] and 1 more]
+    4. err_operand_decl_rules.w1  [unused]  dut.sv:21.8-21.10
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:ReduceAnd$N]; driven
+        by: port Y[0] of cell $reduce_and$dut.sv:21$N ($reduce_and)
+    5. err_operand_decl_rules.w2  [unused]  dut.sv:23.8-23.10
+        wire is driven but never used (1 bit) [same net as
+        $auto$expression.cpp:import_operation$N [0]]; driven by: port Y[0] of cell
+        $shl$dut.sv:23$N ($shl)
+    6. err_operand_decl_rules.w3  [unused]  dut.sv:25.8-25.10
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Eq$N]; driven by:
+        port Y[0] of cell $auto$expression.cpp:import_operation$N ($eq)
+    7. err_operand_decl_rules.w4  [unused]  dut.sv:27.8-27.10
+        wire is driven but never used (1 bit) [same net as $eq$dut.sv:27$N_Y]; driven by: port Y[0]
+        of cell $eq$dut.sv:27$N ($eq)
+    8. err_operand_decl_rules.w5  [unused]  dut.sv:28.8-28.10
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Lt$N]; driven by:
+        port Y[0] of cell $lt$dut.sv:28$N ($lt)
+    9. err_operand_decl_rules.wa  [unconnected]  dut.sv:68.14-68.16
+        2 of 2 array elements are neither driven nor used (8 bits): [0-1]
+   10. err_operand_decl_rules.wc  [unconnected]  dut.sv:66.10-66.12
+        wire is neither driven nor used (1 bit)
+   11. err_operand_decl_rules.wq  [unconnected]  dut.sv:62.8-62.10
+        wire is neither driven nor used (1 bit)
+   12. err_operand_decl_rules.ws  [unconnected]  dut.sv:64.15-64.17
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                 12        0
+  total                  12        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

@@ -1,0 +1,25 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.arr  [unconnected]  dut.sv:11.19-11.22
+        9 of 10 array elements are neither driven nor used (288 bits): [2-10]
+    2. top.arr2 [1679:0]  [unused]  dut.sv:15.19-15.23
+        wire is driven but never used (1680 bits) [same net as \arr2[1] [0]]; driven by: constant in
+        connect \arr2 = a 1680-bit constant
+    3. top.mem  [unconnected]  dut.sv:13.13-13.16
+        255 of 256 array elements are neither driven nor used (2040 bits): [1-255]
+
+Summary
+  rule           violations   waived
+  unused                  3        0
+  total                   3        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

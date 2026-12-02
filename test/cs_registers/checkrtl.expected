@@ -1,0 +1,56 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 50 flip-flop bits
+  clk                          50 flip-flop bits (50 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   50 flip-flop bits
+
+Violations: 9
+
+  fsm: a state that cannot be reached, or that no case item handles
+    1. dut.csr_addr_i [11:0]  [unreachable]  dut.sv:274.13-274.23
+        state machine with 13 states: 12'b001100100100, 12'b001100100101, 12'b001100100110,
+        12'b001100100111, 12'b001100101000, 12'b001100101001 and 21 more are tested but never
+        assigned
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. dut.csr_addr_i [9:8]  [constant]  dut.sv:274.13-274.23
+        the register only ever gets the constant 2'b11
+    2. dut.mhpmcounter_idx [1:0]  [constant]  dut.sv:315.14-315.29
+        the register only ever gets the constant 2'b11
+
+  undriven: a signal that is read but has no driver
+    1. dut.mhpmevent [991:128]  [undriven]  dut.sv:314.20-314.29
+        wire has no driver (864 bits); used by: port A[128] of cell $shiftx$dut.sv:418$N
+        ($shiftx); port A[128] of cell $shiftx$dut.sv:418$N ($shiftx); port A[128] of cell
+        $shiftx$dut.sv:417$N ($shiftx)
+    2. dut.pmp_addr_rdata [511:480]  [undriven]  dut.sv:305.51-305.65
+        wire has no driver (32 bits); used by: port B[0] of cell
+        $auto$process.cpp:thread_comb_case$N ($mux); port B[0] of cell $eq$dut.sv:395$N
+        ($eq); process assignment value in clocked process $proc$dut.sv:323$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.pmp_addr_rdata [479:0]  [unconnected]  dut.sv:305.51-305.65
+        wire is neither driven nor used (480 bits)
+    2. dut.pmp_cfg_rdata [119:32]  [unconnected]  dut.sv:306.51-306.64
+        wire is neither driven nor used (88 bits)
+    3. dut.pmp_cfg_rdata [127:120]  [unused]  dut.sv:306.51-306.64
+        wire is driven but never used (8 bits); driven by: constant in connect \pmp_cfg_rdata
+        [127:120] = 8'10101010
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. dut.mhpmcounter_idx [4:0]  [assign]  dut.sv:315.14-315.29
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  fsm                     1        0
+  stuck                   2        0
+  undriven                2        0
+  unused                  3        0
+  xsource                 1        0
+  total                   9        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate
+==== end of checkrtl report ====

@@ -1,0 +1,31 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 108 flip-flop bits
+  clk                          108 flip-flop bits (108 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        108 flip-flop bits (asynchronous, active low)
+
+Violations: 4
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. elem_field_idx_write.tbl[0] [34:32]  [constant]  dut.sv:19.7-19.10
+        the register only ever gets the constant 3'b000
+    2. elem_field_idx_write.tbl[1] [34:32]  [constant]  dut.sv:19.7-19.10
+        the register only ever gets the constant 3'b000
+    3. elem_field_idx_write.tbl[2] [34:32]  [constant]  dut.sv:19.7-19.10
+        the register only ever gets the constant 3'b000
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. elem_field_idx_write.i [31:0]  [unused]  dut.sv:20.11-20.12
+        wire is driven but never used (32 bits); driven by: process assignment target in clocked
+        process $proc$dut.sv:21$N
+
+Summary
+  rule           violations   waived
+  stuck                   3        0
+  unused                  1        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, xsource
+==== end of checkrtl report ====

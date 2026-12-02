@@ -1,0 +1,66 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 12 flip-flop bits
+  clk                          12 flip-flop bits (12 on the clock itself)
+
+Resets: 3 asynchronous, 1 synchronous
+  en                           3 flip-flop bits (asynchronous, active high on 2 bits, low on 1)
+  rst_n                        3 flip-flop bits (asynchronous, active high on 1 bits, low on 2)
+  {rst_n, en}                  1 flip-flop bit (asynchronous, active high on 1 bits, low on 1)
+  {en, q7}                     1 flip-flop bit (synchronous, active high)
+  (no reset)                   4 flip-flop bits
+
+Violations: 5
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. loop_async.arst1  [combloop]  loop_async.sv:12.15-12.20
+        combinational loop through 2 signal bits: \arst1 -> \q1 -> \arst1
+    2. loop_async.arst2_n  [combloop]  loop_async.sv:19.15-19.22
+        combinational loop through 3 signal bits: \arst2_n -> \q2 -> $auto$rtlil.cc:And$N ->
+        \arst2_n
+    3. loop_async.arst3  [combloop]  loop_async.sv:26.15-26.20
+        combinational loop through 2 signal bits: \arst3 -> \q3 -> \arst3
+    4. loop_async.arst5  [combloop]  loop_async.sv:43.17-43.22
+        combinational loop through 5 signal bits: \arst5 -> \q5 [0] -> \arst5
+    5. loop_async.aset4  [combloop]  loop_async.sv:34.15-34.20
+        combinational loop through 3 signal bits: \aset4 -> \q4 -> $auto$rtlil.cc:Not$N ->
+        \aset4
+
+Summary
+  rule           violations   waived
+  combloop                5        0
+  total                   5        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 12 flip-flop bits
+  clk                          12 flip-flop bits (12 on the clock itself)
+
+Resets: 3 asynchronous, 1 synchronous
+  en                           3 flip-flop bits (asynchronous, active high on 2 bits, low on 1)
+  rst_n                        3 flip-flop bits (asynchronous, active high on 1 bits, low on 2)
+  {rst_n, en}                  1 flip-flop bit (asynchronous, active high on 1 bits, low on 1)
+  {en, q7}                     1 flip-flop bit (synchronous, active high)
+  (no reset)                   4 flip-flop bits
+
+Violations: 5
+
+  combloop: a combinational loop: a signal that depends on itself with no register in between
+    1. loop_async.arst1  [combloop]  loop_async.sv:12.15-12.20
+        combinational loop through 2 signal bits: \arst1 -> \q1 -> \arst1
+    2. loop_async.arst2_n  [combloop]  loop_async.sv:19.15-19.22
+        combinational loop through 3 signal bits: \arst2_n -> \q2 -> $loop_async.sv:20$and$N_Y ->
+        \arst2_n
+    3. loop_async.arst3  [combloop]  loop_async.sv:26.15-26.20
+        combinational loop through 2 signal bits: \arst3 -> \q3 -> \arst3
+    4. loop_async.arst5  [combloop]  loop_async.sv:43.17-43.22
+        combinational loop through 5 signal bits: \arst5 -> \q5 [0] -> \arst5
+    5. loop_async.aset4  [combloop]  loop_async.sv:34.15-34.20
+        combinational loop through 3 signal bits: \aset4 -> \q4 -> $loop_async.sv:35$not$N_Y ->
+        \aset4
+
+Summary
+  rule           violations   waived
+  combloop                5        0
+  total                   5        0
+==== end of checkrtl report ====

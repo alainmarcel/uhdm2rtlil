@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  initonly: a signal that is read and has an initial value, but no driver
+    1. dut.bar [31:0]  [initonly]  dut.sv:9.12-9.15
+        wire has an initial value but no driver (32 bits) [same net as \ob [0]]
+    2. dut.c [31:0]  [initonly]  dut.sv:9.17-9.18
+        wire has an initial value but no driver (32 bits) [same net as \oc [0]]
+    3. dut.d [31:0]  [initonly]  dut.sv:9.20-9.21
+        wire has an initial value but no driver (32 bits) [same net as \od [0]]
+    4. dut.foo [31:0]  [initonly]  dut.sv:9.7-9.10
+        wire has an initial value but no driver (32 bits) [same net as \of [0]]
+
+Summary
+  rule           violations   waived
+  initonly                4        0
+  total                   4        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

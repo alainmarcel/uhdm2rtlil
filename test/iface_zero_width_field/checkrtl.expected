@@ -1,0 +1,34 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 8
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. pass.man.clk  [unused]  dut.sv:20.43-20.46
+        input port is never used (1 bit)
+    2. pass.man.req [9:8]  [unused]  dut.sv:21.9-21.12
+        output port is not read by any instance of the module (2 bits) [same net as \sub.req [8]]
+    3. pass.man.rsp [1:0]  [unused]  dut.sv:22.9-22.12
+        input port is never used (2 bits) [same net as \sub.rsp [0]]
+    4. pass.sub.clk  [unused]  dut.sv:20.43-20.46
+        input port is never used (1 bit)
+    5. pass.sub.req [9:8]  [unused]  dut.sv:21.9-21.12
+        input port is never used (2 bits) [same net as \man.req [8]]
+    6. pass.sub.rsp [1:0]  [unused]  dut.sv:22.9-22.12
+        output port is not read by any instance of the module (2 bits) [same net as \man.rsp [0]]
+    7. top.a.rsp [1:0]  [unused]  dut.sv:22.9-22.12
+        wire is driven but never used (2 bits); driven by: port sub.rsp[0] of cell u (pass)
+    8. top.b.req [9:8]  [unused]  dut.sv:21.9-21.12
+        wire is driven but never used (2 bits); driven by: port man.req[8] of cell u (pass)
+
+Summary
+  rule           violations   waived
+  unused                  8        0
+  total                   8        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

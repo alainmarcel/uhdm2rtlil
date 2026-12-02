@@ -1,0 +1,18 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 32 flip-flop bits
+  tck                          32 flip-flop bits (32 on the clock itself)
+
+Resets: 1 asynchronous, 1 synchronous
+  trst_n                       32 flip-flop bits (asynchronous, active low)
+  sel                          32 flip-flop bits (synchronous, active high; 32 of them also have an asynchronous reset)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused, xsource
+==== end of checkrtl report ====

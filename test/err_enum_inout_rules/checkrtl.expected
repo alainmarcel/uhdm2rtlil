@@ -1,0 +1,64 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 20
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. eir_sub.io [3:0]  [unconnected]  dut.sv:4.17-4.19
+        wire is neither driven nor used (4 bits)
+    2. err_enum_inout_rules.P  [unconnected]
+        wire is neither driven nor used (1 bit)
+    3. err_enum_inout_rules.ctl  [unused]  dut.sv:67.22-67.25
+        wire is driven but never used (1 bit) [same net as \a [1], \bus [1]]; driven by: port w[1]
+        of cell u_conn2 ($paramod\eir_conn\W=s32'00000000000000000000000000001000); port w[1] of
+        cell u_conn ($paramod\eir_conn\W=s32'00000000000000000000000000001000); port io2[1] of cell
+        u_sub (eir_sub)
+    4. err_enum_inout_rules.e1 [31:0]  [unconnected]  dut.sv:40.25-40.27
+        wire is neither driven nor used (32 bits)
+    5. err_enum_inout_rules.e2 [31:0]  [unconnected]  dut.sv:42.23-42.25
+        wire is neither driven nor used (32 bits)
+    6. err_enum_inout_rules.e3 [1:0]  [unconnected]  dut.sv:44.47-44.49
+        wire is neither driven nor used (2 bits)
+    7. err_enum_inout_rules.e4 [31:0]  [unconnected]  dut.sv:46.46-46.48
+        wire is neither driven nor used (32 bits)
+    8. err_enum_inout_rules.e5 [4:0]  [unconnected]  dut.sv:48.31-48.33
+        wire is neither driven nor used (5 bits)
+    9. err_enum_inout_rules.e6 [1:0]  [unconnected]  dut.sv:50.32-50.34
+        wire is neither driven nor used (2 bits)
+   10. err_enum_inout_rules.e7 [1:0]  [unconnected]  dut.sv:52.31-52.33
+        wire is neither driven nor used (2 bits)
+   11. err_enum_inout_rules.e8 [31:0]  [unconnected]  dut.sv:54.21-54.23
+        wire is neither driven nor used (32 bits)
+   12. err_enum_inout_rules.icim[1] [4:0]  [unconnected]  dut.sv:69.14-69.18
+        wire is neither driven nor used (5 bits)
+   13. err_enum_inout_rules.l1 [1:0]  [unconnected]  dut.sv:60.49-60.51
+        wire is neither driven nor used (2 bits)
+   14. err_enum_inout_rules.l2 [31:0]  [unconnected]  dut.sv:61.27-61.29
+        wire is neither driven nor used (32 bits)
+   15. err_enum_inout_rules.l3 [1:0]  [unconnected]  dut.sv:62.31-62.33
+        wire is neither driven nor used (2 bits)
+   16. err_enum_inout_rules.l4 [3:0]  [unconnected]  dut.sv:63.19-63.21
+        wire is neither driven nor used (4 bits)
+   17. err_enum_inout_rules.l5 [3:0]  [unconnected]  dut.sv:64.29-64.31
+        wire is neither driven nor used (4 bits)
+   18. err_enum_inout_rules.r1  [unconnected]  dut.sv:68.14-68.16
+        wire is neither driven nor used (1 bit)
+   19. err_enum_inout_rules.w1  [unused]  dut.sv:67.14-67.16
+        wire is driven but never used (1 bit) [same net as \a [0], \bus [0]]; driven by: port w[0]
+        of cell u_conn2 ($paramod\eir_conn\W=s32'00000000000000000000000000001000); port w[0] of
+        cell u_conn ($paramod\eir_conn\W=s32'00000000000000000000000000001000); port io2[0] of cell
+        u_sub (eir_sub)
+   20. err_enum_inout_rules.w2  [unconnected]  dut.sv:67.18-67.20
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                 20        0
+  total                  20        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

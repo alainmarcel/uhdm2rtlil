@@ -1,0 +1,40 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 96 flip-flop bits
+  clk                          96 flip-flop bits (96 on the clock itself; 2 memory write ports)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   96 flip-flop bits
+
+Violations: 6
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. cache#(WAYS=56'b0000000000000000...).rentry [3:0]  [unused]  dut.sv:32.34-32.40
+        wire is driven but never used (4 bits); driven by: port rentry[0] of cell u_mem
+        ($paramod\memctrl\WAYS=s32'00000000000000000000000000000010$typaram_1_2_4_96_96_2)
+    2. cache#(WAYS=56'b0000000000000000...).rentry [51:48]  [unused]  dut.sv:32.34-32.40
+        wire is driven but never used (4 bits); driven by: port rentry[48] of cell u_mem
+        ($paramod\memctrl\WAYS=s32'00000000000000000000000000000010$typaram_1_2_4_96_96_2)
+    3. memctrl#(WAYS=54'b0000000000000000...).rentry [2:0]  [unused]  dut.sv:18.72-18.78
+        output port is not read by any instance of the module (3 bits); driven by: port rdata[0] of
+        cell gen_sram[0].dir_sram
+        ($paramod\sram\ADDR_SIZE=s32'00000000000000000000000000000100\DATA_SIZE=s32'00000000000000000000000000110000)
+    4. memctrl#(WAYS=54'b0000000000000000...).rentry [50:48]  [unused]  dut.sv:18.72-18.78
+        output port is not read by any instance of the module (3 bits); driven by: port rdata[0] of
+        cell gen_sram[1].dir_sram
+        ($paramod\sram\ADDR_SIZE=s32'00000000000000000000000000000100\DATA_SIZE=s32'00000000000000000000000000110000)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. sram#(ADDR_SIZE=4,DATA_SIZE=48).memrd_mem_DATA [47:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. sram#(ADDR_SIZE=4,DATA_SIZE=48).rdata [47:3]  [cell]  dut.sv:12.69-12.74
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  unused                  4        0
+  xsource                 2        0
+  total                   6        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+==== end of checkrtl report ====

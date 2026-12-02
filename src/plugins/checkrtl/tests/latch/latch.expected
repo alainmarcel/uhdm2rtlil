@@ -1,0 +1,67 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. latch.a [3:0]  [inferred]  latch.sv:9.17-9.18
+        latch inferred (4 bits): process $proc$latch.sv:10$N does not assign it on every path
+    2. latch.b  [inferred]  latch.sv:14.11-14.12
+        latch inferred (1 bit): process $proc$latch.sv:15$N does not assign it on every path
+    3. latch.c [3:2]  [inferred]  latch.sv:22.17-22.18
+        latch inferred (2 bits): process $proc$latch.sv:23$N does not assign it on every path
+    4. latch.hold [3:0]  [inferred]  latch.sv:28.17-28.21
+        latch inferred (4 bits): process $proc$latch.sv:29$N does not assign it on every path
+
+Summary
+  rule           violations   waived
+  latch                   4        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. latch.a [3:0]  [inferred]  latch.sv:9.17-9.18
+        latch inferred (4 bits): process $latch.sv:10$proc$N does not assign it on every path
+    2. latch.b  [inferred]  latch.sv:14.11-14.12
+        latch inferred (1 bit): process $latch.sv:15$proc$N does not assign it on every path
+    3. latch.c [3:2]  [inferred]  latch.sv:22.17-22.18
+        latch inferred (2 bits): process $latch.sv:23$proc$N does not assign it on every path
+
+Summary
+  rule           violations   waived
+  latch                   3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  latch: a latch inferred from a combinational block that does not assign a variable on every path
+    1. latch.a [3:0]  [inferred]  latch.sv:9.17-9.18
+        latch inferred (4 bits): process $latch.sv:10$proc$N does not assign it on every path
+    2. latch.b  [inferred]  latch.sv:14.11-14.12
+        latch inferred (1 bit): process $latch.sv:15$proc$N does not assign it on every path
+    3. latch.c [3:2]  [inferred]  latch.sv:22.17-22.18
+        latch inferred (2 bits): process $latch.sv:23$proc$N does not assign it on every path
+    4. latch.hold [3:0]  [intended]  latch.sv:28.17-28.21
+        latch (4 bits), written as always_latch in process $latch.sv:29$proc$N
+
+Summary
+  rule           violations   waived
+  latch                   4        0
+  total                   4        0
+==== end of checkrtl report ====

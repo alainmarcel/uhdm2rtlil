@@ -38,6 +38,12 @@ and gives each finding a verdict:
                    frontend evaluates it, so nothing reads the wire it leaves
     generated      the wire has a private (`$`) name: created by the reader
 
+The sweep checks itself.  Every test directory has a checkrtl.expected: the
+report checkrtl prints for the design (its clocks and resets, every
+violation, the counts).  With --strict a test whose report differs fails.
+When that happens, look at the difference (<out>/deviations.txt): if the new
+report is right, record it with --update-expected; if not, fix the code.
+
 Yosys's own `check` runs on the same netlist as a second opinion.  The sweep
 records the undriven wires only one of the two reports.  Two differences are
 expected: `check` does not count a `switch` signal as a use, and checkrtl
@@ -58,6 +64,7 @@ Writes, under <out>:
 import argparse
 import collections
 import concurrent.futures as cf
+import difflib
 import json
 import os
 import re
@@ -223,6 +230,54 @@ def cross_check(finding, text):
 _CHECK_UNDRIVEN = re.compile(r"Warning: Wire (\S+?)\.(\S+)(?: \[\d+\])? is used but has no driver")
 
 
+_REPORT = re.compile(r"^==== checkrtl report ====\n.*?^==== end of checkrtl report ====\n", re.S | re.M)
+
+
+def normalized_report(log_text):
+    """The report in a yosys log, without what changes from one build or
+    machine to the next: the numbers a frontend puts in the names it makes up
+    (`$auto$...$12`), source line numbers of the frontend itself, and the
+    path of the checkout."""
+    m = _REPORT.search(log_text)
+    if not m:
+        return ""
+    text = m.group(0).replace(ROOT + "/", "")
+    text = re.sub(r"\$[0-9]+", "$N", text)
+    text = re.sub(r"\.(cpp|cc|h):[0-9]+:", r".\1:", text)
+    return text
+
+
+EXPECTED_NAME = "checkrtl.expected"
+
+
+def compare_reports(out, tests, update):
+    """Compares the report of every test that ran with the test's
+    checkrtl.expected.  Returns the list of differences; with `update`,
+    rewrites the expected files instead and returns the tests it changed."""
+    changed = []
+    for test in tests:
+        actual_path = os.path.join(out, "work", test, "checkrtl.report")
+        if not os.path.exists(actual_path):
+            continue
+        actual = open(actual_path).read()
+        if not actual:
+            continue  # checkrtl did not get to its report: reported as a failure of the test
+        expected_path = os.path.join(HERE, test, EXPECTED_NAME)
+        expected = open(expected_path).read() if os.path.exists(expected_path) else None
+        if actual == expected:
+            continue
+        if update:
+            open(expected_path, "w").write(actual)
+            changed.append(test)
+            continue
+        if expected is None:
+            changed.append((test, [f"no {EXPECTED_NAME}"]))
+            continue
+        diff = list(difflib.unified_diff(expected.splitlines(), actual.splitlines(), "expected", "actual", lineterm="", n=1))
+        changed.append((test, diff[2:]))
+    return changed
+
+
 def run_test(test, out, timeout):
     test_dir = os.path.join(HERE, test)
     work = os.path.join(out, "work", test)
@@ -278,6 +333,9 @@ def run_test(test, out, timeout):
         res["yosys_s"] = time.time() - t0
 
     log_text = open(log_path, errors="replace").read()
+    # The report checkrtl printed, as the test's expected file keeps it.
+    with open(os.path.join(work, "checkrtl.report"), "w") as f:
+        f.write(normalized_report(log_text))
     json_path = os.path.join(work, "checkrtl.json")
     if not os.path.exists(json_path):
         # Which command stopped the run?
@@ -456,6 +514,23 @@ def strict_check(out):
     for (rule, test), kind in sorted(expected.items()):
         if (rule, test) not in seen and test in tests:
             problems.append(f"{test}: {rule} listed as {kind} in checkrtl_sweep_expected.txt, but the two now agree: remove the line")
+    # The regression checks itself: every report is the expected one.
+    deviations = compare_reports(out, sorted(tests), False)
+    with open(os.path.join(out, "deviations.txt"), "w") as f:
+        for test, diff in deviations:
+            f.write(f"=== {test}\n" + "\n".join(diff) + "\n")
+    for test, diff in deviations:
+        problems.append(f"{test}: the report is not the one in test/{test}/{EXPECTED_NAME} "
+                        f"({sum(1 for d in diff if d[:1] == '+')} lines added, {sum(1 for d in diff if d[:1] == '-')} removed)")
+    if deviations:
+        print(f"\n{len(deviations)} test(s) deviate from their expected report; the differences are in "
+              f"{os.path.join(out, 'deviations.txt')}.\nThe first ones:")
+        for test, diff in deviations[:5]:
+            print(f"=== {test}")
+            for line in diff[:12]:
+                print("  " + line)
+        print("Inspect them.  If the new reports are right, record them with --update-expected;\n"
+              "otherwise fix the code.")
     print()
     if problems:
         print(f"STRICT: {len(problems)} problem(s)")
@@ -475,15 +550,25 @@ def main():
     ap.add_argument("--no-sv-tests", action="store_true", help="skip test/sv_tests/")
     ap.add_argument("--report-only", action="store_true", help="print the report of an earlier run")
     ap.add_argument("--strict", action="store_true",
-                    help="exit 1 when checkrtl crashes or times out on a test, or when its loops or "
-                         "multiple drivers and yosys's differ on a test not listed in "
-                         "checkrtl_sweep_expected.txt")
+                    help="exit 1 when checkrtl crashes or times out on a test, when its report is not "
+                         "the one in the test's checkrtl.expected, or when its loops or multiple "
+                         "drivers and yosys's differ on a test not listed in checkrtl_sweep_expected.txt")
+    ap.add_argument("--update-expected", action="store_true",
+                    help="rewrite test/<test>/checkrtl.expected with the report of this run (or, with "
+                         "--report-only, of the earlier run), for the tests where it differs")
     args = ap.parse_args()
     out = os.path.abspath(args.out)
 
+    def finish():
+        if args.update_expected:
+            ran = [line.split("\t")[0] for line in open(os.path.join(out, "results.tsv"))][1:]
+            changed = compare_reports(out, ran, True)
+            print(f"updated {EXPECTED_NAME} of {len(changed)} test(s)" + (": " + " ".join(changed[:20]) if changed else ""))
+        return strict_check(out) if args.strict else 0
+
     if args.report_only:
         report(out)
-        return strict_check(out) if args.strict else 0
+        return finish()
 
     for tool in (SURELOG, YOSYS, UHDM_PLUGIN, CHECKRTL_PLUGIN):
         if not os.path.exists(tool):
@@ -528,7 +613,7 @@ def main():
                 jl.write(json.dumps(f) + "\n")
     print(f"sweep finished in {time.time() - t0:.0f}s\n", flush=True)
     report(out)
-    return strict_check(out) if args.strict else 0
+    return finish()
 
 
 if __name__ == "__main__":

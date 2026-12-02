@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 3 flip-flop bits
+  clk                          3 flip-flop bits (3 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Violations: 1
+
+  multidriven: a signal with more than one driver
+    1. genscope_two_procs_same_reg.q  [multidriven]  dut.sv:17.16-17.17
+        signal has 2 drivers (1 bit): process assignment target in clocked process
+        $proc$dut.sv:26$N; process assignment target in clocked process $proc$dut.sv:27$N
+
+Summary
+  rule           violations   waived
+  multidriven             1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
+  xsource
+==== end of checkrtl report ====

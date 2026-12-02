@@ -1,0 +1,46 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 30 flip-flop bits
+  rclk                         17 flip-flop bits (17 on the clock itself)
+  wclk                         13 flip-flop bits (13 on the clock itself; 1 memory write port)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       13 flip-flop bits (asynchronous, active low)
+  wrst_n                       13 flip-flop bits (asynchronous, active low)
+  (no reset)                   4 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_fifo.rdata [3:0]  [single_flop]  cdc_fifo.sv:17.27-17.32
+        register in clock rclk captures memory mem, from clock wclk, with no synchronizer: its
+        output leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 40 flip-flop bits
+  rclk                         17 flip-flop bits (17 on the clock itself)
+  wclk                         23 flip-flop bits (23 on the clock itself; 1 memory write port)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       13 flip-flop bits (asynchronous, active low)
+  wrst_n                       13 flip-flop bits (asynchronous, active low)
+  (no reset)                   14 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_fifo.rdata [3:0]  [single_flop]  cdc_fifo.sv:17.27-17.32
+        register in clock rclk captures memory mem, from clock wclk, with no synchronizer: its
+        output leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====

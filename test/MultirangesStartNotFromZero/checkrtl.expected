@@ -1,0 +1,33 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 7
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. top.io_fwd_link_lo [135:0]  [unconnected]  dut.sv:22.43-22.57
+        wire is neither driven nor used (136 bits) [same net as \io_fwd_mesh_lo [0]]
+    2. top.io_fwd_mesh_li [271:0]  [unconnected]  dut.sv:26.43-26.57
+        wire is neither driven nor used (272 bits) [same net as \io_fwd_link_li [0]]
+    3. top.io_fwd_mesh_lo [271:136]  [unconnected]  dut.sv:25.43-25.57
+        wire is neither driven nor used (136 bits)
+    4. top.io_rev_link_li [135:0]  [unconnected]  dut.sv:23.43-23.57
+        wire is neither driven nor used (136 bits)
+    5. top.io_rev_link_lo [135:0]  [unconnected]  dut.sv:24.43-24.57
+        wire is neither driven nor used (136 bits)
+    6. top.mem_fwd_link_i [67:0]  [unconnected]  dut.sv:7.26-7.40
+        wire is neither driven nor used (68 bits) [same net as \mem_dma_link_o [0], \mem_ver_link_lo
+        [68]]
+    7. top.mem_ver_link_lo [67:0]  [unconnected]  dut.sv:11.44-11.59
+        wire is neither driven nor used (68 bits) [same net as \mem_rev_link_o [0]]
+
+Summary
+  rule           violations   waived
+  unused                  7        0
+  total                   7        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

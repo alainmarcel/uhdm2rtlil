@@ -1,0 +1,27 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 32 flip-flop bits
+  clk                          32 flip-flop bits (32 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        32 flip-flop bits (asynchronous, active low)
+
+Violations: 2
+
+  stuck: a register that only ever gets one constant, or its own value
+    1. dut.attr_q [27:0]  [constant]  dut.sv:30.16-30.22
+        the register only ever gets the constant 16'b0000000000000000, for 16 bits in 4 places:
+        attr_q [3:0], attr_q [11:8], attr_q [19:16], attr_q [27:24]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.kk  [unconnected]
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  stuck                   1        0
+  unused                  1        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, xsource
+==== end of checkrtl report ====

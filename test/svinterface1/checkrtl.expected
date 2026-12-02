@@ -1,0 +1,43 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 2 flip-flop bits
+  clk                          2 flip-flop bits (2 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst                          2 flip-flop bits (asynchronous, active high)
+
+Violations: 10
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. SubModule1.MyInterfaceInstanceInSub  [unconnected]
+        wire is neither driven nor used (1 bit)
+    2. SubModule1.MyInterfaceInstanceInSub.passThrough [15:0]  [unused]  dut.sv:40.16-40.27
+        wire is driven but never used (16 bits); driven by: port u_MyInterfaceInSub3.passThrough[0]
+        of cell u_SubModule2 (SubModule2)
+    3. SubModule1.u_MyInterface.other_setting [3:0]  [unused]  dut.sv:36.21-36.34
+        output port is not read by any instance of the module (4 bits); driven by: port
+        u_MyInterfaceInSub2.other_setting[0] of cell u_SubModule2 (SubModule2)
+    4. SubModule2.clk  [unused]  dut.sv:96.17-96.20
+        input port is never used (1 bit)
+    5. SubModule2.rst  [unused]  dut.sv:97.17-97.20
+        input port is never used (1 bit)
+    6. SubModule2.u_MyInterfaceInSub2.mysig_out [1:0]  [unused]  dut.sv:38.15-38.24
+        input port is never used (2 bits)
+    7. SubModule2.u_MyInterfaceInSub2.setting  [unused]  dut.sv:35.9-35.16
+        input port is never used (1 bit)
+    8. SubModule2.u_MyInterfaceInSub3.passThrough [15:0]  [unconnected]  dut.sv:40.16-40.27
+        wire is neither driven nor used (16 bits)
+    9. SubModule2.u_MyInterfaceInSub3.setting  [unused]  dut.sv:35.9-35.16
+        input port is never used (1 bit)
+   10. TopModule.MyInterfaceInstance.other_setting [3:0]  [unused]  dut.sv:36.21-36.34
+        wire is driven but never used (4 bits); driven by: port u_MyInterface.other_setting[0] of
+        cell u_SubModule1 (SubModule1)
+
+Summary
+  rule           violations   waived
+  unused                 10        0
+  total                  10        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

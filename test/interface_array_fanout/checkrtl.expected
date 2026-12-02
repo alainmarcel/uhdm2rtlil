@@ -1,0 +1,38 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 10
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. consumer.b.clk  [unused]  dut.sv:4.52-4.55
+        input port is never used (1 bit)
+    2. consumer.b.rst  [unused]  dut.sv:4.69-4.72
+        input port is never used (1 bit)
+    3. fanout.m[0].clk  [unused]
+        input port is never used (1 bit)
+    4. fanout.m[0].rst  [unused]
+        input port is never used (1 bit)
+    5. fanout.m[1].clk  [unused]
+        input port is never used (1 bit)
+    6. fanout.m[1].rst  [unused]
+        input port is never used (1 bit)
+    7. fanout.s.clk  [unused]  dut.sv:4.52-4.55
+        input port is never used (1 bit)
+    8. fanout.s.rst  [unused]  dut.sv:4.69-4.72
+        input port is never used (1 bit)
+    9. producer.b.clk  [unused]  dut.sv:4.52-4.55
+        input port is never used (1 bit)
+   10. producer.b.rst  [unused]  dut.sv:4.69-4.72
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                 10        0
+  total                  10        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====

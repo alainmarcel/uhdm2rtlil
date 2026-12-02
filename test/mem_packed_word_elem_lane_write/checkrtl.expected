@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 32 flip-flop bits
+  clk                          32 flip-flop bits (32 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   32 flip-flop bits
+
+Violations: 2
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. dut.memrd_ram_DATA [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    2. dut.rd [31:0]  [cell]  dut.sv:13.98-13.100
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  xsource                 2        0
+  total                   2        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused
+==== end of checkrtl report ====

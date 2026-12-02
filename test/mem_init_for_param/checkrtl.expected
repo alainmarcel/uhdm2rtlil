@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 0 flip-flop bits
+  clk                          0 flip-flop bits (0 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. mem_init_for_param.memrd_mem_DATA [31:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+
+Summary
+  rule           violations   waived
+  xsource                 1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused
+==== end of checkrtl report ====

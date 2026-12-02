@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  undriven: a signal that is read but has no driver
+    1. top.key_init_we[1] [7:0]  [undriven]  dut.sv:11.16-11.27
+        wire has no driver (8 bits); used by: port we_i[8] of cell u_reg_status_key_init
+        ($paramod\aes_reg_status\Width=s32'00000000000000000000000000010000)
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  total                   1        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
+  xsource
+==== end of checkrtl report ====

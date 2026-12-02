@@ -1,0 +1,32 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   20 flip-flop bits
+
+Violations: 5
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. alu.CF  [unused]  dut.sv:33.13-33.15
+        output port is not read by any instance of the module (1 bit); driven by: process assignment
+        target in clocked process $proc$dut.sv:46$N
+    2. alu.ZF  [unused]  dut.sv:34.13-34.15
+        output port is not read by any instance of the module (1 bit); driven by: process assignment
+        target in clocked process $proc$dut.sv:46$N
+    3. alu_sub.CF  [unused]  dut.sv:14.7-14.9
+        wire is driven but never used (1 bit); driven by: port CF[0] of cell alu (alu)
+    4. alu_sub.SF  [unused]  dut.sv:14.15-14.17
+        wire is driven but never used (1 bit); driven by: port SF[0] of cell alu (alu)
+    5. alu_sub.ZF  [unused]  dut.sv:14.11-14.13
+        wire is driven but never used (1 bit); driven by: port ZF[0] of cell alu (alu)
+
+Summary
+  rule           violations   waived
+  unused                  5        0
+  total                   5        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  xsource
+==== end of checkrtl report ====
