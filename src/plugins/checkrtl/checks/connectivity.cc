@@ -20,7 +20,11 @@
 // (`connect \arr[3] \arr [15:12]`) is fine as long as either name is read.
 //
 // A module input counts as driven (from outside) and a module output as read
-// (from outside).
+// (from outside), when something outside really is there: the ports of a top
+// module always, the ports of any other module when at least one instance
+// connects the input, or reads the net on the output.  So an output that no
+// instance of the module uses is `unused`, and an input that no instance
+// connects is `undriven` if the module reads it.
 //
 // Three things keep the `unused` rule about what the designer wrote:
 //   * a variable written and then read inside one process leaves no reader in
@@ -109,8 +113,16 @@ struct Analysis {
 	// is_generated_name() of every wire, by index in graph.wires().
 	std::unordered_map<const RTLIL::Wire *, bool> generated_;
 
-	Analysis(const ModuleGraph &graph, const CheckOptions &options) : graph(graph), options(options), cls(graph.num_bits(), BitClass::Fine)
+	// Port bits that nothing outside the module touches, in ANY instance of
+	// it: an output no instance reads, an input no instance connects.  A top
+	// module's ports are always touched (by whatever is outside the design).
+	std::vector<bool> output_unread, input_unconnected;
+
+	Analysis(const ModuleGraph &graph, const DesignGraph &design, const CheckOptions &options)
+		: graph(graph), options(options), cls(graph.num_bits(), BitClass::Fine), output_unread(graph.num_bits(), false),
+		  input_unconnected(graph.num_bits(), false)
 	{
+		find_untouched_ports(design);
 		for (auto wire : graph.wires())
 			generated_[wire] = is_generated_name(wire);
 		for (NetId net = 0; net < graph.num_nets(); net++)
@@ -118,6 +130,62 @@ struct Analysis {
 	}
 
 	bool generated(const RTLIL::Wire *wire) const { return generated_.at(wire); }
+
+	void find_untouched_ports(const DesignGraph &design)
+	{
+		const std::vector<DesignGraph::Instance> &instances = design.instances_of(graph.module());
+		if (instances.empty())
+			return;
+		for (auto wire : graph.wires()) {
+			if (!wire->port_input && !wire->port_output)
+				continue;
+			BitId base = graph.wire_base(wire);
+			for (int i = 0; i < wire->width; i++) {
+				bool read = false, connected = false;
+				for (auto &instance : instances) {
+					const ModuleGraph *parent = design.graph(instance.parent);
+					if (parent == nullptr) {
+						read = connected = true; // instantiated from outside the checked set
+						break;
+					}
+					if (!instance.cell->hasPort(wire->name))
+						continue;
+					const RTLIL::SigSpec &actual = instance.cell->getPort(wire->name);
+					if (i >= actual.size())
+						continue;
+					connected = true;
+					if (actual[i].wire == nullptr)
+						continue;
+					for (BitId name : parent->net_bits(parent->net(parent->bit_id(actual[i]))))
+						read = read || parent->is_read(name);
+				}
+				output_unread[base + i] = wire->port_output && !read;
+				input_unconnected[base + i] = wire->port_input && !connected;
+			}
+		}
+	}
+
+	// Driven / read, with the module's own ports counted only when something
+	// outside the module really is on the other side.
+	bool is_driven(BitId bit) const
+	{
+		if (!input_unconnected[bit])
+			return graph.is_driven(bit);
+		for (auto &pin : graph.drivers(bit))
+			if (pin.role != PinRole::PortInput)
+				return true;
+		return false;
+	}
+
+	bool is_read(BitId bit) const
+	{
+		if (!output_unread[bit])
+			return graph.is_read(bit);
+		for (auto &pin : graph.readers(bit))
+			if (pin.role != PinRole::PortOutput)
+				return true;
+		return false;
+	}
 
 	// Which name stands for a net that has no driver: prefer the side
 	// frontends write as the source of a connect, then a port, then a name
@@ -142,8 +210,8 @@ struct Analysis {
 	{
 		bool driven = false, read = false, init = false;
 		for (BitId bit : bits) {
-			driven = driven || graph.is_driven(bit);
-			read = read || graph.is_read(bit);
+			driven = driven || is_driven(bit);
+			read = read || is_read(bit);
 			init = init || graph.has_init(bit);
 		}
 		if (!driven) {
@@ -162,7 +230,7 @@ struct Analysis {
 		std::vector<int> parent(bits.size(), -2);
 		std::vector<size_t> order;
 		for (size_t i = 0; i < bits.size(); i++)
-			if (graph.is_driven(bits[i])) {
+			if (is_driven(bits[i])) {
 				parent[i] = -1;
 				order.push_back(i);
 			}
@@ -179,7 +247,7 @@ struct Analysis {
 			size_t i = order[k];
 			// Copying a signal into a name that says "unused" is how a
 			// designer marks it as deliberately not read: that is a use.
-			if (graph.is_read(bits[i]) || (!options.report_all && is_named_unused(graph.sigbit(bits[i]).wire)))
+			if (is_read(bits[i]) || (!options.report_all && is_named_unused(graph.sigbit(bits[i]).wire)))
 				used[i] = true;
 			if (used[i] && parent[i] >= 0)
 				used[parent[i]] = true;
@@ -340,7 +408,7 @@ struct ConnectivityCheck : Check {
 	{
 		const std::set<std::string> &enabled = context.enabled;
 		const CheckOptions &options = context.options;
-		Analysis analysis(graph, options);
+		Analysis analysis(graph, context.design, options);
 		std::vector<Finding> findings;
 
 		for (auto wire : graph.wires()) {
@@ -410,6 +478,12 @@ struct ConnectivityCheck : Check {
 			const char *what = init ? (dead ? "has an initial value but no driver, and only feeds unused logic"
 							: "has an initial value but no driver")
 						: (dead ? "has no driver, and only feeds unused logic" : "has no driver");
+			if (wire->port_input && !init) {
+				// Read inside, and no instance of the module connects it.
+				f.text = stringf("input port is not connected in any instance of the module%s%s%s; used by: %s", width, aliases,
+						 dead ? ", and only feeds unused logic" : "", join_nodes(f.pins, more));
+				break;
+			}
 			if (f.pins.empty())
 				f.text = stringf("%s %s%s%s", wire->port_output ? "output port" : "wire", what, width, aliases);
 			else
@@ -420,7 +494,10 @@ struct ConnectivityCheck : Check {
 		case BitClass::Unused:
 			f.rule = f.kind = "unused";
 			f.pins = list_nodes(graph, base, lo, hi, true, options.max_pins, more);
-			if (f.pins.empty())
+			if (wire->port_output)
+				f.text = stringf("output port is not read by any instance of the module%s%s%s%s", width, aliases,
+						 f.pins.empty() ? "" : "; driven by: ", join_nodes(f.pins, more));
+			else if (f.pins.empty())
 				f.text = stringf("%s is never used%s%s", wire->port_input ? "input port" : "wire", width, aliases);
 			else
 				f.text = stringf("wire is driven but never used%s%s; driven by: %s", width, aliases, join_nodes(f.pins, more));

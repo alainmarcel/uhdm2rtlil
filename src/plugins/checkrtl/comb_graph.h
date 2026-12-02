@@ -84,6 +84,9 @@ public:
 
 	// For a bit of an output port: the bits of input ports it depends on.
 	const std::vector<BitId> &output_deps(BitId output_bit) const;
+	// The input port bit an output bit is a plain copy of (`assign o = i;`,
+	// or a port wired straight through): BitId(-1) when it is anything else.
+	BitId output_copy_of(BitId output_bit) const;
 
 private:
 	struct Builder;
@@ -99,6 +102,7 @@ private:
 	};
 	std::vector<Helper> helpers_;
 	std::unordered_map<BitId, std::vector<BitId>> output_deps_;
+	std::unordered_map<BitId, BitId> output_copy_of_;
 	std::vector<BitId> no_deps_;
 };
 

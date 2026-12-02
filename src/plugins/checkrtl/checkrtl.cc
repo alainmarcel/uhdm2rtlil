@@ -61,6 +61,14 @@ struct CheckRtlPass : public Pass {
 		log("        (or {\"synchronizers\": [...]}).  '*' and '?' are wildcards.  A\n");
 		log("        module whose name contains '_sync' is always trusted.\n");
 		log("\n");
+		log("    -waivers <file.json>\n");
+		log("        Findings that are known and accepted.  A JSON list (or\n");
+		log("        {\"waivers\": [...]}) of objects with a 'reason' and any of 'rule',\n");
+		log("        'kind', 'module', 'signal'; '*' and '?' are wildcards.  A waived\n");
+		log("        finding is logged but is not a warning and is not counted.  A\n");
+		log("        waiver that covers nothing is reported.  A signal can also carry\n");
+		log("        (* checkrtl_waive *) or (* checkrtl_waive = \"cdc unused\" *).\n");
+		log("\n");
 		log("    -json <file>\n");
 		log("        Also write every finding, with the attributes of its wire, to <file>.\n");
 		log("\n");
@@ -82,6 +90,7 @@ struct CheckRtlPass : public Pass {
 		std::map<std::string, int> expected;
 		std::string json_file;
 		SyncModules sync_modules;
+		std::vector<Waiver> waivers;
 
 		auto rule_arg = [&](const std::string &id) {
 			if (!known.count(id))
@@ -122,6 +131,12 @@ struct CheckRtlPass : public Pass {
 					log_cmd_error("checkrtl: %s\n", error);
 				continue;
 			}
+			if (args[argidx] == "-waivers" && argidx + 1 < args.size()) {
+				std::string error = load_waivers(args[++argidx], waivers);
+				if (!error.empty())
+					log_cmd_error("checkrtl: %s\n", error);
+				continue;
+			}
 			if (args[argidx] == "-json" && argidx + 1 < args.size()) {
 				json_file = args[++argidx];
 				continue;
@@ -140,11 +155,24 @@ struct CheckRtlPass : public Pass {
 		std::unique_ptr<DesignCombGraph> comb;
 		if (enabled.count("combloop") || enabled.count("cdc"))
 			comb = std::make_unique<DesignCombGraph>(graph);
-		std::unique_ptr<DesignClocks> clocks;
-		if (enabled.count("cdc"))
-			clocks = std::make_unique<DesignClocks>(graph, *comb, sync_modules);
-		CheckContext context{graph, liveness, comb.get(), clocks.get(), enabled, options};
+		std::unique_ptr<DesignSeq> seq;
+		std::unique_ptr<DesignCdc> cdc;
+		if (enabled.count("cdc")) {
+			seq = std::make_unique<DesignSeq>(graph, *comb, sync_modules);
+			cdc = std::make_unique<DesignCdc>(graph, *seq);
+			log("Clock domains of the design (%d instance%s):\n", int(cdc->instances().size()), cdc->instances().size() == 1 ? "" : "s");
+			for (DomainId d = 0; d < cdc->num_domains(); d++)
+				log("  %-30s %d register bit%s\n", cdc->domain_name(d), int(cdc->domain_register_bits(d)),
+				    cdc->domain_register_bits(d) == 1 ? "" : "s");
+			if (cdc->num_domains() == 0)
+				log("  none: the design has no register with an identified clock.\n");
+			if (cdc->unknown_clock_bits() > 0)
+				log("  %d register bits have a clock that could not be identified and are left out of 'cdc'.\n",
+				    int(cdc->unknown_clock_bits()));
+		}
+		CheckContext context{graph, liveness, comb.get(), cdc.get(), enabled, options};
 		Reporter reporter;
+		reporter.set_waivers(waivers);
 
 		for (auto &module_graph : graph.modules()) {
 			log("Checking module %s (%d wire bits, %d graph nodes)...\n", module_graph->module()->name.unescape(),
@@ -152,26 +180,21 @@ struct CheckRtlPass : public Pass {
 			if (module_graph->num_unknown_direction_pins() > 0)
 				log("  %d cell port bits have no known direction and are treated as both driver and user.\n",
 				    int(module_graph->num_unknown_direction_pins()));
-			if (clocks != nullptr)
-				if (const ModuleClocks *mc = clocks->of(module_graph.get())) {
-					std::string names;
-					for (DomainId d = 0; d < mc->num_domains(); d++)
-						names += (d ? ", " : "") + mc->domain_name(d);
-					if (!mc->registers().empty())
-						log("  %d register bits in %d clock domain%s%s%s.\n", int(mc->registers().size()), int(mc->num_domains()),
-						    mc->num_domains() == 1 ? "" : "s", names.empty() ? "" : ": ", names);
-					if (mc->num_unknown_clock_bits() > 0)
-						log("  %d register bits have a clock that could not be identified and are left out of 'cdc'.\n",
-						    int(mc->num_unknown_clock_bits()));
-				}
 			for (auto &check : checks)
 				check->run(context, *module_graph, reporter);
 		}
 
 		for (auto &id : enabled) {
-			log("checkrtl: %d %s finding%s.\n", reporter.count(id), id, reporter.count(id) == 1 ? "" : "s");
+			std::string waived = reporter.waived(id) ? stringf(" (%d more waived)", reporter.waived(id)) : std::string();
+			log("checkrtl: %d %s finding%s%s.\n", reporter.count(id), id, reporter.count(id) == 1 ? "" : "s", waived);
 			design->scratchpad_set_int("checkrtl." + id, reporter.count(id));
+			design->scratchpad_set_int("checkrtl." + id + ".waived", reporter.waived(id));
 		}
+		// A waiver that covers nothing is stale, or misspelt.
+		for (auto &w : reporter.waivers())
+			if (w.used == 0 && (w.rule.find_first_of("*?") != std::string::npos || enabled.count(w.rule)))
+				log_warning("checkrtl: waiver {rule: %s, kind: %s, module: %s, signal: %s} covers no finding.\n", w.rule, w.kind,
+					    w.module, w.signal);
 
 		if (!json_file.empty()) {
 			std::ofstream out(json_file);

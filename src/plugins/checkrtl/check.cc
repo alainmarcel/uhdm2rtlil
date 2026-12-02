@@ -2,6 +2,11 @@
 
 #include "check.h"
 
+#include <fstream>
+#include <sstream>
+
+#include "libs/json11/json11.hpp"
+
 YOSYS_NAMESPACE_BEGIN
 namespace checkrtl {
 
@@ -18,15 +23,65 @@ std::string wire_range_str(const RTLIL::Wire *wire, int lo, int hi)
 	return stringf("%s [%d:%d]", name, hdl(hi), hdl(lo));
 }
 
+// The rules a wire waives for itself: (* checkrtl_waive *) is every rule,
+// (* checkrtl_waive = "cdc unused" *) the ones listed.
+static bool waived_by_attribute(const RTLIL::Wire *wire, const std::string &rule)
+{
+	for (auto &attr : wire->attributes) {
+		if (wire->module->twines().unescaped_str(attr.first) != "checkrtl_waive")
+			continue;
+		if (!(attr.second.flags & RTLIL::CONST_FLAG_STRING))
+			return attr.second.as_bool();
+		std::string list = attr.second.decode_string();
+		if (list.empty())
+			return true;
+		size_t pos = 0;
+		while (pos < list.size()) {
+			size_t end = list.find_first_of(" ,", pos);
+			if (end == std::string::npos)
+				end = list.size();
+			std::string word = list.substr(pos, end - pos);
+			if (word == rule || word == "*")
+				return true;
+			pos = end + 1;
+		}
+	}
+	return false;
+}
+
 void Reporter::report(Finding finding)
 {
-	counts_[finding.rule]++;
-	std::string src = finding.wire->get_src_attribute();
 	if (finding.bits == 0)
 		finding.bits = finding.hi - finding.lo + 1;
-	log_warning("checkrtl [%s] %s.%s: %s%s%s\n", finding.rule, finding.module->name.unescape(),
-		    finding.array.empty() ? wire_range_str(finding.wire, finding.lo, finding.hi) : finding.array, finding.text,
-		    src.empty() ? "" : " at ", src);
+	std::string module = module_base_name(finding.module);
+	std::string signal = finding.array.empty() ? finding.wire->name.unescape() : finding.array;
+	if (waived_by_attribute(finding.wire, finding.rule)) {
+		finding.waived = true;
+		finding.waiver_reason = "(* checkrtl_waive *) on the signal";
+	}
+	for (auto &w : waivers_) {
+		if (finding.waived)
+			break;
+		if (!patmatch(w.rule.c_str(), finding.rule.c_str()) || !patmatch(w.kind.c_str(), finding.kind.c_str()) ||
+		    !patmatch(w.signal.c_str(), signal.c_str()))
+			continue;
+		if (!patmatch(w.module.c_str(), module.c_str()) && !patmatch(w.module.c_str(), finding.module->name.unescape().c_str()))
+			continue;
+		w.used++;
+		finding.waived = true;
+		finding.waiver_reason = w.reason;
+	}
+	std::string src = finding.wire->get_src_attribute();
+	std::string where = stringf("%s.%s", finding.module->name.unescape(),
+				    finding.array.empty() ? wire_range_str(finding.wire, finding.lo, finding.hi) : finding.array);
+	if (finding.waived) {
+		waived_[finding.rule]++;
+		log("checkrtl [%s] waived: %s: %s (%s)\n", finding.rule, where, finding.text, finding.waiver_reason);
+	} else {
+		counts_[finding.rule]++;
+		total_++;
+		log_warning("checkrtl [%s] %s: %s%s%s\n", finding.rule, where, finding.text, src.empty() ? "" : " at ", src);
+	}
 	findings_.push_back(std::move(finding));
 }
 
@@ -34,6 +89,56 @@ int Reporter::count(const std::string &rule) const
 {
 	auto it = counts_.find(rule);
 	return it == counts_.end() ? 0 : it->second;
+}
+
+int Reporter::waived(const std::string &rule) const
+{
+	auto it = waived_.find(rule);
+	return it == waived_.end() ? 0 : it->second;
+}
+
+std::string load_waivers(const std::string &filename, std::vector<Waiver> &waivers)
+{
+	std::ifstream in(filename);
+	if (!in)
+		return "cannot read '" + filename + "'";
+	std::stringstream text;
+	text << in.rdbuf();
+	std::string error;
+	json11::Json json = json11::Json::parse(text.str(), error);
+	if (!error.empty())
+		return filename + ": " + error;
+	const json11::Json &list = json.is_object() ? json["waivers"] : json;
+	if (!list.is_array())
+		return filename + ": expected a list of waivers, or {\"waivers\": [...]}";
+	int index = 0;
+	for (auto &item : list.array_items()) {
+		index++;
+		if (!item.is_object())
+			return stringf("%s: waiver %d is not an object", filename, index);
+		Waiver w;
+		for (auto &field : item.object_items()) {
+			if (!field.second.is_string())
+				return stringf("%s: waiver %d: '%s' must be a string", filename, index, field.first);
+			const std::string &value = field.second.string_value();
+			if (field.first == "rule")
+				w.rule = value;
+			else if (field.first == "kind")
+				w.kind = value;
+			else if (field.first == "module")
+				w.module = value;
+			else if (field.first == "signal")
+				w.signal = value;
+			else if (field.first == "reason")
+				w.reason = value;
+			else
+				return stringf("%s: waiver %d: unknown field '%s' (rule, kind, module, signal, reason)", filename, index, field.first);
+		}
+		if (w.reason.empty())
+			return stringf("%s: waiver %d has no 'reason'", filename, index);
+		waivers.push_back(w);
+	}
+	return "";
 }
 
 namespace {
@@ -83,7 +188,8 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design) const
 		out << "], \"pins\": [";
 		for (size_t i = 0; i < f.pins.size(); i++)
 			out << (i ? ", " : "") << json_str(f.pins[i]);
-		out << "], \"text\": " << json_str(f.text) << "}";
+		out << "], \"waived\": " << (f.waived ? "true" : "false") << ", \"waiver\": " << json_str(f.waiver_reason)
+		    << ", \"text\": " << json_str(f.text) << "}";
 		first = false;
 	}
 	out << "\n  ]\n}\n";

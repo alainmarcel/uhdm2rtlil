@@ -33,6 +33,7 @@ Options (`help checkrtl` prints the same list):
 | `-assert` | Fail if there is any finding. |
 | `-expect <id> <n>` | Fail unless rule `<id>` has exactly `n` findings. Used by the tests. |
 | `-sync-modules <file.json>` | For `cdc`: module names to trust as synchronizers. |
+| `-waivers <file.json>` | Findings that are known and accepted; see "Waivers". |
 | `-json <file>` | Also write every finding, with the attributes of its wire, to `<file>`. |
 
 The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
@@ -56,8 +57,8 @@ The count of each rule is also stored in the scratchpad as `checkrtl.<id>`.
 | `conn_graph.h`, `conn_graph.cc` | The connectivity graph (`ModuleGraph`, `DesignGraph`). |
 | `liveness.h`, `liveness.cc` | Which nets can reach something observable (`DesignLiveness`). |
 | `comb_graph.h`, `comb_graph.cc` | The combinational dependency graph (`CombGraph`, `DesignCombGraph`). |
-| `clock_domains.h`, `clock_domains.cc` | Registers, clock domains, launch domains, crossings (`ModuleClocks`, `DesignClocks`). |
-| `check.h`, `check.cc` | The `Check` interface, the `Reporter`, the list of checks. |
+| `clock_domains.h`, `clock_domains.cc` | Registers and clock sources per module (`ModuleSeq`); clock domains, launch domains and crossings of the elaborated design (`DesignCdc`). |
+| `check.h`, `check.cc` | The `Check` interface, the `Reporter`, waivers, the list of checks. |
 | `checks/connectivity.cc` | Rules `undriven`, `initonly` and `unused`. |
 | `checks/comb_loop.cc` | Rule `combloop`. |
 | `checks/multi_driver.cc` | Rule `multidriven`. |
@@ -119,22 +120,30 @@ instantiate each module.
 - **Cell port direction** comes from `Cell::input()` / `Cell::output()`, which
   is why `hierarchy` must have run. A port with no known direction counts as
   both driver and reader. The pass prints how many such bits each module has.
-- **Module ports**: an input is driven from outside, an output is read from
-  outside.
+- **Module ports** are judged by how the module is used. An input is driven
+  from outside and an output is read from outside for a top module; for any
+  other module, only if at least one instance connects the input, or reads
+  the net it puts on the output. So an output that no instance uses is
+  `unused` ("not read by any instance of the module"), and an input that no
+  instance connects is `undriven` if the module reads it.
 - **Constants** are not bits of the graph. A wire driven by a constant,
   including an all-`x` constant, is driven.
 
 ## Liveness
 
-A net is live when its value can reach a module output, a live register, a
-memory write, an assertion or `$display`, or an instance input that is live
-inside the instantiated module. `DesignLiveness` computes it per module,
-children before parents.
+A net is live when its value can reach an output of a top module, a live
+register, a memory write, an assertion or `$display`, or an instance of a
+module that is not in the design. `DesignLiveness` computes it as one fixpoint
+over the whole design:
 
-It errs in one direction only: a module's outputs are assumed to be used by
-whoever instantiates it, so a dead net may be called live, never the reverse.
-One consequence: an undriven signal in a testbench that feeds the design under
-test is reported even when the testbench has no outputs.
+- an output of a module is live when the net connected to it is live in at
+  least one instance, or when the module is a top module;
+- an instance input is live when the port is live inside the module.
+
+The result is per module: a net is live if it is live in some instance. A top
+module is one that no other module instantiates. A top module with no output
+port is a testbench; the outputs of its instances are then taken as observed,
+or nothing in the design would be.
 
 ## Combinational loops
 
@@ -187,6 +196,11 @@ The `tests/loop_*.sv` designs hold twenty loops and sixteen look-alikes,
 grouped by how the loop closes (asynchronous controls, procedural code,
 instances, bits of a vector), and run through both `read_uhdm` and
 `read_verilog`.
+
+Loops are found across the hierarchy: a child module is represented in its
+parent by its own input-to-output dependencies, so a loop that closes through
+any number of instances is found in the module where it closes, and a loop
+that lies inside a module is reported there once, not per instance.
 
 One loop is one finding, with one shortest cycle through it. A bus where every
 bit has its own identical loop is one finding for the bus.
@@ -245,72 +259,104 @@ Two things to know:
 
 ## Clock domain crossings
 
-`cdc` reports a register, or an input of a child instance, that captures a
-signal launched from another clock domain, unless the capture is a legal
-synchronizer.
+`cdc` reports a register that captures a signal launched from another clock
+domain, unless the capture is a legal synchronizer.
 
-**Registers and clocks.** A register is a bit updated on a clock edge, by a
-process or by a flip-flop cell. In a process with several edges
+This is a property of the design, not of a module: whether two clock pins of a
+module are the same clock, and where a signal arriving on an input port was
+launched, is decided by everything above and around the module. So the
+analysis has two layers (`clock_domains.h`).
+
+**Per module, once (`ModuleSeq`).** Its registers (every bit updated on a clock
+edge, by a process or by a flip-flop cell) and the net that clocks each; its
+memories; its child instances; and, for any net read as a clock, where it
+comes from as far as the module can tell. In a process with several edges
 (`@(posedge clk or negedge rst_n)`) the asynchronous controls are recognised
 as for `combloop`, and the edge that is left is the clock.
 
-**Domains.** A clock is followed back to the module inputs it comes from:
-through gating logic, and through a register when the clock is the output of
-one, because a divided clock is synchronous to the clock that divides it. So
-`clk & en` and a `clk`-divided-by-two are both in the domain of `clk`. When
-several roots remain, the one that also clocks something on its own is taken
-as the clock and the others as its enables; if that does not single one out
-(a clock multiplexer), the set of roots is a domain of its own. The pass
-prints the registers and domains it found in each module.
+**The design, elaborated (`DesignCdc`).** Every instance, by its path from a
+top module, is analysed in its own context.
 
-**Launch domains.** Every signal carries the domains of the registers whose
-outputs reach it through combinational logic. A memory is storage too: what a
-read port returns is launched from the clock that writes the memory.
+- *Clocks.* A clock is traced to the design's clock roots: back through
+  gating logic, through a register when the clock is the output of one (a
+  divided clock is synchronous to the clock that divides it), up through the
+  port connections of the instances above, and down into the instances below.
+  So two clock pins tied to one clock anywhere in the hierarchy are one
+  domain, and a clock gated, divided or buffered in another module is still
+  the domain it was derived from. When several roots remain, the one that
+  also clocks something on its own is the clock and the others are its
+  enables; if that does not single one out (a clock multiplexer), the set of
+  roots is a domain of its own. The pass prints the domains it found.
+- *Launch domains.* Every signal carries the domains of the registers whose
+  outputs reach it through combinational logic, including whatever arrives on
+  the instance's input ports from the rest of the design. A memory is storage
+  too: what a read port returns is launched from the clock that writes it.
+- *Crossings.* A register whose input carries another domain than its own.
 
 **Legal synchronizers.**
 
 - An instance of a synchronizer module: its name contains `_sync`, or matches
   a pattern in the file given with `-sync-modules`. The file is a JSON list of
   names, or `{"synchronizers": [...]}`; `*` and `?` are wildcards; names are
-  matched without the parameter suffix of a parameterized module.
+  matched without the parameter suffix of a parameterized module. Nothing
+  inside such an instance is reported.
 - Flip-flops back to back with no combinational logic between them: the
   launching flop feeds a first flop of the receiving domain directly, and that
   one feeds nothing but a second flop of the receiving domain, directly. More
-  stages are fine. An asynchronous reset on the flops, or an enable from the
-  receiving domain, does not count as logic.
+  stages are fine. "Directly" may cross any number of module ports, so a flop
+  in one module and the two flops in another is legal. An asynchronous reset
+  on the flops, or an enable from the receiving domain, does not count as
+  logic.
 
-**Findings**, by `kind` in the JSON output:
+**Findings**, by `kind` in the JSON output. A finding sits on the capturing
+register, in the module that declares it, and names the instance and the
+launching register by its name in the design (`u_tx.q`). The same crossing in
+several instances of a module is one finding that says how many.
 
 | Kind | Meaning |
 |---|---|
 | `single_flop` | Captured directly by one flop whose output is then used (by logic, an instance, an output port, another domain) instead of going to a second flop. |
 | `logic` | Captured through combinational logic, as a condition, as an enable or reset of a flip-flop cell, or after a choice among sources. |
-| `instance_input` | Enters a child instance that captures it without a synchronizer. |
 | `memory` | A memory written in one clock and read through a clocked port in another. |
-
-**Hierarchy.** Domains are per module and symbolic: a module's clock inputs are
-its roots. A child's domains are translated into the parent's through the
-instance's port connections, so a crossing between two instances, or between
-the parent and an instance, is found in the parent. A signal that enters a
-module through an input port has no domain there, and nothing is reported on
-it in that module.
 
 What this means in practice:
 
-- A module with two clock inputs is analysed as if they were two clocks, even
-  if every parent ties them together.
-- The inputs of the top module have no domain, so a top-level input captured
-  in two domains is not reported.
+- The inputs of a top module come from outside the design and have no domain,
+  so a top-level input captured in two domains is not reported.
 - Data read from a dual-clock RAM or an asynchronous FIFO is reported. It is
-  safe by protocol, not by structure; the designer waives it.
+  safe by protocol, not by structure; waive it.
 - A bus whose bits each go through their own two-flop synchronizer is legal
   here. Whether the bus is Gray-coded is not checked, and neither is
   reconvergence of separately synchronized signals.
 - Asynchronous resets are not checked as crossings.
 - A register whose clock cannot be identified (two edges, neither tested by
   the body) is left out; the pass prints how many.
-- On a module where one forward search per input bit would cost too much, the
-  captures behind its inputs are not summarised, and a parent then sees none.
+- Every instance is analysed, so the cost grows with the elaborated design,
+  not with the number of modules.
+
+## Waivers
+
+A waiver records that a finding is known and accepted. A waived finding is
+logged (without being a warning), is not counted, does not trip `-assert` or
+`-expect`, and is marked `"waived": true` with its reason in the JSON output.
+
+- **In a file**, with `-waivers <file.json>`: a JSON list, or
+  `{"waivers": [...]}`, of objects with a `reason` and any of `rule`, `kind`,
+  `module`, `signal`. A field that is left out matches everything; `*` and `?`
+  are wildcards. `module` is the module name without its parameter suffix;
+  `signal` is the wire name (the array name for a grouped finding).
+- **On the signal**: `(* checkrtl_waive *)` waives every rule on that wire,
+  `(* checkrtl_waive = "cdc unused" *)` the rules listed.
+
+```json
+{"waivers": [
+  {"rule": "cdc", "module": "cdc_fifo", "signal": "rdata",
+   "reason": "FIFO data: the word is stable when the read pointer reaches it"}
+]}
+```
+
+A waiver in the file that covers no finding is reported, so a stale or
+misspelt waiver does not go unnoticed.
 
 ## Limits
 

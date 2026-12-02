@@ -1,0 +1,17 @@
+# Design-level cases: 3 findings.
+#   two_clk.r2  crosses in the two instances whose clock pins differ (one
+#               finding for both), not in the instance where they are tied
+#   rx.s1       twice: logic in the parent before it, logic in the launching
+#               module before it
+# Legal: a divided, a gated and a buffered clock from other modules, a clock
+# two levels down, and a flop in one module feeding two flops in another,
+# with and without wrappers.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc_design
+checkrtl -rule cdc -expect cdc 3
+design -reset
+# and through read_verilog
+read_verilog -sv cdc_design.sv
+hierarchy -check -top cdc_design
+checkrtl -rule cdc -expect cdc 3

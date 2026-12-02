@@ -247,13 +247,14 @@ struct CombGraph::Builder {
 				CombNode to = net_of(conn.second[i]);
 				if (to == none)
 					continue;
+				BitId copy_of = child.output_copy_of(base + i);
 				for (BitId in : child.output_deps(base + i)) {
 					RTLIL::SigBit child_in = cgraph.sigbit(in);
 					if (!cell->hasPort(child_in.wire->name))
 						continue;
 					const RTLIL::SigSpec &actual = cell->getPort(child_in.wire->name);
 					if (child_in.offset < actual.size())
-						edge(net_of(actual[child_in.offset]), to);
+						edge(net_of(actual[child_in.offset]), to, in == copy_of);
 				}
 			}
 		}
@@ -476,6 +477,29 @@ struct CombGraph::Builder {
 					}
 			}
 		};
+		// An output that is a plain copy of one input: walk back while the
+		// value arrives unchanged from exactly one place.
+		for (auto wire : g.wires()) {
+			if (!wire->port_output)
+				continue;
+			for (int i = 0; i < wire->width; i++) {
+				BitId out = g.wire_base(wire) + i;
+				CombNode cur = CombNode(g.net(out));
+				for (int steps = 0; steps < 256; steps++) {
+					Range<Arc> preds = cg.in(cur);
+					if (preds.empty()) {
+						for (BitId bit : g.net_bits(NetId(cur)))
+							for (auto &pin : g.drivers(bit))
+								if (pin.role == PinRole::PortInput && bit != out)
+									cg.output_copy_of_[out] = bit;
+						break;
+					}
+					if (preds.size() != 1 || !preds[0].copy)
+						break;
+					cur = preds[0].to;
+				}
+			}
+		}
 		for (auto wire : inputs) {
 			BitId base = g.wire_base(wire);
 			if (per_port) {
@@ -506,6 +530,12 @@ std::string CombGraph::describe_helper(CombNode node) const
 	if (h.cell != nullptr)
 		return stringf("cell %s (%s)", h.cell->name.unescape(), h.cell->type.unescape());
 	return stringf("process %s", h.process->name.unescape());
+}
+
+BitId CombGraph::output_copy_of(BitId output_bit) const
+{
+	auto it = output_copy_of_.find(output_bit);
+	return it == output_copy_of_.end() ? BitId(-1) : it->second;
 }
 
 const std::vector<BitId> &CombGraph::output_deps(BitId output_bit) const

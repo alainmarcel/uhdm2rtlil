@@ -38,7 +38,7 @@ struct CheckContext {
 	const DesignLiveness &liveness;
 	// Built only when a rule that needs it is enabled; nullptr otherwise.
 	const DesignCombGraph *comb;
-	const DesignClocks *clocks;
+	const DesignCdc *cdc;
 	const std::set<std::string> &enabled; // rule ids to run
 	const CheckOptions &options;
 };
@@ -58,22 +58,51 @@ struct Finding {
 	std::string array;
 	int elements = 1;
 	int bits = 0;                    // wire bits covered, over all elements
+	// Set by the Reporter when a waiver covers the finding.
+	bool waived = false;
+	std::string waiver_reason;
 };
+
+// "This finding is known and accepted."  A finding is waived when every field
+// that is given matches; `*` and `?` are wildcards.
+struct Waiver {
+	std::string rule = "*";   // rule id
+	std::string kind = "*";   // kind inside the rule, e.g. "single_flop"
+	std::string module = "*"; // module name, without the parameter suffix
+	std::string signal = "*"; // wire name (the array name for a grouped finding)
+	std::string reason;       // why it is acceptable; required
+	int used = 0;             // how many findings it covered
+};
+
+// Reads `[{...}, ...]` or `{"waivers": [{...}, ...]}`.  Returns an error
+// message, empty on success.
+std::string load_waivers(const std::string &filename, std::vector<Waiver> &waivers);
 
 // Collects findings, prints them as warnings and counts them per rule.
 class Reporter {
 public:
+	// Findings covered by one of these are recorded as waived: they are not
+	// printed as warnings and do not count.  A wire can also waive itself
+	// with the attribute (* checkrtl_waive *) (every rule) or
+	// (* checkrtl_waive = "cdc unused" *) (the rules listed).
+	void set_waivers(std::vector<Waiver> waivers) { waivers_ = std::move(waivers); }
+	const std::vector<Waiver> &waivers() const { return waivers_; }
+
 	void report(Finding finding);
 
+	// Findings that are not waived.
 	int count(const std::string &rule) const;
-	int total() const { return int(findings_.size()); }
+	int waived(const std::string &rule) const;
+	int total() const { return total_; }
 	const std::vector<Finding> &findings() const { return findings_; }
 	// Machine-readable copy of every finding, for scripts.
 	void write_json(std::ostream &out, const DesignGraph &design) const;
 
 private:
 	std::vector<Finding> findings_;
-	std::map<std::string, int> counts_;
+	std::vector<Waiver> waivers_;
+	std::map<std::string, int> counts_, waived_;
+	int total_ = 0;
 };
 
 // `\bus [7:4]` in HDL indices (honours start_offset and upto); just the name

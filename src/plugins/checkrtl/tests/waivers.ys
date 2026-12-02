@@ -1,0 +1,6 @@
+read_verilog -sv waivers.sv
+hierarchy -check -top waivers
+# without waivers from the file: the two attributes already waive dbg and status
+checkrtl -expect cdc 2 -expect unused 2 -expect undriven 1
+# with the file: quasi_static and spare_in are waived as well
+checkrtl -waivers waivers.json -expect cdc 1 -expect unused 1 -expect undriven 1

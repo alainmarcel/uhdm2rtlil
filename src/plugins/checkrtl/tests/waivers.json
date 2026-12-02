@@ -1,0 +1,8 @@
+{
+  "waivers": [
+    {"rule": "cdc", "module": "waivers", "signal": "quasi_static",
+     "reason": "configuration register, written once before clk_b starts"},
+    {"rule": "unused", "signal": "spare_*",
+     "reason": "reserved pins"}
+  ]
+}
