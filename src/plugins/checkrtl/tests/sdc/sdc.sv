@@ -6,6 +6,8 @@
 //    always block: the same, through a process.
 //  * `s` captures in `clk` a signal of `clk_b` only when `test_en`: a
 //    crossing that does not exist in mission mode.
+//  * `u` captures in `clk` a signal of `clk_b`: a crossing in every mode.
+//  * `div` is `clk_b` divided by two.
 //  * `clk_b` has no create_clock in sdc.sdc; `d[0]` has one and is no clock.
 module rst_mux (input logic a, input logic b, input logic sel, output logic y);
     assign y = sel ? b : a;
@@ -22,7 +24,9 @@ module sdc (
     output logic [3:0] q,
     output logic       r,
     output logic       s,
-    output logic       t
+    output logic       t,
+    output logic       u,
+    output logic       w
 );
     logic rst_int_n;
     rst_mux u_rst_mux (.a(rst_n), .b(scan_rst_n), .sel(test_en), .y(rst_int_n));
@@ -43,4 +47,12 @@ module sdc (
 
     // only observed in test mode
     always_ff @(posedge clk) s <= test_en & b_q;
+
+    // a real crossing from clk_b to clk, with no synchronizer
+    always_ff @(posedge clk) u <= b_q;
+
+    // a clock divided from clk_b
+    logic div;
+    always_ff @(posedge clk_b) div <= ~div;
+    always_ff @(posedge div) w <= d[2];
 endmodule

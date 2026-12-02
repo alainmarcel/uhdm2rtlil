@@ -61,7 +61,7 @@ void Reporter::report(Finding finding)
 		finding.bits = finding.hi - finding.lo + 1;
 	std::string module = module_base_name(finding.module);
 	std::string signal = finding.array.empty() ? finding.wire->name.unescape() : finding.array;
-	if (waived_by_attribute(finding.wire, finding.rule)) {
+	if (finding.wire != nullptr && waived_by_attribute(finding.wire, finding.rule)) {
 		finding.waived = true;
 		finding.waiver_reason = "(* checkrtl_waive *) on the signal";
 	}
@@ -77,7 +77,7 @@ void Reporter::report(Finding finding)
 		finding.waived = true;
 		finding.waiver_reason = w.reason;
 	}
-	std::string src = finding.wire->get_src_attribute();
+	std::string src = finding.wire ? finding.wire->get_src_attribute() : std::string();
 	std::string where = stringf("%s.%s", finding.module->name.unescape(),
 				    finding.array.empty() ? wire_range_str(finding.wire, finding.lo, finding.hi) : finding.array);
 	// Nothing is printed here: the report at the end lists every violation,
@@ -222,7 +222,7 @@ std::string finding_where(const Finding &f)
 // `a.sv:3.1-3.9|b.sv:7.1-7.4` -> `a.sv:3.1-3.9`
 std::string finding_src(const Finding &f)
 {
-	std::string src = f.wire->get_src_attribute();
+	std::string src = f.wire ? f.wire->get_src_attribute() : std::string();
 	return src.substr(0, src.find('|'));
 }
 
@@ -595,6 +595,16 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 	for (const Finding *sorted : sorted_findings(findings_)) {
 		const Finding &f = *sorted;
 		RTLIL::Wire *w = f.wire;
+		if (w == nullptr) {
+			// On no signal of the design (an object of the constraints
+			// that does not exist): `array` names it.
+			out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"kind\": " << json_str(f.kind)
+			    << ", \"module\": " << json_str(f.module->name.unescape()) << ", \"wire\": \"\", \"object\": " << json_str(f.array)
+			    << ", \"waived\": " << (f.waived ? "true" : "false") << ", \"waiver\": " << json_str(f.waiver_reason)
+			    << ", \"text\": " << json_str(f.text) << "}";
+			first = false;
+			continue;
+		}
 		const char *port = w->port_input && w->port_output ? "inout" : w->port_input ? "input" : w->port_output ? "output" : "";
 		out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"kind\": " << json_str(f.kind)
 		    << ", \"module\": " << json_str(f.module->name.unescape()) << ", \"wire\": " << json_str(w->name.unescape())

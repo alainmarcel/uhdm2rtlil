@@ -50,7 +50,9 @@ void looppath_instance(DesignCdc::Elab &e, uint32_t ci);
 // checks/connspec.cc
 void connspec_run(DesignCdc::Elab &e);
 // checks/sdc_check.cc
-void sdc_run(DesignCdc::Elab &e);
+void sdc_bind(DesignCdc::Elab &e);
+void sdc_finish(DesignCdc::Elab &e);
+bool sdc_asynchronous(const checkrtl_sdc::Sdc &sdc, const std::string &a, const std::string &b);
 
 // checks/power.cc
 void power_run(DesignCdc::Elab &e);
@@ -850,11 +852,52 @@ struct DesignCdc::Elab {
 
 	enum CrossingKind { SingleFlop, Logic, Memory };
 
+	// ---- the constraints (checks/sdc_check.cc) ---------------------------
+	bool sdc_bound = false;              // the clocks of the file were found in the design
+	std::vector<int> sdc_domain_clock;   // per clock domain: index into sdc->clocks, or -1
+	struct SdcPair {
+		size_t crossings = 0, unsynchronized = 0;
+		uint32_t ci = 0;
+		BitId bit = 0;
+	};
+	std::map<std::pair<int, int>, SdcPair> sdc_pairs; // (from clock, to clock), not declared asynchronous
+	// True when both domains are clocks of the constraints and nothing
+	// declares them asynchronous; the crossing is then counted for `sdc`.
+	bool sdc_related(DomainId from, DomainId to, uint32_t ci, BitId bit, bool unsynchronized)
+	{
+		if (from == kNoDomain || to == kNoDomain || from >= sdc_domain_clock.size() || to >= sdc_domain_clock.size())
+			return false;
+		int cf = sdc_domain_clock[from], ct = sdc_domain_clock[to];
+		if (cf < 0 || ct < 0 || cf == ct)
+			return false;
+		if (sdc_asynchronous(*dc.sdc, dc.sdc->clocks[cf].name, dc.sdc->clocks[ct].name))
+			return false;
+		SdcPair &pair = sdc_pairs[{cf, ct}];
+		if (pair.crossings++ == 0) {
+			pair.ci = ci;
+			pair.bit = bit;
+		}
+		pair.unsynchronized += unsynchronized;
+		return true;
+	}
+
 	// A clock (`cdc`) or reset (`rdc`) domain crossing.
 	void add_crossing(CrossingKind kind, bool reset, uint32_t ci, BitId dest, const std::vector<DomainId> &from_domains, DomainId to_domain,
 			  const std::string &source, const std::string &why)
 	{
-		std::string from = domain_list(from_domains, reset), to = dc.domain_name(to_domain, reset);
+		// With constraints, two clocks they do not declare asynchronous
+		// are timed as one: no crossing to synchronize.  The pair is what
+		// rule `sdc` reports, once.
+		std::vector<DomainId> asynchronous = from_domains;
+		if (!reset && sdc_bound) {
+			asynchronous.clear();
+			for (DomainId d : from_domains)
+				if (!sdc_related(d, to_domain, ci, dest, true))
+					asynchronous.push_back(d);
+			if (asynchronous.empty())
+				return;
+		}
+		std::string from = domain_list(asynchronous, reset), to = dc.domain_name(to_domain, reset);
 		std::string what = source.empty() ? "a signal" : source;
 		const char *domain = reset ? "reset" : "clock";
 		std::vector<std::string> pins = {stringf("from %s %s", domain, from), stringf("to %s %s", domain, to)};
@@ -902,6 +945,9 @@ struct DesignCdc::Elab {
 			} else if (!reset) {
 				// A legal synchronizer: remember what comes out of it.
 				std::vector<DomainId> from = foreign_domains(l, which, reg.d, to);
+				if (sdc_bound)
+					for (DomainId d : from)
+						sdc_related(d, to, ci, reg.q, false);
 				tags.push_back(SyncTag{from.size() == 1 ? from[0] : kNoDomain, to,
 						       design_name(ci, find_source(seq, l, which, source, to))});
 				ctx[ci].tag_seeds.push_back({sync_chain_end(ci, r), uint32_t(tags.size() - 1)});
@@ -980,6 +1026,11 @@ struct DesignCdc::Elab {
 		enabled = rules;
 		report_all = all_unreset = all;
 		Profile &profile = Profile::get();
+		// The constraints first: they say what the clocks are, and which
+		// of them are asynchronous to each other.
+		if (dc.sdc != nullptr)
+			sdc_bind(*this);
+		profile.lap("4 sdc");
 		find_partial_resets();
 		// Every rule here needs the clock launch domains; `rdc` also needs
 		// the reset ones.
@@ -1001,9 +1052,6 @@ struct DesignCdc::Elab {
 		if (wants("depth"))
 			depth_run(*this, dc.max_depth);
 		profile.lap("4 depth");
-		if (wants("sdc"))
-			sdc_run(*this);
-		profile.lap("4 sdc");
 		if (wants("connspec"))
 			connspec_run(*this);
 		profile.lap("4 connspec");
@@ -1011,10 +1059,13 @@ struct DesignCdc::Elab {
 			power_run(*this);
 		profile.lap("4 power");
 		bool want_tags = wants("reconv") || wants("cdcbus");
-		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || want_tags;
+		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || want_tags || (wants("sdc") && sdc_bound);
 		bool want_reset = wants("rdc");
-		if (!want_clock)
+		if (!want_clock) {
+			if (dc.sdc != nullptr)
+				sdc_finish(*this);
 			return;
+		}
 		// An instance comes after the one above it, so walking backwards
 		// handles every instance before the one that contains it.
 		for (uint32_t ci = uint32_t(ctx.size()); ci-- > 0;) {
@@ -1047,6 +1098,9 @@ struct DesignCdc::Elab {
 		if (want_tags)
 			trace_synchronized();
 		profile.lap("4 reconv, cdcbus");
+		if (dc.sdc != nullptr)
+			sdc_finish(*this);
+		profile.lap("4 sdc");
 	}
 
 	// Carry every synchronized signal through logic and ports, and look at

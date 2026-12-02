@@ -1,26 +1,33 @@
-// checkrtl rule `sdc`: the constraint file against the clocks of the design.
+// checkrtl rule `sdc`: the design against its constraint file.
 //
-// A constraint file names the clocks the design is timed with.  It is
-// written by hand, next to the RTL, and the two drift apart: a clock is
-// added to the design and not to the constraints, a port is renamed, a clock
-// is removed and its `create_clock` stays.  Phase 3 has traced every clock
-// of the design to its root; this rule compares those roots with the clocks
-// of the file given with `-sdc`:
+// The constraint file given with `-sdc` is the source of truth: it says what
+// the clocks of the design are, which of them are asynchronous to each
+// other, and which signals are held constant.  The design is checked against
+// it, and what does not match is an error of rule `sdc`:
 //
-//   unconstrained   a clock root of the design that no `create_clock` /
-//                   `create_generated_clock` is on: its flip-flops are not
-//                   timed.  A root held constant by `set_case_analysis` is
-//                   not a clock in this mode and is not reported.
-//   not_a_clock     a clock of the file is on a signal of the design that
-//                   clocks no flip-flop.
+//   no_object            a clock, a generated-clock source or a case-analysis
+//                        signal of the file is not in the design.
+//   unconstrained        a clock root of the design that no clock of the file
+//                        is on: its flip-flops are not timed.
+//   not_a_clock          a clock of the file is on a signal that clocks no
+//                        flip-flop.
+//   not_generated        a `create_generated_clock` whose target does not
+//                        come from its `-source` in the design.
+//   undeclared_crossing  signals go from one clock of the file to another,
+//                        and no `set_clock_groups` declares the two
+//                        asynchronous: the paths are timed as synchronous.
+//                        One error per pair of clocks.  (`cdc` does not
+//                        report those crossings: for the constraints, there
+//                        is nothing to synchronize.)
+//   same_clock           two clocks the file declares asynchronous are one
+//                        clock in the design.
+//   unknown_clock        `set_clock_groups` names a clock the file does not
+//                        define.
 //
-// A clock of the file whose object does not exist in the design has no
-// signal to be reported on: it is a line of the `Constraints` section of
-// the report, and a warning.
+// The clocks of the report take the names the constraints give them.
 //
-// A clock object is compared by name: `[get_ports clk]` is the top-level
-// port `clk`, `[get_pins u_pll/clk_o]` the signal `clk_o` of instance
-// `u_pll`, whose design name is `u_pll.clk_o`.
+// A clock object is found by name: `[get_ports clk]` is the top-level port
+// `clk`, `[get_pins u_pll/clk_o]` the signal `clk_o` of instance `u_pll`.
 
 #include "../clock_elab.h"
 #include "../constants.h"
@@ -30,11 +37,67 @@ namespace checkrtl {
 
 using Elab = DesignCdc::Elab;
 
-void sdc_run(Elab &e)
+// Two clocks are asynchronous (or exclusive) when a `set_clock_groups` puts
+// them in different groups, or lists one of them in its only group.
+bool sdc_asynchronous(const checkrtl_sdc::Sdc &sdc, const std::string &a, const std::string &b)
+{
+	for (auto &command : sdc.groups) {
+		int ga = -1, gb = -1;
+		for (size_t g = 0; g < command.groups.size(); g++)
+			for (auto &name : command.groups[g]) {
+				if (name == a)
+					ga = int(g);
+				if (name == b)
+					gb = int(g);
+			}
+		if (ga >= 0 && gb >= 0 && ga != gb)
+			return true;
+		if (command.groups.size() == 1 && (ga >= 0) != (gb >= 0))
+			return true;
+	}
+	return false;
+}
+
+namespace {
+
+struct Bound {
+	const ModuleGraph *graph = nullptr;
+	uint32_t ci = 0;
+	std::vector<BitId> bits;
+	std::string why;
+};
+
+// An object of the file, in the design.
+Bound bind(Elab &e, const std::string &name)
+{
+	Bound b;
+	std::string path;
+	b.graph = find_design_object(*e.dc.sdc_design, name, b.bits, path, b.why);
+	if (b.graph == nullptr)
+		return b;
+	for (uint32_t i = 0; i < e.ctx.size(); i++)
+		if (e.dc.instances_[i].path == path && &e.dc.instances_[i].seq->graph() == b.graph) {
+			b.ci = i;
+			return b;
+		}
+	b.graph = nullptr;
+	b.why = "its instance is not part of the elaborated design";
+	return b;
+}
+
+} // namespace
+
+// Finds the clocks of the file in the design, names the clock domains after
+// them, and reports what does not match.
+void sdc_bind(Elab &e)
 {
 	const checkrtl_sdc::Sdc *sdc = e.dc.sdc;
 	if (sdc == nullptr || e.dc.sdc_design == nullptr)
 		return;
+	auto error = [&](const std::string &kind, const std::string &object, const std::string &text) {
+		if (e.wants("sdc"))
+			e.dc.sdc_errors.push_back({kind, object, text});
+	};
 	// The clock roots of the design, with the flip-flop bits behind each.
 	std::map<uint32_t, size_t> root_bits;
 	for (DomainId d = 0; d < e.dc.num_domains(); d++) {
@@ -45,59 +108,161 @@ void sdc_run(Elab &e)
 	std::map<std::string, uint32_t> root_by_name;
 	for (auto &it : root_bits)
 		root_by_name[e.dc.root_names_[it.first]] = it.first;
+	// The clock roots a signal carries.
+	auto roots_of = [&](const Bound &b) {
+		std::set<uint32_t> roots;
+		for (BitId bit : b.bits) {
+			for (uint32_t root : e.gtrace(b.ci, CombNode(b.graph->net(bit)), ModuleSeq::Trace::Clock).roots)
+				if (root_bits.count(root))
+					roots.insert(root);
+			auto named = root_by_name.find(e.qualified(b.ci, Elab::bit_name(b.graph->sigbit(bit))));
+			if (named != root_by_name.end())
+				roots.insert(named->second);
+		}
+		return roots;
+	};
 
-	std::set<uint32_t> constrained;
-	for (auto &clock : sdc->clocks) {
-		if (clock.objects.empty())
-			continue; // a virtual clock
+	std::map<uint32_t, int> root_clock; // root -> clock of the file (a master clock wins)
+	for (size_t c = 0; c < sdc->clocks.size(); c++) {
+		const checkrtl_sdc::Clock &clock = sdc->clocks[c];
+		std::string where = stringf("%s:%d", sdc->file, clock.line);
+		std::set<uint32_t> source_roots;
+		if (clock.generated) {
+			if (clock.source.name.empty()) {
+				error("no_object", clock.name, stringf("generated clock %s (%s) has no -source", clock.name, where));
+			} else {
+				Bound source = bind(e, clock.source.name);
+				if (source.graph == nullptr)
+					error("no_object", clock.source.name,
+					      stringf("the source `%s` of generated clock %s (%s) is not in the design: %s", clock.source.name,
+						      clock.name, where, source.why));
+				else
+					source_roots = roots_of(source);
+			}
+		}
 		for (auto &object : clock.objects) {
-			std::vector<BitId> bits;
-			std::string path, why;
-			const ModuleGraph *g = find_design_object(*e.dc.sdc_design, object.name, bits, path, why);
-			std::string where = stringf("%s:%d: clock %s", sdc->file, clock.line, clock.name);
-			if (g == nullptr) {
-				e.dc.sdc_notes.push_back(where + stringf(": `%s` is not in the design (%s)", object.name, why));
+			Bound target = bind(e, object.name);
+			if (target.graph == nullptr) {
+				error("no_object", object.name,
+				      stringf("clock %s (%s) is on `%s`, which is not in the design: %s", clock.name, where, object.name, target.why));
 				continue;
 			}
-			// The instance the object is in.
-			uint32_t ci = 0;
-			bool found = false;
-			for (uint32_t i = 0; i < e.ctx.size() && !found; i++)
-				if (e.dc.instances_[i].path == path && &e.dc.instances_[i].seq->graph() == g) {
-					ci = i;
-					found = true;
-				}
-			if (!found)
+			std::set<uint32_t> roots = roots_of(target);
+			if (roots.empty()) {
+				if (!target.bits.empty())
+					e.add_finding("sdc", "not_a_clock", target.ci, target.bits[0],
+						      stringf("clock %s of the constraints (%s) is on this signal, which clocks no flip-flop of the design",
+							      clock.name, where),
+						      {"clock " + clock.name});
 				continue;
-			bool clocks_something = false;
-			for (BitId bit : bits) {
-				// Its root as a clock: itself, or what it is a copy of.
-				for (uint32_t root : e.gtrace(ci, CombNode(g->net(bit)), ModuleSeq::Trace::Clock).roots)
-					if (root_bits.count(root)) {
-						constrained.insert(root);
-						clocks_something = true;
-					}
-				auto named = root_by_name.find(e.qualified(ci, Elab::bit_name(g->sigbit(bit))));
-				if (named != root_by_name.end()) {
-					constrained.insert(named->second);
-					clocks_something = true;
-				}
 			}
-			if (!clocks_something && !bits.empty())
-				e.add_finding("sdc", "not_a_clock", ci, bits[0],
-					      stringf("clock %s of the constraints (%s:%d) is on this signal, which clocks no flip-flop of the design",
-						      clock.name, sdc->file, clock.line),
-					      {"clock " + clock.name});
+			if (clock.generated && !source_roots.empty()) {
+				bool derived = false;
+				for (uint32_t root : roots)
+					derived = derived || source_roots.count(root);
+				if (!derived && !target.bits.empty())
+					e.add_finding("sdc", "not_generated", target.ci, target.bits[0],
+						      stringf("generated clock %s of the constraints (%s) is declared with source `%s`, but in the design "
+							      "this signal comes from %s",
+							      clock.name, where, clock.source.name, e.dc.root_names_[*roots.begin()]),
+						      {"clock " + clock.name});
+			}
+			for (uint32_t root : roots) {
+				auto slot = root_clock.find(root);
+				if (slot == root_clock.end() || (sdc->clocks[slot->second].generated && !clock.generated))
+					root_clock[root] = int(c);
+			}
 		}
 	}
 	for (auto &it : root_bits) {
-		if (constrained.count(it.first) || it.second == 0)
+		if (root_clock.count(it.first) || it.second == 0)
 			continue;
 		auto site = e.dc.root_sites_[it.first];
 		e.add_finding("sdc", "unconstrained", site.first, site.second,
-			      stringf("clock %s of the design (%d flip-flop bit%s and memory ports) has no create_clock in %s",
-				      e.dc.root_names_[it.first], int(it.second), it.second == 1 ? "" : "s", sdc->file),
+			      stringf("clock %s of the design (%d flip-flop bit%s and memory ports) is not a clock of %s", e.dc.root_names_[it.first],
+				      int(it.second), it.second == 1 ? "" : "s", sdc->file),
 			      {"clock " + e.dc.root_names_[it.first]});
+	}
+	// set_clock_groups: every name is a clock of the file.
+	std::set<std::string> names;
+	for (auto &clock : sdc->clocks)
+		names.insert(clock.name);
+	for (auto &command : sdc->groups)
+		for (auto &group : command.groups)
+			for (auto &name : group)
+				if (!names.count(name))
+					error("unknown_clock", name,
+					      stringf("set_clock_groups (%s:%d) names clock `%s`, which the constraints do not define", sdc->file,
+						      command.line, name));
+
+	// A domain is a clock of the file when it has one root and a clock is
+	// on it.  (A clock mux keeps its set of roots.)
+	e.sdc_domain_clock.assign(e.dc.num_domains(), -1);
+	e.dc.sdc_domain_names.assign(e.dc.num_domains(), "");
+	for (DomainId d = 0; d < e.dc.num_domains(); d++) {
+		const std::vector<uint32_t> &roots = e.dc.domain(d).roots;
+		if (roots.size() != 1)
+			continue;
+		auto clock = root_clock.find(roots[0]);
+		if (clock == root_clock.end())
+			continue;
+		e.sdc_domain_clock[d] = clock->second;
+		e.dc.sdc_domain_names[d] = sdc->clocks[clock->second].name;
+	}
+	e.sdc_bound = !root_clock.empty();
+
+	// Two clocks declared asynchronous that are one clock in the design.
+	std::map<int, std::vector<uint32_t>> clock_roots;
+	for (auto &it : root_clock)
+		clock_roots[it.second].push_back(it.first);
+	for (size_t a = 0; a < sdc->clocks.size(); a++)
+		for (size_t b = a + 1; b < sdc->clocks.size(); b++) {
+			if (!sdc_asynchronous(*sdc, sdc->clocks[a].name, sdc->clocks[b].name))
+				continue;
+			// (root_clock keeps one clock per root: compare the objects)
+			std::set<uint32_t> ra, rb;
+			for (auto &object : sdc->clocks[a].objects) {
+				Bound t = bind(e, object.name);
+				if (t.graph != nullptr)
+					for (uint32_t r : roots_of(t))
+						ra.insert(r);
+			}
+			for (auto &object : sdc->clocks[b].objects) {
+				Bound t = bind(e, object.name);
+				if (t.graph != nullptr)
+					for (uint32_t r : roots_of(t))
+						rb.insert(r);
+			}
+			for (uint32_t r : ra)
+				if (rb.count(r)) {
+					auto site = e.dc.root_sites_[r];
+					e.add_finding("sdc", "same_clock", site.first, site.second,
+						      stringf("clocks %s and %s are declared asynchronous by the constraints, but both are this clock "
+							      "in the design",
+							      sdc->clocks[a].name, sdc->clocks[b].name),
+						      {"clock " + sdc->clocks[a].name, "clock " + sdc->clocks[b].name});
+					break;
+				}
+		}
+}
+
+// After the crossings are known: the pairs of clocks that exchange signals
+// and that the constraints time as synchronous.
+void sdc_finish(Elab &e)
+{
+	const checkrtl_sdc::Sdc *sdc = e.dc.sdc;
+	if (sdc == nullptr)
+		return;
+	for (auto &it : e.sdc_pairs) {
+		const std::string &from = sdc->clocks[it.first.first].name, &to = sdc->clocks[it.first.second].name;
+		const Elab::SdcPair &pair = it.second;
+		e.add_finding("sdc", "undeclared_crossing", pair.ci, pair.bit,
+			      stringf("%d signal%s of clock %s %s captured in clock %s (%d with no synchronizer), and the constraints do not "
+				      "declare the two clocks asynchronous (set_clock_groups): these paths are timed as synchronous; this is the "
+				      "first of them",
+				      int(pair.crossings), pair.crossings == 1 ? "" : "s", from, pair.crossings == 1 ? "is" : "are", to,
+				      int(pair.unsynchronized)),
+			      {"from clock " + from, "to clock " + to});
 	}
 }
 

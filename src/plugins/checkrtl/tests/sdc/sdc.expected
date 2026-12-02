@@ -1,110 +1,280 @@
 ==== checkrtl report ====
 
-Clocks: 2 domains, 8 flip-flop bits
-  clk                          6 flip-flop bits (5 on the clock itself, 1 on a gated clock)
-  clk_b                        2 flip-flop bits (2 on the clock itself)
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
 
 Resets: 1 asynchronous, 0 synchronous
   {test_en, scan_rst_n, rst_n} 4 flip-flop bits (asynchronous, active low)
-  (no reset)                   4 flip-flop bits
+  (no reset)                   7 flip-flop bits
 
-Violations: 1
+Violations: 2
 
   cdc: a signal that crosses to another clock domain without a synchronizer
-    1. sdc.s  [logic]  sdc.sv:24.24-24.25
+    1. sdc.s  [logic]  sdc.sv:26.24-26.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: it goes through
         combinational logic first
+    2. sdc.u  [single_flop]  sdc.sv:28.24-28.25
+        register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
+        leaves the module
 
 Summary
   rule           violations   waived
-  cdc                     1        0
-  total                   1        0
+  cdc                     2        0
+  total                   2        0
   no violation of: rdc, sdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 2 domains, 8 flip-flop bits
-  clk                          6 flip-flop bits (5 on the clock itself, 1 on a gated clock)
-  clk_b                        2 flip-flop bits (2 on the clock itself)
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
 
 Resets: 1 asynchronous, 0 synchronous
   rst_n                        4 flip-flop bits (asynchronous, active low)
-  (no reset)                   4 flip-flop bits
+  (no reset)                   7 flip-flop bits
 
 Constraints: sdc.sdc
   5 clocks, 1 case-analysis bit (3 nets constant)
-  sdc.sdc:6: clock old: `clk_old` is not in the design (no signal `clk_old` in the top module)
 
-Violations: 3
+Violations: 5
 
-  sdc: a clock of the design and a clock of the -sdc constraint file that do not match
-    1. sdc.clk_b  [unconstrained]  sdc.sv:16.24-16.29
-        clock clk_b of the design (2 flip-flop bits and memory ports) has no create_clock in sdc.sdc
-    2. sdc.d [0]  [not_a_clock]  sdc.sv:21.24-21.25
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. sdc.u  [single_flop]  sdc.sv:28.24-28.25
+        register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
+        leaves the module
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc.clk_b  [unconstrained]  sdc.sv:18.24-18.29
+        clock clk_b of the design (4 flip-flop bits and memory ports) is not a clock of sdc.sdc
+    2. sdc.clk_old  [no_object]
+        clock old (sdc.sdc:6) is on `clk_old`, which is not in the design: no signal `clk_old` in
+        the top module
+    3. sdc.d [0]  [not_a_clock]  sdc.sv:23.24-23.25
         clock data_clk of the constraints (sdc.sdc:5) is on this signal, which clocks no flip-flop
         of the design
-    3. sdc.scan_clk  [not_a_clock]  sdc.sv:17.24-17.32
+    4. sdc.scan_clk  [not_a_clock]  sdc.sv:19.24-19.32
         clock scan_clk of the constraints (sdc.sdc:3) is on this signal, which clocks no flip-flop
         of the design
 
 Summary
   rule           violations   waived
-  sdc                     3        0
-  total                   3        0
+  cdc                     1        0
+  sdc                     4        0
+  total                   5        0
+  no violation of: rdc
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        4 flip-flop bits (asynchronous, active low)
+  (no reset)                   7 flip-flop bits
+
+Constraints: sdc_sync.sdc
+  2 clocks, 1 case-analysis bit (3 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc.u  [undeclared_crossing]  sdc.sv:28.24-28.25
+        1 signal of clock clk_b is captured in clock clk (1 with no synchronizer), and the
+        constraints do not declare the two clocks asynchronous (set_clock_groups): these paths are
+        timed as synchronous; this is the first of them
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
   no violation of: cdc, rdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 2 domains, 8 flip-flop bits
-  clk                          6 flip-flop bits (5 on the clock itself, 1 on a gated clock)
-  clk_b                        2 flip-flop bits (2 on the clock itself)
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
 
 Resets: 1 asynchronous, 0 synchronous
-  {test_en, scan_rst_n, rst_n} 4 flip-flop bits (asynchronous, active low)
-  (no reset)                   4 flip-flop bits
+  rst_n                        4 flip-flop bits (asynchronous, active low)
+  (no reset)                   7 flip-flop bits
 
-Violations: 1
+Constraints: sdc_async.sdc
+  4 clocks, 1 case-analysis bit (3 nets constant)
+
+Violations: 6
 
   cdc: a signal that crosses to another clock domain without a synchronizer
-    1. sdc.s  [logic]  sdc.sv:24.24-24.25
-        register in clock clk captures b_q, from clock clk_b, with no synchronizer: it goes through
-        combinational logic first
+    1. sdc.u  [single_flop]  sdc.sv:28.24-28.25
+        register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
+        leaves the module
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc.clk  [same_clock]  sdc.sv:17.24-17.27
+        clocks clk and clk_alias are declared asynchronous by the constraints, but both are this
+        clock in the design
+    2. sdc.clk_b  [same_clock]  sdc.sv:18.24-18.29
+        clocks clk_b and div_clk are declared asynchronous by the constraints, but both are this
+        clock in the design
+    3. sdc.div  [not_generated]  sdc.sv:55.11-55.14
+        generated clock div_clk of the constraints (sdc_async.sdc:8) is declared with source `clk`,
+        but in the design this signal comes from clk_b
+    4. sdc.ghost  [unknown_clock]
+        set_clock_groups (sdc_async.sdc:10) names clock `ghost`, which the constraints do not define
+    5. sdc.scan_en  [case_analysis]
+        sdc_async.sdc:12: set_case_analysis 0 scan_en: not applied, no signal `scan_en` in the top
+        module
 
 Summary
   rule           violations   waived
   cdc                     1        0
-  total                   1        0
+  sdc                     5        0
+  total                   6        0
+  no violation of: rdc
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
+
+Resets: 1 asynchronous, 0 synchronous
+  {test_en, scan_rst_n, rst_n} 4 flip-flop bits (asynchronous, active low)
+  (no reset)                   7 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. sdc.s  [logic]  sdc.sv:26.24-26.25
+        register in clock clk captures b_q, from clock clk_b, with no synchronizer: it goes through
+        combinational logic first
+    2. sdc.u  [single_flop]  sdc.sv:28.24-28.25
+        register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
+        leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
   no violation of: rdc, sdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 2 domains, 8 flip-flop bits
-  clk                          6 flip-flop bits (5 on the clock itself, 1 on a gated clock)
-  clk_b                        2 flip-flop bits (2 on the clock itself)
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
 
 Resets: 1 asynchronous, 0 synchronous
   rst_n                        4 flip-flop bits (asynchronous, active low)
-  (no reset)                   4 flip-flop bits
+  (no reset)                   7 flip-flop bits
 
 Constraints: sdc.sdc
   5 clocks, 1 case-analysis bit (3 nets constant)
-  sdc.sdc:6: clock old: `clk_old` is not in the design (no signal `clk_old` in the top module)
 
-Violations: 3
+Violations: 5
 
-  sdc: a clock of the design and a clock of the -sdc constraint file that do not match
-    1. sdc.clk_b  [unconstrained]  sdc.sv:16.24-16.29
-        clock clk_b of the design (2 flip-flop bits and memory ports) has no create_clock in sdc.sdc
-    2. sdc.d [0]  [not_a_clock]  sdc.sv:21.24-21.25
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. sdc.u  [single_flop]  sdc.sv:28.24-28.25
+        register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
+        leaves the module
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc.clk_b  [unconstrained]  sdc.sv:18.24-18.29
+        clock clk_b of the design (4 flip-flop bits and memory ports) is not a clock of sdc.sdc
+    2. sdc.clk_old  [no_object]
+        clock old (sdc.sdc:6) is on `clk_old`, which is not in the design: no signal `clk_old` in
+        the top module
+    3. sdc.d [0]  [not_a_clock]  sdc.sv:23.24-23.25
         clock data_clk of the constraints (sdc.sdc:5) is on this signal, which clocks no flip-flop
         of the design
-    3. sdc.scan_clk  [not_a_clock]  sdc.sv:17.24-17.32
+    4. sdc.scan_clk  [not_a_clock]  sdc.sv:19.24-19.32
         clock scan_clk of the constraints (sdc.sdc:3) is on this signal, which clocks no flip-flop
         of the design
 
 Summary
   rule           violations   waived
-  sdc                     3        0
-  total                   3        0
+  cdc                     1        0
+  sdc                     4        0
+  total                   5        0
+  no violation of: rdc
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        4 flip-flop bits (asynchronous, active low)
+  (no reset)                   7 flip-flop bits
+
+Constraints: sdc_sync.sdc
+  2 clocks, 1 case-analysis bit (3 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc.u  [undeclared_crossing]  sdc.sv:28.24-28.25
+        1 signal of clock clk_b is captured in clock clk (1 with no synchronizer), and the
+        constraints do not declare the two clocks asynchronous (set_clock_groups): these paths are
+        timed as synchronous; this is the first of them
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
   no violation of: cdc, rdc
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        4 flip-flop bits (asynchronous, active low)
+  (no reset)                   7 flip-flop bits
+
+Constraints: sdc_async.sdc
+  4 clocks, 1 case-analysis bit (3 nets constant)
+
+Violations: 6
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. sdc.u  [single_flop]  sdc.sv:28.24-28.25
+        register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
+        leaves the module
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc.clk  [same_clock]  sdc.sv:17.24-17.27
+        clocks clk and clk_alias are declared asynchronous by the constraints, but both are this
+        clock in the design
+    2. sdc.clk_b  [same_clock]  sdc.sv:18.24-18.29
+        clocks clk_b and div_clk are declared asynchronous by the constraints, but both are this
+        clock in the design
+    3. sdc.div  [not_generated]  sdc.sv:55.11-55.14
+        generated clock div_clk of the constraints (sdc_async.sdc:8) is declared with source `clk`,
+        but in the design this signal comes from clk_b
+    4. sdc.ghost  [unknown_clock]
+        set_clock_groups (sdc_async.sdc:10) names clock `ghost`, which the constraints do not define
+    5. sdc.scan_en  [case_analysis]
+        sdc_async.sdc:12: set_case_analysis 0 scan_en: not applied, no signal `scan_en` in the top
+        module
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  sdc                     5        0
+  total                   6        0
+  no violation of: rdc
 ==== end of checkrtl report ====

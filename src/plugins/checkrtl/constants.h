@@ -54,12 +54,15 @@ public:
 	}
 	size_t seeds() const { return seeds_; }          // case-analysis bits applied
 	size_t constant_nets() const { return nets_; }   // nets that became constant, seeds included
-	const std::vector<std::string> &notes() const { return notes_; }
+	struct Note {
+		std::string object, text;
+	};
+	const std::vector<Note> &notes() const { return notes_; }
 
 private:
 	std::unordered_map<const ModuleGraph *, std::vector<uint8_t>> values_;
 	size_t seeds_ = 0, nets_ = 0;
-	std::vector<std::string> notes_;
+	std::vector<Note> notes_;
 };
 
 // A top-level port, or a hierarchical pin / net (`u_a/u_b/x`, `u_a.u_b.x`,

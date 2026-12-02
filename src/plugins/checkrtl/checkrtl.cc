@@ -258,7 +258,7 @@ struct CheckRtlPass : public Pass {
 				log_warning("checkrtl -sdc: %s\n", problem);
 			constants = std::make_unique<DesignConstants>(graph, sdc);
 			for (auto &note : constants->notes())
-				log_warning("checkrtl -sdc: %s\n", note);
+				log_warning("checkrtl -sdc: %s\n", note.text);
 			if (constants->seeds() > 0)
 				graph.set_constants(constants.get());
 			log("  %s: %d case-analysis bit%s applied, %d net%s constant; %d clock%s; %d other command%s not used.\n", sdc.file,
@@ -324,11 +324,23 @@ struct CheckRtlPass : public Pass {
 						  int(constants->constant_nets()), constants->constant_nets() == 1 ? "" : "s");
 			for (auto &problem : sdc.problems)
 				cdc.sdc_notes.push_back(problem);
-			for (auto &note : constants->notes())
-				cdc.sdc_notes.push_back(note);
+			// The constraints are the reference: a constant that cannot be
+			// applied to the design is an error of rule `sdc`.
+			if (enabled.count("sdc"))
+				for (auto &note : constants->notes())
+					cdc.sdc_errors.push_back({"case_analysis", note.object, note.text});
 		}
 		cdc.power = power;
 		cdc.run_rules(enabled, options.report_all);
+		// Errors of the constraints that are on no signal of the design.
+		for (auto &module_graph : graph.modules())
+			if (graph.instances_of(module_graph->module()).empty()) {
+				for (auto &error : cdc.sdc_errors) {
+					Finding f{"sdc", error.kind, module_graph->module(), nullptr, 0, 0, error.text, {}, error.object, 1, 1};
+					reporter.report(std::move(f));
+				}
+				break;
+			}
 		context.cdc = &cdc;
 		for (auto &module_graph : graph.modules())
 			log("Checking module %s (%d wire bits, %d graph nodes)...\n", module_graph->module()->name.unescape(),

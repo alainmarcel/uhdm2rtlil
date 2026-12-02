@@ -38,7 +38,7 @@ the graph built from it.
 | `dead` | An instance or a case item that can have no effect. |
 | `connspec` | A connection required or forbidden by the `-connections` file. |
 | `power` | An output of a switchable power domain used with no isolation cell. |
-| `sdc` | A clock of the design and a clock of the `-sdc` constraint file that do not match. Only with `-sdc`. |
+| `sdc` | The design does not match its constraint file (`-sdc`), which is the reference: clocks, generated clocks, clock groups, case analysis. Only with `-sdc`. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -730,30 +730,62 @@ Limits: a value is kept per module, so a `set_case_analysis` on a pin of a
 module with several instances is not applied (a warning says so); logic in
 always blocks is not evaluated, only the branch a constant selects is kept.
 
-### The clocks: rule `sdc`
+### The constraints are the reference: rule `sdc`
 
-Phase 3 traces every clock of the design to its root. Rule `sdc`
-(`checks/sdc_check.cc`) compares those roots with `create_clock` and
-`create_generated_clock`:
+The constraint file is the source of truth. It says what the clocks of the
+design are, which of them are asynchronous to each other and which signals
+are constant; the design is checked against it, and what does not match is an
+error of rule `sdc` (`checks/sdc_check.cc`):
 
-| Kind | Meaning |
+| Kind | The design does not match because |
 | --- | --- |
-| `unconstrained` | A clock root of the design that no clock of the file is on: its flip-flops are not timed. A root held constant by `set_case_analysis` is not a clock in this mode. |
+| `no_object` | A clock, or the `-source` of a generated clock, is on an object that is not in the design. |
+| `case_analysis` | A `set_case_analysis` cannot be applied: no such signal, or a pin of a module with several instances. |
+| `unconstrained` | A clock root of the design is no clock of the file: its flip-flops are not timed. A root held constant by `set_case_analysis` is not a clock in this mode. |
 | `not_a_clock` | A clock of the file is on a signal that clocks no flip-flop. |
+| `not_generated` | A `create_generated_clock` whose target does not come from its `-source` in the design. |
+| `undeclared_crossing` | Signals go from one clock of the file to another and no `set_clock_groups` declares the two asynchronous (or exclusive): the constraints time those paths as synchronous. One error per pair of clocks, with the number of crossings and how many have no synchronizer. |
+| `same_clock` | Two clocks the file declares asynchronous are one clock in the design. |
+| `unknown_clock` | `set_clock_groups` names a clock the file does not define. |
 
-A clock whose object is not in the design has no signal to be reported on:
-it is a line of the `Constraints` section of the report, and a warning.
+Because the file is the reference, it also changes what the other rules see:
+
+- the clock domains of the report carry the names of the constraints:
+  `cpu_clk (pll_cpu_clk)`;
+- `cdc` reports a crossing only between clocks the file declares
+  asynchronous. Between two clocks it does not, there is nothing to
+  synchronize as far as the constraints go; the pair is one
+  `undeclared_crossing` instead of a `cdc` finding per register. A domain
+  that is no clock of the file (`unconstrained`) keeps its `cdc` findings.
+
+`set_clock_groups` follows SDC: clocks in different `-group`s of one command
+are asynchronous to each other; with a single `-group`, its clocks are
+asynchronous to every other clock.
+
+An error on an object that does not exist is on no signal of the design; it
+is listed under the top module with the name of the object.
 
 ```
-Constraints: mission.sdc
-  2 clocks, 1 case-analysis bit (7310 nets constant)
-  mission.sdc:5: clock stale: `clk_old_i` is not in the design (no signal `clk_old_i` in the top module)
+Constraints: sdc_async.sdc
+  4 clocks, 1 case-analysis bit (3 nets constant)
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc.clk  [same_clock]  sdc.sv:17.24-17.27
+        clocks clk and clk_alias are declared asynchronous by the constraints, but both are this
+        clock in the design
+    3. sdc.div  [not_generated]  sdc.sv:55.11-55.14
+        generated clock div_clk of the constraints (sdc_async.sdc:8) is declared with source `clk`,
+        but in the design this signal comes from clk_b
+    4. sdc.ghost  [unknown_clock]
+        set_clock_groups (sdc_async.sdc:10) names clock `ghost`, which the constraints do not define
 ```
 
-Objects are compared by name: `[get_ports clk]` is the top-level port,
+Objects are found by name: `[get_ports clk]` is the top-level port,
 `[get_pins u_pll/clk_o]` the signal `clk_o` of instance `u_pll`. Technology
-pin names of a netlist (`u_reg/Q`) are not known to RTL. `set_clock_groups`
-is read and not used yet.
+pin names of a netlist (`u_reg/Q`) are not known to RTL. A domain with
+several roots (a clock mux) is not matched to one clock of the file.
+`set_false_path` and `set_max_delay -datapath_only` between clocks are not
+read yet: only `set_clock_groups` declares clocks asynchronous.
 
 ## Runtime and memory
 

@@ -295,6 +295,15 @@ public:
 	// the report.
 	std::vector<std::string> sdc_notes;
 	std::string sdc_summary; // one line: what was read and applied
+	// Errors of the constraints that are on no signal of the design (an
+	// object that does not exist): reported under rule `sdc` on the top
+	// module.
+	struct SdcError {
+		std::string kind, object, text;
+	};
+	std::vector<SdcError> sdc_errors;
+	// Per clock domain: the name the constraints give it, or empty.
+	std::vector<std::string> sdc_domain_names;
 	// The `connspec` rule checks these.
 	std::vector<ConnSpec> conn_specs;
 	// The `depth` rule reports combinational paths longer than this.

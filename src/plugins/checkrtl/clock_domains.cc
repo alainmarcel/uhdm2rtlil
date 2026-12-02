@@ -473,6 +473,9 @@ std::string DesignCdc::domain_name(DomainId id, bool reset) const
 	if (id == kNoDomain)
 		return reset ? "no asynchronous reset" : "?";
 	const std::vector<uint32_t> &roots = domains_[reset][id].roots;
+	// The constraints name the clocks: `cpu_clk (pll_cpu_clk)`.
+	if (!reset && id < sdc_domain_names.size() && !sdc_domain_names[id].empty())
+		return sdc_domain_names[id] == root_names_[roots[0]] ? sdc_domain_names[id] : sdc_domain_names[id] + " (" + root_names_[roots[0]] + ")";
 	if (roots.size() == 1)
 		return root_names_[roots[0]];
 	std::string text = "{";

@@ -276,12 +276,12 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 		const ModuleGraph *g = find_design_object(design, c.object.name, bits, path, why);
 		std::string where = stringf("%s:%d: set_case_analysis %d %s", sdc.file, c.line, int(c.value), c.object.name);
 		if (g == nullptr) {
-			notes_.push_back(where + ": not applied, " + why);
+			notes_.push_back({c.object.name, where + ": not applied, " + why});
 			continue;
 		}
 		if (design.instances_of(g->module()).size() > 1) {
-			notes_.push_back(where + stringf(": not applied, its module has %d instances and a constant is kept per module",
-							 int(design.instances_of(g->module()).size())));
+			notes_.push_back({c.object.name, where + stringf(": not applied, its module has %d instances and a constant is kept per module",
+									 int(design.instances_of(g->module()).size()))});
 			continue;
 		}
 		for (BitId bit : bits)

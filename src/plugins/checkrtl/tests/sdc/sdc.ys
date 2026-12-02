@@ -1,16 +1,33 @@
+# The constraint file is the reference; rule `sdc` reports what in the design
+# does not match it.
+#
 # Without constraints: the reset of q has two sources, r is clocked by
-# {scan_clk, clk}, and s crosses from clk_b (1 cdc).
-# With sdc.sdc (test_en = 0): one reset, one clock for r, no crossing; rule
-# `sdc` reports clk_b (unconstrained) and d[0] (not a clock).  scan_clk clocks
-# nothing in that mode: not a clock either.
+# {scan_clk, clk}, and s and u cross from clk_b (2 cdc).
+#
+# sdc.sdc (test_en = 0, clk_b forgotten): one reset, one clock for r, s no
+# longer crosses.  `sdc`: clk_b is not constrained, d[0] and scan_clk clock
+# nothing, clk_old is not in the design (4).  u still crosses (1 cdc).
+#
+# sdc_sync.sdc (clk and clk_b declared, not as asynchronous): the constraints
+# time the path into u as synchronous, so it is no cdc; `sdc` reports the
+# pair of clocks once (1).
+#
+# sdc_async.sdc (declared asynchronous): u is a cdc again; `sdc` reports the
+# mismatches the file lists: same_clock (clk and clk_alias), not_generated
+# (div_clk), same_clock again (div_clk is clk_b in the design, and the file
+# puts them in different groups), unknown_clock, case_analysis (5).
 # through the UHDM frontend (run_tests.sh replaces @UHDM@)
 read_uhdm @UHDM@
 hierarchy -check -top sdc
-checkrtl -rule cdc -rule rdc -rule sdc -expect cdc 1 -expect sdc 0
-checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc.sdc -expect cdc 0 -expect sdc 3
+checkrtl -rule cdc -rule rdc -rule sdc -expect cdc 2 -expect sdc 0
+checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc.sdc -expect cdc 1 -expect sdc 4
+checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc_sync.sdc -expect cdc 0 -expect sdc 1
+checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc_async.sdc -expect cdc 1 -expect sdc 5
 design -reset
 # and through read_verilog
 read_verilog -sv sdc.sv
 hierarchy -check -top sdc
-checkrtl -rule cdc -rule rdc -rule sdc -expect cdc 1 -expect sdc 0
-checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc.sdc -expect cdc 0 -expect sdc 3
+checkrtl -rule cdc -rule rdc -rule sdc -expect cdc 2 -expect sdc 0
+checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc.sdc -expect cdc 1 -expect sdc 4
+checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc_sync.sdc -expect cdc 0 -expect sdc 1
+checkrtl -rule cdc -rule rdc -rule sdc -sdc sdc_async.sdc -expect cdc 1 -expect sdc 5

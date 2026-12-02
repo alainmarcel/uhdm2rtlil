@@ -54,7 +54,7 @@ struct Finding {
 	std::string rule;   // rule id: "undriven", "unused" ...
 	std::string kind;   // finer class inside the rule, e.g. "unconnected"
 	RTLIL::Module *module;
-	RTLIL::Wire *wire;
+	RTLIL::Wire *wire; // nullptr for a finding on no signal: `array` then names its object
 	int lo, hi;
 	std::string text;                // the sentence printed to the log
 	std::vector<std::string> pins;   // the drivers / users named in it
