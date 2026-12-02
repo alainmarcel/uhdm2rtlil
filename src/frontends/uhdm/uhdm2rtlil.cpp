@@ -357,6 +357,16 @@ YOSYS_NAMESPACE_BEGIN
 // x-defaulted params the same, colliding cell type).  Preserve x/z states
 // instead, LSB-aligned and zero-padded, so the name is well-formed and the
 // instance/definition encodings stay consistent.
+std::string UhdmImporter::param_signature_value(const RTLIL::Const& c) {
+    if (c.size() <= 32) return std::to_string(c.as_int());
+    return std::to_string(c.size()) + "'" + c.as_string();
+}
+
+std::string UhdmImporter::paramod_name_value(const RTLIL::Const& c) {
+    if (c.size() <= 32) return "s32'" + encode_param_bits32("", std::to_string(c.as_int()));
+    return std::to_string(c.size()) + "'" + c.as_string();
+}
+
 std::string UhdmImporter::encode_param_bits32(const std::string& value_type,
                                               const std::string& val_str) {
     int base = 10;
@@ -2423,7 +2433,7 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                         this->module = saved_module;
                         if (vs2.is_fully_const() && vs2.is_fully_def() &&
                             vs2.size() > 0) {
-                            param_signature += std::to_string(vs2.as_int());
+                            param_signature += param_signature_value(vs2.as_const());
                             uhdm_trace("UHDM: Added evaluated parameter %s=%d to signature\n",
                                 param_name.c_str(), vs2.as_int());
                         }
@@ -2468,7 +2478,7 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                         discard_eval_module(this->module);
                         this->module = saved_module;
                         if (vs3.is_fully_const() && vs3.size() > 0) {
-                            param_signature += std::to_string(vs3.as_const().as_int());
+                            param_signature += param_signature_value(vs3.as_const());
                             uhdm_trace("UHDM: Added operation parameter %s=%d to signature\n",
                                 param_name.c_str(), vs3.as_const().as_int());
                         }
@@ -2571,7 +2581,22 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                             (next_dollar != std::string::npos) ? next_dollar - eq_pos - 1 : std::string::npos);
                         
                         // Check if it's a string parameter
-                        if (param_value.find("STRING:") == 0) {
+                        auto is_wide_bits = [](const std::string& v) {
+                            size_t q = v.find('\'');
+                            if (q == std::string::npos || q == 0 || q + 1 >= v.size())
+                                return false;
+                            for (size_t k = 0; k < q; k++)
+                                if (!isdigit((unsigned char)v[k])) return false;
+                            for (size_t k = q + 1; k < v.size(); k++)
+                                if (!strchr("01xz", v[k])) return false;
+                            return true;
+                        };
+                        if (is_wide_bits(param_value)) {
+                            // A wide folded value is already `<width>'<bits>`
+                            // (param_signature_value) -- the module name carries
+                            // it verbatim (paramod_name_value).
+                            yosys_modname += "\\" + param_name + "=" + param_value;
+                        } else if (param_value.find("STRING:") == 0) {
                             // Handle string parameter
                             std::string str_value = param_value.substr(7); // Skip "STRING:"
                             yosys_modname += "\\" + param_name + "=\"" + param_value_for_name(str_value) + "\"";
@@ -4444,9 +4469,8 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                         this->module = saved_m;
                         if (vs2.is_fully_const() && vs2.is_fully_def() &&
                             vs2.size() > 0) {
-                            param_string += "\\" + param_name + "=s32'"
-                                + encode_param_bits32(
-                                    "", std::to_string(vs2.as_int()));
+                            param_string += "\\" + param_name + "="
+                                + paramod_name_value(vs2.as_const());
                         }
                     } else if (param_assign->Rhs()->UhdmType() == uhdmoperation ||
                                param_assign->Rhs()->UhdmType() == uhdmvar_select ||
@@ -4494,9 +4518,8 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                         discard_eval_module(this->module);
                         this->module = saved_m;
                         if (vs5.is_fully_const() && vs5.size() > 0) {
-                            param_string += "\\" + param_name + "=s32'"
-                                + encode_param_bits32(
-                                    "", std::to_string(vs5.as_const().as_int()));
+                            param_string += "\\" + param_name + "="
+                                + paramod_name_value(vs5.as_const());
                         }
                     }
                 }

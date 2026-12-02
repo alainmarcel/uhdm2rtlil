@@ -2030,6 +2030,17 @@ struct UhdmImporter {
     std::string encode_param_bits32(const std::string& value_type,
                                     const std::string& val_str);
 
+    // A FOLDED parameter value in the two forms the $paramod naming uses: the
+    // hierarchy-signature token and the `=...` suffix of the RTLIL module name.
+    // A value of <= 32 bits keeps the historical encodings (decimal / `s32'`).
+    // A WIDER one -- an unpacked `int` array parameter `'{3, 3, 0}`, 96 bits --
+    // carries ALL its bits (`96'...`): as_int() kept only element [0], so
+    // bsg_wormhole_router's `cord_markers_pos_p` '{3,3,0} and '{1,1,0} both
+    // named `=s32'0` and two routers shared ONE paramod (black-parrot
+    // bp_multicore: a 3-bit my_cord_i read as 1 bit).
+    static std::string param_signature_value(const RTLIL::Const& c);
+    std::string paramod_name_value(const RTLIL::Const& c);
+
     // Width extraction helpers
     int get_width_from_typespec(const UHDM::any* typespec, const UHDM::scope* inst = nullptr);
     const UHDM::module_inst* declaring_instance_of_typeparam_default(

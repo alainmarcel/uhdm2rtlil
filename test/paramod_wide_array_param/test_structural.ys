@@ -1,0 +1,9 @@
+# Distinct array parameters must give distinct modules with their own port
+# widths; then the 3-bit router passes all three bits.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+select -assert-count 2 */w:my_cord_i
+proc
+flatten
+opt
+sat -verify -set a 8'h05 -set b 8'h01 -prove oa 8'h05 -prove ob 8'h01
