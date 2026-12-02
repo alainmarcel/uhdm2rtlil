@@ -27,6 +27,7 @@ the graph built from it.
 | `clkdata` | A clock sampled as data, or a clock computed from register outputs. |
 | `clkgate` | A clock gated by an enable that no latch holds. |
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
+| `reconv` | Signals synchronized separately from one clock domain and then combined. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -466,6 +467,24 @@ enable and is reported. One finding per gated clock net.
 combinational loop. The loop analysis of phase 2 marks the nodes that sit on
 a loop, and the tracing of phase 3 notes when the walk from a clock or reset
 pin crosses one. One finding per clock or reset net, kind `clock` or `reset`.
+
+## Reconvergence
+
+A synchronizer makes a signal safe to sample, not on time: it settles after
+two or three cycles, and which one depends on how the edges fall. Two signals
+that left one clock domain together, went through two separate synchronizers,
+and are combined again on the other side can arrive in different cycles.
+
+The clock analysis remembers what comes out of every legal synchronizer (the
+last flop of a back-to-back chain, or an output of a synchronizer module) and
+carries that identity through combinational logic and module ports. `reconv`
+reports a register that captures a function of two or more synchronized
+signals from the same source domain (`checks/reconv.cc`).
+
+Signals from different source domains are not a reconvergence. For a
+synchronizer module, the source domain is the one other clock domain that
+reaches its inputs. The tracking stops at registers, so a recombination after
+a further register stage is not seen.
 
 ## Waivers
 

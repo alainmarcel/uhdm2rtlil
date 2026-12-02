@@ -267,7 +267,8 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checks/design_rules.cc
     ${CHECKRTL_DIR}/checks/rstsync.cc
     ${CHECKRTL_DIR}/checks/latch.cc
-    ${CHECKRTL_DIR}/checks/clock_rules.cc)
+    ${CHECKRTL_DIR}/checks/clock_rules.cc
+    ${CHECKRTL_DIR}/checks/reconv.cc)
 set(CHECKRTL_HEADERS
     ${CHECKRTL_DIR}/check.h
     ${CHECKRTL_DIR}/conn_graph.h

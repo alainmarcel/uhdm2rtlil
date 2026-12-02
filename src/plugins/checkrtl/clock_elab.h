@@ -42,12 +42,24 @@ void clkdata_finish(DesignCdc::Elab &e);
 void clkgate_instance(DesignCdc::Elab &e, uint32_t ci);
 void looppath_instance(DesignCdc::Elab &e, uint32_t ci);
 
+// checks/reconv.cc
+void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
+
 struct DesignCdc::Elab {
 	DesignCdc &dc;
 	static constexpr CombNode none = CombNode(-1);
 	using Trace = ModuleSeq::Trace;
 	// Index of the two analyses in every [2] below.
-	enum { CLOCK = 0, RESET = 1 };
+	// TAG is not a domain analysis: it carries, through combinational logic
+	// and module ports, the identity of each synchronized signal.
+	enum { CLOCK = 0, RESET = 1, TAG = 2 };
+
+	// A signal that came out of a synchronizer.
+	struct SyncTag {
+		DomainId from, to;  // clock domains; `from` is kNoDomain when unknown
+		std::string source; // the launching register, by design name
+	};
+	std::vector<SyncTag> tags;
 
 	// A net traced to the design's roots.
 	struct GTrace {
@@ -68,10 +80,12 @@ struct DesignCdc::Elab {
 		std::vector<DomainId> reg_domain[2];
 		// What arrives on / leaves by each port bit: (set of domains, and
 		// whether the value is an untouched copy of a launching register).
-		std::unordered_map<BitId, std::pair<uint32_t, bool>> in_seed[2], out_seed[2];
+		std::unordered_map<BitId, std::pair<uint32_t, bool>> in_seed[3], out_seed[3];
 		// The name, in the design, of a launching register behind each of
 		// those port bits: a report inside this instance can then name it.
-		std::unordered_map<BitId, std::string> in_label[2], out_label[2];
+		std::unordered_map<BitId, std::string> in_label[3], out_label[3];
+		// Where synchronized signals start in this instance: (net, tag).
+		std::vector<std::pair<CombNode, uint32_t>> tag_seeds;
 	};
 	std::vector<Ctx> ctx;
 
@@ -404,8 +418,12 @@ struct DesignCdc::Elab {
 				seed(node, set_id({domain}), true);
 		};
 
-		for (size_t r = 0; r < seq->regs().size(); r++)
-			seed_domain(CombNode(g.net(seq->regs()[r].q)), ctx[ci].reg_domain[which][r]);
+		if (which == TAG)
+			for (auto &tag : ctx[ci].tag_seeds)
+				seed(tag.first, set_id({tag.second}), true);
+		else
+			for (size_t r = 0; r < seq->regs().size(); r++)
+				seed_domain(CombNode(g.net(seq->regs()[r].q)), ctx[ci].reg_domain[which][r]);
 
 		// What a memory read port returns was stored by the write clock(s);
 		// a clocked port registers it in the read clock.  Memories have no
@@ -514,7 +532,8 @@ struct DesignCdc::Elab {
 				if (l.set[net] == 0)
 					continue;
 				ctx[ci].out_seed[which][bit] = {l.set[net], is_pure(seq, l, net)};
-				ctx[ci].out_label[which][bit] = design_name(ci, find_source(seq, l, which, net, kNoDomain));
+				if (which != TAG)
+					ctx[ci].out_label[which][bit] = design_name(ci, find_source(seq, l, which, net, kNoDomain));
 			}
 		}
 	}
@@ -652,6 +671,42 @@ struct DesignCdc::Elab {
 		return found;
 	}
 
+	// The output of the last flop of the synchronizer that starts at register
+	// `first`: follow the flops that capture one another directly.
+	CombNode sync_chain_end(uint32_t ci, uint32_t first) const
+	{
+		const ModuleSeq *seq = dc.instances_[ci].seq;
+		const ModuleGraph &g = seq->graph();
+		const CombGraph &cg = seq->comb();
+		uint32_t cur = first;
+		for (int stage = 0; stage < 8; stage++) {
+			std::string why;
+			if (!has_second_stage(ci, CLOCK, cur, why))
+				break;
+			// The next stage: a register reached from this output through
+			// plain copies.
+			CombNode q = CombNode(g.net(seq->regs()[cur].q));
+			std::set<CombNode> seen = {q};
+			std::vector<CombNode> stack = {q};
+			int next = -1;
+			while (!stack.empty() && next < 0) {
+				CombNode n = stack.back();
+				stack.pop_back();
+				if (const std::vector<uint32_t> *captures = seq->regs_capturing(n))
+					for (uint32_t other : *captures)
+						if (other != cur && seq->regs()[other].d == n)
+							next = int(other);
+				for (auto &arc : cg.out(n))
+					if (arc.copy && seen.insert(arc.to).second)
+						stack.push_back(arc.to);
+			}
+			if (next < 0)
+				break;
+			cur = uint32_t(next);
+		}
+		return CombNode(g.net(seq->regs()[cur].q));
+	}
+
 	// A launching register or memory that reaches `start`, for the report,
 	// and whether the name is already a design-level one (it came from
 	// another instance).  Every domain is foreign to kNoDomain.
@@ -703,6 +758,8 @@ struct DesignCdc::Elab {
 	void add_finding(const std::string &rule, const std::string &kind, uint32_t ci, BitId dest, const std::string &text,
 			 std::vector<std::string> pins = {})
 	{
+		if (!wants(rule.c_str()))
+			return; // the analysis ran for another rule
 		const ModuleGraph *graph = &dc.instances_[ci].seq->graph();
 		dc.by_module_[graph].push_back(uint32_t(dc.findings_.size()));
 		dc.findings_.push_back(DesignFinding{rule, kind, ci, dest, text, std::move(pins)});
@@ -764,9 +821,16 @@ struct DesignCdc::Elab {
 					     find_source(seq, l, which, reg.d, to).first, why);
 				continue;
 			}
-			if (!has_second_stage(ci, which, r, why))
+			if (!has_second_stage(ci, which, r, why)) {
 				add_crossing(SingleFlop, reset, ci, reg.q, foreign_domains(l, which, reg.d, to), to,
 					     find_source(seq, l, which, source, to).first, why);
+			} else if (!reset) {
+				// A legal synchronizer: remember what comes out of it.
+				std::vector<DomainId> from = foreign_domains(l, which, reg.d, to);
+				tags.push_back(SyncTag{from.size() == 1 ? from[0] : kNoDomain, to,
+						       design_name(ci, find_source(seq, l, which, source, to))});
+				ctx[ci].tag_seeds.push_back({sync_chain_end(ci, r), uint32_t(tags.size() - 1)});
+			}
 		}
 		if (reset)
 			return;
@@ -814,7 +878,8 @@ struct DesignCdc::Elab {
 					if (net == none || l.set[net] == 0)
 						continue;
 					ctx[child].in_seed[which][base + k] = {l.set[net], is_pure(seq, l, net)};
-					ctx[child].in_label[which][base + k] = design_name(ci, find_source(seq, l, which, net, kNoDomain));
+					if (which != TAG)
+						ctx[child].in_label[which][base + k] = design_name(ci, find_source(seq, l, which, net, kNoDomain));
 				}
 			}
 		}
@@ -854,7 +919,8 @@ struct DesignCdc::Elab {
 		for (uint32_t ci = 0; ci < ctx.size(); ci++)
 			if (wants("looppath"))
 				looppath_instance(*this, ci);
-		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync");
+		bool want_tags = wants("reconv");
+		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || want_tags;
 		bool want_reset = wants("rdc");
 		if (!want_clock)
 			return;
@@ -876,7 +942,7 @@ struct DesignCdc::Elab {
 			}
 			if (trusted)
 				continue;
-			if (wants("cdc"))
+			if (wants("cdc") || want_tags)
 				find_crossings(ci, CLOCK, clocks, clocks);
 			if (wants("rdc"))
 				find_crossings(ci, RESET, resets, clocks);
@@ -885,6 +951,52 @@ struct DesignCdc::Elab {
 		}
 		if (wants("rstsync"))
 			rstsync_finish(*this);
+		if (want_tags)
+			trace_synchronized();
+	}
+
+	// Carry every synchronized signal through logic and ports, and look at
+	// where several of them meet.
+	void trace_synchronized()
+	{
+		// What comes out of a trusted synchronizer module is synchronized,
+		// whatever is inside.
+		for (uint32_t ci = 0; ci < ctx.size(); ci++) {
+			const Instance &inst = dc.instances_[ci];
+			if (!inst.trusted || (inst.parent >= 0 && dc.instances_[inst.parent].trusted))
+				continue;
+			const ModuleGraph &g = inst.seq->graph();
+			for (auto wire : g.wires()) {
+				if (!wire->port_output)
+					continue;
+				for (int k = 0; k < wire->width; k++) {
+					BitId bit = g.wire_base(wire) + k;
+					auto clock = ctx[ci].out_seed[CLOCK].find(bit);
+					if (clock == ctx[ci].out_seed[CLOCK].end() || sets[clock->second.first].size() != 1)
+						continue;
+					// Where it came from: the one other clock domain that
+					// reaches the inputs of the synchronizer, if there is one.
+					DomainId to = sets[clock->second.first][0];
+					std::set<DomainId> sources;
+					for (auto &in : ctx[ci].in_seed[CLOCK])
+						for (DomainId d : sets[in.second.first])
+							if (d != to)
+								sources.insert(d);
+					tags.push_back(SyncTag{sources.size() == 1 ? *sources.begin() : kNoDomain, to, qualified(ci, bit_name(g.sigbit(bit)))});
+					ctx[ci].out_seed[TAG][bit] = {set_id({DomainId(tags.size() - 1)}), true};
+				}
+			}
+		}
+		for (uint32_t ci = uint32_t(ctx.size()); ci-- > 0;)
+			if (!dc.instances_[ci].trusted)
+				summarize_outputs(ci, TAG);
+		for (uint32_t ci = 0; ci < ctx.size(); ci++) {
+			if (dc.instances_[ci].trusted)
+				continue;
+			Launch synced = propagate(ci, TAG, true);
+			seed_children(ci, TAG, synced);
+			reconv_instance(*this, ci, synced);
+		}
 	}
 
 	// Scratch space of the rules in their own files.

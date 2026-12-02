@@ -1,0 +1,15 @@
+# 2 findings: two flop-pair synchronizers ANDed, and the outputs of two
+# synchronizer instances XORed.  Fine: one synchronized signal mixed with
+# local ones, two signals from different source domains, and a bus kept as a
+# bus.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top reconv
+checkrtl -rule reconv -rule cdc -expect reconv 2 -expect cdc 0
+design -reset
+# and through read_verilog
+read_verilog -sv reconv.sv
+hierarchy -check -top reconv
+checkrtl -rule reconv -rule cdc -expect reconv 2 -expect cdc 0
+# the rule works on its own too
+checkrtl -rule reconv -expect reconv 2
