@@ -306,7 +306,12 @@ int64_t UhdmImporter::evaluate_expression(const any* expr,
                     break;
                 }
 
-                case vpiPostIncOp: { // Post-increment operator
+                // `i++` / `++i` / `i--` / `--i`: the post forms yield the old
+                // value, the pre forms the new one.  Only `i++` was handled, so
+                // `for (foo = 1; foo < 10; ++foo)` never advanced and the block
+                // was dropped at the iteration budget (Icarus ivtest program2).
+                case vpiPostIncOp: case vpiPreIncOp:
+                case vpiPostDecOp: case vpiPreDecOp: {
                     if (operands.size() >= 1) {
                         if (operands[0]->UhdmType() == uhdmref_obj) {
                             const ref_obj* ref = any_cast<const ref_obj*>(operands[0]);
@@ -321,8 +326,10 @@ int64_t UhdmImporter::evaluate_expression(const any* expr,
                                 }
                             }
                             int64_t old_val = variables[name];
-                            variables[name] = old_val + 1;
-                            return old_val;
+                            const bool inc = op_type == vpiPostIncOp || op_type == vpiPreIncOp;
+                            const int64_t new_val = inc ? old_val + 1 : old_val - 1;
+                            variables[name] = new_val;
+                            return (op_type == vpiPostIncOp || op_type == vpiPostDecOp) ? old_val : new_val;
                         }
                     }
                     break;

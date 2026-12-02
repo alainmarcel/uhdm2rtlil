@@ -5748,6 +5748,76 @@ static bool statement_has_compound_assignment(const any* stmt) {
     return false;
 }
 
+// Does any plain blocking assignment in `stmt` read its OWN target
+// (`bar = bar * foo`)?  In an initial block that is a sequential update, which
+// only the interpreter evaluates in order; the sync path emitted it as a
+// continuous `bar = bar * foo` -- a combinational self-loop that SAT solves
+// with 0 (Icarus ivtest program2: `bar` read 0 instead of 362880).  The
+// compound spelling `bar *= foo` already took the interpreter.
+static bool expr_reads_name(const any* e, const std::string& name) {
+    if (!e) return false;
+    switch (e->VpiType()) {
+        case vpiRefObj: case vpiRefVar: case vpiBitSelect: case vpiPartSelect:
+        case vpiIndexedPartSelect: case vpiVarSelect:
+            if (std::string(e->VpiName()) == name) return true;
+            break;
+        default: break;
+    }
+    if (e->VpiType() == vpiOperation) {
+        auto op = any_cast<const operation*>(e);
+        if (op->Operands())
+            for (auto o : *op->Operands())
+                if (expr_reads_name(o, name)) return true;
+    }
+    return false;
+}
+
+// Walk the blocking assignments of `stmt`: `self_read` is set when one reads
+// its own whole-variable target, `elem_write` when any write targets less than
+// a whole variable (an array element, a select) -- such a block keeps the
+// sync path, which models memory / element writes (blockrom's ROM fill).
+static void scan_self_read_assignments(const any* stmt, bool& self_read, bool& elem_write) {
+    if (!stmt) return;
+    switch (stmt->VpiType()) {
+        case vpiAssignment: {
+            auto a = any_cast<const assignment*>(stmt);
+            if (!a->Lhs()) return;
+            int lt = a->Lhs()->VpiType();
+            if (lt != vpiRefObj && lt != vpiRefVar) { elem_write = true; return; }
+            // A NONBLOCKING `c <= c + 2` reads the pre-block value: not a
+            // sequential update, and the sync path models it.
+            if (!a->VpiBlocking() || !a->Rhs()) return;
+            std::string n(a->Lhs()->VpiName());
+            if (!n.empty() && expr_reads_name(a->Rhs(), n)) self_read = true;
+            return;
+        }
+        case vpiBegin: case vpiNamedBegin: {
+            VectorOfany* stmts = stmt->VpiType() == vpiBegin
+                ? any_cast<const UHDM::begin*>(stmt)->Stmts()
+                : any_cast<const UHDM::named_begin*>(stmt)->Stmts();
+            if (stmts)
+                for (auto c : *stmts) scan_self_read_assignments(c, self_read, elem_write);
+            return;
+        }
+        case vpiFor:
+            scan_self_read_assignments(any_cast<const for_stmt*>(stmt)->VpiStmt(), self_read, elem_write);
+            return;
+        case vpiWhile:
+            scan_self_read_assignments(any_cast<const while_stmt*>(stmt)->VpiStmt(), self_read, elem_write);
+            return;
+        case vpiRepeat:
+            scan_self_read_assignments(any_cast<const repeat*>(stmt)->VpiStmt(), self_read, elem_write);
+            return;
+        default: return;
+    }
+}
+
+static bool statement_has_self_read_assignment(const any* stmt) {
+    bool self_read = false, elem_write = false;
+    scan_self_read_assignments(stmt, self_read, elem_write);
+    return self_read && !elem_write;
+}
+
 // Helper: check if a UHDM statement tree contains block-local variable declarations
 // that require the interpreter approach for proper scoping
 // Collect the names of the variables declared inside the begin blocks of a
@@ -6424,7 +6494,8 @@ void UhdmImporter::import_initial(const process_stmt* uhdm_process, RTLIL::Proce
         has_partial_write = statement_has_partial_write(stmt);
     }
     bool has_compound_assign = uhdm_process->Stmt() &&
-        statement_has_compound_assignment(uhdm_process->Stmt());
+        (statement_has_compound_assignment(uhdm_process->Stmt()) ||
+         statement_has_self_read_assignment(uhdm_process->Stmt()));
 
     // Control flow decided entirely by parameters (`initial if (OPT_INITIAL)
     // q = 0;`) is a compile-time value, not hardware: interpret it so the
