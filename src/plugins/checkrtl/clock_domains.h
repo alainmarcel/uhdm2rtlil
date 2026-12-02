@@ -89,7 +89,7 @@ class DesignSeq;
 // The context-free facts of one module.
 class ModuleSeq {
 public:
-	static const CombNode none = CombNode(-1);
+	static constexpr CombNode none = CombNode(-1);
 
 	struct Reg {
 		BitId q;
@@ -144,6 +144,12 @@ public:
 		std::vector<uint32_t> dividers; // registers the walk went through (Register / Child roots)
 		bool through_logic = false;     // gating: a cell or a condition on the way
 		bool through_loop = false;      // a node on a combinational loop on the way
+		// Roots reached without going through a register: a clock that has
+		// none is made entirely from register outputs.
+		std::vector<uint32_t> direct_roots;
+		// Logic between a register output and the pin: not a plain divided
+		// clock, but one computed from register outputs.
+		bool logic_then_register = false;
 	};
 	const Traced &trace(CombNode net, Trace mode) const;
 	const std::vector<uint32_t> &raw_roots(CombNode net) const { return trace(net, Trace::Clock).roots; }

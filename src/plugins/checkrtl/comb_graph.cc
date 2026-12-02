@@ -109,7 +109,7 @@ struct CombGraph::Builder {
 
 	Builder(CombGraph &cg) : cg(cg), g(cg.graph_) {}
 
-	static const CombNode none = CombNode(-1);
+	static constexpr CombNode none = CombNode(-1);
 
 	CombNode net_of(const RTLIL::SigBit &bit) const { return bit.wire ? CombNode(g.net(g.bit_id(bit))) : none; }
 

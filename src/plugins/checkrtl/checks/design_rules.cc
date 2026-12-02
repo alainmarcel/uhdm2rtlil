@@ -105,6 +105,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("cdc", "a signal that crosses to another clock domain without a synchronizer");
 	add("rdc", "a signal that crosses to another reset domain without a synchronizer");
 	add("rstsync", "an asynchronous reset that reaches flip-flops without a reset synchronizer of their clock");
+	add("clkdata", "a clock sampled as data, or a clock computed from register outputs");
 	return checks;
 }
 

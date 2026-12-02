@@ -207,12 +207,18 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	if (!trace_in_progress_[m].insert(start).second)
 		return empty; // depends on itself: no new root on this path
 	Traced result;
-	auto merge = [&](const Traced &other) {
+	// `direct`: the other trace is the same wire seen from further up (a
+	// port connection), as opposed to what clocks a register on the way.
+	auto merge = [&](const Traced &other, bool direct) {
 		add_all(result.roots, other.roots);
 		add_all(result.dividers, other.dividers);
 		result.through_logic = result.through_logic || other.through_logic;
 		result.through_loop = result.through_loop || other.through_loop;
+		result.logic_then_register = result.logic_then_register || other.logic_then_register;
+		if (direct)
+			add_all(result.direct_roots, other.direct_roots);
 	};
+	bool saw_logic = false; // on this walk, before reaching the current node
 	std::set<CombNode> seen = {start};
 	std::vector<CombNode> stack = {start};
 	while (!stack.empty()) {
@@ -228,13 +234,16 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 					if (mode == Trace::Clock) {
 						// A divided / generated clock: synchronous to its source.
 						add_all(result.dividers, {root_id(LocalRoot::Register, regs_[reg].q, 0, 0)});
-						merge(trace(regs_[reg].clock, mode));
+						if (saw_logic)
+							result.logic_then_register = true;
+						merge(trace(regs_[reg].clock, mode), false);
 					} else if (regs_[reg].async.empty()) {
 						// A reset produced by synchronous logic: its own source.
 						add_all(result.roots, {root_id(LocalRoot::Internal, regs_[reg].q, 0, 0)});
+						add_all(result.direct_roots, {root_id(LocalRoot::Internal, regs_[reg].q, 0, 0)});
 					} else {
 						for (CombNode control : regs_[reg].async)
-							merge(trace(control, mode));
+							merge(trace(control, mode), false);
 					}
 				}
 				continue;
@@ -247,12 +256,18 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 					const Traced &inner = inst.child->trace(CombNode(inst.child->graph().net(out.second)), mode);
 					result.through_logic = result.through_logic || inner.through_logic;
 					result.through_loop = result.through_loop || inner.through_loop;
+					result.logic_then_register = result.logic_then_register || inner.logic_then_register ||
+								     (saw_logic && !inner.dividers.empty());
 					for (uint32_t divider : inner.dividers)
 						add_all(result.dividers, {root_id(LocalRoot::Child, 0, out.first, divider)});
 					for (uint32_t child_root : inner.roots) {
 						const LocalRoot &r = inst.child->root(child_root);
+						bool direct = std::find(inner.direct_roots.begin(), inner.direct_roots.end(), child_root) !=
+							      inner.direct_roots.end();
 						if (r.kind != LocalRoot::Port) {
 							add_all(result.roots, {root_id(LocalRoot::Child, 0, out.first, child_root)});
+							if (direct)
+								add_all(result.direct_roots, {root_id(LocalRoot::Child, 0, out.first, child_root)});
 							continue;
 						}
 						// An input of the child: follow what is connected to it.
@@ -261,7 +276,7 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 							continue;
 						const RTLIL::SigSpec &actual = inst.cell->getPort(port_bit.wire->name);
 						if (port_bit.offset < actual.size())
-							merge(trace(net_of(actual[port_bit.offset]), mode));
+							merge(trace(net_of(actual[port_bit.offset]), mode), direct);
 					}
 				}
 			}
@@ -280,17 +295,20 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 						input = bit;
 					constant = constant || pin.role == PinRole::ConnectConst;
 				}
-			if (input != BitId(-1))
+			if (input != BitId(-1)) {
 				add_all(result.roots, {root_id(LocalRoot::Port, input, 0, 0)});
-			else if (!constant)
+				add_all(result.direct_roots, {root_id(LocalRoot::Port, input, 0, 0)});
+			} else if (!constant) {
 				add_all(result.roots, {root_id(LocalRoot::Internal, first, 0, 0)});
+				add_all(result.direct_roots, {root_id(LocalRoot::Internal, first, 0, 0)});
+			}
 			continue;
 		}
 		for (auto &arc : preds) {
 			// A plain copy, or the pass-through of a child, is wiring;
 			// anything else on the way is gating.
 			if (!arc.copy)
-				result.through_logic = true;
+				result.through_logic = saw_logic = true;
 			if (seen.insert(arc.to).second)
 				stack.push_back(arc.to);
 		}

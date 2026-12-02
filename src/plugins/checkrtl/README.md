@@ -24,6 +24,7 @@ the graph built from it.
 | `rdc` | A signal that crosses to another reset domain without a synchronizer. |
 | `rstsync` | An asynchronous reset that reaches flip-flops without a reset synchronizer of their clock. |
 | `latch` | A latch inferred from a combinational block that does not assign a variable on every path. |
+| `clkdata` | A clock sampled as data, or a clock computed from register outputs. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -438,6 +439,17 @@ value" from being reported as a combinational loop.
 - A `case` that happens to cover every value but has no `default` is reported:
   the rule is structural.
 - Latch cells are not reported.
+
+## Clock usage
+
+The rules in `checks/clock_rules.cc` look at how the traced clocks are used.
+
+**`clkdata`**: clocks and data that are mixed up.
+
+| Kind | Meaning |
+|---|---|
+| `clock_as_data` | A register samples a signal that is used as a clock elsewhere in the same module. A register that divides its own output (`t <= ~t`, with `t` used as a clock) is not reported. |
+| `data_as_clock` | A clock is computed from register outputs (`q1 & q2`) and has no root of its own. Unlike a divided clock, which is a register output taken as it is, it can glitch when the registers do not switch together. One finding per such clock, with the number of flip-flop bits it clocks. |
 
 ## Waivers
 

@@ -1,0 +1,11 @@
+# 3 findings: clk_b sampled directly and through logic, and a clock computed
+# from two register outputs.  A divided clock and a gated clock are fine.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top clkdata
+checkrtl -rule clkdata -expect clkdata 3
+design -reset
+# and through read_verilog
+read_verilog -sv clkdata.sv
+hierarchy -check -top clkdata
+checkrtl -rule clkdata -expect clkdata 3

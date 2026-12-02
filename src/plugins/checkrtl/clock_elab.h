@@ -36,9 +36,13 @@ struct ElabLaunch {
 void rstsync_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &clocks);
 void rstsync_finish(DesignCdc::Elab &e);
 
+// checks/clock_rules.cc
+void clkdata_instance(DesignCdc::Elab &e, uint32_t ci);
+void clkdata_finish(DesignCdc::Elab &e);
+
 struct DesignCdc::Elab {
 	DesignCdc &dc;
-	static const CombNode none = CombNode(-1);
+	static constexpr CombNode none = CombNode(-1);
 	using Trace = ModuleSeq::Trace;
 	// Index of the two analyses in every [2] below.
 	enum { CLOCK = 0, RESET = 1 };
@@ -49,6 +53,8 @@ struct DesignCdc::Elab {
 		std::vector<uint32_t> dividers; // global ids of the dividing registers
 		bool through_logic = false;
 		bool through_loop = false;
+		bool logic_then_register = false; // computed from register outputs
+		bool has_direct_root = false;     // reaches a root without going through a register
 	};
 
 	// Per instance.
@@ -56,6 +62,7 @@ struct DesignCdc::Elab {
 		std::vector<int> children; // by index in seq->insts()
 		std::map<std::pair<uint32_t, int>, GTrace> groots; // (local root, mode) -> design level
 		std::set<std::pair<uint32_t, int>> groots_busy;
+		std::map<std::pair<CombNode, int>, GTrace> gtraces; // (net, mode) -> design level
 		std::vector<DomainId> reg_domain[2];
 		// What arrives on / leaves by each port bit: (set of domains, and
 		// whether the value is an untouched copy of a launching register).
@@ -148,6 +155,7 @@ struct DesignCdc::Elab {
 		add_all(into.dividers, from.dividers);
 		into.through_logic = into.through_logic || from.through_logic;
 		into.through_loop = into.through_loop || from.through_loop;
+		into.logic_then_register = into.logic_then_register || from.logic_then_register;
 	}
 
 	// One local root of an instance at design level: up through the port
@@ -166,6 +174,7 @@ struct DesignCdc::Elab {
 		GTrace result;
 		if (r.kind == ModuleSeq::LocalRoot::Internal) {
 			result.roots = {named_root(ci, r.bit)};
+			result.has_direct_root = true;
 		} else if (r.kind == ModuleSeq::LocalRoot::Register) {
 			result.dividers = {named_root(ci, r.bit)};
 		} else if (r.kind == ModuleSeq::LocalRoot::Child) {
@@ -174,6 +183,7 @@ struct DesignCdc::Elab {
 				result = groot(uint32_t(child), r.child_root, mode);
 		} else if (inst.parent < 0) {
 			result.roots = {global_root(qualified(ci, bit_name(inst.seq->graph().sigbit(r.bit))))};
+			result.has_direct_root = true;
 		} else {
 			// A pin of this instance: it is whatever the instance above
 			// connects to it.
@@ -188,8 +198,10 @@ struct DesignCdc::Elab {
 					result = gtrace(uint32_t(inst.parent), pseq->net_of(actual[port_bit.offset]), mode);
 				}
 			}
-			if (!connected) // a pin left open
+			if (!connected) { // a pin left open
 				result.roots = {global_root(qualified(ci, bit_name(port_bit)))};
+				result.has_direct_root = true;
+			}
 		}
 		ctx[ci].groots_busy.erase(key);
 		return ctx[ci].groots[key] = result;
@@ -201,13 +213,24 @@ struct DesignCdc::Elab {
 		GTrace result;
 		if (net == none)
 			return result;
+		// Thousands of flip-flop bits share one clock net: trace it once.
+		auto key = std::make_pair(net, int(mode));
+		auto memo = ctx[ci].gtraces.find(key);
+		if (memo != ctx[ci].gtraces.end())
+			return memo->second;
 		const ModuleSeq::Traced &local = dc.instances_[ci].seq->trace(net, mode);
 		result.through_logic = local.through_logic;
 		result.through_loop = local.through_loop;
-		for (uint32_t root : local.roots)
-			merge(result, groot(ci, root, mode));
+		result.logic_then_register = local.logic_then_register;
+		for (uint32_t root : local.roots) {
+			const GTrace &up = groot(ci, root, mode);
+			merge(result, up);
+			if (up.has_direct_root && std::find(local.direct_roots.begin(), local.direct_roots.end(), root) != local.direct_roots.end())
+				result.has_direct_root = true;
+		}
 		for (uint32_t divider : local.dividers)
 			merge(result, groot(ci, divider, mode));
+		ctx[ci].gtraces[key] = result;
 		return result;
 	}
 
@@ -817,6 +840,12 @@ struct DesignCdc::Elab {
 		find_partial_resets();
 		// Every rule here needs the clock launch domains; `rdc` also needs
 		// the reset ones.
+		// Rules that only need the traced clocks.
+		for (uint32_t ci = 0; ci < ctx.size(); ci++)
+			if (!dc.instances_[ci].trusted && wants("clkdata"))
+				clkdata_instance(*this, ci);
+		if (wants("clkdata"))
+			clkdata_finish(*this);
 		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync");
 		bool want_reset = wants("rdc");
 		if (!want_clock)
@@ -851,6 +880,13 @@ struct DesignCdc::Elab {
 	}
 
 	// Scratch space of the rules in their own files.
+	struct ClockUse {
+		size_t bits = 0;
+		uint32_t instance = 0;
+		BitId bit = 0;
+	};
+	// description of a clock computed from register outputs -> its flops
+	std::map<std::string, ClockUse> clkdata_generated;
 	struct RstSyncUse {
 		size_t bits = 0;
 		uint32_t instance = 0;
