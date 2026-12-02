@@ -32,6 +32,7 @@ the graph built from it.
 | `xsource` | An `x` assigned to a signal that can reach an output or a register. |
 | `stuck` | A register that only ever gets one constant, or its own value. |
 | `portwidth` | A signal connected to a wider port. |
+| `tristate` | Tri-state drivers that can fight, or that are not at a port. |
 
 Options (`help checkrtl` prints the same list):
 
@@ -546,6 +547,21 @@ has the width of its port. `portwidth` recognises the shape of the repair
 A signal wider than its port is cut to its lower bits, which looks like an
 ordinary part select and is not recognised; the bits cut off show up as
 `unused` or `undriven` when nothing else uses or drives them.
+
+## Tri-state drivers
+
+`multidriven` leaves tri-state drivers alone: several of them on one net is a
+bus. `tristate` looks at what they are doing there (`checks/tristate.cc`):
+
+| Kind | Meaning |
+|---|---|
+| `contention` | A net has two or more tri-state drivers whose enables are not known to be exclusive. They are known to be when they are one signal and its inverse (`en` / `!en`), or one signal compared with different constants (`sel == 0`, `sel == 1`). Anything else is reported, with the enables. |
+| `internal` | A tri-state driver on a net that is not a port of its module. |
+
+A tri-state driver is a `$tribuf` / `$_TBUF_`, or the `$mux` with an all-`z`
+arm that a frontend emits for `en ? value : 'z`. A `z` assigned inside an
+always block is not recognised, and drivers in different module instances
+that meet on a net of their parent are not compared.
 
 ## Waivers
 

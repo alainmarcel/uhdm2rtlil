@@ -1,0 +1,12 @@
+# 2 findings: two tri-state drivers with unrelated enables, and a tri-state
+# on an internal signal.  en / !en, sel == constants, and a single driver on a
+# pad are fine.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top tristate
+checkrtl -rule tristate -rule multidriven -expect tristate 2 -expect multidriven 0
+design -reset
+# and through read_verilog
+read_verilog -sv tristate.sv
+hierarchy -check -top tristate
+checkrtl -rule tristate -rule multidriven -expect tristate 2 -expect multidriven 0
