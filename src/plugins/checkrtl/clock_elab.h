@@ -70,6 +70,7 @@ void depth_run(DesignCdc::Elab &e, int max_depth);
 
 // checks/reconv.cc
 void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
+void qualified_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
 
 struct DesignCdc::Elab {
 	DesignCdc &dc;
@@ -86,6 +87,21 @@ struct DesignCdc::Elab {
 		std::string source; // the launching register, by design name
 	};
 	std::vector<SyncTag> tags;
+
+	// A single-flop clock crossing, kept until the synchronized signals are
+	// known: one whose enable was synchronized from the clock of the data
+	// is a multi-cycle path formulation (checks/reconv.cc).
+	struct SingleFlop {
+		uint32_t instance, reg;
+		size_t finding; // index into the findings
+		std::vector<DomainId> from;
+		DomainId to;
+		std::vector<CombNode> skip; // the tests of its asynchronous reset
+	};
+	std::vector<SingleFlop> single_flops;
+	// The design names of the registers that hold a Gray code.
+	bool gray_known = false;
+	std::set<std::string> gray_names;
 
 	// A net traced to the design's roots.
 	struct GTrace {
@@ -1135,7 +1151,10 @@ struct DesignCdc::Elab {
 				continue;
 			}
 			if (!has_second_stage(ci, which, r, why)) {
+				size_t before = dc.findings_.size();
 				add_crossing(SingleFlop, reset, ci, reg.q, foreign, to, find_source(seq, l, which, source, to).first, why);
+				if (!reset && dc.findings_.size() == before + 1)
+					single_flops.push_back({ci, r, before, foreign, to, skip});
 			} else if (!reset) {
 				// A legal synchronizer: remember what comes out of it.
 				const std::vector<DomainId> &from = foreign;
@@ -1257,7 +1276,7 @@ struct DesignCdc::Elab {
 		if (wants("power"))
 			power_run(*this);
 		profile.lap("4 power");
-		bool want_tags = wants("reconv") || wants("cdcbus");
+		bool want_tags = wants("reconv") || wants("cdcbus") || wants("cdc"); // cdc: the enables of its single-flop crossings
 		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || want_tags || (wants("sdc") && sdc_bound);
 		bool want_reset = wants("rdc");
 		if (!want_clock) {
@@ -1348,6 +1367,7 @@ struct DesignCdc::Elab {
 			Launch synced = propagate(ci, TAG, true);
 			seed_children(ci, TAG, synced);
 			reconv_instance(*this, ci, synced);
+			qualified_instance(*this, ci, synced);
 		}
 	}
 

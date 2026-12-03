@@ -1,0 +1,13 @@
+# 2 crossings (y_bad, y_free).  y_pulse and y_fsm are loaded by an enable
+# synchronized from the clock of the data: shown with -all only, as `qualified`.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc_qualified
+checkrtl -rule cdc -expect cdc 2
+checkrtl -rule cdc -all -expect cdc 4
+design -reset
+# and through read_verilog
+read_verilog -sv cdc_qualified.sv
+hierarchy -check -top cdc_qualified
+checkrtl -rule cdc -expect cdc 2
+checkrtl -rule cdc -all -expect cdc 4

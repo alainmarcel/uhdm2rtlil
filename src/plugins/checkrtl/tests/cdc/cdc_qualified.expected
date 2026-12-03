@@ -1,0 +1,116 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 45 flip-flop bits
+  clk_a                        9 flip-flop bits (9 on the clock itself)
+  clk_b                        36 flip-flop bits (36 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        37 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_qualified.y_bad [7:0]  [single_flop]  cdc_qualified.sv:13.24-13.29
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+    2. cdc_qualified.y_free [7:0]  [single_flop]  cdc_qualified.sv:14.24-14.30
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 45 flip-flop bits
+  clk_a                        9 flip-flop bits (9 on the clock itself)
+  clk_b                        36 flip-flop bits (36 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        37 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 4
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_qualified.y_bad [7:0]  [single_flop]  cdc_qualified.sv:13.24-13.29
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+    2. cdc_qualified.y_free [7:0]  [single_flop]  cdc_qualified.sv:14.24-14.30
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+    3. cdc_qualified.y_fsm [7:0]  [qualified]  cdc_qualified.sv:12.24-12.29
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (a_toggle): a multi-cycle path formulation,
+        safe as long as the data is held until the enable has crossed
+    4. cdc_qualified.y_pulse [7:0]  [qualified]  cdc_qualified.sv:11.24-11.31
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (a_toggle): a multi-cycle path formulation,
+        safe as long as the data is held until the enable has crossed
+
+Summary
+  rule           violations   waived
+  cdc                     4        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 45 flip-flop bits
+  clk_a                        9 flip-flop bits (9 on the clock itself)
+  clk_b                        36 flip-flop bits (36 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        37 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_qualified.y_bad [7:0]  [single_flop]  cdc_qualified.sv:13.24-13.29
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+    2. cdc_qualified.y_free [7:0]  [single_flop]  cdc_qualified.sv:14.24-14.30
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 45 flip-flop bits
+  clk_a                        9 flip-flop bits (9 on the clock itself)
+  clk_b                        36 flip-flop bits (36 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        37 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 4
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_qualified.y_bad [7:0]  [single_flop]  cdc_qualified.sv:13.24-13.29
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+    2. cdc_qualified.y_free [7:0]  [single_flop]  cdc_qualified.sv:14.24-14.30
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+    3. cdc_qualified.y_fsm [7:0]  [qualified]  cdc_qualified.sv:12.24-12.29
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (a_toggle): a multi-cycle path formulation,
+        safe as long as the data is held until the enable has crossed
+    4. cdc_qualified.y_pulse [7:0]  [qualified]  cdc_qualified.sv:11.24-11.31
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (a_toggle): a multi-cycle path formulation,
+        safe as long as the data is held until the enable has crossed
+
+Summary
+  rule           violations   waived
+  cdc                     4        0
+  total                   4        0
+==== end of checkrtl report ====

@@ -28,8 +28,8 @@ module cdcbus (
     // CDCBUS 1: the synchronized bits are compared as a number
     always_ff @(posedge clk_b) y[0] <= (cnt_s == 4'd9);
 
-    // CDCBUS 2: the same for the Gray-coded bus.  It IS safe, but only the
-    // encoding says so; the designer waives it.
+    // The same for the Gray-coded bus: safe, and recognised by its
+    // `d ^ (d >> 1)` (shown with -all only).
     always_ff @(posedge clk_b) y[1] <= (gray_s == 4'd3);
 
     // fine: the bus is passed on as a bus, no bit meets another

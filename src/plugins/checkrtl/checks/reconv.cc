@@ -20,6 +20,8 @@
 // A bus that is synchronized bit by bit and merely passed on as a bus is not
 // reported: nothing has combined its bits yet.
 
+#include "kernel/sigtools.h"
+
 #include "../clock_elab.h"
 
 YOSYS_NAMESPACE_BEGIN
@@ -30,6 +32,192 @@ std::string synchronized_wire(const std::string &source)
 {
 	size_t bracket = source.rfind(" [");
 	return bracket == std::string::npos ? source : source.substr(0, bracket);
+}
+
+// A Gray code is what `(v >> 1) ^ v` computes: each bit is the exclusive or
+// of two adjacent bits of one vector, and the top bit is the top bit.  The
+// registers of a module that capture exactly that (through an enable or a
+// reset, but nothing else) hold a Gray code, on the assumption every Gray
+// pointer rests on: that `v` counts.
+static std::vector<uint32_t> gray_registers(const ModuleSeq *seq)
+{
+	std::vector<uint32_t> result;
+	RTLIL::Module *module = seq->graph().module();
+	std::vector<RTLIL::Cell *> xors;
+	for (auto cell : module->cells())
+		if (cell->type == ID($xor))
+			xors.push_back(cell);
+	if (xors.empty())
+		return result;
+	SigMap sigmap(module);
+	// `v >> 1` when the frontend kept the shift as a cell.
+	dict<RTLIL::SigBit, std::pair<RTLIL::Cell *, int>> shifted;
+	for (auto cell : module->cells())
+		if (cell->type.in(ID($shr), ID($sshr)) && cell->getPort(ID::B).is_fully_const() && cell->getPort(ID::B).as_const().as_int() == 1) {
+			RTLIL::SigSpec y = sigmap(cell->getPort(ID::Y));
+			for (int k = 0; k < y.size(); k++)
+				shifted[y[k]] = {cell, k};
+		}
+	// Bit `k` of `v >> 1`: bit `k + 1` of `v`, or nothing above it.
+	auto is_shift_of = [&](const RTLIL::SigSpec &s, const RTLIL::SigSpec &v) {
+		int n = v.size();
+		for (int k = 0; k < s.size(); k++) {
+			RTLIL::SigBit want = k + 1 < n ? v[k + 1] : RTLIL::SigBit(RTLIL::State::S0);
+			if (s[k] == want)
+				continue;
+			auto it = shifted.find(s[k]);
+			if (it == shifted.end() || it->second.second != k)
+				return false;
+			RTLIL::SigSpec a = sigmap(it->second.first->getPort(ID::A));
+			if (k + 1 < a.size() ? a[k + 1] != want : want != RTLIL::SigBit(RTLIL::State::S0))
+				return false;
+		}
+		return true;
+	};
+	std::set<CombNode> gray;
+	for (auto cell : xors) {
+		RTLIL::SigSpec a = sigmap(cell->getPort(ID::A)), b = sigmap(cell->getPort(ID::B)), y = cell->getPort(ID::Y);
+		if (cell->getParam(ID::A_SIGNED).as_bool() || cell->getParam(ID::B_SIGNED).as_bool())
+			continue;
+		int n = std::max(a.size(), b.size());
+		if (n < 2 || y.size() < n)
+			continue;
+		a.extend_u0(n);
+		b.extend_u0(n);
+		if (!is_shift_of(a, b) && !is_shift_of(b, a))
+			continue;
+		for (int k = 0; k < n; k++)
+			if (y[k].wire != nullptr)
+				gray.insert(seq->net_of(y[k]));
+	}
+	if (gray.empty())
+		return result;
+	const CombGraph &cg = seq->comb();
+	for (uint32_t r = 0; r < seq->regs().size(); r++) {
+		const ModuleSeq::Reg &reg = seq->regs()[r];
+		CombNode own = CombNode(seq->graph().net(reg.q)), cur = reg.d;
+		for (int steps = 0; steps < 64 && cur != CombNode(-1); steps++) {
+			if (gray.count(cur)) {
+				result.push_back(r);
+				break;
+			}
+			CombNode next = CombNode(-1);
+			int copies = 0;
+			for (auto &arc : cg.in(cur))
+				if (arc.copy && arc.to != own) {
+					next = arc.to;
+					copies++;
+				}
+			cur = copies == 1 ? next : CombNode(-1);
+		}
+	}
+	return result;
+}
+
+static bool is_gray(DesignCdc::Elab &e, const std::string &source)
+{
+	if (!e.gray_known) {
+		e.gray_known = true;
+		std::map<const ModuleSeq *, std::vector<uint32_t>> by_module;
+		for (uint32_t ci = 0; ci < e.ctx.size(); ci++) {
+			const ModuleSeq *seq = e.dc.instances_[ci].seq;
+			auto found = by_module.find(seq);
+			if (found == by_module.end())
+				found = by_module.emplace(seq, gray_registers(seq)).first;
+			const ModuleGraph &g = seq->graph();
+			// A launching register is named by its bit, or by its wire
+			// when every bit of the wire is one.
+			std::map<RTLIL::Wire *, int> bits;
+			for (uint32_t r : found->second)
+				for (BitId bit : g.net_bits(g.net(seq->regs()[r].q))) {
+					std::string name = DesignCdc::Elab::bit_name(g.sigbit(bit));
+					e.gray_names.insert(e.qualified(ci, name));
+					if (++bits[g.sigbit(bit).wire] == g.sigbit(bit).wire->width)
+						e.gray_names.insert(e.qualified(ci, synchronized_wire(name)));
+				}
+		}
+	}
+	return e.gray_names.count(source) != 0;
+}
+
+// The multi-cycle path formulation: data crosses with no synchronizer and is
+// loaded when an enable allows it, and the enable was synchronized from the
+// clock of the data.  The data has been stable for the time the enable took
+// to cross, so the register samples nothing that moves.  The enable may go
+// through registers of the capturing clock on the way (an edge detector, the
+// state of a small machine).
+void qualified_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced)
+{
+	using Elab = DesignCdc::Elab;
+	const ModuleSeq *seq = e.dc.instances_[ci].seq;
+	const CombGraph &cg = seq->comb();
+	for (auto &flop : e.single_flops) {
+		if (flop.instance != ci)
+			continue;
+		const ModuleSeq::Reg &reg = seq->regs()[flop.reg];
+		auto enabling = [&](CombNode n) -> const Elab::SyncTag * {
+			for (DomainId tag : e.sets[synced.set[n]]) {
+				const Elab::SyncTag &t = e.tags[tag];
+				if (t.to == flop.to && std::find(flop.from.begin(), flop.from.end(), t.from) != flop.from.end())
+					return &t;
+			}
+			return nullptr;
+		};
+		// The conditions of what the register captures: everything that
+		// reaches it and is not the value copied.
+		std::vector<std::pair<CombNode, int>> todo;
+		std::set<CombNode> seen;
+		CombNode own = CombNode(seq->graph().net(reg.q));
+		auto conditions_of = [&](CombNode start, int hops) {
+			CombNode cur = start;
+			for (int steps = 0; steps < 256 && cur != Elab::none; steps++) {
+				CombNode next = Elab::none;
+				for (auto &arc : cg.in(cur)) {
+					if (std::find(reg.async.begin(), reg.async.end(), arc.to) != reg.async.end())
+						continue;
+					if (!arc.copy)
+						todo.push_back({arc.to, hops});
+					else if (arc.to != own)
+						next = arc.to;
+				}
+				cur = next;
+			}
+		};
+		conditions_of(reg.d, 0);
+		for (CombNode control : reg.controls)
+			if (control != Elab::none)
+				todo.push_back({control, 0});
+		const Elab::SyncTag *found = nullptr;
+		while (found == nullptr && !todo.empty()) {
+			auto [n, hops] = todo.back();
+			todo.pop_back();
+			if (!seen.insert(n).second)
+				continue;
+			if ((found = enabling(n)) != nullptr)
+				break;
+			// Back through a register of the capturing clock.
+			const std::vector<uint32_t> *regs = seq->regs_driving(n);
+			if (regs != nullptr && hops < 2)
+				for (uint32_t r : *regs)
+					if (e.ctx[ci].reg_domain[Elab::CLOCK][r] == flop.to && seq->regs()[r].d != Elab::none)
+						todo.push_back({seq->regs()[r].d, hops + 1});
+			for (auto &arc : cg.in(n))
+				if (!arc.async)
+					todo.push_back({arc.to, hops});
+		}
+		if (found == nullptr)
+			continue;
+		DesignFinding &f = e.dc.findings_[flop.finding];
+		if (!e.report_all) {
+			f.rule.clear(); // not a finding: shown with -all
+			continue;
+		}
+		f.kind = "qualified";
+		size_t cut = f.text.find(", with no synchronizer");
+		f.text = f.text.substr(0, cut) + stringf(", with no synchronizer, when an enable synchronized from that clock allows it (%s): a multi-cycle "
+							 "path formulation, safe as long as the data is held until the enable has crossed",
+							 found->source);
+	}
 }
 
 void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced)
@@ -61,11 +249,19 @@ void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced)
 				names += stringf(" and %d more", int(it.second.size()) - 4);
 			std::string from = it.first == kNoDomain ? "another clock" : "clock " + e.dc.domain_name(it.first);
 			if (wires.size() < 2) {
-				// Every one of them is a bit of the same signal.
-				e.add_finding("cdcbus", "recombined", ci, reg.q,
-					      stringf("register combines %d bits of %s that were synchronized one by one from %s into clock %s: unless "
-						      "the bus changes one bit at a time (Gray code), it can be seen with old and new bits mixed",
-						      int(it.second.size()), *wires.begin(), from, e.dc.domain_name(clock)),
+				// Every one of them is a bit of the same signal.  A Gray
+				// code changes one bit at a time: whichever cycle each bit
+				// arrives in, the value seen is the old one or the new one.
+				bool gray = true;
+				for (uint32_t tag : it.second)
+					gray = gray && is_gray(e, e.tags[tag].source);
+				if (gray && !e.report_all)
+					continue;
+				e.add_finding("cdcbus", gray ? "gray" : "recombined", ci, reg.q,
+					      stringf("register combines %d bits of %s that were synchronized one by one from %s into clock %s: %s",
+						      int(it.second.size()), *wires.begin(), from, e.dc.domain_name(clock),
+						      gray ? "the bus holds a Gray code (`(v >> 1) ^ v`), which changes one bit at a time as long as `v` counts"
+							   : "unless the bus changes one bit at a time (Gray code), it can be seen with old and new bits mixed"),
 					      {"bus " + *wires.begin(), "from " + from});
 				continue;
 			}

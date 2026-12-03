@@ -458,13 +458,22 @@ instances of a module is one finding that says how many.
 | `single_flop` | Captured directly by one flop whose output is then used (by logic, an instance, an output port, another domain) instead of going to a second flop. |
 | `logic` | Captured through combinational logic, as a condition, as an enable or reset of a flip-flop cell, or after a choice among sources. |
 | `memory` | A memory written in one clock and read through a clocked port in another. |
+| `qualified` | With `-all` only: a `single_flop` crossing whose register is enabled by a signal synchronized from the clock of the data. |
 
 What this means in practice:
 
 - The inputs of a top module come from outside the design and have no domain,
   so a top-level input captured in two domains is not reported.
-- Data read from a dual-clock RAM or an asynchronous FIFO is reported. It is
-  safe by protocol, not by structure; waive it.
+- Data that crosses with no synchronizer is not reported when the register
+  that takes it is enabled by a signal synchronized from the clock of the
+  data: the multi-cycle path formulation (a bus sent with a synchronized
+  load pulse, a handshake, the storage of an asynchronous FIFO read under
+  synchronized pointers). The enable may go through two registers of the
+  capturing clock on the way (an edge detector, a state). `-all` shows these,
+  as kind `qualified`. The structure shows that such an enable exists, not
+  that the data is held until it arrives.
+- Data read from a dual-clock RAM with no such enable is reported. It is safe
+  by protocol, not by structure; waive it.
 - A bus whose bits each go through their own two-flop synchronizer is legal
   here. Whether the bus is Gray-coded is not checked, and neither is
   reconvergence of separately synchronized signals.
@@ -610,8 +619,11 @@ a further register stage is not seen.
 **`cdcbus`** is the same problem inside one signal: the bits of a bus go
 through a synchronizer each and are then looked at together (compared,
 decoded, added). That is only safe when the bus changes one bit at a time,
-which is what a Gray-coded pointer does and what the structure cannot show; a
-Gray-coded bus is therefore reported too, and waived. A bus that is
+which is what a Gray-coded pointer does. A bus whose launching registers
+capture `(v >> 1) ^ v` (through an enable or a reset, nothing else) holds a
+Gray code and is not reported; `-all` shows it as kind `gray`. Any other
+encoding that changes one bit at a time (a Gray pointer computed another way,
+a one-hot token) is reported, and waived. A bus that is
 synchronized bit by bit and merely passed on as a bus is not reported.
 
 ## X sources
