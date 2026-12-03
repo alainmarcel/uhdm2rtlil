@@ -75,9 +75,9 @@ Resets: 4 asynchronous, 237 synchronous
   (no reset)                   29489 flip-flop bits
 
 Constraints: test/checkrtl_cores/earlgrey/earlgrey.sdc
-  8 clocks, 2 case-analysis bits (141813 nets constant)
+  8 clocks, 2 case-analysis bits (107768 nets constant)
 
-Violations: 1365, 1168 waived
+Violations: 1356, 1148 waived
 
   cdc: a signal that crosses to another clock domain without a synchronizer
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [logic]  alert_handler_ping_timer.sv:108.34-108.39
@@ -390,142 +390,142 @@ Violations: 1365, 1168 waived
         register in clock clk_io (clk_io_i) captures memory mem, from clock clk_main (clk_main_i),
         clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in instance
         u_usbdev.u_memory_2p.u_mem.gen_generic.u_impl_generic)
-   70. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).b_rdata_o [31:0]  [single_flop]  prim_generic_ram_2p.sv:33.28-33.37
-        register in clock clk_usb (clk_usb_i) captures memory mem, from clock clk_io (clk_io_i),
-        with no synchronizer: its output is used by logic (in instance
-        u_usbdev.u_memory_2p.u_mem.gen_generic.u_impl_generic)
-   71. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=1,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
+   70. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=1,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.i_ping_timer.i_prim_lfsr)
-   72. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=32,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
+   71. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=32,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
         register in clock clk_main (clk_main_i) captures u_lc_ctrl.lc_otp_token_o, from clock clk_io
         (clk_io_i), with no synchronizer: it goes through combinational logic first (in instance
         u_flash_ctrl.u_lfsr)
-   73. prim_packer#(InW=64,OutW=64,HintByteData=1).stored_data [127:0]  [logic]  prim_packer.sv:37.23-37.34
+   72. prim_packer#(InW=64,OutW=64,HintByteData=1).stored_data [127:0]  [logic]  prim_packer.sv:37.23-37.34
         register in clock clk_main (clk_main_i) captures
         u_otp_ctrl.gen_partitions[2].gen_buffered.u_part_buf.dout_gate_q, from clock clk_io
         (clk_io_i), with no synchronizer: it is selected among several sources (in instance
         u_kmac.u_msgfifo.u_packer)
-   74. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   73. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in 3
         instances, the first is u_pwrmgr.u_reg.u_escalate_reset_status)
-   75. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   74. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_aes.u_aes_core.u_aes_control.clear_in_out_status, from clock clk_main (clk_main_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_aes_val)
-   76. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   75. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_clkmgr.u_clk_main_hmac_hint_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o,
         from clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic
         first (in instance u_clkmgr.u_reg.u_clk_hints_status_clk_main_hmac_val)
-   77. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   76. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_kmac.idle_o, from clock clk_main
         (clk_main_i), with no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_kmac_val)
-   78. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   77. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_otbn.u_reg.u_reg_if.tl_o, from clock clk_main
         (clk_main_i), with no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_otbn_val)
-   79. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   78. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_13)
-   80. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   79. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_16)
-   81. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   80. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_14)
-   82. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   81. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_15)
-   83. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   82. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in 4 instances, the first is
         u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_2)
-   84. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   83. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe.in_ep_current_o, from clock clk_main
         (clk_main_i), clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in 12
         instances, the first is u_usbdev.u_reg.u_in_sent_sent_11)
-   85. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   84. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe.out_ep_current_o, from clock clk_main
         (clk_main_i), clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in 12
         instances, the first is u_usbdev.u_reg.u_configin_11_pend_11)
-   86. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   85. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in 4 instances, the first is
         u_alert_handler.i_reg_wrap.u_reg.u_classd_clren)
-   87. pwrmgr#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).lowpwr_cfg_wen  [logic]  pwrmgr.sv:133.9-133.23
+   86. pwrmgr#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).lowpwr_cfg_wen  [logic]  pwrmgr.sv:133.9-133.23
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr)
-   88. pwrmgr_cdc#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).pwrup_cause_o [1:0]  [single_flop]  pwrmgr_cdc.sv:49.24-49.37
-        register in clock clk_io (clk_io_i) captures u_pwrmgr.i_slow_fsm.pwrup_cause_o, from clock
-        clk_aon (clk_aon_i), with no synchronizer: its output is used by logic (in instance
-        u_pwrmgr.i_cdc)
-   89. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).ip_clk_en_q  [logic]  pwrmgr_fsm.sv:100.9-100.20
+   87. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).ip_clk_en_q  [logic]  pwrmgr_fsm.sv:100.9-100.20
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
-   90. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).reset_cause_q [1:0]  [logic]  pwrmgr_fsm.sv:91.17-91.30
+   88. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).reset_cause_q [1:0]  [logic]  pwrmgr_fsm.sv:91.17-91.30
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
-   91. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [logic]  pwrmgr_fsm.sv:96.20-96.27
+   89. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [logic]  pwrmgr_fsm.sv:96.20-96.27
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
-   92. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).info_o [1]  [logic]  pwrmgr_wake_info.sv:21.37-21.43
+   90. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).info_o [1]  [logic]  pwrmgr_wake_info.sv:21.37-21.43
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_wake_info)
-   93. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).record_en  [logic]  pwrmgr_wake_info.sv:24.9-24.18
+   91. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).record_en  [logic]  pwrmgr_wake_info.sv:24.9-24.18
         register in clock clk_io (clk_io_i) captures
         u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_pwrmgr.i_wake_info)
-   94. rv_plic_gateway#(N_SOURCE=99).ia [32:1]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   92. rv_plic_gateway#(N_SOURCE=99).ia [32:1]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures u_gpio.intr_hw.intr_o, from clock clk_io
         (clk_io_i), with no synchronizer: it goes through combinational logic first (in instance
         u_rv_plic.u_gateway)
-   95. rv_plic_gateway#(N_SOURCE=99).ia [33]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   93. rv_plic_gateway#(N_SOURCE=99).ia [33]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_tx_watermark.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
-   96. rv_plic_gateway#(N_SOURCE=99).ia [34]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   94. rv_plic_gateway#(N_SOURCE=99).ia [34]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_watermark.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
-   97. rv_plic_gateway#(N_SOURCE=99).ia [35]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   95. rv_plic_gateway#(N_SOURCE=99).ia [35]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures u_uart.uart_core.intr_hw_tx_empty.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic
         first (in instance u_rv_plic.u_gateway)
-   98. rv_plic_gateway#(N_SOURCE=99).ia [36]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   96. rv_plic_gateway#(N_SOURCE=99).ia [36]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_overflow.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
-   99. rv_plic_gateway#(N_SOURCE=99).ia [37]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   97. rv_plic_gateway#(N_SOURCE=99).ia [37]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_frame_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
-  100. rv_plic_gateway#(N_SOURCE=99).ia [38]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   98. rv_plic_gateway#(N_SOURCE=99).ia [38]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_break_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
-       ... and 164 more (-max-violations 100; the JSON file has them all)
+   99. rv_plic_gateway#(N_SOURCE=99).ia [39]  [logic]  rv_plic_gateway.sv:22.24-22.26
+        register in clock clk_main (clk_main_i) captures u_uart.uart_core.intr_hw_rx_timeout.intr_o,
+        from clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic
+        first (in instance u_rv_plic.u_gateway)
+  100. rv_plic_gateway#(N_SOURCE=99).ia [40]  [logic]  rv_plic_gateway.sv:22.24-22.26
+        register in clock clk_main (clk_main_i) captures
+        u_uart.uart_core.intr_hw_rx_parity_err.intr_o, from clock clk_io (clk_io_i), with no
+        synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
+       ... and 162 more (-max-violations 100; the JSON file has them all)
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).abstractauto_q [31:0]  [logic]  WAIVED  dm_csrs.sv:166.39-166.53
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
@@ -661,18 +661,6 @@ Violations: 1365, 1168 waived
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
-     - flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).addr_key_o [112:0]  [single_flop]  WAIVED  flash_ctrl_lcmgr.sv:63.22-63.32
-        register in clock clk_main (clk_main_i) captures u_otp_ctrl.u_otp_ctrl_kdi.lc_otp_token_o,
-        from clock clk_io (clk_io_i), with no synchronizer: its output is used by logic (in instance
-        u_flash_ctrl.u_flash_hw_if)
-        waiver: scrambling keys from the OTP key derivation interface: held stable by the request /
-        acknowledge handshake (prim_sync_reqack) that the consumer synchronizes
-     - flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).addr_key_o [127:113]  [single_flop]  WAIVED  flash_ctrl_lcmgr.sv:63.22-63.32
-        register in clock clk_main (clk_main_i) captures u_otp_ctrl.u_otp_ctrl_kdi.lc_otp_token_o,
-        from clock clk_io (clk_io_i), with no synchronizer: there is no second flop after it (in
-        instance u_flash_ctrl.u_flash_hw_if)
-        waiver: scrambling keys from the OTP key derivation interface: held stable by the request /
-        acknowledge handshake (prim_sync_reqack) that the consumer synchronizes
      - flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).beat_cnt  [logic]  WAIVED  flash_ctrl_lcmgr.sv:451.28-451.36
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
@@ -680,12 +668,6 @@ Violations: 1365, 1168 waived
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
-     - flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).data_key_o [127:0]  [single_flop]  WAIVED  flash_ctrl_lcmgr.sv:64.22-64.32
-        register in clock clk_main (clk_main_i) captures u_otp_ctrl.u_otp_ctrl_kdi.lc_otp_token_o,
-        from clock clk_io (clk_io_i), with no synchronizer: its output is used by logic (in instance
-        u_flash_ctrl.u_flash_hw_if)
-        waiver: scrambling keys from the OTP key derivation interface: held stable by the request /
-        acknowledge handshake (prim_sync_reqack) that the consumer synchronizes
      - flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).err_sts [3:0]  [logic]  WAIVED  flash_ctrl_lcmgr.sv:103.24-103.31
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
@@ -1194,7 +1176,28 @@ Violations: 1365, 1168 waived
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
-       ... and 600 more waived (-max-violations 100; the JSON file has them all)
+     - ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).fill_addr_q[0] [31:0]  [logic]  WAIVED  ibex_icache.sv:157.40-157.51
+        register in clock clk_main (clk_main_i) captures memory
+        u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
+        is used as a condition (in instance u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
+        waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
+        the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
+        until it has been read
+     - ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).fill_addr_q[1] [31:0]  [logic]  WAIVED  ibex_icache.sv:157.40-157.51
+        register in clock clk_main (clk_main_i) captures memory
+        u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
+        is used as a condition (in instance u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
+        waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
+        the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
+        until it has been read
+     - ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).fill_addr_q[2] [31:0]  [logic]  WAIVED  ibex_icache.sv:157.40-157.51
+        register in clock clk_main (clk_main_i) captures memory
+        u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
+        is used as a condition (in instance u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
+        waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
+        the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
+        until it has been read
+       ... and 575 more waived (-max-violations 100; the JSON file has them all)
 
   cdcbus: bits of a bus synchronized one by one and then looked at together
     1. keymgr#(AlertAsyncOn=1,RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=769139430,RndCnstRevisionSeed=1772337379,+89 more).fault_err_req_q  [recombined]  keymgr.sv:455.21-455.36
@@ -2283,14 +2286,14 @@ Violations: 1365, 1168 waived
         mixed (in instance u_rv_core_ibex.u_core.if_stage_i)
         waiver: pointer of an asynchronous FIFO: Gray-coded, one bit changes at a time, so the bits
         may be synchronized one by one
-       ... and 335 more waived (-max-violations 100; the JSON file has them all)
+       ... and 339 more waived (-max-violations 100; the JSON file has them all)
 
   clkdata: a clock sampled as data, or a clock computed from register outputs
     1. prim_clock_div#(Divisor=4,ResetValue=0).clk_int  [clock_as_data]  prim_clock_div.sv:18.9-18.16
         register samples clk_i, which is used as a clock in this module (in instance
         u_clkmgr.u_io_div4_div)
 
-  clkgate: a clock gated by an enable that no latch holds
+  clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
     1. spi_device#(SramAw=9,SramDw=32,SPI_DEVICE_INTR_STATE_OFFSET=0,SPI_DEVICE_INTR_ENABLE_OFFSET=4,+13 more).rxf_full_q  [no_latch]  spi_device.sv:191.9-191.19
         1 flip-flop bit is clocked by clk_spi_in_buf, a clock of domain spi_sck (dio_in_i [14])
         gated by rst_ni with no latch to hold the enable; this is the first of them (in instance
@@ -2304,291 +2307,139 @@ Violations: 1365, 1168 waived
     1. dmi_jtag_tap#(IrLength=5,IdcodeValue=1).tck_n  [instance]  dmi_jtag_tap.sv:219.9-219.14
         instance i_tck_inv (prim_clock_inv#(HasScanMode=1)): none of its outputs can reach anything
         observable
-    2. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).info_page_cfgs [25199:0]  [instance]  flash_ctrl.sv:627.67-627.81
-        instance gen_info_priv_bank[0].gen_info_priv_type[1].u_info_cfg
-        (flash_ctrl_info_cfg#(Bank=0,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more)): none of its
-        outputs can reach anything observable
-    3. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).info_page_cfgs [25199:0]  [instance]  flash_ctrl.sv:627.67-627.81
-        instance gen_info_priv_bank[0].gen_info_priv_type[2].u_info_cfg
-        (flash_ctrl_info_cfg#(Bank=0,InfoSel=2,NumBanks=2,PagesPerBank=128,+62 more)): none of its
-        outputs can reach anything observable
-    4. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).info_page_cfgs [25199:0]  [instance]  flash_ctrl.sv:627.67-627.81
-        instance gen_info_priv_bank[1].gen_info_priv_type[0].u_info_cfg
-        (flash_ctrl_info_cfg#(Bank=1,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more)): none of its
-        outputs can reach anything observable
-    5. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).info_page_cfgs [25199:0]  [instance]  flash_ctrl.sv:627.67-627.81
-        instance gen_info_priv_bank[1].gen_info_priv_type[1].u_info_cfg
-        (flash_ctrl_info_cfg#(Bank=1,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more)): none of its
-        outputs can reach anything observable
-    6. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).info_page_cfgs [25199:0]  [instance]  flash_ctrl.sv:627.67-627.81
-        instance gen_info_priv_bank[1].gen_info_priv_type[2].u_info_cfg
-        (flash_ctrl_info_cfg#(Bank=1,InfoSel=2,NumBanks=2,PagesPerBank=128,+62 more)): none of its
-        outputs can reach anything observable
-    7. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).lc_creator_seed_sw_rw_en [3:0]  [instance]  flash_ctrl.sv:194.24-194.48
+    2. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).lc_creator_seed_sw_rw_en [3:0]  [instance]  flash_ctrl.sv:194.24-194.48
         instance u_lc_creator_seed_sw_rw_en_sync (prim_lc_sync#(NumCopies=1)): none of its outputs
         can reach anything observable
-    8. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).lc_iso_part_sw_rd_en [3:0]  [instance]  flash_ctrl.sv:196.24-196.44
+    3. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).lc_iso_part_sw_rd_en [3:0]  [instance]  flash_ctrl.sv:196.24-196.44
         instance u_lc_iso_part_sw_rd_en_sync (prim_lc_sync#(NumCopies=1)): none of its outputs can
         reach anything observable
-    9. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).lc_iso_part_sw_wr_en [3:0]  [instance]  flash_ctrl.sv:197.24-197.44
+    4. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).lc_iso_part_sw_wr_en [3:0]  [instance]  flash_ctrl.sv:197.24-197.44
         instance u_lc_iso_part_sw_wr_en_sync (prim_lc_sync#(NumCopies=1)): none of its outputs can
         reach anything observable
-   10. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).lc_owner_seed_sw_rw_en [3:0]  [instance]  flash_ctrl.sv:195.24-195.46
+    5. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).lc_owner_seed_sw_rw_en [3:0]  [instance]  flash_ctrl.sv:195.24-195.46
         instance u_lc_owner_seed_sw_rw_en_sync (prim_lc_sync#(NumCopies=1)): none of its outputs can
         reach anything observable
-   11. flash_phy#(NumBanks=2,PagesPerBank=128,BusPgmResBytes=64,DataWidth=64,+60 more).lc_dft_en [63:0]  [instance]  flash_phy.sv:221.46-221.55
+    6. flash_phy#(NumBanks=2,PagesPerBank=128,BusPgmResBytes=64,DataWidth=64,+60 more).lc_dft_en [15:0]  [instance]  flash_phy.sv:221.46-221.55
         instance u_lc_dft_en_sync (prim_lc_sync#(NumCopies=4)): none of its outputs can reach
         anything observable
-   12. keymgr_sideload_key_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28 more).aes_key_o [512:0]  [instance]  keymgr_sideload_key_ctrl.sv:24.23-24.32
+    7. keymgr_sideload_key_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28 more).aes_key_o [512:0]  [instance]  keymgr_sideload_key_ctrl.sv:24.23-24.32
         instance u_aes_key
         (keymgr_sideload_key#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28
         more)): none of its outputs can reach anything observable
-   13. keymgr_sideload_key_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28 more).hmac_key_o [512:0]  [instance]  keymgr_sideload_key_ctrl.sv:25.23-25.33
+    8. keymgr_sideload_key_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28 more).hmac_key_o [512:0]  [instance]  keymgr_sideload_key_ctrl.sv:25.23-25.33
         instance u_hmac_key
         (keymgr_sideload_key#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28
         more)): none of its outputs can reach anything observable
-   14. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+    9. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_0 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   15. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   10. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_1 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   16. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   11. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_10 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   17. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   12. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_11 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   18. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   13. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_12 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   19. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   14. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_13 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   20. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   15. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_14 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   21. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   16. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_15 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   22. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   17. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_2 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   23. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   18. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_3 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   24. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   19. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_4 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   25. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   20. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_5 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   26. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   21. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_6 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   27. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   22. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_7 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   28. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   23. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_8 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   29. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
+   24. kmac_reg_top#(NumWordsKey=16,NumWordsPrefix=11,KMAC_INTR_STATE_OFFSET=0,KMAC_INTR_ENABLE_OFFSET=4,+58 more).reg2hw [1534:0]  [instance]  kmac_reg_top.sv:22.38-22.44
         instance u_key_share1_9 (prim_subreg_ext#(DW=32)): none of its outputs can reach anything
         observable
-   30. lc_ctrl_signal_decode#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_cpu_en_o [3:0]  [instance]  lc_ctrl_signal_decode.sv:31.26-31.37
+   25. lc_ctrl_signal_decode#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_cpu_en_o [3:0]  [instance]  lc_ctrl_signal_decode.sv:31.26-31.37
         instance u_prim_lc_sender_cpu_en (prim_lc_sender): none of its outputs can reach anything
         observable
-   31. lc_ctrl_signal_decode#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_hw_debug_en_o [3:0]  [instance]  lc_ctrl_signal_decode.sv:30.26-30.42
+   26. lc_ctrl_signal_decode#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_hw_debug_en_o [3:0]  [instance]  lc_ctrl_signal_decode.sv:30.26-30.42
         instance u_prim_lc_sender_hw_debug_en (prim_lc_sender): none of its outputs can reach
         anything observable
-   32. lc_ctrl_signal_decode#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_keymgr_en_o [3:0]  [instance]  lc_ctrl_signal_decode.sv:37.26-37.40
+   27. lc_ctrl_signal_decode#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_keymgr_en_o [3:0]  [instance]  lc_ctrl_signal_decode.sv:37.26-37.40
         instance u_prim_lc_sender_keymgr_en (prim_lc_sender): none of its outputs can reach anything
         observable
-   33. lc_ctrl_signal_decode#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_nvm_debug_en_o [3:0]  [instance]  lc_ctrl_signal_decode.sv:29.26-29.43
+   28. lc_ctrl_signal_decode#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_nvm_debug_en_o [3:0]  [instance]  lc_ctrl_signal_decode.sv:29.26-29.43
         instance u_prim_lc_sender_nvm_debug_en (prim_lc_sender): none of its outputs can reach
         anything observable
-   34. otbn_reg_top#(NumAlerts=2,OTBN_INTR_STATE_OFFSET=0,OTBN_INTR_ENABLE_OFFSET=4,OTBN_INTR_TEST_OFFSET=8,+11 more).reg2hw [43:0]  [instance]  otbn_reg_top.sv:22.38-22.44
+   29. otbn_reg_top#(NumAlerts=2,OTBN_INTR_STATE_OFFSET=0,OTBN_INTR_ENABLE_OFFSET=4,OTBN_INTR_TEST_OFFSET=8,+11 more).reg2hw [43:0]  [instance]  otbn_reg_top.sv:22.38-22.44
         instance u_cmd_dummy (prim_subreg_ext#(DW=1)): none of its outputs can reach anything
         observable
-   35. prim_lc_sync#(NumCopies=4).gen_buffs[0].lc_en_out [3:0]  [instance]
+   30. prim_lc_sync#(NumCopies=4).gen_buffs[0].lc_en_out [3:0]  [instance]
         instance gen_buffs[0].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   36. prim_lc_sync#(NumCopies=4).gen_buffs[0].lc_en_out [3:0]  [instance]
+   31. prim_lc_sync#(NumCopies=4).gen_buffs[0].lc_en_out [3:0]  [instance]
         instance gen_buffs[0].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   37. prim_lc_sync#(NumCopies=4).gen_buffs[0].lc_en_out [3:0]  [instance]
+   32. prim_lc_sync#(NumCopies=4).gen_buffs[0].lc_en_out [3:0]  [instance]
         instance gen_buffs[0].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   38. prim_lc_sync#(NumCopies=4).gen_buffs[0].lc_en_out [3:0]  [instance]
+   33. prim_lc_sync#(NumCopies=4).gen_buffs[0].lc_en_out [3:0]  [instance]
         instance gen_buffs[0].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   39. prim_lc_sync#(NumCopies=4).gen_buffs[1].lc_en_out [3:0]  [instance]
+   34. prim_lc_sync#(NumCopies=4).gen_buffs[1].lc_en_out [3:0]  [instance]
         instance gen_buffs[1].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   40. prim_lc_sync#(NumCopies=4).gen_buffs[1].lc_en_out [3:0]  [instance]
+   35. prim_lc_sync#(NumCopies=4).gen_buffs[1].lc_en_out [3:0]  [instance]
         instance gen_buffs[1].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   41. prim_lc_sync#(NumCopies=4).gen_buffs[1].lc_en_out [3:0]  [instance]
+   36. prim_lc_sync#(NumCopies=4).gen_buffs[1].lc_en_out [3:0]  [instance]
         instance gen_buffs[1].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   42. prim_lc_sync#(NumCopies=4).gen_buffs[1].lc_en_out [3:0]  [instance]
+   37. prim_lc_sync#(NumCopies=4).gen_buffs[1].lc_en_out [3:0]  [instance]
         instance gen_buffs[1].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   43. prim_lc_sync#(NumCopies=4).gen_buffs[2].lc_en_out [3:0]  [instance]
+   38. prim_lc_sync#(NumCopies=4).gen_buffs[2].lc_en_out [3:0]  [instance]
         instance gen_buffs[2].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   44. prim_lc_sync#(NumCopies=4).gen_buffs[2].lc_en_out [3:0]  [instance]
+   39. prim_lc_sync#(NumCopies=4).gen_buffs[2].lc_en_out [3:0]  [instance]
         instance gen_buffs[2].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   45. prim_lc_sync#(NumCopies=4).gen_buffs[2].lc_en_out [3:0]  [instance]
+   40. prim_lc_sync#(NumCopies=4).gen_buffs[2].lc_en_out [3:0]  [instance]
         instance gen_buffs[2].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   46. prim_lc_sync#(NumCopies=4).gen_buffs[2].lc_en_out [3:0]  [instance]
+   41. prim_lc_sync#(NumCopies=4).gen_buffs[2].lc_en_out [3:0]  [instance]
         instance gen_buffs[2].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   47. prim_lc_sync#(NumCopies=4).gen_buffs[3].lc_en_out [3:0]  [instance]
+   42. prim_lc_sync#(NumCopies=4).gen_buffs[3].lc_en_out [3:0]  [instance]
         instance gen_buffs[3].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   48. prim_lc_sync#(NumCopies=4).gen_buffs[3].lc_en_out [3:0]  [instance]
+   43. prim_lc_sync#(NumCopies=4).gen_buffs[3].lc_en_out [3:0]  [instance]
         instance gen_buffs[3].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   49. prim_lc_sync#(NumCopies=4).gen_buffs[3].lc_en_out [3:0]  [instance]
+   44. prim_lc_sync#(NumCopies=4).gen_buffs[3].lc_en_out [3:0]  [instance]
         instance gen_buffs[3].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
-   50. prim_lc_sync#(NumCopies=4).gen_buffs[3].lc_en_out [3:0]  [instance]
+   45. prim_lc_sync#(NumCopies=4).gen_buffs[3].lc_en_out [3:0]  [instance]
         instance gen_buffs[3].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   51. prim_lc_sync#(NumCopies=12).gen_buffs[10].lc_en_out [3:0]  [instance]
-        instance gen_buffs[10].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   52. prim_lc_sync#(NumCopies=12).gen_buffs[10].lc_en_out [3:0]  [instance]
-        instance gen_buffs[10].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   53. prim_lc_sync#(NumCopies=12).gen_buffs[10].lc_en_out [3:0]  [instance]
-        instance gen_buffs[10].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   54. prim_lc_sync#(NumCopies=12).gen_buffs[10].lc_en_out [3:0]  [instance]
-        instance gen_buffs[10].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   55. prim_lc_sync#(NumCopies=12).gen_buffs[11].lc_en_out [3:0]  [instance]
-        instance gen_buffs[11].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   56. prim_lc_sync#(NumCopies=12).gen_buffs[11].lc_en_out [3:0]  [instance]
-        instance gen_buffs[11].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   57. prim_lc_sync#(NumCopies=12).gen_buffs[11].lc_en_out [3:0]  [instance]
-        instance gen_buffs[11].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   58. prim_lc_sync#(NumCopies=12).gen_buffs[11].lc_en_out [3:0]  [instance]
-        instance gen_buffs[11].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   59. prim_lc_sync#(NumCopies=12).gen_buffs[1].lc_en_out [3:0]  [instance]
-        instance gen_buffs[1].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   60. prim_lc_sync#(NumCopies=12).gen_buffs[1].lc_en_out [3:0]  [instance]
-        instance gen_buffs[1].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   61. prim_lc_sync#(NumCopies=12).gen_buffs[1].lc_en_out [3:0]  [instance]
-        instance gen_buffs[1].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   62. prim_lc_sync#(NumCopies=12).gen_buffs[1].lc_en_out [3:0]  [instance]
-        instance gen_buffs[1].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   63. prim_lc_sync#(NumCopies=12).gen_buffs[2].lc_en_out [3:0]  [instance]
-        instance gen_buffs[2].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   64. prim_lc_sync#(NumCopies=12).gen_buffs[2].lc_en_out [3:0]  [instance]
-        instance gen_buffs[2].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   65. prim_lc_sync#(NumCopies=12).gen_buffs[2].lc_en_out [3:0]  [instance]
-        instance gen_buffs[2].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   66. prim_lc_sync#(NumCopies=12).gen_buffs[2].lc_en_out [3:0]  [instance]
-        instance gen_buffs[2].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   67. prim_lc_sync#(NumCopies=12).gen_buffs[3].lc_en_out [3:0]  [instance]
-        instance gen_buffs[3].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   68. prim_lc_sync#(NumCopies=12).gen_buffs[3].lc_en_out [3:0]  [instance]
-        instance gen_buffs[3].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   69. prim_lc_sync#(NumCopies=12).gen_buffs[3].lc_en_out [3:0]  [instance]
-        instance gen_buffs[3].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   70. prim_lc_sync#(NumCopies=12).gen_buffs[3].lc_en_out [3:0]  [instance]
-        instance gen_buffs[3].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   71. prim_lc_sync#(NumCopies=12).gen_buffs[4].lc_en_out [3:0]  [instance]
-        instance gen_buffs[4].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   72. prim_lc_sync#(NumCopies=12).gen_buffs[4].lc_en_out [3:0]  [instance]
-        instance gen_buffs[4].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   73. prim_lc_sync#(NumCopies=12).gen_buffs[4].lc_en_out [3:0]  [instance]
-        instance gen_buffs[4].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   74. prim_lc_sync#(NumCopies=12).gen_buffs[4].lc_en_out [3:0]  [instance]
-        instance gen_buffs[4].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   75. prim_lc_sync#(NumCopies=12).gen_buffs[5].lc_en_out [3:0]  [instance]
-        instance gen_buffs[5].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   76. prim_lc_sync#(NumCopies=12).gen_buffs[5].lc_en_out [3:0]  [instance]
-        instance gen_buffs[5].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   77. prim_lc_sync#(NumCopies=12).gen_buffs[5].lc_en_out [3:0]  [instance]
-        instance gen_buffs[5].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   78. prim_lc_sync#(NumCopies=12).gen_buffs[5].lc_en_out [3:0]  [instance]
-        instance gen_buffs[5].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   79. prim_lc_sync#(NumCopies=12).gen_buffs[6].lc_en_out [3:0]  [instance]
-        instance gen_buffs[6].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   80. prim_lc_sync#(NumCopies=12).gen_buffs[6].lc_en_out [3:0]  [instance]
-        instance gen_buffs[6].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   81. prim_lc_sync#(NumCopies=12).gen_buffs[6].lc_en_out [3:0]  [instance]
-        instance gen_buffs[6].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   82. prim_lc_sync#(NumCopies=12).gen_buffs[6].lc_en_out [3:0]  [instance]
-        instance gen_buffs[6].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   83. prim_lc_sync#(NumCopies=12).gen_buffs[7].lc_en_out [3:0]  [instance]
-        instance gen_buffs[7].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   84. prim_lc_sync#(NumCopies=12).gen_buffs[7].lc_en_out [3:0]  [instance]
-        instance gen_buffs[7].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   85. prim_lc_sync#(NumCopies=12).gen_buffs[7].lc_en_out [3:0]  [instance]
-        instance gen_buffs[7].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   86. prim_lc_sync#(NumCopies=12).gen_buffs[7].lc_en_out [3:0]  [instance]
-        instance gen_buffs[7].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   87. prim_lc_sync#(NumCopies=12).gen_buffs[8].lc_en_out [3:0]  [instance]
-        instance gen_buffs[8].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   88. prim_lc_sync#(NumCopies=12).gen_buffs[8].lc_en_out [3:0]  [instance]
-        instance gen_buffs[8].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   89. prim_lc_sync#(NumCopies=12).gen_buffs[8].lc_en_out [3:0]  [instance]
-        instance gen_buffs[8].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   90. prim_lc_sync#(NumCopies=12).gen_buffs[8].lc_en_out [3:0]  [instance]
-        instance gen_buffs[8].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   91. prim_lc_sync#(NumCopies=12).gen_buffs[9].lc_en_out [3:0]  [instance]
-        instance gen_buffs[9].gen_bits[0].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   92. prim_lc_sync#(NumCopies=12).gen_buffs[9].lc_en_out [3:0]  [instance]
-        instance gen_buffs[9].gen_bits[1].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   93. prim_lc_sync#(NumCopies=12).gen_buffs[9].lc_en_out [3:0]  [instance]
-        instance gen_buffs[9].gen_bits[2].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
-        reach anything observable
-   94. prim_lc_sync#(NumCopies=12).gen_buffs[9].lc_en_out [3:0]  [instance]
-        instance gen_buffs[9].gen_bits[3].u_prim_buf (prim_buf#(Impl=0)): none of its outputs can
         reach anything observable
 
   depth: a combinational path with more levels of logic than -max-depth
@@ -2822,9 +2673,9 @@ Violations: 1365, 1168 waived
    43. otbn_loop_controller#(ImemAddrWidth=12,WLEN=256,BaseWordsPerWLEN=8,NFlagGroups=2,+11 more).current_loop_q [0]  [path]  otbn_loop_controller.sv:41.15-41.29
         the longest combinational path into this register is 47 levels deep (limit 40); it starts at
         u_otbn.u_imem.u_mem.gen_generic.u_impl_generic.rdata_o [15], enters this instance on
-        branch_taken_i after 39 levels and goes through loop_branch_err, loop_err_o; 1 more register
-        of this instance ends a path from the same start: loop_active_q (47) (in instance
-        u_otbn.u_otbn_core.u_otbn_controller.u_otbn_loop_controller)
+        branch_taken_i after 39 levels and goes through loop_branch_err, loop_err_o, current_loop_d
+        [0]; 1 more register of this instance ends a path from the same start: loop_active_q (47)
+        (in instance u_otbn.u_otbn_core.u_otbn_controller.u_otbn_loop_controller)
    44. otbn_mac_bignum#(WLEN=256,BaseWordsPerWLEN=8,NFlagGroups=2,GprAw=5,+10 more).acc_q [0]  [path]  otbn_mac_bignum.sv:39.20-39.25
         the longest combinational path into this register is 70 levels deep (limit 40); it starts at
         u_otbn.u_imem.u_mem.gen_generic.u_impl_generic.rdata_o [20], enters this instance on
@@ -2881,25 +2732,25 @@ Violations: 1365, 1168 waived
         after 57 levels and goes through integ_chk_req_d [2]; 3 more registers of this instance end
         a path from the same start: cnsty_cnt_q (46), cnsty_chk_req_q (45), integ_cnt_q (45) (in
         instance u_otp_ctrl.u_otp_ctrl_lfsr_timer)
-   54. otp_ctrl_part_buf#(Info=939550726,DataDefault=1664'bxxxxxxxxxxxxxxxx...,NumSramKeyReqSlots=2,OtpByteAddrWidth=11,+234 more).cnt_q [0]  [path]  otp_ctrl_part_buf.sv:150.31-150.36
+   54. otp_ctrl_part_buf#(Info=939550726,DataDefault=1664'b0000000000000000...,NumSramKeyReqSlots=2,OtpByteAddrWidth=11,+234 more).cnt_q [0]  [path]  otp_ctrl_part_buf.sv:150.31-150.36
         the longest combinational path into this register is 59 levels deep (limit 40); it starts at
         u_xbar_main.u_asf_28.reqfifo.fifo_rptr [0], enters this instance on scrmbl_ready_i after 54
         levels and goes through cnt_en, cnt_d [0]; 2 more registers of this instance end a path from
         the same start: dout_gate_q (57), error_q (56) (in instance
         u_otp_ctrl.gen_partitions[2].gen_buffered.u_part_buf)
-   55. otp_ctrl_part_buf#(Info=994055183,DataDefault=320'bxxxxxxxxxxxxxxxx...,NumSramKeyReqSlots=2,OtpByteAddrWidth=11,+234 more).cnt_q [0]  [path]  otp_ctrl_part_buf.sv:150.31-150.36
+   55. otp_ctrl_part_buf#(Info=994055183,DataDefault=320'b0000000000000000...,NumSramKeyReqSlots=2,OtpByteAddrWidth=11,+234 more).cnt_q [0]  [path]  otp_ctrl_part_buf.sv:150.31-150.36
         the longest combinational path into this register is 59 levels deep (limit 40); it starts at
         u_xbar_main.u_asf_28.reqfifo.fifo_rptr [0], enters this instance on scrmbl_ready_i after 54
         levels and goes through cnt_en, cnt_d [0]; 2 more registers of this instance end a path from
         the same start: dout_gate_q (57), error_q (56) (in instance
         u_otp_ctrl.gen_partitions[3].gen_buffered.u_part_buf)
-   56. otp_ctrl_part_buf#(Info=1004547103,DataDefault=704'bxxxxxxxxxxxxxxxx...,NumSramKeyReqSlots=2,OtpByteAddrWidth=11,+234 more).cnt_q [0]  [path]  otp_ctrl_part_buf.sv:150.31-150.36
+   56. otp_ctrl_part_buf#(Info=1004547103,DataDefault=704'b0000000000000000...,NumSramKeyReqSlots=2,OtpByteAddrWidth=11,+234 more).cnt_q [0]  [path]  otp_ctrl_part_buf.sv:150.31-150.36
         the longest combinational path into this register is 59 levels deep (limit 40); it starts at
         u_xbar_main.u_asf_28.reqfifo.fifo_rptr [0], enters this instance on scrmbl_ready_i after 54
         levels and goes through cnt_en, cnt_d [0]; 2 more registers of this instance end a path from
         the same start: dout_gate_q (57), error_q (56) (in instance
         u_otp_ctrl.gen_partitions[4].gen_buffered.u_part_buf)
-   57. otp_ctrl_part_buf#(Info=1027619887,DataDefault=960'bxxxxxxxxxxxxxxxx...,NumSramKeyReqSlots=2,OtpByteAddrWidth=11,+234 more).cnt_q [0]  [path]  otp_ctrl_part_buf.sv:150.31-150.36
+   57. otp_ctrl_part_buf#(Info=1027619887,DataDefault=960'b0000000000000000...,NumSramKeyReqSlots=2,OtpByteAddrWidth=11,+234 more).cnt_q [0]  [path]  otp_ctrl_part_buf.sv:150.31-150.36
         the longest combinational path into this register is 59 levels deep (limit 40); it starts at
         u_xbar_main.u_asf_28.reqfifo.fifo_rptr [0], enters this instance on scrmbl_ready_i after 54
         levels and goes through cnt_en, cnt_d [0]; 2 more registers of this instance end a path from
@@ -3143,95 +2994,483 @@ Violations: 1365, 1168 waived
         at u_xbar_main.u_sm1_30.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr [0], enters this
         instance on wdata_i [18] after 164 levels (in instance
         u_xbar_main.u_sm1_30.u_devicefifo.rspfifo)
-       ... and 85 more (-max-violations 100; the JSON file has them all)
+       ... and 91 more (-max-violations 100; the JSON file has them all)
 
   latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).access_fault [0]  [inferred]  ibex_pmp.sv:40.47-40.59
-        latch inferred (1 bit): process $proc$ibex_pmp.sv:107$N does not assign it on every path
-    2. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).access_fault [1]  [inferred]  ibex_pmp.sv:40.47-40.59
-        latch inferred (1 bit): process $proc$ibex_pmp.sv:107$N does not assign it on every path
-    3. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_err_o [0]  [inferred]  ibex_pmp.sv:26.37-26.50
-        latch inferred (1 bit): process $proc$ibex_pmp.sv:107$N does not assign it on every path
-    4. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_err_o [1]  [inferred]  ibex_pmp.sv:26.37-26.50
-        latch inferred (1 bit): process $proc$ibex_pmp.sv:107$N does not assign it on every path
-    5. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_err_o[0]  [inferred]  ibex_pmp.sv:26.37-26.50
-        latch inferred (1 bit): process $proc$ibex_pmp.sv:107$N does not assign it on every path
-    6. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_err_o[1]  [inferred]  ibex_pmp.sv:26.37-26.50
-        latch inferred (1 bit): process $proc$ibex_pmp.sv:107$N does not assign it on every path
-    7. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [11:10]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-    8. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [13:12]  [inferred]  usbdev.sv:92.19-92.25
+    1. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).hw2reg [929:162]  [inferred]  aes_core.sv:43.39-43.45
+        latch inferred (768 bits): process $proc$aes_core.sv:589$N does not assign it on every
+        path
+    2. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).hw2reg [933:930]  [inferred]  aes_core.sv:43.39-43.45
+        latch inferred (4 bits): process $proc$aes_core.sv:583$N does not assign it on every
+        path
+    3. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).event_host_lost  [inferred]  usbdev.sv:125.22-125.37
+        latch inferred (1 bit): process $proc$usbdev.sv:641$N does not assign it on every path
+    4. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [59:58]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-    9. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [15:14]  [inferred]  usbdev.sv:92.19-92.25
+    5. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [61:60]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   10. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [17:16]  [inferred]  usbdev.sv:92.19-92.25
+    6. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [63:62]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   11. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [19:18]  [inferred]  usbdev.sv:92.19-92.25
+    7. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [65:64]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   12. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [21:20]  [inferred]  usbdev.sv:92.19-92.25
+    8. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [67:66]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   13. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [23:22]  [inferred]  usbdev.sv:92.19-92.25
+    9. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [69:68]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   14. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [25:24]  [inferred]  usbdev.sv:92.19-92.25
+   10. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [71:70]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   15. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [27:26]  [inferred]  usbdev.sv:92.19-92.25
+   11. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [73:72]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   16. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [29:28]  [inferred]  usbdev.sv:92.19-92.25
+   12. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [75:74]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   17. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [31:30]  [inferred]  usbdev.sv:92.19-92.25
+   13. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [77:76]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   18. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [33:32]  [inferred]  usbdev.sv:92.19-92.25
+   14. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [79:78]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   19. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [35:34]  [inferred]  usbdev.sv:92.19-92.25
+   15. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [81:80]  [inferred]  usbdev.sv:92.19-92.25
         latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   20. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [37:36]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   21. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [39:38]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   22. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [41:40]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   23. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [43:42]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   24. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [45:44]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   25. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [47:46]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   26. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [49:48]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   27. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [51:50]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   28. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [53:52]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
-   29. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [55:54]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:466$N does not assign it on every path
-   30. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [57:56]  [inferred]  usbdev.sv:92.19-92.25
-        latch inferred (2 bits): process $proc$usbdev.sv:458$N does not assign it on every path
+   16. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [188:82]  [inferred]  usbdev.sv:92.19-92.25
+        latch inferred (107 bits): process $proc$usbdev.sv:641$N does not assign it on every
+        path
+   17. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).rx_rdata [16:0]  [inferred]  usbdev.sv:173.57-173.65
+        latch inferred (17 bits): process $proc$usbdev.sv:641$N does not assign it on every path
 
   multidriven: a signal with more than one driver
-    1. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).flash_o [457:449]  [multidriven]  flash_ctrl.sv:42.28-42.35
-        signal has 2 drivers (9 bits): port Y[192] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos); constant in connect
-        \region_cfgs [200:192] = 9'100000000
-    2. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).flash_o [465:458]  [multidriven]  flash_ctrl.sv:42.28-42.35
-        signal has 2 drivers (8 bits): port Y[201] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos); constant in connect
-        \region_cfgs [208:201] = 8'00000000
-    3. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).flash_o [471:466]  [multidriven]  flash_ctrl.sv:42.28-42.35
-        signal has 2 drivers (6 bits): port reg2hw[227] of cell u_reg
-        (flash_ctrl_reg_top#(RegNumBanks=2,RegPagesPerBank=128,RegBusPgmResBytes=64,RegPageWidth=7,+99
-        more)); port Y[209] of cell $auto$module.cpp:import_continuous_assign$N ($pos)
-    4. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).flash_o [472]  [multidriven]  flash_ctrl.sv:42.28-42.35
-        signal has 2 drivers (1 bit): port Y[215] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos); constant in connect
-        \region_cfgs [215] = 1'1
-    5. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_err_o [1:0]  [multidriven]  ibex_pmp.sv:26.37-26.50
+    1. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).hw2reg [293:162]  [multidriven]  aes_core.sv:43.39-43.45
+        signal has 2 drivers (132 bits): process assignment target in combinational process
+        $proc$aes_core.sv:559$N; process assignment target in combinational process
+        $proc$aes_core.sv:589$N
+    2. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).hw2reg [421:294]  [multidriven]  aes_core.sv:43.39-43.45
+        signal has 3 drivers (128 bits): process assignment target in combinational process
+        $proc$aes_core.sv:559$N; process assignment target in combinational process
+        $proc$aes_core.sv:583$N; process assignment target in combinational process
+        $proc$aes_core.sv:589$N
+    3. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).hw2reg [921:422]  [multidriven]  aes_core.sv:43.39-43.45
+        signal has 4 drivers (500 bits): process assignment target in combinational process
+        $proc$aes_core.sv:559$N; process assignment target in combinational process
+        $proc$aes_core.sv:576$N; process assignment target in combinational process
+        $proc$aes_core.sv:583$N (and 1 more)
+    4. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).hw2reg [929:922]  [multidriven]  aes_core.sv:43.39-43.45
+        signal has 3 drivers (8 bits): process assignment target in combinational process
+        $proc$aes_core.sv:576$N; process assignment target in combinational process
+        $proc$aes_core.sv:583$N; process assignment target in combinational process
+        $proc$aes_core.sv:589$N
+    5. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).hw2reg [933:930]  [multidriven]  aes_core.sv:43.39-43.45
+        signal has 2 drivers (4 bits): process assignment target in combinational process
+        $proc$aes_core.sv:576$N; process assignment target in combinational process
+        $proc$aes_core.sv:583$N
+    6. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).event_host_lost  [multidriven]  usbdev.sv:125.22-125.37
+        signal has 4 drivers (1 bit): port q_o[1] of cell syncevent
+        (usbdev_flop_2syncpulse#(Width=5)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+    7. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [59:58]  [multidriven]  usbdev.sv:92.19-92.25
         signal has 2 drivers (2 bits): process assignment target in combinational process
-        $proc$ibex_pmp.sv:107$N; process assignment target in combinational process
-        $proc$ibex_pmp.sv:107$N
-    6. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [57:10]  [multidriven]  usbdev.sv:92.19-92.25
-        signal has 2 drivers (48 bits): process assignment target in combinational process
         $proc$usbdev.sv:458$N; process assignment target in combinational process
-        $proc$usbdev.sv:466$N
+        $proc$usbdev.sv:641$N
+    8. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [61:60]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+    9. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [63:62]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   10. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [65:64]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   11. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [67:66]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   12. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [69:68]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   13. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [71:70]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   14. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [73:72]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   15. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [75:74]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   16. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [77:76]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   17. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [79:78]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   18. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [81:80]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 2 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   19. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [83:82]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   20. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [85:84]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   21. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [87:86]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   22. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [89:88]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   23. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [91:90]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   24. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [93:92]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   25. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [95:94]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   26. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [97:96]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   27. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [99:98]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   28. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [101:100]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   29. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [103:102]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   30. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [105:104]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 3 drivers (2 bits): process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N; process assignment target in combinational process
+        $proc$usbdev.sv:641$N
+   31. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [107:106]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port Y[13] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   32. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [109:108]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port Y[15] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:466$N (and 1 more)
+   33. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [111:110]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port Y[12] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   34. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [113:112]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port Y[6] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:466$N (and 1 more)
+   35. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [115:114]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port Y[8] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   36. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [117:116]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port Y[10] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:466$N (and 1 more)
+   37. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [119:118]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port Y[0] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   38. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [121:120]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port Y[2] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:466$N (and 1 more)
+   39. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [122]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port Y[4] of cell $mux$usbdev.sv:223$N ($mux); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   40. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [123]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port Y[0] of cell $not$usbdev.sv:177$N ($not); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   41. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [125:124]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port rdepth_o[0] of cell usbdev_rxfifo
+        (prim_fifo_async#(Width=17,Depth=4)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   42. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [126]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port rdepth_o[2] of cell usbdev_rxfifo
+        (prim_fifo_async#(Width=17,Depth=4)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   43. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [127]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port Y[0] of cell $not$usbdev.sv:176$N ($not); process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   44. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [129:128]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port wdepth_o[0] of cell usbdev_avfifo
+        (prim_fifo_async#(Width=5,Depth=4)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   45. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [130]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port wdepth_o[2] of cell usbdev_avfifo
+        (prim_fifo_async#(Width=5,Depth=4)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   46. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [131]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port sys_usb_sense_o[0] of cell i_usbdev_iomux
+        (usbdev_iomux#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28
+        more)); process assignment target in combinational process $proc$usbdev.sv:353$N;
+        process assignment target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   47. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [133:132]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port q_o[11] of cell cdc_usb_to_sys
+        (prim_flop_2sync#(Width=14,ResetValue=0)); process assignment target in combinational
+        process $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   48. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [134]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port q_o[13] of cell cdc_usb_to_sys
+        (prim_flop_2sync#(Width=14,ResetValue=0)); process assignment target in combinational
+        process $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   49. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [137:136]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port q_o[0] of cell cdc_usb_to_sys
+        (prim_flop_2sync#(Width=14,ResetValue=0)); process assignment target in combinational
+        process $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   50. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [139:138]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port q_o[2] of cell cdc_usb_to_sys
+        (prim_flop_2sync#(Width=14,ResetValue=0)); process assignment target in combinational
+        process $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   51. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [141:140]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port q_o[4] of cell cdc_usb_to_sys
+        (prim_flop_2sync#(Width=14,ResetValue=0)); process assignment target in combinational
+        process $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   52. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [143:142]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port q_o[6] of cell cdc_usb_to_sys
+        (prim_flop_2sync#(Width=14,ResetValue=0)); process assignment target in combinational
+        process $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   53. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [145:144]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): port q_o[8] of cell cdc_usb_to_sys
+        (prim_flop_2sync#(Width=14,ResetValue=0)); process assignment target in combinational
+        process $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   54. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [146]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port q_o[10] of cell cdc_usb_to_sys
+        (prim_flop_2sync#(Width=14,ResetValue=0)); process assignment target in combinational
+        process $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   55. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [147]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port dst_pulse_o[0] of cell usbdev_devclr (prim_pulse_sync);
+        process assignment target in combinational process $proc$usbdev.sv:353$N; process
+        assignment target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   56. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [149:148]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): constant in connect \hw2reg [154:148] = 7'0000000; process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:466$N (and 1 more)
+   57. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [151:150]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): constant in connect \hw2reg [154:148] = 7'0000000; process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   58. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [153:152]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (2 bits): constant in connect \hw2reg [154:148] = 7'0000000; process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:466$N (and 1 more)
+   59. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [154]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): constant in connect \hw2reg [154:148] = 7'0000000; process
+        assignment target in combinational process $proc$usbdev.sv:353$N; process assignment
+        target in combinational process $proc$usbdev.sv:458$N (and 1 more)
+   60. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [155]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_link_out_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   61. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [156]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_link_out_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   62. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [157]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_connected
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   63. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [158]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_connected
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   64. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [159]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_frame
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   65. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [160]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_frame
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   66. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [161]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_rx_bitstuff_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   67. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [162]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_rx_bitstuff_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   68. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [163]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_rx_pid_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   69. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [164]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_rx_pid_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   70. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [165]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_rx_crc_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   71. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [166]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_rx_crc_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   72. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [167]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_link_in_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   73. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [168]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_link_in_err
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   74. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [169]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_av_overflow
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   75. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [170]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_av_overflow
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   76. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [171]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_rx_full
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   77. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [172]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_rx_full
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   78. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [173]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_av_empty
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   79. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [174]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_av_empty
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   80. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [175]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_link_resume
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   81. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [176]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_link_resume
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   82. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [177]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_link_suspend
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   83. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [178]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_link_suspend
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   84. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [179]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_link_reset
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   85. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [180]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_link_reset
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   86. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [181]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_host_lost
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   87. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [182]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_host_lost
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   88. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [183]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_disconnected
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   89. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [184]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_disconnected
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   90. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [185]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_hw_pkt_sent
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
+   91. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [186]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_hw_pkt_sent
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   92. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [187]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_de_o[0] of cell intr_hw_pkt_received
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:458$N (and 1 more)
+   93. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).hw2reg [188]  [multidriven]  usbdev.sv:92.19-92.25
+        signal has 4 drivers (1 bit): port hw2reg_intr_state_d_o[0] of cell intr_hw_pkt_received
+        (prim_intr_hw#(Width=1,FlopOutput=1)); process assignment target in combinational process
+        $proc$usbdev.sv:353$N; process assignment target in combinational process
+        $proc$usbdev.sv:466$N (and 1 more)
 
   rdc: a signal that crosses to another reset domain without a synchronizer
     1. aes_cipher_core#(AES192Enable=0,Masking=0,SBoxImpl=0,SecAllowForcingMasks=0,+16 more).key_dec_q [255:0]  [logic]  aes_cipher_core.sv:171.39-171.48
@@ -4147,6 +4386,14 @@ Violations: 1365, 1168 waived
         (in instance u_usbdev.usbdev_rxfifo)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
+     - prim_generic_flop#(Width=10,ResetValue=480).q_o [9:0]  [reconvergence]  WAIVED  prim_generic_flop.sv:15.28-15.31
+        register combines 6 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
+        cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi.u_state_regs.gen_generic.u_impl_generic)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
      - prim_generic_flop#(Width=16,ResetValue=49275).q_o [15:0]  [reconvergence]  WAIVED  prim_generic_flop.sv:15.28-15.31
         register combines 10 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
@@ -4446,221 +4693,217 @@ Violations: 1365, 1168 waived
         entropy_src_xht_o[0] of cell u_entropy_src_core
         (entropy_src_core#(EsFifoDepth=2,RNG_BUS_WIDTH=4,CSRNG_BUS_WIDTH=384,FIPS_BUS_WIDTH=1,+50
         more))
-   31. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).info_page_cfgs [25199:420]  [unused]  flash_ctrl.sv:627.67-627.81
-        wire is driven but never used (24780 bits); driven by: constant in connect \info_page_cfgs
-        [4199:70] = a 4130-bit constant; port cfgs_o[0] of cell
-        gen_info_priv_bank[0].gen_info_priv_type[1].u_info_cfg
-        (flash_ctrl_info_cfg#(Bank=0,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more)); constant in
-        connect \info_page_cfgs [8399:4270] = a 4130-bit constant (and 8 more)
-   32. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).reg2hw_info_page_cfgs [4199:70]  [unused]  flash_ctrl.sv:626.67-626.88
-        wire is driven but never used (4130 bits) [same net as
-        $auto$module.cpp:import_continuous_assign$N [70]]; driven by: port Y[70] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos)
-   33. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).reg2hw_info_page_cfgs [8399:4270]  [unused]  flash_ctrl.sv:626.67-626.88
-        wire is driven but never used (4130 bits) [same net as
-        $auto$module.cpp:import_continuous_assign$N [70]]; driven by: port Y[70] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos)
-   34. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).reg2hw_info_page_cfgs [12599:8470]  [unused]  flash_ctrl.sv:626.67-626.88
-        wire is driven but never used (4130 bits) [same net as
-        $auto$module.cpp:import_continuous_assign$N [70]]; driven by: port Y[70] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos)
-   35. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).reg2hw_info_page_cfgs [16799:12670]  [unused]  flash_ctrl.sv:626.67-626.88
-        wire is driven but never used (4130 bits) [same net as
-        $auto$module.cpp:import_continuous_assign$N [70]]; driven by: port Y[70] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos)
-   36. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).reg2hw_info_page_cfgs [20999:16870]  [unused]  flash_ctrl.sv:626.67-626.88
-        wire is driven but never used (4130 bits) [same net as
-        $auto$module.cpp:import_continuous_assign$N [70]]; driven by: port Y[70] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos)
-   37. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).reg2hw_info_page_cfgs [25199:21070]  [unused]  flash_ctrl.sv:626.67-626.88
-        wire is driven but never used (4130 bits) [same net as
-        $auto$module.cpp:import_continuous_assign$N [70]]; driven by: port Y[70] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos)
-   38. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).region_cfgs [1727:216]  [unused]  flash_ctrl.sv:609.33-609.44
-        wire is driven but never used (1512 bits) [same net as
-        $auto$module.cpp:import_continuous_assign$N [216]]; driven by: port Y[216] of cell
-        $auto$module.cpp:import_continuous_assign$N ($pos)
-   39. flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).region_cfgs [1943:1728]  [unconnected]  flash_ctrl.sv:609.33-609.44
-        wire is neither driven nor used (216 bits)
-   40. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).creator_seed_priv_i  [unused]  flash_ctrl_info_cfg.sv:15.9-15.28
+   31. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).creator_seed_priv_i  [unused]  flash_ctrl_info_cfg.sv:15.9-15.28
         input port is never used (1 bit)
-   41. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).iso_flash_rd_en_i  [unused]  flash_ctrl_info_cfg.sv:18.9-18.26
+   32. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).iso_flash_rd_en_i  [unused]  flash_ctrl_info_cfg.sv:18.9-18.26
         input port is never used (1 bit) [same net as \isolate_pg_cfg [5]]
-   42. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).iso_flash_wr_en_i  [unused]  flash_ctrl_info_cfg.sv:17.9-17.26
+   33. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).iso_flash_wr_en_i  [unused]  flash_ctrl_info_cfg.sv:17.9-17.26
         input port is never used (1 bit) [same net as \isolate_pg_cfg [3], \isolate_pg_cfg [4]]
-   43. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).isolate_pg_cfg [6:0]  [unused]  flash_ctrl_info_cfg.sv:23.19-23.33
+   34. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).isolate_pg_cfg [6:0]  [unused]  flash_ctrl_info_cfg.sv:23.19-23.33
         wire is driven but never used (7 bits); driven by: constant in connect \isolate_pg_cfg = {
         1'1 \iso_flash_rd_en_i \iso_flash_wr_en_i \iso_flash_wr_en_i 3'111 }
-   44. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).owner_seed_priv_i  [unused]  flash_ctrl_info_cfg.sv:16.9-16.26
+   35. flash_ctrl_info_cfg#(Bank=0,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).owner_seed_priv_i  [unused]  flash_ctrl_info_cfg.sv:16.9-16.26
         input port is never used (1 bit)
-   45. flash_ctrl_info_cfg#(Bank=0,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:0]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
-        input port is never used (70 bits) [same net as \cfgs_o [0]]
-   46. flash_ctrl_info_cfg#(Bank=0,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more).cfgs_o [69:0]  [unused]  flash_ctrl_info_cfg.sv:19.45-19.51
-        output port is not read by any instance of the module (70 bits) [same net as \cfgs_i [0]];
-        driven by: constant in connect \cfgs_o [20:14] = 7'0000000; constant in connect \cfgs_o
-        [27:21] = 7'0000000; constant in connect \cfgs_o [34:28] = 7'0000000 (and 5 more)
-   47. flash_ctrl_info_cfg#(Bank=0,InfoSel=2,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:0]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
-        input port is never used (70 bits) [same net as \cfgs_o [0]]
-   48. flash_ctrl_info_cfg#(Bank=0,InfoSel=2,NumBanks=2,PagesPerBank=128,+62 more).cfgs_o [69:0]  [unused]  flash_ctrl_info_cfg.sv:19.45-19.51
-        output port is not read by any instance of the module (70 bits) [same net as \cfgs_i [0]];
-        driven by: constant in connect \cfgs_o [27:21] = 7'0000000; constant in connect \cfgs_o
-        [34:28] = 7'0000000; constant in connect \cfgs_o [41:35] = 7'0000000 (and 4 more)
-   49. flash_ctrl_info_cfg#(Bank=1,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:0]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
-        input port is never used (70 bits) [same net as \cfgs_o [0]]
-   50. flash_ctrl_info_cfg#(Bank=1,InfoSel=0,NumBanks=2,PagesPerBank=128,+62 more).cfgs_o [69:0]  [unused]  flash_ctrl_info_cfg.sv:19.45-19.51
-        output port is not read by any instance of the module (70 bits) [same net as \cfgs_i [0]]
-   51. flash_ctrl_info_cfg#(Bank=1,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:0]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
-        input port is never used (70 bits) [same net as \cfgs_o [0]]
-   52. flash_ctrl_info_cfg#(Bank=1,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more).cfgs_o [69:0]  [unused]  flash_ctrl_info_cfg.sv:19.45-19.51
-        output port is not read by any instance of the module (70 bits) [same net as \cfgs_i [0]];
-        driven by: constant in connect \cfgs_o [20:14] = 7'0000000; constant in connect \cfgs_o
-        [27:21] = 7'0000000; constant in connect \cfgs_o [34:28] = 7'0000000 (and 5 more)
-   53. flash_ctrl_info_cfg#(Bank=1,InfoSel=2,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:0]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
-        input port is never used (70 bits) [same net as \cfgs_o [0]]
-   54. flash_ctrl_info_cfg#(Bank=1,InfoSel=2,NumBanks=2,PagesPerBank=128,+62 more).cfgs_o [69:0]  [unused]  flash_ctrl_info_cfg.sv:19.45-19.51
-        output port is not read by any instance of the module (70 bits) [same net as \cfgs_i [0]];
-        driven by: constant in connect \cfgs_o [27:21] = 7'0000000; constant in connect \cfgs_o
-        [34:28] = 7'0000000; constant in connect \cfgs_o [41:35] = 7'0000000 (and 4 more)
-   55. flash_ctrl_reg_top#(RegNumBanks=2,RegPagesPerBank=128,RegBusPgmResBytes=64,RegPageWidth=7,+99 more).reg2hw [42:11]  [unused]  flash_ctrl_reg_top.sv:22.50-22.56
+   36. flash_ctrl_info_cfg#(Bank=0,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:14]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
+        input port is never used (56 bits)
+   37. flash_ctrl_info_cfg#(Bank=0,InfoSel=2,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:21]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
+        input port is never used (49 bits)
+   38. flash_ctrl_info_cfg#(Bank=1,InfoSel=1,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:14]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
+        input port is never used (56 bits)
+   39. flash_ctrl_info_cfg#(Bank=1,InfoSel=2,NumBanks=2,PagesPerBank=128,+62 more).cfgs_i [69:21]  [unused]  flash_ctrl_info_cfg.sv:14.44-14.50
+        input port is never used (49 bits)
+   40. flash_ctrl_reg_top#(RegNumBanks=2,RegPagesPerBank=128,RegBusPgmResBytes=64,RegPageWidth=7,+99 more).reg2hw [42:11]  [unused]  flash_ctrl_reg_top.sv:22.50-22.56
         output port is not read by any instance of the module (32 bits); driven by: port q[0] of
         cell u_scratch (prim_subreg#(DW=32,SWACCESS="RW",RESVAL=0))
-   56. flash_phy#(NumBanks=2,PagesPerBank=128,BusPgmResBytes=64,DataWidth=64,+60 more).tdo_o  [unused]  flash_phy.sv:34.16-34.21
+   41. flash_phy#(NumBanks=2,PagesPerBank=128,BusPgmResBytes=64,DataWidth=64,+60 more).tdo_o  [unused]  flash_phy.sv:34.16-34.21
         output port is not read by any instance of the module (1 bit) [same net as
         $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$flash_phy.sv:223$N
         ($and)
-   57. gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [160]  [unused]  gpio.sv:26.17-26.23
+   42. gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [160]  [unused]  gpio.sv:26.17-26.23
         wire is driven but never used (1 bit); driven by: port reg2hw[160] of cell u_reg
         (gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12
         more))
-   58. gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [194]  [unused]  gpio.sv:26.17-26.23
+   43. gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [194]  [unused]  gpio.sv:26.17-26.23
         wire is driven but never used (1 bit); driven by: port reg2hw[194] of cell u_reg
         (gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12
         more))
-   59. gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [261]  [unused]  gpio.sv:26.17-26.23
+   44. gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [261]  [unused]  gpio.sv:26.17-26.23
         wire is driven but never used (1 bit); driven by: port reg2hw[261] of cell u_reg
         (gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12
         more))
-   60. gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [295]  [unused]  gpio.sv:26.17-26.23
+   45. gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [295]  [unused]  gpio.sv:26.17-26.23
         wire is driven but never used (1 bit); driven by: port reg2hw[295] of cell u_reg
         (gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12
         more))
-   61. gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [160]  [unused]  gpio_reg_top.sv:17.38-17.44
+   46. gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [160]  [unused]  gpio_reg_top.sv:17.38-17.44
         output port is not read by any instance of the module (1 bit); driven by: port qe[0] of cell
         u_masked_oe_upper_mask (prim_subreg_ext#(DW=16))
-   62. gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [194]  [unused]  gpio_reg_top.sv:17.38-17.44
+   47. gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [194]  [unused]  gpio_reg_top.sv:17.38-17.44
         output port is not read by any instance of the module (1 bit); driven by: port qe[0] of cell
         u_masked_oe_lower_mask (prim_subreg_ext#(DW=16))
-   63. gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [261]  [unused]  gpio_reg_top.sv:17.38-17.44
+   48. gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [261]  [unused]  gpio_reg_top.sv:17.38-17.44
         output port is not read by any instance of the module (1 bit); driven by: port qe[0] of cell
         u_masked_out_upper_mask (prim_subreg_ext#(DW=16))
-   64. gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [295]  [unused]  gpio_reg_top.sv:17.38-17.44
+   49. gpio_reg_top#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).reg2hw [295]  [unused]  gpio_reg_top.sv:17.38-17.44
         output port is not read by any instance of the module (1 bit); driven by: port qe[0] of cell
         u_masked_out_lower_mask (prim_subreg_ext#(DW=16))
-   65. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).msg_fifo_addr [8:0]  [unused]  hmac.sv:54.16-54.29
+   50. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).msg_fifo_addr [8:0]  [unused]  hmac.sv:54.16-54.29
         wire is driven but never used (9 bits); driven by: port addr_o[0] of cell u_tlul_adapter
         (tlul_adapter_sram#(SramAw=9,SramDw=32,Outstanding=1,ByteAccess=1,+3 more))
-   66. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).reg_fifo_wmask [7:1]  [unused]  hmac.sv:68.16-68.30
+   51. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).reg_fifo_wmask [7:1]  [unused]  hmac.sv:68.16-68.30
         wire is driven but never used (7 bits); driven by: port mask_o[1] of cell u_packer
         (prim_packer#(InW=32,OutW=32,HintByteData=0))
-   67. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).reg_fifo_wmask [15:9]  [unused]  hmac.sv:68.16-68.30
+   52. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).reg_fifo_wmask [15:9]  [unused]  hmac.sv:68.16-68.30
         wire is driven but never used (7 bits); driven by: port mask_o[9] of cell u_packer
         (prim_packer#(InW=32,OutW=32,HintByteData=0))
-   68. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).reg_fifo_wmask [23:17]  [unused]  hmac.sv:68.16-68.30
+   53. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).reg_fifo_wmask [23:17]  [unused]  hmac.sv:68.16-68.30
         wire is driven but never used (7 bits); driven by: port mask_o[17] of cell u_packer
         (prim_packer#(InW=32,OutW=32,HintByteData=0))
-   69. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).reg_fifo_wmask [31:25]  [unused]  hmac.sv:68.16-68.30
+   54. hmac#(NumWords=8,HMAC_INTR_STATE_OFFSET=0,HMAC_INTR_ENABLE_OFFSET=4,HMAC_INTR_TEST_OFFSET=8,+26 more).reg_fifo_wmask [31:25]  [unused]  hmac.sv:68.16-68.30
         wire is driven but never used (7 bits); driven by: port mask_o[25] of cell u_packer
         (prim_packer#(InW=32,OutW=32,HintByteData=0))
-   70. ibex_alu#(RV32B=0,PMP_MAX_REGIONS=16,PMP_CFG_W=8,PMP_I=0,+15 more).bfp_len [4:0]  [unused]  ibex_alu.sv:239.16-239.23
+   55. ibex_alu#(RV32B=0,PMP_MAX_REGIONS=16,PMP_CFG_W=8,PMP_I=0,+15 more).bfp_len [4:0]  [unused]  ibex_alu.sv:239.16-239.23
         wire is driven but never used (5 bits) [same net as \operand_b_i [24]]; driven by: port Y[0]
         of cell $not$ibex_alu.sv:247$N ($not)
-   71. ibex_compressed_decoder#(PMP_MAX_REGIONS=16,PMP_CFG_W=8,PMP_I=0,PMP_D=1,+14 more).clk_i  [unused]  ibex_compressed_decoder.sv:17.25-17.30
+   56. ibex_compressed_decoder#(PMP_MAX_REGIONS=16,PMP_CFG_W=8,PMP_I=0,PMP_D=1,+14 more).clk_i  [unused]  ibex_compressed_decoder.sv:17.25-17.30
         input port is never used (1 bit)
-   72. ibex_compressed_decoder#(PMP_MAX_REGIONS=16,PMP_CFG_W=8,PMP_I=0,PMP_D=1,+14 more).rst_ni  [unused]  ibex_compressed_decoder.sv:18.25-18.31
+   57. ibex_compressed_decoder#(PMP_MAX_REGIONS=16,PMP_CFG_W=8,PMP_I=0,PMP_D=1,+14 more).rst_ni  [unused]  ibex_compressed_decoder.sv:18.25-18.31
         input port is never used (1 bit)
-   73. ibex_controller#(WritebackStage=1,BranchPredictor=0,PMP_MAX_REGIONS=16,PMP_CFG_W=8,+16 more).branch_not_set_i  [unused]  ibex_controller.sv:68.35-68.51
+   58. ibex_controller#(WritebackStage=1,BranchPredictor=0,PMP_MAX_REGIONS=16,PMP_CFG_W=8,+16 more).branch_not_set_i  [unused]  ibex_controller.sv:68.35-68.51
         input port is never used (1 bit)
-   74. ibex_core#(PMPEnable=1,PMPGranularity=0,PMPNumRegions=16,MHPMCounterNum=10,+33 more).alert_major_o  [unused]  ibex_core.sv:106.25-106.38
+   59. ibex_core#(PMPEnable=1,PMPGranularity=0,PMPNumRegions=16,MHPMCounterNum=10,+33 more).alert_major_o  [unused]  ibex_core.sv:106.25-106.38
         output port is not read by any instance of the module (1 bit) [same net as
         $auto$rtlil.cc:Or$N]; driven by: port Y[0] of cell $or$ibex_core.sv:897$N ($or)
-   75. ibex_core#(PMPEnable=1,PMPGranularity=0,PMPNumRegions=16,MHPMCounterNum=10,+33 more).alert_minor_o  [unused]  ibex_core.sv:105.25-105.38
+   60. ibex_core#(PMPEnable=1,PMPGranularity=0,PMPNumRegions=16,MHPMCounterNum=10,+33 more).alert_minor_o  [unused]  ibex_core.sv:105.25-105.38
         output port is not read by any instance of the module (1 bit); driven by: constant in
         connect \alert_minor_o = 1'0
-   76. ibex_csr#(Width=1,ShadowCopy=0,ResetValue=0).rd_error_o  [unused]  ibex_csr.sv:23.30-23.40
+   61. ibex_csr#(Width=1,ShadowCopy=0,ResetValue=0).rd_error_o  [unused]  ibex_csr.sv:23.30-23.40
         output port is not read by any instance of the module (1 bit); driven by: constant in
         connect \rd_error_o = 1'0
-   77. ibex_csr#(Width=3,ShadowCopy=0,ResetValue=4).rd_error_o  [unused]  ibex_csr.sv:23.30-23.40
+   62. ibex_csr#(Width=3,ShadowCopy=0,ResetValue=4).rd_error_o  [unused]  ibex_csr.sv:23.30-23.40
         output port is not read by any instance of the module (1 bit); driven by: constant in
         connect \rd_error_o = 1'0
-   78. ibex_csr#(Width=18,ShadowCopy=0,ResetValue=0).rd_error_o  [unused]  ibex_csr.sv:23.30-23.40
+   63. ibex_csr#(Width=18,ShadowCopy=0,ResetValue=0).rd_error_o  [unused]  ibex_csr.sv:23.30-23.40
         output port is not read by any instance of the module (1 bit); driven by: constant in
         connect \rd_error_o = 1'0
-   79. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1073741827).rd_error_o  [unused]  ibex_csr.sv:23.30-23.40
+   64. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1073741827).rd_error_o  [unused]  ibex_csr.sv:23.30-23.40
         output port is not read by any instance of the module (1 bit); driven by: constant in
         connect \rd_error_o = 1'0
-   80. ibex_decoder#(RV32E=0,RV32M=3,RV32B=0,BranchTargetALU=1,+18 more).clk_i  [unused]  ibex_decoder.sv:22.34-22.39
+   65. ibex_decoder#(RV32E=0,RV32M=3,RV32B=0,BranchTargetALU=1,+18 more).clk_i  [unused]  ibex_decoder.sv:22.34-22.39
         input port is never used (1 bit)
-   81. ibex_decoder#(RV32E=0,RV32M=3,RV32B=0,BranchTargetALU=1,+18 more).rst_ni  [unused]  ibex_decoder.sv:23.34-23.40
+   66. ibex_decoder#(RV32E=0,RV32M=3,RV32B=0,BranchTargetALU=1,+18 more).rst_ni  [unused]  ibex_decoder.sv:23.34-23.40
         input port is never used (1 bit)
-   82. ibex_id_stage#(RV32E=0,RV32M=3,RV32B=0,DataIndTiming=0,+22 more).rf_rd_a_wb_match_o  [unused]  ibex_id_stage.sv:160.39-160.57
+   67. ibex_id_stage#(RV32E=0,RV32M=3,RV32B=0,DataIndTiming=0,+22 more).rf_rd_a_wb_match_o  [unused]  ibex_id_stage.sv:160.39-160.57
         output port is not read by any instance of the module (1 bit) [same net as
         $auto$rtlil.cc:And$N, \gen_stall_mem.rf_rd_a_wb_match]; driven by: port Y[0] of
         cell $and$ibex_id_stage.sv:897$N ($and)
-   83. ibex_id_stage#(RV32E=0,RV32M=3,RV32B=0,DataIndTiming=0,+22 more).rf_rd_b_wb_match_o  [unused]  ibex_id_stage.sv:161.39-161.57
+   68. ibex_id_stage#(RV32E=0,RV32M=3,RV32B=0,DataIndTiming=0,+22 more).rf_rd_b_wb_match_o  [unused]  ibex_id_stage.sv:161.39-161.57
         output port is not read by any instance of the module (1 bit) [same net as
         $auto$rtlil.cc:And$N, \gen_stall_mem.rf_rd_b_wb_match]; driven by: port Y[0] of
         cell $and$ibex_id_stage.sv:898$N ($and)
-   84. ibex_id_stage#(RV32E=0,RV32M=3,RV32B=0,DataIndTiming=0,+22 more).rf_ren_a_o  [unused]  ibex_id_stage.sv:153.39-153.49
+   69. ibex_id_stage#(RV32E=0,RV32M=3,RV32B=0,DataIndTiming=0,+22 more).rf_ren_a_o  [unused]  ibex_id_stage.sv:153.39-153.49
         output port is not read by any instance of the module (1 bit) [same net as \rf_ren_a];
         driven by: port rf_ren_a_o[0] of cell decoder_i
         (ibex_decoder#(RV32E=0,RV32M=3,RV32B=0,BranchTargetALU=1,+18 more))
-   85. ibex_id_stage#(RV32E=0,RV32M=3,RV32B=0,DataIndTiming=0,+22 more).rf_ren_b_o  [unused]  ibex_id_stage.sv:154.39-154.49
+   70. ibex_id_stage#(RV32E=0,RV32M=3,RV32B=0,DataIndTiming=0,+22 more).rf_ren_b_o  [unused]  ibex_id_stage.sv:154.39-154.49
         output port is not read by any instance of the module (1 bit) [same net as \rf_ren_b];
         driven by: port rf_ren_b_o[0] of cell decoder_i
         (ibex_decoder#(RV32E=0,RV32M=3,RV32B=0,BranchTargetALU=1,+18 more))
-   86. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=1,+21 more).instr_new_id_o  [unused]  ibex_if_stage.sv:41.35-41.49
+   71. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=1,+21 more).instr_new_id_o  [unused]  ibex_if_stage.sv:41.35-41.49
         output port is not read by any instance of the module (1 bit) [same net as \instr_new_id_q];
         driven by: process assignment target in clocked process $proc$ibex_if_stage.sv:350$N
-   87. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).clk_i  [unused]  ibex_pmp.sv:15.37-15.42
+   72. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).clk_i  [unused]  ibex_pmp.sv:15.37-15.42
         input port is never used (1 bit)
-   88. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_addr_i [1:0]  [unused]  ibex_pmp.sv:24.37-24.51
+   73. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_addr_i [1:0]  [unused]  ibex_pmp.sv:24.37-24.51
         input port is never used (2 bits) [same net as \pmp_req_addr_i[0] [0]]
-   89. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_addr_i [35:34]  [unused]  ibex_pmp.sv:24.37-24.51
+   74. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).pmp_req_addr_i [35:34]  [unused]  ibex_pmp.sv:24.37-24.51
         input port is never used (2 bits) [same net as \pmp_req_addr_i[1] [0]]
-   90. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[0] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   75. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[0] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:50$N ($mux)
-   91. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[10] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   76. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[10] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-   92. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[11] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   77. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[11] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-   93. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[12] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   78. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[12] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-   94. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[13] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   79. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[13] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-   95. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[14] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   80. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[14] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-   96. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[15] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   81. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[15] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-   97. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[1] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   82. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[1] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-   98. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[2] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   83. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[2] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-   99. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[3] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   84. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[3] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-  100. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[4] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+   85. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[4] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
         wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
         driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
-       ... and 321 more (-max-violations 100; the JSON file has them all)
+   86. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[5] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+        wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
+        driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
+   87. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[6] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+        wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
+        driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
+   88. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[7] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+        wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
+        driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
+   89. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[8] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+        wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
+        driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
+   90. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).region_start_addr[9] [1:0]  [unused]  ibex_pmp.sv:33.47-33.64
+        wire is driven but never used (2 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
+        driven by: port Y[0] of cell $mux$ibex_pmp.sv:53$N ($mux)
+   91. ibex_pmp#(PMPGranularity=0,PMPNumChan=2,PMPNumRegions=16,PMP_MAX_REGIONS=16,+17 more).rst_ni  [unused]  ibex_pmp.sv:16.37-16.43
+        input port is never used (1 bit)
+   92. ibex_wb_stage#(WritebackStage=1,PMP_MAX_REGIONS=16,PMP_CFG_W=8,PMP_I=0,+15 more).instr_done_wb_o  [unused]  ibex_wb_stage.sv:47.36-47.51
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_wb_stage.sv:112$N
+        ($and)
+   93. keymgr#(AlertAsyncOn=1,RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=769139430,RndCnstRevisionSeed=1772337379,+89 more).aes_key_o [512:0]  [unused]  keymgr.sv:35.23-35.32
+        output port is not read by any instance of the module (513 bits); driven by: port
+        aes_key_o[0] of cell u_sideload_ctrl
+        (keymgr_sideload_key_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28
+        more))
+   94. keymgr#(AlertAsyncOn=1,RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=769139430,RndCnstRevisionSeed=1772337379,+89 more).edn_o  [unused]  keymgr.sv:51.29-51.34
+        output port is not read by any instance of the module (1 bit); driven by: port edn_o[0] of
+        cell u_reseed_ctrl
+        (keymgr_reseed_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28
+        more))
+   95. keymgr#(AlertAsyncOn=1,RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=769139430,RndCnstRevisionSeed=1772337379,+89 more).hmac_key_o [512:0]  [unused]  keymgr.sv:36.23-36.33
+        output port is not read by any instance of the module (513 bits); driven by: port
+        hmac_key_o[0] of cell u_sideload_ctrl
+        (keymgr_sideload_key_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28
+        more))
+   96. kmac#(EnMasking=0,ReuseShare=0,StateW=1600,FnWidth=32,+92 more).entropy_o  [unused]  kmac.sv:36.29-36.38
+        output port is not read by any instance of the module (1 bit); driven by: constant in
+        connect \entropy_o = 1'0
+   97. kmac#(EnMasking=0,ReuseShare=0,StateW=1600,FnWidth=32,+92 more).tlram_addr [8:0]  [unused]  kmac.sv:134.16-134.26
+        wire is driven but never used (9 bits); driven by: port addr_o[0] of cell
+        u_tlul_adapter_msgfifo (tlul_adapter_sram#(SramAw=9,SramDw=32,Outstanding=1,ByteAccess=1,+3
+        more))
+   98. kmac_msgfifo#(OutWidth=64,MsgDepth=10,StateW=1600,FnWidth=32,+30 more).packer_wmask [7:1]  [unused]  kmac_msgfifo.sv:83.24-83.36
+        wire is driven but never used (7 bits); driven by: port mask_o[1] of cell u_packer
+        (prim_packer#(InW=64,OutW=64,HintByteData=1))
+   99. kmac_msgfifo#(OutWidth=64,MsgDepth=10,StateW=1600,FnWidth=32,+30 more).packer_wmask [15:9]  [unused]  kmac_msgfifo.sv:83.24-83.36
+        wire is driven but never used (7 bits); driven by: port mask_o[9] of cell u_packer
+        (prim_packer#(InW=64,OutW=64,HintByteData=1))
+  100. kmac_msgfifo#(OutWidth=64,MsgDepth=10,StateW=1600,FnWidth=32,+30 more).packer_wmask [23:17]  [unused]  kmac_msgfifo.sv:83.24-83.36
+        wire is driven but never used (7 bits); driven by: port mask_o[17] of cell u_packer
+        (prim_packer#(InW=64,OutW=64,HintByteData=1))
+       ... and 283 more (-max-violations 100; the JSON file has them all)
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. ibex_cs_registers#(DbgTriggerEn=1,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+27 more).csr_rdata_int [31:0]  [cell]  ibex_cs_registers.sv:251.16-251.29
@@ -4752,19 +4995,19 @@ Violations: 1365, 1168 waived
 
 Summary
   rule           violations   waived
-  cdc                   264      700
-  cdcbus                 75      435
+  cdc                   262      675
+  cdcbus                 75      439
   clkdata                 1        0
   clkgate                 2        0
-  dead                   94        0
-  depth                 185        0
-  latch                  30        0
-  multidriven             6        0
+  dead                   45        0
+  depth                 191        0
+  latch                  17        0
+  multidriven            93        0
   rdc                   177        0
-  reconv                 56       33
+  reconv                 56       34
   rstsync                 9        0
   stuck                   2        0
-  unused                421        0
+  unused                383        0
   xsource                43        0
-  total                1365     1168
+  total                1356     1148
 ==== end of checkrtl report ====
