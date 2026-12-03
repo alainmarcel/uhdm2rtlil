@@ -1510,7 +1510,9 @@ void UhdmImporter::finalize_unwritten_ff_holds()
                     // A register with a declared initial value that nothing
                     // writes is a legitimate constant -- keep its flop.
                     bool has_init = rb.wire && rb.wire->attributes.count(ID::init);
-                    if (held.count(tb) && !has_init && !written.count(tb)) {
+                    // ... and so is one the source assigns to itself (`c <= c`).
+                    bool self_hold = rb.wire && explicit_self_hold_regs_.count(rb.wire);
+                    if (held.count(tb) && !has_init && !self_hold && !written.count(tb)) {
                         changed = true;
                         continue;
                     }
@@ -1716,6 +1718,81 @@ bool UhdmImporter::ff_body_is_simple(const UHDM::any* stmt) {
         default:
             return false;
     }
+}
+
+// Does a simple always_ff body (ff_body_is_simple) contain a BLOCKING `=`?
+// Only then does it need the SSA cv-threading path: a body of non-blocking
+// writes only is what the comb-style switch structure models, and it must
+// keep that structure -- the SSA path lowered it to $mux cells outside the
+// process, which loses the synchronous-reset `switch` that checkrtl and the
+// synthesis passes read (`if (!rst_n) q1 <= 0; else begin q1 <= d; q2 <= q1;
+// end`, issue #1765).
+bool UhdmImporter::ff_body_has_blocking(const UHDM::any* stmt) {
+    if (!stmt) return false;
+    switch (stmt->VpiType()) {
+        case vpiBegin:
+        case vpiNamedBegin: {
+            VectorOfany* s = begin_block_stmts(stmt);
+            if (s) for (auto x : *s) if (ff_body_has_blocking(x)) return true;
+            return false;
+        }
+        case vpiAssignment: {
+            auto a = any_cast<const assignment*>(stmt);
+            return a && a->VpiBlocking();
+        }
+        case vpiIf: {
+            auto s = any_cast<const UHDM::if_stmt*>(stmt);
+            return s && ff_body_has_blocking(s->VpiStmt());
+        }
+        case vpiIfElse: {
+            auto s = any_cast<const if_else*>(stmt);
+            return s && (ff_body_has_blocking(s->VpiStmt()) ||
+                         ff_body_has_blocking(s->VpiElseStmt()));
+        }
+        default:
+            return false;
+    }
+}
+
+// Names an always_ff body assigns to THEMSELVES (`c <= c`, any branch): a
+// real register that only holds.  Its write is indistinguishable from the
+// hold default in the case tree, so the hold-only clean-ups must not drop it
+// (issue #1765).  Cached per body.
+const std::set<std::string>& UhdmImporter::ff_self_hold_names(const UHDM::any* body) {
+    auto it = ff_self_hold_cache_.find(body);
+    if (it != ff_self_hold_cache_.end()) return it->second;
+    std::set<std::string>& out = ff_self_hold_cache_[body];
+    std::function<void(const any*)> scan = [&](const any* st) {
+        if (!st) return;
+        switch (st->VpiType()) {
+            case vpiBegin: case vpiNamedBegin:
+                if (auto ss = begin_block_stmts(st)) for (auto x : *ss) scan(x);
+                break;
+            case vpiIf:
+                scan(any_cast<const UHDM::if_stmt*>(st)->VpiStmt()); break;
+            case vpiIfElse: {
+                auto ie = any_cast<const if_else*>(st);
+                scan(ie->VpiStmt()); scan(ie->VpiElseStmt()); break;
+            }
+            case vpiCase: {
+                auto cs = any_cast<const case_stmt*>(st);
+                if (cs->Case_items())
+                    for (auto ci : *cs->Case_items()) scan(ci->Stmt());
+                break;
+            }
+            case vpiAssignment: {
+                auto a = any_cast<const assignment*>(st);
+                if (a->Lhs() && a->Rhs() && a->Lhs()->VpiType() == vpiRefObj &&
+                    a->Rhs()->VpiType() == vpiRefObj &&
+                    a->Lhs()->VpiName() == a->Rhs()->VpiName())
+                    out.insert(std::string(a->Lhs()->VpiName()));
+                break;
+            }
+            default: break;
+        }
+    };
+    scan(body);
+    return out;
 }
 
 // Current value of `name` from map `m`, else the registered wire \name.
@@ -2953,7 +3030,8 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                         if (full_temp)
                             body_written_bits(temp_wire, lhs.as_wire(), wb);
                         if (full_temp && wb.empty() &&
-                            !temp_driven_outside_cases(module, temp_wire)) {
+                            !temp_driven_outside_cases(module, temp_wire) &&
+                            !ff_self_hold_names(stmt).count(sig_name)) {
                             drop_hold_only_temp(yosys_proc, temp_wire, lhs, sig_name);
                             continue;
                         }
@@ -3439,7 +3517,8 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                         std::set<int> bb;
                         body_written_bits(temp_wire, orig_wire, bb);
                         if (!bb.empty()) if_written_bits[sig_name] = bb;
-                        else if (!temp_driven_outside_cases(module, temp_wire)) {
+                        else if (!temp_driven_outside_cases(module, temp_wire) &&
+                                 !ff_self_hold_names(stmt).count(sig_name)) {
                             drop_hold_only_temp(yosys_proc, temp_wire,
                                                 RTLIL::SigSpec(orig_wire), sig_name);
                             continue;
@@ -4066,7 +4145,8 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                     yosys_proc->syncs.push_back(sync);
                     uhdm_trace("      Sync rule created (blocking-assignment fallback)\n");
                     log_flush();
-                } else if (gen_scope_stack.empty() && ff_body_is_simple(stmt)) {
+                } else if (gen_scope_stack.empty() && ff_body_is_simple(stmt) &&
+                           ff_body_has_blocking(stmt)) {
                     // SSA cv-threading path: full-wire scalar blocking/non-
                     // blocking assignments + if/if-else.  Threads each blocking
                     // var's value so an NB assignment snapshots it at that point
@@ -4110,6 +4190,13 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                     // implementation to produce a proper switch/case structure inside
                     // the process body (matching Verilog frontend output).
                     uhdm_trace("      No memory writes detected, using comb-style switch structure\n");
+                    // A register the source assigns to ITSELF (`c <= c`) is a
+                    // real flop that only holds (read_verilog keeps it, checkrtl
+                    // reports it as stuck); its write looks exactly like the hold
+                    // default, so finalize_unwritten_ff_holds must be told.
+                    for (const auto& nm : ff_self_hold_names(stmt))
+                        if (RTLIL::Wire* w = find_wire_in_scope(nm))
+                            explicit_self_hold_regs_.insert(w);
                     log_flush();
 
                     if (clock_sig.empty())

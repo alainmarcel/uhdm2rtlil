@@ -1456,6 +1456,12 @@ struct UhdmImporter {
     // interleaved blocking/non-blocking ordering and NB snapshots right where
     // the flat $0\-wire+switch model can't (always03).
     bool ff_body_is_simple(const UHDM::any* stmt);
+    bool ff_body_has_blocking(const UHDM::any* stmt);
+    // Names an always_ff body assigns to themselves (`c <= c`), cached per body.
+    std::map<const UHDM::any*, std::set<std::string>> ff_self_hold_cache_;
+    const std::set<std::string>& ff_self_hold_names(const UHDM::any* body);
+    // Registers an always_ff assigns to themselves (`c <= c`): keep their flop.
+    pool<RTLIL::Wire*> explicit_self_hold_regs_;
     void ff_simple_eval(const UHDM::any* stmt,
                         std::map<std::string, RTLIL::SigSpec>& blk,
                         std::map<std::string, RTLIL::SigSpec>& nb);

@@ -11,7 +11,7 @@ Violations: 1
   depth: a combinational path with more levels of logic than -max-depth
     1. depth.y_long [0]  [path]  depth.sv:22.24-22.30
         the longest combinational path into this register is 11 levels deep (limit 10); it starts at
-        u_l.r [0] and goes through l [0], s1 [0], s2 [0]
+        u_l.r [0] and goes through s1 [0], s2 [0], s3 [0]
 
 Summary
   rule           violations   waived
@@ -31,7 +31,6 @@ Violations: 0
 Summary
   rule           violations   waived
   total                   0        0
-  no violation of: depth
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -46,7 +45,6 @@ Violations: 0
 Summary
   rule           violations   waived
   total                   0        0
-  no violation of: depth
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -81,7 +79,6 @@ Violations: 0
 Summary
   rule           violations   waived
   total                   0        0
-  no violation of: depth
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 

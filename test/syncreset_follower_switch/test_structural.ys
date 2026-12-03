@@ -1,0 +1,6 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+# the reset stays a switch inside the process: no mux cells before proc
+select -assert-count 0 t:$mux
+proc
+select -assert-count 2 t:$dff

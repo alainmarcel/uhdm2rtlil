@@ -12,7 +12,6 @@ Violations: 0
 Summary
   rule           violations   waived
   total                   0        0
-  no violation of: depth
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -28,7 +27,7 @@ Violations: 1
   depth: a combinational path with more levels of logic than -max-depth
     1. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
         the longest combinational path into this register is 13 levels deep (limit 12); it starts at
-        a_q [0]
+        a_q [0] and goes through two
 
 Summary
   rule           violations   waived
@@ -49,10 +48,10 @@ Violations: 2
   depth: a combinational path with more levels of logic than -max-depth
     1. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
         the longest combinational path into this register is 13 levels deep (limit 4); it starts at
-        a_q [0]
+        a_q [0] and goes through two
     2. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
         the longest combinational path into this register is 5 levels deep (limit 4); it starts at
-        sel_q [0]
+        sel_q [0] and goes through wide
 
 Summary
   rule           violations   waived
@@ -77,10 +76,10 @@ Violations: 3
         start: g2 (4), g0 (3)
     2. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
         the longest combinational path into this register is 13 levels deep (limit 2); it starts at
-        a_q [0]
+        a_q [0] and goes through two
     3. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
         the longest combinational path into this register is 5 levels deep (limit 2); it starts at
-        sel_q [0]
+        sel_q [0] and goes through wide
 
 Summary
   rule           violations   waived
@@ -111,10 +110,10 @@ Violations: 5
         u_areg.q and goes through aq
     4. depth_tree.y_two  [path]  depth_tree.sv:40.25-40.30
         the longest combinational path into this register is 13 levels deep (limit 1); it starts at
-        a_q [0]
+        a_q [0] and goes through two
     5. depth_tree.y_wide  [path]  depth_tree.sv:39.25-39.31
         the longest combinational path into this register is 5 levels deep (limit 1); it starts at
-        sel_q [0]
+        sel_q [0] and goes through wide
 
 Summary
   rule           violations   waived
@@ -135,7 +134,6 @@ Violations: 0
 Summary
   rule           violations   waived
   total                   0        0
-  no violation of: depth
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
