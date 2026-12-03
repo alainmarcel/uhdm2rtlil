@@ -42,6 +42,7 @@ the graph built from it.
 | `depth` | A combinational path with more levels of logic than `-max-depth`. |
 | `fsm` | A state that cannot be reached, or that no case item handles. |
 | `dead` | An instance or a case item that can have no effect. |
+| `casepragma` | A case declared full or parallel (`full_case`, `parallel_case`, `unique`, `priority`) that is not. |
 | `connspec` | A connection required or forbidden by the `-connections` file. |
 | `power` | An output of a switchable power domain used with no isolation cell. |
 | `sdc` | The design does not match its constraint file (`-sdc`), which is the reference: clocks, generated clocks, clock groups, case analysis. Only with `-sdc`. |
@@ -646,6 +647,28 @@ Gray code and is not reported; `-all` shows it as kind `gray`. Any other
 encoding that changes one bit at a time (a Gray pointer computed another way,
 a one-hot token) is reported, and waived. A bus that is
 synchronized bit by bit and merely passed on as a bus is not reported.
+
+## Case pragmas (`casepragma`)
+
+After Cummings, *"full_case parallel_case", the Evil Twins of Verilog
+Synthesis* (SNUG 1999) and its sequel on `unique` and `priority` (SNUG 2005).
+These directives change what synthesis builds and not what a simulator does,
+so a case that does not keep the promise gives gates that differ from the
+simulation.
+
+| Kind | What |
+|---|---|
+| `overlap` | The case is declared parallel (`parallel_case`, `unique`) and two items of different arms can match the same value. Synthesis drops the priority between them; simulation takes the first. |
+| `not_full` | With `-all` only. The case is declared full (`full_case`, `priority`, `unique`), has no default, and some values of what it tests match no item. Synthesis makes them don't-cares; simulation keeps the old value or the assignment made before the case. |
+
+`not_full` is left out by default because `unique case` on an opcode or a
+state with no default is how much SystemVerilog is written (77 findings in
+14 of this repository's tests, most of them one RISC-V core). A case declared
+full that is full, and one declared parallel whose items are disjoint, are
+not reported. Items that are not constants are not compared, and neither is
+a case on more than 16 bits. A default the designer wrote as `default: y =
+'x;` cannot be told from the don't-care arm the frontends add, and counts as
+no default.
 
 ## Reset coding (`rstglitch`, `rstmix`, `rstenable`)
 

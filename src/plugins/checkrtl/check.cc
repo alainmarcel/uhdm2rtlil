@@ -817,6 +817,7 @@ std::vector<std::unique_ptr<Check>> all_checks()
 	checks.push_back(make_tristate_check());
 	checks.push_back(make_fsm_check());
 	checks.push_back(make_dead_check());
+	checks.push_back(make_casepragma_check());
 	for (auto &check : make_design_rule_checks())
 		checks.push_back(std::move(check));
 	return checks;

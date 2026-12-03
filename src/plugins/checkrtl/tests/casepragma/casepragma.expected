@@ -1,0 +1,104 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  casepragma: a case declared full or parallel (full_case, parallel_case, unique, priority) that is not
+    1. pc.a  [overlap]  casepragma.sv:13.48-13.49
+        the case on \irq is declared parallel (parallel_case or unique), but its items 3'b1?? and
+        3'b?1? can match the same value: synthesis drops the priority between them, simulation takes
+        the first
+    2. uq.a  [overlap]  casepragma.sv:24.89-24.90
+        the case on \irq is declared parallel (parallel_case or unique), but its items 3'b1?? and
+        3'b?1? can match the same value: synthesis drops the priority between them, simulation takes
+        the first
+
+Summary
+  rule           violations   waived
+  casepragma              2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  casepragma: a case declared full or parallel (full_case, parallel_case, unique, priority) that is not
+    1. fc.y  [not_full]  casepragma.sv:3.69-3.70
+        the case on \sel is declared full (full_case, priority or unique) and has no default, but 1
+        of its 4 values match no item (2'b11 is the first): synthesis makes them don't-cares,
+        simulation does not
+    2. pc.a  [overlap]  casepragma.sv:13.48-13.49
+        the case on \irq is declared parallel (parallel_case or unique), but its items 3'b1?? and
+        3'b?1? can match the same value: synthesis drops the priority between them, simulation takes
+        the first
+    3. uq.a  [overlap]  casepragma.sv:24.89-24.90
+        the case on \irq is declared parallel (parallel_case or unique), but its items 3'b1?? and
+        3'b?1? can match the same value: synthesis drops the priority between them, simulation takes
+        the first
+
+Summary
+  rule           violations   waived
+  casepragma              3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  casepragma: a case declared full or parallel (full_case, parallel_case, unique, priority) that is not
+    1. pc.a  [overlap]  casepragma.sv:13.48-13.49
+        the case on \irq is declared parallel (parallel_case or unique), but its items 3'b1?? and
+        3'b?1? can match the same value: synthesis drops the priority between them, simulation takes
+        the first
+    2. uq.a  [overlap]  casepragma.sv:24.89-24.90
+        the case on \irq is declared parallel (parallel_case or unique), but its items 3'b1?? and
+        3'b?1? can match the same value: synthesis drops the priority between them, simulation takes
+        the first
+
+Summary
+  rule           violations   waived
+  casepragma              2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  casepragma: a case declared full or parallel (full_case, parallel_case, unique, priority) that is not
+    1. fc.y  [not_full]  casepragma.sv:3.69-3.70
+        the case on \sel is declared full (full_case, priority or unique) and has no default, but 1
+        of its 4 values match no item (2'b11 is the first): synthesis makes them don't-cares,
+        simulation does not
+    2. pc.a  [overlap]  casepragma.sv:13.48-13.49
+        the case on \irq is declared parallel (parallel_case or unique), but its items 3'b1?? and
+        3'b?1? can match the same value: synthesis drops the priority between them, simulation takes
+        the first
+    3. uq.a  [overlap]  casepragma.sv:24.89-24.90
+        the case on \irq is declared parallel (parallel_case or unique), but its items 3'b1?? and
+        3'b?1? can match the same value: synthesis drops the priority between them, simulation takes
+        the first
+    4. uq.y  [not_full]  casepragma.sv:24.98-24.99
+        the case on \sel is declared full (full_case, priority or unique) and has no default, but 2
+        of its 4 values match no item (2'b10 is the first): synthesis makes them don't-cares,
+        simulation does not
+
+Summary
+  rule           violations   waived
+  casepragma              4        0
+  total                   4        0
+==== end of checkrtl report ====

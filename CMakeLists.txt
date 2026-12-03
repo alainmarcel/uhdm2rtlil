@@ -282,6 +282,7 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checks/depth.cc
     ${CHECKRTL_DIR}/checks/fsm.cc
     ${CHECKRTL_DIR}/checks/dead.cc
+    ${CHECKRTL_DIR}/checks/casepragma.cc
     ${CHECKRTL_DIR}/checks/connspec.cc
     ${CHECKRTL_DIR}/checks/power.cc)
 set(CHECKRTL_HEADERS

@@ -1,0 +1,15 @@
+# 2 findings: the overlapping items of pc (parallel_case) and of uq (unique).
+# With -all, also the cases declared full that are not: fc (full_case) and
+# uq.y (priority, no default) through read_verilog; read_uhdm does not mark a
+# `priority case` full, so 3 there.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top casepragma
+checkrtl -rule casepragma -expect casepragma 2
+checkrtl -rule casepragma -all -expect casepragma 3
+design -reset
+# and through read_verilog
+read_verilog -sv casepragma.sv
+hierarchy -check -top casepragma
+checkrtl -rule casepragma -expect casepragma 2
+checkrtl -rule casepragma -all -expect casepragma 4
