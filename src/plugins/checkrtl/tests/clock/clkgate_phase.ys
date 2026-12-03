@@ -1,0 +1,12 @@
+# 4 findings: 2 wrong_phase (g_phase, g_or_bad), 1 latch_clock (g_other),
+# 1 no_latch (g_posff).  A flop of the opposite edge holds the enable like a
+# latch does (g_negff).
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top clkgate_phase
+checkrtl -rule clkgate -expect clkgate 4
+design -reset
+# and through read_verilog
+read_verilog -sv clkgate_phase.sv
+hierarchy -check -top clkgate_phase
+checkrtl -rule clkgate -expect clkgate 4

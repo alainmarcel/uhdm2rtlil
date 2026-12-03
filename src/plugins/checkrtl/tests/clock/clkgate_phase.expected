@@ -1,0 +1,72 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (2 on the clock itself, 7 on a gated clock)
+      clock gate enable computed from register i6.en_n
+      clock gate enable computed from register i7.en_p
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   9 flip-flop bits
+
+Violations: 4
+
+  clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
+    1. g_or_bad.q  [wrong_phase]  clkgate_phase.sv:29.57-29.58
+        1 flip-flop bit is clocked by gclk, a clock of domain clk gated by the latch en_l, which is
+        transparent while the clock is low: the enable can change while the gate lets the clock
+        through, and the gated clock gets a short pulse. An or gate needs a latch that is
+        transparent while the clock is high; this is the first of them (in instance i5)
+    2. g_other.q  [latch_clock]  clkgate_phase.sv:17.60-17.61
+        1 flip-flop bit is clocked by gclk, a clock of domain clk gated by the latch en_l, which
+        that clock does not control: it holds the enable at times that have nothing to do with the
+        gate; this is the first of them (in instance i3)
+    3. g_phase.q  [wrong_phase]  clkgate_phase.sv:11.54-11.55
+        1 flip-flop bit is clocked by gclk, a clock of domain clk gated by the latch en_l, which is
+        transparent while the clock is high: the enable can change while the gate lets the clock
+        through, and the gated clock gets a short pulse. An and gate needs a latch that is
+        transparent while the clock is low; this is the first of them (in instance i2)
+    4. g_posff.q  [no_latch]  clkgate_phase.sv:41.54-41.55
+        1 flip-flop bit is clocked by gclk, a clock of domain clk gated by en_p with no latch to
+        hold the enable; this is the first of them (in instance i7)
+
+Summary
+  rule           violations   waived
+  clkgate                 4        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (2 on the clock itself, 7 on a gated clock)
+      clock gate enable computed from register i6.en_n
+      clock gate enable computed from register i7.en_p
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   9 flip-flop bits
+
+Violations: 4
+
+  clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
+    1. g_or_bad.q  [wrong_phase]  clkgate_phase.sv:29.57-29.58
+        1 flip-flop bit is clocked by gclk, a clock of domain clk gated by the latch en_l, which is
+        transparent while the clock is low: the enable can change while the gate lets the clock
+        through, and the gated clock gets a short pulse. An or gate needs a latch that is
+        transparent while the clock is high; this is the first of them (in instance i5)
+    2. g_other.q  [latch_clock]  clkgate_phase.sv:17.60-17.61
+        1 flip-flop bit is clocked by gclk, a clock of domain clk gated by the latch en_l, which
+        that clock does not control: it holds the enable at times that have nothing to do with the
+        gate; this is the first of them (in instance i3)
+    3. g_phase.q  [wrong_phase]  clkgate_phase.sv:11.54-11.55
+        1 flip-flop bit is clocked by gclk, a clock of domain clk gated by the latch en_l, which is
+        transparent while the clock is high: the enable can change while the gate lets the clock
+        through, and the gated clock gets a short pulse. An and gate needs a latch that is
+        transparent while the clock is low; this is the first of them (in instance i2)
+    4. g_posff.q  [no_latch]  clkgate_phase.sv:41.54-41.55
+        1 flip-flop bit is clocked by gclk, a clock of domain clk gated by en_p with no latch to
+        hold the enable; this is the first of them (in instance i7)
+
+Summary
+  rule           violations   waived
+  clkgate                 4        0
+  total                   4        0
+==== end of checkrtl report ====

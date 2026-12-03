@@ -29,7 +29,7 @@ the graph built from it.
 | `rstglitch` | An asynchronous reset computed from two or more register outputs. |
 | `rstmix` | One reset signal used with both polarities in a module. |
 | `rstenable` | A register with no reset written in the block of registers that have one. Only with `-rule rstenable`. |
-| `clkgate` | A clock gated by an enable that no latch holds. |
+| `clkgate` | A clock gated by an enable that no latch holds, or that the wrong latch holds. |
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
 | `reconv` | Signals synchronized separately from one clock domain and then combined. |
 | `cdcbus` | Bits of a bus synchronized one by one and then looked at together. |
@@ -596,7 +596,23 @@ rule walks back from each gated clock pin to the signals it is made from: the
 clock (the one whose root is the domain of the flops); a latch output, or an
 enable that goes through a latch inside a child module such as a clock-gating
 cell, which is held; and a flip-flop output or anything else, which is a raw
-enable and is reported. One finding per gated clock net.
+enable and is reported (kind `no_latch`). One finding per gated clock net.
+
+For the plain gate written in the module, `clk & en` or `clk | en`, the rule
+also knows at which level of the clock the enable must not move (high for an
+AND gate, low for an OR gate), and checks what holds it:
+
+| Kind | What |
+|---|---|
+| `wrong_phase` | The latch is transparent at that very level: an AND gate with a latch that is open while the clock is high. The enable goes straight through when it must be held. |
+| `latch_clock` | The latch is not controlled by the gated clock at all. |
+
+A flip-flop of the same clock on the opposite edge (a falling-edge flop in
+front of an AND gate) holds the enable as well as a latch does and is not
+reported. The phase is read from `if (!clk) en_l = en;` and from `$dlatch`
+cells, through inversions of the clock; a gate or a latch written any other
+way gets the `no_latch` test only. Not checked: that the gate is forced on in
+scan mode.
 
 **`looppath`**: a clock or an asynchronous reset that goes through a
 combinational loop. The loop analysis of phase 2 marks the nodes that sit on

@@ -110,7 +110,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("rstglitch", "an asynchronous reset computed from two or more register outputs");
 	add("rstmix", "one reset signal used with both polarities in a module");
 	add("rstenable", "a register with no reset written in the block of registers that have one (only with -rule rstenable)");
-	add("clkgate", "a clock gated by an enable that no latch holds");
+	add("clkgate", "a clock gated by an enable that no latch holds, or that the wrong latch holds");
 	add("looppath", "a clock or an asynchronous reset that goes through a combinational loop");
 	add("reconv", "signals synchronized separately from one clock domain and then combined");
 	add("cdcbus", "bits of a bus synchronized one by one and then looked at together");

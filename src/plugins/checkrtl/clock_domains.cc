@@ -219,6 +219,10 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 					int width = std::min(action.first.size(), action.second.size());
 					for (int k = 0; k < width; k++) {
 						add_reg(action.first[k], action.second[k], clock, {}, async, timing.async_active_high);
+						if (action.first[k].wire != nullptr && timing.clock_known)
+							for (auto edge : proc->syncs)
+								if (edge->type == RTLIL::SyncType::STn && edge->signal.size() == 1 && edge->signal[0] == timing.clock)
+									regs_.back().clock_rising = false;
 						if (action.first[k].wire != nullptr && !async.empty() && timing.clocked_body != nullptr &&
 						    !reset_assigned.count(action.second[k]))
 							regs_.back().async_unreset = true;
@@ -268,6 +272,8 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 					bit_high.push_back(ff.pol_clr);
 				}
 				add_reg(ff.sig_q[k], ff.sig_d[k], net_of(ff.sig_clk[0]), controls, bit_async, bit_high);
+				if (ff.sig_q[k].wire != nullptr && !ff.pol_clk)
+					regs_.back().clock_rising = false;
 				if (ff.has_srst && ff.sig_q[k].wire != nullptr) {
 					RTLIL::SigBit signal = ff.sig_srst[0];
 					bool high = ff.pol_srst;

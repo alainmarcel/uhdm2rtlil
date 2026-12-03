@@ -9,7 +9,7 @@ Resets: 0 asynchronous, 0 synchronous
 
 Violations: 3
 
-  clkgate: a clock gated by an enable that no latch holds
+  clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
     1. clkgate.y [0]  [no_latch]  clkgate.sv:20.24-20.25
         1 flip-flop bit is clocked by g1, a clock of domain clk gated by en_q with no latch to hold
         the enable; this is the first of them
@@ -36,7 +36,7 @@ Resets: 0 asynchronous, 0 synchronous
 
 Violations: 3
 
-  clkgate: a clock gated by an enable that no latch holds
+  clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
     1. clkgate.y [0]  [no_latch]  clkgate.sv:20.24-20.25
         1 flip-flop bit is clocked by g1, a clock of domain clk gated by en_q with no latch to hold
         the enable; this is the first of them
