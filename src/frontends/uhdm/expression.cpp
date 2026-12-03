@@ -6507,8 +6507,58 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                 int saved_ctx_args = expression_context_width;
                 if (func_name == "$signed" || func_name == "$unsigned")
                     expression_context_width = 0;
+                // `$bits(T)` & co. on a TYPE name (`$bits(bp_cache_data_mem_opcode_e)`
+                // in BlackParrot's `*_pkt_width` macros): the name is not a
+                // signal, and importing it fabricated a 1-bit module wire named
+                // after the enum in every module that used the macro (issue
+                // #1747).  Stand in a placeholder of the type's width instead.
+                bool type_query = (func_name == "$bits" || func_name == "$size" ||
+                                   func_name == "$high" || func_name == "$low" ||
+                                   func_name == "$left" || func_name == "$right" ||
+                                   func_name == "$dimensions" ||
+                                   func_name == "$unpacked_dimensions" ||
+                                   func_name == "$increment");
+                auto type_name_width = [&](const UHDM::any* a) -> int {
+                    auto ro = dynamic_cast<const UHDM::ref_obj*>(a);
+                    if (!ro || !module) return 0;
+                    std::string nm(ro->VpiName());
+                    if (nm.empty() || (input_mapping && input_mapping->count(nm)) ||
+                        loop_values.count(nm) || name_map.count(nm) ||
+                        module->wire(RTLIL::escape_id(nm)) || find_wire_in_scope(nm) ||
+                        module->parameter_default_values.count(uid(RTLIL::escape_id(nm))))
+                        return 0;
+                    const UHDM::any* act = ro->Actual_group();
+                    if (auto ts = dynamic_cast<const UHDM::typespec*>(act))
+                        return std::max(1, get_width_from_typespec(ts, current_instance));
+                    // Bound to the net Surelog fabricated for a $unit typedef
+                    // name (import_module drops that net): measure the typedef.
+                    if (auto fn = dynamic_cast<const UHDM::net*>(act))
+                        if (is_unit_typedef_name_net(fn, nm, dynamic_cast<const UHDM::module_inst*>(fn->VpiParent())))
+                            return std::max(1, get_width_from_typespec(unit_typedefs_.at(nm), current_instance));
+                    if (act) return 0;                 // a net / variable / parameter
+                    // Unbound: a $unit typedef, or a typedef of an imported package.
+                    std::string bare = nm.substr(nm.rfind(':') == std::string::npos ? 0 : nm.rfind(':') + 1);
+                    build_enum_const_map();
+                    if (auto ut = unit_typedefs_.find(bare); ut != unit_typedefs_.end())
+                        return std::max(1, get_width_from_typespec(ut->second, current_instance));
+                    if (uhdm_design && uhdm_design->TopPackages())
+                        for (auto pk : *uhdm_design->TopPackages())
+                            if (pk->Typespecs())
+                                for (auto ts : *pk->Typespecs()) {
+                                    std::string tn(ts->VpiName());
+                                    std::string tb = tn.substr(tn.rfind(':') == std::string::npos ? 0 : tn.rfind(':') + 1);
+                                    if (tb == bare)
+                                        return std::max(1, get_width_from_typespec(ts, current_instance));
+                                }
+                    return 0;
+                };
                 if (func_call->Tf_call_args()) {
                     for (auto arg : *func_call->Tf_call_args()) {
+                        if (type_query && args.empty())
+                            if (int tw = type_name_width(arg)) {
+                                args.push_back(RTLIL::SigSpec(RTLIL::State::Sx, tw));
+                                continue;
+                            }
                         // Pass input_mapping so args resolve function params/locals
                         // in the inline path (rp32 imm_i_f: `$signed(op.imm_11_0)`).
                         RTLIL::SigSpec arg_sig = import_expression(any_cast<const expr*>(arg), input_mapping);
@@ -12776,6 +12826,8 @@ void UhdmImporter::build_enum_const_map() {
     // real nets.
     if (uhdm_design->Typespecs())
         for (auto ts : *uhdm_design->Typespecs()) {
+            if (!ts->VpiName().empty())
+                unit_typedefs_.emplace(std::string(ts->VpiName()), ts);
             auto ets = dynamic_cast<const UHDM::enum_typespec*>(ts);
             if (!ets || !ets->Enum_consts()) continue;
             for (auto ec : *ets->Enum_consts()) {
@@ -12939,6 +12991,24 @@ bool UhdmImporter::is_unit_enum_const_net(const UHDM::net* n, const std::string&
     } else {
         return false;
     }
+    return true;
+}
+
+// True for a net Surelog fabricated out of an unresolved reference to a $unit
+// TYPEDEF name (`$bits(T)`, see unit_typedefs_).  A $unit name is visible in
+// every file, so it can never legally also be a net.  A declared net carries a
+// typespec; a PORT's net may not (`input wire x`), so ports are excluded by
+// name as well.
+bool UhdmImporter::is_unit_typedef_name_net(const UHDM::net* n, const std::string& name,
+                                            const UHDM::module_inst* mod) {
+    if (name.empty() || !n) return false;
+    build_enum_const_map();
+    if (!unit_typedefs_.count(name)) return false;
+    auto ln = dynamic_cast<const UHDM::logic_net*>(n);
+    if (!ln || ln->Typespec()) return false;
+    if (mod && mod->Ports())
+        for (auto p : *mod->Ports())
+            if (p->VpiName() == name) return false;
     return true;
 }
 

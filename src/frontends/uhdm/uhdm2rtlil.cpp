@@ -7162,6 +7162,13 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                 net_index++;
                 continue;
             }
+            if (is_unit_typedef_name_net(net, net_name, uhdm_module)) {
+                uhdm_trace("UHDM: net '%s' is a $unit TYPEDEF NAME fabricated as an "
+                    "implicit net -- not importing it as a wire\n",
+                    net_name.c_str());
+                net_index++;
+                continue;
+            }
             import_net(net, uhdm_module);
             net_index++;
         }

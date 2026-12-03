@@ -453,6 +453,15 @@ struct UhdmImporter {
     void build_block_localparam_map();
     bool is_block_localparam_net(const UHDM::net* n, const std::string& name);
     bool is_unit_enum_const_net(const UHDM::net* n, const std::string& name);
+    // $unit (compilation-unit) TYPEDEF names -> their typespec.  Same Surelog
+    // behaviour as for a $unit enum constant, one level up: `$bits(T)` on a
+    // $unit typedef `T` in a file other than the one that declared it (through
+    // BlackParrot's `*_pkt_width` macros, `$bits(bp_cache_data_mem_opcode_e)`)
+    // does not resolve, and Surelog fabricates a 1-bit implicit net named `T`
+    // on the module (issue #1747).  Built by build_enum_const_map().
+    std::map<std::string, const UHDM::typespec*> unit_typedefs_;
+    bool is_unit_typedef_name_net(const UHDM::net* n, const std::string& name,
+                                  const UHDM::module_inst* mod);
     // Outer (unpacked/packed) element count of a package parameter that is an
     // array/table (e.g. prim_cipher_pkg::PRESENT_SBOX4 `logic [15:0][3:0]` -> 16),
     // so a `pkg::TABLE[idx]` element-select can derive its element width.

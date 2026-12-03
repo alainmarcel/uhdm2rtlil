@@ -1,0 +1,7 @@
+logger -expect-no-warnings
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top top
+select -assert-none w:*op_e*
+flatten
+proc
+sat -verify -prove o 6'b101010 -set i 6'b010101
