@@ -1,0 +1,11 @@
+# 1 finding: q has an asynchronous set and an asynchronous reset.  Two
+# asynchronous resets to the same value, and one asynchronous set, are fine.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top setreset
+checkrtl -rule rstmix -expect rstmix 1
+design -reset
+# and through read_verilog
+read_verilog -sv setreset.sv
+hierarchy -check -top setreset
+checkrtl -rule rstmix -expect rstmix 1

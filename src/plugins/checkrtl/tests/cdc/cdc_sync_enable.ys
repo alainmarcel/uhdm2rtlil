@@ -1,0 +1,11 @@
+# 1 finding, kind sync_enable: the first flop of the synchronizer of y1 has a
+# load enable.  The synchronizer of y2 loads every cycle.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc_sync_enable
+checkrtl -rule cdc -expect cdc 1
+design -reset
+# and through read_verilog
+read_verilog -sv cdc_sync_enable.sv
+hierarchy -check -top cdc_sync_enable
+checkrtl -rule cdc -expect cdc 1

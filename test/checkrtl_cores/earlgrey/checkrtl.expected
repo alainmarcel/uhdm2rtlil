@@ -77,7 +77,7 @@ Resets: 4 asynchronous, 237 synchronous
 Constraints: test/checkrtl_cores/earlgrey/earlgrey.sdc
   8 clocks, 2 case-analysis bits (107768 nets constant)
 
-Violations: 1356, 1148 waived
+Violations: 1175, 1146 waived
 
   cdc: a signal that crosses to another clock domain without a synchronizer
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [logic]  alert_handler_ping_timer.sv:108.34-108.39
@@ -525,7 +525,7 @@ Violations: 1356, 1148 waived
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_parity_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
-       ... and 162 more (-max-violations 100; the JSON file has them all)
+       ... and 161 more (-max-violations 100; the JSON file has them all)
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).abstractauto_q [31:0]  [logic]  WAIVED  dm_csrs.sv:166.39-166.53
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
@@ -758,14 +758,6 @@ Violations: 1356, 1148 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
-        u_flash_eflash.gen_flash_cores[1].u_core.gen_prog_data.u_prog)
-        waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
-        the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
-        until it has been read
-     - flash_phy_prog#(NumBanks=2,InfosPerBank=10,PagesPerBank=128,WordsPerPage=256,+25 more).mask_q [45:0]  [logic]  WAIVED  flash_phy_prog.sv:214.25-214.31
-        register in clock clk_main (clk_main_i) captures memory
-        u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
-        goes through combinational logic first (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.gen_prog_data.u_prog)
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
@@ -1197,7 +1189,14 @@ Violations: 1356, 1148 waived
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
-       ... and 575 more waived (-max-violations 100; the JSON file has them all)
+     - ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).fill_addr_q[3] [31:0]  [logic]  WAIVED  ibex_icache.sv:157.40-157.51
+        register in clock clk_main (clk_main_i) captures memory
+        u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
+        is used as a condition (in instance u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
+        waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
+        the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
+        until it has been read
+       ... and 573 more waived (-max-violations 100; the JSON file has them all)
 
   cdcbus: bits of a bus synchronized one by one and then looked at together
     1. keymgr#(AlertAsyncOn=1,RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=769139430,RndCnstRevisionSeed=1772337379,+89 more).fault_err_req_q  [recombined]  keymgr.sv:455.21-455.36
@@ -1211,15 +1210,15 @@ Violations: 1356, 1148 waived
         unless the bus changes one bit at a time (Gray code), it can be seen with old and new bits
         mixed (in instance u_keymgr)
     3. lc_ctrl#(AlertAsyncOn=3,IdcodeValue=1,RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,+105 more).flash_rma_error_q  [recombined]  lc_ctrl.sv:210.37-210.54
-        register combines 4 bits of u_lc_ctrl.u_prim_lc_sync_flash_rma_ack.lc_en_o that were
-        synchronized one by one from clock clk_main (clk_main_i) into clock clk_io (clk_io_i):
-        unless the bus changes one bit at a time (Gray code), it can be seen with old and new bits
-        mixed (in instance u_lc_ctrl)
+        register combines 4 bits of u_lc_ctrl.lc_flash_rma_ack_i that were synchronized one by one
+        from clock clk_main (clk_main_i) into clock clk_io (clk_io_i): unless the bus changes one
+        bit at a time (Gray code), it can be seen with old and new bits mixed (in instance
+        u_lc_ctrl)
     4. lc_ctrl_fsm#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_state_q [191:0]  [recombined]  lc_ctrl_fsm.sv:94.29-94.39
-        register combines 4 bits of u_lc_ctrl.u_prim_lc_sync_flash_rma_ack.lc_en_o that were
-        synchronized one by one from clock clk_main (clk_main_i) into clock clk_io (clk_io_i):
-        unless the bus changes one bit at a time (Gray code), it can be seen with old and new bits
-        mixed (in instance u_lc_ctrl.u_lc_ctrl_fsm)
+        register combines 4 bits of u_lc_ctrl.lc_flash_rma_ack_i that were synchronized one by one
+        from clock clk_main (clk_main_i) into clock clk_io (clk_io_i): unless the bus changes one
+        bit at a time (Gray code), it can be seen with old and new bits mixed (in instance
+        u_lc_ctrl.u_lc_ctrl_fsm)
     5. prim_alert_receiver#(AsyncOn=1,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qn  [recombined]  prim_alert_receiver.sv:82.38-82.44
         register combines 2 bits of u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o that were
         synchronized one by one from clock clk_main (clk_main_i) into clock clk_io (clk_io_i):
@@ -1575,10 +1574,10 @@ Violations: 1356, 1148 waived
         and new bits mixed (in instance
         u_alert_handler.gen_alerts[17].i_alert_receiver.i_decode_alert)
    75. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).escalated_q  [recombined]  sram_ctrl.sv:70.9-70.20
-        register combines 4 bits of u_sram_ctrl_main.u_prim_lc_sync.lc_en_o that were synchronized
-        one by one from clock clk_io (clk_io_i) into clock clk_main (clk_main_i): unless the bus
-        changes one bit at a time (Gray code), it can be seen with old and new bits mixed (in
-        instance u_sram_ctrl_main)
+        register combines 4 bits of u_sram_ctrl_main.lc_escalate_en_i that were synchronized one by
+        one from clock clk_io (clk_io_i) into clock clk_main (clk_main_i): unless the bus changes
+        one bit at a time (Gray code), it can be seen with old and new bits mixed (in instance
+        u_sram_ctrl_main)
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).abstractauto_q [31:0]  [recombined]  WAIVED  dm_csrs.sv:166.39-166.53
         register combines 3 bits of u_dm_top.dap.i_dmi_cdc.i_cdc_req.fifo_wptr_gray that were
         synchronized one by one from clock jtag_tck (jtag_tck_i) into clock clk_main (clk_main_i):
@@ -2296,11 +2295,11 @@ Violations: 1356, 1148 waived
   clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
     1. spi_device#(SramAw=9,SramDw=32,SPI_DEVICE_INTR_STATE_OFFSET=0,SPI_DEVICE_INTR_ENABLE_OFFSET=4,+13 more).rxf_full_q  [no_latch]  spi_device.sv:191.9-191.19
         1 flip-flop bit is clocked by clk_spi_in_buf, a clock of domain spi_sck (dio_in_i [14])
-        gated by rst_ni with no latch to hold the enable; this is the first of them (in instance
+        gated by cpol, cpha with no latch to hold the enable; this is the first of them (in instance
         u_spi_device)
     2. spi_device#(SramAw=9,SramDw=32,SPI_DEVICE_INTR_STATE_OFFSET=0,SPI_DEVICE_INTR_ENABLE_OFFSET=4,+13 more).txf_empty_q  [no_latch]  spi_device.sv:191.21-191.32
         1 flip-flop bit is clocked by clk_spi_out_buf, a clock of domain spi_sck (dio_in_i [14])
-        gated by rst_ni with no latch to hold the enable; this is the first of them (in instance
+        gated by cpol, cpha with no latch to hold the enable; this is the first of them (in instance
         u_spi_device)
 
   dead: an instance or a case item that can have no effect
@@ -3473,450 +3472,156 @@ Violations: 1356, 1148 waived
         $proc$usbdev.sv:466$N (and 1 more)
 
   rdc: a signal that crosses to another reset domain without a synchronizer
-    1. aes_cipher_core#(AES192Enable=0,Masking=0,SBoxImpl=0,SecAllowForcingMasks=0,+16 more).key_dec_q [255:0]  [logic]  aes_cipher_core.sv:171.39-171.48
-        register with no asynchronous reset captures
-        u_csrng.u_csrng_core.u_csrng_block_encrypt.u_aes_cipher_core.u_aes_cipher_control.key_clear_o,
+    1. rstmgr_crash_info#(CrashDumpWidth=128,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [127:0]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_rstmgr.u_reg.u_cpu_info_ctrl_en.q, which rstmgr_ast_i
+        resets, with no synchronizer: it is used as a condition (in instance u_rstmgr.u_cpu_info)
+    2. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [2:0]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[0].i_esc_timer.esc_state_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.u_csrng_block_encrypt.u_aes_cipher_core)
-    2. aes_cipher_core#(AES192Enable=0,Masking=0,SBoxImpl=0,SecAllowForcingMasks=0,+16 more).key_full_q [255:0]  [logic]  aes_cipher_core.sv:167.39-167.49
-        register with no asynchronous reset captures
-        u_csrng.u_csrng_core.u_csrng_block_encrypt.u_aes_cipher_core.u_aes_cipher_control.key_clear_o,
+        u_rstmgr.u_alert_info)
+    3. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [5:3]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[1].i_esc_timer.esc_state_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.u_csrng_block_encrypt.u_aes_cipher_core)
-    3. aes_cipher_core#(AES192Enable=0,Masking=0,SBoxImpl=0,SecAllowForcingMasks=0,+16 more).state_q [127:0]  [logic]  aes_cipher_core.sv:149.39-149.46
-        register with no asynchronous reset captures
-        u_csrng.u_csrng_core.u_csrng_block_encrypt.u_aes_cipher_core.u_aes_cipher_control.aes_cipher_ctrl_cs,
+        u_rstmgr.u_alert_info)
+    4. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [8:6]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[2].i_esc_timer.esc_state_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.u_csrng_block_encrypt.u_aes_cipher_core)
-    4. aes_cipher_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecAllowForcingMasks=0,+16 more).key_dec_q [511:0]  [logic]  aes_cipher_core.sv:171.39-171.48
-        register with no asynchronous reset captures
-        u_aes.u_aes_core.u_aes_prng_clearing.u_lfsr.state_o, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance u_aes.u_aes_core.u_aes_cipher_core)
-    5. aes_cipher_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecAllowForcingMasks=0,+16 more).key_full_q [511:0]  [logic]  aes_cipher_core.sv:167.39-167.49
-        register with no asynchronous reset captures
-        u_aes.u_aes_core.u_aes_prng_clearing.u_lfsr.state_o, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance u_aes.u_aes_core.u_aes_cipher_core)
-    6. aes_cipher_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecAllowForcingMasks=0,+16 more).state_q [255:0]  [logic]  aes_cipher_core.sv:149.39-149.46
-        register with no asynchronous reset captures
-        u_aes.u_aes_core.u_aes_cipher_core.u_aes_cipher_control.aes_cipher_ctrl_cs, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_aes.u_aes_core.u_aes_cipher_core)
-    7. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).data_in_prev_q [127:0]  [logic]  aes_core.sv:91.32-91.46
-        register with no asynchronous reset captures
-        u_aes.u_aes_core.u_aes_prng_clearing.u_lfsr.state_o, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance u_aes.u_aes_core)
-    8. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).data_out_q [127:0]  [logic]  aes_core.sv:103.32-103.42
-        register with no asynchronous reset captures u_aes.u_aes_core.u_aes_control.aes_ctrl_cs,
+        u_rstmgr.u_alert_info)
+    5. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [11:9]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[3].i_esc_timer.esc_state_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_aes.u_aes_core)
-    9. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).iv_q [127:0]  [logic]  aes_core.sv:81.32-81.36
-        register with no asynchronous reset captures u_aes.u_aes_core.u_aes_control.aes_ctrl_cs,
+        u_rstmgr.u_alert_info)
+    6. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [43:12]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[0].i_esc_timer.esc_cnt_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_aes.u_aes_core)
-   10. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).key_init_q[0] [255:0]  [logic]  aes_core.sv:73.32-73.42
-        register with no asynchronous reset captures
-        u_aes.u_aes_core.u_aes_prng_clearing.u_lfsr.state_o, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance u_aes.u_aes_core)
-   11. aes_core#(AES192Enable=1,Masking=1,SBoxImpl=3,SecStartTriggerDelay=0,+56 more).key_init_q[1] [255:0]  [logic]  aes_core.sv:73.32-73.42
-        register with no asynchronous reset captures
-        u_aes.u_aes_core.u_aes_prng_clearing.u_lfsr.state_o, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance u_aes.u_aes_core)
-   12. csrng_state_db#(NApps=3,StateId=4,BlkLen=128,KeyLen=256,+5 more).internal_states_q [1253:0]  [logic]  csrng_state_db.sv:95.35-95.52
-        register with no asynchronous reset captures u_csrng.u_csrng_core.gen_blk_select, which
-        rstmgr_ast_i resets, with no synchronizer: it goes through combinational logic first (in
-        instance u_csrng.u_csrng_core.u_csrng_state_db)
-   13. flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).prog_data [63:0]  [logic]  flash_ctrl_lcmgr.sv:452.43-452.52
-        register with no asynchronous reset captures u_flash_ctrl.u_lfsr.state_o, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_flash_ctrl.u_flash_hw_if)
-   14. ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).fill_way_q[0] [1:0]  [logic]  ibex_icache.sv:158.40-158.50
-        register with no asynchronous reset captures round_robin_way_ic1, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
-   15. ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).fill_way_q[1] [1:0]  [logic]  ibex_icache.sv:158.40-158.50
-        register with no asynchronous reset captures round_robin_way_ic1, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
-   16. ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).fill_way_q[2] [1:0]  [logic]  ibex_icache.sv:158.40-158.50
-        register with no asynchronous reset captures round_robin_way_ic1, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
-   17. ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).fill_way_q[3] [1:0]  [logic]  ibex_icache.sv:158.40-158.50
-        register with no asynchronous reset captures round_robin_way_ic1, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
-   18. ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).gen_data_ecc_checking.ecc_correction_index_q [7:0]  [logic]
-        register with no asynchronous reset captures lookup_valid_ic1, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
-   19. ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).gen_data_ecc_checking.ecc_correction_ways_q [1:0]  [logic]
-        register with no asynchronous reset captures lookup_valid_ic1, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
-   20. ibex_icache#(BusWidth=32,CacheSizeBytes=4096,ICacheECC=1,LineSize=64,+3 more).inval_index_q [7:0]  [logic]  ibex_icache.sv:193.55-193.68
-        register with no asynchronous reset captures inval_prog_q, which rstmgr_ast_i resets, with
-        no synchronizer: it is used as a condition (in instance
-        u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
-   21. keymgr_reseed_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28 more).gen_mult_width.seed_q [31:0]  [logic]
-        register with no asynchronous reset captures u_keymgr.u_reseed_ctrl.u_reqack.src_fsm_cs,
+        u_rstmgr.u_alert_info)
+    7. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [75:44]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[1].i_esc_timer.esc_cnt_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_keymgr.u_reseed_ctrl)
-   22. otbn_instruction_fetch#(ImemSizeByte=4096,WLEN=256,BaseWordsPerWLEN=8,NFlagGroups=2,+11 more).insn_fetch_resp_addr_o [11:0]  [logic]  otbn_instruction_fetch.sv:35.36-35.58
-        register with no asynchronous reset captures u_otbn.u_otbn_core.u_otbn_controller.state_q,
-        which rstmgr_ast_i resets, with no synchronizer: it goes through combinational logic first
-        (in instance u_otbn.u_otbn_core.u_otbn_instruction_fetch)
-   23. otbn_loop_controller#(ImemAddrWidth=12,WLEN=256,BaseWordsPerWLEN=8,NFlagGroups=2,+11 more).current_loop_q [31:0]  [logic]  otbn_loop_controller.sv:41.15-41.29
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_40.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_otbn.u_otbn_core.u_otbn_controller.u_otbn_loop_controller)
-   24. otbn_loop_controller#(ImemAddrWidth=12,WLEN=256,BaseWordsPerWLEN=8,NFlagGroups=2,+11 more).current_loop_q [56:32]  [logic]  otbn_loop_controller.sv:41.15-41.29
-        register with no asynchronous reset captures
-        u_otbn.u_otbn_core.u_otbn_controller.u_otbn_loop_controller.loop_info_stack.stack_wr_ptr_q,
+        u_rstmgr.u_alert_info)
+    8. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [107:76]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[2].i_esc_timer.esc_cnt_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_otbn.u_otbn_core.u_otbn_controller.u_otbn_loop_controller)
-   25. prim_fifo_sync#(Width=2,Pass=0,Depth=4,OutputZeroIfEmpty=1).gen_normal_fifo.storage [7:0]  [logic]
-        register with no asynchronous reset captures gen_normal_fifo.fifo_wptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_spi_device.u_fwmode_arb.u_req_fifo)
-   26. prim_fifo_sync#(Width=4,Pass=1,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [7:0]  [logic]
-        register with no asynchronous reset captures gen_normal_fifo.fifo_wptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_otp_ctrl.u_otp_rsp_fifo)
-   27. prim_fifo_sync#(Width=5,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [0]  [logic]
-        register with no asynchronous reset captures gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in 6 instances, the first is
-        u_otbn.u_tlul_adapter_sram_imem.u_sramreqfifo)
-   28. prim_fifo_sync#(Width=5,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [4:1]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_24.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_dm_top.tl_adapter_device_mem.u_sramreqfifo)
-   29. prim_fifo_sync#(Width=5,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [4:1]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_30.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_flash_ctrl.u_to_prog_fifo.u_sramreqfifo)
-   30. prim_fifo_sync#(Width=5,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [4:1]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_36.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_hmac.u_tlul_adapter.u_sramreqfifo)
-   31. prim_fifo_sync#(Width=5,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [4:1]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_40.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_otbn.u_tlul_adapter_sram_imem.u_sramreqfifo)
-   32. prim_fifo_sync#(Width=5,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [4:1]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_41.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in 2 instances, the first is
-        u_kmac.u_staterd.u_tlul_adapter.u_sramreqfifo)
-   33. prim_fifo_sync#(Width=7,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [6:0]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_40.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_otbn.u_tlul_adapter_sram_dmem.u_sramreqfifo)
-   34. prim_fifo_sync#(Width=8,Pass=0,Depth=32,OutputZeroIfEmpty=1).gen_normal_fifo.storage [255:0]  [logic]
-        register with no asynchronous reset captures u_uart.u_reg.u_wdata.q, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_uart.uart_core.u_uart_txfifo)
-   35. prim_fifo_sync#(Width=8,Pass=0,Depth=32,OutputZeroIfEmpty=1).gen_normal_fifo.storage [255:0]  [logic]
-        register with no asynchronous reset captures u_uart.uart_core.uart_rx.sreg_q, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_uart.uart_core.u_uart_rxfifo)
-   36. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [11:0]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_24.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_dm_top.tl_adapter_device_mem.u_reqfifo)
-   37. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [9:0]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_30.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_flash_ctrl.u_to_prog_fifo.u_reqfifo)
-   38. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [9:0]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_36.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_hmac.u_tlul_adapter.u_reqfifo)
-   39. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [9:0]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_40.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in 2 instances, the first is
-        u_otbn.u_tlul_adapter_sram_dmem.u_reqfifo)
-   40. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [9:0]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_41.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in 2 instances, the first is
-        u_kmac.u_staterd.u_tlul_adapter.u_reqfifo)
-   41. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [10]  [logic]
-        register with no asynchronous reset captures
-        u_flash_ctrl.u_reg.u_socket.dev_select_outstanding, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance u_flash_ctrl.u_to_prog_fifo.u_reqfifo)
-   42. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [10]  [logic]
-        register with no asynchronous reset captures u_hmac.u_reg.u_socket.dev_select_outstanding,
+        u_rstmgr.u_alert_info)
+    9. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [139:108]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[3].i_esc_timer.esc_cnt_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_hmac.u_tlul_adapter.u_reqfifo)
-   43. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [10]  [logic]
-        register with no asynchronous reset captures u_kmac.u_reg.u_socket.dev_select_outstanding,
-        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in 2 instances,
-        the first is u_kmac.u_staterd.u_tlul_adapter.u_reqfifo)
-   44. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [10]  [logic]
-        register with no asynchronous reset captures u_otbn.u_reg.u_socket.dev_select_outstanding,
-        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in 2 instances,
-        the first is u_otbn.u_tlul_adapter_sram_dmem.u_reqfifo)
-   45. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [11]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_30.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_flash_ctrl.u_to_prog_fifo.u_reqfifo)
-   46. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [11]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_36.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_hmac.u_tlul_adapter.u_reqfifo)
-   47. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [11]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_40.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in 2 instances, the first is
-        u_otbn.u_tlul_adapter_sram_dmem.u_reqfifo)
-   48. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [11]  [logic]
-        register with no asynchronous reset captures
-        u_xbar_main.u_sm1_41.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in 2 instances, the first is
-        u_kmac.u_staterd.u_tlul_adapter.u_reqfifo)
-   49. prim_fifo_sync#(Width=13,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [12]  [logic]
-        register with no asynchronous reset captures gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in 7 instances, the first is
-        u_otbn.u_tlul_adapter_sram_dmem.u_reqfifo)
-   50. prim_fifo_sync#(Width=32,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [63:0]  [logic]
-        register with no asynchronous reset captures u_csrng.u_reg.u_cmd_req.q, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.gen_cmd_stage[2].u_csrng_cmd_stage.u_prim_fifo_cmd)
-   51. prim_fifo_sync#(Width=32,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [63:0]  [logic]
-        register with no asynchronous reset captures u_edn0.u_edn_core.csrng_cmd_o, which
+        u_rstmgr.u_alert_info)
+   10. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [155:140]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[0].i_accu.accu_cnt_o, which
         rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.gen_cmd_stage[0].u_csrng_cmd_stage.u_prim_fifo_cmd)
-   52. prim_fifo_sync#(Width=32,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [63:0]  [logic]
-        register with no asynchronous reset captures u_edn1.u_edn_core.csrng_cmd_o, which
+        u_rstmgr.u_alert_info)
+   11. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [171:156]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[1].i_accu.accu_cnt_o, which
         rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.gen_cmd_stage[1].u_csrng_cmd_stage.u_prim_fifo_cmd)
-   53. prim_fifo_sync#(Width=32,Pass=0,Depth=13,OutputZeroIfEmpty=1).gen_normal_fifo.storage [415:0]  [logic]
-        register with no asynchronous reset captures u_edn0.u_edn_core.boot_req_d, which
+        u_rstmgr.u_alert_info)
+   12. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [187:172]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[2].i_accu.accu_cnt_o, which
         rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_edn0.u_edn_core.u_prim_fifo_sync_gencmd)
-   54. prim_fifo_sync#(Width=32,Pass=0,Depth=13,OutputZeroIfEmpty=1).gen_normal_fifo.storage [415:0]  [logic]
-        register with no asynchronous reset captures
-        u_edn0.u_edn_core.u_edn_main_sm.u_state_regs.gen_generic.u_impl_generic.q_o, which
+        u_rstmgr.u_alert_info)
+   13. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [203:188]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.gen_classes[3].i_accu.accu_cnt_o, which
         rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_edn0.u_edn_core.u_prim_fifo_sync_rescmd)
-   55. prim_fifo_sync#(Width=32,Pass=0,Depth=13,OutputZeroIfEmpty=1).gen_normal_fifo.storage [415:0]  [logic]
-        register with no asynchronous reset captures u_edn1.u_edn_core.boot_req_d, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_edn1.u_edn_core.u_prim_fifo_sync_gencmd)
-   56. prim_fifo_sync#(Width=32,Pass=0,Depth=13,OutputZeroIfEmpty=1).gen_normal_fifo.storage [415:0]  [logic]
-        register with no asynchronous reset captures
-        u_edn1.u_edn_core.u_edn_main_sm.u_state_regs.gen_generic.u_impl_generic.q_o, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_edn1.u_edn_core.u_prim_fifo_sync_rescmd)
-   57. prim_fifo_sync#(Width=32,Pass=1,Depth=16,OutputZeroIfEmpty=1).gen_normal_fifo.storage [511:0]  [logic]
-        register with no asynchronous reset captures u_flash_ctrl.u_ctrl_arb.state_q, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_flash_ctrl.u_prog_fifo)
-   58. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [0]  [logic]
-        register with no asynchronous reset captures gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in 9 instances, the first is
-        u_otbn.u_tlul_adapter_sram_imem.u_rspfifo)
-   59. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:0]  [logic]
-        register with no asynchronous reset captures
-        u_flash_eflash.gen_flash_cores[0].u_core.u_rd.u_rd_storage.gen_normal_fifo.fifo_rptr, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_flash_eflash.gen_flash_cores[0].u_host_rsp_fifo)
-   60. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:0]  [logic]
-        register with no asynchronous reset captures
-        u_flash_eflash.gen_flash_cores[1].u_core.u_rd.u_rd_storage.gen_normal_fifo.fifo_rptr, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_flash_eflash.gen_flash_cores[1].u_host_rsp_fifo)
-   61. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [0]  [logic]
-        register with no asynchronous reset captures
-        u_otp_ctrl.gen_partitions[1].gen_unbuffered.u_part_unbuf.u_state_regs.gen_generic.u_impl_generic.q_o,
+        u_rstmgr.u_alert_info)
+   14. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [204]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_0.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_otp_ctrl.u_tlul_adapter_sram.u_rspfifo)
-   62. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [0]  [logic]
-        register with no asynchronous reset captures
-        u_spi_device.u_memory_2p.i_prim_ram_2p_async_adv.a_rvalid_o, which rstmgr_ast_i resets, with
-        no synchronizer: it is used as a condition (in instance u_spi_device.u_tlul2sram.u_rspfifo)
-   63. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_dm_top.tl_adapter_device_mem.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_dm_top.tl_adapter_device_mem.u_rspfifo)
-   64. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_flash_ctrl.u_to_prog_fifo.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_flash_ctrl.u_to_prog_fifo.u_rspfifo)
-   65. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_hmac.u_tlul_adapter.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_hmac.u_tlul_adapter.u_rspfifo)
-   66. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_kmac.u_staterd.u_tlul_adapter.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_kmac.u_staterd.u_tlul_adapter.u_rspfifo)
-   67. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_kmac.u_tlul_adapter_msgfifo.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_kmac.u_tlul_adapter_msgfifo.u_rspfifo)
-   68. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_otbn.u_tlul_adapter_sram_imem.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_otbn.u_tlul_adapter_sram_imem.u_rspfifo)
-   69. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_otp_ctrl.u_otp.gen_generic.u_impl_generic.u_tlul_adapter_sram.u_sramreqfifo.gen_normal_fifo.fifo_rptr,
+        u_rstmgr.u_alert_info)
+   15. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [205]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_1.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_otp_ctrl.u_otp.gen_generic.u_impl_generic.u_tlul_adapter_sram.u_rspfifo)
-   70. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_otp_ctrl.u_tlul_adapter_sram.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_otp_ctrl.u_tlul_adapter_sram.u_rspfifo)
-   71. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_spi_device.u_tlul2sram.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_spi_device.u_tlul2sram.u_rspfifo)
-   72. prim_fifo_sync#(Width=33,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:1]  [logic]
-        register with no asynchronous reset captures
-        u_usbdev.u_tlul2sram.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance u_usbdev.u_tlul2sram.u_rspfifo)
-   73. prim_fifo_sync#(Width=33,Pass=1,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [65:0]  [logic]
-        register with no asynchronous reset captures
-        u_tl_adapter_eflash.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i resets, with
-        no synchronizer: it is used as a condition (in instance u_tl_adapter_eflash.u_rspfifo)
-   74. prim_fifo_sync#(Width=33,Pass=1,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [65:0]  [logic]
-        register with no asynchronous reset captures
-        u_tl_adapter_ram_main.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance
-        u_tl_adapter_ram_main.u_rspfifo)
-   75. prim_fifo_sync#(Width=33,Pass=1,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [65:0]  [logic]
-        register with no asynchronous reset captures
-        u_tl_adapter_ram_ret.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance u_tl_adapter_ram_ret.u_rspfifo)
-   76. prim_fifo_sync#(Width=33,Pass=1,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [65:0]  [logic]
-        register with no asynchronous reset captures
-        u_tl_adapter_rom.u_sramreqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance u_tl_adapter_rom.u_rspfifo)
-   77. prim_fifo_sync#(Width=36,Pass=1,Depth=16,OutputZeroIfEmpty=1).gen_normal_fifo.storage [575:0]  [logic]
-        register with no asynchronous reset captures u_hmac.u_hmac.st_q, which rstmgr_ast_i resets,
-        with no synchronizer: it is used as a condition (in instance u_hmac.u_msg_fifo)
-   78. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_aes.u_reg.u_reg_if.tl_o, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_31.u_devicefifo.rspfifo)
-   79. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_csrng.u_reg.u_reg_if.tl_o, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_33.u_devicefifo.rspfifo)
-   80. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures
-        u_dm_top.tl_adapter_device_mem.u_reqfifo.gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_24.u_devicefifo.rspfifo)
-   81. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_edn0.u_reg.u_reg_if.tl_o, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_34.u_devicefifo.rspfifo)
-   82. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_edn1.u_reg.u_reg_if.tl_o, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_35.u_devicefifo.rspfifo)
-   83. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_entropy_src.u_reg.u_reg_if.tl_o, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_32.u_devicefifo.rspfifo)
-   84. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_hmac.u_reg.u_socket.dev_select_outstanding,
+        u_rstmgr.u_alert_info)
+   16. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [206]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_2.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_36.u_devicefifo.rspfifo)
-   85. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_keymgr.u_reg.u_reg_if.tl_o, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_s1n_27.gen_dfifo[16].fifo_d.rspfifo)
-   86. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_kmac.u_reg.u_socket.dev_select_outstanding,
+        u_rstmgr.u_alert_info)
+   17. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [207]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_3.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_41.u_devicefifo.rspfifo)
-   87. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_otbn.u_reg.u_socket.dev_select_outstanding,
+        u_rstmgr.u_alert_info)
+   18. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [208]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_0.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_40.u_devicefifo.rspfifo)
-   88. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_padctrl.u_reg.u_reg_if.tl_o, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_39.u_devicefifo.rspfifo)
-   89. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_pinmux.u_reg.u_reg_if.tl_o, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_38.u_devicefifo.rspfifo)
-   90. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [133:0]  [logic]
-        register with no asynchronous reset captures u_rv_plic.u_reg.u_reg_if.tl_o, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_sm1_37.u_devicefifo.rspfifo)
-   91. prim_fifo_sync#(Width=71,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [141:0]  [logic]
-        register with no asynchronous reset captures
-        u_flash_eflash.gen_flash_cores[0].u_core.u_rd.alloc_q, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance
-        u_flash_eflash.gen_flash_cores[0].u_core.u_rd.u_rd_storage)
-   92. prim_fifo_sync#(Width=71,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [141:0]  [logic]
-        register with no asynchronous reset captures
-        u_flash_eflash.gen_flash_cores[1].u_core.u_rd.alloc_q, which rstmgr_ast_i resets, with no
-        synchronizer: it is used as a condition (in instance
-        u_flash_eflash.gen_flash_cores[1].u_core.u_rd.u_rd_storage)
-   93. prim_fifo_sync#(Width=72,Pass=1,Depth=10,OutputZeroIfEmpty=1).gen_normal_fifo.storage [719:0]  [logic]
-        register with no asynchronous reset captures u_kmac.u_msgfifo.u_packer.data_o, which
-        rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_kmac.u_msgfifo.u_msgfifo)
-   94. prim_fifo_sync#(Width=105,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [209:0]  [logic]
-        register with no asynchronous reset captures u_dm_top.i_dm_sba.state_q, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_xbar_main.u_s1n_43.fifo_h.reqfifo)
-   95. prim_fifo_sync#(Width=129,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [128:0]  [logic]
-        register with no asynchronous reset captures
-        u_csrng.u_csrng_core.u_csrng_ctr_drbg_gen.u_prim_fifo_sync_genbits.gen_normal_fifo.fifo_rptr,
-        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in 3 instances,
-        the first is u_csrng.u_csrng_core.gen_cmd_stage[2].u_csrng_cmd_stage.u_prim_fifo_genbits)
-   96. prim_fifo_sync#(Width=135,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [134:0]  [logic]
-        register with no asynchronous reset captures
-        u_csrng.u_csrng_core.u_csrng_block_encrypt.u_prim_fifo_sync_blkenc.gen_normal_fifo.fifo_rptr,
-        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in 2 instances,
-        the first is u_csrng.u_csrng_core.u_csrng_ctr_drbg_gen.u_prim_fifo_sync_bencack)
-   97. prim_fifo_sync#(Width=135,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [134:0]  [logic]
-        register with no asynchronous reset captures
-        u_csrng.u_csrng_core.u_prim_arbiter_ppc_benblk_arb.gen_normal_case.mask, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.u_csrng_block_encrypt.u_prim_fifo_sync_blkenc)
-   98. prim_fifo_sync#(Width=161,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [32:0]  [logic]
-        register with no asynchronous reset captures
-        u_csrng.u_csrng_core.u_csrng_ctr_drbg_gen.u_prim_fifo_sync_adstage.gen_normal_fifo.fifo_rptr,
+        u_rstmgr.u_alert_info)
+   19. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [209]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_1.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.u_csrng_ctr_drbg_gen.u_prim_fifo_sync_rcstage)
-   99. prim_fifo_sync#(Width=161,Pass=0,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [160:33]  [logic]
-        register with no asynchronous reset captures
-        u_csrng.u_csrng_core.u_csrng_ctr_drbg_gen.u_prim_fifo_sync_bencack.gen_normal_fifo.fifo_rptr,
+        u_rstmgr.u_alert_info)
+   20. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [210]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_2.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
-        u_csrng.u_csrng_core.u_csrng_ctr_drbg_gen.u_prim_fifo_sync_rcstage)
-  100. prim_fifo_sync#(Width=257,Pass=1,Depth=1,OutputZeroIfEmpty=1).gen_normal_fifo.storage [0]  [logic]
-        register with no asynchronous reset captures gen_normal_fifo.fifo_rptr, which rstmgr_ast_i
-        resets, with no synchronizer: it is used as a condition (in instance
-        u_otbn.u_tlul_adapter_sram_dmem.u_rspfifo)
-       ... and 77 more (-max-violations 100; the JSON file has them all)
+        u_rstmgr.u_alert_info)
+   21. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [211]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_3.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   22. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [212]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_4.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   23. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [213]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_5.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   24. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [214]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_6.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   25. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [215]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_7.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   26. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [216]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_8.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   27. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [217]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_9.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   28. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [218]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_10.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   29. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [219]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_11.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   30. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [220]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_12.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   31. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [221]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_13.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   32. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [222]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_14.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   33. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [223]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_15.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   34. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [224]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_16.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   35. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [225]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_17.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   36. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [226]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_18.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   37. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [227]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_19.q,
+        which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
+        u_rstmgr.u_alert_info)
+   38. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [255:228]  [logic]  rstmgr_crash_info.sv:29.43-29.50
+        register reset by rst_ni captures u_rstmgr.u_reg.u_alert_info_ctrl_en.q, which rstmgr_ast_i
+        resets, with no synchronizer: it is used as a condition (in instance u_rstmgr.u_alert_info)
 
   reconv: signals synchronized separately from one clock domain and then combined
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [reconvergence]  alert_handler_ping_timer.sv:108.34-108.39
@@ -3941,23 +3646,22 @@ Violations: 1356, 1148 waived
         (u_pwrmgr.i_fsm.u_reg_flash_init.gen_generic.u_impl_generic.q_o,
         u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.src_ack_o,
         u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.src_ack_o,
-        u_flash_ctrl.u_flash_hw_if.u_sync_rma_req.lc_en_o [0] and 7 more): they can arrive in
-        different cycles (in instance u_flash_ctrl.u_flash_hw_if)
+        u_flash_ctrl.u_flash_hw_if.rma_req_i [0] and 7 more): they can arrive in different cycles
+        (in instance u_flash_ctrl.u_flash_hw_if)
     4. flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).state_q [3]  [reconvergence]  flash_ctrl_lcmgr.sv:102.11-102.18
         register combines 7 signals that were synchronized separately from clock clk_io (clk_io_i)
         into clock clk_main (clk_main_i)
         (u_pwrmgr.i_fsm.u_reg_flash_init.gen_generic.u_impl_generic.q_o,
         u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.src_ack_o,
         u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.src_ack_o,
-        u_flash_ctrl.u_flash_hw_if.u_sync_rma_req.lc_en_o [0] and 3 more): they can arrive in
-        different cycles (in instance u_flash_ctrl.u_flash_hw_if)
+        u_flash_ctrl.u_flash_hw_if.rma_req_i [0] and 3 more): they can arrive in different cycles
+        (in instance u_flash_ctrl.u_flash_hw_if)
     5. lc_ctrl#(AlertAsyncOn=3,IdcodeValue=1,RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,+105 more).token_invalid_error_q  [reconvergence]  lc_ctrl.sv:209.41-209.62
         register combines 7 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i) (u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o,
         u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
-        u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
-        u_lc_ctrl.u_prim_lc_sync_flash_rma_ack.lc_en_o [0] and 3 more): they can arrive in different
-        cycles (in instance u_lc_ctrl)
+        u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o, u_lc_ctrl.lc_flash_rma_ack_i [0]
+        and 3 more): they can arrive in different cycles (in instance u_lc_ctrl)
     6. lc_ctrl_fsm#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).hashed_token_q [127:0]  [reconvergence]  lc_ctrl_fsm.sv:99.30-99.44
         register combines 3 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i) (u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o,
@@ -4029,21 +3733,21 @@ Violations: 1356, 1148 waived
    18. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).key_q [127:0]  [reconvergence]  sram_ctrl.sv:63.51-63.56
         register combines 5 signals that were synchronized separately from clock clk_io (clk_io_i)
         into clock clk_main (clk_main_i) (u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o,
-        u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [0], u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [1],
-        u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [2] and 1 more): they can arrive in different cycles
-        (in instance u_sram_ctrl_main)
+        u_sram_ctrl_main.lc_escalate_en_i [0], u_sram_ctrl_main.lc_escalate_en_i [1],
+        u_sram_ctrl_main.lc_escalate_en_i [2] and 1 more): they can arrive in different cycles (in
+        instance u_sram_ctrl_main)
    19. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).key_seed_valid_q  [reconvergence]  sram_ctrl.sv:72.27-72.43
         register combines 5 signals that were synchronized separately from clock clk_io (clk_io_i)
         into clock clk_main (clk_main_i) (u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o,
-        u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [0], u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [1],
-        u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [2] and 1 more): they can arrive in different cycles
-        (in instance u_sram_ctrl_main)
+        u_sram_ctrl_main.lc_escalate_en_i [0], u_sram_ctrl_main.lc_escalate_en_i [1],
+        u_sram_ctrl_main.lc_escalate_en_i [2] and 1 more): they can arrive in different cycles (in
+        instance u_sram_ctrl_main)
    20. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).nonce_q [63:0]  [reconvergence]  sram_ctrl.sv:64.53-64.60
         register combines 5 signals that were synchronized separately from clock clk_io (clk_io_i)
         into clock clk_main (clk_main_i) (u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o,
-        u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [0], u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [1],
-        u_sram_ctrl_main.u_prim_lc_sync.lc_en_o [2] and 1 more): they can arrive in different cycles
-        (in instance u_sram_ctrl_main)
+        u_sram_ctrl_main.lc_escalate_en_i [0], u_sram_ctrl_main.lc_escalate_en_i [1],
+        u_sram_ctrl_main.lc_escalate_en_i [2] and 1 more): they can arrive in different cycles (in
+        instance u_sram_ctrl_main)
    21. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).data_toggle_q [11:0]  [reconvergence]  usb_fs_nb_in_pe.sv:99.24-99.37
         register combines 9 signals that were synchronized separately from clock clk_io (clk_io_i)
         into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
@@ -4910,92 +4614,10 @@ Violations: 1356, 1148 waived
         it is computed by an operator with a constant `x` operand
     2. ibex_cs_registers#(DbgTriggerEn=1,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+27 more).tmatch_value_rdata [31:0]  [cell]  ibex_cs_registers.sv:242.16-242.34
         it is computed by an operator with a constant `x` operand
-    3. otbn_stack#(StackWidth=32,StackDepth=8,WLEN=256,BaseWordsPerWLEN=8,+12 more).memrd_stack_storage_DATA [31:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    4. otbn_stack#(StackWidth=57,StackDepth=7,WLEN=256,BaseWordsPerWLEN=8,+12 more).memrd_stack_storage_DATA [56:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    5. prim_fifo_async#(Width=5,Depth=4).memrd_storage_DATA [4:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    6. prim_fifo_async#(Width=8,Depth=8).memrd_storage_DATA [7:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    7. prim_fifo_async#(Width=17,Depth=4).memrd_storage_DATA [16:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    8. prim_fifo_async#(Width=34,Depth=4).memrd_storage_DATA [33:2]  [cell]
-        it is computed by an operator with a constant `x` operand
-    9. prim_fifo_async#(Width=41,Depth=4).memrd_storage_DATA [40:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   10. prim_fifo_async#(Width=66,Depth=3).memrd_storage_DATA [65:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   11. prim_fifo_async#(Width=100,Depth=3).memrd_storage_DATA [99:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   12. prim_generic_ram_1p#(Width=12,Depth=2560,DataBitsPerMask=12).memrd_mem_DATA [11:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   13. prim_generic_ram_1p#(Width=12,Depth=2560,DataBitsPerMask=12).rdata_o [11:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   14. prim_generic_ram_1p#(Width=12,Depth=32768,DataBitsPerMask=12).memrd_mem_DATA [11:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   15. prim_generic_ram_1p#(Width=12,Depth=32768,DataBitsPerMask=12).rdata_o [11:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   16. prim_generic_ram_1p#(Width=22,Depth=1024,DataBitsPerMask=22).memrd_mem_DATA [21:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   17. prim_generic_ram_1p#(Width=22,Depth=1024,DataBitsPerMask=22).rdata_o [21:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   18. prim_generic_ram_1p#(Width=28,Depth=256,DataBitsPerMask=28).memrd_mem_DATA [27:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   19. prim_generic_ram_1p#(Width=28,Depth=256,DataBitsPerMask=28).rdata_o [27:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   20. prim_generic_ram_1p#(Width=32,Depth=1024,DataBitsPerMask=32).memrd_mem_DATA [31:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   21. prim_generic_ram_1p#(Width=32,Depth=1024,DataBitsPerMask=32).rdata_o [31:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   22. prim_generic_ram_1p#(Width=36,Depth=1024,DataBitsPerMask=9).memrd_mem_DATA [35:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   23. prim_generic_ram_1p#(Width=36,Depth=1024,DataBitsPerMask=9).rdata_o [35:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   24. prim_generic_ram_1p#(Width=36,Depth=16384,DataBitsPerMask=9).memrd_mem_DATA [35:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   25. prim_generic_ram_1p#(Width=36,Depth=16384,DataBitsPerMask=9).rdata_o [35:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   26. prim_generic_ram_1p#(Width=64,Depth=2560,DataBitsPerMask=64).memrd_mem_DATA [63:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   27. prim_generic_ram_1p#(Width=64,Depth=2560,DataBitsPerMask=64).rdata_o [63:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   28. prim_generic_ram_1p#(Width=64,Depth=32768,DataBitsPerMask=64).memrd_mem_DATA [63:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   29. prim_generic_ram_1p#(Width=64,Depth=32768,DataBitsPerMask=64).rdata_o [63:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   30. prim_generic_ram_1p#(Width=72,Depth=256,DataBitsPerMask=72).memrd_mem_DATA [71:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   31. prim_generic_ram_1p#(Width=72,Depth=256,DataBitsPerMask=72).rdata_o [71:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   32. prim_generic_ram_1p#(Width=256,Depth=128,DataBitsPerMask=32).memrd_mem_DATA [255:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   33. prim_generic_ram_1p#(Width=256,Depth=128,DataBitsPerMask=32).rdata_o [255:0]  [cell]  prim_generic_ram_1p.sv:24.28-24.35
-        it is computed by an operator with a constant `x` operand
-   34. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).a_rdata_o [31:0]  [cell]  prim_generic_ram_2p.sv:25.28-25.37
-        it is computed by an operator with a constant `x` operand
-   35. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).b_rdata_o [31:0]  [cell]  prim_generic_ram_2p.sv:33.28-33.37
-        it is computed by an operator with a constant `x` operand
-   36. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).memrd_mem_DATA [31:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   37. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).memrd_mem_DATA_1 [31:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   38. prim_generic_ram_2p#(Width=36,Depth=512,DataBitsPerMask=9).a_rdata_o [35:0]  [cell]  prim_generic_ram_2p.sv:25.28-25.37
-        it is computed by an operator with a constant `x` operand
-   39. prim_generic_ram_2p#(Width=36,Depth=512,DataBitsPerMask=9).b_rdata_o [35:0]  [cell]  prim_generic_ram_2p.sv:33.28-33.37
-        it is computed by an operator with a constant `x` operand
-   40. prim_generic_ram_2p#(Width=36,Depth=512,DataBitsPerMask=9).memrd_mem_DATA [35:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   41. prim_generic_ram_2p#(Width=36,Depth=512,DataBitsPerMask=9).memrd_mem_DATA_1 [35:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   42. prim_generic_rom#(Width=32,Depth=4096).memrd_mem_DATA [31:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   43. prim_generic_rom#(Width=32,Depth=4096).rdata_o [31:0]  [cell]  prim_generic_rom.sv:17.28-17.35
-        it is computed by an operator with a constant `x` operand
 
 Summary
   rule           violations   waived
-  cdc                   262      675
+  cdc                   261      673
   cdcbus                 75      439
   clkdata                 1        0
   clkgate                 2        0
@@ -5003,11 +4625,11 @@ Summary
   depth                 191        0
   latch                  17        0
   multidriven            93        0
-  rdc                   177        0
+  rdc                    38        0
   reconv                 56       34
   rstsync                 9        0
   stuck                   2        0
   unused                383        0
-  xsource                43        0
-  total                1356     1148
+  xsource                 2        0
+  total                1175     1146
 ==== end of checkrtl report ====

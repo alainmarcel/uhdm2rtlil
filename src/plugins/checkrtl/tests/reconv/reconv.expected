@@ -16,13 +16,12 @@ Violations: 2
         clk_b (a1, a2): they can arrive in different cycles
     2. reconv.y [1]  [reconvergence]  reconv.sv:16.24-16.25
         register combines 2 signals that were synchronized separately from clock clk_a into clock
-        clk_b (u_s4.q, u_s3.q): they can arrive in different cycles
+        clk_b (a4, a3): they can arrive in different cycles
 
 Summary
   rule           violations   waived
   reconv                  2        0
   total                   2        0
-  no violation of: cdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -42,13 +41,12 @@ Violations: 2
         clk_b (a1, a2): they can arrive in different cycles
     2. reconv.y [1]  [reconvergence]  reconv.sv:16.24-16.25
         register combines 2 signals that were synchronized separately from clock clk_a into clock
-        clk_b (u_s4.q, u_s3.q): they can arrive in different cycles
+        clk_b (a4, a3): they can arrive in different cycles
 
 Summary
   rule           violations   waived
   reconv                  2        0
   total                   2        0
-  no violation of: cdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -68,7 +66,7 @@ Violations: 2
         clk_b (a1, a2): they can arrive in different cycles
     2. reconv.y [1]  [reconvergence]  reconv.sv:16.24-16.25
         register combines 2 signals that were synchronized separately from clock clk_a into clock
-        clk_b (u_s4.q, u_s3.q): they can arrive in different cycles
+        clk_b (a4, a3): they can arrive in different cycles
 
 Summary
   rule           violations   waived

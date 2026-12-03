@@ -129,6 +129,9 @@ public:
 		// It has asynchronous controls (those of its block) and none of them
 		// gives it a value: a register with no reset in a block that has one.
 		bool async_unreset = false;
+		// It has an asynchronous set and an asynchronous reset: its
+		// asynchronous controls give it both a 0 and a 1.
+		bool set_and_reset = false;
 		bool clock_rising = true; // the edge it is clocked on
 	};
 	struct Inst {

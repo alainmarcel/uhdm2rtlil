@@ -4,18 +4,9 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 1
-
-  depth: a combinational path with more levels of logic than -max-depth
-    1. while_tb.i_o [0]  [path]  dut.sv:6.45-6.48
-        the longest combinational path to this output is 227 levels deep (limit 40); it starts at
-        test[3] [0]; 1 more output of this instance ends a path from the same start: seen (226)
+Violations: 0
 
 Summary
   rule           violations   waived
-  depth                   1        0
-  total                   1        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
-  xsource
+  total                   0        0
 ==== end of checkrtl report ====

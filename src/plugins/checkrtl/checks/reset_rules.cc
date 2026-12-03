@@ -117,6 +117,34 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 			use(reg.async[k], true, k < reg.async_high.size() ? reg.async_high[k] : true, r);
 		use(reg.sync_reset, false, reg.sync_high, r);
 	}
+	// A flip-flop with an asynchronous set and an asynchronous reset (Mills,
+	// "Yet Another Latch and Gotchas Paper", SNUG 2012, section 5).  The
+	// only form synthesis takes, `if (!rstn) q <= 0; else if (!setn) q <= 1;`
+	// in a block sensitive to the edges of both, does not simulate like the
+	// flop it makes: when the reset is released while the set is still
+	// active, no edge runs the block, and `q` stays 0 until the next clock
+	// where the flop goes to 1 at once.
+	if (e.wants("rstmix")) {
+		std::map<std::vector<CombNode>, std::pair<uint32_t, size_t>> pairs; // the controls -> first flop, bits
+		for (uint32_t r = 0; r < seq->regs().size(); r++)
+			if (seq->regs()[r].set_and_reset) {
+				std::vector<CombNode> key = seq->regs()[r].async;
+				std::sort(key.begin(), key.end());
+				auto it = pairs.emplace(key, std::make_pair(r, size_t(0))).first;
+				it->second.second++;
+			}
+		for (auto &it : pairs) {
+			std::string names;
+			for (CombNode n : it.first)
+				names += (names.empty() ? "" : " and ") + reset_net_name(g, n);
+			e.add_finding("rstmix", "set_reset", ci, seq->regs()[it.second.first].q,
+				      stringf("%d flip-flop bit%s an asynchronous set and an asynchronous reset (%s): when one is released while "
+					      "the other is still active, the flop follows the other at once, and the RTL waits for the next clock; "
+					      "this is the first of them",
+					      int(it.second.second), it.second.second == 1 ? " has" : "s have", names),
+				      {"resets " + names});
+		}
+	}
 	if (e.wants("rstmix"))
 		for (auto &it : uses) {
 			const Use &u = it.second;

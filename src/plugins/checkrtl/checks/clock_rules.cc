@@ -237,7 +237,20 @@ void clkgate_instance(Elab &e, uint32_t ci)
 					roots.push_back(n);
 				continue;
 			}
+			// The output of a register inside an instance below: all that
+			// reaches it is the asynchronous reset of that register.  It
+			// is a flop like one of this module, and its reset is not an
+			// enable of the clock.
+			bool registered = cg.is_net(n);
+			for (auto &arc : preds)
+				registered = registered && arc.async;
+			if (registered) {
+				flops.push_back(n);
+				continue;
+			}
 			for (auto &arc : preds) {
+				if (arc.async)
+					continue;
 				if (!arc.copy)
 					gated = true;
 				if (arc.latched)

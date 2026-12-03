@@ -539,6 +539,11 @@ struct CombGraph::Builder {
 				if (sel == RTLIL::State::S0 || sel == RTLIL::State::S1)
 					only = sel == RTLIL::State::S1 ? ID::B : ID::A;
 			}
+			// A memory read port that is not clocked has `x` on its clock,
+			// enable and reset pins: that is how RTLIL writes "none", not
+			// an unknown value.  Only its address makes what it reads.
+			if (cell->type.in(ID($memrd), ID($memrd_v2)))
+				only = ID::ADDR;
 			for (auto &conn : cell->connections())
 				if (cell->input(conn.first) && (only.empty() || conn.first == only))
 					for (auto bit : conn.second)

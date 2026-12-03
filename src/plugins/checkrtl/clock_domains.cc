@@ -185,6 +185,7 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 		// What the branches of the asynchronous controls assign: everything
 		// outside the clocked body that is not a register keeping its value.
 		std::set<RTLIL::SigBit> reset_assigned;
+		dict<RTLIL::SigBit, int> reset_values; // next value -> 1: gets a 0, 2: gets a 1
 		if (!async.empty() && timing.clocked_body != nullptr) {
 			dict<RTLIL::SigBit, RTLIL::SigBit> own; // next value -> the register
 			for (auto sync : proc->syncs)
@@ -201,6 +202,10 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 						// `$0\q = \q` is a hold, not a reset value.
 						if (it == own.end() || it->second != action.second[k])
 							reset_assigned.insert(action.first[k]);
+						if (action.second[k].wire == nullptr && action.second[k].data == RTLIL::State::S0)
+							reset_values[action.first[k]] |= 1;
+						if (action.second[k].wire == nullptr && action.second[k].data == RTLIL::State::S1)
+							reset_values[action.first[k]] |= 2;
 					}
 				}
 				for (auto sw : rule->switches)
@@ -226,6 +231,9 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 						if (action.first[k].wire != nullptr && !async.empty() && timing.clocked_body != nullptr &&
 						    !reset_assigned.count(action.second[k]))
 							regs_.back().async_unreset = true;
+						if (action.first[k].wire != nullptr && async.size() >= 2 && reset_values.count(action.second[k]) &&
+						    reset_values.at(action.second[k]) == 3)
+							regs_.back().set_and_reset = true;
 						if (action.first[k].wire != nullptr && sync_targets.count(action.second[k])) {
 							regs_.back().sync_reset = net_of(sync_signal);
 							regs_.back().sync_high = sync_high;
@@ -272,6 +280,8 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 					bit_high.push_back(ff.pol_clr);
 				}
 				add_reg(ff.sig_q[k], ff.sig_d[k], net_of(ff.sig_clk[0]), controls, bit_async, bit_high);
+				if (ff.sig_q[k].wire != nullptr && ff.has_sr)
+					regs_.back().set_and_reset = true;
 				if (ff.sig_q[k].wire != nullptr && !ff.pol_clk)
 					regs_.back().clock_rising = false;
 				if (ff.has_srst && ff.sig_q[k].wire != nullptr) {

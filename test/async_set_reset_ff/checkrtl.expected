@@ -6,12 +6,16 @@ Clocks: 1 domain, 2 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   {rst_n, set_n}               2 flip-flop bits (asynchronous, active low)
 
-Violations: 0
+Violations: 1
+
+  rstmix: one reset signal used with both polarities in a module
+    1. dut.ff0  [set_reset]  dut.sv:20.11-20.14
+        2 flip-flop bits have an asynchronous set and an asynchronous reset (rst_n and set_n): when
+        one is released while the other is still active, the flop follows the other at once, and the
+        RTL waits for the next clock; this is the first of them
 
 Summary
   rule           violations   waived
-  total                   0        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
-  unused, xsource
+  rstmix                  1        0
+  total                   1        0
 ==== end of checkrtl report ====

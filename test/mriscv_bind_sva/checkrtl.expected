@@ -17,7 +17,7 @@ Resets: 0 asynchronous, 11 synchronous
   {rstn, mriscvcore_inst1.MULT_inst.cont3 [4], mriscvcore_inst1.MULT_inst.cont3 [3], mriscvcore_inst1.MULT_inst.cont3 [2], mriscvcore_inst1.MULT_inst.cont3 [1], mriscvcore_inst1.MULT_inst.cont3 [0]} 5 flip-flop bits (synchronous, active high)
   (no reset)                   456 flip-flop bits
 
-Violations: 126
+Violations: 124
 
   multidriven: a signal with more than one driver
     1. mriscvcore.rd [31:0]  [multidriven]  mriscvcore.v:43.13-43.15
@@ -344,10 +344,6 @@ Violations: 126
         a procedural assignment gives it `x` on some path
     3. MULT.srd [31:0]  [assign]  MULT.v:123.21-123.24
         a procedural assignment gives it `x` on some path
-    4. true_dpram_sclk.memrd_ram_DATA [31:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    5. true_dpram_sclk.memrd_ram_DATA_1 [31:0]  [cell]
-        it is computed by an operator with a constant `x` operand
 
 Summary
   rule           violations   waived
@@ -356,8 +352,6 @@ Summary
   stuck                   3        0
   undriven               12        0
   unused                 88        0
-  xsource                 5        0
-  total                 126        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, power, rdc, reconv, rstsync, tristate
+  xsource                 3        0
+  total                 124        0
 ==== end of checkrtl report ====

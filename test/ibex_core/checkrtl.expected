@@ -12,49 +12,46 @@ Violations: 34
   depth: a combinational path with more levels of logic than -max-depth
     1. ibex_compressed_decoder#(RV32ZC=3,ResetAll=0,ADDR_W=32,BUS_SIZE=32,+53 more).cm_state_q [0]  [path]  ibex_compressed_decoder.sv:195.27-195.37
         the longest combinational path into this register is 55 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on id_in_ready_i
-        after 52 levels and goes through cm_state_d [0]; 2 more registers of this instance end a
-        path from the same start: cm_rlist_q (53), cm_sp_offset_q (53) (in instance
-        if_stage_i.compressed_decoder_i)
+        if_stage_i.instr_rdata_id_o [12], enters this instance on id_in_ready_i after 52 levels and
+        goes through cm_state_d [0]; 2 more registers of this instance end a path from the same
+        start: cm_rlist_q (53), cm_sp_offset_q (53) (in instance if_stage_i.compressed_decoder_i)
     2. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).ctrl_fsm_cs [0]  [path]  ibex_controller.sv:117.14-117.25
         the longest combinational path into this register is 52 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on
-        csr_pipe_flush_i after 38 levels and goes through halt_if, id_in_ready_o, ctrl_fsm_ns [0]
-        (in instance id_stage_i.controller_i)
+        if_stage_i.instr_rdata_id_o [12], enters this instance on csr_pipe_flush_i after 38 levels
+        and goes through halt_if, id_in_ready_o, ctrl_fsm_ns [0] (in instance
+        id_stage_i.controller_i)
     3. ibex_counter#(CounterWidth=64,ProvideValUpd=0).counter_q [0]  [path]  ibex_counter.sv:62.28-62.37
         the longest combinational path into this register is 42 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on counter_we_i
-        after 39 levels and goes through counter_d [0] (in instance cs_registers_i.mcycle_counter_i)
+        if_stage_i.instr_rdata_id_o [12], enters this instance on counter_we_i after 39 levels and
+        goes through counter_d [0] (in instance cs_registers_i.mcycle_counter_i)
     4. ibex_counter#(CounterWidth=64,ProvideValUpd=1).counter_q [0]  [path]  ibex_counter.sv:62.28-62.37
         the longest combinational path into this register is 42 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on counter_we_i
-        after 39 levels and goes through counter_d [0] (in instance
-        cs_registers_i.minstret_counter_i)
+        if_stage_i.instr_rdata_id_o [12], enters this instance on counter_we_i after 39 levels and
+        goes through counter_d [0] (in instance cs_registers_i.minstret_counter_i)
     5. ibex_cs_registers#(DbgTriggerEn=0,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+70 more).mcountinhibit_q [0]  [path]  ibex_cs_registers.sv:261.64-261.79
         the longest combinational path into this register is 41 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on csr_op_en_i
-        after 35 levels and goes through csr_we_int, mcountinhibit_we, mcountinhibit_d [0] (in
-        instance cs_registers_i)
+        if_stage_i.instr_rdata_id_o [12], enters this instance on csr_op_en_i after 35 levels and
+        goes through csr_we_int, mcountinhibit_we, mcountinhibit_d [0] (in instance cs_registers_i)
     6. ibex_csr#(Width=3,ShadowCopy=0,ResetValue=0).rdata_q [0]  [path]  ibex_csr.sv:26.21-26.28
         the longest combinational path into this register is 41 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on wr_data_i [0]
-        after 41 levels (in instance cs_registers_i.u_mcounteren_csr)
+        if_stage_i.instr_rdata_id_o [12], enters this instance on wr_data_i [0] after 41 levels (in
+        instance cs_registers_i.u_mcounteren_csr)
     7. ibex_fetch_fifo#(NUM_REQS=2,ResetAll=0).err_q [1]  [path]  ibex_fetch_fifo.sv:45.40-45.45
         the longest combinational path into this register is 65 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on out_ready_i
-        after 59 levels and goes through pop_fifo, entry_en [1]; 3 more registers of this instance
-        end a path from the same start: rdata_q (65), valid_q (63), instr_addr_q (62) (in instance
+        if_stage_i.instr_rdata_id_o [12], enters this instance on out_ready_i after 59 levels and
+        goes through pop_fifo, entry_en [1]; 3 more registers of this instance end a path from the
+        same start: rdata_q (65), valid_q (63), instr_addr_q (62) (in instance
         if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i)
     8. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).branch_jump_set_done_q  [path]  ibex_id_stage.sv:213.16-213.38
         the longest combinational path into this register is 48 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y and goes through csr_pipe_flush,
-        instr_valid_clear_o, branch_jump_set_done_d (in instance id_stage_i)
+        if_stage_i.instr_rdata_id_o [12] and goes through csr_pipe_flush, instr_valid_clear_o,
+        branch_jump_set_done_d (in instance id_stage_i)
     9. ibex_if_stage#(DmHaltAddr=437323776,DmExceptionAddr=437323784,DummyInstructions=0,ICache=0,+68 more).instr_gets_expanded_id_o [0]  [path]  ibex_if_stage.sv:75.39-75.63
         the longest combinational path into this register is 55 levels deep (limit 40); it starts at
-        id_stage_i.decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on id_in_ready_i
-        after 51 levels and goes through instr_gets_expanded [0]; 11 more registers of this instance
-        end a path from the same start: illegal_c_insn_id_o (54), instr_expanded_id_o (54),
-        instr_fetch_err_o (54), instr_fetch_err_plus2_o (54), +7 more (in instance if_stage_i)
+        if_stage_i.instr_rdata_id_o [12], enters this instance on id_in_ready_i after 51 levels and
+        goes through instr_gets_expanded [0]; 11 more registers of this instance end a path from the
+        same start: illegal_c_insn_id_o (54), instr_expanded_id_o (54), instr_fetch_err_o (54),
+        instr_fetch_err_plus2_o (54), +7 more (in instance if_stage_i)
 
   unused: a signal that is driven but never read, or not connected at all
     1. ibex_alu#(RV32B=0,ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,+52 more).bfp_len [4:0]  [unused]  ibex_alu.sv:259.16-259.23
@@ -151,6 +148,4 @@ Summary
   depth                   9        0
   unused                 25        0
   total                  34        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
 ==== end of checkrtl report ====

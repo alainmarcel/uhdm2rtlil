@@ -8,7 +8,7 @@ Resets: 1 asynchronous, 1 synchronous
   gen_uart.uart.uart.tx_ser.str_trn 14 flip-flop bits (synchronous, active high; they also have an asynchronous reset)
   (no reset)                   425 flip-flop bits
 
-Violations: 173
+Violations: 170
 
   stuck: a register that only ever gets one constant, or its own value
     1. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.38-65.48
@@ -292,28 +292,22 @@ Violations: 173
         a procedural assignment gives it `x` on some path
    18. r5p_mouse#(IMP_NOP=0,IMP_FENCE=1,IMP_CSR=0,IFU_RST=-2147483648,+3 more).shf_tmp [31:0]  [assign]  r5p_mouse.sv:205.29-205.36
         a procedural assignment gives it `x` on some path
-   19. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).memrd_mem_DATA [31:0]  [cell]
+   19. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [cell]  tcb_dev_gpio.sv:50.33-50.40
         it is computed by an operator with a constant `x` operand
-   20. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rsp [34:3]  [cell]  tcb_lite_if.sv:65.11-65.14
-        it is computed by an operator with a constant `x` operand
-   21. tcb_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_DAT=32,SYS_IEN=0,+2 more).sys_rdt [31:0]  [cell]  tcb_dev_gpio.sv:50.33-50.40
-        it is computed by an operator with a constant `x` operand
-   22. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.38-70.48
+   20. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.38-70.48
         a procedural assignment gives it `x` on some path
-   23. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_rdt [31:0]  [assign]  tcb_dev_uart.sv:54.32-54.39
+   21. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).sys_rdt [31:0]  [assign]  tcb_dev_uart.sv:54.32-54.39
         a procedural assignment gives it `x` on some path
-   24. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.26-70.36
+   22. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).tx_cfg_irq [0]  [assign]  tcb_dev_uart.sv:70.26-70.36
         a procedural assignment gives it `x` on some path
-   25. tcb_dev_uart_fifo#(SIZ=32,DAT=8).memrd_mem_DATA [7:0]  [cell]
+   23. tcb_lite_lib_demultiplexer#(IFN=2).man[0].req [75:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   26. tcb_lite_lib_demultiplexer#(IFN=2).man[0].req [75:0]  [cell]
+   24. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   27. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   28. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].req [74:0]  [cell]
+   25. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].req [74:0]  [cell]
         it is computed by an operator with a constant `x` operand, for 35 bits in 3 places:
         man[0].req [31:0], man[0].req [41:40], man[0].req [74]
-   29. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].req [74:0]  [cell]
+   26. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].req [74:0]  [cell]
         it is computed by an operator with a constant `x` operand, for 14 bits in 3 places:
         man[1].req [7:0], man[1].req [43:40], man[1].req [74:73]
 
@@ -322,6 +316,6 @@ Summary
   stuck                   7        0
   undriven                2        0
   unused                135        0
-  xsource                29        0
-  total                 173        0
+  xsource                26        0
+  total                 170        0
 ==== end of checkrtl report ====

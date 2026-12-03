@@ -466,7 +466,8 @@ instances of a module is one finding that says how many.
 | `single_flop` | Captured directly by one flop whose output is then used (by logic, an instance, an output port, another domain) instead of going to a second flop. |
 | `logic` | Captured through combinational logic, as a condition, as an enable or reset of a flip-flop cell, or after a choice among sources. |
 | `memory` | A memory written in one clock and read through a clocked port in another. |
-| `qualified` | With `-all` only: a `single_flop` crossing whose register is enabled by a signal synchronized from the clock of the data. |
+| `qualified` | With `-all` only: a `single_flop` crossing whose register is enabled by a signal synchronized from the clock of the data; or a `logic` crossing (the read multiplexer of an asynchronous FIFO) into a register that holds its value and loads under conditions that are all of its own clock, one of them synchronized from the clock of the data. |
+| `sync_enable` | The first flop of a synchronizer has a load enable (Golson, SNUG 2014): while it holds, a metastable value goes round through its own input. Synchronize every cycle and apply the enable after. |
 
 What this means in practice:
 
@@ -511,6 +512,13 @@ reset can then sample it mid-change. So `rdc` reports a register that
 captures a signal launched under a reset that does not reset the register
 itself, unless the capture is a legal synchronizer (the same two kinds as for
 `cdc`).
+
+**Registers with no reset.** A register with no asynchronous reset is in no
+reset domain: it is data (the storage of a FIFO, a pipeline stage), and what
+it holds after a reset is as good as what it captured. It is not reported as
+the end of a crossing (`-all` shows it); instead it passes the reset domains
+of what it captures on to whatever reads it, so `rst_a` flop → unreset flop →
+`rst_b` flop is reported at the `rst_b` flop.
 
 What is *not* a crossing:
 
@@ -705,6 +713,14 @@ the other is not. `-all` also reports a net that is the asynchronous reset of
 some flip-flops and a synchronous reset of others (kind `sync_and_async`),
 which leave reset in different cycles; a design may mean that.
 
+Kind `set_reset` (after Mills, *Yet Another Latch and Gotchas Paper*, SNUG
+2012): a flip-flop with an asynchronous set and an asynchronous reset. The
+only form synthesis takes, `if (!rstn) q <= 0; else if (!setn) q <= 1; else
+q <= d;` in a block sensitive to the edges of both, does not simulate like
+the flop it makes: when the reset is released while the set is still active,
+no edge runs the block and `q` stays 0 until the next clock, where the real
+flop goes to 1 at once. Two asynchronous resets to the same value are fine.
+
 **`rstenable`** (only with `-rule rstenable`): a register with no reset,
 written in the clocked block of registers that have one.
 
@@ -875,6 +891,11 @@ skipped.
 A design is analysed in a mode. Without one, a reset muxed with a scan reset
 has two sources and a clock behind a test mux is two clocks, and `cdc` and
 `rdc` report crossings that only exist in test mode.
+
+The constants of the RTL itself are propagated the same way, with or without
+a constraint file: a parameter folded into `FALL_THROUGH & push_i` cuts what
+depends on `push_i` there, so a loop, a path or a latch that only exists for
+another value of the parameter is not reported.
 
 ```tcl
 set_case_analysis 0 [get_ports test_en_i]

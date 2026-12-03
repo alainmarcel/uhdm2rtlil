@@ -288,9 +288,6 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 			seeds[g].push_back(Seed{bit, uint8_t(c.value)});
 		seeds_ += bits.size();
 	}
-	if (seeds_ == 0)
-		return;
-
 	// --- down the hierarchy: a module after every module that instantiates it
 	std::vector<const ModuleGraph *> order = design.bottom_up();
 	// Per module, per input port bit: 3 = no instance seen yet, 0 / 1, or

@@ -1,6 +1,8 @@
-# Reset domain crossings in one clock domain: 4 findings.
+# Reset domain crossings in one clock domain: 3 findings, 4 with -all.
 #   b1      reset by rst_b_n, captures a flop that rst_a_n resets
-#   b2      no asynchronous reset, captures it through logic
+#   b2      no asynchronous reset, captures it through logic (-all only: a
+#           register with no reset passes the reset domain on, and is not
+#           the end of a crossing)
 #   b4      reset by a synchronously generated reset
 #   r_rx.r  in the instance whose reset differs from the launching module's
 # Legal: the same reset on both sides, a launching flop with no asynchronous
@@ -9,11 +11,13 @@
 # through the UHDM frontend (run_tests.sh replaces @UHDM@)
 read_uhdm @UHDM@
 hierarchy -check -top rdc
-checkrtl -rule rdc -rule cdc -expect rdc 4 -expect cdc 0
+checkrtl -rule rdc -rule cdc -expect rdc 3 -expect cdc 0
+checkrtl -rule rdc -all -expect rdc 4
 # waivers apply to rdc like to any rule: b4, and the crossing inside r_rx
-checkrtl -rule rdc -waivers rdc_waivers.json -expect rdc 2
+checkrtl -rule rdc -waivers rdc_waivers.json -expect rdc 1
 design -reset
 # and through read_verilog
 read_verilog -sv rdc.sv
 hierarchy -check -top rdc
-checkrtl -rule rdc -rule cdc -expect rdc 4 -expect cdc 0
+checkrtl -rule rdc -rule cdc -expect rdc 3 -expect cdc 0
+checkrtl -rule rdc -all -expect rdc 4

@@ -260,15 +260,17 @@ struct CheckRtlPass : public Pass {
 		profile.lap("1 liveness");
 		// The mode the constraints put the design in, before any analysis
 		// of its logic.
-		std::unique_ptr<DesignConstants> constants;
+		// The constants of the RTL itself are always propagated: a parameter
+		// folded into `FALL_THROUGH & push_i` cuts what depends on `push_i`
+		// there, with or without a constraint file.
+		std::unique_ptr<DesignConstants> constants = std::make_unique<DesignConstants>(graph, sdc);
+		if (constants->constant_nets() > 0)
+			graph.set_constants(constants.get());
 		if (sdc.loaded) {
 			for (auto &problem : sdc.problems)
 				log_warning("checkrtl -sdc: %s\n", problem);
-			constants = std::make_unique<DesignConstants>(graph, sdc);
 			for (auto &note : constants->notes())
 				log_warning("checkrtl -sdc: %s\n", note.text);
-			if (constants->seeds() > 0)
-				graph.set_constants(constants.get());
 			log("  %s: %d case-analysis bit%s applied, %d net%s constant; %d clock%s; %d other command%s not used.\n", sdc.file,
 			    int(constants->seeds()), constants->seeds() == 1 ? "" : "s", int(constants->constant_nets()),
 			    constants->constant_nets() == 1 ? "" : "s", int(sdc.clocks.size()), sdc.clocks.size() == 1 ? "" : "s",

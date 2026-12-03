@@ -1,0 +1,46 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 3 flip-flop bits
+  clk                          3 flip-flop bits (3 on the clock itself)
+
+Resets: 3 asynchronous, 0 synchronous
+  rstn                         1 flip-flop bit (asynchronous, active low)
+  {rstn, rst2n}                1 flip-flop bit (asynchronous, active low)
+  {rstn, setn}                 1 flip-flop bit (asynchronous, active low)
+
+Violations: 1
+
+  rstmix: one reset signal used with both polarities in a module
+    1. setreset.q  [set_reset]  setreset.sv:2.70-2.71
+        1 flip-flop bit has an asynchronous set and an asynchronous reset (rstn and setn): when one
+        is released while the other is still active, the flop follows the other at once, and the RTL
+        waits for the next clock; this is the first of them
+
+Summary
+  rule           violations   waived
+  rstmix                  1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 3 flip-flop bits
+  clk                          3 flip-flop bits (3 on the clock itself)
+
+Resets: 3 asynchronous, 0 synchronous
+  rstn                         1 flip-flop bit (asynchronous, active low)
+  {rstn, rst2n}                1 flip-flop bit (asynchronous, active low)
+  {rstn, setn}                 1 flip-flop bit (asynchronous, active low)
+
+Violations: 1
+
+  rstmix: one reset signal used with both polarities in a module
+    1. setreset.q  [set_reset]  setreset.sv:2.70-2.71
+        1 flip-flop bit has an asynchronous set and an asynchronous reset (rstn and setn): when one
+        is released while the other is still active, the flop follows the other at once, and the RTL
+        waits for the next clock; this is the first of them
+
+Summary
+  rule           violations   waived
+  rstmix                  1        0
+  total                   1        0
+==== end of checkrtl report ====

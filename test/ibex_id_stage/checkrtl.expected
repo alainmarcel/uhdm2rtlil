@@ -11,17 +11,16 @@ Violations: 5
   depth: a combinational path with more levels of logic than -max-depth
     1. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).ctrl_fsm_cs [0]  [path]  ibex_controller.sv:117.14-117.25
         the longest combinational path into this register is 52 levels deep (limit 40); it starts at
-        decoder_i.$eq$ibex_decoder.sv:554$N_Y, enters this instance on csr_pipe_flush_i after 38
-        levels and goes through halt_if, id_in_ready_o, ctrl_fsm_ns [0] (in instance controller_i)
+        instr_rdata_i [12], enters this instance on csr_pipe_flush_i after 38 levels and goes
+        through halt_if, id_in_ready_o, ctrl_fsm_ns [0] (in instance controller_i)
     2. ibex_id_stage.branch_jump_set_done_q  [path]  ibex_id_stage.sv:213.16-213.38
         the longest combinational path into this register is 48 levels deep (limit 40); it starts at
-        decoder_i.$eq$ibex_decoder.sv:554$N_Y and goes through csr_pipe_flush,
-        instr_valid_clear_o, branch_jump_set_done_d
+        instr_rdata_i [12] and goes through csr_pipe_flush, instr_valid_clear_o,
+        branch_jump_set_done_d
     3. ibex_id_stage.id_in_ready_o  [path]  ibex_id_stage.sv:47.37-47.50
         the longest combinational path to this output is 51 levels deep (limit 40); it starts at
-        decoder_i.$eq$ibex_decoder.sv:554$N_Y and goes through en_wb_o, csr_op_en_o,
-        csr_pipe_flush; 1 more output of this instance ends a path from the same start:
-        instr_valid_clear_o (46)
+        instr_rdata_i [12] and goes through en_wb_o, csr_op_en_o, csr_pipe_flush; 1 more output of
+        this instance ends a path from the same start: instr_valid_clear_o (46)
 
   unused: a signal that is driven but never read, or not connected at all
     1. ibex_controller#(WritebackStage=0,BranchPredictor=0,MemECC=0,ADDR_W=32,+54 more).branch_not_set_i  [unused]  ibex_controller.sv:72.33-72.49
@@ -36,6 +35,4 @@ Summary
   depth                   3        0
   unused                  2        0
   total                   5        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
 ==== end of checkrtl report ====

@@ -5,6 +5,7 @@ module \unknown_cell
   wire width 4 output 2 \y
   wire width 4 \to_box
   wire width 4 \from_box
+  attribute \src "unknown_cell.sv:11.1-11.2"
   wire width 4 \lonely
   cell \mystery \u0
     connect \p \to_box

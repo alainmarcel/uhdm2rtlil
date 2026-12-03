@@ -9,7 +9,7 @@ Resets: 1 asynchronous, 2 synchronous
   unicore_lite.core_minimal.be.calculator.pipe_sys.csr.debug_mode_reg.reset_i 1 flip-flop bit (synchronous, active high)
   (no reset)                   12275 flip-flop bits
 
-Violations: 671
+Violations: 649
 
   dead: an instance or a case item that can have no effect
     1. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).stat_mem_pkt_way_r [2:0]  [instance]  bp_be_dcache.sv:1221.34-1221.52
@@ -31,57 +31,58 @@ Violations: 671
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on
         cache_req_yumi_i after 36 levels and goes through state_n [0] (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache)
-    2. bsg_cache_sbuf_queue#(width_p=107).el0_r [0]  [path]  bsg_cache_sbuf_queue.v:28.23-28.28
-        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
-        cache.addr_tag_v [0], enters this instance on el0_en_i after 40 levels; 1 more register of
-        this instance ends a path from the same start: el1_r (41) (in instance cache.sbuf.sbq)
-    3. bsg_counter_clear_up#(max_val_p=63,init_val_p=0,ptr_width_lp=6,disable_overflow_warning_p=1).count_o [0]  [path]  bsg_counter_clear_up.v:23.39-23.46
+    2. bsg_counter_clear_up#(max_val_p=63,init_val_p=0,ptr_width_lp=6,disable_overflow_warning_p=1).count_o [0]  [path]  bsg_counter_clear_up.v:23.39-23.46
         the longest combinational path into this register is 41 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on up_i
         after 38 levels (in 2 instances, the first is unicore_lite.icache_uce.index_counter)
-    4. bsg_counter_up_down#(max_val_p=3,init_val_p=0,max_step_p=1,step_width_lp=1,+1 more).count_o [0]  [path]  bsg_counter_up_down.v:41.39-41.46
+    3. bsg_counter_up_down#(max_val_p=3,init_val_p=0,max_step_p=1,step_width_lp=1,+1 more).count_o [0]  [path]  bsg_counter_up_down.v:41.39-41.46
         the longest combinational path into this register is 45 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on up_i
         after 44 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.num_els_counter)
-    5. bsg_dff#(width_p=1,harden_p=0,strength_p=1).data_r  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
-        cache.addr_tag_v [0], enters this instance on data_i after 43 levels (in 64 instances, the
+    4. bsg_dff#(width_p=1,harden_p=0,strength_p=1).data_r  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 42 levels deep (limit 40); it starts at
+        cache.addr_tag_v [0], enters this instance on data_i after 42 levels (in 64 instances, the
         first is cache.data_mem.synth.nz.bk[63].mem_1rw_sync.synth.nz.llr.read_en_dff)
-    6. bsg_dff#(width_p=3,harden_p=0,strength_p=1).data_r [2]  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 46 levels deep (limit 40); it starts at
+    5. bsg_dff#(width_p=3,harden_p=0,strength_p=1).data_r [1]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
-        instance on data_i [2] after 46 levels (in 5 instances, the first is
+        instance on data_i [1] after 43 levels (in 3 instances, the first is
         unicore_lite.core_minimal.be.scheduler.fp_regfile.bypass[2].rs_r_v_reg)
+    6. bsg_dff#(width_p=3,harden_p=0,strength_p=1).data_r [2]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 44 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
+        instance on data_i [2] after 44 levels (in 2 instances, the first is
+        unicore_lite.core_minimal.be.scheduler.int_regfile.bypass[1].rs_r_v_reg)
     7. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [52]  [path]  bsg_dff.v:13.22-13.28
         the longest combinational path into this register is 74 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.reservation_reg.data_o [236], enters this instance
         on data_i [52] after 74 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_fma.fma_retiming_chain.chained.genblk1[1].ch_reg)
-    8. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [53]  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
+    8. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [62]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 50 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.reservation_reg.data_o [236], enters this instance
-        on data_i [53] after 58 levels (in instance
+        on data_i [62] after 50 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_aux.retiming_chain.chained.genblk1[1].ch_reg)
     9. bsg_dff#(width_p=204,harden_p=0,strength_p=1).data_r [33]  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 65 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 64 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.exc_stage_reg.data_o [86], enters this instance on
-        data_i [33] after 65 levels (in instance
+        data_i [33] after 64 levels (in instance
         unicore_lite.core_minimal.be.calculator.exc_stage_reg)
    10. bsg_dff#(width_p=337,harden_p=0,strength_p=1).data_r [99]  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
-        instance on data_i [99] after 43 levels (in instance
+        instance on data_i [99] after 41 levels (in instance
         unicore_lite.core_minimal.be.calculator.reservation_reg)
    11. bsg_dff#(width_p=480,harden_p=0,strength_p=1).data_r [5]  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 66 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 65 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.exc_stage_reg.data_o [86], enters this instance on
-        data_i [5] after 66 levels (in instance
+        data_i [5] after 65 levels (in instance
         unicore_lite.core_minimal.be.calculator.comp_stage_reg)
    12. bsg_dff_en#(width_p=5,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
-        the longest combinational path into this register is 44 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 42 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
-        instance on en_i after 43 levels (in 5 instances, the first is
+        instance on en_i after 41 levels (in 5 instances, the first is
         unicore_lite.core_minimal.be.scheduler.fp_regfile.bypass[2].rs_addr_reg)
    13. bsg_dff_en#(width_p=26,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
         the longest combinational path into this register is 43 levels deep (limit 40); it starts at
@@ -129,9 +130,9 @@ Violations: 671
         [0] after 47 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.bypass_reg)
    22. bsg_dff_reset_en#(width_p=24,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset_en.v:20.24-20.30
-        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
-        instance on data_i [0] after 43 levels (in instance
+        instance on data_i [0] after 41 levels (in instance
         unicore_lite.core_minimal.be.scheduler.fe_queue_fifo.issue_reg)
    23. bsg_dff_reset_en#(width_p=100,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset_en.v:20.24-20.30
         the longest combinational path into this register is 43 levels deep (limit 40); it starts at
@@ -158,20 +159,20 @@ Violations: 671
         after 42 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.l1_lrsc.load_reserved_v_reg)
    28. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).nz.addr_r [0]  [path]
-        the longest combinational path into this register is 44 levels deep (limit 40); it starts at
-        cache.addr_tag_v [0], enters this instance on v_i after 42 levels and goes through
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        cache.addr_tag_v [0], enters this instance on v_i after 41 levels and goes through
         nz.read_en (in 64 instances, the first is cache.data_mem.synth.nz.bk[63].mem_1rw_sync.synth)
    29. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [0]  [path]
-        the longest combinational path into this register is 48 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 46 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
-        instance on r0_v_i after 47 levels; 1 more register of this instance ends a path from the
-        same start: nz.r1_addr_r (48) (in instance
+        instance on r0_v_i after 45 levels; 1 more register of this instance ends a path from the
+        same start: nz.r1_addr_r (46) (in instance
         unicore_lite.core_minimal.be.scheduler.int_regfile.tworonew.rf.synth)
    30. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [0]  [path]
-        the longest combinational path into this register is 48 levels deep (limit 40); it starts at
+        the longest combinational path into this register is 46 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
-        instance on r0_v_i after 47 levels; 2 more registers of this instance end a path from the
-        same start: nz.r1_addr_r (48), nz.r2_addr_r (48) (in instance
+        instance on r0_v_i after 45 levels; 2 more registers of this instance end a path from the
+        same start: nz.r1_addr_r (46), nz.r2_addr_r (46) (in instance
         unicore_lite.core_minimal.be.scheduler.fp_regfile.threeronew.rf.synth)
 
   undriven: a signal that is read but has no driver
@@ -423,79 +424,35 @@ Violations: 671
        ... and 497 more (-max-violations 100; the JSON file has them all)
 
   xsource: an `x` assigned to a signal that can reach an output or a register
-    1. bp_me_cord_to_id#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...).lce_id1_o [3:0]  [assign]  bp_me_cord_to_id.sv:17.42-17.51
+    1. bsg_mem_1r1w_sync_synth#(width_p=2,els_p=2048,read_write_same_addr_p=0,addr_width_lp=11,+1 more).nz.r_addr_r [10:0]  [assign]
         a procedural assignment gives it `x` on some path
-    2. bsg_mem_1r1w_sync_synth#(width_p=2,els_p=2048,read_write_same_addr_p=0,addr_width_lp=11,+1 more).memrd_mem_DATA [1:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    3. bsg_mem_1r1w_sync_synth#(width_p=2,els_p=2048,read_write_same_addr_p=0,addr_width_lp=11,+1 more).nz.r_addr_r [10:0]  [assign]
+    2. bsg_mem_1r1w_sync_synth#(width_p=50,els_p=64,read_write_same_addr_p=0,addr_width_lp=6,+1 more).nz.r_addr_r [5:0]  [assign]
         a procedural assignment gives it `x` on some path
-    4. bsg_mem_1r1w_sync_synth#(width_p=50,els_p=64,read_write_same_addr_p=0,addr_width_lp=6,+1 more).memrd_mem_DATA [49:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    5. bsg_mem_1r1w_sync_synth#(width_p=50,els_p=64,read_write_same_addr_p=0,addr_width_lp=6,+1 more).nz.r_addr_r [5:0]  [assign]
+    3. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=7,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
         a procedural assignment gives it `x` on some path
-    6. bsg_mem_1r1w_synth#(width_p=24,els_p=8,read_write_same_addr_p=1,addr_width_lp=3,+1 more).memrd_mem_DATA [23:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    7. bsg_mem_1r1w_synth#(width_p=64,els_p=2,read_write_same_addr_p=0,addr_width_lp=1,+1 more).memrd_mem_DATA [63:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    8. bsg_mem_1r1w_synth#(width_p=64,els_p=8,read_write_same_addr_p=0,addr_width_lp=3,+1 more).memrd_mem_DATA [63:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-    9. bsg_mem_1r1w_synth#(width_p=86,els_p=4,read_write_same_addr_p=0,addr_width_lp=2,+1 more).memrd_mem_DATA [85:1]  [cell]
-        it is computed by an operator with a constant `x` operand
-   10. bsg_mem_1r1w_synth#(width_p=108,els_p=8,read_write_same_addr_p=0,addr_width_lp=3,+1 more).memrd_mem_DATA [107:1]  [cell]
-        it is computed by an operator with a constant `x` operand
-   11. bsg_mem_1r1w_synth#(width_p=576,els_p=8,read_write_same_addr_p=0,addr_width_lp=3,+1 more).memrd_mem_DATA [575:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   12. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=7,els_p=64,latch_last_read_p=1,addr_width_lp=6).memrd_mem_DATA [6:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   13. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=7,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
+    4. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
         a procedural assignment gives it `x` on some path
-   14. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=64,latch_last_read_p=1,addr_width_lp=6).memrd_mem_DATA [14:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   15. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
+    5. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=128,latch_last_read_p=1,addr_width_lp=7).nz.addr_r [6:0]  [assign]
         a procedural assignment gives it `x` on some path
-   16. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=128,latch_last_read_p=1,addr_width_lp=7).memrd_mem_DATA [14:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   17. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=128,latch_last_read_p=1,addr_width_lp=7).nz.addr_r [6:0]  [assign]
+    6. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=168,els_p=128,latch_last_read_p=1,addr_width_lp=7).nz.addr_r [6:0]  [assign]
         a procedural assignment gives it `x` on some path
-   18. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=168,els_p=128,latch_last_read_p=1,addr_width_lp=7).memrd_mem_DATA [167:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   19. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=168,els_p=128,latch_last_read_p=1,addr_width_lp=7).nz.addr_r [6:0]  [assign]
+    7. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=184,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
         a procedural assignment gives it `x` on some path
-   20. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=184,els_p=64,latch_last_read_p=1,addr_width_lp=6).memrd_mem_DATA [183:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   21. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=184,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
+    8. bsg_mem_1rw_sync_synth#(width_p=8,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).nz.addr_r [8:0]  [assign]
         a procedural assignment gives it `x` on some path
-   22. bsg_mem_1rw_sync_synth#(width_p=8,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).memrd_mem_DATA [7:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   23. bsg_mem_1rw_sync_synth#(width_p=8,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).nz.addr_r [8:0]  [assign]
+    9. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).nz.addr_r [9:0]  [assign]
         a procedural assignment gives it `x` on some path
-   24. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).memrd_mem_DATA [7:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   25. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).nz.addr_r [9:0]  [assign]
+   10. bsg_mem_1rw_sync_synth#(width_p=64,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).nz.addr_r [8:0]  [assign]
         a procedural assignment gives it `x` on some path
-   26. bsg_mem_1rw_sync_synth#(width_p=64,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).memrd_mem_DATA [63:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   27. bsg_mem_1rw_sync_synth#(width_p=64,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).nz.addr_r [8:0]  [assign]
+   11. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [4:0]  [assign]
         a procedural assignment gives it `x` on some path
-   28. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA [63:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   29. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA_1 [63:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   30. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [4:0]  [assign]
+   12. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r1_addr_r [4:0]  [assign]
         a procedural assignment gives it `x` on some path
-   31. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r1_addr_r [4:0]  [assign]
+   13. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [4:0]  [assign]
         a procedural assignment gives it `x` on some path
-   32. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA [65:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   33. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA_1 [65:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   34. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA_2 [65:0]  [cell]
-        it is computed by an operator with a constant `x` operand
-   35. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [4:0]  [assign]
+   14. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r1_addr_r [4:0]  [assign]
         a procedural assignment gives it `x` on some path
-   36. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r1_addr_r [4:0]  [assign]
-        a procedural assignment gives it `x` on some path
-   37. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r2_addr_r [4:0]  [assign]
+   15. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r2_addr_r [4:0]  [assign]
         a procedural assignment gives it `x` on some path
 
 Summary
@@ -504,6 +461,6 @@ Summary
   depth                  30        0
   undriven                3        0
   unused                597        0
-  xsource                37        0
-  total                 671        0
+  xsource                15        0
+  total                 649        0
 ==== end of checkrtl report ====

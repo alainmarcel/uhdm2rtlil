@@ -47,7 +47,31 @@ static std::vector<uint32_t> gray_registers(const ModuleSeq *seq)
 	for (auto cell : module->cells())
 		if (cell->type == ID($xor))
 			xors.push_back(cell);
-	if (xors.empty())
+	// A converter in a module of its own (`binary_to_gray`, `bin2gray`,
+	// `dec2gray`): what comes out of it is a Gray code.
+	std::set<CombNode> gray;
+	for (auto cell : module->cells()) {
+		RTLIL::Module *child = module->design->module(cell->type);
+		if (child == nullptr)
+			continue;
+		std::string name = cell->type.str();
+		size_t params = name.find('\\', 1); // `$paramod\name\P=...`
+		if (name.rfind("$paramod", 0) == 0 && params != std::string::npos)
+			name = name.substr(params);
+		for (auto &c : name)
+			c = char(tolower(c));
+		size_t at = name.find("gray");
+		if (at == std::string::npos)
+			at = name.find("grey");
+		if (at == std::string::npos || at < 2 || (name.compare(at - 1, 1, "2") != 0 && name.compare(at - 2, 2, "2_") != 0 && (at < 3 || name.compare(at - 3, 3, "to_") != 0)))
+			continue;
+		for (auto &conn : cell->connections())
+			if (cell->output(conn.first))
+				for (auto bit : conn.second)
+					if (bit.wire != nullptr && seq->net_of(bit) != CombNode(-1))
+						gray.insert(seq->net_of(bit));
+	}
+	if (xors.empty() && gray.empty())
 		return result;
 	SigMap sigmap(module);
 	// `v >> 1` when the frontend kept the shift as a cell.
@@ -74,7 +98,6 @@ static std::vector<uint32_t> gray_registers(const ModuleSeq *seq)
 		}
 		return true;
 	};
-	std::set<CombNode> gray;
 	for (auto cell : xors) {
 		RTLIL::SigSpec a = sigmap(cell->getPort(ID::A)), b = sigmap(cell->getPort(ID::B)), y = cell->getPort(ID::Y);
 		if (cell->getParam(ID::A_SIGNED).as_bool() || cell->getParam(ID::B_SIGNED).as_bool())
@@ -183,7 +206,14 @@ void qualified_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synce
 				cur = next;
 			}
 		};
-		conditions_of(reg.d, 0);
+		if (flop.logic) {
+			// Only what decides that the register loads: further back,
+			// conditions and data cannot be told apart.
+			bool holds = false;
+			for (CombNode n : e.load_conditions(seq, reg, flop.skip, holds))
+				todo.push_back({n, 0});
+		} else
+			conditions_of(reg.d, 0);
 		for (CombNode control : reg.controls)
 			if (control != Elab::none)
 				todo.push_back({control, 0});
