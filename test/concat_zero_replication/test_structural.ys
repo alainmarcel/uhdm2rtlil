@@ -1,0 +1,5 @@
+logger -expect-no-warnings
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+sat -verify -prove padded 28'hA0BCDEF -set tag 22'h0BCDEF -set ecc 6'h28

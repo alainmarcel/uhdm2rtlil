@@ -1859,6 +1859,8 @@ struct UhdmImporter {
     // already in loop_values, or a parameter/constant, is compile-time constant
     // (folds on import), so it returns false.
     bool offset_is_dynamic(const UHDM::any* e);
+    // Value of a package parameter reached by its bare name (`import pkg::*`).
+    const RTLIL::Const* imported_package_param(const std::string& name);
     // A variable reference with no module wire yet (a loop-declared index):
     // a const-ness probe must not import it (issue #1742).
     bool index_refs_unmaterialised_var(const UHDM::any* e);

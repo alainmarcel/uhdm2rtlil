@@ -12273,15 +12273,24 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                 // two 32-bit halves, resetting the counter to 0 instead of the
                 // overridden value — acc_loop_controller cex).  Then append in
                 // list order.  Mirrors the vpiAssignmentPatternOp path above.
+                // `{22-TAG_SIZE{1'b0}}` with TAG_SIZE = 22 (ibex_icache's tag ECC
+                // padding, OpenTitan Earlgrey): a ZERO-count replication inside a
+                // larger concatenation is legal and contributes no bits (LRM
+                // 11.4.12.1).  It is the one empty operand not worth a warning.
+                auto zero_repl = [&](size_t i) -> bool {
+                    if (!uhdm_op->Operands() || i >= uhdm_op->Operands()->size()) return false;
+                    auto o = dynamic_cast<const UHDM::operation*>((*uhdm_op->Operands())[i]);
+                    return o && o->VpiOpType() == vpiMultiConcatOp;
+                };
                 if (uhdm_op->VpiReordered()) {
                     for (size_t i = 0; i < operands.size(); i++) {
-                        if (operands[i].size() == 0)
+                        if (operands[i].size() == 0 && !zero_repl(i))
                             log_warning("Empty operand in concatenation at position %zu\n", i);
                         result.append(operands[i]);
                     }
                 } else {
                     for (int i = operands.size() - 1; i >= 0; i--) {
-                        if (operands[i].size() == 0)
+                        if (operands[i].size() == 0 && !zero_repl(i))
                             log_warning("Empty operand in concatenation at position %d\n", i);
                         result.append(operands[i]);
                     }
@@ -12303,7 +12312,10 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                     log_debug("UHDM: Processing vpiMultiConcatOp: replicating %d-bit signal %d times\n",
                               operands[1].size(), rep_count);
                     if (rep_count <= 0) {
-                        log_warning("Invalid replication count %d in multi-concat\n", rep_count);
+                        // 0 is legal inside a larger concatenation (see the
+                        // concatenation case); only a negative count is wrong.
+                        if (rep_count < 0)
+                            log_warning("Invalid replication count %d in multi-concat\n", rep_count);
                         return RTLIL::SigSpec();
                     }
                     RTLIL::SigSpec result;
@@ -16905,6 +16917,24 @@ bool UhdmImporter::declared_vector_bounds(const UHDM::any* node, const std::stri
 }
 
 
+// The value of a bare NAME that is a package parameter: package_parameter_map
+// keys them `pkg::NAME`, so a reference through `import pkg::*` misses the
+// direct lookup.  Only a UNIQUE match counts.
+const RTLIL::Const* UhdmImporter::imported_package_param(const std::string& name) {
+    if (name.empty() || name.find("::") != std::string::npos) return nullptr;
+    const RTLIL::Const* found = nullptr;
+    const std::string suffix = "::" + name;
+    for (auto& kv : package_parameter_map) {
+        const std::string& k = kv.first;
+        if (k.size() > suffix.size() &&
+            k.compare(k.size() - suffix.size(), suffix.size(), suffix) == 0) {
+            if (found) return nullptr;          // ambiguous
+            found = &kv.second;
+        }
+    }
+    return found;
+}
+
 RTLIL::SigSpec UhdmImporter::import_indexed_part_select(const indexed_part_select* uhdm_indexed, const UHDM::scope* inst, const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
     if (mode_debug)
         uhdm_trace("    Importing indexed part select\n");
@@ -17042,6 +17072,15 @@ RTLIL::SigSpec UhdmImporter::import_indexed_part_select(const indexed_part_selec
                             base = padded;
                         }
                     }
+                } else if (const RTLIL::Const* pv = imported_package_param(base_signal_name)) {
+                    // A package parameter reached through `import pkg::*`, which
+                    // package_parameter_map keys as `pkg::NAME`.  OpenTitan
+                    // otp_ctrl's `.DataDefault(PartInvDefault[off*8 +: size*8])`
+                    // folded to all-x in the otp_ctrl_part_buf paramod NAME (the
+                    // body was right): two instances with different defaults
+                    // but the same Info would have shared one module (#1750).
+                    base = RTLIL::SigSpec(*pv);
+                    base_is_param = true;
                 } else {
                     std::string gen_scope = get_current_gen_scope();
                     log_warning("Base signal '%s' not found in module or generate scope %s\n",
