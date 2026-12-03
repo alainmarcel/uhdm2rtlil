@@ -21,8 +21,8 @@ Violations: 5
         target in combinational process $proc$dut.sv:21$N
 
   unused: a signal that is driven but never read, or not connected at all
-    1. top.uct_obj [31:1]  [unused]  dut.sv:20.17-20.34
-        wire is driven but never used (31 bits); driven by: constant in connect \uct_obj = 9999
+    1. top.uct_obj [31:0]  [unused]  dut.sv:20.17-20.34
+        wire is driven but never used (32 bits); driven by: constant in connect \uct_obj = 9999
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. top.o2 [0]  [constant]  dut.sv:16.44-16.46
@@ -35,6 +35,4 @@ Summary
   unused                  1        0
   xsource                 1        0
   total                   5        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
 ==== end of checkrtl report ====

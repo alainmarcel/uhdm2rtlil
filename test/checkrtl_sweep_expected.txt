@@ -19,14 +19,4 @@ combloop  typedef_2d_unpacked_elem_select     yosys-only
 # its own adder.  `proc` folds the loop away because the default value is x.
 combloop  func_local_read_before_write_loop   checkrtl-only
 
-# Not a net with two drivers: read_uhdm emits a process action whose TARGET is
-# a constant (`0 <= 32'x`, in the always_comb at dut.sv:323), and yosys words
-# that as "drivers conflicting with a constant".  checkrtl has no rule for an
-# assignment to a constant.
-multidriven  cs_registers                     yosys-only
 
-# A write through a constant index outside an inner packed dimension does
-# nothing (LRM 7.4.5): read_uhdm keeps it as an assignment to a constant
-# `1'x` target, which yosys counts as drivers in conflict with a constant.
-# No signal has two drivers, and `proc` drops the assignments.
-multidriven  packed_inner_index_oor    yosys-only

@@ -1048,6 +1048,8 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
 
     finalize_dead_loop_vars();
 
+    drop_constant_target_actions();
+
     finalize_dead_selfhold_defaults();
 
     finalize_unwritten_ff_holds();

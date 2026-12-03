@@ -9,7 +9,7 @@ Resets: 1 asynchronous, 2 synchronous
   unicore_lite.core_minimal.be.calculator.pipe_sys.csr.debug_mode_reg.reset_i 1 flip-flop bit (synchronous, active high)
   (no reset)                   12275 flip-flop bits
 
-Violations: 655
+Violations: 649
 
   dead: an instance or a case item that can have no effect
     1. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).stat_mem_pkt_way_r [2:0]  [instance]  bp_be_dcache.sv:1221.34-1221.52
@@ -421,7 +421,7 @@ Violations: 655
   100. bp_be_issue_queue#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).full_n  [unused]  bp_be_issue_queue.sv:73.8-73.14
         wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:And$N]; driven
         by: port Y[0] of cell $and$bp_be_issue_queue.sv:73$N ($and)
-       ... and 503 more (-max-violations 100; the JSON file has them all)
+       ... and 497 more (-max-violations 100; the JSON file has them all)
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. bsg_mem_1r1w_sync_synth#(width_p=2,els_p=2048,read_write_same_addr_p=0,addr_width_lp=11,+1 more).nz.r_addr_r [10:0]  [assign]
@@ -460,7 +460,7 @@ Summary
   dead                    4        0
   depth                  30        0
   undriven                3        0
-  unused                603        0
+  unused                597        0
   xsource                15        0
-  total                 655        0
+  total                 649        0
 ==== end of checkrtl report ====

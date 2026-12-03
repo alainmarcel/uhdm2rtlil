@@ -3819,6 +3819,38 @@ YOSYS_NAMESPACE_BEGIN
 // driven nor used.  Drop every process action that writes only such a
 // variable (or its `$N\\` temps), then every one of those wires that nothing
 // references any more.
+// A write whose target resolved to no signal at all -- a constant index
+// outside its dimension (`a[0][5]` on `logic [1:0][3:0]`) imports the target
+// as X, so the action reads `assign 1'x 1'1` -- does nothing (LRM 7.4.5).
+// Drop such actions: yosys `check` counts a constant target as a driver in
+// conflict with a constant, and checkrtl's sweep had to list
+// packed_inner_index_oor as a yosys-only multidriven finding.
+void UhdmImporter::drop_constant_target_actions()
+{
+    std::function<void(RTLIL::CaseRule*)> scrub = [&](RTLIL::CaseRule* cr) {
+        auto& acts = cr->actions;
+        acts.erase(std::remove_if(acts.begin(), acts.end(),
+                       [](const RTLIL::SigSig& a) {
+                           return a.first.size() > 0 && a.first.is_fully_const();
+                       }),
+                   acts.end());
+        for (auto* sw : cr->switches)
+            for (auto* c : sw->cases) scrub(c);
+    };
+    for (auto* mod : design->modules())
+        for (auto& pr : mod->processes) {
+            scrub(&pr.second->root_case);
+            for (auto* sy : pr.second->syncs) {
+                auto& acts = sy->actions;
+                acts.erase(std::remove_if(acts.begin(), acts.end(),
+                               [](const RTLIL::SigSig& a) {
+                                   return a.first.size() > 0 && a.first.is_fully_const();
+                               }),
+                           acts.end());
+            }
+        }
+}
+
 void UhdmImporter::finalize_dead_loop_vars()
 {
     for (auto* mod : design->modules()) {

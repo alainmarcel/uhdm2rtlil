@@ -10751,7 +10751,21 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
              op_type == vpiArithLShiftOp || op_type == vpiMinusOp ||
              op_type == vpiBitNegOp)) {
             int fw = dynamic_cast<const UHDM::constant*>(res)->VpiSize();
-            if (fw > 0 && fw < expression_context_width) ctx_wider_fold = true;
+            // Only an operation over LITERALS: one over a name (`$bits(T) - 1`
+            // with T a typedef) imported operand-wise fabricated a 1-bit wire
+            // for the type name (issue #1781, black_parrot
+            // bp_bedrock_*_mem_payload_s), and the fold of such an operand
+            // is already sized by the types it names.
+            std::function<bool(const UHDM::any*)> all_literal = [&](const UHDM::any* o) -> bool {
+                if (!o) return false;
+                if (o->UhdmType() == uhdmconstant) return true;
+                auto op = dynamic_cast<const UHDM::operation*>(o);
+                if (!op || !op->Operands()) return false;
+                for (auto x : *op->Operands()) if (!all_literal(x)) return false;
+                return true;
+            };
+            if (fw > 0 && fw < expression_context_width && all_literal(uhdm_op))
+                ctx_wider_fold = true;
         }
         if (res && !invalidValue && res->UhdmType() == uhdmconstant && !ctx_wider_fold) {
             RTLIL::SigSpec folded = import_constant(dynamic_cast<const UHDM::constant*>(res));

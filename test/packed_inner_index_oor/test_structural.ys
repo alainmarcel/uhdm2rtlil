@@ -1,6 +1,8 @@
 read_uhdm slpp_all/surelog.uhdm
 hierarchy -check -top top
 proc
+# the dropped writes leave no action behind (no constant-target driver)
+check -assert
 flatten
 hierarchy -top top
 opt_clean

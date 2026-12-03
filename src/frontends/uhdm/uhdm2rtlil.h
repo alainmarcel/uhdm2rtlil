@@ -1846,6 +1846,7 @@ struct UhdmImporter {
     bool dedup_dyn_bitsel_ = false;   // see import_process / import_bit_select_inner
     std::map<std::string, RTLIL::SigSpec> dyn_bitsel_cache_;
     void check_replication_width(long long count, int width, const UHDM::any* where);
+    void drop_constant_target_actions();
     RTLIL::SigSpec import_case_item_expr(const UHDM::case_stmt* cs, const UHDM::expr* e,
             const std::map<std::string, RTLIL::SigSpec>* input_mapping = nullptr);
     bool one_bit_array_is_memory(const std::string& name, int unpacked_dims);
