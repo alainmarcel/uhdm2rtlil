@@ -26,6 +26,9 @@ the graph built from it.
 | `latch` | A latch inferred from a combinational block that does not assign a variable on every path. |
 | `clkdata` | A clock sampled as data, or a clock computed from register outputs. |
 | `rstclk` | An asynchronous set or reset that is also used as a clock. |
+| `rstglitch` | An asynchronous reset computed from two or more register outputs. |
+| `rstmix` | One reset signal used with both polarities in a module. |
+| `rstenable` | A register with no reset written in the block of registers that have one. Only with `-rule rstenable`. |
 | `clkgate` | A clock gated by an enable that no latch holds. |
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
 | `reconv` | Signals synchronized separately from one clock domain and then combined. |
@@ -627,6 +630,42 @@ Gray code and is not reported; `-all` shows it as kind `gray`. Any other
 encoding that changes one bit at a time (a Gray pointer computed another way,
 a one-hot token) is reported, and waived. A bus that is
 synchronized bit by bit and merely passed on as a bus is not reported.
+
+## Reset coding (`rstglitch`, `rstmix`, `rstenable`)
+
+Three rules after Cummings, Mills and Golson, *Asynchronous & Synchronous
+Reset Design Techniques - Part Deux* (SNUG 2003).
+
+**`rstglitch`**: an asynchronous reset computed from two or more register
+outputs of the module (`cnt == 9`, `a_q & b_q`). An asynchronous reset acts
+on any pulse a flip-flop can see, and a decode of registers that do not
+switch at the same instant makes such pulses. One register output, alone or
+combined with inputs (a reset synchronizer and a test bypass), has one
+changing input and is fine. One finding per set of registers (kind
+`computed`), with the number of flip-flop bits it resets. The walk stays in
+the module: a reset computed in one module from registers of another is not
+seen.
+
+**`rstmix`**: the same net resets some flip-flops of a module when it is high
+and others when it is low (kind `polarity`): one group is in reset whenever
+the other is not. `-all` also reports a net that is the asynchronous reset of
+some flip-flops and a synchronous reset of others (kind `sync_and_async`),
+which leave reset in different cycles; a design may mean that.
+
+**`rstenable`** (only with `-rule rstenable`): a register with no reset,
+written in the clocked block of registers that have one.
+
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) q1 <= '0;
+        else begin q1 <= d; q2 <= q1; end
+
+`q2` must hold its value while the reset is active, so the reset becomes its
+enable: a multiplexer per bit, and the reset net on a data path. The fix is a
+block of its own for the registers that are not reset. Kind `follower`. It is
+a rule of style and area, and fires on sound designs (the read data of a
+register bank is a common case), hence not a default rule. With a synchronous
+reset it needs the block to reach the checker as a process; `read_uhdm`
+lowers some of those blocks to multiplexers, and they are then not seen.
 
 ## Crossing guidelines (`oneclock`, `cdcpulse`)
 

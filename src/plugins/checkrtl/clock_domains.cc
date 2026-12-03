@@ -182,6 +182,33 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 		RTLIL::SigBit sync_signal;
 		bool sync_high = true;
 		std::set<RTLIL::SigBit> sync_targets = find_sync_reset(timing.clocked_body, sync_signal, sync_high);
+		// What the branches of the asynchronous controls assign: everything
+		// outside the clocked body that is not a register keeping its value.
+		std::set<RTLIL::SigBit> reset_assigned;
+		if (!async.empty() && timing.clocked_body != nullptr) {
+			dict<RTLIL::SigBit, RTLIL::SigBit> own; // next value -> the register
+			for (auto sync : proc->syncs)
+				for (auto &update : sync->actions)
+					for (int k = 0; k < std::min(update.first.size(), update.second.size()); k++)
+						own[update.second[k]] = update.first[k];
+			std::function<void(const RTLIL::CaseRule *)> walk = [&](const RTLIL::CaseRule *rule) {
+				if (rule == timing.clocked_body)
+					return;
+				for (auto &action : rule->actions) {
+					int width = std::min(action.first.size(), action.second.size());
+					for (int k = 0; k < width; k++) {
+						auto it = own.find(action.first[k]);
+						// `$0\q = \q` is a hold, not a reset value.
+						if (it == own.end() || it->second != action.second[k])
+							reset_assigned.insert(action.first[k]);
+					}
+				}
+				for (auto sw : rule->switches)
+					for (auto sub : sw->cases)
+						walk(sub);
+			};
+			walk(&proc->root_case);
+		}
 		bool first = true;
 		for (auto sync : proc->syncs) {
 			if (!is_edge(sync->type))
@@ -192,6 +219,9 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 					int width = std::min(action.first.size(), action.second.size());
 					for (int k = 0; k < width; k++) {
 						add_reg(action.first[k], action.second[k], clock, {}, async, timing.async_active_high);
+						if (action.first[k].wire != nullptr && !async.empty() && timing.clocked_body != nullptr &&
+						    !reset_assigned.count(action.second[k]))
+							regs_.back().async_unreset = true;
 						if (action.first[k].wire != nullptr && sync_targets.count(action.second[k])) {
 							regs_.back().sync_reset = net_of(sync_signal);
 							regs_.back().sync_high = sync_high;

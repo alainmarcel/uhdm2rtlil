@@ -1,0 +1,15 @@
+# rstglitch 1 (rc_glitch.q), rstmix 1 (2 with -all), and rstenable only when
+# it is named: 2 through read_verilog.  read_uhdm lowers the synchronous
+# block of rc_follow_sync to multiplexers, and that one is not seen: 1.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top rstcode
+checkrtl -rule rstglitch -rule rstmix -rule rstenable -expect rstglitch 1 -expect rstmix 1 -expect rstenable 1
+checkrtl -expect rstglitch 1 -expect rstmix 1 -expect rstenable 0
+checkrtl -rule rstmix -all -expect rstmix 2
+design -reset
+# and through read_verilog
+read_verilog -sv rstcode.sv
+hierarchy -check -top rstcode
+checkrtl -rule rstglitch -rule rstmix -rule rstenable -expect rstglitch 1 -expect rstmix 1 -expect rstenable 2
+checkrtl -rule rstmix -all -expect rstmix 2

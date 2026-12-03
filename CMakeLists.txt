@@ -274,6 +274,7 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checks/clock_rules.cc
     ${CHECKRTL_DIR}/checks/reconv.cc
     ${CHECKRTL_DIR}/checks/cdc_style.cc
+    ${CHECKRTL_DIR}/checks/reset_rules.cc
     ${CHECKRTL_DIR}/checks/xsource.cc
     ${CHECKRTL_DIR}/checks/stuck.cc
     ${CHECKRTL_DIR}/checks/portwidth.cc

@@ -1,0 +1,160 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 2 asynchronous, 1 synchronous
+  rst_n                        12 flip-flop bits (asynchronous, active high on 1 bits, low on 11)
+  {rst_n, test_i}              1 flip-flop bit (asynchronous, active low)
+  rst_n                        1 flip-flop bit (synchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 3
+
+  rstenable: a register with no reset written in the block of registers that have one (only with -rule rstenable)
+    1. rc_follow_async.q2  [follower]  rstcode.sv:15.38-15.40
+        register has no reset and is written in the block that rst_n resets: it holds its value
+        while the reset is active, so the reset is its enable. Give it a block of its own, or a
+        reset (in instance u2)
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rc_glitch.q  [computed]  rstcode.sv:38.32-38.33
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs
+        u4.cnt [0], u4.cnt [1], u4.cnt [2], u4.cnt [3]: it can glitch, and a glitch resets them;
+        this is the first of them. Register the reset, or make it synchronous (in instance u4)
+
+  rstmix: one reset signal used with both polarities in a module
+    1. rc_mix.q2  [polarity]  rstcode.sv:60.33-60.35
+        reset rst_n resets 1 flip-flop bit when it is high and 2 when it is low: one group is in
+        reset whenever the other is not; this is the first of the smaller group (in instance u5)
+
+Summary
+  rule           violations   waived
+  rstenable               1        0
+  rstglitch               1        0
+  rstmix                  1        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 2 asynchronous, 1 synchronous
+  rst_n                        12 flip-flop bits (asynchronous, active high on 1 bits, low on 11)
+  {rst_n, test_i}              1 flip-flop bit (asynchronous, active low)
+  rst_n                        1 flip-flop bit (synchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 2
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rc_glitch.q  [computed]  rstcode.sv:38.32-38.33
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs
+        u4.cnt [0], u4.cnt [1], u4.cnt [2], u4.cnt [3]: it can glitch, and a glitch resets them;
+        this is the first of them. Register the reset, or make it synchronous (in instance u4)
+
+  rstmix: one reset signal used with both polarities in a module
+    1. rc_mix.q2  [polarity]  rstcode.sv:60.33-60.35
+        reset rst_n resets 1 flip-flop bit when it is high and 2 when it is low: one group is in
+        reset whenever the other is not; this is the first of the smaller group (in instance u5)
+
+Summary
+  rule           violations   waived
+  rstglitch               1        0
+  rstmix                  1        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 2 asynchronous, 1 synchronous
+  rst_n                        12 flip-flop bits (asynchronous, active high on 1 bits, low on 11)
+  {rst_n, test_i}              1 flip-flop bit (asynchronous, active low)
+  rst_n                        1 flip-flop bit (synchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 2
+
+  rstmix: one reset signal used with both polarities in a module
+    1. rc_mix.q2  [polarity]  rstcode.sv:60.33-60.35
+        reset rst_n resets 1 flip-flop bit when it is high and 2 when it is low: one group is in
+        reset whenever the other is not; this is the first of the smaller group (in instance u5)
+    2. rc_mix.q3  [sync_and_async]  rstcode.sv:60.37-60.39
+        reset rst_n is the asynchronous reset of 2 flip-flop bits and a synchronous reset of 1: they
+        leave reset in different cycles; this is the first of the smaller group (in instance u5)
+
+Summary
+  rule           violations   waived
+  rstmix                  2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 2 asynchronous, 1 synchronous
+  rst_n                        12 flip-flop bits (asynchronous, active high on 1 bits, low on 11)
+  {rst_n, test_i}              1 flip-flop bit (asynchronous, active low)
+  rst_n                        2 flip-flop bits (synchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 4
+
+  rstenable: a register with no reset written in the block of registers that have one (only with -rule rstenable)
+    1. rc_follow_async.q2  [follower]  rstcode.sv:15.38-15.40
+        register has no reset and is written in the block that rst_n resets: it holds its value
+        while the reset is active, so the reset is its enable. Give it a block of its own, or a
+        reset (in instance u2)
+    2. rc_follow_sync.q2  [follower]  rstcode.sv:4.37-4.39
+        register has no reset and is written in the block that rst_n resets: it holds its value
+        while the reset is active, so the reset is its enable. Give it a block of its own, or a
+        reset (in instance u1)
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rc_glitch.q  [computed]  rstcode.sv:38.32-38.33
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs
+        u4.cnt [0], u4.cnt [1], u4.cnt [2], u4.cnt [3]: it can glitch, and a glitch resets them;
+        this is the first of them. Register the reset, or make it synchronous (in instance u4)
+
+  rstmix: one reset signal used with both polarities in a module
+    1. rc_mix.q2  [polarity]  rstcode.sv:60.33-60.35
+        reset rst_n resets 1 flip-flop bit when it is high and 2 when it is low: one group is in
+        reset whenever the other is not; this is the first of the smaller group (in instance u5)
+
+Summary
+  rule           violations   waived
+  rstenable               2        0
+  rstglitch               1        0
+  rstmix                  1        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 2 asynchronous, 1 synchronous
+  rst_n                        12 flip-flop bits (asynchronous, active high on 1 bits, low on 11)
+  {rst_n, test_i}              1 flip-flop bit (asynchronous, active low)
+  rst_n                        2 flip-flop bits (synchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 2
+
+  rstmix: one reset signal used with both polarities in a module
+    1. rc_mix.q2  [polarity]  rstcode.sv:60.33-60.35
+        reset rst_n resets 1 flip-flop bit when it is high and 2 when it is low: one group is in
+        reset whenever the other is not; this is the first of the smaller group (in instance u5)
+    2. rc_mix.q3  [sync_and_async]  rstcode.sv:60.37-60.39
+        reset rst_n is the asynchronous reset of 2 flip-flop bits and a synchronous reset of 1: they
+        leave reset in different cycles; this is the first of the smaller group (in instance u5)
+
+Summary
+  rule           violations   waived
+  rstmix                  2        0
+  total                   2        0
+==== end of checkrtl report ====

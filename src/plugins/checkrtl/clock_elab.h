@@ -72,6 +72,8 @@ void depth_run(DesignCdc::Elab &e, int max_depth);
 void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
 void qualified_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
 void oneclock_instance(DesignCdc::Elab &e, uint32_t ci);
+void reset_rules_instance(DesignCdc::Elab &e, uint32_t ci);
+void reset_rules_finish(DesignCdc::Elab &e);
 void cdcpulse_finish(DesignCdc::Elab &e);
 
 struct DesignCdc::Elab {
@@ -1270,6 +1272,12 @@ struct DesignCdc::Elab {
 		for (uint32_t ci = 0; ci < ctx.size(); ci++)
 			if (wants("looppath"))
 				looppath_instance(*this, ci);
+		if (wants("rstglitch") || wants("rstmix") || wants("rstenable")) {
+			for (uint32_t ci = 0; ci < ctx.size(); ci++)
+				reset_rules_instance(*this, ci);
+			reset_rules_finish(*this);
+		}
+		profile.lap("4 reset rules");
 		profile.lap("4 looppath");
 		if (wants("depth"))
 			depth_run(*this, dc.max_depth);
@@ -1387,6 +1395,7 @@ struct DesignCdc::Elab {
 	};
 	// description of a clock computed from register outputs -> its flops
 	std::map<std::string, ClockUse> clkdata_generated;
+	std::map<std::string, ClockUse> rstglitch_computed; // by the registers it is computed from
 	struct RstSyncUse {
 		size_t bits = 0;
 		uint32_t instance = 0;
