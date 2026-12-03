@@ -804,6 +804,15 @@ struct UhdmImporter {
     // unpopulated_dyn_array_read() verdict per array_var (empty = may hold
     // elements); cleared with dyn_array_new_size.
     std::map<const UHDM::any*, RTLIL::SigSpec> unpopulated_dyn_cache_;
+    // A MODULE-level for-loop variable that nothing reads outside a `for`
+    // over that same variable: its post-loop value is dead, so the process
+    // must not write it (issue #1742).  Keyed by (module definition, name).
+    std::map<std::pair<const UHDM::any*, std::string>, bool> loop_var_dead_cache_;
+    bool loop_var_dead(const UHDM::any* loop, const std::string& name);
+    // Names loop_var_dead() found dead, per RTLIL module; their leftover
+    // writes and wires are removed by finalize_dead_loop_vars().
+    dict<RTLIL::Module*, std::set<std::string>> dead_loop_vars_;
+    void finalize_dead_loop_vars();
     // Initial-block interpreter statement budget.  A nested compile-time
     // loop is capped per loop (100k) but not in total: Icarus ivtest
     // pow_reg_signed interpreted 65535 x 127 iterations (its `disable` exit
@@ -1841,6 +1850,11 @@ struct UhdmImporter {
     // already in loop_values, or a parameter/constant, is compile-time constant
     // (folds on import), so it returns false.
     bool offset_is_dynamic(const UHDM::any* e);
+    // A variable reference with no module wire yet (a loop-declared index):
+    // a const-ness probe must not import it (issue #1742).
+    bool index_refs_unmaterialised_var(const UHDM::any* e);
+    // `unique` / `priority if` with no final else: X the implicit else arm.
+    bool fill_unique_if_default(RTLIL::CaseRule* then_case, RTLIL::CaseRule* default_case);
     // For-loop variables of the loops enclosing the statement extract_assigned_signals
     // is scanning (a per-iteration constant once the loop is unrolled).
     std::set<std::string> scan_loop_vars_;

@@ -370,10 +370,10 @@ Violations: 254
         it is computed by an operator with a constant `x` operand
    32. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   33. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].req [74:0]  [cell]
+   33. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].req [74:0]  [cell]
         it is computed by an operator with a constant `x` operand, for 35 bits in 3 places:
         man[0].req [31:0], man[0].req [41:40], man[0].req [74]
-   34. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].req [74:0]  [cell]
+   34. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].req [74:0]  [cell]
         it is computed by an operator with a constant `x` operand, for 14 bits in 3 places:
         man[1].req [7:0], man[1].req [43:40], man[1].req [74:73]
 

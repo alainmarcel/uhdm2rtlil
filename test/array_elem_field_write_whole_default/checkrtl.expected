@@ -23,16 +23,19 @@ Violations: 5
         signal has 2 drivers (2 bits): port Y[8] of cell
         $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
         combinational process $proc$dut.sv:94$N
-    5. array_elem_field_write_whole_default.c  [multidriven]
-        signal has 3 drivers (1 bit): process assignment target in combinational process
-        $proc$dut.sv:73$N; process assignment target in combinational process $proc$dut.sv:83$N;
-        process assignment target in combinational process $proc$dut.sv:94$N
+
+  undriven: a signal that is read but has no driver
+    1. array_elem_field_write_whole_default.c  [undriven]
+        wire has no driver (1 bit); used by: port A[0] of cell
+        $auto$expression.cpp:import_hier_path$N ($eq); port A[0] of cell
+        $auto$expression.cpp:import_hier_path$N ($eq); port A[0] of cell
+        $auto$expression.cpp:import_hier_path$N ($eq) (and 21 more)
 
 Summary
   rule           violations   waived
-  multidriven             5        0
+  multidriven             4        0
+  undriven                1        0
   total                   5        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
-  xsource
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
 ==== end of checkrtl report ====

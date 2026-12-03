@@ -2539,8 +2539,8 @@ void UhdmImporter::import_continuous_assign(const cont_assign* uhdm_assign) {
 // top sat in otp_ctrl's param_assigns for over 20 minutes (slang elaborates
 // the whole top in 27 s).  Pre-mark everything outside the definition as
 // visited so the walk stays inside it.
-static void confine_listener_to_def(UHDM::UhdmListener& l, const UHDM::design* d,
-                                    const UHDM::any* def) {
+void confine_listener_to_def(UHDM::UhdmListener& l, const UHDM::design* d,
+                             const UHDM::any* def) {
     if (!d) return;
     auto& v = l.getVisited();
     v.insert(d);

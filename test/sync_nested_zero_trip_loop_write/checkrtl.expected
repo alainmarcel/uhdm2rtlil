@@ -17,15 +17,19 @@ Violations: 3
         signal has 2 drivers (1 bit): port Y[18] of cell
         $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
         combinational process $proc$dut.sv:13$N
-    3. sync_nested_zero_trip_loop_write.i  [multidriven]
-        signal has 2 drivers (1 bit): process assignment target in combinational process
-        $proc$dut.sv:13$N; process assignment target in combinational process $proc$dut.sv:39$N
+
+  undriven: a signal that is read but has no driver
+    1. sync_nested_zero_trip_loop_write.i  [undriven]
+        wire has no driver (1 bit); used by: port A[0] of cell
+        $auto$expression.cpp:import_hier_path$N ($eq); port A[0] of cell
+        $auto$expression.cpp:import_hier_path$N ($eq); port A[0] of cell
+        $auto$expression.cpp:import_hier_path$N ($eq) (and 1 more)
 
 Summary
   rule           violations   waived
-  multidriven             3        0
+  multidriven             2        0
+  undriven                1        0
   total                   3        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
-  xsource
+  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused, xsource
 ==== end of checkrtl report ====

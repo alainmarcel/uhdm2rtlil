@@ -9,7 +9,7 @@ Resets: 1 asynchronous, 0 synchronous
   rst_ni                       3182 flip-flop bits (asynchronous, active low)
   (no reset)                   370 flip-flop bits
 
-Violations: 104
+Violations: 103
 
   combloop: a combinational loop: a signal that depends on itself with no register in between
     1. ibex_tracer#(ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,BUS_W=2,+259 more).$eq$ibex_tracer.sv:869$N_Y  [combloop]  ibex_tracer.sv:869.11-869.22
@@ -140,9 +140,6 @@ Violations: 104
     1. ibex_tracer#(ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,BUS_W=2,+259 more).trace_log_enable  [inferred]  ibex_tracer.sv:101.9-101.25
         latch inferred (1 bit): process $proc$ibex_tracer.sv:102$N does not assign it on every
         path
-    2. prim_clock_gating#(NoFpgaGate=0,FpgaBufGlobal=1).en_latch  [inferred]  prim_clock_gating.sv:20.9-20.17
-        latch inferred (1 bit): process $proc$prim_clock_gating.sv:21$N does not assign it on
-        every path
 
   stuck: a register that only ever gets one constant, or its own value
     1. ibex_core#(PMPEnable=0,PMPGranularity=0,PMPNumRegions=4,PMPRstCfg=96'b0000000000000000...,+89 more).rvfi_ext_stage_mhpmcounters [319:0]  [constant]  ibex_core.sv:1320.20-1320.47
@@ -388,12 +385,12 @@ Summary
   rule           violations   waived
   combloop                1        0
   depth                  22        0
-  latch                   2        0
+  latch                   1        0
   stuck                   5        0
   undriven                1        0
   unused                 53        0
   xsource                20        0
-  total                 104        0
+  total                 103        0
   no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, fsm, initonly, looppath,
   multidriven, portwidth, power, rdc, reconv, rstsync, tristate
 ==== end of checkrtl report ====

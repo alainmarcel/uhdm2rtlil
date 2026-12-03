@@ -6,7 +6,7 @@ Clocks: 1 domain, 131074 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst                          131074 flip-flop bits (asynchronous, active high)
 
-Violations: 7
+Violations: 6
 
   fsm: a state that cannot be reached, or that no case item handles
     1. r5p_csr.level [1:0]  [unreachable]  r5p_csr.sv:59.13-59.18
@@ -15,11 +15,6 @@ Violations: 7
   stuck: a register that only ever gets one constant, or its own value
     1. r5p_csr.level [0]  [constant]  r5p_csr.sv:59.13-59.18
         the register only ever gets the constant 1'b1
-
-  unused: a signal that is driven but never read, or not connected at all
-    1. r5p_csr.i  [unused]
-        wire is driven but never used (1 bit); driven by: process assignment target in clocked
-        process $proc$r5p_csr.sv:174$N
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. r5p_csr.csr_map [131040:0]  [assign]  r5p_csr.sv:37.27-37.34
@@ -36,9 +31,8 @@ Summary
   rule           violations   waived
   fsm                     1        0
   stuck                   1        0
-  unused                  1        0
   xsource                 4        0
-  total                   7        0
+  total                   6        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, initonly, latch,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, unused
 ==== end of checkrtl report ====

@@ -1,17 +1,12 @@
 ==== checkrtl report ====
 
-Clocks: 1 domain, 50 flip-flop bits
-  clk                          50 flip-flop bits (50 on the clock itself)
+Clocks: 1 domain, 18 flip-flop bits
+  clk                          18 flip-flop bits (18 on the clock itself)
 
 Resets: 0 asynchronous, 0 synchronous
-  (no reset)                   50 flip-flop bits
+  (no reset)                   18 flip-flop bits
 
-Violations: 3
-
-  unused: a signal that is driven but never read, or not connected at all
-    1. forloop_bitsel_wholewrite_sync.j [31:0]  [unused]  dut.sv:31.9-31.10
-        wire is driven but never used (32 bits); driven by: process assignment target in clocked
-        process $proc$dut.sv:32$N
+Violations: 2
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. forloop_bitsel_wholewrite_sync.memrd_mem_DATA [7:0]  [cell]
@@ -21,9 +16,9 @@ Violations: 3
 
 Summary
   rule           violations   waived
-  unused                  1        0
   xsource                 2        0
-  total                   3        0
+  total                   2        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven
+  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
+  unused
 ==== end of checkrtl report ====

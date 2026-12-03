@@ -6,18 +6,12 @@ Clocks: 1 domain, 1024 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst                          1024 flip-flop bits (asynchronous, active high)
 
-Violations: 1
-
-  unused: a signal that is driven but never read, or not connected at all
-    1. dut.BP.i [31:0]  [unused]
-        wire is driven but never used (32 bits); driven by: process assignment target in clocked
-        process $proc$dut.sv:24$N
+Violations: 0
 
 Summary
   rule           violations   waived
-  unused                  1        0
-  total                   1        0
+  total                   0        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
   latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
-  xsource
+  unused, xsource
 ==== end of checkrtl report ====

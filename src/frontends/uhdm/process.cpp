@@ -673,6 +673,18 @@ void UhdmImporter::import_process(const process_stmt* uhdm_process) {
             break;
     }
     
+    // `always_comb` / `always_latch` carry the attribute of the same name, as
+    // read_verilog sets it (always_ff is stamped by import_always_ff):
+    // proc_dlatch reads it to tell a latch the designer asked for from one a
+    // forgotten `else` inferred, and keeps an always_latch's latch even
+    // where it could drop it (issue #1743).
+    if (auto ao = dynamic_cast<const always*>(uhdm_process)) {
+        if (ao->VpiAlwaysType() == vpiAlwaysComb)
+            yosys_proc->attributes[ID::always_comb] = RTLIL::Const(1);
+        else if (ao->VpiAlwaysType() == vpiAlwaysLatch)
+            yosys_proc->attributes[ID::always_latch] = RTLIL::Const(1);
+    }
+
     // Add initialization assignments for all assert enable wires at the beginning of the process
     if (!current_assert_enable_wires.empty()) {
         log("  Adding initialization for %d assert enable wires\n", (int)current_assert_enable_wires.size());
@@ -11539,7 +11551,9 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::Process* p
                 // if the variable corresponds to a module wire (skip
                 // locally-declared `for (int i = ...)` loop vars, which
                 // are loop_values-only).
-                if (RTLIL::Wire* var_wire = brk_idx_emitted
+                // ... and not for one nothing reads after its loops
+                // (loop_var_dead, issue #1742).
+                if (RTLIL::Wire* var_wire = (brk_idx_emitted || loop_var_dead(for_loop, fl_var))
                         ? nullptr
                         : find_loop_var_wire(fl_var)) {
                     int w = var_wire->width;
@@ -21836,6 +21850,52 @@ void UhdmImporter::thread_comb_case(const RTLIL::SigSpec& case_sig,
     }
 }
 
+// `priority if` / `unique if` with no final `else` (LRM 12.4.2): reaching the
+// end of the chain is a violation, so the implicit else is a don't-care.  The
+// empty default arm made every signal the chain writes HOLD there -- a latch,
+// which `always_comb` forbids (proc_dlatch errors) -- where read_slang assigns
+// X.  Mirror it: the default arm X-es every temp the then-arm writes.  Only
+// in a combinational body: an X on a flop's next value would collapse its
+// cone (see emit_full_case_default).  Returns whether it filled anything.
+bool UhdmImporter::fill_unique_if_default(RTLIL::CaseRule* then_case,
+                                          RTLIL::CaseRule* default_case) {
+    if (current_if_qualifier != vpiUniqueQualifier &&
+        current_if_qualifier != vpiPriorityQualifier)
+        return false;
+    if (in_always_ff_body_mode || in_always_ff_context || !current_comb_process ||
+        !then_case || !default_case)
+        return false;
+    std::vector<RTLIL::SigSpec> seen;
+    std::function<void(RTLIL::CaseRule*)> walk = [&](RTLIL::CaseRule* c) {
+        for (auto& a : c->actions)
+            for (auto& ch : a.first.chunks()) {
+                if (!ch.wire) continue;
+                std::string n = ch.wire->name.str();
+                // the process's next-value temps only (`$0\y`, `$1\y`, ...)
+                size_t k = 1;
+                while (k < n.size() && isdigit((unsigned char)n[k])) k++;
+                if (n.empty() || n[0] != '$' || k == 1 || k >= n.size() || n[k] != '\\')
+                    continue;
+                RTLIL::SigSpec sl(ch);
+                // A signal the block already assigned BEFORE the chain keeps
+                // that value when no arm is taken (`b = bin; priority if
+                // ...`, sv-tests priority_if): the X is only for what would
+                // otherwise HOLD, as emit_full_case_default does for a
+                // `unique case` (LRM 12.5, fx68kAlu).
+                std::string base = comb_blocking_base(sl);
+                if (!base.empty() && branch_vals().count(base)) continue;
+                if (std::find(seen.begin(), seen.end(), sl) == seen.end()) seen.push_back(sl);
+            }
+        for (auto sw : c->switches)
+            for (auto cc : sw->cases) walk(cc);
+    };
+    walk(then_case);
+    for (auto& sl : seen)
+        default_case->actions.push_back(
+            RTLIL::SigSig(sl, RTLIL::SigSpec(RTLIL::State::Sx, sl.size())));
+    return !seen.empty();
+}
+
 void UhdmImporter::import_if_else_comb(const UHDM::if_else* uhdm_if_else, RTLIL::Process* proc) {
     uhdm_trace("    import_if_else_comb: Importing if_else statement\n");
 
@@ -21947,7 +22007,8 @@ void UhdmImporter::import_if_else_comb(const UHDM::if_else* uhdm_if_else, RTLIL:
             RTLIL::CaseRule* default_case = new RTLIL::CaseRule;
             add_src_attribute(default_case->attributes, uhdm_if_else);
             sw->cases.push_back(default_case);
-            thread_comb_if(condition_sig, true_case, nullptr,
+            bool xd = fill_unique_if_default(true_case, default_case);
+            thread_comb_if(condition_sig, true_case, xd ? default_case : nullptr,
                            &saved_ccv, &then_ccv, nullptr);
         }
 
@@ -22057,6 +22118,7 @@ void UhdmImporter::import_if_stmt_comb(const UHDM::if_stmt* uhdm_if, RTLIL::Proc
         RTLIL::CaseRule* default_case = new RTLIL::CaseRule;
         add_src_attribute(default_case->attributes, uhdm_if);
         sw->cases.push_back(default_case);
+        bool xd = fill_unique_if_default(true_case, default_case);
 
         if (mode_debug) {
             uhdm_trace("    If statement import complete. Switch has %d cases\n", (int)sw->cases.size());
@@ -22067,7 +22129,7 @@ void UhdmImporter::import_if_stmt_comb(const UHDM::if_stmt* uhdm_if, RTLIL::Proc
 
         // Add the switch to the current case
         proc->root_case.switches.push_back(sw);
-        thread_comb_if(condition_sig, true_case, nullptr,
+        thread_comb_if(condition_sig, true_case, xd ? default_case : nullptr,
                        &saved_ccv, &then_ccv, nullptr);
     } else {
         log_warning("If statement has no condition\n");
@@ -23949,7 +24011,8 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* 
                         if (!in_always_ff_body_mode)
                             current_comb_values[fl_var] = sel;
                     }
-                } else if (RTLIL::Wire* var_wire = find_loop_var_wire(fl_var)) {
+                } else if (RTLIL::Wire* var_wire = loop_var_dead(for_loop, fl_var)
+                                                       ? nullptr : find_loop_var_wire(fl_var)) {
                     // Post-loop value of a MODULE-level loop variable
                     // (`integer i;`), as the Process-level unroller does;
                     // a `for (int i…)` local stays loop_values-only.
@@ -24234,6 +24297,7 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* 
                 RTLIL::CaseRule* default_case = new RTLIL::CaseRule;
                 add_src_attribute(default_case->attributes, if_stmt);
                 sw->cases.push_back(default_case);
+                bool xd = fill_unique_if_default(true_case, default_case);
 
                 // Add the switch to the current case
                 case_rule->switches.push_back(sw);
@@ -24248,7 +24312,7 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* 
                 // its pre value and the later `if (illegal) …` never saw it.
                 // The ccv snapshots additionally capture writes NESTED inside
                 // this branch (C.JR's ternary two ifs deep).
-                thread_comb_if(condition_sig, true_case, nullptr,
+                thread_comb_if(condition_sig, true_case, xd ? default_case : nullptr,
                                &saved_ccv, &then_ccv, nullptr);
             }
             current_if_qualifier = saved_qualifier;

@@ -1,0 +1,6 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+select -assert-none w:k
+proc
+select -assert-none w:i %ci1 t:$dff %i
+select -assert-none t:$dlatch

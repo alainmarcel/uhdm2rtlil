@@ -25,6 +25,7 @@
  */
 
 #include "uhdm2rtlil.h"
+#include <uhdm/UhdmListener.h>
 #include <algorithm>
 #include <functional>
 #include <set>
@@ -627,6 +628,86 @@ bool UhdmImporter::offset_is_dynamic(const UHDM::any* e) {
     return true;            // bit/part/var-selects etc. index a runtime signal
 }
 
+void confine_listener_to_def(UHDM::UhdmListener& l, const UHDM::design* d,
+                             const UHDM::any* def);
+
+// Is `name` -- the variable of the `for` loop `loop` -- read only inside `for`
+// loops over that same variable, in the whole module?  Then every read sees a
+// per-iteration constant and its post-loop value is never observed: the
+// process must not assign it.  Writing it anyway made a module-level
+// `integer i` a register driven by every always block that loops over it
+// (checkrtl: multidriven + stuck) and, in an always_latch, a variable with no
+// latch that proc_dlatch rejects (issue #1742).
+bool UhdmImporter::loop_var_dead(const UHDM::any* loop, const std::string& name) {
+    if (!loop || name.empty()) return false;
+    const UHDM::any* owner = loop;
+    while (owner && owner->UhdmType() != uhdmmodule_inst &&
+           owner->UhdmType() != uhdminterface_inst && owner->UhdmType() != uhdmprogram)
+        owner = owner->VpiParent();
+    if (!owner) return false;
+    auto key = std::make_pair(owner, name);
+    auto it = loop_var_dead_cache_.find(key);
+    if (it != loop_var_dead_cache_.end()) {
+        if (it->second && module) dead_loop_vars_[module].insert(name);
+        return it->second;
+    }
+    struct ReadFinder : public UHDM::UhdmListener {
+        std::string name;
+        std::vector<std::vector<std::string>> loops;   // vars of the enclosing fors
+        bool live = false;
+        bool in_loop_of_name() const {
+            for (auto& l : loops)
+                for (auto& n : l) if (n == name) return true;
+            return false;
+        }
+        void enterFor_stmt(const UHDM::for_stmt* const f) override {
+            std::vector<std::string> v;
+            if (f->VpiForInitStmts())
+                for (auto s0 : *f->VpiForInitStmts())
+                    if (auto a = dynamic_cast<const UHDM::assignment*>(s0))
+                        if (a->Lhs()) v.push_back(std::string(a->Lhs()->VpiName()));
+            loops.push_back(v);
+        }
+        void leaveFor_stmt(const UHDM::for_stmt* const) override { loops.pop_back(); }
+        void see(const UHDM::any* r) {
+            if (!live && std::string(r->VpiName()) == name && !in_loop_of_name()) live = true;
+        }
+        void enterRef_obj(const UHDM::ref_obj* const r) override { see(r); }
+        void enterRef_var(const UHDM::ref_var* const r) override { see(r); }
+    };
+    ReadFinder f;
+    f.name = name;
+    confine_listener_to_def(f, uhdm_design, owner);
+    f.listenAny(owner);
+    bool dead = !f.live;
+    loop_var_dead_cache_[key] = dead;
+    if (dead && module) dead_loop_vars_[module].insert(name);
+    if (dead && mode_debug)
+        log("  loop variable '%s' is never read after its loops: not assigned\n", name.c_str());
+    return dead;
+}
+
+// Whether `e` references a VARIABLE that has no module wire and is not a
+// substituted loop value -- a `for (integer i ...)` loop variable seen before
+// its loop is unrolled.  Importing such a reference creates a 32-bit module
+// wire for it, so a const-ness probe must not (issue #1742).
+bool UhdmImporter::index_refs_unmaterialised_var(const UHDM::any* e) {
+    if (!e) return false;
+    if (e->VpiType() == vpiOperation) {
+        auto op = any_cast<const operation*>(e);
+        if (op->Operands())
+            for (auto o : *op->Operands())
+                if (index_refs_unmaterialised_var(o)) return true;
+        return false;
+    }
+    auto r = dynamic_cast<const ref_obj*>(e);
+    if (!r) return false;
+    std::string nm = std::string(r->VpiName());
+    if (nm.empty() || loop_values.count(nm)) return false;
+    if (!dynamic_cast<const UHDM::variables*>(r->Actual_group())) return false;
+    return !find_wire_in_scope(nm) && !module->wire(RTLIL::escape_id(nm));
+}
+
 // True when every non-constant leaf of `e` is a variable of an enclosing for
 // loop being scanned (scan_loop_vars_) or a parameter -- i.e. the index is a
 // constant in every unrolled iteration.
@@ -1189,7 +1270,13 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                         if (hp->Path_elems() && !hp->Path_elems()->empty() &&
                             (*hp->Path_elems())[0]->UhdmType() == uhdmbit_select) {
                             auto bs0 = any_cast<const bit_select*>((*hp->Path_elems())[0]);
-                            if (bs0->VpiIndex()) {
+                            // Probe only an index that cannot fabricate: importing a bare
+                            // `for (integer i ...)` index here fabricated a
+                            // module wire `\i`, which the unroller then drove
+                            // with the loop's exit value in that arm only --
+                            // a latch on a variable that does not outlive its
+                            // loop (bsg_cache_miss, issue #1742).
+                            if (bs0->VpiIndex() && !index_refs_unmaterialised_var(bs0->VpiIndex())) {
                                 RTLIL::SigSpec is0 = import_expression(
                                     dynamic_cast<const UHDM::expr*>(bs0->VpiIndex()));
                                 if (is0.size() > 0 && is0.is_fully_const()) {
@@ -1231,8 +1318,10 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                             if (last_pe->UhdmType() == uhdmbit_select) {
                                 auto lbs = any_cast<const bit_select*>(last_pe);
                                 if (lbs->VpiIndex()) {
-                                    RTLIL::SigSpec is = import_expression(
-                                        dynamic_cast<const UHDM::expr*>(lbs->VpiIndex()));
+                                    RTLIL::SigSpec is;
+                                    if (!index_refs_unmaterialised_var(lbs->VpiIndex()))
+                                        is = import_expression(
+                                            dynamic_cast<const UHDM::expr*>(lbs->VpiIndex()));
                                     if (is.size() == 0 || !is.is_fully_const()) {
                                         if (sig.lhs_expr) sig.loop_lhs_exprs.push_back(sig.lhs_expr);
                                         sig.lhs_expr = nullptr;
@@ -1558,14 +1647,22 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
             // never gets driven onto the actual wire — yosys/tests/
             // simple/forloops.v depends on this.  (Skipped for a
             // locally-declared loop var per `local_loopvar` above.)
-            if (for_loop->VpiForInitStmts() && local_loopvar.empty()) {
+            // ... nor for a module-level variable whose post-loop value is
+            // dead (loop_var_dead): it gets no `$0\` temp and no update.
+            bool dead_loopvar = false;
+            if (local_loopvar.empty() && for_loop->VpiForInitStmts() &&
+                    !for_loop->VpiForInitStmts()->empty())
+                if (auto ia0 = dynamic_cast<const assignment*>((*for_loop->VpiForInitStmts())[0]))
+                    if (ia0->Lhs())
+                        dead_loopvar = loop_var_dead(for_loop, std::string(ia0->Lhs()->VpiName()));
+            if (for_loop->VpiForInitStmts() && local_loopvar.empty() && !dead_loopvar) {
                 for (auto s : *for_loop->VpiForInitStmts()) {
                     std::vector<AssignedSignal> init_signals;
                     extract_assigned_signals(s, init_signals);
                     for (auto& sig : init_signals) dedup_add(sig);
                 }
             }
-            if (for_loop->VpiForIncStmts() && local_loopvar.empty()) {
+            if (for_loop->VpiForIncStmts() && local_loopvar.empty() && !dead_loopvar) {
                 for (auto s : *for_loop->VpiForIncStmts()) {
                     std::vector<AssignedSignal> inc_signals;
                     extract_assigned_signals(s, inc_signals);
@@ -3624,4 +3721,104 @@ RTLIL::SigSpec UhdmImporter::evaluate_expression_with_vars(const expr* expr,
     return RTLIL::SigSpec();
 }
 
+YOSYS_NAMESPACE_END
+YOSYS_NAMESPACE_BEGIN
+// A dead loop variable (loop_var_dead) is never written by its loops any
+// more, but other paths still name it: a block-local `integer i` gets a hold
+// default `$0\\...i = ...i` from the block-local setup, which then READ the
+// undriven variable, and the declared wire itself stayed behind, neither
+// driven nor used.  Drop every process action that writes only such a
+// variable (or its `$N\\` temps), then every one of those wires that nothing
+// references any more.
+void UhdmImporter::finalize_dead_loop_vars()
+{
+    for (auto* mod : design->modules()) {
+        auto dit = dead_loop_vars_.find(mod);
+        if (dit == dead_loop_vars_.end()) continue;
+        const std::set<std::string>& names = dit->second;
+        auto var_of = [&](const std::string& wn) -> bool {
+            std::string n = wn;
+            if (n.size() > 2 && n[0] == '$') {             // `$0\<name>`
+                size_t k = 1;
+                while (k < n.size() && isdigit((unsigned char)n[k])) k++;
+                if (k > 1 && k < n.size() && n[k] == '\\') n = n.substr(k + 1);
+            }
+            if (!n.empty() && n[0] == '\\') n = n.substr(1);
+            // a later process's same-named block-local is `<name>$<epoch>`
+            if (size_t d = n.rfind('$'); d != std::string::npos && d + 1 < n.size() &&
+                    std::all_of(n.begin() + d + 1, n.end(),
+                                [](char c) { return isdigit((unsigned char)c); }))
+                n = n.substr(0, d);
+            for (auto& nm : names) {
+                if (n == nm) return true;
+                if (n.size() > nm.size() + 1 && n.compare(n.size() - nm.size(), nm.size(), nm) == 0 &&
+                    n[n.size() - nm.size() - 1] == '.')
+                    return true;
+            }
+            return false;
+        };
+        pool<RTLIL::Wire*> dead;
+        for (auto* w : mod->wires())
+            if (!w->port_id && var_of(w->name.str())) dead.insert(w);
+        if (dead.empty()) continue;
+        auto only_dead = [&](const RTLIL::SigSpec& sig) {
+            if (sig.empty()) return false;
+            for (auto& ch : sig.chunks())
+                if (!ch.wire || !dead.count(ch.wire)) return false;
+            return true;
+        };
+        std::function<void(RTLIL::CaseRule*)> prune = [&](RTLIL::CaseRule* c) {
+            auto& acts = c->actions;
+            acts.erase(std::remove_if(acts.begin(), acts.end(),
+                           [&](const RTLIL::SigSig& a) { return only_dead(a.first); }),
+                       acts.end());
+            for (auto* sw : c->switches)
+                for (auto* cc : sw->cases) prune(cc);
+        };
+        for (auto& pit : mod->processes) {
+            prune(&pit.second->root_case);
+            for (auto* sync : pit.second->syncs) {
+                auto& acts = sync->actions;
+                acts.erase(std::remove_if(acts.begin(), acts.end(),
+                               [&](const RTLIL::SigSig& a) { return only_dead(a.first); }),
+                           acts.end());
+            }
+        }
+        // What still references them?
+        pool<RTLIL::Wire*> used;
+        auto mark = [&](const RTLIL::SigSpec& sig) {
+            for (auto& ch : sig.chunks()) if (ch.wire && dead.count(ch.wire)) used.insert(ch.wire);
+        };
+        for (auto& conn : mod->connections()) { mark(conn.first); mark(conn.second); }
+        for (auto* cell : mod->cells())
+            for (auto& [port, sig] : cell->connections()) mark(sig);
+        std::function<void(RTLIL::CaseRule*)> scan = [&](RTLIL::CaseRule* c) {
+            for (auto& a : c->actions) { mark(a.first); mark(a.second); }
+            for (auto& cmp : c->compare) mark(cmp);
+            for (auto* sw : c->switches) {
+                mark(sw->signal);
+                for (auto* cc : sw->cases) scan(cc);
+            }
+        };
+        for (auto& pit : mod->processes) {
+            scan(&pit.second->root_case);
+            for (auto* sync : pit.second->syncs) {
+                mark(sync->signal);
+                for (auto& a : sync->actions) { mark(a.first); mark(a.second); }
+                for (auto& mw : sync->mem_write_actions) {
+                    mark(mw.address); mark(mw.data); mark(mw.enable);
+                }
+            }
+        }
+        pool<RTLIL::Wire*> drop;
+        for (auto* w : dead)
+            if (!used.count(w)) drop.insert(w);
+        if (!drop.empty()) {
+            if (mode_debug)
+                for (auto* w : drop) log("  dropping dead loop variable wire %s\n", log_id(w->name));
+            mod->remove(drop);
+        }
+    }
+    dead_loop_vars_.clear();
+}
 YOSYS_NAMESPACE_END

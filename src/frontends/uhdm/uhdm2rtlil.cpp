@@ -1044,6 +1044,8 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
     // later iteration wins, as SystemVerilog requires.
     merge_memwr_syncs();
 
+    finalize_dead_loop_vars();
+
     finalize_dead_selfhold_defaults();
 
     finalize_unwritten_ff_holds();

@@ -9,7 +9,7 @@ Resets: 1 asynchronous, 0 synchronous
   rst_ni                       1712 flip-flop bits (asynchronous, active low)
   (no reset)                   338 flip-flop bits
 
-Violations: 47
+Violations: 46
 
   depth: a combinational path with more levels of logic than -max-depth
     1. ibex_compressed_decoder#(RV32ZC=3,ResetAll=0,ADDR_W=32,BUS_SIZE=32,+53 more).cm_state_q [0]  [path]  ibex_compressed_decoder.sv:195.27-195.37
@@ -120,11 +120,6 @@ Violations: 47
         [0]; 3 more outputs of this instance end a path from the same start: data_be_o (42),
         data_wdata_o (42), data_addr_o (41)
 
-  latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. prim_clock_gating#(NoFpgaGate=0,FpgaBufGlobal=1).en_latch  [inferred]  prim_clock_gating.sv:20.9-20.17
-        latch inferred (1 bit): process $proc$prim_clock_gating.sv:21$N does not assign it on
-        every path
-
   unused: a signal that is driven but never read, or not connected at all
     1. ibex_alu#(RV32B=0,ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,+52 more).bfp_len [4:0]  [unused]  ibex_alu.sv:259.16-259.23
         wire is driven but never used (5 bits) [same net as \operand_b_i [24]]; driven by: port Y[0]
@@ -218,9 +213,8 @@ Violations: 47
 Summary
   rule           violations   waived
   depth                  21        0
-  latch                   1        0
   unused                 25        0
-  total                  47        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, looppath,
-  multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+  total                  46        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
 ==== end of checkrtl report ====

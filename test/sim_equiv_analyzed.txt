@@ -1276,3 +1276,12 @@ Test: interp_array_negative_index
     index to the array's 2-bit address and lands both writes in hist[3]
     (2 + 4 = 6), the same index wrap recorded for the OpenPiton bw_r_dtlb /
     bw_r_itlb rows.  The test exists for its valgrind gate (test_memcheck.ys).
+
+Test: priority_if
+    `priority if` with no final `else` asserts that one condition holds
+    (LRM 12.4.2); where none does, the value is a don't-care and the netlist
+    assigns X (as read_slang does) instead of a latch, which `always_comb`
+    forbids.  Verilator simulates the RTL as HOLDING the previous value
+    there, and the netlist's X reads as 0 -- the `y: rtl=0x1 nl=0x0`
+    cycles are exactly the inputs where no condition is true.  Every input
+    where a condition holds matches.
