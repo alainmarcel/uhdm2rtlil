@@ -673,17 +673,22 @@ void UhdmImporter::import_process(const process_stmt* uhdm_process) {
             break;
     }
     
-    // `always_comb` / `always_latch` carry the attribute of the same name, as
-    // read_verilog sets it (always_ff is stamped by import_always_ff):
-    // proc_dlatch reads it to tell a latch the designer asked for from one a
-    // forgotten `else` inferred, and keeps an always_latch's latch even
-    // where it could drop it (issue #1743).
-    if (auto ao = dynamic_cast<const always*>(uhdm_process)) {
-        if (ao->VpiAlwaysType() == vpiAlwaysComb)
-            yosys_proc->attributes[ID::always_comb] = RTLIL::Const(1);
-        else if (ao->VpiAlwaysType() == vpiAlwaysLatch)
+    // `always_latch` carries the attribute of the same name, as read_verilog
+    // sets it (always_ff is stamped by import_always_ff): proc_dlatch and
+    // checkrtl tell a latch the designer asked for from one a forgotten
+    // `else` inferred, and proc_dlatch keeps it even where it could drop it
+    // (issue #1743).
+    //
+    // `always_comb` deliberately does NOT get its attribute: with it,
+    // proc_dlatch turns every latch an always_comb infers into a hard error
+    // ("Latch inferred for signal ... from always_comb process"), and real
+    // designs have such latches by configuration -- CVA6 macro_decoder and
+    // zcmt_decoder assign some outputs only under a parameter the config
+    // turns off, and both stopped reading at all.  read_slang does not mark
+    // always_comb either.
+    if (auto ao = dynamic_cast<const always*>(uhdm_process))
+        if (ao->VpiAlwaysType() == vpiAlwaysLatch)
             yosys_proc->attributes[ID::always_latch] = RTLIL::Const(1);
-    }
 
     // Add initialization assignments for all assert enable wires at the beginning of the process
     if (!current_assert_enable_wires.empty()) {

@@ -1,6 +1,7 @@
 read_uhdm slpp_all/surelog.uhdm
 hierarchy -check -top dut
 select -assert-count 1 a:always_latch
-select -assert-count 1 a:always_comb
+# always_comb is NOT marked: proc_dlatch would make its latches errors
+select -assert-count 0 a:always_comb
 proc
 select -assert-count 1 t:$dlatch a:always_latch %i

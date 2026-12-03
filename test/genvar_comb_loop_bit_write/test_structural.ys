@@ -1,8 +1,10 @@
 read_uhdm slpp_all/surelog.uhdm
 hierarchy -check -top dut
-# every bit of `fault` has ONE driving process (check does not see a
-# process's whole-vector self-hold as a second driver; checkrtl does)
-plugin -i ../../build/checkrtl.so
-checkrtl -rule multidriven -assert
+# every bit of `fault` has ONE driving process: each generated always_comb
+# gets a temp for ITS bit (`$0\fault[0:0]`, `$0\fault[1:1]`), never one for
+# the whole vector (`$0\fault`), which made every process copy and update all
+# of `fault` -- a second driver on every bit that `check` does not see, since
+# the extra driver is the bit's own self-hold.
+select -assert-none w:$0\\fault
 proc
 select -assert-none t:$dlatch
