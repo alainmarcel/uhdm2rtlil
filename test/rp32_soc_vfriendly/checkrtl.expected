@@ -8,7 +8,7 @@ Resets: 1 asynchronous, 1 synchronous
   gen_uart.uart.uart.tx_ser.str_trn 14 flip-flop bits (synchronous, active high; they also have an asynchronous reset)
   (no reset)                   611 flip-flop bits
 
-Violations: 254
+Violations: 248
 
   depth: a combinational path with more levels of logic than -max-depth
     1. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).ifu_pc [0]  [path]  r5p_degu.sv:77.18-77.24
@@ -43,24 +43,6 @@ Violations: 254
         more registers of this instance end a path from the same start: tcb_ifu.dly[1].req_tmp (58),
         tcb_lsm.dly[1].req_tmp (53), tcb_lsd[0].dly[1].req_tmp (50), tcb_lsd[1].dly[1].req_tmp (50),
         +5 more
-
-  portwidth: a signal connected to a wider port
-    1. r5p_degu_soc_top.tcb_pb0.req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port tcb_lsu_register.man.req_dly: extended by
-        76 bits
-    2. r5p_degu_soc_top.tcb_pb0.trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port tcb_lsu_register.man.trn_dly: extended by 1
-        bit
-    3. r5p_degu_soc_top.tcb_per[0].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port gen_gpio.gpio.sub.req_dly: extended by 76
-        bits
-    4. r5p_degu_soc_top.tcb_per[0].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port gen_gpio.gpio.sub.trn_dly: extended by 1 bit
-    5. r5p_degu_soc_top.tcb_per[1].req_dly [75:0]  [input]  tcb_lite_if.sv:92.11-92.18
-        76 bits wide, connected to the 152-bit input port gen_uart.uart.sub.req_dly: extended by 76
-        bits
-    6. r5p_degu_soc_top.tcb_per[1].trn_dly  [input]  tcb_lite_if.sv:91.11-91.18
-        1 bit wide, connected to the 2-bit input port gen_uart.uart.sub.trn_dly: extended by 1 bit
 
   stuck: a register that only ever gets one constant, or its own value
     1. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.38-65.48
@@ -232,12 +214,12 @@ Violations: 254
         input port is never used (31 bits)
    68. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
         input port is never used (1 bit)
-   69. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req_dly [151:0]  [unused]
-        input port is never used (152 bits)
+   69. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.req_dly [75:0]  [unused]
+        input port is never used (76 bits)
    70. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
         input port is never used (1 bit)
-   71. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
-        input port is never used (2 bits)
+   71. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (1 bit)
    72. tcb_lite_dev_gpio#(GPIO_DAT=32,GPIO_CDC=2,SYS_IEN=0,SYS_IRQ=-1,+4 more).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
         input port is never used (1 bit)
    73. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).irq_rx  [unused]  tcb_lite_dev_uart.sv:43.18-43.24
@@ -254,12 +236,12 @@ Violations: 254
         input port is never used (29 bits)
    78. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req [75]  [unused]  tcb_lite_if.sv:64.11-64.14
         input port is never used (1 bit)
-   79. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req_dly [151:0]  [unused]
-        input port is never used (152 bits)
+   79. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.req_dly [75:0]  [unused]
+        input port is never used (76 bits)
    80. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.stl  [unused]  tcb_lite_if.sv:73.11-73.14
         input port is never used (1 bit)
-   81. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
-        input port is never used (2 bits)
+   81. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
+        input port is never used (1 bit)
    82. tcb_lite_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+10 more).sub.vld  [unused]  tcb_lite_if.sv:60.11-60.14
         input port is never used (1 bit)
    83. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
@@ -380,10 +362,9 @@ Violations: 254
 Summary
   rule           violations   waived
   depth                   8        0
-  portwidth               6        0
   stuck                   7        0
   undriven                1        0
   unused                198        0
   xsource                34        0
-  total                 254        0
+  total                 248        0
 ==== end of checkrtl report ====
