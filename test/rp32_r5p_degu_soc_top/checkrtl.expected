@@ -1,14 +1,14 @@
 ==== checkrtl report ====
 
-Clocks: 1 domain, 1124 flip-flop bits
-  clk                          1124 flip-flop bits (1124 on the clock itself; 11 memory write ports)
+Clocks: 1 domain, 1123 flip-flop bits
+  clk                          1123 flip-flop bits (1123 on the clock itself; 11 memory write ports)
 
 Resets: 1 asynchronous, 1 synchronous
-  rst                          513 flip-flop bits (asynchronous, active high)
+  rst                          512 flip-flop bits (asynchronous, active high)
   gen_uart.uart.uart.tx_ser.str_trn 14 flip-flop bits (synchronous, active high; they also have an asynchronous reset)
   (no reset)                   611 flip-flop bits
 
-Violations: 251
+Violations: 254
 
   depth: a combinational path with more levels of logic than -max-depth
     1. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).ifu_pc [0]  [path]  r5p_degu.sv:77.18-77.24
@@ -302,7 +302,7 @@ Violations: 251
         input port is never used (1 bit)
   100. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
         input port is never used (38 bits)
-       ... and 95 more (-max-violations 100; the JSON file has them all)
+       ... and 98 more (-max-violations 100; the JSON file has them all)
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. r5p_alu#(CFG_BRANCH=1,CFG_LOAD=1,CFG_STORE=1,CFG_AUIPC=1,+4 more).add_inv  [assign]  r5p_alu.sv:60.27-60.34
@@ -383,9 +383,9 @@ Summary
   portwidth               6        0
   stuck                   7        0
   undriven                1        0
-  unused                195        0
+  unused                198        0
   xsource                34        0
-  total                 251        0
+  total                 254        0
   no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, fsm, initonly, latch,
   looppath, multidriven, power, rdc, reconv, rstsync, tristate
 ==== end of checkrtl report ====
