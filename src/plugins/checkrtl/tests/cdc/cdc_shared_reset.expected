@@ -1,0 +1,42 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 11 flip-flop bits
+  clk_a                        5 flip-flop bits (5 on the clock itself)
+  clk_b                        6 flip-flop bits (6 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        11 flip-flop bits (asynchronous, active low)
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_shared_reset.y_bad [3:0]  [single_flop]  cdc_shared_reset.sv:11.24-11.29
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 11 flip-flop bits
+  clk_a                        5 flip-flop bits (5 on the clock itself)
+  clk_b                        6 flip-flop bits (6 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        11 flip-flop bits (asynchronous, active low)
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_shared_reset.y_bad [3:0]  [single_flop]  cdc_shared_reset.sv:11.24-11.29
+        register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
+        leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====

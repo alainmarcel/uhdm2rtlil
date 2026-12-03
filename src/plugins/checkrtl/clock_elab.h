@@ -924,12 +924,39 @@ struct DesignCdc::Elab {
 	// about where a reset comes from), so those conditions are set aside:
 	// the nodes that feed the captured value and are computed from nothing
 	// but the asynchronous controls of the register.
-	std::vector<CombNode> reset_tests(const ModuleSeq *seq, const ModuleSeq::Reg &reg) const
+	std::vector<CombNode> reset_tests(uint32_t ci, const ModuleSeq *seq, const Launch &l, const ModuleSeq::Reg &reg, DomainId to) const
 	{
 		std::vector<CombNode> tests;
 		if (reg.d == none || reg.async.empty())
 			return tests;
 		const CombGraph &cg = seq->comb();
+		// An asynchronous arc ends at the output of a register: what its
+		// reset does to it.  When that register is in the clock of the one
+		// that captures, its output brings nothing foreign but its reset,
+		// and stays with the reset tests.  The output of a register of
+		// ANOTHER clock is data that crosses, whatever its reset: setting it
+		// aside hid every crossing between two registers with one reset.
+		auto same_clock_register = [&](CombNode q) {
+			const std::vector<uint32_t> *regs = seq->regs_driving(q);
+			if (regs != nullptr && !regs->empty()) {
+				for (uint32_t r : *regs)
+					if (ctx[ci].reg_domain[CLOCK][r] != to)
+						return false;
+				return true;
+			}
+			// An output of an instance below (a synchronizer module with
+			// the same reset): its registers are not seen from here.  What
+			// it carries besides what its reset brings is its own clock.
+			std::set<DomainId> from_reset;
+			for (auto &in : cg.in(q))
+				if (in.async)
+					for (DomainId d : sets[l.set[in.to]])
+						from_reset.insert(d);
+			for (DomainId d : sets[l.set[q]])
+				if (d != to && !from_reset.count(d))
+					return false;
+			return true;
+		};
 		// A control, or something computed from the controls alone
 		// (`!rst_n`, `rst_a | rst_b`): a few levels, no more.
 		std::function<bool(CombNode, int)> only_controls = [&](CombNode n, int depth) {
@@ -938,12 +965,12 @@ struct DesignCdc::Elab {
 			if (depth == 0 || cg.in(n).empty())
 				return false;
 			for (auto &in : cg.in(n))
-				if (!only_controls(in.to, depth - 1))
+				if ((in.async && !same_clock_register(n)) || !only_controls(in.to, depth - 1))
 					return false;
 			return true;
 		};
 		for (auto &arc : cg.in(reg.d))
-			if (only_controls(arc.to, 4))
+			if ((!arc.async || same_clock_register(reg.d)) && only_controls(arc.to, 4))
 				tests.push_back(arc.to);
 		return tests;
 	}
@@ -1097,7 +1124,7 @@ struct DesignCdc::Elab {
 			if (reg.d == none || !carries_foreign(l, which, reg.d, to) || is_clock_crossing(reg.d))
 				continue;
 			// Clock crossings: not what only the reset test brings.
-			const std::vector<CombNode> skip = reset ? std::vector<CombNode>() : reset_tests(seq, reg);
+			const std::vector<CombNode> skip = reset ? std::vector<CombNode>() : reset_tests(ci, seq, l, reg, to);
 			const std::vector<DomainId> foreign = captured_foreign(seq, l, which, reg.d, to, skip);
 			if (foreign.empty())
 				continue;

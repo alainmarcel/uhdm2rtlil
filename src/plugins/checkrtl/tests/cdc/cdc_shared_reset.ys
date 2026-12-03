@@ -1,0 +1,11 @@
+# The launching and the capturing register share one asynchronous reset:
+# 1 crossing (y_bad, 4 bits, one finding); the two-flop synchronizer is legal.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc_shared_reset
+checkrtl -rule cdc -expect cdc 1
+design -reset
+# and through read_verilog
+read_verilog -sv cdc_shared_reset.sv
+hierarchy -check -top cdc_shared_reset
+checkrtl -rule cdc -expect cdc 1
