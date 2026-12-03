@@ -1,0 +1,10 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+opt_clean
+# no combinational loop: every element is clocked
+check -assert
+flatten
+opt_clean
+# write 8'hA5 to element 7 in cycle 1, read element 7 in cycle 2
+sat -seq 2 -verify -set-at 1 wr_ptr 7 -set-at 1 din 8'hA5 -set-at 2 rd_ptr 7 -set-at 2 wr_ptr 3 -prove-skip 1 -prove dout 8'hA5

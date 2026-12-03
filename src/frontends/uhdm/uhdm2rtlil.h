@@ -1839,6 +1839,7 @@ struct UhdmImporter {
     int context_operand_width(const UHDM::any* o, const std::map<std::string, RTLIL::SigSpec>* input_mapping);
     void equality_extend_operands(const UHDM::operation* uhdm_op, RTLIL::SigSpec& lhs, RTLIL::SigSpec& rhs);
     RTLIL::SigSpec case_item_wildcards(const UHDM::case_stmt* uhdm_case, const RTLIL::SigSpec& sig);
+    std::set<std::string> dyn_expanded_skipped_;   // filled by extract_assigned_signals
     bool int_atom_param_resize(const UHDM::any* param, const UHDM::any* rhs, RTLIL::Const& value);
     int unsized_literal_width(const RTLIL::Const& digits);
     void fill_default_call_args();

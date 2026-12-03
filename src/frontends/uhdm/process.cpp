@@ -4230,9 +4230,39 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
 
                     // Extract signals assigned in the always_ff body
                     std::vector<AssignedSignal> assigned_signals;
+                    dyn_expanded_skipped_.clear();
                     extract_assigned_signals(stmt, assigned_signals);
                     drop_block_local_assigned(stmt, assigned_signals, name_map, module);
                     fold_whole_array_writes_onto_elements(assigned_signals);
+                    // A DYNAMIC-index write to an expanded array in this
+                    // CLOCKED block (`mem[wr_ptr] <= din`, the array per-element
+                    // because an instance port reads `.d(mem[rd_ptr])`): any
+                    // element may be written, so every element is a register
+                    // and needs its `$0\` temp and its update here.
+                    // extract_assigned_signals skips such a write (it is right
+                    // for a level-sensitive block, which stages per element),
+                    // and the write then landed on the element wire itself:
+                    // a combinational loop on every bit, never clocked
+                    // (issue #1778, verilog-pcie pcie_s10_if_tx).
+                    for (const std::string& an : dyn_expanded_skipped_) {
+                        int low = expanded_array_low(an);
+                        std::string ab = expanded_array_base(an);
+                        if (ab.empty()) ab = an;
+                        if (low < 0) continue;
+                        for (int k = low; module->wire(RTLIL::escape_id(ab + "[" + std::to_string(k) + "]")); k++) {
+                            std::string en = ab + "[" + std::to_string(k) + "]";
+                            bool dup = false;
+                            for (auto& ex : assigned_signals) if (ex.name == en) { dup = true; break; }
+                            if (dup) continue;
+                            AssignedSignal es;
+                            es.name = en;
+                            es.is_part_select = false;
+                            es.lhs_expr = nullptr;
+                            assigned_signals.push_back(es);
+                        }
+                        uhdm_trace("      clocked dynamic write to expanded array %s: every element registered\n", ab.c_str());
+                    }
+                    dyn_expanded_skipped_.clear();
 
                     // Create $0\ temp wires for each uniquely assigned signal (same logic as import_always_comb)
                     std::map<const UHDM::expr*, RTLIL::Wire*> temp_wires_map;
@@ -16627,7 +16657,12 @@ bool UhdmImporter::emit_dynamic_unpacked_array_elem_write(
     if (!rhs_expr_obj) return false;
     int prev_ctx = expression_context_width;
     expression_context_width = slice_w;
-    RTLIL::SigSpec rhs = import_expression(rhs_expr_obj);
+    // The RHS is a READ at this point of the block, like the index: it must
+    // see in-flight blocking values.  `cnt = arr[s1]; arr[s1] = cnt + 1;`
+    // after an earlier `arr[s0] = cnt + 1` read the FINAL \cnt, which is
+    // itself the later read of the array -- a combinational loop (issue
+    // #1779, verilog-pcie pcie_tlp_fifo_mux seg_count_cyc).
+    RTLIL::SigSpec rhs = import_expression(rhs_expr_obj, idx_map);
     expression_context_width = prev_ctx;
     bool rhs_signed = is_expr_signed(rhs_expr_obj);
     if (rhs.size() < slice_w) rhs.extend_u0(slice_w, rhs_signed);

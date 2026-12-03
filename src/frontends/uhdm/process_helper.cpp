@@ -1044,6 +1044,7 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                                     // element ends up double-driven (see
                                     // dyn_elem_write_arrays).
                                     dyn_elem_write_arrays.insert(sig.name);
+                                    dyn_expanded_skipped_.insert(sig.name);
                                     log("extract_assigned_signals: Skipping dynamic write to expanded array '%s'\n",
                                         sig.name.c_str());
                                     break;
@@ -1322,6 +1323,35 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                                     if (!index_refs_unmaterialised_var(lbs->VpiIndex()))
                                         is = import_expression(
                                             dynamic_cast<const UHDM::expr*>(lbs->VpiIndex()));
+                                    if (is.size() == 0 || !is.is_fully_const()) {
+                                        if (sig.lhs_expr) sig.loop_lhs_exprs.push_back(sig.lhs_expr);
+                                        sig.lhs_expr = nullptr;
+                                        sig.is_part_select = true;
+                                    }
+                                }
+                            }
+                            // The same for a RUNTIME index on the FIRST element
+                            // (`ht_q[idx].tail <= nxt` on a packed array of
+                            // structs, RSD Gshare phtQueue): importing the LHS
+                            // read it through a fabricated import_hier_path aux,
+                            // the always_ff registered the aux, the sync rule
+                            // stayed empty, and the field write landed on the
+                            // array wire as a combinational self-loop (issue
+                            // #1778).  Register the whole base.
+                            // Only a PACKED array (one wire): an UNPACKED one
+                            // is per-element, its in-flight element temps are
+                            // what the dynamic field write must update
+                            // (mixed_array_elem_field_write_loop).
+                            auto first_pe = hp->Path_elems()->front();
+                            if (!hp_elem_named && first_pe != last_pe &&
+                                first_pe->UhdmType() == uhdmbit_select &&
+                                expanded_array_low(base) < 0) {
+                                auto fbs = any_cast<const bit_select*>(first_pe);
+                                if (fbs->VpiIndex()) {
+                                    RTLIL::SigSpec is;
+                                    if (!index_refs_unmaterialised_var(fbs->VpiIndex()))
+                                        is = import_expression(
+                                            dynamic_cast<const UHDM::expr*>(fbs->VpiIndex()));
                                     if (is.size() == 0 || !is.is_fully_const()) {
                                         if (sig.lhs_expr) sig.loop_lhs_exprs.push_back(sig.lhs_expr);
                                         sig.lhs_expr = nullptr;

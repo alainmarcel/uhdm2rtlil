@@ -1,0 +1,9 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+opt_clean
+check -assert
+select -assert-count 1 t:$dff
+flatten
+# write tail = 2'b10 into element 2, read it back next cycle
+sat -seq 2 -verify -set-at 1 idx 2 -set-at 1 nxt 2'b10 -set-at 2 idx 2 -set-at 2 nxt 2'b01 -prove-skip 1 -prove t 2'b10
