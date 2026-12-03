@@ -6464,8 +6464,30 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                             }
                         }
                         int elem_w = 0;
-                        if (pav->Elements() && !pav->Elements()->empty())
-                            elem_w = get_width((*pav->Elements())[0], uhdm_module);
+                        // The element's OWN typespec first: the element var has
+                        // the array's name, so get_width's by-name lookups can
+                        // measure the whole array (`lc_tx_t [N:0]` over a typedef
+                        // alias of an enum: elem_w = total, and every `arr[k]`
+                        // read X as out of range -- OpenTitan otp_ctrl
+                        // lc_escalate_en, flash_phy lc_dft_en; see #1745).
+                        if (pav->Elements() && !pav->Elements()->empty()) {
+                            const any* e0 = (*pav->Elements())[0];
+                            if (auto ev = dynamic_cast<const UHDM::expr*>(e0))
+                                if (ev->Typespec())
+                                    if (auto ets = ev->Typespec()->Actual_typespec())
+                                        elem_w = get_width_from_typespec(ets, uhdm_module);
+                            if (elem_w <= 0)
+                                elem_w = get_width(e0, uhdm_module);
+                        }
+                        // An element that cannot tile the wire (elem * outer
+                        // count > total) was mismeasured: take total / count.
+                        if (elem_w > 1 && outer_l >= 0 && outer_r >= 0) {
+                            int outer_size = abs(outer_l - outer_r) + 1;
+                            if (outer_size > 1 && wire->width > 0 &&
+                                (long long)elem_w * outer_size > wire->width &&
+                                wire->width % outer_size == 0)
+                                elem_w = wire->width / outer_size;
+                        }
                         // More than one packed dimension on the variable
                         // (`s_t [0:0][2:1] link_li`, black-parrot's per-column
                         // [E:W] link bundles): Elements()[0] is the LEAF

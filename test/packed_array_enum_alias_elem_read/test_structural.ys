@@ -1,0 +1,7 @@
+logger -expect-no-warnings
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+flatten
+proc
+sat -verify -prove o1 4'b1010 -set en 4'b1010
+sat -verify -prove o1 4'b0101 -set en 4'b0101
