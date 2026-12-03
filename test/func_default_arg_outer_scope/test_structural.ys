@@ -1,0 +1,5 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top top
+proc
+opt_clean
+sat -verify -prove y 11

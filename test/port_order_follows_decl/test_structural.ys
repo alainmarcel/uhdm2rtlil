@@ -1,0 +1,9 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top top
+proc
+flatten
+hierarchy -top top
+opt_clean
+delete t:$check t:$assert
+async2sync
+select -assert-count 1 top/yy_out %x:+[port_id=1] top/yy_out %i

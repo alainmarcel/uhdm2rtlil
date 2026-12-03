@@ -1,0 +1,8 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top top
+proc
+flatten
+hierarchy -top top
+opt_clean
+select -assert-count 1 t:$check n:*a_sole* %i
+select -assert-count 1 t:$check n:*a_first* %i

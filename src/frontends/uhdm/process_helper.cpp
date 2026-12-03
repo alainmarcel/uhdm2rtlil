@@ -2274,18 +2274,25 @@ bool UhdmImporter::mem_linear_address(RTLIL::Memory* mem, const std::vector<cons
     int nd = mem_unpacked_dims(mem);
     if (nd < 2 || (int)idx.size() < nd) return false;
     std::vector<RTLIL::SigSpec> specs;
+    // An index is SELF-DETERMINED (LRM 11.6.1).  The surrounding context
+    // width must not reach it: in `m[0][a + 1'b1] == ...` over 16-bit words
+    // the sum was imported at 16 bits, so at a == 7 it carried into the next
+    // ROW instead of wrapping to 0 (YosysHQ/yosys#6550).
+    int saved_ctx = expression_context_width;
+    expression_context_width = 0;
     for (int k = 0; k < nd; k++) {
         const UHDM::expr* e = any_cast<const UHDM::expr*>(idx[k]);
-        if (!e) return false;
+        if (!e) { expression_context_width = saved_ctx; return false; }
         RTLIL::SigSpec v;
         if (e->VpiType() == vpiOperation && !current_loop_substitutions.empty())
             v = import_operation_with_substitution(any_cast<const UHDM::operation*>(e),
                                                    current_loop_substitutions);
         else
             v = import_expression(e, input_mapping);
-        if (v.empty()) return false;
+        if (v.empty()) { expression_context_width = saved_ctx; return false; }
         specs.push_back(v);
     }
+    expression_context_width = saved_ctx;
     return mem_linear_address_specs(mem, specs, addr);
 }
 

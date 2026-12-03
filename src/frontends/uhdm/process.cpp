@@ -481,6 +481,32 @@ static const any* find_procedural_continuous_assign(const any* n) {
 void UhdmImporter::import_process(const process_stmt* uhdm_process) {
     int proc_type = uhdm_process->VpiType();
 
+    // An edge on a SELECT (`posedge v[k]`): identical dynamic selects in this
+    // process share one wire, so the reset condition matches the edge signal
+    // (see import_bit_select_inner).
+    struct DynSelDedup {
+        UhdmImporter* im; bool saved;
+        DynSelDedup(UhdmImporter* i, bool on) : im(i), saved(i->dedup_dyn_bitsel_) {
+            if (on) { im->dedup_dyn_bitsel_ = true; im->dyn_bitsel_cache_.clear(); }
+        }
+        ~DynSelDedup() { im->dedup_dyn_bitsel_ = saved; im->dyn_bitsel_cache_.clear(); }
+    };
+    bool edge_on_select = false;
+    if (auto ec = dynamic_cast<const event_control*>(uhdm_process->Stmt())) {
+        std::function<void(const any*)> scan = [&](const any* c) {
+            auto op = dynamic_cast<const operation*>(c);
+            if (!op || !op->Operands()) return;
+            bool edge = op->VpiOpType() == vpiPosedgeOp || op->VpiOpType() == vpiNegedgeOp;
+            for (auto o : *op->Operands()) {
+                if (edge && (o->UhdmType() == uhdmbit_select || o->UhdmType() == uhdmvar_select))
+                    edge_on_select = true;
+                scan(o);
+            }
+        };
+        scan(ec->VpiCondition());
+    }
+    DynSelDedup dyn_sel_dedup(this, edge_on_select);
+
     // A `final` block (UHDM final_stmt, VpiType 676) is simulation-only — it
     // runs once at the END of simulation ($fclose, end-of-run $display, ...) and
     // has NO synthesis semantics.  Importing it as a generic always block (the
@@ -14923,7 +14949,7 @@ void UhdmImporter::inline_func_body_comb(const any* stmt, RTLIL::Process* proc,
                                 // its literal z bits here, so the compare never
                                 // matched (function result x -> error flag undefined)
                                 // and Verilator refused the netlist's tristate `==`.
-                                RTLIL::SigSpec cmp = case_item_wildcards(case_st, import_expression(
+                                RTLIL::SigSpec cmp = case_item_wildcards(case_st, import_case_item_expr(case_st, 
                                     any_cast<const expr*>(le), &func_mapping));
                                 int w = std::max(sel.size(), cmp.size());
                                 RTLIL::SigSpec s2 = sel, c2 = cmp;
@@ -21628,11 +21654,31 @@ int UhdmImporter::case_context_width(const case_stmt* cs) {
             auto ci = any_cast<const case_item*>(item);
             if (!ci || !ci->VpiExprs()) continue;
             for (auto e : *ci->VpiExprs()) {
-                if (e->VpiType() == vpiOperation) continue;   // ranges / inside sets
+                if (e->VpiType() == vpiOperation) {          // ranges / inside sets
+                    int ot = any_cast<const UHDM::operation*>(e)->VpiOpType();
+                    if (ot == vpiInsideOp || ot == vpiListOp) continue;
+                }
                 w = std::max(w, context_operand_width(e, nullptr));
             }
         }
     return w;
+}
+
+// A case ITEM expression, evaluated at the case's context width (LRM 12.5:
+// every item and the case expression are extended to the longest of them
+// BEFORE evaluation).  `case (s4) 2'b11 + 2'b01:` is item 4 at four bits;
+// imported at its own two bits it wrapped to 0 and matched s == 0 instead
+// (YosysHQ/yosys#6596).  Only an OPERATION is context-determined -- a
+// constant or a plain reference is extended afterwards exactly as before.
+RTLIL::SigSpec UhdmImporter::import_case_item_expr(const case_stmt* cs, const expr* e,
+        const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
+    if (!e || e->VpiType() != vpiOperation)
+        return import_expression(e, input_mapping);
+    int saved = expression_context_width;
+    expression_context_width = case_context_width(cs);
+    RTLIL::SigSpec r = import_expression(e, input_mapping);
+    expression_context_width = saved;
+    return r;
 }
 
 // A BLOCKING write inside an always_ff body: record the temp's in-flight
@@ -22342,7 +22388,7 @@ void UhdmImporter::import_case_stmt_sync(const case_stmt* uhdm_case, RTLIL::Sync
                         // Check if any expression matches
                         for (auto expr : *exprs) {
                             if (auto case_expr = any_cast<const UHDM::expr*>(expr)) {
-                                RTLIL::SigSpec expr_sig = case_item_wildcards(uhdm_case, import_expression(case_expr));
+                                RTLIL::SigSpec expr_sig = case_item_wildcards(uhdm_case, import_case_item_expr(uhdm_case, case_expr));
                                 if (expr_sig.is_fully_const()) {
                                     RTLIL::Const expr_value = expr_sig.as_const();
                                     // Compare values, handling width differences
@@ -22426,7 +22472,7 @@ void UhdmImporter::import_case_stmt_sync(const case_stmt* uhdm_case, RTLIL::Sync
                     // Build equality comparison for this case
                     for (auto expr : *exprs) {
                         if (auto case_expr = any_cast<const UHDM::expr*>(expr)) {
-                            RTLIL::SigSpec expr_sig = case_item_wildcards(uhdm_case, import_expression(case_expr));
+                            RTLIL::SigSpec expr_sig = case_item_wildcards(uhdm_case, import_case_item_expr(uhdm_case, case_expr));
                             
                             // Create equality comparison (masked for casez/casex don't-cares)
                             bool has_wild = false;
@@ -22765,7 +22811,7 @@ void UhdmImporter::import_case_stmt_comb(const case_stmt* uhdm_case, RTLIL::Proc
                         }
                     }
                     if (auto ce = any_cast<const UHDM::expr*>(expr)) {
-                        RTLIL::SigSpec sig = case_item_wildcards(uhdm_case, import_expression(ce));
+                        RTLIL::SigSpec sig = case_item_wildcards(uhdm_case, import_case_item_expr(uhdm_case, ce));
                         bool sgn = is_expr_signed(ce);
                         ctx_width = std::max(ctx_width, sig.size());
                         if (!sgn)
@@ -24297,7 +24343,7 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* 
                                 }
                             }
                             if (auto ce = any_cast<const UHDM::expr*>(expr)) {
-                                RTLIL::SigSpec sig = case_item_wildcards(uhdm_case, import_expression(ce));
+                                RTLIL::SigSpec sig = case_item_wildcards(uhdm_case, import_case_item_expr(uhdm_case, ce));
                                 bool sgn = is_expr_signed(ce);
                                 ctx_width = std::max(ctx_width, sig.size());
                                 if (!sgn) all_signed = false;

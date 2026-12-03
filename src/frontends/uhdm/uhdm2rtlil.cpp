@@ -537,6 +537,8 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
 
     // `case (e) matches` becomes an if/else chain before anything reads it.
     desugar_case_matches();
+    // `g(4)` on `g(int p, int q = 3)`: append the omitted defaults.
+    fill_default_call_args();
     
     // First, identify top-level modules by checking vpiTop property
     std::set<std::string> top_level_module_names;
@@ -5020,6 +5022,7 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                     if (have_value) {
                         param_value = relayout_function_unpacked_table(
                             param_assign->Lhs(), rhs_expr, param_value, param_name);
+                        int_atom_param_resize(param_assign->Lhs(), rhs_expr, param_value);
                         // Override the parameter value
                         RTLIL::IdString param_id = uid(RTLIL::escape_id(param_name));
                         // Only make non-localparam parameters externally visible

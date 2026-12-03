@@ -5112,16 +5112,20 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                         if (!ts && pr && pr->Typespec()) ts = pr->Typespec()->Actual_typespec();
                     }
                     std::vector<std::pair<int,int>> pdims; // (size, low) outer->inner
+                    // pasc[k]: dim k is ASCENDING (`[0:3]`), whose LOW index is
+                    // the MOST significant slot.  Kept in step with pdims.
+                    std::vector<bool> pasc;
                     bool pdim_ok = true;
                     auto push_ranges = [&](const UHDM::VectorOfrange* rgs) {
                         if (!rgs) return;
                         for (auto r : *rgs) {
                             RTLIL::SigSpec l = import_expression(r->Left_expr(), input_mapping);
                             RTLIL::SigSpec rr = import_expression(r->Right_expr(), input_mapping);
-                            if (l.is_fully_const() && rr.is_fully_const())
+                            if (l.is_fully_const() && rr.is_fully_const()) {
                                 pdims.push_back({std::abs(l.as_const().as_int() - rr.as_const().as_int()) + 1,
                                                  std::min(l.as_const().as_int(), rr.as_const().as_int())});
-                            else pdim_ok = false;
+                                pasc.push_back(l.as_const().as_int() < rr.as_const().as_int());
+                            } else pdim_ok = false;
                         }
                     };
                     // A packed array whose ELEMENT type is a typedef or TYPE
@@ -5148,6 +5152,11 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                             push_ranges(lt->Ranges());
                             cur = (lt->Elem_typespec() && lt->Elem_typespec()->Actual_typespec())
                                   ? lt->Elem_typespec()->Actual_typespec() : nullptr;
+                        } else if (cur->UhdmType() == uhdmbit_typespec) {
+                            // `bit signed [1:-1][0:3] P` (slang#2131): same
+                            // shape as a logic vector, 2-state.
+                            push_ranges(any_cast<const UHDM::bit_typespec*>(cur)->Ranges());
+                            break;
                         } else if (cur->UhdmType() == uhdmpacked_array_typespec) {
                             auto pt = any_cast<const UHDM::packed_array_typespec*>(cur);
                             push_ranges(pt->Ranges());
@@ -5177,7 +5186,7 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                                  cur->UhdmType() == uhdmstruct_typespec)) {
                                 int ew = get_width_from_typespec(
                                     cur, current_scope ? current_scope : current_instance);
-                                if (ew > 1) pdims.push_back({ew, 0});
+                                if (ew > 1) { pdims.push_back({ew, 0}); pasc.push_back(false); }
                             }
                             break;
                         }
@@ -5198,6 +5207,8 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                                 pdims.push_back({std::abs(ol - orr) + 1,
                                                  std::min(ol, orr)});
                                 pdims.push_back({ew, 0});
+                                pasc.push_back(ol < orr);
+                                pasc.push_back(false);
                             }
                         }
                     }
@@ -5222,6 +5233,7 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                         if (prod > 0 && bw->width >= prod && bw->width % prod == 0 && ulow >= 0) {
                             int n = (int)(bw->width / prod);
                             pdims.insert(pdims.begin(), {n, ulow});
+                            pasc.insert(pasc.begin(), false);
                             if (mode_debug)
                                 log("  vpiVarSelect: unpacked [%d] of packed element prepended for '%s'\n",
                                     n, base_name.c_str());
@@ -5263,6 +5275,7 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                             long off = 0; bool ok = true;
                             bool any_dyn_idx = false;
                             int sel_w = leaf_w;
+                            bool oor_const_index = false;
                             for (size_t k = 0; k < K; k++) {
                                 int inner = 1;
                                 for (size_t d = k + 1; d < pdims.size(); d++) inner *= pdims[d].first;
@@ -5281,7 +5294,9 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                                     int lo = std::min(l.as_const().as_int(), rr.as_const().as_int());
                                     int w = std::abs(l.as_const().as_int() -
                                                      rr.as_const().as_int()) + 1;
-                                    int rel = lo - pdims[k].second;
+                                    int rel = (k < pasc.size() && pasc[k])
+                                              ? pdims[k].second + pdims[k].first - 1 - (lo + w - 1)
+                                              : lo - pdims[k].second;
                                     if (rel < 0 || rel + w > pdims[k].first) { ok = false; break; }
                                     off += (long)rel * inner;
                                     sel_w = w * inner;
@@ -5311,7 +5326,9 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                                     int bv = b.as_const().as_int();
                                     int lo = (ipx->VpiIndexedPartSelectType() == vpiPosIndexed)
                                                  ? bv : bv - w + 1;
-                                    int rel = lo - pdims[k].second;
+                                    int rel = (k < pasc.size() && pasc[k])
+                                              ? pdims[k].second + pdims[k].first - 1 - (lo + w - 1)
+                                              : lo - pdims[k].second;
                                     if (w <= 0 || rel < 0 || rel + w > pdims[k].first) { ok = false; break; }
                                     off += (long)rel * inner;
                                     sel_w = w * inner;
@@ -5323,7 +5340,25 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                                     any_dyn_idx = true;
                                     break;
                                 }
-                                off += (long)(is.as_const().as_int() - pdims[k].second) * inner;
+                                int iv = is.as_const().as_int();
+                                // A constant index outside ITS dimension
+                                // (`a[0][5]` on `logic [1:0][3:0] a`) is invalid
+                                // (LRM 7.4.5 / 11.5.1): a read yields X and a
+                                // write does nothing.  Linearising it reached
+                                // the NEIGHBOURING element (YosysHQ/yosys#6597).
+                                if (iv < pdims[k].second || iv >= pdims[k].second + pdims[k].first) {
+                                    oor_const_index = true;
+                                    break;
+                                }
+                                off += (long)((k < pasc.size() && pasc[k])
+                                                  ? pdims[k].second + pdims[k].first - 1 - iv
+                                                  : iv - pdims[k].second) * inner;
+                            }
+                            if (oor_const_index) {
+                                if (mode_debug)
+                                    log("  vpiVarSelect: packed %s[...] constant index out of range -> %d'x\n",
+                                        base_name.c_str(), sel_w);
+                                return RTLIL::SigSpec(RTLIL::State::Sx, sel_w);
                             }
                             if (ok && off >= 0 && off + sel_w <= base_sig.size()) {
                                 log("  vpiVarSelect: packed %dD %s[...] → [%d+:%d]\n",
@@ -5353,7 +5388,14 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                                         import_expression((*exprs)[k], input_mapping);
                                     if (ix.empty()) { dyn_ok = false; break; }
                                     ix.extend_u0(shamt_w, false);
-                                    if (pdims[k].second != 0) {
+                                    if (k < pasc.size() && pasc[k]) {
+                                        // ascending dim: slot = high - idx
+                                        RTLIL::Wire* sw = module->addWire(NEW_ID, shamt_w);
+                                        module->addSub(NEW_ID,
+                                            RTLIL::SigSpec(RTLIL::Const(pdims[k].second + pdims[k].first - 1, shamt_w)),
+                                            ix, sw, true);
+                                        ix = RTLIL::SigSpec(sw);
+                                    } else if (pdims[k].second != 0) {
                                         RTLIL::Wire* sw = module->addWire(NEW_ID, shamt_w);
                                         module->addSub(NEW_ID, ix,
                                             RTLIL::SigSpec(RTLIL::Const(pdims[k].second, shamt_w)),
@@ -8050,6 +8092,36 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
 }
 
 // Import constant value
+// Width of an UNSIZED based literal (`'hz_0000_0000`, vpiSize -1) wider than
+// 32 bits, IEEE 1800-2023 5.7.1.  A leading x / z digit is x/z-EXTENDED to the
+// context: `'hz_0000_0000` in a 64-bit context is zzzzzzzz00000000, where the
+// digits alone (zzzz00000000) were zero-extended (MikePopoloski/slang#2145).
+// A known leading digit keeps its digit width: the LRM only asks for "at
+// least" the minimum, and Verilator measures `'h1_0000_0000` at 36 bits too.
+int UhdmImporter::unsized_literal_width(const RTLIL::Const& digits) {
+    int n = digits.size();
+    if (n <= 32) return n;
+    RTLIL::State msb = digits[n - 1];
+    if (msb == RTLIL::State::Sx || msb == RTLIL::State::Sz || msb == RTLIL::State::Sa)
+        return std::max(n, expression_context_width);
+    return n;
+}
+
+// A replication whose result exceeds the maximum vector width (2^24 - 1
+// bits, the limit slang and the commercial tools enforce) is an error, not a
+// netlist: `wire [15:0] a = {8 << $clog2(8 << 22) {a}}` asked for 2^28 copies
+// of a 16-bit value and the reader was OOM-killed building it
+// (MikePopoloski/slang#2130).
+void UhdmImporter::check_replication_width(long long count, int width, const UHDM::any* where) {
+    const long long kMaxBits = (1LL << 24) - 1;
+    if (count > 0 && width > 0 && count * (long long)width > kMaxBits) {
+        std::string loc;
+        if (where) loc = std::string(where->VpiFile()) + ":" + std::to_string(where->VpiLineNo()) + ": ";
+        log_error("%sreplication of a %d-bit value %lld times exceeds the maximum vector width (%lld bits)\n",
+                  loc.c_str(), width, count, kMaxBits);
+    }
+}
+
 RTLIL::SigSpec UhdmImporter::import_constant(const constant* uhdm_const) {
     int const_type = uhdm_const->VpiConstType();
     std::string value = std::string(uhdm_const->VpiValue());
@@ -8172,7 +8244,7 @@ RTLIL::SigSpec UhdmImporter::import_constant(const constant* uhdm_const) {
             // caps at 64 bits — a 160-bit `logic [159:0]` constant overflowed it).
             {
                 RTLIL::Const const_val = extract_const_from_value("HEX:" + hex_str);
-                int target = size > 0 ? size : const_val.size();
+                int target = size > 0 ? size : unsized_literal_width(const_val);
                 // IEEE 1800-2017 5.7.1: a literal whose leftmost digit is
                 // x, z or `?` is extended with that digit (`8'h?` is eight
                 // wildcard bits, not `0000zzzz`); the binary path above
@@ -8194,7 +8266,7 @@ RTLIL::SigSpec UhdmImporter::import_constant(const constant* uhdm_const) {
             std::string oct_str =
                 (value.substr(0, 4) == "OCT:") ? value.substr(4) : value;
             RTLIL::Const const_val = extract_const_from_value("OCT:" + oct_str);
-            int target = size > 0 ? size : const_val.size();
+            int target = size > 0 ? size : unsized_literal_width(const_val);
             // A literal whose leftmost digit is x / z / `?` extends with that
             // digit (IEEE 1800-2017 5.7.1), exactly as the hex path does;
             // three bits per digit means the declared size is rarely a
@@ -10663,7 +10735,25 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
         // (e.g. `(XLEN'(1) << (XLEN-1)) | XLEN'(5)` with a void-typespec
         // cast) returns a GARBAGE constant with invalidValue=true — CVA6
         // decoder folded every INTERRUPTS.* field to 1'b1 through this.
-        if (res && !invalidValue && res->UhdmType() == uhdmconstant) {
+        // A CONTEXT-DETERMINED operator (LRM 11.6.1: + - * ** << <<< unary
+        // - and ~) is evaluated at the width of its context, but ExprEval
+        // sizes the fold at its operands' own width: `2'b11 + 2'b01` came
+        // back as 2 bits (wrapped to 0) where a 4-bit case item or `==`
+        // operand needs 4, and `~4'h0` in an 8-bit assignment gave 8'h0F
+        // instead of 8'hFF (YosysHQ/yosys#6596).  When the fold is narrower
+        // than the context, drop it: the operand-wise path below widens the
+        // operands first.
+        bool ctx_wider_fold = false;
+        if (res && !invalidValue && res->UhdmType() == uhdmconstant &&
+            expression_context_width > 0 &&
+            (op_type == vpiAddOp || op_type == vpiSubOp || op_type == vpiMultOp ||
+             op_type == vpiPowerOp || op_type == vpiLShiftOp ||
+             op_type == vpiArithLShiftOp || op_type == vpiMinusOp ||
+             op_type == vpiBitNegOp)) {
+            int fw = dynamic_cast<const UHDM::constant*>(res)->VpiSize();
+            if (fw > 0 && fw < expression_context_width) ctx_wider_fold = true;
+        }
+        if (res && !invalidValue && res->UhdmType() == uhdmconstant && !ctx_wider_fold) {
             RTLIL::SigSpec folded = import_constant(dynamic_cast<const UHDM::constant*>(res));
             // ExprEval sizes a folded result as a 64-bit integer when the
             // operation carries no typespec of its own.  A reduction, logical
@@ -11317,6 +11407,7 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                 if (operands.size() == 2) {
                     int rep_count = operands[0].as_const().as_int();
                     RTLIL::Const inner = operands[1].as_const();
+                    check_replication_width(rep_count, inner.size(), uhdm_op);
                     RTLIL::Const rep_result;
                     for (int i = 0; i < rep_count; i++) {
                         rep_result.append(inner);
@@ -12318,6 +12409,7 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                             log_warning("Invalid replication count %d in multi-concat\n", rep_count);
                         return RTLIL::SigSpec();
                     }
+                    check_replication_width(rep_count, operands[1].size(), uhdm_op);
                     RTLIL::SigSpec result;
                     for (int i = 0; i < rep_count; i++) {
                         result.append(operands[1]);
@@ -16821,8 +16913,22 @@ RTLIL::SigSpec UhdmImporter::import_bit_select_inner(const bit_select* uhdm_bit,
         shift_amount = index;
     }
 
+    // `always @(posedge clk or posedge v[k]) if (v[k]) ...`: the edge and the
+    // reset condition must be the SAME signal, or proc_arst cannot recognise
+    // the async reset and proc_dff dies on two edge-sensitive events
+    // (povik/yosys-slang#426).  While such a process is imported, identical
+    // dynamic selects (same base, same index) share one $shiftx.
+    std::string dyn_key;
+    if (dedup_dyn_bitsel_) {
+        dyn_key = std::string(log_signal(base)) + "|" + log_signal(index) + "|" +
+                  std::to_string(element_width);
+        auto it = dyn_bitsel_cache_.find(dyn_key);
+        if (it != dyn_bitsel_cache_.end()) return it->second;
+    }
+
     // Create output wire for the result
     RTLIL::Wire* result_wire = module->addWire(NEW_ID, element_width);
+    if (dedup_dyn_bitsel_) dyn_bitsel_cache_[dyn_key] = RTLIL::SigSpec(result_wire);
 
     // Create $shiftx cell
     std::string cell_name = generate_cell_name(uhdm_bit, "shiftx");

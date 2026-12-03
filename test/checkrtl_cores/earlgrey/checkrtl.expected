@@ -75,7 +75,7 @@ Resets: 4 asynchronous, 237 synchronous
   (no reset)                   29489 flip-flop bits
 
 Constraints: test/checkrtl_cores/earlgrey/earlgrey.sdc
-  8 clocks, 2 case-analysis bits (107796 nets constant)
+  8 clocks, 2 case-analysis bits (108564 nets constant)
 
 Violations: 1064, 1146 waived
 

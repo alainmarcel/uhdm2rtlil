@@ -1441,6 +1441,15 @@ RTLIL::Const UhdmImporter::evaluate_single_operand(const any* operand,
                         val = evaluate_single_operand((*arr->Operands())[k], local_vars);
                 }
             }
+        } else if (!local_vars.count(nm) &&
+                   !(bs->Actual_group() && bs->Actual_group()->VpiType() == vpiParameter) &&
+                   !(module && module->parameter_default_values.count(uid(RTLIL::escape_id(nm))))) {
+            // A bit of a SIGNAL (`f = a[k]` over a module port): not a
+            // compile-time constant.  Without this the call folded to 0 on
+            // constant arguments (YosysHQ/yosys#6549's base_ref read every
+            // bit of `a` as 0).
+            const_eval_hit_signal_ = true;
+            uhdm_trace("    const-eval touched a signal (%s)\n", nm.c_str());
         }
     } else if (operand->VpiType() == vpiVarSelect) {
         // `state[i][j]` read on a flattened function-local array_var.
@@ -1533,6 +1542,12 @@ RTLIL::Const UhdmImporter::evaluate_single_operand(const any* operand,
                 }
             }
         }
+        if (!local_vars.count(nm) &&
+            !(vs->Actual_group() && vs->Actual_group()->VpiType() == vpiParameter) &&
+            !(module && module->parameter_default_values.count(uid(RTLIL::escape_id(nm))))) {
+            const_eval_hit_signal_ = true;   // a select of a SIGNAL (see vpiBitSelect)
+            uhdm_trace("    const-eval touched a signal (%s)\n", nm.c_str());
+        }
     } else if (operand->VpiType() == vpiPartSelect) {
         // `out[4:0]` read on a function-local var — extract the bit range from
         // the tracked constant (needed for `wrap = out[4:0]` in rotate's
@@ -1587,6 +1602,12 @@ RTLIL::Const UhdmImporter::evaluate_single_operand(const any* operand,
                 bits.push_back((pos >= 0 && pos < target.size()) ? target[pos] : RTLIL::S0);
             }
             val = RTLIL::Const(bits);
+        }
+        if (!local_vars.count(nm) &&
+            !(ps->Actual_group() && ps->Actual_group()->VpiType() == vpiParameter) &&
+            !(module && module->parameter_default_values.count(uid(RTLIL::escape_id(nm))))) {
+            const_eval_hit_signal_ = true;   // a select of a SIGNAL (see vpiBitSelect)
+            uhdm_trace("    const-eval touched a signal (%s)\n", nm.c_str());
         }
     } else if (operand->VpiType() == vpiHierPath) {
         // Struct-member read of a local variable in a compile-time expression:
@@ -3392,6 +3413,43 @@ RTLIL::Process* UhdmImporter::generate_process_for_context(const FunctionCallCon
                                     ctx.arguments, result_wire, ctx.call_site);
     
     return proc;
+}
+
+// Default argument values (LRM 13.5.3): `function int g(int p, int q = 3)`
+// called as `g(4)`.  Every call site in the reader binds Tf_call_args()
+// positionally against Io_decls(), so a call that OMITS trailing arguments
+// left those formals unbound: the inlined body read nothing (`y = g(i)` had no
+// driver) and the compile-time fold returned 0 (`localparam G = g(1)`).
+// Before import, append each omitted trailing argument's default expression
+// (the io_decl's vpiExpr) to the call's argument list, once, for every call in
+// the design.  A call that omits an argument with no default is left alone.
+void UhdmImporter::fill_default_call_args() {
+    if (!uhdm_design || !uhdm_design->GetSerializer()) return;
+    Serializer* s = uhdm_design->GetSerializer();
+    int filled = 0;
+    auto fill = [&](UHDM::tf_call* call, const UHDM::task_func* tf) {
+        if (!call || !tf || !tf->Io_decls()) return;
+        const auto& ios = *tf->Io_decls();
+        size_t n = call->Tf_call_args() ? call->Tf_call_args()->size() : 0;
+        if (n >= ios.size()) return;
+        for (size_t k = n; k < ios.size(); k++)
+            if (!ios[k] || !ios[k]->Expr()) return;   // omitted, no default
+        VectorOfany* args = call->Tf_call_args();
+        if (!args) { args = s->MakeAnyVec(); call->Tf_call_args(args); }
+        for (size_t k = n; k < ios.size(); k++)
+            args->push_back(const_cast<UHDM::any*>(static_cast<const UHDM::any*>(ios[k]->Expr())));
+        filled++;
+    };
+    s->ForEachObject(uhdmfunc_call, [&](BaseClass* o) {
+        auto fc = (UHDM::func_call*)o;
+        fill(fc, fc->Function());
+    });
+    s->ForEachObject(uhdmtask_call, [&](BaseClass* o) {
+        auto tc = (UHDM::task_call*)o;
+        fill(tc, tc->Task());
+    });
+    if (filled && mode_debug)
+        log("UHDM: filled default arguments of %d call(s)\n", filled);
 }
 
 YOSYS_NAMESPACE_END

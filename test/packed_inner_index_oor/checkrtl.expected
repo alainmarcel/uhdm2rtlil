@@ -1,0 +1,19 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 1
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. top.r  [constant]  dut.sv:2.113-2.114
+        it is assigned the constant `x`
+
+Summary
+  rule           violations   waived
+  xsource                 1        0
+  total                   1        0
+==== end of checkrtl report ====

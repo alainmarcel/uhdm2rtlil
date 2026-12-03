@@ -1,0 +1,10 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top ADDER
+proc
+flatten
+hierarchy -top ADDER
+opt_clean
+delete t:$check t:$assert
+async2sync
+flatten
+sat -verify -prove s 8'd5 -set a 8'd2 -set b 8'd3

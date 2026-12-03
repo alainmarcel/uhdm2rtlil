@@ -1,0 +1,10 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top top
+proc
+flatten
+hierarchy -top top
+opt_clean
+delete t:$check t:$assert
+async2sync
+memory_map; opt_clean
+sat -seq 3 -set-init-zero -prove ok 1 -prove ok2 1 -verify

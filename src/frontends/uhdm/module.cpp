@@ -3226,6 +3226,10 @@ void UhdmImporter::import_parameter(const any* uhdm_param) {
                     }
                 }
             }
+            if (value_spec.is_fully_const()) {
+                RTLIL::Const cv = value_spec.as_const();
+                if (int_atom_param_resize(param_obj, expr, cv)) value_spec = cv;
+            }
             // import_expression of an interface struct-parameter field hier_path
             // yields a fully-X constant (is_fully_const() is TRUE for X), so test
             // is_fully_def() and resolve via the interface instead.
@@ -3284,6 +3288,34 @@ void UhdmImporter::import_parameter(const any* uhdm_param) {
         uhdm_trace("UHDM: Added parameter '%s' to module with value %s\n",
             param_name.c_str(), param_value.as_string().c_str());
     }
+}
+
+// An INTEGER-ATOM parameter (`localparam int P = A ? B : C -> D`) holds its
+// value at the type's width.  A 1-bit relational / logical result left at one
+// bit was SIGN-extended at every use, because the parameter is signed: P read
+// as 32'hffffffff instead of 1 (MikePopoloski/slang#2116).  Convert as an
+// assignment would: extend by the EXPRESSION's signedness.  Only an operation
+// RHS needs it -- a constant already carries the type's width.
+bool UhdmImporter::int_atom_param_resize(const UHDM::any* param, const UHDM::any* rhs,
+                                         RTLIL::Const& value) {
+    auto po = dynamic_cast<const UHDM::parameter*>(param);
+    auto re = dynamic_cast<const UHDM::expr*>(rhs);
+    if (!po || !re || re->VpiType() != vpiOperation || !po->Typespec() ||
+        !po->Typespec()->Actual_typespec())
+        return false;
+    int aw = 0;
+    switch (po->Typespec()->Actual_typespec()->UhdmType()) {
+        case uhdmint_typespec: case uhdminteger_typespec: aw = 32; break;
+        case uhdmshort_int_typespec: aw = 16; break;
+        case uhdmlong_int_typespec: aw = 64; break;
+        case uhdmbyte_typespec: aw = 8; break;
+        default: return false;
+    }
+    if (value.size() >= aw) return false;
+    RTLIL::SigSpec v(value);
+    v.extend_u0(aw, is_expr_signed(re));
+    value = v.as_const();
+    return true;
 }
 
 // Import a module instance

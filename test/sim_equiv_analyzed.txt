@@ -1292,3 +1292,20 @@ Test: plusargs_initial_init
     value).  Verilator's generated model aborts on that call without a C++
     testbench calling Verilated::commandArgs, so the co-sim cannot run; the
     netlist is gated by test_structural.ys (init value, no latch).
+
+Test: packed_inner_index_oor
+    YosysHQ/yosys#6597.  A constant index outside an inner packed dimension
+    (`a[0][5]`, `a[1][7]`, `q[1][6]` on `logic [1:0][3:0]`) is invalid: LRM
+    7.4.5 / 11.5.1 make the write a no-op and the read X.  Verilator, like
+    read_verilog, linearises the index into the flat vector and changes a
+    neighbouring bit, so the RTL side of the co-sim is the one off the LRM.
+    read_uhdm's values are proven by test_structural.ys.
+
+Test: func_default_arg_outer_scope
+    MikePopoloski/slang#2147.  IEEE 1800-2023 13.5.3: a default argument "shall
+    be evaluated in the scope containing the subroutine declaration", so
+    `int y = a + x` reads the module's x (10) and Y = 11, which read_uhdm
+    gives and test_structural.ys proves.  Verilator 5.054 binds the earlier
+    FORMAL x instead (21 in a runtime context; in this constant context it
+    rejects the code, "variable isn't const: 'x'", and the co-sim is skipped).
+    read_slang rejects it too (the slang#2147 bug itself).

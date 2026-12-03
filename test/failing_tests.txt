@@ -475,3 +475,19 @@ always_ff_no_edge_rejected
 # comparison.  A READ_VERILOG defect: read_uhdm's value is gated by the test's
 # test_structural.ys.  (read_slang rejects a real in a bit context outright.)
 real_param_logand
+
+# --- 2026-12-03 issue survey: read_verilog is the WRONG side (NOT UHDM bugs) ---
+# Each is an open YosysHQ/yosys read_verilog report; read_uhdm follows the LRM
+# and its value is gated by the test's test_structural.ys (sat proofs), so the
+# formal comparison against read_verilog is expected to fail until upstream
+# fixes the reference.
+# YosysHQ/yosys#6597: read_verilog linearises an out-of-range inner packed
+# index (`a[0][5]` on `logic [1:0][3:0]`) into the neighbouring element; LRM
+# 7.4.5 / 11.5.1 make the write a no-op and the read X.
+packed_inner_index_oor
+# YosysHQ/yosys#6550: read_verilog widens `a + 1'b1` in a non-first index of a
+# 2-D unpacked array, so it carries into the next row instead of wrapping.
+mem2d_nonfirst_index_sum
+# YosysHQ/yosys#6488: read_verilog evaluates `$bits(u.x)` of a hierarchical
+# reference to 1 (no warning); the port is 4 bits.
+bits_hier_ref_assert
