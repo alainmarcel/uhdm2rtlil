@@ -75,6 +75,7 @@ void oneclock_instance(DesignCdc::Elab &e, uint32_t ci);
 void reset_rules_instance(DesignCdc::Elab &e, uint32_t ci);
 void reset_rules_finish(DesignCdc::Elab &e);
 void cdcpulse_finish(DesignCdc::Elab &e);
+void cdcdup_finish(DesignCdc::Elab &e);
 
 struct DesignCdc::Elab {
 	DesignCdc &dc;
@@ -91,6 +92,10 @@ struct DesignCdc::Elab {
 		std::string source; // the launching register, by design name
 		uint32_t instance = 0; // where it comes out
 		BitId bit = 0;
+		// The launching register's bit, when it is in the instance of the
+		// synchronizer: (instance << 32) | net.  -1 when it comes through a port,
+		// where only the name of its wire is known.
+		int64_t launch = -1;
 	};
 	std::vector<SyncTag> tags;
 
@@ -1168,7 +1173,8 @@ struct DesignCdc::Elab {
 					for (DomainId d : from)
 						sdc_related(d, to, ci, reg.q, false);
 				tags.push_back(SyncTag{from.size() == 1 ? from[0] : kNoDomain, to,
-						       design_name(ci, find_source(seq, l, which, source, to)), ci, reg.q});
+						       design_name(ci, find_source(seq, l, which, source, to)), ci, reg.q,
+						       seq->regs_driving(source) != nullptr ? (int64_t(ci) << 32) | int64_t(source) : int64_t(-1)});
 				RegRef last = sync_chain_end(ci, r);
 				const ModuleSeq *lseq = dc.instances_[last.first].seq;
 				ctx[last.first].tag_seeds.push_back({CombNode(lseq->graph().net(lseq->regs()[last.second].q)), uint32_t(tags.size() - 1)});
@@ -1272,7 +1278,7 @@ struct DesignCdc::Elab {
 		for (uint32_t ci = 0; ci < ctx.size(); ci++)
 			if (wants("looppath"))
 				looppath_instance(*this, ci);
-		if (wants("rstglitch") || wants("rstmix") || wants("rstenable")) {
+		if (wants("rstglitch") || wants("rstmix") || wants("rstenable") || wants("xctrl")) {
 			for (uint32_t ci = 0; ci < ctx.size(); ci++)
 				reset_rules_instance(*this, ci);
 			reset_rules_finish(*this);
@@ -1288,7 +1294,7 @@ struct DesignCdc::Elab {
 		if (wants("power"))
 			power_run(*this);
 		profile.lap("4 power");
-		bool want_tags = wants("reconv") || wants("cdcbus") || wants("cdc") || wants("cdcpulse"); // cdc: the enables of its single-flop crossings
+		bool want_tags = wants("reconv") || wants("cdcbus") || wants("cdc") || wants("cdcpulse") || wants("cdcdup"); // cdc: the enables of its single-flop crossings
 		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || wants("oneclock") || want_tags || (wants("sdc") && sdc_bound);
 		bool want_reset = wants("rdc");
 		if (!want_clock) {
@@ -1385,6 +1391,8 @@ struct DesignCdc::Elab {
 		}
 		if (wants("cdcpulse"))
 			cdcpulse_finish(*this);
+		if (wants("cdcdup"))
+			cdcdup_finish(*this);
 	}
 
 	// Scratch space of the rules in their own files.

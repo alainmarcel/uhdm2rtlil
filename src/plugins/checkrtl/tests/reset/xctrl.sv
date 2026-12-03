@@ -1,0 +1,9 @@
+// An unreset register that decides what others capture (Sutherland, DVCon 2013).
+module xctrl (input logic clk, rst_n, d, a, b, output logic y, z);
+  logic sel, sel_r, dat;
+  always_ff @(posedge clk) sel <= d;                 // no reset, decides y
+  always_ff @(posedge clk or negedge rst_n) if (!rst_n) sel_r <= 1'b0; else sel_r <= d;
+  always_ff @(posedge clk) dat <= a;                 // no reset, but only data
+  always_ff @(posedge clk or negedge rst_n) if (!rst_n) y <= 1'b0; else if (sel) y <= a; else y <= b;
+  always_ff @(posedge clk or negedge rst_n) if (!rst_n) z <= 1'b0; else if (sel_r) z <= dat;
+endmodule

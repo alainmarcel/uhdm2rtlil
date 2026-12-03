@@ -236,6 +236,7 @@ struct CheckRtlPass : public Pass {
 			enabled.erase("oneclock");
 			enabled.erase("cdcpulse");
 			enabled.erase("rstenable");
+			enabled.erase("xctrl");
 			// A rule about a file that was not given has nothing to say.
 			if (!sdc.loaded)
 				enabled.erase("sdc");

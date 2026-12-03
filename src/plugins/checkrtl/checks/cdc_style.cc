@@ -86,5 +86,41 @@ void cdcpulse_finish(DesignCdc::Elab &e)
 	}
 }
 
+// `cdcdup`: one signal synchronized into one clock in more than one place
+// (Golson, "Synchronization and Metastability", SNUG 2014, figure 9: "broken
+// synchronizer, do not build this").  Each synchronizer settles on its own:
+// when the signal changes near a clock edge, one can come out with the old
+// value and the other with the new one, and for a cycle the two copies
+// disagree.  Synchronize once and send the result to every place that needs
+// it.  One finding per signal and receiving clock, on the second synchronizer.
+void cdcdup_finish(DesignCdc::Elab &e)
+{
+	// By the launching BIT: the name of a source that comes through a port is
+	// the name of its wire, and two bits of a bus (the two halves of a
+	// differential pair) are not one signal.
+	std::map<std::pair<int64_t, DomainId>, std::vector<uint32_t>> by_source;
+	for (uint32_t t = 0; t < e.tags.size(); t++)
+		if (e.tags[t].launch >= 0)
+			by_source[{e.tags[t].launch, e.tags[t].to}].push_back(t);
+	for (auto &it : by_source) {
+		// The same synchronizer in the same place is one synchronizer.
+		std::set<std::pair<uint32_t, BitId>> places;
+		std::vector<uint32_t> distinct;
+		for (uint32_t t : it.second)
+			if (places.insert({e.tags[t].instance, e.tags[t].bit}).second)
+				distinct.push_back(t);
+		if (distinct.size() < 2)
+			continue;
+		const DesignCdc::Elab::SyncTag &first = e.tags[distinct[0]], &second = e.tags[distinct[1]];
+		const ModuleGraph &g = e.dc.instances_[first.instance].seq->graph();
+		std::string other = e.qualified(first.instance, DesignCdc::Elab::bit_name(g.sigbit(first.bit)));
+		e.add_finding("cdcdup", "duplicate", second.instance, second.bit,
+			      stringf("%s is synchronized into clock %s in %d places (another is %s): the copies settle separately and can "
+				      "disagree for a cycle. Synchronize it once and use that everywhere",
+				      first.source, e.dc.domain_name(it.first.second), int(distinct.size()), other),
+			      {"source " + first.source, "to clock " + e.dc.domain_name(it.first.second)});
+	}
+}
+
 } // namespace checkrtl
 YOSYS_NAMESPACE_END

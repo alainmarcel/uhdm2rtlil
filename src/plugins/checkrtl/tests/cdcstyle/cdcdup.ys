@@ -1,0 +1,11 @@
+# 1 finding: a_q goes through two synchronizers into clk_b.  A second signal,
+# and the same signal into another clock, are fine.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdcdup
+checkrtl -rule cdcdup -rule cdc -expect cdcdup 1 -expect cdc 0
+design -reset
+# and through read_verilog
+read_verilog -sv cdcdup.sv
+hierarchy -check -top cdcdup
+checkrtl -rule cdcdup -rule cdc -expect cdcdup 1 -expect cdc 0

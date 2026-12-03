@@ -144,6 +144,73 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 			}
 		}
 
+	// --- xctrl ----------------------------------------------------------------
+	// A register with no reset and no power-up value that decides what other
+	// registers capture (Sutherland, "I'm Still In Love With My X!", DVCon
+	// 2013, sections 2.2 and 3).  It is X until it is first written, and an
+	// `if` or a `case` on an X takes one branch as if the value were known:
+	// the simulation goes on with a definite value where the silicon has an
+	// unknown one, and the X that would have shown the problem is gone.
+	if (e.wants("xctrl")) {
+		auto unreset = [&](uint32_t r) {
+			const ModuleSeq::Reg &reg = seq->regs()[r];
+			return reg.sync_reset == Elab::none && (reg.async.empty() || reg.async_unreset) && !g.has_init(reg.q);
+		};
+		std::map<uint32_t, std::pair<uint32_t, size_t>> decides; // unreset register -> (first register it decides, how many)
+		for (uint32_t r = 0; r < seq->regs().size(); r++) {
+			const ModuleSeq::Reg &reg = seq->regs()[r];
+			if (reg.d == Elab::none)
+				continue;
+			// The conditions of what it captures, then back to registers.
+			std::vector<CombNode> todo;
+			std::set<CombNode> seen;
+			CombNode cur = reg.d;
+			for (int steps = 0; steps < 256 && cur != Elab::none; steps++) {
+				CombNode next = Elab::none;
+				for (auto &arc : cg.in(cur)) {
+					if (arc.async)
+						continue;
+					if (!arc.copy)
+						todo.push_back(arc.to);
+					else if (arc.to != CombNode(g.net(reg.q)))
+						next = arc.to;
+				}
+				cur = next;
+			}
+			for (CombNode control : reg.controls)
+				if (control != Elab::none)
+					todo.push_back(control);
+			std::set<uint32_t> found;
+			while (!todo.empty() && seen.size() < 2048) {
+				CombNode n = todo.back();
+				todo.pop_back();
+				if (!seen.insert(n).second)
+					continue;
+				if (const std::vector<uint32_t> *regs = seq->regs_driving(n)) {
+					for (uint32_t s : *regs)
+						if (s != r && unreset(s))
+							found.insert(s);
+					continue;
+				}
+				for (auto &arc : cg.in(n))
+					if (!arc.async)
+						todo.push_back(arc.to);
+			}
+			for (uint32_t s : found) {
+				auto it = decides.emplace(s, std::make_pair(r, size_t(0))).first;
+				it->second.second++;
+			}
+		}
+		for (auto &it : decides) {
+			const ModuleSeq::Reg &first = seq->regs()[it.second.first];
+			e.add_finding("xctrl", "unreset_control", ci, seq->regs()[it.first].q,
+				      stringf("register has no reset and no power-up value, and it decides what %d register bit%s capture%s (%s is the "
+					      "first): until it is written it is X, and an `if` or a `case` on it takes a branch as if it were known",
+					      int(it.second.second), it.second.second == 1 ? "" : "s", it.second.second == 1 ? "s" : "",
+					      Elab::bit_name(g.sigbit(first.q))));
+		}
+	}
+
 	// --- rstenable ----------------------------------------------------------
 	if (!e.wants("rstenable"))
 		return;

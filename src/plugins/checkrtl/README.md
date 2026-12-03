@@ -28,11 +28,13 @@ the graph built from it.
 | `rstclk` | An asynchronous set or reset that is also used as a clock. |
 | `rstglitch` | An asynchronous reset computed from two or more register outputs. |
 | `rstmix` | One reset signal used with both polarities in a module. |
+| `xctrl` | A register with no reset that decides what other registers capture. Only with `-rule xctrl`. |
 | `rstenable` | A register with no reset written in the block of registers that have one. Only with `-rule rstenable`. |
 | `clkgate` | A clock gated by an enable that no latch holds, or that the wrong latch holds. |
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
 | `reconv` | Signals synchronized separately from one clock domain and then combined. |
 | `cdcbus` | Bits of a bus synchronized one by one and then looked at together. |
+| `cdcdup` | One signal synchronized into one clock in more than one place. |
 | `oneclock` | A module below the top with registers in more than one clock. Only with `-rule oneclock`. |
 | `cdcpulse` | A signal synchronized into a clock too slow to see a one-cycle pulse, with nothing coming back. Only with `-rule cdcpulse` and `-sdc`. |
 | `xsource` | An `x` assigned to a signal that can reach an output or a register. |
@@ -648,6 +650,18 @@ encoding that changes one bit at a time (a Gray pointer computed another way,
 a one-hot token) is reported, and waived. A bus that is
 synchronized bit by bit and merely passed on as a bus is not reported.
 
+## Unreset control registers (`xctrl`)
+
+After Sutherland, *I'm Still In Love With My X!* (DVCon 2013). Only with
+`-rule xctrl`. A register with no reset and no power-up value is X until it
+is first written. When it is data, the X shows. When it is a condition (the
+select of an `if` or a `case` that decides what other registers capture, or
+their enable), a simulator takes one branch as if the value were known, and
+goes on with a definite value where the silicon has an unknown one. The rule
+reports such a register (kind `unreset_control`) with the number of register
+bits it decides, within its module. It cannot know that the register is
+always written before it is used, which is why it is not a default rule.
+
 ## Case pragmas (`casepragma`)
 
 After Cummings, *"full_case parallel_case", the Evil Twins of Verilog
@@ -705,6 +719,20 @@ a rule of style and area, and fires on sound designs (the read data of a
 register bank is a common case), hence not a default rule. With a synchronous
 reset it needs the block to reach the checker as a process; `read_uhdm`
 lowers some of those blocks to multiplexers, and they are then not seen.
+
+## Duplicate synchronizers (`cdcdup`)
+
+After Golson, *Synchronization and Metastability* (SNUG 2014), figure 9. One
+register output that goes through two synchronizers into the same clock has
+two copies on the other side, and each synchronizer settles on its own: when
+the signal changes near a clock edge, one copy can show the old value and the
+other the new one for a cycle. Synchronize once and send the result to every
+place that needs it. One finding per signal and receiving clock (kind
+`duplicate`), on one of the synchronizers, naming another. The launching
+register and the synchronizers must be in one module: a signal that leaves
+its module and is synchronized in two others is not seen (through a port only
+the name of its wire is known, and two bits of a bus are not one signal), and
+neither are two synchronizer modules (`-sync-modules`) fed by the same signal.
 
 ## Crossing guidelines (`oneclock`, `cdcpulse`)
 

@@ -1,0 +1,12 @@
+# 1 finding: `sel` has no reset and selects what `y` captures.  `dat` has no
+# reset either but is only data; `sel_r` is reset.  Not a default rule.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top xctrl
+checkrtl -rule xctrl -expect xctrl 1
+checkrtl -expect xctrl 0
+design -reset
+# and through read_verilog
+read_verilog -sv xctrl.sv
+hierarchy -check -top xctrl
+checkrtl -rule xctrl -expect xctrl 1
