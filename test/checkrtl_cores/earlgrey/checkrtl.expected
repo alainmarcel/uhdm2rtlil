@@ -77,7 +77,7 @@ Resets: 4 asynchronous, 237 synchronous
 Constraints: test/checkrtl_cores/earlgrey/earlgrey.sdc
   8 clocks, 2 case-analysis bits (108564 nets constant)
 
-Violations: 1064, 1146 waived
+Violations: 1060, 1149 waived
 
   cdc: a signal that crosses to another clock domain without a synchronizer
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [logic]  alert_handler_ping_timer.sv:108.34-108.39
@@ -3149,623 +3149,605 @@ Violations: 1064, 1146 waived
 
   reconv: signals synchronized separately from one clock domain and then combined
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [reconvergence]  alert_handler_ping_timer.sv:108.34-108.39
-        register combines 6 signals that were synchronized separately from clock clk_main
+        register combines 3 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i)
-        (u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
         u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o and 2 more): they can arrive
-        in different cycles (in instance u_alert_handler.i_ping_timer)
+        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o): they can arrive in
+        different cycles (in instance u_alert_handler.i_ping_timer)
     2. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).state_q [1:0]  [reconvergence]  alert_handler_ping_timer.sv:121.20-121.27
-        register combines 6 signals that were synchronized separately from clock clk_main
+        register combines 3 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i)
-        (u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
         u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o and 2 more): they can arrive
-        in different cycles (in instance u_alert_handler.i_ping_timer)
+        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o): they can arrive in
+        different cycles (in instance u_alert_handler.i_ping_timer)
     3. flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).state_q [2:0]  [reconvergence]  flash_ctrl_lcmgr.sv:102.11-102.18
-        register combines 11 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i)
-        (u_pwrmgr.i_fsm.u_reg_flash_init.gen_generic.u_impl_generic.q_o,
-        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.src_ack_o,
+        register combines 5 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i) (u_flash_ctrl.lc_seed_hw_rd_en_i,
+        u_flash_ctrl.u_flash_hw_if.rma_req_i,
         u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.src_ack_o,
-        u_flash_ctrl.u_flash_hw_if.rma_req_i [0] and 7 more): they can arrive in different cycles
-        (in instance u_flash_ctrl.u_flash_hw_if)
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.src_ack_o and 1 more): they can arrive in
+        different cycles (in instance u_flash_ctrl.u_flash_hw_if)
     4. flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).state_q [3]  [reconvergence]  flash_ctrl_lcmgr.sv:102.11-102.18
-        register combines 7 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i)
-        (u_pwrmgr.i_fsm.u_reg_flash_init.gen_generic.u_impl_generic.q_o,
-        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.src_ack_o,
+        register combines 4 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i) (u_flash_ctrl.u_flash_hw_if.rma_req_i,
         u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.src_ack_o,
-        u_flash_ctrl.u_flash_hw_if.rma_req_i [0] and 3 more): they can arrive in different cycles
-        (in instance u_flash_ctrl.u_flash_hw_if)
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.src_ack_o,
+        u_pwrmgr.i_fsm.u_reg_flash_init.gen_generic.u_impl_generic.q_o): they can arrive in
+        different cycles (in instance u_flash_ctrl.u_flash_hw_if)
     5. lc_ctrl#(AlertAsyncOn=3,IdcodeValue=1,RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,+105 more).token_invalid_error_q  [reconvergence]  lc_ctrl.sv:209.41-209.62
-        register combines 7 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o,
-        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
-        u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o, u_lc_ctrl.lc_flash_rma_ack_i [0]
-        and 3 more): they can arrive in different cycles (in instance u_lc_ctrl)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o, u_lc_ctrl.lc_flash_rma_ack_i,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o): they can arrive in different cycles (in
+        instance u_lc_ctrl)
     6. lc_ctrl_fsm#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).hashed_token_q [127:0]  [reconvergence]  lc_ctrl_fsm.sv:99.30-99.44
         register combines 3 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o,
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
         u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
-        u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o): they can arrive in different
-        cycles (in instance u_lc_ctrl.u_lc_ctrl_fsm)
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o): they can arrive in different cycles (in
+        instance u_lc_ctrl.u_lc_ctrl_fsm)
     7. prim_arbiter_tree#(N=6,DW=265,EnDataPort=1,EnReqStabA=1).gen_normal_case.prio_mask_q [5:0]  [reconvergence]
         register combines 3 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o,
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
         u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
-        u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi.u_req_arb)
-    8. prim_fifo_async#(Width=17,Depth=4).fifo_wptr [2:0]  [reconvergence]  prim_fifo_async.sv:37.28-37.37
-        register combines 16 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 12 more): they can arrive in different cycles (in
-        instance u_usbdev.usbdev_rxfifo)
-    9. prim_fifo_async#(Width=17,Depth=4).fifo_wptr_gray [2:0]  [reconvergence]  prim_fifo_async.sv:40.28-40.42
-        register combines 16 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 12 more): they can arrive in different cycles (in
-        instance u_usbdev.usbdev_rxfifo)
-   10. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).b_rdata_o [31:0]  [reconvergence]  prim_generic_ram_2p.sv:33.28-33.37
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o): they can arrive in different cycles (in
+        instance u_otp_ctrl.u_otp_ctrl_kdi.u_req_arb)
+    8. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).b_rdata_o [31:0]  [reconvergence]  prim_generic_ram_2p.sv:33.28-33.37
         register combines 12 signals that were synchronized separately from clock clk_io (clk_io_i)
         into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 8 more): they can arrive in different cycles (in
+        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_10.q,
+        u_usbdev.u_reg.u_stall_stall_11.q and 8 more): they can arrive in different cycles (in
         instance u_usbdev.u_memory_2p.u_mem.gen_generic.u_impl_generic)
-   11. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=1,StateOutDw=32,+7 more).lfsr_q [31:0]  [reconvergence]  prim_lfsr.sv:299.30-299.36
-        register combines 6 signals that were synchronized separately from clock clk_main
+    9. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=1,StateOutDw=32,+7 more).lfsr_q [31:0]  [reconvergence]  prim_lfsr.sv:299.30-299.36
+        register combines 3 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i)
-        (u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
         u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o and 2 more): they can arrive
-        in different cycles (in instance u_alert_handler.i_ping_timer.i_prim_lfsr)
-   12. prim_ram_2p_async_adv#(Depth=512,Width=32,DataBitsPerMask=32,CfgW=8,+4 more).b_rvalid_sram_q  [reconvergence]  prim_ram_2p_async_adv.sv:101.52-101.67
+        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o): they can arrive in
+        different cycles (in instance u_alert_handler.i_ping_timer.i_prim_lfsr)
+   10. prim_ram_2p_async_adv#(Depth=512,Width=32,DataBitsPerMask=32,CfgW=8,+4 more).b_rvalid_sram_q  [reconvergence]  prim_ram_2p_async_adv.sv:101.52-101.67
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.u_memory_2p)
-   13. prim_subreg#(DW=1,SWACCESS="RW",RESVAL=0).q  [reconvergence]  prim_subreg.sv:26.25-26.26
+   11. prim_subreg#(DW=1,SWACCESS="RW",RESVAL=0).q  [reconvergence]  prim_subreg.sv:26.25-26.26
         register combines 2 signals that were synchronized separately from clock clk_usb (clk_usb_i)
         into clock clk_io (clk_io_i) (u_usbdev.usbdev_outrdyclr.dst_pulse_o,
         u_usbdev.usbdev_setsent.dst_pulse_o): they can arrive in different cycles (in 12 instances,
         the first is u_usbdev.u_reg.u_configin_11_rdy_11)
-   14. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [reconvergence]  pwrmgr_fsm.sv:96.20-96.27
+   12. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [reconvergence]  pwrmgr_fsm.sv:96.20-96.27
         register combines 2 signals that were synchronized separately from clock clk_aon (clk_aon_i)
         into clock clk_io (clk_io_i) (u_pwrmgr.i_slow_fsm.ack_pwrdn_o,
         u_pwrmgr.i_slow_fsm.req_pwrup_o): they can arrive in different cycles (in instance
         u_pwrmgr.i_fsm)
-   15. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [reconvergence]  pwrmgr_fsm.sv:96.20-96.27
+   13. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [reconvergence]  pwrmgr_fsm.sv:96.20-96.27
         register combines 2 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i)
-        (u_flash_ctrl.u_reg_idle.gen_generic.u_impl_generic.q_o,
-        u_flash_ctrl.u_flash_hw_if.init_done_o): they can arrive in different cycles (in instance
-        u_pwrmgr.i_fsm)
-   16. pwrmgr_slow_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+8 more).req_pwrup_q  [reconvergence]  pwrmgr_slow_fsm.sv:56.9-56.20
+        (clk_main_i) into clock clk_io (clk_io_i) (u_flash_ctrl.u_flash_hw_if.init_done_o,
+        u_flash_ctrl.u_reg_idle.gen_generic.u_impl_generic.q_o): they can arrive in different cycles
+        (in instance u_pwrmgr.i_fsm)
+   14. pwrmgr_slow_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+8 more).req_pwrup_q  [reconvergence]  pwrmgr_slow_fsm.sv:56.9-56.20
         register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
         into clock clk_aon (clk_aon_i) (u_pwrmgr.i_fsm.ack_pwrup_o, u_pwrmgr.i_fsm.req_pwrdn_o):
         they can arrive in different cycles (in instance u_pwrmgr.i_slow_fsm)
-   17. pwrmgr_slow_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+8 more).state_q [3:0]  [reconvergence]  pwrmgr_slow_fsm.sv:51.11-51.18
+   15. pwrmgr_slow_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+8 more).state_q [3:0]  [reconvergence]  pwrmgr_slow_fsm.sv:51.11-51.18
         register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
         into clock clk_aon (clk_aon_i) (u_pwrmgr.i_fsm.ack_pwrup_o, u_pwrmgr.i_fsm.req_pwrdn_o):
         they can arrive in different cycles (in instance u_pwrmgr.i_slow_fsm)
-   18. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).key_q [127:0]  [reconvergence]  sram_ctrl.sv:63.51-63.56
-        register combines 5 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i) (u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o,
-        u_sram_ctrl_main.lc_escalate_en_i [0], u_sram_ctrl_main.lc_escalate_en_i [1],
-        u_sram_ctrl_main.lc_escalate_en_i [2] and 1 more): they can arrive in different cycles (in
+   16. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).key_q [127:0]  [reconvergence]  sram_ctrl.sv:63.51-63.56
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i) (u_sram_ctrl_main.lc_escalate_en_i,
+        u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o): they can arrive in different cycles (in
         instance u_sram_ctrl_main)
-   19. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).key_seed_valid_q  [reconvergence]  sram_ctrl.sv:72.27-72.43
-        register combines 5 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i) (u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o,
-        u_sram_ctrl_main.lc_escalate_en_i [0], u_sram_ctrl_main.lc_escalate_en_i [1],
-        u_sram_ctrl_main.lc_escalate_en_i [2] and 1 more): they can arrive in different cycles (in
+   17. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).key_seed_valid_q  [reconvergence]  sram_ctrl.sv:72.27-72.43
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i) (u_sram_ctrl_main.lc_escalate_en_i,
+        u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o): they can arrive in different cycles (in
         instance u_sram_ctrl_main)
-   20. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).nonce_q [63:0]  [reconvergence]  sram_ctrl.sv:64.53-64.60
-        register combines 5 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i) (u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o,
-        u_sram_ctrl_main.lc_escalate_en_i [0], u_sram_ctrl_main.lc_escalate_en_i [1],
-        u_sram_ctrl_main.lc_escalate_en_i [2] and 1 more): they can arrive in different cycles (in
+   18. sram_ctrl#(AlertAsyncOn=1,RndCnstSramKey=186879308,RndCnstSramNonce=1389024789,Width=32,+10 more).nonce_q [63:0]  [reconvergence]  sram_ctrl.sv:64.53-64.60
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i) (u_sram_ctrl_main.lc_escalate_en_i,
+        u_sram_ctrl_main.u_prim_sync_reqack.src_ack_o): they can arrive in different cycles (in
         instance u_sram_ctrl_main)
-   21. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).data_toggle_q [11:0]  [reconvergence]  usb_fs_nb_in_pe.sv:99.24-99.37
-        register combines 9 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 5 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
-   22. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).ep_impl_q  [reconvergence]  usb_fs_nb_in_pe.sv:104.26-104.35
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
-   23. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).in_ep_current_o [3:0]  [reconvergence]  usb_fs_nb_in_pe.sv:30.33-30.48
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
-   24. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).in_ep_newpkt_o  [reconvergence]  usb_fs_nb_in_pe.sv:35.33-35.47
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
-   25. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).in_ep_rollback_o  [reconvergence]  usb_fs_nb_in_pe.sv:31.33-31.49
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
-   26. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).in_xfr_state [1:0]  [reconvergence]  usb_fs_nb_in_pe.sv:91.15-91.27
-        register combines 32 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 28 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
-   27. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).current_xfer_setup_q  [reconvergence]  usb_fs_nb_out_pe.sv:112.9-112.29
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
-   28. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).data_toggle_q [11:0]  [reconvergence]  usb_fs_nb_out_pe.sv:102.27-102.40
-        register combines 21 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 17 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
-   29. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).ep_impl_q  [reconvergence]  usb_fs_nb_out_pe.sv:108.26-108.35
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
-   30. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).nak_out_transfer  [reconvergence]  usb_fs_nb_out_pe.sv:99.9-99.25
-        register combines 28 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_rxenable_out_out_0.q,
-        u_usbdev.u_reg.u_rxenable_out_out_1.q, u_usbdev.u_reg.u_rxenable_out_out_2.q,
-        u_usbdev.u_reg.u_rxenable_out_out_3.q and 24 more): they can arrive in different cycles (in
+   19. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).data_toggle_q [11:0]  [reconvergence]  usb_fs_nb_in_pe.sv:99.24-99.37
+        register combines 3 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.usbdev_data_toggle_clear.dst_pulse_o):
+        they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
+   20. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).ep_impl_q  [reconvergence]  usb_fs_nb_in_pe.sv:104.26-104.35
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
+   21. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).in_ep_current_o [3:0]  [reconvergence]  usb_fs_nb_in_pe.sv:30.33-30.48
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
+   22. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).in_ep_newpkt_o  [reconvergence]  usb_fs_nb_in_pe.sv:35.33-35.47
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
+   23. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).in_ep_rollback_o  [reconvergence]  usb_fs_nb_in_pe.sv:31.33-31.49
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
+   24. usb_fs_nb_in_pe#(NumInEps=12,MaxInPktSizeByte=64).in_xfr_state [1:0]  [reconvergence]  usb_fs_nb_in_pe.sv:91.15-91.27
+        register combines 26 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_configin_0_rdy_0.q, u_usbdev.u_reg.u_configin_10_rdy_10.q,
+        u_usbdev.u_reg.u_configin_11_rdy_11.q and 22 more): they can arrive in different cycles (in
+        instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe)
+   25. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).current_xfer_setup_q  [reconvergence]  usb_fs_nb_out_pe.sv:112.9-112.29
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
+   26. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).data_toggle_q [11:0]  [reconvergence]  usb_fs_nb_out_pe.sv:102.27-102.40
+        register combines 15 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 11 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
-   31. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).out_ep_current_o [3:0]  [reconvergence]  usb_fs_nb_out_pe.sv:30.34-30.50
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
-   32. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).out_ep_newpkt_o  [reconvergence]  usb_fs_nb_out_pe.sv:35.34-35.49
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
-   33. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).out_ep_setup_o [11:0]  [reconvergence]  usb_fs_nb_out_pe.sv:38.34-38.48
-        register combines 8 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 4 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
-   34. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).out_xfr_state [2:0]  [reconvergence]  usb_fs_nb_out_pe.sv:91.16-91.29
-        register combines 20 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q, u_usbdev.u_reg.u_usbctrl_device_address.q,
-        u_usbdev.u_reg.u_usbctrl_device_address.q and 16 more): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
-   35. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).usb_ref_val_q  [reconvergence]  usbdev.sv:1014.24-1014.37
+   27. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).ep_impl_q  [reconvergence]  usb_fs_nb_out_pe.sv:108.26-108.35
         register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_phy_config_usb_ref_disable.q,
-        u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q): they can arrive in different cycles
-        (in instance u_usbdev)
-   36. usbdev_usbif#(NEndpoints=12,AVFifoWidth=5,RXFifoWidth=17,MaxPktSizeByte=64,+2 more).av_rready_o  [reconvergence]  usbdev_usbif.sv:42.36-42.47
-        register combines 16 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 12 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
+   28. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).out_ep_current_o [3:0]  [reconvergence]  usb_fs_nb_out_pe.sv:30.34-30.50
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
+   29. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).out_ep_newpkt_o  [reconvergence]  usb_fs_nb_out_pe.sv:35.34-35.49
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
+   30. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).out_ep_setup_o [11:0]  [reconvergence]  usb_fs_nb_out_pe.sv:38.34-38.48
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_usbctrl_device_address.q): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
+   31. usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).out_xfr_state [2:0]  [reconvergence]  usb_fs_nb_out_pe.sv:91.16-91.29
+        register combines 14 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 10 more): they can arrive in different cycles (in
+        instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
+   32. usbdev#(NEndpoints=12,USBDEV_INTR_STATE_OFFSET=0,USBDEV_INTR_ENABLE_OFFSET=4,USBDEV_INTR_TEST_OFFSET=8,+28 more).usb_ref_val_q  [reconvergence]  usbdev.sv:1014.24-1014.37
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_phy_config_usb_ref_disable.q): they can arrive in different cycles (in
+        instance u_usbdev)
+   33. usbdev_usbif#(NEndpoints=12,AVFifoWidth=5,RXFifoWidth=17,MaxPktSizeByte=64,+2 more).out_max_used_q [6:0]  [reconvergence]  usbdev_usbif.sv:101.54-101.68
+        register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl)
-   37. usbdev_usbif#(NEndpoints=12,AVFifoWidth=5,RXFifoWidth=17,MaxPktSizeByte=64,+2 more).out_max_used_q [6:0]  [reconvergence]  usbdev_usbif.sv:101.54-101.68
-        register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
-        instance u_usbdev.usbdev_impl)
-   38. alert_handler_accu.accu_q [15:0]  [reconvergence]  alert_handler_accu.sv:27.33-27.39
-        register combines 6 signals that were synchronized separately from clock clk_main
+   34. alert_handler_accu.accu_q [15:0]  [reconvergence]  alert_handler_accu.sv:27.33-27.39
+        register combines 3 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i)
-        (u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
         u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o and 2 more): they can arrive
-        in different cycles (in 4 instances, the first is u_alert_handler.gen_classes[3].i_accu)
-   39. alert_handler_esc_timer.cnt_q [31:0]  [reconvergence]  alert_handler_esc_timer.sv:49.31-49.36
-        register combines 6 signals that were synchronized separately from clock clk_main
+        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o): they can arrive in
+        different cycles (in 4 instances, the first is u_alert_handler.gen_classes[3].i_accu)
+   35. alert_handler_esc_timer.cnt_q [31:0]  [reconvergence]  alert_handler_esc_timer.sv:49.31-49.36
+        register combines 3 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i)
-        (u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
         u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o and 2 more): they can arrive
-        in different cycles (in 4 instances, the first is
-        u_alert_handler.gen_classes[3].i_esc_timer)
-   40. alert_handler_esc_timer.state_q [2:0]  [reconvergence]  alert_handler_esc_timer.sv:46.21-46.28
-        register combines 6 signals that were synchronized separately from clock clk_main
+        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o): they can arrive in
+        different cycles (in 4 instances, the first is u_alert_handler.gen_classes[3].i_esc_timer)
+   36. alert_handler_esc_timer.state_q [2:0]  [reconvergence]  alert_handler_esc_timer.sv:46.21-46.28
+        register combines 3 signals that were synchronized separately from clock clk_main
         (clk_main_i) into clock clk_io (clk_io_i)
-        (u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
         u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o and 2 more): they can arrive
-        in different cycles (in 4 instances, the first is
-        u_alert_handler.gen_classes[3].i_esc_timer)
-   41. usb_fs_tx.bit_count_q [2:0]  [reconvergence]  usb_fs_tx.sv:66.28-66.39
+        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o): they can arrive in
+        different cycles (in 4 instances, the first is u_alert_handler.gen_classes[3].i_esc_timer)
+   37. usb_fs_tx.bit_count_q [2:0]  [reconvergence]  usb_fs_tx.sv:66.28-66.39
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   42. usb_fs_tx.bit_history_q [4:0]  [reconvergence]  usb_fs_tx.sv:65.30-65.43
+   38. usb_fs_tx.bit_history_q [4:0]  [reconvergence]  usb_fs_tx.sv:65.30-65.43
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   43. usb_fs_tx.byte_strobe_q  [reconvergence]  usb_fs_tx.sv:64.9-64.22
+   39. usb_fs_tx.byte_strobe_q  [reconvergence]  usb_fs_tx.sv:64.9-64.22
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   44. usb_fs_tx.crc16_q [15:0]  [reconvergence]  usb_fs_tx.sv:68.25-68.32
+   40. usb_fs_tx.crc16_q [15:0]  [reconvergence]  usb_fs_tx.sv:68.25-68.32
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   45. usb_fs_tx.data_payload_q  [reconvergence]  usb_fs_tx.sv:62.9-62.23
+   41. usb_fs_tx.data_payload_q  [reconvergence]  usb_fs_tx.sv:62.9-62.23
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_configin_0_rdy_0.q,
-        u_usbdev.u_reg.u_configin_1_rdy_1.q, u_usbdev.u_reg.u_configin_2_rdy_2.q,
-        u_usbdev.u_reg.u_configin_3_rdy_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_configin_0_rdy_0.q, u_usbdev.u_reg.u_configin_10_rdy_10.q,
+        u_usbdev.u_reg.u_configin_11_rdy_11.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   46. usb_fs_tx.data_shift_reg_q [7:0]  [reconvergence]  usb_fs_tx.sv:59.15-59.31
+   42. usb_fs_tx.data_shift_reg_q [7:0]  [reconvergence]  usb_fs_tx.sv:59.15-59.31
         register combines 25 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_configin_0_rdy_0.q,
-        u_usbdev.u_reg.u_configin_1_rdy_1.q, u_usbdev.u_reg.u_configin_2_rdy_2.q,
-        u_usbdev.u_reg.u_configin_3_rdy_3.q and 21 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_configin_0_rdy_0.q, u_usbdev.u_reg.u_configin_10_rdy_10.q,
+        u_usbdev.u_reg.u_configin_11_rdy_11.q and 21 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   47. usb_fs_tx.dp_eop_q [2:0]  [reconvergence]  usb_fs_tx.sv:73.15-73.23
+   43. usb_fs_tx.dp_eop_q [2:0]  [reconvergence]  usb_fs_tx.sv:73.15-73.23
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   48. usb_fs_tx.oe_q  [reconvergence]  usb_fs_tx.sv:70.9-70.13
+   44. usb_fs_tx.oe_q  [reconvergence]  usb_fs_tx.sv:70.9-70.13
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   49. usb_fs_tx.oe_shift_reg_q [7:0]  [reconvergence]  usb_fs_tx.sv:60.15-60.29
+   45. usb_fs_tx.oe_shift_reg_q [7:0]  [reconvergence]  usb_fs_tx.sv:60.15-60.29
         register combines 25 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_configin_0_rdy_0.q,
-        u_usbdev.u_reg.u_configin_1_rdy_1.q, u_usbdev.u_reg.u_configin_2_rdy_2.q,
-        u_usbdev.u_reg.u_configin_3_rdy_3.q and 21 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_configin_0_rdy_0.q, u_usbdev.u_reg.u_configin_10_rdy_10.q,
+        u_usbdev.u_reg.u_configin_11_rdy_11.q and 21 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   50. usb_fs_tx.out_state_q [1:0]  [reconvergence]  usb_fs_tx.sv:56.29-56.40
+   46. usb_fs_tx.out_state_q [1:0]  [reconvergence]  usb_fs_tx.sv:56.29-56.40
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   51. usb_fs_tx.pid_q [3:0]  [reconvergence]  usb_fs_tx.sv:46.15-46.20
+   47. usb_fs_tx.pid_q [3:0]  [reconvergence]  usb_fs_tx.sv:46.15-46.20
         register combines 25 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_configin_0_rdy_0.q,
-        u_usbdev.u_reg.u_configin_1_rdy_1.q, u_usbdev.u_reg.u_configin_2_rdy_2.q,
-        u_usbdev.u_reg.u_configin_3_rdy_3.q and 21 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_configin_0_rdy_0.q, u_usbdev.u_reg.u_configin_10_rdy_10.q,
+        u_usbdev.u_reg.u_configin_11_rdy_11.q and 21 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   52. usb_fs_tx.se0_shift_reg_q [7:0]  [reconvergence]  usb_fs_tx.sv:61.15-61.30
+   48. usb_fs_tx.se0_shift_reg_q [7:0]  [reconvergence]  usb_fs_tx.sv:61.15-61.30
         register combines 25 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_configin_0_rdy_0.q,
-        u_usbdev.u_reg.u_configin_1_rdy_1.q, u_usbdev.u_reg.u_configin_2_rdy_2.q,
-        u_usbdev.u_reg.u_configin_3_rdy_3.q and 21 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_configin_0_rdy_0.q, u_usbdev.u_reg.u_configin_10_rdy_10.q,
+        u_usbdev.u_reg.u_configin_11_rdy_11.q and 21 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   53. usb_fs_tx.state_q [2:0]  [reconvergence]  usb_fs_tx.sv:55.25-55.32
+   49. usb_fs_tx.state_q [2:0]  [reconvergence]  usb_fs_tx.sv:55.25-55.32
         register combines 25 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_configin_0_rdy_0.q,
-        u_usbdev.u_reg.u_configin_1_rdy_1.q, u_usbdev.u_reg.u_configin_2_rdy_2.q,
-        u_usbdev.u_reg.u_configin_3_rdy_3.q and 21 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_configin_0_rdy_0.q, u_usbdev.u_reg.u_configin_10_rdy_10.q,
+        u_usbdev.u_reg.u_configin_11_rdy_11.q and 21 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   54. usb_fs_tx.tx_data_get_q  [reconvergence]  usb_fs_tx.sv:63.9-63.22
+   50. usb_fs_tx.tx_data_get_q  [reconvergence]  usb_fs_tx.sv:63.9-63.22
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_configin_0_rdy_0.q,
-        u_usbdev.u_reg.u_configin_1_rdy_1.q, u_usbdev.u_reg.u_configin_2_rdy_2.q,
-        u_usbdev.u_reg.u_configin_3_rdy_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_configin_0_rdy_0.q, u_usbdev.u_reg.u_configin_10_rdy_10.q,
+        u_usbdev.u_reg.u_configin_11_rdy_11.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   55. usb_fs_tx.usb_d_q  [reconvergence]  usb_fs_tx.sv:71.9-71.16
+   51. usb_fs_tx.usb_d_q  [reconvergence]  usb_fs_tx.sv:71.9-71.16
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
-   56. usb_fs_tx.usb_se0_q  [reconvergence]  usb_fs_tx.sv:72.9-72.18
+   52. usb_fs_tx.usb_se0_q  [reconvergence]  usb_fs_tx.sv:72.9-72.18
         register combines 13 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.u_reg.u_stall_stall_0.q,
-        u_usbdev.u_reg.u_stall_stall_1.q, u_usbdev.u_reg.u_stall_stall_2.q,
-        u_usbdev.u_reg.u_stall_stall_3.q and 9 more): they can arrive in different cycles (in
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 9 more): they can arrive in different cycles (in
         instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx)
      - otp_ctrl_kdi#(NumSramKeyReqSlots=2,OtpByteAddrWidth=11,NumErrorEntries=9,NumDaiWords=2,+232 more).entropy_cnt_q [1:0]  [reconvergence]  WAIVED  otp_ctrl_kdi.sv:194.54-194.67
-        register combines 6 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - otp_ctrl_kdi#(NumSramKeyReqSlots=2,OtpByteAddrWidth=11,NumErrorEntries=9,NumDaiWords=2,+232 more).seed_cnt_q [1:0]  [reconvergence]  WAIVED  otp_ctrl_kdi.sv:194.27-194.37
-        register combines 6 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - otp_ctrl_kdi#(NumSramKeyReqSlots=2,OtpByteAddrWidth=11,NumErrorEntries=9,NumDaiWords=2,+232 more).seed_valid_q  [reconvergence]  WAIVED  otp_ctrl_kdi.sv:203.23-203.35
-        register combines 6 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - otp_ctrl_scrmbl#(RndCnstKey=631845188,RndCnstDigestConst=2073236335,RndCnstDigestIV=998346310,NumSramKeyReqSlots=2,+134 more).data_shadow_q [63:0]  [reconvergence]  WAIVED  otp_ctrl_scrmbl.sv:119.61-119.74
-        register combines 6 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_scrmbl)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance u_otp_ctrl.u_scrmbl)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - otp_ctrl_scrmbl#(RndCnstKey=631845188,RndCnstDigestConst=2073236335,RndCnstDigestIV=998346310,NumSramKeyReqSlots=2,+134 more).data_state_q [63:0]  [reconvergence]  WAIVED  otp_ctrl_scrmbl.sv:119.47-119.59
-        register combines 6 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_scrmbl)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance u_otp_ctrl.u_scrmbl)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - otp_ctrl_scrmbl#(RndCnstKey=631845188,RndCnstDigestConst=2073236335,RndCnstDigestIV=998346310,NumSramKeyReqSlots=2,+134 more).digest_state_q [63:0]  [reconvergence]  WAIVED  otp_ctrl_scrmbl.sv:120.49-120.63
-        register combines 6 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_scrmbl)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance u_otp_ctrl.u_scrmbl)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - otp_ctrl_scrmbl#(RndCnstKey=631845188,RndCnstDigestConst=2073236335,RndCnstDigestIV=998346310,NumSramKeyReqSlots=2,+134 more).key_state_q [127:0]  [reconvergence]  WAIVED  otp_ctrl_scrmbl.sv:118.46-118.57
-        register combines 6 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_scrmbl)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance u_otp_ctrl.u_scrmbl)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_alert_sender#(AsyncOn=1,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).alert_nq  [reconvergence]  WAIVED  prim_alert_sender.sv:101.37-101.45
-        register combines 7 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i) (u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray,
-        u_alert_handler.gen_alerts[17].i_alert_receiver.alert_rx_o and 3 more): they can arrive in
-        different cycles (in instance u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender)
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i)
+        (u_alert_handler.gen_alerts[17].i_alert_receiver.alert_rx_o,
+        u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_alert_sender#(AsyncOn=1,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).alert_pq  [reconvergence]  WAIVED  prim_alert_sender.sv:101.27-101.35
-        register combines 7 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i) (u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray,
-        u_alert_handler.gen_alerts[17].i_alert_receiver.alert_rx_o and 3 more): they can arrive in
-        different cycles (in instance u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender)
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i)
+        (u_alert_handler.gen_alerts[17].i_alert_receiver.alert_rx_o,
+        u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_alert_sender#(AsyncOn=1,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).alert_set_q  [reconvergence]  WAIVED  prim_alert_sender.sv:112.22-112.33
-        register combines 7 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i) (u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray,
-        u_alert_handler.gen_alerts[17].i_alert_receiver.alert_rx_o and 3 more): they can arrive in
-        different cycles (in instance u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender)
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i)
+        (u_alert_handler.gen_alerts[17].i_alert_receiver.alert_rx_o,
+        u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_alert_sender#(AsyncOn=1,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).state_q [2:0]  [reconvergence]  WAIVED  prim_alert_sender.sv:100.20-100.27
-        register combines 7 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_main (clk_main_i) (u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray,
-        u_alert_handler.gen_alerts[17].i_alert_receiver.alert_rx_o and 3 more): they can arrive in
-        different cycles (in instance u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender)
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_main (clk_main_i)
+        (u_alert_handler.gen_alerts[17].i_alert_receiver.alert_rx_o,
+        u_xbar_main.u_asf_28.rspfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_fifo_async#(Width=5,Depth=4).fifo_rptr [2:0]  [reconvergence]  WAIVED  prim_fifo_async.sv:37.39-37.48
-        register combines 4 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.usbdev_avfifo.fifo_wptr_gray,
-        u_usbdev.usbdev_avfifo.fifo_wptr_gray, u_usbdev.usbdev_avfifo.fifo_wptr_gray,
-        u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_avfifo)
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.usbdev_avfifo.fifo_wptr_gray): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_avfifo)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_fifo_async#(Width=5,Depth=4).fifo_rptr_gray [2:0]  [reconvergence]  WAIVED  prim_fifo_async.sv:40.52-40.66
-        register combines 4 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.usbdev_avfifo.fifo_wptr_gray,
-        u_usbdev.usbdev_avfifo.fifo_wptr_gray, u_usbdev.usbdev_avfifo.fifo_wptr_gray,
-        u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_avfifo)
-        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
-        together
-     - prim_fifo_async#(Width=17,Depth=4).fifo_rptr_sync [1:0]  [reconvergence]  WAIVED  prim_fifo_async.sv:38.52-38.66
-        register combines 4 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.usbdev_rxfifo.fifo_rptr_gray,
-        u_usbdev.usbdev_rxfifo.fifo_rptr_gray, u_usbdev.usbdev_rxfifo.fifo_rptr_gray,
-        u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_rxfifo)
-        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
-        together
-     - prim_fifo_async#(Width=17,Depth=4).fifo_rptr_sync [2]  [reconvergence]  WAIVED  prim_fifo_async.sv:38.52-38.66
         register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
-        into clock clk_usb (clk_usb_i) (u_usbdev.usbdev_rxfifo.fifo_rptr_gray,
-        u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q): they can arrive in different cycles
-        (in instance u_usbdev.usbdev_rxfifo)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.usbdev_avfifo.fifo_wptr_gray): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_avfifo)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - prim_fifo_async#(Width=17,Depth=4).fifo_rptr_sync [2:0]  [reconvergence]  WAIVED  prim_fifo_async.sv:38.52-38.66
+        register combines 2 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.usbdev_rxfifo.fifo_rptr_gray): they can arrive in different cycles (in instance
+        u_usbdev.usbdev_rxfifo)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - prim_fifo_async#(Width=17,Depth=4).fifo_wptr [2:0]  [reconvergence]  WAIVED  prim_fifo_async.sv:37.28-37.37
+        register combines 14 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 10 more): they can arrive in different cycles (in
+        instance u_usbdev.usbdev_rxfifo)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - prim_fifo_async#(Width=17,Depth=4).fifo_wptr_gray [2:0]  [reconvergence]  WAIVED  prim_fifo_async.sv:40.28-40.42
+        register combines 14 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 10 more): they can arrive in different cycles (in
+        instance u_usbdev.usbdev_rxfifo)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_generic_flop#(Width=10,ResetValue=480).q_o [9:0]  [reconvergence]  WAIVED  prim_generic_flop.sv:15.28-15.31
-        register combines 6 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 2 more): they can arrive in different
-        cycles (in instance u_otp_ctrl.u_otp_ctrl_kdi.u_state_regs.gen_generic.u_impl_generic)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance
+        u_otp_ctrl.u_otp_ctrl_kdi.u_state_regs.gen_generic.u_impl_generic)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_generic_flop#(Width=16,ResetValue=49275).q_o [15:0]  [reconvergence]  WAIVED  prim_generic_flop.sv:15.28-15.31
-        register combines 10 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 6 more): they can arrive in different
+        register combines 5 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_flash_hw_if.u_addr_sync_reqack.dst_req_o,
+        u_flash_ctrl.u_flash_hw_if.u_data_sync_reqack.dst_req_o, u_lc_ctrl.lc_flash_rma_ack_i,
+        u_sram_ctrl_main.u_prim_sync_reqack.dst_req_o and 1 more): they can arrive in different
         cycles (in instance u_lc_ctrl.u_lc_ctrl_fsm.u_state_regs.gen_generic.u_impl_generic)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_subreg#(DW=1,SWACCESS="RW",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
-        register combines 4 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_dm_top.i_dm_csrs.ndmreset_o): they can arrive in different cycles (in 2 instances, the
-        first is u_rstmgr.u_reg.u_cpu_info_ctrl_en)
+        register combines 2 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i) (u_dm_top.i_dm_csrs.ndmreset_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in 2
+        instances, the first is u_rstmgr.u_reg.u_cpu_info_ctrl_en)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
+        register combines 2 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_12)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
+        register combines 2 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i) (u_dm_top.i_dm_csrs.ndmreset_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_rstmgr.u_reg.u_reset_info_ndm_reset)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
+        register combines 2 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_reg_idle.gen_generic.u_impl_generic.q_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_pwrmgr.u_reg.u_intr_state)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
+        register combines 2 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_18)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
+        register combines 2 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_17)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
         register combines 4 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_dm_top.i_dm_csrs.ndmreset_o): they can arrive in different cycles (in instance
-        u_rstmgr.u_reg.u_reset_info_ndm_reset)
-        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
-        together
-     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
-        register combines 4 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_flash_ctrl.u_reg_idle.gen_generic.u_impl_generic.q_o): they can arrive in different cycles
-        (in instance u_pwrmgr.u_reg.u_intr_state)
-        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
-        together
-     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
-        register combines 5 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o and 1 more): they can arrive in different
-        cycles (in instance u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_12)
-        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
-        together
-     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
-        register combines 5 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o and 1 more): they can arrive in
-        different cycles (in instance u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_18)
-        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
-        together
-     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
-        register combines 5 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o and 1 more): they can arrive
-        in different cycles (in instance u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_17)
-        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
-        together
-     - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
-        register combines 9 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o and 5 more): they can arrive in
-        different cycles (in 7 instances, the first is
-        u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_2)
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
+        u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in 7
+        instances, the first is u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_2)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=1).q  [reconvergence]  WAIVED  prim_subreg.sv:26.25-26.26
-        register combines 9 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o and 5 more): they can arrive in
-        different cycles (in 4 instances, the first is
-        u_alert_handler.i_reg_wrap.u_reg.u_classd_clren)
+        register combines 4 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_aes.gen_alert_tx[0].u_alert_sender_i.alert_tx_o,
+        u_otbn.gen_alert_tx[0].i_prim_alert_sender.alert_tx_o,
+        u_sram_ctrl_main.gen_alert_tx[0].u_prim_alert_sender.alert_tx_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in 4
+        instances, the first is u_alert_handler.i_reg_wrap.u_reg.u_classd_clren)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).info_o [2]  [reconvergence]  WAIVED  pwrmgr_wake_info.sv:21.37-21.43
-        register combines 4 signals that were synchronized separately from clock clk_main
-        (clk_main_i) into clock clk_io (clk_io_i) (u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray, u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray,
-        u_flash_ctrl.u_reg_idle.gen_generic.u_impl_generic.q_o): they can arrive in different cycles
-        (in instance u_pwrmgr.i_wake_info)
+        register combines 2 signals that were synchronized separately from clock clk_main
+        (clk_main_i) into clock clk_io (clk_io_i)
+        (u_flash_ctrl.u_reg_idle.gen_generic.u_impl_generic.q_o,
+        u_xbar_main.u_asf_28.reqfifo.fifo_wptr_gray): they can arrive in different cycles (in
+        instance u_pwrmgr.i_wake_info)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - tlul_adapter_reg#(RegAw=12,RegDw=32,ArbiterImpl="PPC").rdata [4:0]  [reconvergence]  WAIVED  tlul_adapter_reg.sv:39.21-39.26
-        register combines 4 signals that were synchronized separately from clock clk_usb (clk_usb_i)
+        register combines 2 signals that were synchronized separately from clock clk_usb (clk_usb_i)
         into clock clk_io (clk_io_i) (u_usbdev.usbdev_impl.frame_o,
-        u_usbdev.usbdev_rxfifo.fifo_wptr_gray, u_usbdev.usbdev_rxfifo.fifo_wptr_gray,
         u_usbdev.usbdev_rxfifo.fifo_wptr_gray): they can arrive in different cycles (in instance
         u_usbdev.u_reg.u_reg_if)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - tlul_adapter_reg#(RegAw=12,RegDw=32,ArbiterImpl="PPC").rdata [0]  [reconvergence]  WAIVED  tlul_adapter_reg.sv:39.21-39.26
-        register combines 5 signals that were synchronized separately from clock spi_sck (dio_in_i
-        [14]) into clock clk_io (clk_io_i) (u_spi_device.u_rx_fifo.fifo_wptr_gray,
-        u_spi_device.u_rx_fifo.fifo_wptr_gray, u_spi_device.u_rx_fifo.fifo_wptr_gray,
-        u_spi_device.u_rx_fifo.fifo_wptr_gray and 1 more): they can arrive in different cycles (in
-        instance u_spi_device.u_reg.u_reg_if)
+        register combines 2 signals that were synchronized separately from clock spi_sck (dio_in_i
+        [14]) into clock clk_io (clk_io_i) (u_spi_device.rxf_full_q,
+        u_spi_device.u_rx_fifo.fifo_wptr_gray): they can arrive in different cycles (in instance
+        u_spi_device.u_reg.u_reg_if)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - tlul_adapter_reg#(RegAw=12,RegDw=32,ArbiterImpl="PPC").rdata [3]  [reconvergence]  WAIVED  tlul_adapter_reg.sv:39.21-39.26
-        register combines 5 signals that were synchronized separately from clock spi_sck (dio_in_i
-        [14]) into clock clk_io (clk_io_i) (u_spi_device.u_rx_fifo.fifo_wptr_gray,
-        u_spi_device.u_rx_fifo.fifo_wptr_gray, u_spi_device.u_rx_fifo.fifo_wptr_gray,
-        u_spi_device.u_rx_fifo.fifo_wptr_gray and 1 more): they can arrive in different cycles (in
-        instance u_spi_device.u_reg.u_reg_if)
+        register combines 2 signals that were synchronized separately from clock spi_sck (dio_in_i
+        [14]) into clock clk_io (clk_io_i) (u_spi_device.txf_empty_q,
+        u_spi_device.u_rx_fifo.fifo_wptr_gray): they can arrive in different cycles (in instance
+        u_spi_device.u_reg.u_reg_if)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - tlul_adapter_reg#(RegAw=12,RegDw=32,ArbiterImpl="PPC").rdata [9:8]  [reconvergence]  WAIVED  tlul_adapter_reg.sv:39.21-39.26
-        register combines 4 signals that were synchronized separately from clock clk_usb (clk_usb_i)
+        register combines 2 signals that were synchronized separately from clock clk_usb (clk_usb_i)
         into clock clk_io (clk_io_i) (u_usbdev.usbdev_impl.frame_o,
-        u_usbdev.usbdev_rxfifo.fifo_wptr_gray, u_usbdev.usbdev_rxfifo.fifo_wptr_gray,
         u_usbdev.usbdev_rxfifo.fifo_wptr_gray): they can arrive in different cycles (in instance
         u_usbdev.u_reg.u_reg_if)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - tlul_adapter_reg#(RegAw=12,RegDw=32,ArbiterImpl="PPC").rdata [10]  [reconvergence]  WAIVED  tlul_adapter_reg.sv:39.21-39.26
-        register combines 5 signals that were synchronized separately from clock clk_usb (clk_usb_i)
-        into clock clk_io (clk_io_i) (u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx.usb_d_o,
-        u_usbdev.usbdev_impl.frame_o, u_usbdev.usbdev_rxfifo.fifo_wptr_gray,
-        u_usbdev.usbdev_rxfifo.fifo_wptr_gray and 1 more): they can arrive in different cycles (in
-        instance u_usbdev.u_reg.u_reg_if)
+        register combines 3 signals that were synchronized separately from clock clk_usb (clk_usb_i)
+        into clock clk_io (clk_io_i) (u_usbdev.usbdev_impl.frame_o,
+        u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx.usb_d_o,
+        u_usbdev.usbdev_rxfifo.fifo_wptr_gray): they can arrive in different cycles (in instance
+        u_usbdev.u_reg.u_reg_if)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - tlul_adapter_reg#(RegAw=12,RegDw=32,ArbiterImpl="PPC").rdata [11]  [reconvergence]  WAIVED  tlul_adapter_reg.sv:39.21-39.26
-        register combines 5 signals that were synchronized separately from clock clk_usb (clk_usb_i)
+        register combines 3 signals that were synchronized separately from clock clk_usb (clk_usb_i)
         into clock clk_io (clk_io_i) (u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx.usb_se0_o,
-        u_usbdev.usbdev_impl.u_usbdev_linkstate.host_lost_o, u_usbdev.usbdev_rxfifo.fifo_wptr_gray,
-        u_usbdev.usbdev_rxfifo.fifo_wptr_gray and 1 more): they can arrive in different cycles (in
-        instance u_usbdev.u_reg.u_reg_if)
+        u_usbdev.usbdev_impl.u_usbdev_linkstate.host_lost_o, u_usbdev.usbdev_rxfifo.fifo_wptr_gray):
+        they can arrive in different cycles (in instance u_usbdev.u_reg.u_reg_if)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - tlul_adapter_reg#(RegAw=12,RegDw=32,ArbiterImpl="PPC").rdata [12]  [reconvergence]  WAIVED  tlul_adapter_reg.sv:39.21-39.26
-        register combines 5 signals that were synchronized separately from clock clk_usb (clk_usb_i)
+        register combines 3 signals that were synchronized separately from clock clk_usb (clk_usb_i)
         into clock clk_io (clk_io_i) (u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx.usb_oe_o,
-        u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, u_usbdev.usbdev_rxfifo.fifo_wptr_gray,
-        u_usbdev.usbdev_rxfifo.fifo_wptr_gray and 1 more): they can arrive in different cycles (in
-        instance u_usbdev.u_reg.u_reg_if)
+        u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o,
+        u_usbdev.usbdev_rxfifo.fifo_wptr_gray): they can arrive in different cycles (in instance
+        u_usbdev.u_reg.u_reg_if)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
      - tlul_adapter_reg#(RegAw=12,RegDw=32,ArbiterImpl="PPC").rdata [14:13]  [reconvergence]  WAIVED  tlul_adapter_reg.sv:39.21-39.26
-        register combines 4 signals that were synchronized separately from clock clk_usb (clk_usb_i)
+        register combines 2 signals that were synchronized separately from clock clk_usb (clk_usb_i)
         into clock clk_io (clk_io_i) (u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o,
-        u_usbdev.usbdev_rxfifo.fifo_wptr_gray, u_usbdev.usbdev_rxfifo.fifo_wptr_gray,
         u_usbdev.usbdev_rxfifo.fifo_wptr_gray): they can arrive in different cycles (in instance
         u_usbdev.u_reg.u_reg_if)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - usb_fs_nb_out_pe#(NumOutEps=12,MaxOutPktSizeByte=64).nak_out_transfer  [reconvergence]  WAIVED  usb_fs_nb_out_pe.sv:99.9-99.25
+        register combines 26 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_rxenable_out_out_0.q, u_usbdev.u_reg.u_rxenable_out_out_1.q,
+        u_usbdev.u_reg.u_rxenable_out_out_10.q and 22 more): they can arrive in different cycles (in
+        instance u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe)
+        waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
+        together
+     - usbdev_usbif#(NEndpoints=12,AVFifoWidth=5,RXFifoWidth=17,MaxPktSizeByte=64,+2 more).av_rready_o  [reconvergence]  WAIVED  usbdev_usbif.sv:42.36-42.47
+        register combines 14 signals that were synchronized separately from clock clk_io (clk_io_i)
+        into clock clk_usb (clk_usb_i) (u_rstmgr.gen_sw_rst_ext_regs[1].u_rst_sw_ctrl_reg.q,
+        u_usbdev.u_reg.u_stall_stall_0.q, u_usbdev.u_reg.u_stall_stall_1.q,
+        u_usbdev.u_reg.u_stall_stall_10.q and 10 more): they can arrive in different cycles (in
+        instance u_usbdev.usbdev_impl)
         waiver: pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at
         together
 
@@ -4148,10 +4130,10 @@ Summary
   dead                   45        0
   depth                 191        0
   rdc                    38        0
-  reconv                 56       34
+  reconv                 52       37
   rstsync                 9        0
   stuck                   2        0
   unused                382        0
   xsource                 2        0
-  total                1064     1146
+  total                1060     1149
 ==== end of checkrtl report ====

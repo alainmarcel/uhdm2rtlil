@@ -1,0 +1,13 @@
+# No finding: the bits of a Gray pointer are one signal whichever branch
+# loaded it, and a synchronized reset flag combined with it is not a
+# reconvergence.  With -all both are shown.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top grayfifo
+checkrtl -rule reconv -rule cdcbus -rule cdc -expect reconv 0 -expect cdcbus 0 -expect cdc 0
+checkrtl -rule reconv -rule cdcbus -all -expect reconv 1 -expect cdcbus 1
+design -reset
+# and through read_verilog
+read_verilog -sv grayfifo.sv
+hierarchy -check -top grayfifo
+checkrtl -rule reconv -rule cdcbus -rule cdc -expect reconv 0 -expect cdcbus 0 -expect cdc 0

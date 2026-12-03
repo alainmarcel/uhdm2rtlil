@@ -1,0 +1,61 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 25 flip-flop bits
+  m_clk                        12 flip-flop bits (12 on the clock itself)
+  s_clk                        13 flip-flop bits (13 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  s_rst                        1 flip-flop bit (asynchronous, active high)
+  (no reset)                   24 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 25 flip-flop bits
+  m_clk                        12 flip-flop bits (12 on the clock itself)
+  s_clk                        13 flip-flop bits (13 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  s_rst                        1 flip-flop bit (asynchronous, active high)
+  (no reset)                   24 flip-flop bits
+
+Violations: 2
+
+  cdcbus: bits of a bus synchronized one by one and then looked at together
+    1. grayfifo.busy  [gray]  grayfifo.sv:5.71-5.75
+        register combines 4 bits of wr_ptr_gray_reg that were synchronized one by one from clock
+        s_clk into clock m_clk: the bus holds a Gray code (`(v >> 1) ^ v`), which changes one bit at
+        a time as long as `v` counts
+
+  reconv: signals synchronized separately from one clock domain and then combined
+    1. grayfifo.full  [reconvergence]  grayfifo.sv:5.54-5.58
+        register combines 2 signals that were synchronized separately from clock s_clk into clock
+        m_clk (rst_sync1_reg, wr_ptr_gray_reg): they can arrive in different cycles
+
+Summary
+  rule           violations   waived
+  cdcbus                  1        0
+  reconv                  1        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 41 flip-flop bits
+  m_clk                        12 flip-flop bits (12 on the clock itself)
+  s_clk                        29 flip-flop bits (29 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  s_rst                        1 flip-flop bit (asynchronous, active high)
+  (no reset)                   40 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====

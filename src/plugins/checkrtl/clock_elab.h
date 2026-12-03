@@ -96,6 +96,9 @@ struct DesignCdc::Elab {
 		// known (it comes through a port from logic, and only the name of a
 		// wire is known).
 		int64_t launch = -1;
+		// The launching register only follows its asynchronous reset (its
+		// data input is a constant): the synchronized signal is a reset.
+		bool reset_flag = false;
 	};
 	std::vector<SyncTag> tags;
 
@@ -1276,6 +1279,31 @@ struct DesignCdc::Elab {
 				tags.push_back(SyncTag{from.size() == 1 ? from[0] : kNoDomain, to,
 						       design_name(ci, find_source(seq, l, which, source, to)), ci, reg.q,
 						       launching_root(ci, source)});
+				if (const std::vector<uint32_t> *launchers = seq->regs_driving(source)) {
+					bool flag = !launchers->empty();
+					for (uint32_t lr : *launchers) {
+						const ModuleSeq::Reg &lreg = seq->regs()[lr];
+						flag = flag && !lreg.async.empty();
+						// Its next value depends on nothing but that reset.
+						std::vector<CombNode> todo;
+						std::set<CombNode> seen;
+						if (lreg.d != none)
+							todo.push_back(lreg.d);
+						CombNode own = CombNode(seq->graph().net(lreg.q));
+						while (flag && !todo.empty()) {
+							CombNode n = todo.back();
+							todo.pop_back();
+							if (n == own || !seen.insert(n).second ||
+							    std::find(lreg.async.begin(), lreg.async.end(), n) != lreg.async.end())
+								continue;
+							if (seen.size() > 64 || (seq->comb().in(n).empty() && n != lreg.d))
+								flag = false;
+							for (auto &arc : seq->comb().in(n))
+								todo.push_back(arc.to);
+						}
+					}
+					tags.back().reset_flag = flag;
+				}
 				RegRef last = sync_chain_end(ci, r);
 				const ModuleSeq *lseq = dc.instances_[last.first].seq;
 				ctx[last.first].tag_seeds.push_back({CombNode(lseq->graph().net(lseq->regs()[last.second].q)), uint32_t(tags.size() - 1)});

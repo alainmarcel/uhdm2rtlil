@@ -648,11 +648,18 @@ synchronizer module, the source domain is the one other clock domain that
 reaches its inputs. The tracking stops at registers, so a recombination after
 a further register stage is not seen.
 
+The bits of one bus count as one signal, and the finding names each signal
+once. A synchronized reset flag (its launching register has an asynchronous
+reset and a constant data input, so it only follows that reset) is not one of
+the signals: what it is combined with does not matter while it is active, and
+the reset rules cover its release. `-all` counts it.
+
 **`cdcbus`** is the same problem inside one signal: the bits of a bus go
 through a synchronizer each and are then looked at together (compared,
 decoded, added). That is only safe when the bus changes one bit at a time,
 which is what a Gray-coded pointer does. A bus whose launching registers
-capture `(v >> 1) ^ v` (through an enable or a reset, nothing else) holds a
+capture `(v >> 1) ^ v` (through any number of `if` or `case` branches, each
+loading such a value, a constant or the register itself) holds a
 Gray code and is not reported; `-all` shows it as kind `gray`. Any other
 encoding that changes one bit at a time (a Gray pointer computed another way,
 a one-hot token) is reported, and waived. A bus that is

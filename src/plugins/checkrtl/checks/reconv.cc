@@ -116,23 +116,62 @@ static std::vector<uint32_t> gray_registers(const ModuleSeq *seq)
 	if (gray.empty())
 		return result;
 	const CombGraph &cg = seq->comb();
+	std::map<CombNode, std::vector<CombNode>> mux_data;
+	for (auto cell : module->cells())
+		if (cell->type.in(ID($mux), ID($pmux))) {
+			RTLIL::SigSpec y = cell->getPort(ID::Y), a = cell->getPort(ID::A), b = cell->getPort(ID::B);
+			for (int k = 0; k < y.size(); k++) {
+				if (y[k].wire == nullptr)
+					continue;
+				std::vector<CombNode> &from = mux_data[seq->net_of(y[k])];
+				if (a[k].wire != nullptr)
+					from.push_back(seq->net_of(a[k]));
+				for (int j = k; j < b.size(); j += y.size())
+					if (b[j].wire != nullptr)
+						from.push_back(seq->net_of(b[j]));
+			}
+		}
 	for (uint32_t r = 0; r < seq->regs().size(); r++) {
 		const ModuleSeq::Reg &reg = seq->regs()[r];
-		CombNode own = CombNode(seq->graph().net(reg.q)), cur = reg.d;
-		for (int steps = 0; steps < 64 && cur != CombNode(-1); steps++) {
+		// Every value the register can load is a Gray code: walk back through
+		// the copies (the multiplexers of an `if` or `case`, a reset value
+		// being a constant with no node), and stop at the register itself
+		// (it holds).  Anything computed otherwise disqualifies it.
+		CombNode own = CombNode(seq->graph().net(reg.q));
+		if (reg.d == CombNode(-1))
+			continue;
+		std::vector<CombNode> todo{reg.d};
+		std::set<CombNode> seen{reg.d};
+		bool ok = true, found = false;
+		while (ok && !todo.empty()) {
+			CombNode cur = todo.back();
+			todo.pop_back();
+			if (cur == own)
+				continue;
 			if (gray.count(cur)) {
-				result.push_back(r);
-				break;
+				found = true;
+				continue;
 			}
-			CombNode next = CombNode(-1);
 			int copies = 0;
 			for (auto &arc : cg.in(cur))
-				if (arc.copy && arc.to != own) {
-					next = arc.to;
+				if (arc.copy) {
 					copies++;
+					if (seen.insert(arc.to).second)
+						todo.push_back(arc.to);
 				}
-			cur = copies == 1 ? next : CombNode(-1);
+			// A multiplexer cell: its data inputs (a constant has no node).
+			auto mux = mux_data.find(cur);
+			if (copies == 0 && mux != mux_data.end()) {
+				copies = 1;
+				for (CombNode from : mux->second)
+					if (seen.insert(from).second)
+						todo.push_back(from);
+			}
+			if (copies == 0 || seen.size() > 4096)
+				ok = false;
 		}
+		if (ok && found)
+			result.push_back(r);
 	}
 	return result;
 }
@@ -262,7 +301,9 @@ void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced)
 		// The synchronized signals this register depends on, by source domain.
 		std::map<DomainId, std::vector<uint32_t>> by_source;
 		for (DomainId tag : e.sets[synced.set[reg.d]])
-			if (e.tags[tag].to == clock)
+			// A synchronized reset is not one of them: what it is combined
+			// with does not matter while it is active (rules rstsync, rdc).
+			if (e.tags[tag].to == clock && (!e.tags[tag].reset_flag || e.report_all))
 				by_source[e.tags[tag].from].push_back(tag);
 		for (auto &it : by_source) {
 			if (it.second.size() < 2)
@@ -295,11 +336,23 @@ void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced)
 					      {"bus " + *wires.begin(), "from " + from});
 				continue;
 			}
+			// The bits of one bus are one signal here; a Gray bus on its own
+			// is fine, so it is named as such.
+			names.clear();
+			shown = 0;
+			std::string all; // for the waivers: every one of them
+			for (auto &wire : wires) {
+				all += (all.empty() ? "" : ", ") + wire;
+				if (++shown <= 4)
+					names += (names.empty() ? "" : ", ") + wire;
+			}
+			if (int(wires.size()) > 4)
+				names += stringf(" and %d more", int(wires.size()) - 4);
 			e.add_finding("reconv", "reconvergence", ci, reg.q,
 				      stringf("register combines %d signals that were synchronized separately from %s into clock %s (%s): they can "
 					      "arrive in different cycles",
-					      int(it.second.size()), from, e.dc.domain_name(clock), names),
-				      {"from " + from, "signals " + names});
+					      int(wires.size()), from, e.dc.domain_name(clock), names),
+				      {"from " + from, "signals " + all});
 		}
 	}
 }
