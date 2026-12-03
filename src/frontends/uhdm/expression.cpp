@@ -26730,6 +26730,7 @@ bool UhdmImporter::calculate_struct_member_offset(const typespec* ts, const std:
                 }
             };
             const UHDM::any* cur = found_member_ts;
+            const UHDM::typespec* leaf_struct = nullptr;   // a struct/union element
             int hops = 0;
             while (cur && hops++ < 8) {
                 if (cur->UhdmType() == uhdmlogic_typespec) {
@@ -26780,6 +26781,9 @@ bool UhdmImporter::calculate_struct_member_offset(const typespec* ts, const std:
                     // Leaf (enum/struct): its width is the innermost stride.
                     int lw = get_width_from_typespec(cur, inst);
                     if (lw > 1) dims.push_back({lw, 0, false});
+                    if (cur->UhdmType() == uhdmstruct_typespec ||
+                        cur->UhdmType() == uhdmunion_typespec)
+                        leaf_struct = any_cast<const UHDM::typespec*>(cur);
                     break;
                 }
             }
@@ -26799,7 +26803,12 @@ bool UhdmImporter::calculate_struct_member_offset(const typespec* ts, const std:
             }
             bit_offset += within;
             member_width = leaf_w;
-            found_member_ts = nullptr; // sliced to a leaf — no further nesting
+            // Every array dimension selected and the element is a STRUCT
+            // (`configin[0].rdy.de`): the next path level descends into it.
+            // Anything else is sliced to a leaf -- no further nesting.  The
+            // loop-member bound of issue #1770 needs `arr[k].field`.
+            found_member_ts = (leaf_struct && sel_idxs.size() + 1 == dims.size())
+                              ? leaf_struct : nullptr;
         }
 
         // For the next iteration, use the member's typespec

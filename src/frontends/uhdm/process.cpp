@@ -4984,6 +4984,7 @@ void UhdmImporter::import_always_comb(const process_stmt* uhdm_process, RTLIL::P
         if (ats->UhdmType() != uhdmstruct_typespec && ats->UhdmType() != uhdmunion_typespec)
             return false;
         std::string mp;
+        size_t dyn_at = 0;   // path index of the first non-constant element select
         for (size_t k = 1; k < pe.size(); k++) {
             const any* el = pe[k];
             if (el->UhdmType() == uhdmref_obj) {
@@ -4996,10 +4997,48 @@ void UhdmImporter::import_always_comb(const process_stmt* uhdm_process, RTLIL::P
                     RTLIL::SigSpec c = import_constant(any_cast<const constant*>(ix));
                     if (c.is_fully_const()) { mp += "[" + std::to_string(c.as_int()) + "]"; continue; }
                 }
+                dyn_at = k;
                 break;   // loop-var / runtime element: bound to the whole member
             } else break;
         }
         if (mp.empty()) return false;
+        // `hw2reg.configin[i].rdy.de`: the element is a loop variable but the
+        // TAIL (`.rdy.de`) is constant -- the unrolled loop writes that field
+        // of EVERY element, not the whole element.  Two always_comb blocks
+        // writing `.rdy` and `.pend` of the same array (OpenTitan usbdev) each
+        // claimed all of `configin`: multi-driven bits and a latch per field
+        // (issue #1770).  Mark the tail field of each element instead.
+        if (dyn_at) {
+            std::string tail;
+            bool tail_const = dyn_at + 1 < pe.size();
+            for (size_t k = dyn_at + 1; k < pe.size() && tail_const; k++) {
+                const any* el = pe[k];
+                if (el->UhdmType() == uhdmref_obj) tail += "." + std::string(el->VpiName());
+                else tail_const = false;
+            }
+            if (tail_const) {
+                std::vector<std::pair<int,int>> spans;
+                for (int k = 0; k < 65536; k++) {
+                    int eo = 0, ew = 0;
+                    std::string ep = mp + "[" + std::to_string(k) + "]" + tail;
+                    if (!calculate_struct_member_offset(ats, ep,
+                            dynamic_cast<const UHDM::scope*>(current_instance), eo, ew) ||
+                        ew <= 0 || eo + ew > bw->width)
+                        break;
+                    spans.push_back({eo, ew});
+                }
+                if (!spans.empty()) {
+                    std::string wn = bw->name.str();
+                    if (!wn.empty() && wn[0] == '\\') wn = wn.substr(1);
+                    for (auto& [eo, ew] : spans)
+                        for (int b = 0; b < ew; b++) comb_written_bits[wn].insert(eo + b);
+                    if (mode_debug)
+                        uhdm_trace("    comb_written loop member: %s.%s[*]%s -> %d elements\n",
+                                   base.c_str(), mp.c_str(), tail.c_str(), (int)spans.size());
+                    return true;
+                }
+            }
+        }
         int off = 0, w = 0;
         if (!calculate_struct_member_offset(ats, mp, dynamic_cast<const UHDM::scope*>(current_instance),
                                             off, w) || w <= 0 || off + w > bw->width)

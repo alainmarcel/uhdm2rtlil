@@ -1,0 +1,9 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+# one driver per bit, no latch (a whole-array update from each process made
+# every bit doubly driven and held the other process's fields)
+select -assert-none t:$dlatch
+check -assert
+flatten
+sat -verify -prove hw2reg 8'b0110_0001 -set a 2'b10 -set b 2'b01 -set c 2'b10
