@@ -1579,6 +1579,56 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
             // returning is_part_select=false and lhs_expr=nullptr.  The caller will
             // create a full-width temp wire for the signal.
             const for_stmt* for_loop = any_cast<const for_stmt*>(stmt);
+            // This loop's own variables: a select whose index mentions none
+            // of them (only literals, parameters, genvars) writes the SAME
+            // bits in every iteration and keeps its LHS node.
+            std::set<std::string> own_lv;
+            if (for_loop->VpiForInitStmts())
+                for (auto s0 : *for_loop->VpiForInitStmts())
+                    if (s0->VpiType() == vpiAssignment)
+                        if (auto ia = any_cast<const assignment*>(s0); ia && ia->Lhs())
+                            own_lv.insert(std::string(ia->Lhs()->VpiName()));
+            std::function<bool(const UHDM::any*)> static_idx = [&](const UHDM::any* e) -> bool {
+                if (!e) return false;
+                if (e->VpiType() == vpiConstant) return true;
+                if (e->VpiType() == vpiOperation) {
+                    auto op = any_cast<const operation*>(e);
+                    if (!op->Operands()) return false;
+                    for (auto o : *op->Operands())
+                        if (!static_idx(o)) return false;
+                    return true;
+                }
+                if (auto r = dynamic_cast<const ref_obj*>(e)) {
+                    if (own_lv.count(std::string(r->VpiName())) ||
+                            scan_loop_vars_.count(std::string(r->VpiName())))
+                        return false;
+                    const UHDM::any* act = r->Actual_group();
+                    return act && (act->UhdmType() == uhdmparameter ||
+                                   act->UhdmType() == uhdmenum_const);
+                }
+                return false;
+            };
+            // `fault[c] = ...` with genvar `c` inside `for (int r ...)`
+            // (ibex_pmp's access_fault): widening it to the whole wire made
+            // every generated process copy and update ALL of `fault` -- one
+            // driver per process on every bit (issue #1746).
+            auto select_is_static = [&](const UHDM::any* l) -> bool {
+                if (!l) return false;
+                switch (l->VpiType()) {
+                    case vpiBitSelect:
+                        return static_idx(any_cast<const bit_select*>(l)->VpiIndex());
+                    case vpiPartSelect: {
+                        auto ps = any_cast<const part_select*>(l);
+                        return static_idx(ps->Left_range()) && static_idx(ps->Right_range());
+                    }
+                    case vpiIndexedPartSelect: {
+                        auto ip = any_cast<const indexed_part_select*>(l);
+                        return static_idx(ip->Base_expr()) && static_idx(ip->Width_expr());
+                    }
+                    default:
+                        return false;
+                }
+            };
             // Helper: dedup-add an AssignedSignal to `signals` (by name).
             auto dedup_add = [&](AssignedSignal sig) {
                 // ANY select shape inside the loop body may be indexed by the
@@ -1589,7 +1639,9 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                 // unrolling hasn't run), and the STa update shrank to [15:0] —
                 // the upper operand elements were computed into $0\ but never
                 // driven out, so every non-zero lane operand read 0.
-                if (sig.is_part_select ||
+                if (select_is_static(sig.lhs_expr)) {
+                    // same bits every iteration: keep the select
+                } else if (sig.is_part_select ||
                     (sig.lhs_expr &&
                      (sig.lhs_expr->VpiType() == vpiBitSelect ||
                       sig.lhs_expr->VpiType() == vpiVarSelect ||

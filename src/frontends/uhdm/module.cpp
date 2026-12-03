@@ -4684,7 +4684,20 @@ int UhdmImporter::get_width(const any* uhdm_obj, const UHDM::scope* inst) {
                     }
                 }
                 const any* elem0 = (*pav->Elements())[0];
-                int elem_width = get_width(elem0, inst);
+                // Measure the element by its OWN typespec first.  The element
+                // var carries the ARRAY's name (`synced.synced` for `synced`),
+                // so get_width's by-name lookups can land on the array's own
+                // packed_array_typespec and count the array as one element:
+                // `lc_tx_t [4:0] synced` over a typedef ALIAS of an enum
+                // measured 100 bits instead of 20 (OpenTitan otp_ctrl's
+                // lc_escalate_en, 576 for 48; issue #1745).
+                int elem_width = 0;
+                if (auto ev = dynamic_cast<const UHDM::expr*>(elem0))
+                    if (ev->Typespec())
+                        if (auto ets = ev->Typespec()->Actual_typespec())
+                            elem_width = get_width_from_typespec(ets, inst);
+                if (elem_width <= 0)
+                    elem_width = get_width(elem0, inst);
                 // Local-var case: `logic4 [1:0] x` keeps the outer
                 // range on pav->Ranges() and stores just the ELEMENT
                 // typespec (logic4) on pav->Typespec().  Elements()[0]

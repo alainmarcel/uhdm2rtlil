@@ -1,0 +1,3 @@
+logger -expect-no-warnings
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut

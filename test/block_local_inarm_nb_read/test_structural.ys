@@ -1,0 +1,6 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+# both q and handle are registers
+select -assert-count 1 w:handle %ci1 t:$dff %i
+select -assert-count 1 w:q %ci1 t:$dff %i

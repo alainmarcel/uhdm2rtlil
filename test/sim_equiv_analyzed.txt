@@ -1285,3 +1285,10 @@ Test: priority_if
     there, and the netlist's X reads as 0 -- the `y: rtl=0x1 nl=0x0`
     cycles are exactly the inputs where no condition is true.  Every input
     where a condition holds matches.
+
+Test: plusargs_initial_init
+    The test is about `$value$plusargs` in an initial block (synthesis
+    gives no plusargs: the call is 0 and the else arm sets `enable`'s init
+    value).  Verilator's generated model aborts on that call without a C++
+    testbench calling Verilated::commandArgs, so the co-sim cannot run; the
+    netlist is gated by test_structural.ys (init value, no latch).

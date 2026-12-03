@@ -1,0 +1,5 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+select -assert-none t:$dlatch
+select -assert-count 1 w:enable a:init %i

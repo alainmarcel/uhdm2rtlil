@@ -136,10 +136,10 @@ Violations: 103
         u_ibex_top.u_ibex_core.if_stage_i.instr_rdata_alu_id_o [0]; 3 more outputs of this instance
         end a path from the same start: data_be_o (42), data_wdata_o (42), data_addr_o (41)
 
-  latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. ibex_tracer#(ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,BUS_W=2,+259 more).trace_log_enable  [inferred]  ibex_tracer.sv:101.9-101.25
-        latch inferred (1 bit): process $proc$ibex_tracer.sv:102$N does not assign it on every
-        path
+  initonly: a signal that is read and has an initial value, but no driver
+    1. ibex_tracer#(ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,BUS_W=2,+259 more).trace_log_enable  [initonly]  ibex_tracer.sv:101.9-101.25
+        wire has an initial value but no driver (1 bit); used by: port B[0] of cell
+        $logic_and$ibex_tracer.sv:864$N ($logic_and)
 
   stuck: a register that only ever gets one constant, or its own value
     1. ibex_core#(PMPEnable=0,PMPGranularity=0,PMPNumRegions=4,PMPRstCfg=96'b0000000000000000...,+89 more).rvfi_ext_stage_mhpmcounters [319:0]  [constant]  ibex_core.sv:1320.20-1320.47
@@ -385,12 +385,12 @@ Summary
   rule           violations   waived
   combloop                1        0
   depth                  22        0
-  latch                   1        0
+  initonly                1        0
   stuck                   5        0
   undriven                1        0
   unused                 53        0
   xsource                20        0
   total                 103        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, fsm, initonly, looppath,
-  multidriven, portwidth, power, rdc, reconv, rstsync, tristate
+  no violation of: cdc, cdcbus, clkdata, clkgate, connspec, dead, fsm, latch, looppath, multidriven,
+  portwidth, power, rdc, reconv, rstsync, tristate
 ==== end of checkrtl report ====

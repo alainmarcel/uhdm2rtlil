@@ -4945,9 +4945,14 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                 // ourselves and slice the base wire — Surelog flattens
                 // these into a single var_select with two `Index` entries
                 // rather than a nested ref_obj+bit_select chain.
+                // A trailing `[lo +: w]` is a slice of the element, not a
+                // second index: importing it as one evaluated it against the
+                // WHOLE array and warned "Indexed part-select ... is outside
+                // unpacked array" for every `a[k][lo+:w]` (issue #1748).
                 if (exprs->size() == 2 &&
                     (*exprs)[0]->VpiType() != vpiPartSelect &&
                     (*exprs)[1]->VpiType() != vpiPartSelect &&
+                    (*exprs)[1]->VpiType() != vpiIndexedPartSelect &&
                     (*exprs)[1]->VpiType() != vpiBitSelect) {
                     RTLIL::SigSpec i0 = import_expression((*exprs)[0], input_mapping);
                     RTLIL::SigSpec i1 = import_expression((*exprs)[1], input_mapping);
@@ -7412,6 +7417,12 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                     }
                     return res;
                 } else {
+                    // `$test$plusargs` / `$value$plusargs`: synthesis gives no
+                    // plusargs, so the call returns 0 and leaves its output
+                    // argument alone (issue #1744; ibex_tracer).  The fallback
+                    // below returned the FORMAT STRING as the condition.
+                    if (func_name == "$test$plusargs" || func_name == "$value$plusargs")
+                        return RTLIL::SigSpec(RTLIL::Const(0, 32));
                     // A constant real-valued call (`$sqrt(9)`, `$atan2(2.1, 3.7)`)
                     // with no enclosing operation folds here; see try_eval_real.
                     {

@@ -5338,6 +5338,14 @@ static bool expr_is_compile_time(const any* e) {
     }
 }
 
+// `$test$plusargs(...)` / `$value$plusargs(...)` as a whole condition: no
+// plusargs at synthesis, so it is constant false (see import_expression).
+static bool is_plusargs_call(const any* e) {
+    if (!e || e->UhdmType() != uhdmsys_func_call) return false;
+    std::string n(any_cast<const sys_func_call*>(e)->VpiName());
+    return n == "$test$plusargs" || n == "$value$plusargs";
+}
+
 static bool initial_is_compile_time(const any* stmt) {
     if (!stmt) return false;
     switch (stmt->VpiType()) {
@@ -5357,11 +5365,16 @@ static bool initial_is_compile_time(const any* stmt) {
         }
         case vpiIf: {
             auto s = any_cast<const if_stmt*>(stmt);
+            if (is_plusargs_call(s->VpiCondition())) return true;   // body is dead
             return expr_is_compile_time(s->VpiCondition()) &&
                    initial_is_compile_time(s->VpiStmt());
         }
         case vpiIfElse: {
             auto s = any_cast<const if_else*>(stmt);
+            // Only the else arm runs (ibex_tracer's `if ($value$plusargs(...))
+            // ... else enable = 1'b1;`): the then arm may read anything.
+            if (is_plusargs_call(s->VpiCondition()))
+                return initial_is_compile_time(s->VpiElseStmt());
             return expr_is_compile_time(s->VpiCondition()) &&
                    initial_is_compile_time(s->VpiStmt()) &&
                    initial_is_compile_time(s->VpiElseStmt());
@@ -21607,7 +21620,15 @@ void UhdmImporter::thread_comb_if(RTLIL::SigSpec cond,
     std::set<std::string> names;
     for (auto& kv : then_vals) names.insert(kv.first);
     for (auto& kv : else_vals) names.insert(kv.first);
+    // A bare alias whose scoped name is merged too gets the merged value from
+    // that name's merge below; merging it on its own would mux it twice.
+    std::set<std::string> alias_of_merged;
+    for (const auto& nm : names)
+        if (auto ai = comb_value_aliases.find(nm); ai != comb_value_aliases.end() &&
+                ai->second != nm)
+            alias_of_merged.insert(ai->second);
     for (const auto& nm : names) {
+        if (alias_of_merged.count(nm)) continue;
         // A block-local temp is written under its PRIVATE scoped name
         // (`$unnamed_block$N.en`, what comb_blocking_base returns) but READ under
         // its bare name (`en`).  Thread the merged value under the bare alias too,
@@ -23604,6 +23625,24 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* 
                                 // The VALUE (merged per arm by thread_comb_if /
                                 // thread_comb_case), a part-select spliced in.
                                 record_ff_blocking_write(lhs_sig, rhs_sig);
+                                // ... under the bare name too: a block-local is
+                                // WRITTEN as `$unnamed_block$N.fh` and READ as
+                                // `fh`, so without this a later read in the same
+                                // arm saw the value from before the arm --
+                                // `fh = d; handle <= fh;` registered the old
+                                // `fh`, which looked like a hold and dropped
+                                // handle's update entirely (issue #1741, the
+                                // unconditional path already does this).
+                                for (const auto& ch : lhs_sig.chunks()) {
+                                    if (!ch.wire) continue;
+                                    std::string bn = ch.wire->name.str();
+                                    if (!bn.empty() && bn[0] == '\\') bn = bn.substr(1);
+                                    auto ai = comb_value_aliases.find(bn);
+                                    auto vi = ff_blocking_temps.find(bn);
+                                    if (ai != comb_value_aliases.end() &&
+                                            vi != ff_blocking_temps.end())
+                                        ff_blocking_temps[ai->second] = vi->second;
+                                }
                             }
                             // In always_comb, track the in-flight blocking value
                             // for a full single-wire write so a later read in the
