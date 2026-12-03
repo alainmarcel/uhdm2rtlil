@@ -24,3 +24,9 @@ combloop  func_local_read_before_write_loop   checkrtl-only
 # that as "drivers conflicting with a constant".  checkrtl has no rule for an
 # assignment to a constant.
 multidriven  cs_registers                     yosys-only
+
+# A write through a constant index outside an inner packed dimension does
+# nothing (LRM 7.4.5): read_uhdm keeps it as an assignment to a constant
+# `1'x` target, which yosys counts as drivers in conflict with a constant.
+# No signal has two drivers, and `proc` drops the assignments.
+multidriven  packed_inner_index_oor    yosys-only
