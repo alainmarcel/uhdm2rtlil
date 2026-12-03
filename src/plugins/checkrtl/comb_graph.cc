@@ -102,6 +102,7 @@ struct CombGraph::Builder {
 		CombNode from, to;
 		bool copy;
 		bool latched = false;
+		bool async = false;
 	};
 	std::vector<Edge> edges;
 	// Latch bits found while walking the processes, and the plain updates
@@ -124,13 +125,13 @@ struct CombGraph::Builder {
 	const std::vector<uint8_t> *kconst = nullptr;
 	bool is_kconst(CombNode node) const { return kconst != nullptr && node < kconst->size() && (*kconst)[node] != DesignConstants::kUnknown; }
 
-	void edge(CombNode from, CombNode to, bool copy = false, bool latched = false)
+	void edge(CombNode from, CombNode to, bool copy = false, bool latched = false, bool async = false)
 	{
 		// A constant depends on nothing, and nothing depends on it.
 		if (kconst != nullptr && (is_kconst(from) || is_kconst(to)))
 			return;
 		if (from != none && to != none)
-			edges.push_back({from, to, copy, latched});
+			edges.push_back({from, to, copy, latched, async});
 	}
 
 	CombNode helper(RTLIL::Cell *cell, RTLIL::Process *process)
@@ -146,8 +147,12 @@ struct CombGraph::Builder {
 		void add_edge(RTLIL::Cell *cell, RTLIL::IdString from_port, int from_bit, RTLIL::IdString to_port, int to_bit, int) override
 		{
 			const RTLIL::SigSpec &from = cell->getPort(from_port), &to = cell->getPort(to_port);
+			// Into the output of a flip-flop cell: an asynchronous control.
+			// (A latch cell is transparent: its data does get through.)
+			bool async = cell->is_builtin_ff() && !cell->type.in(ID($dlatch), ID($adlatch), ID($dlatchsr)) &&
+				     !cell->type.begins_with("$_DLATCH");
 			if (from_bit < from.size() && to_bit < to.size())
-				b.edge(b.net_of(from[from_bit]), b.net_of(to[to_bit]));
+				b.edge(b.net_of(from[from_bit]), b.net_of(to[to_bit]), false, false, async);
 		}
 	};
 
@@ -279,7 +284,8 @@ struct CombGraph::Builder {
 						continue;
 					const RTLIL::SigSpec &actual = cell->getPort(child_in.wire->name);
 					if (child_in.offset < actual.size())
-						edge(net_of(actual[child_in.offset]), to, in == copy_of, child.output_dep_is_latched(base + i, in));
+						edge(net_of(actual[child_in.offset]), to, in == copy_of, child.output_dep_is_latched(base + i, in),
+						     child.output_dep_is_async(base + i, in));
 				}
 			}
 		}
@@ -462,7 +468,7 @@ struct CombGraph::Builder {
 			for (auto &action : sync->actions)
 				for (auto bit : action.first)
 					for (auto &control : timing.async_controls)
-						edge(net_of(control), net_of(bit));
+						edge(net_of(control), net_of(bit), false, false, true);
 		}
 	}
 
@@ -611,7 +617,7 @@ struct CombGraph::Builder {
 		cg.arcs_.resize(edges.size());
 		std::vector<uint32_t> next(cg.out_start_.begin(), cg.out_start_.end() - 1);
 		for (auto &e : edges)
-			cg.arcs_[next[e.from]++] = Arc{e.to, e.copy, e.latched};
+			cg.arcs_[next[e.from]++] = Arc{e.to, e.copy, e.latched, e.async};
 		// The same arcs, by destination.
 		cg.in_start_.assign(nodes + 1, 0);
 		for (auto &e : edges)
@@ -621,7 +627,7 @@ struct CombGraph::Builder {
 		cg.in_arcs_.resize(edges.size());
 		next.assign(cg.in_start_.begin(), cg.in_start_.end() - 1);
 		for (auto &e : edges)
-			cg.in_arcs_[next[e.to]++] = Arc{e.from, e.copy, e.latched};
+			cg.in_arcs_[next[e.to]++] = Arc{e.from, e.copy, e.latched, e.async};
 		edges.clear();
 		edges.shrink_to_fit();
 	}
@@ -670,6 +676,32 @@ struct CombGraph::Builder {
 								cg.unlatched_deps_[out].push_back(in);
 				for (auto &arc : cg.out(n))
 					if (seen[arc.to] != stamp && !arc.latched && !cg.is_latch(arc.to)) {
+						seen[arc.to] = stamp;
+						stack.push_back(arc.to);
+					}
+			}
+		};
+		// And without any asynchronous control of a register on the way.
+		auto search_data = [&](const std::vector<BitId> &from) {
+			stamp++;
+			stack.clear();
+			for (BitId bit : from) {
+				CombNode n = CombNode(g.net(bit));
+				if (seen[n] != stamp) {
+					seen[n] = stamp;
+					stack.push_back(n);
+				}
+			}
+			while (!stack.empty()) {
+				CombNode n = stack.back();
+				stack.pop_back();
+				if (cg.is_net(n))
+					for (BitId out : outputs_of_net[n])
+						for (BitId in : from)
+							if (in != out)
+								cg.data_deps_[out].push_back(in);
+				for (auto &arc : cg.out(n))
+					if (seen[arc.to] != stamp && !arc.async) {
 						seen[arc.to] = stamp;
 						stack.push_back(arc.to);
 					}
@@ -731,17 +763,20 @@ struct CombGraph::Builder {
 					all.push_back(base + i);
 				search(all);
 				search_unlatched(all);
+				search_data(all);
 			} else {
 				for (int i = 0; i < wire->width; i++) {
 					search({base + i});
 					search_unlatched({base + i});
+					search_data({base + i});
 				}
 			}
 		}
-		for (auto &it : cg.unlatched_deps_) {
-			std::sort(it.second.begin(), it.second.end());
-			it.second.erase(std::unique(it.second.begin(), it.second.end()), it.second.end());
-		}
+		for (auto deps : {&cg.unlatched_deps_, &cg.data_deps_})
+			for (auto &it : *deps) {
+				std::sort(it.second.begin(), it.second.end());
+				it.second.erase(std::unique(it.second.begin(), it.second.end()), it.second.end());
+			}
 	}
 };
 

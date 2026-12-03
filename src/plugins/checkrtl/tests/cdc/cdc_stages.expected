@@ -1,0 +1,52 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 13 flip-flop bits
+  clk_a                        6 flip-flop bits (5 on the clock itself, 1 on a gated clock)
+      clock gate enable computed from register b_en
+  clk_b                        7 flip-flop bits (7 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_b                        1 flip-flop bit (asynchronous, active high)
+  (no reset)                   12 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. capture.q  [logic]  cdc_stages.sv:29.62-29.63
+        register in clock clk_a captures b_q, from clock clk_b, with no synchronizer: it goes
+        through combinational logic first (in instance u_cap)
+    2. flop_stage.q  [single_flop]  cdc_stages.sv:5.65-5.66
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_used.u_s1)
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 13 flip-flop bits
+  clk_a                        6 flip-flop bits (5 on the clock itself, 1 on a gated clock)
+      clock gate enable computed from register b_en
+  clk_b                        7 flip-flop bits (7 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_b                        1 flip-flop bit (asynchronous, active high)
+  (no reset)                   12 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. capture.q  [logic]  cdc_stages.sv:29.62-29.63
+        register in clock clk_a captures b_q, from clock clk_b, with no synchronizer: it goes
+        through combinational logic first (in instance u_cap)
+    2. flop_stage.q  [single_flop]  cdc_stages.sv:5.65-5.66
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_used.u_s1)
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====

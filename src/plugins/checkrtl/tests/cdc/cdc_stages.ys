@@ -1,0 +1,15 @@
+# Cases found on OpenTitan Earlgrey: 2 findings.
+#   flop_stage.q  in u_used.u_s1: its output also goes to logic
+#   capture.q     captures b_q (not a_q2, which is in its own clock)
+# Legal: a synchronizer made of two instances of a flop module; a clock gated
+# by an enable from another clock keeps its domain; a flop whose asynchronous
+# reset comes from another clock.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc_stages
+checkrtl -rule cdc -expect cdc 2
+design -reset
+# and through read_verilog
+read_verilog -sv cdc_stages.sv
+hierarchy -check -top cdc_stages
+checkrtl -rule cdc -expect cdc 2

@@ -71,6 +71,11 @@ public:
 		// The dependency goes through a latch inside a child instance (the
 		// enable of a clock-gating cell, for example).
 		bool latched = false;
+		// The dependency is the asynchronous control of a register (its
+		// reset or set, to its output), here or inside a child instance.
+		// Real for a loop, a reset or a glitch; not a path the DATA of
+		// one clock takes to a register of another.
+		bool async = false;
 	};
 
 	CombGraph(const ModuleGraph &graph, const DesignGraph &design, const DesignCombGraph &children);
@@ -122,6 +127,13 @@ public:
 	const std::vector<BitId> &output_deps(BitId output_bit) const;
 	// Whether every path from input bit `in` to output bit `out` goes through
 	// a latch of this module.
+	// The output only depends on the input through the asynchronous
+	// control of a register of this module.
+	bool output_dep_is_async(BitId output_bit, BitId input_bit) const
+	{
+		auto it = data_deps_.find(output_bit);
+		return it == data_deps_.end() || !std::binary_search(it->second.begin(), it->second.end(), input_bit);
+	}
 	bool output_dep_is_latched(BitId output_bit, BitId input_bit) const
 	{
 		auto it = unlatched_deps_.find(output_bit);
@@ -152,6 +164,7 @@ private:
 	std::unordered_map<BitId, std::vector<BitId>> output_deps_;
 	std::unordered_map<BitId, BitId> output_copy_of_;
 	std::unordered_map<BitId, std::vector<BitId>> unlatched_deps_; // sorted input bits
+	std::unordered_map<BitId, std::vector<BitId>> data_deps_;      // sorted input bits: no asynchronous control on the way
 	std::vector<BitId> no_deps_;
 };
 

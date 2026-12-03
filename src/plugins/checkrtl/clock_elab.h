@@ -25,12 +25,18 @@ inline void add_all(std::vector<uint32_t> &into, const std::vector<uint32_t> &fr
 }
 
 // The launch domains of every node of one instance.
+// The launching register or memory behind a net that another instance drives,
+// one per domain the net carries.  A bus of
+// one instance collects registers of several clocks; a finding about one of
+// them must not name a register of another.
+using LaunchLabels = std::vector<std::pair<DomainId, std::string>>;
+
 struct ElabLaunch {
 	std::vector<uint32_t> set; // per node: index into sets
 	std::vector<bool> point;   // the node is the untouched output of a launching register
 	// A name to report instead of the node's own: "memory mem" for read
 	// data, the design-level name of a register in another instance.
-	std::unordered_map<CombNode, std::string> label;
+	std::unordered_map<CombNode, LaunchLabels> label;
 };
 
 // --- rules implemented in their own file -----------------------------------
@@ -83,6 +89,7 @@ struct DesignCdc::Elab {
 	struct GTrace {
 		std::vector<uint32_t> roots;    // global root ids
 		std::vector<uint32_t> dividers; // global ids of the dividing registers
+		std::vector<uint32_t> direct;   // the roots reached without going through a register
 		bool through_logic = false;
 		bool through_loop = false;
 		bool logic_then_register = false; // computed from register outputs
@@ -102,7 +109,7 @@ struct DesignCdc::Elab {
 		std::unordered_map<BitId, std::pair<uint32_t, bool>> in_seed[3], out_seed[3];
 		// The name, in the design, of a launching register behind each of
 		// those port bits: a report inside this instance can then name it.
-		std::unordered_map<BitId, std::string> in_label[3], out_label[3];
+		std::unordered_map<BitId, LaunchLabels> in_label[3], out_label[3];
 		// Where synchronized signals start in this instance: (net, tag).
 		std::vector<std::pair<CombNode, uint32_t>> tag_seeds;
 	};
@@ -211,7 +218,7 @@ struct DesignCdc::Elab {
 		const ModuleSeq::LocalRoot r = inst.seq->root(local);
 		GTrace result;
 		if (r.kind == ModuleSeq::LocalRoot::Internal) {
-			result.roots = {named_root(ci, r.bit)};
+			result.roots = result.direct = {named_root(ci, r.bit)};
 			result.has_direct_root = result.all_direct = true;
 		} else if (r.kind == ModuleSeq::LocalRoot::Register) {
 			result.dividers = {named_root(ci, r.bit)};
@@ -220,7 +227,7 @@ struct DesignCdc::Elab {
 			if (child >= 0)
 				result = groot(uint32_t(child), r.child_root, mode);
 		} else if (inst.parent < 0) {
-			result.roots = {global_root(qualified(ci, bit_name(inst.seq->graph().sigbit(r.bit))), ci, r.bit)};
+			result.roots = result.direct = {global_root(qualified(ci, bit_name(inst.seq->graph().sigbit(r.bit))), ci, r.bit)};
 			result.has_direct_root = result.all_direct = true;
 		} else {
 			// A pin of this instance: it is whatever the instance above
@@ -237,7 +244,7 @@ struct DesignCdc::Elab {
 				}
 			}
 			if (!connected) { // a pin left open
-				result.roots = {global_root(qualified(ci, bit_name(port_bit)), ci, r.bit)};
+				result.roots = result.direct = {global_root(qualified(ci, bit_name(port_bit)), ci, r.bit)};
 				result.has_direct_root = result.all_direct = true;
 			}
 		}
@@ -268,13 +275,25 @@ struct DesignCdc::Elab {
 			merge(result, up);
 			if (!up.all_direct || std::find(local.direct_roots.begin(), local.direct_roots.end(), root) == local.direct_roots.end())
 				result.all_direct = false;
-			if (up.has_direct_root && std::find(local.direct_roots.begin(), local.direct_roots.end(), root) != local.direct_roots.end())
-				result.has_direct_root = true;
+			if (std::find(local.direct_roots.begin(), local.direct_roots.end(), root) != local.direct_roots.end()) {
+				result.has_direct_root = result.has_direct_root || up.has_direct_root;
+				add_all(result.direct, up.direct);
+			}
 		}
 		for (uint32_t divider : local.dividers)
 			merge(result, groot(ci, divider, mode));
 		return ctx[ci].gtraces[key] = std::move(result);
 	}
+
+	// The roots that make the domain of a clock.  A root reached through a
+	// register next to one reached without is not the clock: the register
+	// computes an enable or a select of the clock (`clk & en_q`), and the
+	// clock of that register is where the enable comes from, not what
+	// clocks the flops (OpenTitan Earlgrey: the core clock, gated by an
+	// enable that a timer in another clock contributes to, was a domain of
+	// two clocks).  Only a clock with no such root is a register output, a
+	// divided clock, and belongs to the clock that divides it.
+	static const std::vector<uint32_t> &clock_roots(const GTrace &clock) { return clock.direct.empty() ? clock.roots : clock.direct; }
 
 	// A clock with several roots is usually one clock and its enables
 	// (`clk & en`).  If exactly one of its roots clocks something on its own,
@@ -299,7 +318,7 @@ struct DesignCdc::Elab {
 		return domain_ids[which][roots] = DomainId(dc.domains_[which].size() - 1);
 	}
 
-	DomainId clock_domain(uint32_t ci, CombNode clock) { return domain_of(CLOCK, gtrace(ci, clock, Trace::Clock).roots); }
+	DomainId clock_domain(uint32_t ci, CombNode clock) { return domain_of(CLOCK, clock_roots(gtrace(ci, clock, Trace::Clock))); }
 
 	// The reset domain of a register: the roots of all its asynchronous
 	// controls together.
@@ -318,7 +337,7 @@ struct DesignCdc::Elab {
 		for (uint32_t ci = 0; ci < ctx.size(); ci++) {
 			const ModuleSeq *seq = dc.instances_[ci].seq;
 			auto note = [&](CombNode clock) {
-				const std::vector<uint32_t> &roots = gtrace(ci, clock, Trace::Clock).roots;
+				const std::vector<uint32_t> &roots = clock_roots(gtrace(ci, clock, Trace::Clock));
 				if (roots.size() == 1)
 					clock_candidates.insert(roots[0]);
 			};
@@ -338,7 +357,7 @@ struct DesignCdc::Elab {
 				const ModuleSeq::Reg &reg = seq->regs()[r];
 				dc.register_bits_++;
 				const GTrace &clock = gtrace(ci, reg.clock, Trace::Clock);
-				DomainId domain = domain_of(CLOCK, clock.roots);
+				DomainId domain = domain_of(CLOCK, clock_roots(clock));
 				ctx[ci].reg_domain[CLOCK][r] = domain;
 				if (domain == kNoDomain) {
 					dc.unknown_clock_bits_++;
@@ -512,15 +531,23 @@ struct DesignCdc::Elab {
 					CombNode net = seq->net_of(bit);
 					if (net == none)
 						continue;
-					l.label[net] = label;
+					// The memory is the source of what its write clocks
+					// launch, not of what the address brings along.
+					auto from = [&](CombNode clock) {
+						DomainId domain = clock_domain(ci, clock);
+						if (domain == kNoDomain)
+							return;
+						l.label[net].push_back({domain, label});
+						seed_domain(net, domain);
+					};
 					if (read.clock != none) {
-						seed_domain(net, clock_domain(ci, read.clock));
+						from(read.clock);
 						continue;
 					}
 					auto writers = seq->mem_write_clocks().find(read.memid);
 					if (writers != seq->mem_write_clocks().end())
 						for (CombNode clock : writers->second)
-							seed_domain(net, clock_domain(ci, clock));
+							from(clock);
 				}
 			}
 
@@ -560,6 +587,11 @@ struct DesignCdc::Elab {
 			CombNode n = work.back();
 			work.pop_back();
 			for (auto &arc : cg.out(n)) {
+				// The asynchronous reset of a register is not data it
+				// captures: what clocks the reset does not come out of the
+				// register with its value.  (`rstsync` checks resets.)
+				if (arc.async)
+					continue;
 				uint32_t merged = set_union(l.set[arc.to], l.set[n]);
 				if (merged != l.set[arc.to]) {
 					l.set[arc.to] = merged;
@@ -610,7 +642,7 @@ struct DesignCdc::Elab {
 					continue;
 				ctx[ci].out_seed[which][bit] = {l.set[net], is_pure(seq, l, net)};
 				if (which != TAG)
-					ctx[ci].out_label[which][bit] = design_name(ci, find_source(seq, l, which, net, kNoDomain));
+					ctx[ci].out_label[which][bit] = labels_of(ci, l, net);
 			}
 		}
 	}
@@ -649,7 +681,7 @@ struct DesignCdc::Elab {
 	// unchanged from exactly one place.  True when the walk ends on a
 	// launching register's output with nothing but wires in between.
 	bool direct_source(const ModuleSeq *seq, const Launch &l, int which, CombNode start, CombNode own_q, DomainId to, CombNode &source,
-			   std::string &why) const
+			   std::string &why, const std::vector<CombNode> &skip = {}) const
 	{
 		const CombGraph &cg = seq->comb();
 		CombNode cur = start;
@@ -663,6 +695,8 @@ struct DesignCdc::Elab {
 			for (auto &arc : cg.in(cur)) {
 				if (arc.to == own_q && arc.copy)
 					continue; // the register keeping its own value
+				if (std::find(skip.begin(), skip.end(), arc.to) != skip.end())
+					continue; // the test of its asynchronous reset
 				if (!arc.copy) {
 					if (cg.is_net(arc.to) || carries_foreign(l, which, arc.to, to)) {
 						why = cg.is_net(arc.to) ? "it goes through combinational logic first" : "it is used as a condition";
@@ -683,32 +717,60 @@ struct DesignCdc::Elab {
 		return false;
 	}
 
-	// The output of a first synchronizer stage must feed a second flop of the
-	// same domain and nothing else.
-	bool has_second_stage(uint32_t ci, int which, uint32_t reg_index, std::string &why) const
+	// Which of a module's instances a cell is (the index `children` uses).
+	mutable std::unordered_map<const ModuleSeq *, std::unordered_map<const RTLIL::Cell *, uint32_t>> inst_index_;
+	int child_of(uint32_t ci, const RTLIL::Cell *cell) const
 	{
 		const ModuleSeq *seq = dc.instances_[ci].seq;
-		const ModuleGraph &g = seq->graph();
-		const CombGraph &cg = seq->comb();
-		const ModuleSeq::Reg &reg = seq->regs()[reg_index];
-		CombNode q = CombNode(g.net(reg.q));
-		std::set<CombNode> seen = {q};
-		std::vector<CombNode> stack = {q};
+		auto found = inst_index_.find(seq);
+		if (found == inst_index_.end()) {
+			found = inst_index_.emplace(seq, std::unordered_map<const RTLIL::Cell *, uint32_t>()).first;
+			for (uint32_t i = 0; i < seq->insts().size(); i++)
+				found->second[seq->insts()[i].cell] = i;
+		}
+		auto it = found->second.find(cell);
+		return it == found->second.end() ? -1 : ctx[ci].children[it->second];
+	}
+
+	// A register of the design: the instance, and its index there.
+	using RegRef = std::pair<uint32_t, uint32_t>;
+
+	// The output of a first synchronizer stage must feed a second flop of the
+	// same domain and nothing else.  The second flop may be anywhere the
+	// wire goes: up through an output port, down into an instance (a
+	// synchronizer made of two instances of a flop module, one per stage).
+	// `stages`, when given, receives the flops found.
+	bool has_second_stage(uint32_t ci, int which, uint32_t reg_index, std::string &why, std::vector<RegRef> *stages = nullptr) const
+	{
+		const DomainId clock = ctx[ci].reg_domain[CLOCK][reg_index], reset = ctx[ci].reg_domain[RESET][reg_index];
+		const ModuleSeq *first = dc.instances_[ci].seq;
+		std::set<std::pair<uint32_t, CombNode>> seen;
+		std::vector<std::pair<uint32_t, CombNode>> stack;
+		auto visit = [&](uint32_t where, CombNode node) {
+			if (node != none && seen.insert({where, node}).second)
+				stack.push_back({where, node});
+		};
+		visit(ci, CombNode(first->graph().net(first->regs()[reg_index].q)));
 		bool found = false;
 		while (!stack.empty()) {
-			CombNode n = stack.back();
+			uint32_t at = stack.back().first;
+			CombNode n = stack.back().second;
 			stack.pop_back();
+			const Instance &inst = dc.instances_[at];
+			const ModuleSeq *seq = inst.seq;
+			const ModuleGraph &g = seq->graph();
+			const CombGraph &cg = seq->comb();
 			if (const std::vector<uint32_t> *captures = seq->regs_capturing(n))
 				for (uint32_t other : *captures) {
-					if (other == reg_index)
+					if (at == ci && other == reg_index)
 						continue;
 					// The next stage must be in the same clock AND the same
 					// reset domain as this one.
-					if (ctx[ci].reg_domain[CLOCK][other] != ctx[ci].reg_domain[CLOCK][reg_index]) {
+					if (ctx[at].reg_domain[CLOCK][other] != clock) {
 						why = "its output is captured in another clock domain";
 						return false;
 					}
-					if (which == RESET && ctx[ci].reg_domain[RESET][other] != ctx[ci].reg_domain[RESET][reg_index]) {
+					if (which == RESET && ctx[at].reg_domain[RESET][other] != reset) {
 						why = "its output is captured in another reset domain";
 						return false;
 					}
@@ -717,17 +779,49 @@ struct DesignCdc::Elab {
 						return false;
 					}
 					found = true;
+					if (stages != nullptr)
+						stages->push_back({at, other});
 				}
 			for (BitId bit : g.net_bits(NetId(n)))
 				for (auto &pin : g.readers(bit)) {
 					const Node &node = g.node(pin.node);
 					if (node.kind == NodeKind::ModulePort) {
-						why = "its output leaves the module";
-						return false;
+						// Out of the instance: on with whatever the
+						// instance above connects to the port.
+						RTLIL::SigBit port_bit = g.sigbit(bit);
+						RTLIL::Cell *cell = inst.parent < 0 ? nullptr : dc.instances_[inst.parent].seq->insts()[inst.inst].cell;
+						if (cell == nullptr) {
+							why = "its output leaves the module";
+							return false;
+						}
+						if (!cell->hasPort(port_bit.wire->name) || port_bit.offset >= cell->getPort(port_bit.wire->name).size())
+							continue; // a pin left open
+						visit(uint32_t(inst.parent),
+						      dc.instances_[inst.parent].seq->net_of(cell->getPort(port_bit.wire->name)[port_bit.offset]));
+						continue;
 					}
 					if (node.kind == NodeKind::Cell && !node.cell->is_builtin_ff()) {
-						why = g.module()->design->module(node.cell->type) ? "its output enters an instance" : "its output is used by logic";
-						return false;
+						if (g.module()->design->module(node.cell->type) == nullptr) {
+							why = "its output is used by logic";
+							return false;
+						}
+						// Into an instance: on with the port inside it.  A
+						// synchronizer module is a second stage by itself.
+						int child = child_of(at, node.cell);
+						if (child < 0) {
+							why = "its output enters an instance";
+							return false;
+						}
+						if (dc.instances_[child].trusted) {
+							found = true;
+							continue;
+						}
+						const ModuleGraph &cgraph = dc.instances_[child].seq->graph();
+						RTLIL::Wire *port = cgraph.module()->wire(pin.port);
+						if (port == nullptr || pin.offset >= port->width)
+							continue;
+						visit(uint32_t(child), CombNode(cgraph.net(cgraph.wire_base(port) + pin.offset)));
+						continue;
 					}
 					if (pin.role == PinRole::ProcSync || pin.role == PinRole::ProcMemWrite) {
 						why = "its output is used as a clock or by a memory write";
@@ -735,12 +829,15 @@ struct DesignCdc::Elab {
 					}
 				}
 			for (auto &arc : cg.out(n)) {
+				// What an instance does with the wire was looked at inside
+				// it; the reset of a flop is not a use of its data.
+				if (arc.async)
+					continue;
 				if (!arc.copy) {
 					why = "its output is used by logic";
 					return false;
 				}
-				if (seen.insert(arc.to).second)
-					stack.push_back(arc.to);
+				visit(at, arc.to);
 			}
 		}
 		if (!found)
@@ -748,73 +845,140 @@ struct DesignCdc::Elab {
 		return found;
 	}
 
-	// The output of the last flop of the synchronizer that starts at register
-	// `first`: follow the flops that capture one another directly.
-	CombNode sync_chain_end(uint32_t ci, uint32_t first) const
+	// The last flop of the synchronizer that starts at register `first` of
+	// instance `ci`: follow the flops that capture one another directly.
+	RegRef sync_chain_end(uint32_t ci, uint32_t first) const
 	{
-		const ModuleSeq *seq = dc.instances_[ci].seq;
-		const ModuleGraph &g = seq->graph();
-		const CombGraph &cg = seq->comb();
-		uint32_t cur = first;
+		RegRef cur = {ci, first};
 		for (int stage = 0; stage < 8; stage++) {
 			std::string why;
-			if (!has_second_stage(ci, CLOCK, cur, why))
+			std::vector<RegRef> next;
+			if (!has_second_stage(cur.first, CLOCK, cur.second, why, &next) || next.empty())
 				break;
-			// The next stage: a register reached from this output through
-			// plain copies.
-			CombNode q = CombNode(g.net(seq->regs()[cur].q));
-			std::set<CombNode> seen = {q};
-			std::vector<CombNode> stack = {q};
-			int next = -1;
-			while (!stack.empty() && next < 0) {
-				CombNode n = stack.back();
-				stack.pop_back();
-				if (const std::vector<uint32_t> *captures = seq->regs_capturing(n))
-					for (uint32_t other : *captures)
-						if (other != cur && seq->regs()[other].d == n)
-							next = int(other);
-				for (auto &arc : cg.out(n))
-					if (arc.copy && seen.insert(arc.to).second)
-						stack.push_back(arc.to);
-			}
-			if (next < 0)
-				break;
-			cur = uint32_t(next);
+			cur = next[0];
 		}
-		return CombNode(g.net(seq->regs()[cur].q));
+		return cur;
 	}
 
 	// A launching register or memory that reaches `start`, for the report,
 	// and whether the name is already a design-level one (it came from
-	// another instance).  Every domain is foreign to kNoDomain.
-	std::pair<std::string, bool> find_source(const ModuleSeq *seq, const Launch &l, int which, CombNode start, DomainId to) const
+	// another instance).  `wanted` says which launch domains the caller is
+	// after: the walk only follows nodes that carry one, and a name another
+	// instance gave is taken only when it is the name of such a domain.
+	template <typename Wanted>
+	std::pair<std::string, bool> find_source_if(const ModuleSeq *seq, const Launch &l, CombNode start, Wanted wanted,
+						    const std::vector<CombNode> &skip = {}) const
 	{
 		const ModuleGraph &g = seq->graph();
 		const CombGraph &cg = seq->comb();
+		auto carries = [&](CombNode node) {
+			for (DomainId d : sets[l.set[node]])
+				if (wanted(d))
+					return true;
+			return false;
+		};
 		std::set<CombNode> seen = {start};
+		seen.insert(skip.begin(), skip.end());
 		std::vector<CombNode> stack = {start};
 		while (!stack.empty()) {
 			CombNode n = stack.back();
 			stack.pop_back();
 			// A launch point, or a net another instance already named the
 			// source of (its value went through logic on the way).
-			if (cg.is_net(n) && (l.point[n] || l.label.count(n)) && carries_foreign(l, which, n, to)) {
-				auto label = l.label.find(n);
-				if (label != l.label.end())
-					return {label->second, label->second.rfind("memory ", 0) != 0 || is_port_net(g, n)};
-				RTLIL::SigBit best;
-				for (BitId bit : g.net_bits(NetId(n))) {
-					RTLIL::SigBit sig = g.sigbit(bit);
-					if (best.wire == nullptr || (sig.wire->name.isPublic() && !best.wire->name.isPublic()))
-						best = sig;
+			if (cg.is_net(n) && carries(n)) {
+				auto labels = l.label.find(n);
+				if (labels != l.label.end()) {
+					for (auto &label : labels->second)
+						if (wanted(label.first))
+							return {label.second, label.second.rfind("memory ", 0) != 0 || is_port_net(g, n)};
+				} else if (l.point[n]) {
+					RTLIL::SigBit best;
+					for (BitId bit : g.net_bits(NetId(n))) {
+						RTLIL::SigBit sig = g.sigbit(bit);
+						if (best.wire == nullptr || (sig.wire->name.isPublic() && !best.wire->name.isPublic()))
+							best = sig;
+					}
+					return {best.wire->name.unescape(), false};
 				}
-				return {best.wire->name.unescape(), false};
 			}
 			for (auto &arc : cg.in(n))
-				if (carries_foreign(l, which, arc.to, to) && seen.insert(arc.to).second)
+				if (!arc.async && carries(arc.to) && seen.insert(arc.to).second)
 					stack.push_back(arc.to);
 		}
 		return {"", false};
+	}
+
+	// ... for a signal foreign to domain `to` (every domain is foreign to
+	// kNoDomain).
+	std::pair<std::string, bool> find_source(const ModuleSeq *seq, const Launch &l, int which, CombNode start, DomainId to,
+						 const std::vector<CombNode> &skip = {}) const
+	{
+		return find_source_if(seq, l, start, [&](DomainId d) { return is_foreign(which, d, to); }, skip);
+	}
+
+	// In a process, the next value of a register with an asynchronous reset
+	// is written under `if (rst) ... else ...`: the reset is a condition of
+	// what the register captures.  It is not data (`rstsync` is the rule
+	// about where a reset comes from), so those conditions are set aside:
+	// the nodes that feed the captured value and read nothing but the
+	// asynchronous controls of the register.
+	std::vector<CombNode> reset_tests(const ModuleSeq *seq, const ModuleSeq::Reg &reg) const
+	{
+		std::vector<CombNode> tests;
+		if (reg.d == none || reg.async.empty())
+			return tests;
+		const CombGraph &cg = seq->comb();
+		auto is_control = [&](CombNode n) { return std::find(reg.async.begin(), reg.async.end(), n) != reg.async.end(); };
+		for (auto &arc : cg.in(reg.d)) {
+			if (is_control(arc.to)) {
+				tests.push_back(arc.to);
+				continue;
+			}
+			if (cg.is_net(arc.to))
+				continue;
+			bool only_controls = false;
+			for (auto &in : cg.in(arc.to)) {
+				only_controls = is_control(in.to);
+				if (!only_controls)
+					break;
+			}
+			if (only_controls)
+				tests.push_back(arc.to);
+		}
+		return tests;
+	}
+
+	// The launch domains foreign to `to` that reach the captured value of
+	// a register, the tests of its asynchronous reset set aside.
+	std::vector<DomainId> captured_foreign(const ModuleSeq *seq, const Launch &l, int which, CombNode d, DomainId to,
+					       const std::vector<CombNode> &skip) const
+	{
+		if (skip.empty())
+			return foreign_domains(l, which, d, to);
+		std::vector<DomainId> result;
+		for (auto &arc : seq->comb().in(d)) {
+			if (std::find(skip.begin(), skip.end(), arc.to) != skip.end())
+				continue;
+			for (DomainId domain : foreign_domains(l, which, arc.to, to))
+				if (std::find(result.begin(), result.end(), domain) == result.end())
+					result.push_back(domain);
+		}
+		std::sort(result.begin(), result.end());
+		return result;
+	}
+
+	// The source of each domain a net carries, by design name: what the
+	// instance on the other side of a port is told.
+	LaunchLabels labels_of(uint32_t ci, const Launch &l, CombNode net) const
+	{
+		const ModuleSeq *seq = dc.instances_[ci].seq;
+		LaunchLabels labels;
+		for (DomainId domain : sets[l.set[net]]) {
+			std::string name = design_name(ci, find_source_if(seq, l, net, [&](DomainId d) { return d == domain; }));
+			if (!name.empty())
+				labels.push_back({domain, name});
+		}
+		return labels;
 	}
 
 	// True when the net is a port or an instance pin: a label on it was put
@@ -932,25 +1096,30 @@ struct DesignCdc::Elab {
 						     find_source(seq, l, which, control, to).first, "it is used as an enable or reset");
 			if (reg.d == none || !carries_foreign(l, which, reg.d, to) || is_clock_crossing(reg.d))
 				continue;
+			// Clock crossings: not what only the reset test brings.
+			const std::vector<CombNode> skip = reset ? std::vector<CombNode>() : reset_tests(seq, reg);
+			const std::vector<DomainId> foreign = captured_foreign(seq, l, which, reg.d, to, skip);
+			if (foreign.empty())
+				continue;
 			CombNode source = none;
 			std::string why;
-			if (!direct_source(seq, l, which, reg.d, CombNode(g.net(reg.q)), to, source, why)) {
-				add_crossing(Logic, reset, ci, reg.q, foreign_domains(l, which, reg.d, to), to,
-					     find_source(seq, l, which, reg.d, to).first, why);
+			if (!direct_source(seq, l, which, reg.d, CombNode(g.net(reg.q)), to, source, why, skip)) {
+				add_crossing(Logic, reset, ci, reg.q, foreign, to, find_source(seq, l, which, reg.d, to, skip).first, why);
 				continue;
 			}
 			if (!has_second_stage(ci, which, r, why)) {
-				add_crossing(SingleFlop, reset, ci, reg.q, foreign_domains(l, which, reg.d, to), to,
-					     find_source(seq, l, which, source, to).first, why);
+				add_crossing(SingleFlop, reset, ci, reg.q, foreign, to, find_source(seq, l, which, source, to).first, why);
 			} else if (!reset) {
 				// A legal synchronizer: remember what comes out of it.
-				std::vector<DomainId> from = foreign_domains(l, which, reg.d, to);
+				const std::vector<DomainId> &from = foreign;
 				if (sdc_bound)
 					for (DomainId d : from)
 						sdc_related(d, to, ci, reg.q, false);
 				tags.push_back(SyncTag{from.size() == 1 ? from[0] : kNoDomain, to,
 						       design_name(ci, find_source(seq, l, which, source, to))});
-				ctx[ci].tag_seeds.push_back({sync_chain_end(ci, r), uint32_t(tags.size() - 1)});
+				RegRef last = sync_chain_end(ci, r);
+				const ModuleSeq *lseq = dc.instances_[last.first].seq;
+				ctx[last.first].tag_seeds.push_back({CombNode(lseq->graph().net(lseq->regs()[last.second].q)), uint32_t(tags.size() - 1)});
 			}
 		}
 		if (reset)
@@ -1000,7 +1169,7 @@ struct DesignCdc::Elab {
 						continue;
 					ctx[child].in_seed[which][base + k] = {l.set[net], is_pure(seq, l, net)};
 					if (which != TAG)
-						ctx[child].in_label[which][base + k] = design_name(ci, find_source(seq, l, which, net, kNoDomain));
+						ctx[child].in_label[which][base + k] = labels_of(ci, l, net);
 				}
 			}
 		}

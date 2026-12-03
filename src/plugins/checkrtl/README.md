@@ -411,10 +411,15 @@ top module, is analysed in its own context.
   port connections of the instances above, and down into the instances below.
   So two clock pins tied to one clock anywhere in the hierarchy are one
   domain, and a clock gated, divided or buffered in another module is still
-  the domain it was derived from. When several roots remain, the one that
-  also clocks something on its own is the clock and the others are its
-  enables; if that does not single one out (a clock multiplexer), the set of
-  roots is a domain of its own. The pass prints the domains it found.
+  the domain it was derived from. A root that is only reached through a
+  register, next to one reached without, is not the clock: the register
+  computes an enable of the clock, and the clock of that register says where
+  the enable comes from, not what clocks the flops (`clk_a` gated by an
+  enable that a flop of `clk_b` computes is `clk_a`). When several roots
+  remain, the one that also clocks something on its own is the clock and the
+  others are its enables; if that does not single one out (a clock
+  multiplexer), the set of roots is a domain of its own. The pass prints the
+  domains it found.
 - *Launch domains.* Every signal carries the domains of the registers whose
   outputs reach it through combinational logic, including whatever arrives on
   the instance's input ports from the rest of the design. A memory is storage
@@ -431,15 +436,19 @@ top module, is analysed in its own context.
 - Flip-flops back to back with no combinational logic between them: the
   launching flop feeds a first flop of the receiving domain directly, and that
   one feeds nothing but a second flop of the receiving domain, directly. More
-  stages are fine. "Directly" may cross any number of module ports, so a flop
-  in one module and the two flops in another is legal. An asynchronous reset
-  on the flops, or an enable from the receiving domain, does not count as
-  logic.
+  stages are fine. "Directly" may cross any number of module ports, on both
+  sides: a flop in one module and the two flops in another is legal, and so
+  is a synchronizer whose stages are two instances of a flop module (the
+  output of the first stage is followed out of its instance and into the
+  next). An asynchronous reset on the flops, or an enable from the receiving
+  domain, does not count as logic.
 
 **Findings**, by `kind` in the JSON output. A finding sits on the capturing
 register, in the module that declares it, and names the instance and the
-launching register by its name in the design (`u_tx.q`). The same crossing in
-several instances of a module is one finding that says how many.
+launching register by its name in the design (`u_tx.q`). When the captured
+signal carries several clocks, the register named is one of a clock that
+crosses, not one of the capturing clock. The same crossing in several
+instances of a module is one finding that says how many.
 
 | Kind | Meaning |
 |---|---|
