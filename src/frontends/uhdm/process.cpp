@@ -5016,6 +5016,17 @@ void UhdmImporter::import_always_comb(const process_stmt* uhdm_process, RTLIL::P
                 if (el->UhdmType() == uhdmref_obj) tail += "." + std::string(el->VpiName());
                 else tail_const = false;
             }
+            // Every element's field must lie inside the member array itself:
+            // the offset walk does not range-check `[k]`, so past the last
+            // element it runs on into the NEXT members of the struct and the
+            // process claimed their bits too (issue #1773, OpenTitan aes_core /
+            // usbdev hw2reg: multi-driven and latched neighbour members).
+            int moff = 0, mw = 0;
+            if (tail_const &&
+                (!calculate_struct_member_offset(ats, mp,
+                     dynamic_cast<const UHDM::scope*>(current_instance), moff, mw) ||
+                 mw <= 0 || moff + mw > bw->width))
+                tail_const = false;
             if (tail_const) {
                 std::vector<std::pair<int,int>> spans;
                 for (int k = 0; k < 65536; k++) {
@@ -5023,7 +5034,7 @@ void UhdmImporter::import_always_comb(const process_stmt* uhdm_process, RTLIL::P
                     std::string ep = mp + "[" + std::to_string(k) + "]" + tail;
                     if (!calculate_struct_member_offset(ats, ep,
                             dynamic_cast<const UHDM::scope*>(current_instance), eo, ew) ||
-                        ew <= 0 || eo + ew > bw->width)
+                        ew <= 0 || eo < moff || eo + ew > moff + mw)
                         break;
                     spans.push_back({eo, ew});
                 }

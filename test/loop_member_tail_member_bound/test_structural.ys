@@ -1,0 +1,8 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+select -assert-none t:$dlatch
+check -assert
+flatten
+# layout MSB->LSB: data_in [387:256] (4 x {d,de}), iv [255:128], data_out [127:0]
+sat -verify -prove hw2reg[255:128] 128'h00000004_00000003_00000002_00000001 -prove hw2reg[127:0] 128'h00000040_00000030_00000020_00000010 -prove hw2reg[387:256] 132'h8000000040000000200000001 -set we 1'b1 -set a 128'h00000004_00000003_00000002_00000001 -set b 128'h00000040_00000030_00000020_00000010
