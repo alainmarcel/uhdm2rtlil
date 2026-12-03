@@ -30,6 +30,8 @@ the graph built from it.
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
 | `reconv` | Signals synchronized separately from one clock domain and then combined. |
 | `cdcbus` | Bits of a bus synchronized one by one and then looked at together. |
+| `oneclock` | A module below the top with registers in more than one clock. Only with `-rule oneclock`. |
+| `cdcpulse` | A signal synchronized into a clock too slow to see a one-cycle pulse, with nothing coming back. Only with `-rule cdcpulse` and `-sdc`. |
 | `xsource` | An `x` assigned to a signal that can reach an output or a register. |
 | `stuck` | A register that only ever gets one constant, or its own value. |
 | `portwidth` | A signal connected to a wider port. |
@@ -625,6 +627,34 @@ Gray code and is not reported; `-all` shows it as kind `gray`. Any other
 encoding that changes one bit at a time (a Gray pointer computed another way,
 a one-hot token) is reported, and waived. A bus that is
 synchronized bit by bit and merely passed on as a bus is not reported.
+
+## Crossing guidelines (`oneclock`, `cdcpulse`)
+
+Two rules about how a design organises its crossings, after Cummings, *Clock
+Domain Crossing (CDC) Design & Verification Techniques Using SystemVerilog*
+(SNUG 2008). They report sound designs too, so neither runs unless it is
+named with `-rule`.
+
+**`oneclock`**: a module has one clock. The crossings are then at module
+boundaries, where a synchronizer module or a FIFO takes them, and timing
+analysis has one clock per module. A module below the top with registers in
+two clocks or more is a finding (kind `module`, on a register of the clock
+with the fewest bits), once per module. A module that only passes two clocks
+to the modules below has no register of its own and is fine; so are the top
+module and the synchronizer modules (`-sync-modules`), where two clocks are
+meant to meet.
+
+**`cdcpulse`**: a two-flop synchronizer passes a level, not an event. A value
+held for one cycle of its own clock is sure to be seen only when that cycle
+lasts 1.5 periods of the receiving clock (the three-edge rule); otherwise the
+sender must hold it until it is acknowledged. With the periods of the
+constraint file (`-sdc`), a legal synchronizer from a clock whose period is
+less than 1.5 times the receiving clock's is a finding (kind `open_loop`)
+when nothing at all is synchronized the other way between the two clocks.
+What it cannot see: whether the signal is a pulse or a level that stays (a
+configuration bit is reported like a strobe), and whether a signal coming
+back is the acknowledge of this one. Clocks with no period in the file
+(generated clocks) are not compared.
 
 ## X sources
 

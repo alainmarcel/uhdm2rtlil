@@ -1,0 +1,57 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 8 flip-flop bits
+  clk_a                        3 flip-flop bits (3 on the clock itself)
+  clk_b                        5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 1
+
+  oneclock: a module below the top with registers in more than one clock (only with -rule oneclock)
+    1. oc_mixed.a_q  [module]  oneclock.sv:14.11-14.14
+        the module has registers in 2 clocks: clk_b (2 bits), clk_a (1 bit). With one clock per
+        module, crossings are at module boundaries, in synchronizer modules (in instance u_m)
+
+Summary
+  rule           violations   waived
+  oneclock                1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 8 flip-flop bits
+  clk_a                        3 flip-flop bits (3 on the clock itself)
+  clk_b                        5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 8 flip-flop bits
+  clk_a                        3 flip-flop bits (3 on the clock itself)
+  clk_b                        5 flip-flop bits (5 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 1
+
+  oneclock: a module below the top with registers in more than one clock (only with -rule oneclock)
+    1. oc_mixed.a_q  [module]  oneclock.sv:14.11-14.14
+        the module has registers in 2 clocks: clk_b (2 bits), clk_a (1 bit). With one clock per
+        module, crossings are at module boundaries, in synchronizer modules (in instance u_m)
+
+Summary
+  rule           violations   waived
+  oneclock                1        0
+  total                   1        0
+==== end of checkrtl report ====

@@ -71,6 +71,8 @@ void depth_run(DesignCdc::Elab &e, int max_depth);
 // checks/reconv.cc
 void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
 void qualified_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
+void oneclock_instance(DesignCdc::Elab &e, uint32_t ci);
+void cdcpulse_finish(DesignCdc::Elab &e);
 
 struct DesignCdc::Elab {
 	DesignCdc &dc;
@@ -85,6 +87,8 @@ struct DesignCdc::Elab {
 	struct SyncTag {
 		DomainId from, to;  // clock domains; `from` is kNoDomain when unknown
 		std::string source; // the launching register, by design name
+		uint32_t instance = 0; // where it comes out
+		BitId bit = 0;
 	};
 	std::vector<SyncTag> tags;
 
@@ -1162,7 +1166,7 @@ struct DesignCdc::Elab {
 					for (DomainId d : from)
 						sdc_related(d, to, ci, reg.q, false);
 				tags.push_back(SyncTag{from.size() == 1 ? from[0] : kNoDomain, to,
-						       design_name(ci, find_source(seq, l, which, source, to))});
+						       design_name(ci, find_source(seq, l, which, source, to)), ci, reg.q});
 				RegRef last = sync_chain_end(ci, r);
 				const ModuleSeq *lseq = dc.instances_[last.first].seq;
 				ctx[last.first].tag_seeds.push_back({CombNode(lseq->graph().net(lseq->regs()[last.second].q)), uint32_t(tags.size() - 1)});
@@ -1276,8 +1280,8 @@ struct DesignCdc::Elab {
 		if (wants("power"))
 			power_run(*this);
 		profile.lap("4 power");
-		bool want_tags = wants("reconv") || wants("cdcbus") || wants("cdc"); // cdc: the enables of its single-flop crossings
-		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || want_tags || (wants("sdc") && sdc_bound);
+		bool want_tags = wants("reconv") || wants("cdcbus") || wants("cdc") || wants("cdcpulse"); // cdc: the enables of its single-flop crossings
+		bool want_clock = wants("cdc") || wants("rdc") || wants("rstsync") || wants("oneclock") || want_tags || (wants("sdc") && sdc_bound);
 		bool want_reset = wants("rdc");
 		if (!want_clock) {
 			if (dc.sdc != nullptr)
@@ -1309,6 +1313,8 @@ struct DesignCdc::Elab {
 				find_crossings(ci, RESET, resets, clocks);
 			if (wants("rstsync"))
 				rstsync_instance(*this, ci, clocks);
+			if (wants("oneclock"))
+				oneclock_instance(*this, ci);
 		}
 		if (wants("rstsync"))
 			rstsync_finish(*this);
@@ -1353,7 +1359,7 @@ struct DesignCdc::Elab {
 					// synchronous RAM named `mem_1rw_sync`).
 					if (sources.empty())
 						continue;
-					tags.push_back(SyncTag{sources.size() == 1 ? *sources.begin() : kNoDomain, to, qualified(ci, bit_name(g.sigbit(bit)))});
+					tags.push_back(SyncTag{sources.size() == 1 ? *sources.begin() : kNoDomain, to, qualified(ci, bit_name(g.sigbit(bit))), ci, bit});
 					ctx[ci].out_seed[TAG][bit] = {set_id({DomainId(tags.size() - 1)}), true};
 				}
 			}
@@ -1369,6 +1375,8 @@ struct DesignCdc::Elab {
 			reconv_instance(*this, ci, synced);
 			qualified_instance(*this, ci, synced);
 		}
+		if (wants("cdcpulse"))
+			cdcpulse_finish(*this);
 	}
 
 	// Scratch space of the rules in their own files.

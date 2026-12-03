@@ -111,6 +111,8 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("looppath", "a clock or an asynchronous reset that goes through a combinational loop");
 	add("reconv", "signals synchronized separately from one clock domain and then combined");
 	add("cdcbus", "bits of a bus synchronized one by one and then looked at together");
+	add("oneclock", "a module below the top with registers in more than one clock (only with -rule oneclock)");
+	add("cdcpulse", "a signal synchronized into a clock too slow to see a one-cycle pulse, with nothing coming back (only with -rule cdcpulse and -sdc)");
 	add("depth", "a combinational path with more levels of logic than -max-depth");
 	add("connspec", "a connection required or forbidden by the -connections file");
 	add("power", "an output of a switchable power domain used with no isolation cell");

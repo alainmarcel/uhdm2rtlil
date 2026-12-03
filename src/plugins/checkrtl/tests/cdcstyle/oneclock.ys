@@ -1,0 +1,11 @@
+# 1 finding: oc_mixed.  Not a rule that runs by default.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top oneclock
+checkrtl -rule oneclock -expect oneclock 1
+checkrtl -expect oneclock 0
+design -reset
+# and through read_verilog
+read_verilog -sv oneclock.sv
+hierarchy -check -top oneclock
+checkrtl -rule oneclock -expect oneclock 1

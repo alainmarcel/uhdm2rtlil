@@ -1,0 +1,14 @@
+# 2 findings: y_open (period 2 into 7) and y_mid (7 into 10), neither with a
+# signal synchronized back.  Needs -sdc for the periods, and is not a rule
+# that runs by default.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdcpulse
+checkrtl -sdc cdcpulse.sdc -rule cdcpulse -expect cdcpulse 2
+checkrtl -sdc cdcpulse.sdc -expect cdcpulse 0 -expect cdc 0
+checkrtl -rule cdcpulse -expect cdcpulse 0
+design -reset
+# and through read_verilog
+read_verilog -sv cdcpulse.sv
+hierarchy -check -top cdcpulse
+checkrtl -sdc cdcpulse.sdc -rule cdcpulse -expect cdcpulse 2

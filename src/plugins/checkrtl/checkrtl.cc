@@ -231,6 +231,10 @@ struct CheckRtlPass : public Pass {
 
 		if (enabled.empty()) {
 			enabled = known;
+			// Rules of style, or with many findings on sound designs: only
+			// when they are named.
+			enabled.erase("oneclock");
+			enabled.erase("cdcpulse");
 			// A rule about a file that was not given has nothing to say.
 			if (!sdc.loaded)
 				enabled.erase("sdc");
