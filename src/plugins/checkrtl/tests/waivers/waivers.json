@@ -2,6 +2,8 @@
   "waivers": [
     {"rule": "cdc", "module": "waivers", "signal": "quasi_static",
      "reason": "configuration register, written once before clk_b starts"},
+    {"rule": "cdc", "source": "cfg_q", "from": "clk_a", "to": "clk_b",
+     "reason": "static configuration, set before clk_b is enabled"},
     {"rule": "unused", "signal": "spare_*",
      "reason": "reserved pins"}
   ]

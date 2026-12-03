@@ -5,6 +5,7 @@
 #ifndef CHECKRTL_CLOCK_ELAB_H
 #define CHECKRTL_CLOCK_ELAB_H
 
+#include <functional>
 #include <algorithm>
 
 #include "check.h"
@@ -50,6 +51,7 @@ void rstsync_finish(DesignCdc::Elab &e);
 // checks/clock_rules.cc
 void clkdata_instance(DesignCdc::Elab &e, uint32_t ci);
 void clkdata_finish(DesignCdc::Elab &e);
+void rstclk_run(DesignCdc::Elab &e);
 void clkgate_instance(DesignCdc::Elab &e, uint32_t ci);
 void looppath_instance(DesignCdc::Elab &e, uint32_t ci);
 
@@ -920,31 +922,29 @@ struct DesignCdc::Elab {
 	// is written under `if (rst) ... else ...`: the reset is a condition of
 	// what the register captures.  It is not data (`rstsync` is the rule
 	// about where a reset comes from), so those conditions are set aside:
-	// the nodes that feed the captured value and read nothing but the
-	// asynchronous controls of the register.
+	// the nodes that feed the captured value and are computed from nothing
+	// but the asynchronous controls of the register.
 	std::vector<CombNode> reset_tests(const ModuleSeq *seq, const ModuleSeq::Reg &reg) const
 	{
 		std::vector<CombNode> tests;
 		if (reg.d == none || reg.async.empty())
 			return tests;
 		const CombGraph &cg = seq->comb();
-		auto is_control = [&](CombNode n) { return std::find(reg.async.begin(), reg.async.end(), n) != reg.async.end(); };
-		for (auto &arc : cg.in(reg.d)) {
-			if (is_control(arc.to)) {
+		// A control, or something computed from the controls alone
+		// (`!rst_n`, `rst_a | rst_b`): a few levels, no more.
+		std::function<bool(CombNode, int)> only_controls = [&](CombNode n, int depth) {
+			if (std::find(reg.async.begin(), reg.async.end(), n) != reg.async.end())
+				return true;
+			if (depth == 0 || cg.in(n).empty())
+				return false;
+			for (auto &in : cg.in(n))
+				if (!only_controls(in.to, depth - 1))
+					return false;
+			return true;
+		};
+		for (auto &arc : cg.in(reg.d))
+			if (only_controls(arc.to, 4))
 				tests.push_back(arc.to);
-				continue;
-			}
-			if (cg.is_net(arc.to))
-				continue;
-			bool only_controls = false;
-			for (auto &in : cg.in(arc.to)) {
-				only_controls = is_control(in.to);
-				if (!only_controls)
-					break;
-			}
-			if (only_controls)
-				tests.push_back(arc.to);
-		}
 		return tests;
 	}
 
@@ -1210,6 +1210,9 @@ struct DesignCdc::Elab {
 		if (wants("clkdata"))
 			clkdata_finish(*this);
 		profile.lap("4 clkdata");
+		if (wants("rstclk"))
+			rstclk_run(*this);
+		profile.lap("4 rstclk");
 		for (uint32_t ci = 0; ci < ctx.size(); ci++)
 			if (!dc.instances_[ci].trusted && wants("clkgate"))
 				clkgate_instance(*this, ci);

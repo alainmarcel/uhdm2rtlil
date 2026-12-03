@@ -34,9 +34,12 @@ bool SyncModules::matches(const RTLIL::Module *module) const
 	std::string name = module_base_name(module);
 	std::string lower = name;
 	std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return char(std::tolower(c)); });
-	// By name, unless it holds a memory: `bsg_mem_1rw_sync` is a synchronous
-	// RAM, not a synchronizer.  A pattern of the white list still names it.
-	if (lower.find("_sync") != std::string::npos) {
+	// By name, unless it holds a memory or is a FIFO: `bsg_mem_1rw_sync` is
+	// a synchronous RAM and `prim_fifo_sync` a synchronous FIFO, not
+	// synchronizers (OpenTitan Earlgrey: what came out of every synchronous
+	// FIFO behind an asynchronous one was taken for a synchronized bus).  A
+	// pattern of the white list still names it.
+	if (lower.find("_sync") != std::string::npos && lower.find("fifo") == std::string::npos) {
 		bool memory = !module->memories.empty();
 		for (auto cell : const_cast<RTLIL::Module *>(module)->cells())
 			memory = memory || cell->type.in(ID($mem), ID($mem_v2), ID($memrd), ID($memrd_v2), ID($memwr), ID($memwr_v2));

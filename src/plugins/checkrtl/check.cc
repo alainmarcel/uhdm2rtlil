@@ -54,6 +54,59 @@ static bool waived_by_attribute(const RTLIL::Wire *wire, const std::string &rule
 	return false;
 }
 
+// What a finding says after `prefix` in one of its pins ("source u_a.q",
+// "from clock clk_a", "instance u_b"); empty when it has no such pin.
+static std::string pin_value(const Finding &finding, const std::vector<const char *> &prefixes)
+{
+	for (auto &pin : finding.pins)
+		for (const char *prefix : prefixes)
+			if (pin.rfind(prefix, 0) == 0)
+				return pin.substr(strlen(prefix));
+	return "";
+}
+
+// A domain is printed `clk_main (clk_main_i)` with constraints (the name of
+// the constraint file, then the root in the design) and `clk_main_i`
+// without; a set of roots is `{a, b}`.  The pattern may name it any of
+// these ways.  Of several domains (`clk_a, clk_b`), all must match: a waiver
+// for one clock does not cover a signal that also carries another.
+static bool domain_matches(const std::string &pattern, const std::string &domains)
+{
+	if (pattern == "*")
+		return true;
+	if (domains.empty())
+		return false;
+	if (patmatch(pattern.c_str(), domains.c_str()))
+		return true;
+	size_t pos = 0;
+	int depth = 0;
+	std::string one;
+	auto matches = [&](std::string name) {
+		if (patmatch(pattern.c_str(), name.c_str()))
+			return true;
+		size_t open = name.find(" (");
+		if (open == std::string::npos || name.back() != ')')
+			return false;
+		return patmatch(pattern.c_str(), name.substr(0, open).c_str()) ||
+		       patmatch(pattern.c_str(), name.substr(open + 2, name.size() - open - 3).c_str());
+	};
+	for (; pos <= domains.size(); pos++) {
+		char c = pos < domains.size() ? domains[pos] : ',';
+		depth += c == '{' || c == '(';
+		depth -= c == '}' || c == ')';
+		if (c != ',' || depth != 0) {
+			one += c;
+			continue;
+		}
+		if (!matches(one))
+			return false;
+		one.clear();
+		while (pos + 1 < domains.size() && domains[pos + 1] == ' ')
+			pos++;
+	}
+	return true;
+}
+
 void Reporter::report(Finding finding)
 {
 	std::lock_guard<std::mutex> lock(mutex_);
@@ -72,6 +125,13 @@ void Reporter::report(Finding finding)
 		    !patmatch(w.signal.c_str(), signal.c_str()))
 			continue;
 		if (!patmatch(w.module.c_str(), module.c_str()) && !patmatch(w.module.c_str(), finding.module->name.unescape().c_str()))
+			continue;
+		if (w.source != "*" && !patmatch(w.source.c_str(), pin_value(finding, {"source ", "bus ", "signals "}).c_str()))
+			continue;
+		if (w.instance != "*" && !patmatch(w.instance.c_str(), pin_value(finding, {"instance "}).c_str()))
+			continue;
+		if (!domain_matches(w.from, pin_value(finding, {"from clock ", "from reset "})) ||
+		    !domain_matches(w.to, pin_value(finding, {"to clock ", "to reset "})))
 			continue;
 		w.used++;
 		finding.waived = true;
@@ -503,10 +563,19 @@ std::string load_waivers(const std::string &filename, std::vector<Waiver> &waive
 				w.module = value;
 			else if (field.first == "signal")
 				w.signal = value;
+			else if (field.first == "source")
+				w.source = value;
+			else if (field.first == "from")
+				w.from = value;
+			else if (field.first == "to")
+				w.to = value;
+			else if (field.first == "instance")
+				w.instance = value;
 			else if (field.first == "reason")
 				w.reason = value;
 			else
-				return stringf("%s: waiver %d: unknown field '%s' (rule, kind, module, signal, reason)", filename, index, field.first);
+				return stringf("%s: waiver %d: unknown field '%s' (rule, kind, module, signal, source, from, to, instance, reason)",
+					       filename, index, field.first);
 		}
 		if (w.reason.empty())
 			return stringf("%s: waiver %d has no 'reason'", filename, index);

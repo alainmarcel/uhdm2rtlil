@@ -68,6 +68,12 @@ module cdc_stages (
     always_ff @(posedge clk_a or posedge rst_b)
         if (rst_b) r_q <= 1'b0;
         else r_q <= d[0];
-    always_ff @(posedge clk_a) r_q2 <= r_q & a_q;
+    // ... and the same with an active-low reset, tested as `!rst_bn`
+    logic rst_bn, n_q;
+    always_ff @(posedge clk_b) rst_bn <= d[2];
+    always_ff @(posedge clk_a or negedge rst_bn)
+        if (!rst_bn) n_q <= 1'b0;
+        else n_q <= d[1];
+    always_ff @(posedge clk_a) r_q2 <= r_q & a_q & n_q;
     assign y[5] = r_q2;
 endmodule

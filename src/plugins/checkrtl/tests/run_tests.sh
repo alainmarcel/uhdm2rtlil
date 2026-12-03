@@ -38,6 +38,9 @@ uhdm_plugin=${4:-$root/build/uhdm2rtlil.so}
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 fail=0
+no_clean_list() {
+    sed '/^  no violation of:/,/^==== end of checkrtl report ====/{/^==== end of checkrtl report ====/!d}'
+}
 for path in "$here"/*/*.ys; do
     dir=$(dirname "$path")
     script=$(basename "$path")
@@ -72,11 +75,17 @@ for path in "$here"/*/*.ys; do
         fail=1
         continue
     fi
-    # The reports, without the numbers of generated names.
+    # The reports, without the numbers of generated names, and without the
+    # list of the rules that found nothing ("no violation of: ..."): every
+    # new rule would otherwise change every report.  An expected file
+    # recorded before a rule existed still has the list; it is not compared.
     sed -n '/^==== checkrtl report ====/,/^==== end of checkrtl report ====/p' "$name.log" |
-        sed -E 's/\$[0-9]+/$N/g; s/\.(cpp|cc|h):[0-9]+:/.\1:/g' >"$scratch/$label.actual"
+        sed -E 's/\$[0-9]+/$N/g; s/\.(cpp|cc|h):[0-9]+:/.\1:/g' | no_clean_list >"$scratch/$label.actual"
+    if [ -f "$name.expected" ]; then
+        no_clean_list <"$name.expected" >"$scratch/$label.expected"
+    fi
     if [ $update = 1 ]; then
-        if ! cmp -s "$scratch/$label.actual" "$name.expected"; then
+        if ! cmp -s "$scratch/$label.actual" "$scratch/$label.expected"; then
             cp "$scratch/$label.actual" "$name.expected"
             echo "UPDATED $label"
         else
@@ -86,7 +95,7 @@ for path in "$here"/*/*.ys; do
     elif [ ! -f "$name.expected" ]; then
         echo "FAIL $label  (no $name.expected; run with --update and check the result)"
         fail=1
-    elif diff -u "$name.expected" "$scratch/$label.actual" >"$scratch/$label.diff"; then
+    elif diff -u "$scratch/$label.expected" "$scratch/$label.actual" >"$scratch/$label.diff"; then
         echo "PASS $label"
         rm -f "$name.log"
     else

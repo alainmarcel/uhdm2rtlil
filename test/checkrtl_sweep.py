@@ -244,7 +244,18 @@ def normalized_report(log_text):
     text = m.group(0).replace(ROOT + "/", "")
     text = re.sub(r"\$[0-9]+", "$N", text)
     text = re.sub(r"\.(cpp|cc|h):[0-9]+:", r".\1:", text)
-    return text
+    return without_clean_list(text)
+
+
+_CLEAN_LIST = re.compile(r"^  no violation of:.*?(?=^==== end of checkrtl report ====)", re.S | re.M)
+
+
+def without_clean_list(report):
+    """The report without the list of the rules that found nothing ("no
+    violation of: ..."): every new rule would otherwise change every report.
+    An expected file recorded before a rule existed still has the list; it is
+    not compared."""
+    return _CLEAN_LIST.sub("", report)
 
 
 EXPECTED_NAME = "checkrtl.expected"
@@ -264,7 +275,7 @@ def compare_reports(out, tests, update):
             continue  # checkrtl did not get to its report: reported as a failure of the test
         expected_path = os.path.join(HERE, test, EXPECTED_NAME)
         expected = open(expected_path).read() if os.path.exists(expected_path) else None
-        if actual == expected:
+        if expected is not None and without_clean_list(actual) == without_clean_list(expected):
             continue
         if update:
             open(expected_path, "w").write(actual)
@@ -273,7 +284,8 @@ def compare_reports(out, tests, update):
         if expected is None:
             changed.append((test, [f"no {EXPECTED_NAME}"]))
             continue
-        diff = list(difflib.unified_diff(expected.splitlines(), actual.splitlines(), "expected", "actual", lineterm="", n=1))
+        diff = list(difflib.unified_diff(without_clean_list(expected).splitlines(), without_clean_list(actual).splitlines(),
+                                         "expected", "actual", lineterm="", n=1))
         changed.append((test, diff[2:]))
     return changed
 

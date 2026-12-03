@@ -1,0 +1,24 @@
+{
+  "waivers": [
+    {"rule": "cdc", "source": "memory u_xbar_main.u_asf_*fifo.storage",
+     "reason": "data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten until it has been read"},
+    {"rule": "cdc", "source": "memory u_dm_top.dap.i_dmi_cdc.i_cdc_re*.storage",
+     "reason": "data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same protocol as tlul_fifo_async"},
+    {"rule": "cdcbus", "source": "*fifo_?ptr_gray",
+     "reason": "pointer of an asynchronous FIFO: Gray-coded, one bit changes at a time, so the bits may be synchronized one by one"},
+    {"rule": "reconv", "source": "*fifo_?ptr_gray*",
+     "reason": "pointer of an asynchronous FIFO: Gray-coded, the bits are meant to be looked at together"},
+    {"rule": "cdc", "source": "u_pinmux.u_reg.*",
+     "reason": "pin multiplexer and wakeup detector configuration: written while the pins it selects are not in use; the value that crosses is the pad, which is asynchronous by nature"},
+    {"rule": "cdc", "source": "u_usbdev.u_reg.u_phy_config_*",
+     "reason": "USB PHY configuration: static, written before the link is enabled"},
+    {"rule": "cdc", "source": "u_spi_device.u_reg.u_cfg_*",
+     "reason": "SPI mode configuration (clock polarity and phase, bit order): static, written while the SPI clock is idle"},
+    {"rule": "cdc", "module": "pwrmgr_cdc", "source": "u_pwrmgr.u_reg.*",
+     "reason": "power manager configuration for the slow domain: held by software and captured in pwrmgr_cdc when the synchronized cfg_cdc_sync request arrives"},
+    {"rule": "cdc", "source": "u_otp_ctrl.u_otp_ctrl_kdi.*",
+     "reason": "scrambling keys from the OTP key derivation interface: held stable by the request / acknowledge handshake (prim_sync_reqack) that the consumer synchronizes"},
+    {"rule": "cdc", "source": "u_lc_ctrl.u_lc_ctrl_fsm.u_lc_ctrl_signal_decode.lc_keymgr_div_o",
+     "reason": "life cycle diversification value: set once by the life cycle controller before the key manager is enabled"}
+  ]
+}

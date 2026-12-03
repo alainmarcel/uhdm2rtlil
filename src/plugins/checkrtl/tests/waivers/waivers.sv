@@ -21,8 +21,16 @@ module waivers (
     logic [3:0] leak;
     always_ff @(posedge clk_b) leak <= a_q;
 
+    // a configuration register read all over the other clock: accepted
+    // once, by its source, whatever captures it
+    logic cfg_q;
+    always_ff @(posedge clk_a) cfg_q <= d[0];
+    logic use1, use2;
+    always_ff @(posedge clk_b) use1 <= cfg_q & d[1];
+    always_ff @(posedge clk_b) use2 <= cfg_q | d[2];
+
     assign dbg     = a_q ^ d;
     assign dropped = a_q & d;
     assign status  = ^a_q;
-    assign y       = quasi_static ^ leak;
+    assign y       = quasi_static ^ leak ^ {3'b0, use1 ^ use2};
 endmodule

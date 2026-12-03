@@ -239,5 +239,84 @@ void looppath_instance(Elab &e, uint32_t ci)
 	}
 }
 
+// `rstclk`: an asynchronous set or reset that is also used as a clock.
+//
+// A reset is asserted for as long as it takes and released once; a clock
+// toggles.  A signal that is both is a design error: every edge of it
+// resets some flops while it clocks others, and the flops it clocks sample
+// what the flops it resets are in the middle of changing.
+//
+//   net     the same net is the clock of a flop and the asynchronous set or
+//           reset of another, in one module.  One finding per net.
+//   domain  a clock of the design and an asynchronous reset of the design
+//           have the same root, wherever the flops are (a reset input wired
+//           to a clock pin three levels down).  One finding per root.
+void rstclk_run(Elab &e)
+{
+	struct Use {
+		size_t bits = 0;
+		uint32_t ci = 0;
+		BitId bit = 0;
+	};
+	auto count = [](Use &use, uint32_t ci, BitId bit) {
+		if (use.bits++ == 0) {
+			use.ci = ci;
+			use.bit = bit;
+		}
+	};
+	std::map<uint32_t, Use> clocked, reset; // by root
+	std::set<uint32_t> reported;            // roots already reported as a net
+	for (uint32_t ci = 0; ci < e.ctx.size(); ci++) {
+		if (e.dc.instances_[ci].trusted)
+			continue;
+		const ModuleSeq *seq = e.dc.instances_[ci].seq;
+		const ModuleGraph &g = seq->graph();
+		std::map<CombNode, Use> clock_nets, reset_nets;
+		for (uint32_t r = 0; r < seq->regs().size(); r++) {
+			const ModuleSeq::Reg &reg = seq->regs()[r];
+			DomainId cd = e.ctx[ci].reg_domain[Elab::CLOCK][r], rd = e.ctx[ci].reg_domain[Elab::RESET][r];
+			if (reg.clock != Elab::none) {
+				count(clock_nets[reg.clock], ci, reg.q);
+				if (cd != kNoDomain)
+					for (uint32_t root : e.dc.domains_[Elab::CLOCK][cd].roots)
+						count(clocked[root], ci, reg.q);
+			}
+			for (CombNode control : reg.async)
+				if (control != Elab::none)
+					count(reset_nets[control], ci, reg.q);
+			if (rd != kNoDomain)
+				for (uint32_t root : e.dc.domains_[Elab::RESET][rd].roots)
+					count(reset[root], ci, reg.q);
+		}
+		for (auto &it : reset_nets) {
+			auto clock = clock_nets.find(it.first);
+			if (clock == clock_nets.end())
+				continue;
+			std::string name = net_name(g, it.first);
+			for (uint32_t root : e.gtrace(ci, it.first, ModuleSeq::Trace::Reset).roots)
+				reported.insert(root);
+			e.add_finding("rstclk", "net", ci, it.second.bit,
+				      stringf("%s is the asynchronous set or reset of %d flip-flop bit%s and the clock of %d (the first is %s); "
+					      "this is the first flop it resets",
+					      name, int(it.second.bits), it.second.bits == 1 ? "" : "s", int(clock->second.bits),
+					      net_name(g, CombNode(g.net(clock->second.bit)))),
+				      {"reset and clock " + name});
+		}
+	}
+	for (auto &it : reset) {
+		auto clock = clocked.find(it.first);
+		if (clock == clocked.end() || reported.count(it.first))
+			continue;
+		const std::string &name = e.dc.root_names_[it.first];
+		const ModuleGraph &cg = e.dc.instances_[clock->second.ci].seq->graph();
+		e.add_finding("rstclk", "domain", it.second.ci, it.second.bit,
+			      stringf("%s is an asynchronous set or reset of %d flip-flop bit%s and a clock of %d (the first is %s); "
+				      "this is the first flop it resets",
+				      name, int(it.second.bits), it.second.bits == 1 ? "" : "s", int(clock->second.bits),
+				      e.qualified(clock->second.ci, net_name(cg, CombNode(cg.net(clock->second.bit))))),
+			      {"reset and clock " + name});
+	}
+}
+
 } // namespace checkrtl
 YOSYS_NAMESPACE_END

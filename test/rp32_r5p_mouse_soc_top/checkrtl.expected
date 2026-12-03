@@ -237,39 +237,39 @@ Violations: 179
         input port is never used (1 bit)
    83. tcb_lite_lib_demultiplexer#(IFN=2).sub.trn_dly [1:0]  [unused]  tcb_lite_if.sv:91.11-91.18
         input port is never used (2 bits)
-   84. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].clk  [unused]
+   84. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].clk  [unused]
         input port is never used (1 bit)
-   85. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].idl  [unused]  tcb_lite_if.sv:74.11-74.14
+   85. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
-   86. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].req_dly [75:0]  [unused]
+   86. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].req_dly [75:0]  [unused]
         input port is never used (76 bits)
-   87. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].rst  [unused]
+   87. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].rst  [unused]
         input port is never used (1 bit)
-   88. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].stl  [unused]  tcb_lite_if.sv:73.11-73.14
+   88. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].stl  [unused]  tcb_lite_if.sv:73.11-73.14
         input port is never used (1 bit)
-   89. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].trn  [unused]  tcb_lite_if.sv:72.11-72.14
+   89. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].trn  [unused]  tcb_lite_if.sv:72.11-72.14
         input port is never used (1 bit)
-   90. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
+   90. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
         input port is never used (1 bit)
-   91. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].clk  [unused]
+   91. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].clk  [unused]
         input port is never used (1 bit)
-   92. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].idl  [unused]  tcb_lite_if.sv:74.11-74.14
+   92. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
-   93. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].req_dly [75:0]  [unused]
+   93. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].req_dly [75:0]  [unused]
         input port is never used (76 bits)
-   94. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].rst  [unused]
+   94. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].rst  [unused]
         input port is never used (1 bit)
-   95. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].stl  [unused]  tcb_lite_if.sv:73.11-73.14
+   95. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].stl  [unused]  tcb_lite_if.sv:73.11-73.14
         input port is never used (1 bit)
-   96. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].trn  [unused]  tcb_lite_if.sv:72.11-72.14
+   96. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].trn  [unused]  tcb_lite_if.sv:72.11-72.14
         input port is never used (1 bit)
-   97. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
+   97. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
         input port is never used (1 bit)
-   98. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).sub.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+   98. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.sub.clk  [unused]  tcb_lite_if.sv:26.18-26.21
         input port is never used (1 bit)
-   99. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+   99. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.sub.idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
-  100. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).sub.req_dly [75:0]  [unused]
+  100. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.sub.req_dly [75:0]  [unused]
         input port is never used (76 bits)
        ... and 35 more (-max-violations 100; the JSON file has them all)
 
@@ -328,10 +328,10 @@ Violations: 179
         it is computed by an operator with a constant `x` operand
    27. tcb_lite_lib_demultiplexer#(IFN=2).man[1].req [75:0]  [cell]
         it is computed by an operator with a constant `x` operand
-   28. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[0].req [74:0]  [cell]
+   28. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[0].req [74:0]  [cell]
         it is computed by an operator with a constant `x` operand, for 35 bits in 3 places:
         man[0].req [31:0], man[0].req [41:40], man[0].req [74]
-   29. tcb_lite_lib_demultiplexer#(IFN=39'b0000000000000000...).man[1].req [74:0]  [cell]
+   29. tcb_lite_lib_demultiplexer#(IFN=2)$ifcfg1.man[1].req [74:0]  [cell]
         it is computed by an operator with a constant `x` operand, for 14 bits in 3 places:
         man[1].req [7:0], man[1].req [43:40], man[1].req [74:73]
 
@@ -343,6 +343,4 @@ Summary
   unused                135        0
   xsource                29        0
   total                 179        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, power, rdc, reconv, rstsync, tristate
 ==== end of checkrtl report ====

@@ -1,0 +1,515 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 15232 flip-flop bits
+  clk_i                        15232 flip-flop bits (11287 on the clock itself, 3945 on a gated clock; 152 memory write ports)
+
+Resets: 1 asynchronous, 2 synchronous
+  reset_i                      6 flip-flop bits (asynchronous, active low)
+  reset_i                      2948 flip-flop bits (synchronous, active high on 2763 bits, low on 185)
+  unicore_lite.core_minimal.be.calculator.pipe_sys.csr.debug_mode_reg.reset_i 1 flip-flop bit (synchronous, active high)
+  (no reset)                   12277 flip-flop bits
+
+Violations: 707
+
+  dead: an instance or a case item that can have no effect
+    1. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).stat_mem_pkt_way_r [2:0]  [instance]  bp_be_dcache.sv:1221.34-1221.52
+        instance stat_mem_pkt_way_reg (bsg_dff#(width_p=3,harden_p=0,strength_p=1)): none of its
+        outputs can reach anything observable
+    2. bp_fe_icache#(bp_params_p=0,coherent_p=0,sets_p=64,assoc_p=8,+3 more).invalid_exist  [instance]  bp_fe_icache.sv:418.9-418.22
+        instance pe_invalid (bsg_priority_encode#(width_p=8,lo_to_hi_p=1)): none of its outputs can
+        reach anything observable
+    3. bp_uce#(bp_params_p=0,uce_mem_data_width_p=512,assoc_p=8,sets_p=64,+8 more).critical_pending  [instance]  bp_uce.sv:437.9-437.25
+        instance critical_pending_reg (bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=0)): none
+        of its outputs can reach anything observable
+    4. bp_uce#(bp_params_p=0,uce_mem_data_width_p=512,assoc_p=8,sets_p=64,+8 more).critical_pending  [instance]  bp_uce.sv:437.9-437.25
+        instance critical_pending_reg (bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=0)): none
+        of its outputs can reach anything observable
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).state_r [0]  [path]  bp_be_dcache.sv:185.63-185.70
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on
+        cache_req_yumi_i after 36 levels and goes through state_n [0] (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache)
+    2. bsg_cache_sbuf_queue#(width_p=107).el0_r [0]  [path]  bsg_cache_sbuf_queue.v:28.23-28.28
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
+        cache.addr_tag_v [0], enters this instance on el0_en_i after 40 levels; 1 more register of
+        this instance ends a path from the same start: el1_r (41) (in instance cache.sbuf.sbq)
+    3. bsg_counter_clear_up#(max_val_p=63,init_val_p=0,ptr_width_lp=6,disable_overflow_warning_p=1).count_o [0]  [path]  bsg_counter_clear_up.v:23.39-23.46
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on up_i
+        after 38 levels (in 2 instances, the first is unicore_lite.icache_uce.index_counter)
+    4. bsg_counter_up_down#(max_val_p=3,init_val_p=0,max_step_p=1,step_width_lp=1,+1 more).count_o [0]  [path]  bsg_counter_up_down.v:41.39-41.46
+        the longest combinational path into this register is 45 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on up_i
+        after 44 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.num_els_counter)
+    5. bsg_dff#(width_p=1,harden_p=0,strength_p=1).data_r  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        cache.addr_tag_v [0], enters this instance on data_i after 43 levels (in 64 instances, the
+        first is cache.data_mem.synth.nz.bk[63].mem_1rw_sync.synth.nz.llr.read_en_dff)
+    6. bsg_dff#(width_p=3,harden_p=0,strength_p=1).data_r [2]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 46 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
+        instance on data_i [2] after 46 levels (in 5 instances, the first is
+        unicore_lite.core_minimal.be.scheduler.fp_regfile.bypass[2].rs_r_v_reg)
+    7. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [52]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 74 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.reservation_reg.data_o [236], enters this instance
+        on data_i [52] after 74 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_fma.fma_retiming_chain.chained.genblk1[1].ch_reg)
+    8. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [53]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 58 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.reservation_reg.data_o [236], enters this instance
+        on data_i [53] after 58 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_aux.retiming_chain.chained.genblk1[1].ch_reg)
+    9. bsg_dff#(width_p=204,harden_p=0,strength_p=1).data_r [33]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 65 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.exc_stage_reg.data_o [86], enters this instance on
+        data_i [33] after 65 levels (in instance
+        unicore_lite.core_minimal.be.calculator.exc_stage_reg)
+   10. bsg_dff#(width_p=337,harden_p=0,strength_p=1).data_r [99]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
+        instance on data_i [99] after 43 levels (in instance
+        unicore_lite.core_minimal.be.calculator.reservation_reg)
+   11. bsg_dff#(width_p=480,harden_p=0,strength_p=1).data_r [5]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 66 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.exc_stage_reg.data_o [86], enters this instance on
+        data_i [5] after 66 levels (in instance
+        unicore_lite.core_minimal.be.calculator.comp_stage_reg)
+   12. bsg_dff_en#(width_p=5,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+        the longest combinational path into this register is 44 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
+        instance on en_i after 43 levels (in 5 instances, the first is
+        unicore_lite.core_minimal.be.scheduler.fp_regfile.bypass[2].rs_addr_reg)
+   13. bsg_dff_en#(width_p=26,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
+        after 42 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.l1_lrsc.load_reserved_addr)
+   14. bsg_dff_en#(width_p=64,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+        the longest combinational path into this register is 44 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
+        after 43 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.st_data_tv_reg)
+   15. bsg_dff_en#(width_p=96,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
+        after 42 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.tv_stage_reg)
+   16. bsg_dff_en#(width_p=115,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+        the longest combinational path into this register is 46 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
+        after 45 levels (in 2 instances, the first is
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.wbuf_entry1_reg)
+   17. bsg_dff_en#(width_p=213,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
+        after 42 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.dm_stage_reg)
+   18. bsg_dff_en#(width_p=512,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
+        after 42 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.ld_data_tv_reg)
+   19. bsg_dff_reset#(width_p=1,reset_val_p=0,harden_p=0).data_r  [path]  bsg_dff_reset.v:10.22-10.28
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on data_i
+        after 41 levels (in 3 instances, the first is
+        unicore_lite.loopback.loopback_buffer.dff_full)
+   20. bsg_dff_reset#(width_p=1,reset_val_p=0,harden_p=0).data_r  [path]  bsg_dff_reset.v:10.22-10.28
+        the longest combinational path into this register is 42 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on data_i
+        after 42 levels (in 2 instances, the first is
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.v_dm_reg)
+   21. bsg_dff_reset#(width_p=15,reset_val_p=0,harden_p=0).data_r [9]  [path]  bsg_dff_reset.v:10.22-10.28
+        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.reservation_reg.data_o [246], enters this instance
+        on data_i [9] after 57 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_sys.csr.mstatus_reg)
+   22. bsg_dff_reset#(width_p=72,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset.v:10.22-10.28
+        the longest combinational path into this register is 47 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on data_i
+        [0] after 47 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.bypass_reg)
+   23. bsg_dff_reset_en#(width_p=24,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset_en.v:20.24-20.30
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
+        instance on data_i [0] after 43 levels (in instance
+        unicore_lite.core_minimal.be.scheduler.fe_queue_fifo.issue_reg)
+   24. bsg_dff_reset_en#(width_p=100,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset_en.v:20.24-20.30
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
+        after 42 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.tl_stage_reg)
+   25. bsg_dff_reset_half#(width_p=1).data_r  [path]  bsg_dff_reset_half.v:24.24-24.30
+        the longest combinational path into this register is 42 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on data_i
+        after 42 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.v_tv_reg)
+   26. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=0).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on clear_i
+        after 38 levels (in instance unicore_lite.icache_uce.critical_pending_reg)
+   27. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=0).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
+        the longest combinational path into this register is 45 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on set_i
+        after 44 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.td.gdirty_reg)
+   28. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=1).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on clear_i
+        after 39 levels (in 2 instances, the first is unicore_lite.icache_uce.mem_cmd_done_reg)
+   29. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=1).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
+        the longest combinational path into this register is 44 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on set_i
+        after 42 levels (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.l1_lrsc.load_reserved_v_reg)
+   30. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).nz.addr_r [0]  [path]
+        the longest combinational path into this register is 44 levels deep (limit 40); it starts at
+        cache.addr_tag_v [0], enters this instance on v_i after 42 levels and goes through
+        nz.read_en (in 64 instances, the first is cache.data_mem.synth.nz.bk[63].mem_1rw_sync.synth)
+   31. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [0]  [path]
+        the longest combinational path into this register is 48 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
+        instance on r0_v_i after 47 levels; 1 more register of this instance ends a path from the
+        same start: nz.r1_addr_r (48) (in instance
+        unicore_lite.core_minimal.be.scheduler.int_regfile.tworonew.rf.synth)
+   32. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [0]  [path]
+        the longest combinational path into this register is 48 levels deep (limit 40); it starts at
+        unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
+        instance on r0_v_i after 47 levels; 2 more registers of this instance end a path from the
+        same start: nz.r1_addr_r (48), nz.r2_addr_r (48) (in instance
+        unicore_lite.core_minimal.be.scheduler.fp_regfile.threeronew.rf.synth)
+
+  undriven: a signal that is read but has no driver
+    1. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).hit_tl [7:0]  [undriven]  bp_be_dcache.sv:310.60-310.66
+        wire has no driver (8 bits); used by: port B[0] of cell
+        $auto$expression.cpp:operator()$N ($add); port B[0] of cell
+        $auto$expression.cpp:operator()$N ($add); port B[0] of cell
+        $auto$expression.cpp:operator()$N ($add) (and 13 more)
+    2. bp_tlb#(bp_params_p=0,els_1g_p=0,els_4k_p=8,pte_width_p=64,+4 more).data_1g_high_r [16:0]  [undriven]  bp_tlb.sv:159.51-159.65
+        wire has no driver (17 bits); used by: port data_i[136] of cell one_hot_sel_high
+        (bsg_mux_one_hot#(width_p=17,els_p=9,harden_p=1))
+    3. bsg_bus_pack#(width_p=512,unit_width_p=8).data_repl_lo [4095:3584]  [undriven]  bsg_bus_pack.sv:30.40-30.52
+        wire has no driver (512 bits); used by: port data_i[3584] of cell repl_mux
+        (bsg_mux#(width_p=512,els_p=8,harden_p=0,balanced_p=0,+1 more))
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. bp_be_calculator_top#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).bp_cache_data_mem_opcode_e  [unconnected]
+        wire is neither driven nor used (1 bit)
+    2. bp_be_calculator_top#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).bp_cache_stat_mem_opcode_e  [unconnected]
+        wire is neither driven nor used (1 bit)
+    3. bp_be_calculator_top#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).bp_cache_tag_mem_opcode_e  [unconnected]
+        wire is neither driven nor used (1 bit)
+    4. bp_be_calculator_top#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [31:0]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (32 bits) [same net as \dispatch_pkt_i [0]]
+    5. bp_be_calculator_top#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [278:233]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (46 bits) [same net as \dispatch_pkt_i [233]]
+    6. bp_be_calculator_top#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [290:289]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (2 bits) [same net as \dispatch_pkt_i [289]]
+    7. bp_be_calculator_top#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [334:296]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (39 bits) [same net as \dispatch_pkt_i [296]]
+    8. bp_be_calculator_top#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).ptw_fill_pkt [79:0]  [unconnected]  bp_be_calculator_top.sv:108.24-108.36
+        wire is neither driven nor used (80 bits)
+    9. bp_be_cmd_queue#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).rptr_n [1:0]  [unused]  bp_be_cmd_queue.sv:34.36-34.42
+        wire is driven but never used (2 bits); driven by: port rptr_n_o[0] of cell ft
+        (bsg_fifo_tracker#(els_p=4,ptr_width_lp=2))
+   10. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cfg_bus_cast_i [24:0]  [unused]  bp_common_log_defines.svh:34.18-34.32
+        wire is never used (25 bits) [same net as \cfg_bus_i [0]]
+   11. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cfg_bus_cast_i [26]  [unused]  bp_common_log_defines.svh:34.18-34.32
+        wire is never used (1 bit) [same net as \cfg_bus_i [26]]
+   12. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cfg_bus_i [24:0]  [unused]  bp_be_csr.sv:23.46-23.55
+        input port is never used (25 bits) [same net as \cfg_bus_cast_i [0]]
+   13. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cfg_bus_i [26]  [unused]  bp_be_csr.sv:23.46-23.55
+        input port is never used (1 bit) [same net as \cfg_bus_cast_i [26]]
+   14. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dcsr_r [9:8]  [unused]  bp_common_rv64_csr_defines.svh:1032.23-1032.29
+        wire is driven but never used (2 bits); driven by: port data_o[8] of cell dcsr_reg
+        (bsg_dff_reset#(width_p=11,reset_val_p=0,harden_p=0))
+   15. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).debug_mode_n  [unconnected]  bp_be_csr.sv:74.9-74.21
+        wire is neither driven nor used (1 bit)
+   16. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).ebreak_v_li  [unused]  bp_be_csr.sv:166.8-166.19
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:Or$N]; driven by:
+        port Y[0] of cell $or$bp_be_csr.sv:166$N ($or)
+   17. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).frf_w_v_i  [unused]  bp_be_csr.sv:35.46-35.55
+        input port is never used (1 bit)
+   18. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).retire_pkt_cast_i [129:99]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (31 bits) [same net as \retire_pkt_i [99]]
+   19. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).retire_pkt_cast_i [210]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (1 bit) [same net as \retire_pkt_i [210]]
+   20. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).retire_pkt_i [129:99]  [unused]  bp_be_csr.sv:33.46-33.58
+        input port is never used (31 bits) [same net as \retire_pkt_cast_i [99]]
+   21. bp_be_csr#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).retire_pkt_i [210]  [unused]  bp_be_csr.sv:33.46-33.58
+        input port is never used (1 bit) [same net as \retire_pkt_cast_i [210]]
+   22. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).bp_cache_data_mem_opcode_e  [unconnected]
+        wire is neither driven nor used (1 bit)
+   23. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).bp_cache_stat_mem_opcode_e  [unconnected]
+        wire is neither driven nor used (1 bit)
+   24. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).bp_cache_tag_mem_opcode_e  [unconnected]
+        wire is neither driven nor used (1 bit)
+   25. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).byte_alignment[3].sigext  [unused]
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:And$N]; driven
+        by: port Y[0] of cell $and$bp_be_dcache.sv:647$N ($and)
+   26. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).cache_req_credits_empty_i  [unused]  bp_be_dcache.sv:150.54-150.79
+        input port is never used (1 bit)
+   27. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).cache_req_credits_full_i  [unused]  bp_be_dcache.sv:149.54-149.78
+        input port is never used (1 bit)
+   28. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).cache_req_critical_data_i  [unused]  bp_be_dcache.sv:146.54-146.79
+        input port is never used (1 bit)
+   29. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).cache_req_critical_tag_i  [unused]  bp_be_dcache.sv:145.54-145.78
+        input port is never used (1 bit)
+   30. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).cfg_bus_cast_i [26:0]  [unused]  bp_common_log_defines.svh:34.18-34.32
+        wire is never used (27 bits) [same net as \cfg_bus_i [0]]
+   31. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).cfg_bus_i [26:0]  [unused]  bp_be_dcache.sv:118.39-118.48
+        input port is never used (27 bits) [same net as \cfg_bus_cast_i [0]]
+   32. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).data_dm_n [63:0]  [unused]  bp_be_dcache.sv:615.29-615.38
+        wire is driven but never used (64 bits) [same net as $auto$rtlil.cc:Mux$N [0]];
+        driven by: port Y[0] of cell $mux$bp_be_dcache.sv:615$N ($mux)
+   33. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).dcache_pkt_cast_i [88:78]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (11 bits) [same net as \dcache_pkt_i [78]]
+   34. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).decode_dm_r [12:10]  [unused]  bp_be_dcache.sv:595.25-595.36
+        wire is driven but never used (3 bits); driven by: port data_o[33] of cell dm_stage_reg
+        (bsg_dff_en#(width_p=213,harden_p=1,strength_p=1))
+   35. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).final_v_o  [unused]  bp_be_dcache.sv:132.40-132.49
+        output port is not read by any instance of the module (1 bit) [same net as
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$bp_be_dcache.sv:672$N
+        ($and)
+   36. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).is_miss  [unused]  bp_be_dcache.sv:187.8-187.15
+        wire is driven but never used (1 bit) [same net as $eq$bp_be_dcache.sv:187$N_Y]; driven
+        by: port Y[0] of cell $eq$bp_be_dcache.sv:187$N ($eq)
+   37. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).paddr_tag_dm [19:0]  [unused]  bp_be_dcache.sv:602.30-602.42
+        wire is driven but never used (20 bits) [same net as \paddr_dm_r [12]]; driven by: port
+        data_o[57] of cell dm_stage_reg (bsg_dff_en#(width_p=213,harden_p=1,strength_p=1))
+   38. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).stat_mem_pkt_way_r [2:0]  [unused]  bp_be_dcache.sv:1221.34-1221.52
+        wire is driven but never used (3 bits); driven by: port data_o[0] of cell
+        stat_mem_pkt_way_reg (bsg_dff#(width_p=3,harden_p=0,strength_p=1))
+   39. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).vaddr_index_tl [5:0]  [unused]  bp_be_dcache.sv:307.30-307.44
+        wire is driven but never used (6 bits) [same net as \ld_addr_tl [6], \paddr_tl [6] and 1
+        more]; driven by: port data_o[28] of cell tl_stage_reg
+        (bsg_dff_reset_en#(width_p=100,reset_val_p=0,harden_p=0))
+   40. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).wbuf_entry_out [77:75]  [unused]  bp_be_dcache.sv:691.44-691.58
+        wire is driven but never used (3 bits); driven by: port wbuf_entry_o[75] of cell wbuf
+        (bp_be_dcache_wbuf#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...))
+   41. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).wbuf_entry_out [114:87]  [unused]  bp_be_dcache.sv:691.44-691.58
+        wire is driven but never used (28 bits); driven by: port wbuf_entry_o[87] of cell wbuf
+        (bp_be_dcache_wbuf#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...))
+   42. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).word_alignment[3].sigext  [unused]
+        wire is driven but never used (1 bit) [same net as $auto$rtlil.cc:And$N]; driven
+        by: port Y[0] of cell $and$bp_be_dcache.sv:511$N ($and)
+   43. bp_be_dcache_decoder#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dcache_pkt [77:0]  [unused]  bp_be_dcache_decoder.sv:20.22-20.32
+        wire is never used (78 bits) [same net as \pkt_i [0]]
+   44. bp_be_dcache_decoder#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).pkt_i [77:0]  [unused]  bp_be_dcache_decoder.sv:16.57-16.62
+        input port is never used (78 bits) [same net as \dcache_pkt [0]]
+   45. bp_be_dcache_wbuf#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).bypass_data_masked [63:0]  [unconnected]  bp_be_dcache_wbuf.sv:167.30-167.48
+        wire is neither driven nor used (64 bits)
+   46. bp_be_dcache_wbuf#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).load_addr_i [2:0]  [unused]  bp_be_dcache_wbuf.sv:33.45-33.56
+        input port is never used (3 bits)
+   47. bp_be_dcache_wbuf#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).wbuf_entry_o [77:75]  [unused]  bp_be_dcache_wbuf.sv:29.45-29.57
+        output port is not read by any instance of the module (3 bits) [same net as
+        $auto$rtlil.cc:Mux$N [75]]; driven by: port Y[75] of cell
+        $mux$bp_be_dcache_wbuf.sv:114$N ($mux)
+   48. bp_be_dcache_wbuf#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).wbuf_entry_o [114:87]  [unused]  bp_be_dcache_wbuf.sv:29.45-29.57
+        output port is not read by any instance of the module (28 bits) [same net as
+        $auto$rtlil.cc:Mux$N [87]]; driven by: port Y[87] of cell
+        $mux$bp_be_dcache_wbuf.sv:114$N ($mux)
+   49. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cfg_bus_cast_i [25:0]  [unused]  bp_common_log_defines.svh:34.18-34.32
+        wire is never used (26 bits) [same net as \cfg_bus_i [0]]
+   50. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cfg_bus_i [25:0]  [unused]  bp_be_detector.sv:33.40-33.49
+        input port is never used (26 bits) [same net as \cfg_bus_cast_i [0]]
+   51. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_cast_i [204:0]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (205 bits) [same net as \commit_pkt_i [0]]
+   52. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_i [204:0]  [unused]  bp_be_detector.sv:50.40-50.52
+        input port is never used (205 bits) [same net as \commit_pkt_cast_i [0]]
+   53. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dep_status_r [75:66]  [unused]  bp_be_detector.sv:75.28-75.40
+        wire is driven but never used (10 bits); driven by: process assignment target in clocked
+        process $proc$bp_be_detector.sv:292$N
+   54. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dep_status_r [79:77]  [unused]  bp_be_detector.sv:75.28-75.40
+        wire is driven but never used (3 bits); driven by: process assignment target in clocked
+        process $proc$bp_be_detector.sv:292$N
+   55. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [243:0]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (244 bits) [same net as \dispatch_pkt_i [0]]
+   56. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [245]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (1 bit) [same net as \dispatch_pkt_i [245]]
+   57. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [250:249]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (2 bits) [same net as \dispatch_pkt_i [249]]
+   58. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [254]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (1 bit) [same net as \dispatch_pkt_i [254]]
+   59. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [257]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (1 bit) [same net as \dispatch_pkt_i [257]]
+   60. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [270:263]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (8 bits) [same net as \dispatch_pkt_i [263]]
+   61. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [278:276]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (3 bits) [same net as \dispatch_pkt_i [276]]
+   62. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [290:289]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (2 bits) [same net as \dispatch_pkt_i [289]]
+   63. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_cast_i [335:296]  [unused]  bp_common_log_defines.svh:34.26-34.45
+        wire is never used (40 bits) [same net as \dispatch_pkt_i [296]]
+   64. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [243:0]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (244 bits) [same net as \dispatch_pkt_cast_i [0]]
+   65. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [245]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (1 bit) [same net as \dispatch_pkt_cast_i [245]]
+   66. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [250:249]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (2 bits) [same net as \dispatch_pkt_cast_i [249]]
+   67. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [254]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (1 bit) [same net as \dispatch_pkt_cast_i [254]]
+   68. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [257]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (1 bit) [same net as \dispatch_pkt_cast_i [257]]
+   69. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [270:263]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (8 bits) [same net as \dispatch_pkt_cast_i [263]]
+   70. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [278:276]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (3 bits) [same net as \dispatch_pkt_cast_i [276]]
+   71. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [290:289]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (2 bits) [same net as \dispatch_pkt_cast_i [289]]
+   72. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).dispatch_pkt_i [335:296]  [unused]  bp_be_detector.sv:49.40-49.54
+        input port is never used (40 bits) [same net as \dispatch_pkt_cast_i [296]]
+   73. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).fwb_pkt_cast_i [71:0]  [unused]  bp_common_log_defines.svh:34.20-34.34
+        wire is never used (72 bits) [same net as \fwb_pkt_i [0]]
+   74. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).fwb_pkt_cast_i [79]  [unused]  bp_common_log_defines.svh:34.20-34.34
+        wire is never used (1 bit) [same net as \fwb_pkt_i [79]]
+   75. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).fwb_pkt_i [71:0]  [unused]  bp_be_detector.sv:52.40-52.49
+        input port is never used (72 bits) [same net as \fwb_pkt_cast_i [0]]
+   76. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).fwb_pkt_i [79]  [unused]  bp_be_detector.sv:52.40-52.49
+        input port is never used (1 bit) [same net as \fwb_pkt_cast_i [79]]
+   77. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).isd_status_cast_i [105:31]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (75 bits) [same net as \isd_status_i [31]]
+   78. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).isd_status_i [105:31]  [unused]  bp_be_detector.sv:36.40-36.52
+        input port is never used (75 bits) [same net as \isd_status_cast_i [31]]
+   79. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).iwb_pkt_cast_i [71:0]  [unused]  bp_common_log_defines.svh:34.20-34.34
+        wire is never used (72 bits) [same net as \iwb_pkt_i [0]]
+   80. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).iwb_pkt_cast_i [78]  [unused]  bp_common_log_defines.svh:34.20-34.34
+        wire is never used (1 bit) [same net as \iwb_pkt_i [78]]
+   81. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).iwb_pkt_i [71:0]  [unused]  bp_be_detector.sv:51.40-51.49
+        input port is never used (72 bits) [same net as \iwb_pkt_cast_i [0]]
+   82. bp_be_detector#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).iwb_pkt_i [78]  [unused]  bp_be_detector.sv:51.40-51.49
+        input port is never used (1 bit) [same net as \iwb_pkt_cast_i [78]]
+   83. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cfg_bus_cast_i [25:0]  [unused]  bp_common_log_defines.svh:34.18-34.32
+        wire is never used (26 bits) [same net as \cfg_bus_i [0]]
+   84. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cfg_bus_i [25:0]  [unused]  bp_be_director.sv:33.41-33.50
+        input port is never used (26 bits) [same net as \cfg_bus_cast_i [0]]
+   85. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).cmd_empty_o  [unused]  bp_be_director.sv:41.41-41.52
+        output port is not read by any instance of the module (1 bit); driven by: port empty_o[0] of
+        cell fe_cmd_fifo
+        (bp_be_cmd_queue#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...))
+   86. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_cast_i [1:0]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (2 bits) [same net as \commit_pkt_i [0]]
+   87. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_cast_i [5:3]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (3 bits) [same net as \commit_pkt_i [3]]
+   88. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_cast_i [7]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (1 bit) [same net as \commit_pkt_i [7]]
+   89. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_cast_i [123:53]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (71 bits) [same net as \commit_pkt_i [53]]
+   90. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_cast_i [203:163]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (41 bits) [same net as \commit_pkt_i [163]]
+   91. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_i [1:0]  [unused]  bp_be_director.sv:51.41-51.53
+        input port is never used (2 bits) [same net as \commit_pkt_cast_i [0]]
+   92. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_i [5:3]  [unused]  bp_be_director.sv:51.41-51.53
+        input port is never used (3 bits) [same net as \commit_pkt_cast_i [3]]
+   93. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_i [7]  [unused]  bp_be_director.sv:51.41-51.53
+        input port is never used (1 bit) [same net as \commit_pkt_cast_i [7]]
+   94. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_i [123:53]  [unused]  bp_be_director.sv:51.41-51.53
+        input port is never used (71 bits) [same net as \commit_pkt_cast_i [53]]
+   95. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).commit_pkt_i [203:163]  [unused]  bp_be_director.sv:51.41-51.53
+        input port is never used (41 bits) [same net as \commit_pkt_cast_i [163]]
+   96. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).is_boot  [unused]  bp_be_director.sv:76.8-76.15
+        wire is driven but never used (1 bit) [same net as $eq$bp_be_director.sv:76$N_Y]; driven
+        by: port Y[0] of cell $eq$bp_be_director.sv:76$N ($eq)
+   97. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).is_fence  [unused]  bp_be_director.sv:77.8-77.16
+        wire is driven but never used (1 bit) [same net as $eq$bp_be_director.sv:77$N_Y]; driven
+        by: port Y[0] of cell $eq$bp_be_director.sv:77$N ($eq)
+   98. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).is_reset  [unused]  bp_be_director.sv:75.8-75.16
+        wire is driven but never used (1 bit) [same net as $eq$bp_be_director.sv:75$N_Y]; driven
+        by: port Y[0] of cell $eq$bp_be_director.sv:75$N ($eq)
+   99. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).isd_status_cast_i [30:0]  [unused]  bp_common_log_defines.svh:34.24-34.41
+        wire is never used (31 bits) [same net as \isd_status_i [0]]
+  100. bp_be_director#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...,all_cfgs_gp=99968'b0000000000000000...).isd_status_i [30:0]  [unused]  bp_be_director.sv:36.41-36.53
+        input port is never used (31 bits) [same net as \isd_status_cast_i [0]]
+       ... and 531 more (-max-violations 100; the JSON file has them all)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. bp_me_cord_to_id#(bp_params_p=0,all_cfgs_gp=99968'b0000000000000000...).lce_id1_o [3:0]  [assign]  bp_me_cord_to_id.sv:17.42-17.51
+        a procedural assignment gives it `x` on some path
+    2. bsg_mem_1r1w_sync_synth#(width_p=2,els_p=2048,read_write_same_addr_p=0,addr_width_lp=11,+1 more).memrd_mem_DATA [1:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    3. bsg_mem_1r1w_sync_synth#(width_p=2,els_p=2048,read_write_same_addr_p=0,addr_width_lp=11,+1 more).nz.r_addr_r [10:0]  [assign]
+        a procedural assignment gives it `x` on some path
+    4. bsg_mem_1r1w_sync_synth#(width_p=50,els_p=64,read_write_same_addr_p=0,addr_width_lp=6,+1 more).memrd_mem_DATA [49:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    5. bsg_mem_1r1w_sync_synth#(width_p=50,els_p=64,read_write_same_addr_p=0,addr_width_lp=6,+1 more).nz.r_addr_r [5:0]  [assign]
+        a procedural assignment gives it `x` on some path
+    6. bsg_mem_1r1w_synth#(width_p=24,els_p=8,read_write_same_addr_p=1,addr_width_lp=3,+1 more).memrd_mem_DATA [23:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    7. bsg_mem_1r1w_synth#(width_p=64,els_p=2,read_write_same_addr_p=0,addr_width_lp=1,+1 more).memrd_mem_DATA [63:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    8. bsg_mem_1r1w_synth#(width_p=64,els_p=8,read_write_same_addr_p=0,addr_width_lp=3,+1 more).memrd_mem_DATA [63:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+    9. bsg_mem_1r1w_synth#(width_p=86,els_p=4,read_write_same_addr_p=0,addr_width_lp=2,+1 more).memrd_mem_DATA [85:1]  [cell]
+        it is computed by an operator with a constant `x` operand
+   10. bsg_mem_1r1w_synth#(width_p=108,els_p=8,read_write_same_addr_p=0,addr_width_lp=3,+1 more).memrd_mem_DATA [107:1]  [cell]
+        it is computed by an operator with a constant `x` operand
+   11. bsg_mem_1r1w_synth#(width_p=576,els_p=8,read_write_same_addr_p=0,addr_width_lp=3,+1 more).memrd_mem_DATA [575:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   12. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=7,els_p=64,latch_last_read_p=1,addr_width_lp=6).memrd_mem_DATA [6:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   13. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=7,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   14. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=64,latch_last_read_p=1,addr_width_lp=6).memrd_mem_DATA [14:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   15. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   16. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=128,latch_last_read_p=1,addr_width_lp=7).memrd_mem_DATA [14:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   17. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=15,els_p=128,latch_last_read_p=1,addr_width_lp=7).nz.addr_r [6:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   18. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=168,els_p=128,latch_last_read_p=1,addr_width_lp=7).memrd_mem_DATA [167:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   19. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=168,els_p=128,latch_last_read_p=1,addr_width_lp=7).nz.addr_r [6:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   20. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=184,els_p=64,latch_last_read_p=1,addr_width_lp=6).memrd_mem_DATA [183:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   21. bsg_mem_1rw_sync_mask_write_bit_synth#(width_p=184,els_p=64,latch_last_read_p=1,addr_width_lp=6).nz.addr_r [5:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   22. bsg_mem_1rw_sync_synth#(width_p=8,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).memrd_mem_DATA [7:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   23. bsg_mem_1rw_sync_synth#(width_p=8,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).nz.addr_r [8:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   24. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).memrd_mem_DATA [7:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   25. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).nz.addr_r [9:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   26. bsg_mem_1rw_sync_synth#(width_p=64,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).memrd_mem_DATA [63:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   27. bsg_mem_1rw_sync_synth#(width_p=64,els_p=512,latch_last_read_p=1,addr_width_lp=9,+1 more).nz.addr_r [8:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   28. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA [63:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   29. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA_1 [63:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   30. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [4:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   31. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r1_addr_r [4:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   32. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA [65:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   33. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA_1 [65:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   34. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).memrd_mem_DATA_2 [65:0]  [cell]
+        it is computed by an operator with a constant `x` operand
+   35. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [4:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   36. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r1_addr_r [4:0]  [assign]
+        a procedural assignment gives it `x` on some path
+   37. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r2_addr_r [4:0]  [assign]
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  dead                    4        0
+  depth                  32        0
+  undriven                3        0
+  unused                631        0
+  xsource                37        0
+  total                 707        0
+  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, fsm, initonly, latch,
+  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate
+==== end of checkrtl report ====

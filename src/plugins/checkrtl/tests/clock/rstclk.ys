@@ -1,0 +1,12 @@
+# A set or reset that is also a clock: 2 findings.
+#   y[2]  `strobe` sets it and clocks y[1]              (net)
+#   y[3]  `por` resets it and clocks u_mid.u_leaf.q     (domain)
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top rstclk
+checkrtl -rule rstclk -expect rstclk 2
+design -reset
+# and through read_verilog
+read_verilog -sv rstclk.sv
+hierarchy -check -top rstclk
+checkrtl -rule rstclk -expect rstclk 2

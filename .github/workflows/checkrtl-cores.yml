@@ -1,0 +1,120 @@
+# checkrtl on a few large cores (test/checkrtl_cores/): OpenTitan Earlgrey
+# (`top_earlgrey`, with its constraint file and its waivers) and BlackParrot
+# (`bp_unicore`), both from the sources in the Surelog submodule.
+#
+# For each core: Surelog, read_uhdm, hierarchy, then every rule of `checkrtl`
+# (test/checkrtl_cores.py).  The run checks itself: it fails when a tool
+# fails or when the report of a core is not the one in its checkrtl.expected.
+# When a report differs: look at the difference, then fix the code or the
+# waivers, or record the new report with `checkrtl_cores.py --update`.
+#
+# The time and peak memory of each step are in the job summary.  Measured
+# locally (2026-12-02, 32 threads): Earlgrey Surelog 14 s / 1.7 GB, read +
+# check 41 s / 2.6 GB; BlackParrot Surelog 47 s / 7.7 GB, read + check 64 s /
+# 6.1 GB.
+#
+# Nightly, on demand, and on a pull request that touches the cores, their
+# runner or this file.  (checkrtl.yml runs the small designs on every pull
+# request.)
+name: checkrtl cores
+
+on:
+  schedule:
+    - cron: "23 9 * * *"   # every day, 09:23 UTC, after the core sweeps
+  pull_request:
+    paths:
+      - 'test/checkrtl_cores/**'
+      - 'test/checkrtl_cores.py'
+      - '.github/workflows/checkrtl-cores.yml'
+  workflow_dispatch:
+    inputs:
+      cores:
+        description: "Cores to run (empty: all)"
+        required: false
+        default: ""
+
+concurrency:
+  group: checkrtl-cores-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cores:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential cmake git python3 python3-pip pkg-config \
+          libssl-dev zlib1g-dev libtcmalloc-minimal4 uuid-dev tcl-dev \
+          libffi-dev libreadline-dev bison flex libfl-dev libunwind-dev \
+          libgoogle-perftools-dev ccache help2man
+
+    - name: Setup GCC-13
+      run: |
+        sudo apt install -y g++-13
+        sudo ln -sf /usr/bin/g++-13 /usr/bin/g++
+        sudo ln -sf /usr/bin/gcc-13 /usr/bin/gcc
+        sudo ln -sf /usr/bin/gcov-13 /usr/bin/gcov
+
+    - name: Setup ccache
+      uses: hendrikmuhs/ccache-action@v1.2
+      with:
+        # Shares the warm cache with ci.yml / regression-sharded.
+        key: uhdm2rtlil-build-${{ runner.os }}
+        restore-keys: |
+          uhdm2rtlil-build-
+        max-size: 2G
+
+    - name: Build project
+      run: |
+        pip3 install orderedmultidict
+        echo "CC=ccache gcc" >> $GITHUB_ENV
+        echo "CXX=ccache g++" >> $GITHUB_ENV
+        ccache --set-config=max_size=2G
+        ccache --set-config=compression=true
+        rm -rf build/CMakeCache.txt build/CMakeFiles/
+        make -j4 CC="ccache gcc" CXX="ccache g++" CPU_CORES=4
+
+    - name: Run checkrtl on the cores
+      shell: bash
+      run: |
+        python3 test/checkrtl_cores.py --cores ${{ github.event.inputs.cores }} \
+          --out build/checkrtl_cores | tee build/checkrtl_cores_console.txt
+
+    - name: Publish summary
+      if: always()
+      run: |
+        {
+          echo '## checkrtl on the large cores'
+          echo
+          if [ -f build/checkrtl_cores_console.txt ]; then
+            sed -n '/^| core /,$p' build/checkrtl_cores_console.txt
+            echo
+            echo '```'
+            grep -E '^(PASS|FAIL|UPDATED) ' build/checkrtl_cores_console.txt || true
+            echo '```'
+          else
+            echo 'The run did not start.'
+          fi
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: checkrtl-cores
+        path: |
+          build/checkrtl_cores/summary.json
+          build/checkrtl_cores/*/checkrtl.report
+          build/checkrtl_cores/*/checkrtl.json
+          build/checkrtl_cores/*/yosys.log
+          build/checkrtl_cores/*/surelog.log
+        if-no-files-found: ignore
+        retention-days: 14

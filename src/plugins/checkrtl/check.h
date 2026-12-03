@@ -76,6 +76,12 @@ struct Waiver {
 	std::string kind = "*";   // kind inside the rule, e.g. "single_flop"
 	std::string module = "*"; // module name, without the parameter suffix
 	std::string signal = "*"; // wire name (the array name for a grouped finding)
+	// For the findings that are about a path (cdc, rdc, reconv ...): where
+	// it starts and where it is, rather than the wire it ends on.
+	std::string source = "*";   // the launching register or memory, by design name (`u_a.q`, `memory u_f.storage`)
+	std::string from = "*";     // the launching clock (or reset) domain; every one of them when there are several
+	std::string to = "*";       // the capturing clock (or reset) domain
+	std::string instance = "*"; // the instance the finding is in (the first, when it stands for several)
 	std::string reason;       // why it is acceptable; required
 	int used = 0;             // how many findings it covered
 };

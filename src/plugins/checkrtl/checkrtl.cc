@@ -100,12 +100,14 @@ struct CheckRtlPass : public Pass {
 		log("    -sync-modules <file.json>\n");
 		log("        For 'cdc': module names to trust as synchronizers, as a JSON list\n");
 		log("        (or {\"synchronizers\": [...]}).  '*' and '?' are wildcards.  A\n");
-		log("        module whose name contains '_sync' is always trusted.\n");
+		log("        module whose name contains '_sync' is always trusted, unless it is\n");
+		log("        a FIFO or holds a memory.\n");
 		log("\n");
 		log("    -waivers <file.json>\n");
 		log("        Findings that are known and accepted.  A JSON list (or\n");
 		log("        {\"waivers\": [...]}) of objects with a 'reason' and any of 'rule',\n");
-		log("        'kind', 'module', 'signal'; '*' and '?' are wildcards.  A waived\n");
+		log("        'kind', 'module', 'signal', and for a crossing 'source', 'from',\n");
+		log("        'to', 'instance'; '*' and '?' are wildcards.  A waived\n");
 		log("        finding is logged but is not a warning and is not counted.  A\n");
 		log("        waiver that covers nothing is reported.  A signal can also carry\n");
 		log("        (* checkrtl_waive *) or (* checkrtl_waive = \"cdc unused\" *).\n");

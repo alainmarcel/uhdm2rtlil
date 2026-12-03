@@ -1,0 +1,56 @@
+==== checkrtl report ====
+
+Clocks: 3 domains, 5 flip-flop bits
+  clk                          3 flip-flop bits (3 on the clock itself)
+  por                          1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+  strobe                       1 flip-flop bit (1 on the clock itself)
+
+Resets: 3 asynchronous, 0 synchronous
+  por                          1 flip-flop bit (asynchronous, active high)
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  strobe                       1 flip-flop bit (asynchronous, active high)
+  (no reset)                   2 flip-flop bits
+
+Violations: 2
+
+  rstclk: an asynchronous set or reset that is also used as a clock
+    1. rstclk.y [2]  [net]  rstclk.sv:18.24-18.25
+        strobe is the asynchronous set or reset of 1 flip-flop bit and the clock of 1 (the first is
+        y [1]); this is the first flop it resets
+    2. rstclk.y [3]  [domain]  rstclk.sv:18.24-18.25
+        por is an asynchronous set or reset of 1 flip-flop bit and a clock of 1 (the first is
+        u_mid.u_leaf.q); this is the first flop it resets
+
+Summary
+  rule           violations   waived
+  rstclk                  2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 5 flip-flop bits
+  clk                          3 flip-flop bits (3 on the clock itself)
+  por                          1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+  strobe                       1 flip-flop bit (1 on the clock itself)
+
+Resets: 3 asynchronous, 0 synchronous
+  por                          1 flip-flop bit (asynchronous, active high)
+  rst_n                        1 flip-flop bit (asynchronous, active low)
+  strobe                       1 flip-flop bit (asynchronous, active high)
+  (no reset)                   2 flip-flop bits
+
+Violations: 2
+
+  rstclk: an asynchronous set or reset that is also used as a clock
+    1. rstclk.y [2]  [net]  rstclk.sv:18.24-18.25
+        strobe is the asynchronous set or reset of 1 flip-flop bit and the clock of 1 (the first is
+        y [1]); this is the first flop it resets
+    2. rstclk.y [3]  [domain]  rstclk.sv:18.24-18.25
+        por is an asynchronous set or reset of 1 flip-flop bit and a clock of 1 (the first is
+        u_mid.u_leaf.q); this is the first flop it resets
+
+Summary
+  rule           violations   waived
+  rstclk                  2        0
+  total                   2        0
+==== end of checkrtl report ====

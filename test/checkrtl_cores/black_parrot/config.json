@@ -1,0 +1,5 @@
+{
+  "top": "bp_unicore",
+  "filelist": "black_parrot.f",
+  "surelog_flags": ["-DDC"]
+}

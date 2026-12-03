@@ -25,6 +25,7 @@ the graph built from it.
 | `rstsync` | An asynchronous reset that reaches flip-flops without a reset synchronizer of their clock. |
 | `latch` | A latch inferred from a combinational block that does not assign a variable on every path. |
 | `clkdata` | A clock sampled as data, or a clock computed from register outputs. |
+| `rstclk` | An asynchronous set or reset that is also used as a clock. |
 | `clkgate` | A clock gated by an enable that no latch holds. |
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
 | `reconv` | Signals synchronized separately from one clock domain and then combined. |
@@ -428,7 +429,9 @@ top module, is analysed in its own context.
 
 **Legal synchronizers.**
 
-- An instance of a synchronizer module: its name contains `_sync`, or matches
+- An instance of a synchronizer module: its name contains `_sync` (and not
+  `fifo`, and it holds no memory: a synchronous FIFO or RAM is no
+  synchronizer), or matches
   a pattern in the file given with `-sync-modules`. The file is a JSON list of
   names, or `{"synchronizers": [...]}`; `*` and `?` are wildcards; names are
   matched without the parameter suffix of a parameterized module. Nothing
@@ -551,6 +554,19 @@ value" from being reported as a combinational loop.
 ## Clock usage
 
 The rules in `checks/clock_rules.cc` look at how the traced clocks are used.
+
+**`rstclk`**: an asynchronous set or reset that is also used as a clock. A
+reset is asserted for as long as it takes and released once; a clock toggles.
+A signal that is both resets some flops on every edge while it clocks others,
+which then sample what is in the middle of being reset: a design error.
+
+| Kind | Meaning |
+|---|---|
+| `net` | In one module, the same net is the clock of a flop and the asynchronous set or reset of another. |
+| `domain` | A clock of the design and an asynchronous reset of the design have the same root, wherever the flops are (a reset input wired to a clock pin levels below, through buffers or an inverter). |
+
+One finding per net or root, on the first flop it resets, with the number of
+flops on each side. Instances of a synchronizer module are not looked into.
 
 **`clkdata`**: clocks and data that are mixed up.
 
@@ -947,6 +963,23 @@ logged (without being a warning), is not counted, does not trip `-assert` or
   `module`, `signal`. A field that is left out matches everything; `*` and `?`
   are wildcards. `module` is the module name without its parameter suffix;
   `signal` is the wire name (the array name for a grouped finding).
+  A finding about a path (`cdc`, `rdc`, `reconv`, `cdcbus`, `rstsync`) can
+  also be chosen by where it comes from, which is what one usually accepts
+  (a configuration register, an asynchronous FIFO), rather than by each wire
+  it ends on:
+  - `source`: the launching register or memory, by its name in the design,
+    as the finding prints it (`u_cfg.mode_q`, `memory u_fifo.storage`); for
+    `cdcbus` the bus, and for `reconv` the list of signals (use wildcards:
+    `*fifo_wptr_gray*`);
+  - `from`, `to`: the launching and the capturing domain. With constraints a
+    domain is printed `clk_main (clk_main_i)`; the pattern may be the name
+    in the constraints, the root in the design, or both as printed. When
+    the signal carries several domains, `from` must match each of them;
+  - `instance`: the instance the finding is in (the first one, when the
+    finding stands for several instances of a module).
+
+  A finding with no source, domain or instance is not covered by a waiver
+  that asks for one.
 - **On the signal**: `(* checkrtl_waive *)` waives every rule on that wire,
   `(* checkrtl_waive = "cdc unused" *)` the rules listed.
 
@@ -1022,3 +1055,24 @@ or the tests. It fails when `checkrtl` crashes or times out on a design, when
 a report is not the expected one, or when its loops or multiple drivers and
 Yosys's differ on a test that `test/checkrtl_sweep_expected.txt` does not
 list.
+
+## Large cores
+
+`test/checkrtl_cores.py` runs every rule on a few large designs, each with
+its own directory under `test/checkrtl_cores/`: a `config.json` (top module,
+file list, and optionally Surelog flags, a constraint file and a waiver
+file) and the report the run must produce, `checkrtl.expected`. It prints
+the wall-clock time and peak memory of Surelog and of the yosys run
+(`read_uhdm`, `hierarchy`, `checkrtl -mt max`), and fails when a report is
+not the expected one; `--update` records the new reports. The workflow
+`checkrtl-cores.yml` runs it every night.
+
+| Core | Surelog | read + check | Findings |
+|---|---|---|---|
+| OpenTitan Earlgrey, `top_earlgrey` (7,891 instances, 77,900 flip-flop bits), with `earlgrey.sdc` and `waivers.json` | 14 s, 1.7 GB | 41 s, 2.6 GB | 1,368, and 1,168 waived |
+| BlackParrot, `bp_unicore` | 47 s, 7.7 GB | 64 s, 6.1 GB | 707 |
+
+(32 threads, 2026-12-02.) The Earlgrey waiver file is an example of waivers
+by source: ten waivers cover 1,168 findings (the data and the Gray-coded
+pointers of the asynchronous FIFOs, static configuration registers, values
+held by a handshake).
