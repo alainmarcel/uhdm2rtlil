@@ -63,31 +63,54 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 			for (CombNode control : reg.async) {
 				if (control == Elab::none)
 					continue;
-				// The register outputs of this module the reset is computed
-				// from: back through logic, not through registers.
-				std::set<CombNode> sources, seen;
-				std::vector<CombNode> todo = {control};
+				// The register outputs the reset is computed from: back
+				// through logic, not through registers, and up through the
+				// input ports of the module (a reset made in the module
+				// above for a cell that only has the flops).
+				using At = std::pair<uint32_t, CombNode>;
+				std::set<At> sources, seen;
+				std::vector<At> todo = {{ci, control}};
 				while (!todo.empty() && seen.size() < 4096) {
-					CombNode n = todo.back();
+					At at = todo.back();
 					todo.pop_back();
-					if (!seen.insert(n).second)
+					if (!seen.insert(at).second)
 						continue;
-					const std::vector<uint32_t> *regs = seq->regs_driving(n);
+					const auto &inst = e.dc.instances_[at.first];
+					const ModuleSeq *aseq = inst.seq;
+					const ModuleGraph &ag = aseq->graph();
+					CombNode n = at.second;
+					const std::vector<uint32_t> *regs = aseq->regs_driving(n);
 					if (regs != nullptr && !regs->empty()) {
-						sources.insert(n);
+						sources.insert(at);
 						continue;
 					}
-					for (auto &in : cg.in(n))
+					for (auto &in : aseq->comb().in(n))
 						if (!in.async)
-							todo.push_back(in.to);
+							todo.push_back({at.first, in.to});
+					if (inst.parent < 0 || !aseq->comb().is_net(n))
+						continue;
+					RTLIL::Cell *cell = e.dc.instances_[inst.parent].seq->insts()[inst.inst].cell;
+					for (BitId bit : ag.net_bits(NetId(n))) {
+						RTLIL::SigBit port_bit = ag.sigbit(bit);
+						if (port_bit.wire == nullptr || !port_bit.wire->port_input || port_bit.wire->port_output ||
+						    !cell->hasPort(port_bit.wire->name))
+							continue;
+						RTLIL::SigSpec actual = cell->getPort(port_bit.wire->name);
+						if (port_bit.offset >= actual.size() || actual[port_bit.offset].wire == nullptr)
+							continue;
+						CombNode above = e.dc.instances_[inst.parent].seq->net_of(actual[port_bit.offset]);
+						if (above != Elab::none)
+							todo.push_back({uint32_t(inst.parent), above});
+					}
 				}
 				if (sources.size() < 2)
 					continue;
 				std::string from;
 				int shown = 0;
-				for (CombNode source : sources)
+				for (auto &source : sources)
 					if (++shown <= 4)
-						from += (from.empty() ? "" : ", ") + e.qualified(ci, reset_net_name(g, source));
+						from += (from.empty() ? "" : ", ") +
+							e.qualified(source.first, reset_net_name(e.dc.instances_[source.first].seq->graph(), source.second));
 				if (sources.size() > 4)
 					from += stringf(" and %d more", int(sources.size()) - 4);
 				Elab::ClockUse &use = e.rstglitch_computed[from];

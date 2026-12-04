@@ -49,6 +49,7 @@ whole SoCs (OpenTitan Earlgrey in about a minute).
 | [Clocks, resets and crossings](docs/clocks_resets.md) | Clock and reset domains, crossings, synchronizers, clock gating, reset coding. |
 | [Design for test](docs/dft.md) | Scan rules with a test mode pin, and the testability measures. |
 | [Constraints, specifications and waivers](docs/inputs.md) | What the checker reads besides the design: SDC, connection rules, power domains, waivers. |
+| [Models of black boxes](docs/models.md) | `checkrtl_models`: plain-RTL models of vendor primitives and one-clock cores, read in place of the black boxes. |
 | [Internals](docs/internals.md) | Source layout, the graphs, runtime and memory, limits, how to add a check. |
 | [Tests and sweeps](docs/testing.md) | The unit tests, the sweep over the repository's tests, the large cores. |
 

@@ -1,0 +1,2 @@
+DSP48E1                                  CLK    # a DSP block
+chacha20poly1305_encrypt_decrypt_shared  clk_80p0

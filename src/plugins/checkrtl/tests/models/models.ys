@@ -1,0 +1,82 @@
+# The cases of the checkrtl_models library of wireguard-fpga (Chili.CHIPS*ba,
+# BSD-3-Clause; YosysHQ/yosys#6565): each design instantiates a vendor
+# primitive or a one-clock core and is checked with the black boxes given a
+# model.  The finding each must show, or not show, is in the header of its
+# file.
+# --- bufgmux_ctrl_data: a register of one clock of a BUFGMUX_CTRL, into its output clock with no synchronizer
+read_verilog -sv stubs.sv bufgmux_ctrl_data.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 1
+design -reset
+# --- bufgmux_ctrl_select: the select of a BUFGMUX_CTRL from either of its clocks or from a third: allowed
+read_verilog -sv stubs.sv bufgmux_ctrl_select.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 0 -expect rstglitch 0
+design -reset
+# --- bufgmux_data: a register of one clock of a mux, into its output clock with no synchronizer
+read_verilog -sv stubs.sv bufgmux_data.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 1
+design -reset
+# --- bufgmux_select: the select of a clock mux from a third clock
+read_verilog -sv stubs.sv bufgmux_select.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 2
+design -reset
+# --- core_key: the key of the crypto core from another clock
+read_verilog -sv stubs.sv core_key.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 1
+design -reset
+# --- core_key_ok: the crypto core with all its inputs of its own clock: no finding
+read_verilog -sv stubs.sv core_key_ok.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 0 -expect rstglitch 0
+design -reset
+# --- dsp48e1_enable: a clock enable of a DSP48E1 from another clock
+read_verilog -sv stubs.sv dsp48e1_enable.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 1
+design -reset
+# --- oddr_data: a register of another clock into D1 of an ODDR
+read_verilog -sv stubs.sv oddr_data.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 2
+design -reset
+# --- oddr_reset: the asynchronous reset of an ODDR computed from two registers
+read_verilog -sv stubs.sv oddr_reset.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect rstglitch 1 -expect cdc 0
+design -reset
+# --- startupe2_eos: EOS into one flop with no second stage
+read_verilog -sv stubs.sv startupe2_eos.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 1
+design -reset
+# --- startupe2_eos_sync: EOS through two flops: no finding
+read_verilog -sv stubs.sv startupe2_eos_sync.sv
+checkrtl_models -one-clock-file one-clock.txt -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 0 -expect rstglitch 0
+design -reset
+# --- a model from a directory wins over the built-in one; -no-builtin
+# leaves BUFGMUX a black box, whose select is then not seen
+read_verilog -sv bufgmux_select.sv
+checkrtl_models -dir user -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -cdc-attr none -expect cdc 0
+design -reset
+read_verilog -sv stubs.sv dsp48e1_enable.sv
+checkrtl_models -no-builtin -expect 0
+hierarchy -check -top t
+checkrtl -rule cdc -cdc-attr none -expect cdc 0

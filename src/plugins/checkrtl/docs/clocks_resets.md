@@ -314,14 +314,15 @@ Three rules after Cummings, Mills and Golson, *Asynchronous & Synchronous
 Reset Design Techniques - Part Deux* (SNUG 2003).
 
 **`rstglitch`**: an asynchronous reset computed from two or more register
-outputs of the module (`cnt == 9`, `a_q & b_q`). An asynchronous reset acts
+outputs (`cnt == 9`, `a_q & b_q`). An asynchronous reset acts
 on any pulse a flip-flop can see, and a decode of registers that do not
 switch at the same instant makes such pulses. One register output, alone or
 combined with inputs (a reset synchronizer and a test bypass), has one
 changing input and is fine. One finding per set of registers (kind
-`computed`), with the number of flip-flop bits it resets. The walk stays in
-the module: a reset computed in one module from registers of another is not
-seen.
+`computed`), with the number of flip-flop bits it resets. The walk goes up
+through the input ports of the module (a reset computed in the module above
+for a cell that only has the flops); a reset computed from registers inside
+an instance below is not seen.
 
 **`rstmix`**: the same net resets some flip-flops of a module when it is high
 and others when it is low (kind `polarity`): one group is in reset whenever

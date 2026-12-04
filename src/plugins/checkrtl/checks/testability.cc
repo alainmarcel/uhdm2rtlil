@@ -843,9 +843,13 @@ struct Scoap {
 				uint32_t amount = 0;
 				for (auto bit : b)
 					amount = add(amount, either(bit));
+				// one walk of the operand, not one per output bit: a
+				// 224-bit select out of a 57344-bit table (hdmi's
+				// packet_picker) took 36 s
+				const uint32_t some[2] = {add(add(one(a, 0), amount), 1), add(add(one(a, 1), amount), 1)};
 				for (int i = 0; i < width; i++)
 					for (int v = 0; v < 2; v++)
-						setc(y[i], v, add(add(one(a, v), amount), 1));
+						setc(y[i], v, some[v]);
 			}
 		} else {
 			// Comparisons, multipliers ...: every input bit has to be chosen.

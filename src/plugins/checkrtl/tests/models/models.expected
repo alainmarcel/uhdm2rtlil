@@ -1,0 +1,282 @@
+==== checkrtl report ====
+
+Clocks: 3 domains, 6 flip-flop bits
+  clk_a                        3 flip-flop bits (3 on the clock itself)
+  clk_m                        2 flip-flop bits (2 on the clock itself)
+  {clk_m, clk_a}               1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+      clock gate enable computed from register u_mux.s0
+      clock gate enable computed from register u_mux.s1
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   6 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. t.y  [logic]  bufgmux_ctrl_data.sv:14.18-14.19
+        register in clock {clk_m, clk_a} captures a_q, from clock clk_a, with no synchronizer: it
+        goes through combinational logic first
+        from a_q  bufgmux_ctrl_data.sv:16.16-16.19
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 4 domains, 21 flip-flop bits
+  clk_a                        7 flip-flop bits (7 on the clock itself)
+  clk_c                        1 flip-flop bit (1 on the clock itself)
+  clk_m                        7 flip-flop bits (7 on the clock itself)
+  {clk_m, clk_a}               6 flip-flop bits (0 on the clock itself, 6 on a gated clock)
+      clock gate enable computed from register g[0].u_mux.s0
+      clock gate enable computed from register g[0].u_mux.s1
+      clock gate enable computed from register g[1].u_mux.s0
+      clock gate enable computed from register g[1].u_mux.s1
+      clock gate enable computed from register g[2].u_mux.s0
+      clock gate enable computed from register g[2].u_mux.s1
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   21 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 10 flip-flop bits
+  clk_a                        5 flip-flop bits (5 on the clock itself)
+  clk_m                        4 flip-flop bits (4 on the clock itself)
+  {clk_m, clk_a}               1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+      clock gate enable computed from register u_mux.on0
+      clock gate enable computed from register u_mux.on1
+      clock gate enable computed from register u_mux.s0
+      clock gate enable computed from register u_mux.s1
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   10 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. t.y  [logic]  bufgmux_data.sv:14.18-14.19
+        register in clock {clk_m, clk_a} captures a_q, from clock clk_a, with no synchronizer: it
+        goes through combinational logic first
+        from a_q  bufgmux_data.sv:16.16-16.19
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 4 domains, 11 flip-flop bits
+  clk_a                        4 flip-flop bits (4 on the clock itself)
+  clk_c                        1 flip-flop bit (1 on the clock itself)
+  clk_m                        4 flip-flop bits (4 on the clock itself)
+  {clk_m, clk_a}               2 flip-flop bits (0 on the clock itself, 2 on a gated clock)
+      clock gate enable computed from register u_mux.on0
+      clock gate enable computed from register u_mux.on1
+      clock gate enable computed from register u_mux.s0
+      clock gate enable computed from register u_mux.s1
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   11 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. BUFGMUX.s0  [single_flop]  built-in model BUFGMUX:26.9-26.11
+        register in clock clk_a captures sel_q, from clock clk_c, with no synchronizer: its output
+        is used by logic (in instance u_mux)
+        from sel_q  bufgmux_select.sv:17.16-17.21
+    2. BUFGMUX.s1  [single_flop]  built-in model BUFGMUX:26.20-26.22
+        register in clock clk_m captures sel_q, from clock clk_c, with no synchronizer: its output
+        is used by logic (in instance u_mux)
+        from sel_q  bufgmux_select.sv:17.16-17.21
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 642 flip-flop bits
+  clk_a                        256 flip-flop bits (256 on the clock itself)
+  clk_b                        386 flip-flop bits (386 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   642 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. chacha20poly1305_encrypt_decrypt_shared.shell_i [255:0]  [single_flop]
+        register in clock clk_b captures key_q, from clock clk_a, with no synchronizer: its output
+        is used by logic (in instance u_aead)
+        from key_q  core_key.sv:16.17-16.22
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 642 flip-flop bits
+  clk_b                        642 flip-flop bits (642 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   642 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 146 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        145 flip-flop bits (145 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   146 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. DSP48E1.shell_i [0]  [single_flop]
+        register in clock clk_b captures ce_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_dsp)
+        from ce_q  dsp48e1_enable.sv:17.9-17.13
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 5 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  u_oddr.R                     2 flip-flop bits (synchronous, active high)
+  (no reset)                   3 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. ODDR#(SRTYPE=1398361667).r_q [0]  [single_flop]  built-in model ODDR:32.15-32.18
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_oddr)
+        from a_q  oddr_data.sv:15.9-15.12
+    2. ODDR#(SRTYPE=1398361667).s_q [0]  [single_flop]  built-in model ODDR:32.20-32.23
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_oddr)
+        from a_q  oddr_data.sv:15.9-15.12
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 6 flip-flop bits
+  clk                          6 flip-flop bits (6 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  {e_q, d_q}                   2 flip-flop bits (asynchronous, active high)
+  (no reset)                   4 flip-flop bits
+
+Violations: 1
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. ODDR#(SRTYPE=280571235907).r_q [0]  [computed]  built-in model ODDR:32.15-32.18
+        2 flip-flop bits are asynchronously reset by a signal computed from the register outputs
+        d_q, e_q: it can glitch, and a glitch resets them; this is the first of them. Register the
+        reset, or make it synchronous (in instance u_oddr)
+
+Summary
+  rule           violations   waived
+  rstglitch               1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk                          2 flip-flop bits (2 on the clock itself)
+  u_startup.cfg_clk            1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. t.eos_q  [single_flop]  startupe2_eos.sv:14.9-14.14
+        register in clock clk captures u_startup.EOS, from clock u_startup.cfg_clk, with no
+        synchronizer: its output is used by logic
+        from u_startup.EOS  built-in model STARTUPE2:25.18-25.21
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 4 flip-flop bits
+  clk                          3 flip-flop bits (3 on the clock itself)
+  u_startup.cfg_clk            1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 5 flip-flop bits
+  clk_a                        4 flip-flop bits (2 on the clock itself, 2 on a gated clock)
+      clock gate enable computed from register u_mux.s0
+  clk_c                        1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   5 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 49 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        48 flip-flop bits (48 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   49 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====

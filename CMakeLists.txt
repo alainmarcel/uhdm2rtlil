@@ -256,6 +256,7 @@ add_custom_target(extract_clocks_resets ALL DEPENDS ${EXTRACT_CR_SO})
 set(CHECKRTL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src/plugins/checkrtl)
 set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checkrtl.cc
+    ${CHECKRTL_DIR}/models.cc
     ${CHECKRTL_DIR}/constants.cc
     ${CHECKRTL_DIR}/sdc.cc
     ${CHECKRTL_DIR}/checks/sdc_check.cc
