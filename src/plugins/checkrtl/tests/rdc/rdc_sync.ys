@@ -1,0 +1,15 @@
+# rdc: 0 findings; rdc_same: 1 (an unreset register passes the reset domain
+# on when it is in the same clock).
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top rdc
+checkrtl -expect rdc 0 -expect cdc 0
+design -reset
+# and through read_verilog
+read_verilog -sv rdc_sync.sv
+hierarchy -check -top rdc
+checkrtl -expect rdc 0 -expect cdc 0
+design -reset
+read_verilog -sv rdc_sync.sv
+hierarchy -check -top rdc_same
+checkrtl -expect rdc 1

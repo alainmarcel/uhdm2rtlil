@@ -298,6 +298,8 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 					bit_high.push_back(ff.pol_clr);
 				}
 				add_reg(ff.sig_q[k], ff.sig_d[k], net_of(ff.sig_clk[0]), controls, bit_async, bit_high);
+				if (ff.sig_q[k].wire != nullptr && ff.has_ce)
+					regs_.back().enables = size_t(ff.sig_ce.size());
 				if (ff.sig_q[k].wire != nullptr && ff.has_sr)
 					regs_.back().set_and_reset = true;
 				if (ff.sig_q[k].wire != nullptr && !ff.pol_clk)

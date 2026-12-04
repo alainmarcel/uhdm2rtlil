@@ -1,0 +1,20 @@
+# 0 findings, as written and after `proc; opt_dff` has turned the reset into
+# the SRST pin of $sdff cells.  With an enable on the first flop (srst_en) the
+# finding `sync_enable` is there in both forms.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top srst
+checkrtl -rule cdc -expect cdc 0
+design -reset
+# and through read_verilog
+read_verilog -sv srst_sync.sv
+hierarchy -check -top srst
+checkrtl -rule cdc -expect cdc 0
+proc; opt_expr; opt_clean; opt_dff; opt_clean
+checkrtl -rule cdc -expect cdc 0
+design -reset
+read_verilog -sv srst_sync.sv
+hierarchy -check -top srst_en
+checkrtl -rule cdc -expect cdc 1
+proc; opt_expr; opt_clean; opt_dff; opt_clean
+checkrtl -rule cdc -expect cdc 1

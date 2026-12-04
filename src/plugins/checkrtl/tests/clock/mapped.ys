@@ -1,0 +1,15 @@
+# A netlist after technology mapping: the flip-flops are cells of a library
+# with no description (FDRE).  checkrtl finds no clock domain, and says why
+# rather than report a clean design (YosysHQ/yosys#6565).
+read_verilog -sv <<EOT
+(* blackbox *) module FDRE (input C, CE, R, D, output Q); endmodule
+module mapped (input clk, d, output q);
+  wire m;
+  FDRE u0 (.C(clk), .CE(1'b1), .R(1'b0), .D(d), .Q(m));
+  FDRE u1 (.C(clk), .CE(1'b1), .R(1'b0), .D(m), .Q(q));
+endmodule
+EOT
+hierarchy -check -top mapped
+logger -expect warning "2 cells with no description look like flip-flops" 1
+checkrtl
+logger -check-expected

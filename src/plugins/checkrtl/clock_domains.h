@@ -142,6 +142,10 @@ public:
 		// asynchronous controls give it both a 0 and a 1.
 		bool set_and_reset = false;
 		bool clock_rising = true; // the edge it is clocked on
+		// How many of `controls`, the first ones, are load enables: the
+		// register holds its value while one is off.  The others are
+		// synchronous resets, which give it a value.
+		size_t enables = 0;
 	};
 	struct Inst {
 		RTLIL::Cell *cell;

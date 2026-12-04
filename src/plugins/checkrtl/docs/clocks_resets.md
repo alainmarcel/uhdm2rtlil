@@ -86,7 +86,7 @@ instances of a module is one finding that says how many.
 | `logic` | Captured through combinational logic, as a condition, as an enable or reset of a flip-flop cell, or after a choice among sources. |
 | `memory` | A memory written in one clock and read through a clocked port in another. |
 | `qualified` | With `-all` only: a `single_flop` crossing whose register is enabled by a signal synchronized from the clock of the data; or a `logic` crossing (the read multiplexer of an asynchronous FIFO) into a register that holds its value and loads under conditions that are all of its own clock, one of them synchronized from the clock of the data. |
-| `sync_enable` | The first flop of a synchronizer has a load enable (Golson, SNUG 2014): while it holds, a metastable value goes round through its own input. Synchronize every cycle and apply the enable after. |
+| `sync_enable` | The first flop of a synchronizer has a load enable (Golson, SNUG 2014): while it holds, a metastable value goes round through its own input. Synchronize every cycle and apply the enable after. A synchronous reset is not a load enable, in the source or as the reset pin of a `$sdff` cell. |
 
 What this means in practice:
 
@@ -131,6 +131,10 @@ of reported: the mark FPGA tools use for the first flop of a synchronizer.
 `-cdc-attr <name>` names another attribute, `-cdc-attr none` turns this off.
 The mark does not cover logic that mixes clocks before the register (kind
 `logic`): that stays a finding, as it is not something a mark can make safe.
+Nor does it cover a marked register that is seen not to be the first flop of
+a synchronizer: its output goes into logic, to another clock, to an enable,
+or nowhere. The mark waives a crossing whose second stage the checker cannot
+see (the output leaves the design, or enters an instance it does not follow).
 
 ## Reset domain crossings
 
@@ -158,7 +162,11 @@ reset domain: it is data (the storage of a FIFO, a pipeline stage), and what
 it holds after a reset is as good as what it captured. It is not reported as
 the end of a crossing (`-all` shows it); instead it passes the reset domains
 of what it captures on to whatever reads it, so `rst_a` flop → unreset flop →
-`rst_b` flop is reported at the `rst_b` flop.
+`rst_b` flop is reported at the `rst_b` flop. That holds within one clock.
+An unreset register that captures a signal of another clock is the first flop
+of a clock synchronizer (or a crossing `cdc` reports): what settles there
+settles whatever made the signal change, a reset included, so the reset
+domain ends with it and nothing after the synchronizer is an `rdc` finding.
 
 What is *not* a crossing:
 

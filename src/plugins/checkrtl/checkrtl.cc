@@ -537,6 +537,46 @@ struct CheckRtlPass : public Pass {
 		    int(cdc.instances().size()), cdc.instances().size() == 1 ? "" : "s", int(cdc.register_bits()), int(cdc.num_domains()),
 		    cdc.num_domains() == 1 ? "" : "s", int(cdc.num_domains(true)), int(cdc.sync_resets().size()),
 		    cdc.sync_resets().size() == 1 ? "" : "s");
+		// Flip-flops of a technology library (FDRE, SB_DFF, a standard
+		// cell) are cells with no description: their clock pin is not
+		// known, they are in no clock domain, and a report with no
+		// violation would read like a clean design.
+		{
+			size_t mapped = 0;
+			std::set<std::string> types;
+			for (auto module : design->selected_modules())
+				for (auto cell : module->cells()) {
+					if (!cell->type.isPublic())
+						continue;
+					RTLIL::Module *definition = design->module(cell->type);
+					if (definition != nullptr && !definition->get_blackbox_attribute())
+						continue;
+					bool has_d = false, has_q = false, has_clock = false;
+					for (auto &conn : cell->connections()) {
+						std::string port = module->twines().unescaped_str(conn.first);
+						for (auto &ch : port)
+							ch = char(toupper(ch));
+						has_d = has_d || port == "D" || port == "DI";
+						has_q = has_q || port == "Q" || port == "QN" || port == "Q_N";
+						has_clock = has_clock || port == "C" || port == "CLK" || port == "CK" || port == "CP" || port == "CLOCK" ||
+							    port == "G" || port == "GATE";
+					}
+					if (has_d && has_q && has_clock) {
+						mapped++;
+						if (types.size() < 4)
+							types.insert(cell->type.unescape());
+					}
+				}
+			if (mapped > 0) {
+				std::string names;
+				for (auto &type : types)
+					names += (names.empty() ? "" : ", ") + type;
+				log_warning("checkrtl: %d cell%s with no description look%s like flip-flops of a technology library (%s%s): "
+					    "their clock is not known, so they are in no clock domain and the clock, reset and crossing rules do "
+					    "not see them. Run checkrtl before technology mapping, or read a model of these cells.\n",
+					    int(mapped), mapped == 1 ? "" : "s", mapped == 1 ? "s" : "", names, types.size() == 4 ? " ..." : "");
+			}
+		}
 
 		// ---- Phase 4: the checks ---------------------------------------
 		log("\nPhase 4: checks.\n");

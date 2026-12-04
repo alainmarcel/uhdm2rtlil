@@ -11,6 +11,11 @@ yosys -m build/checkrtl.so -p "read_uhdm slpp_all/surelog.uhdm; hierarchy -check
 `checkrtl` never modifies the design. RTLIL is treated as immutable, and so is
 the graph built from it.
 
+It works on what the RTL describes, so run it before technology mapping. On a
+mapped netlist the flip-flops are cells of a library (`FDRE`, `SB_DFF`), whose
+clock pins it does not know: it then finds no clock domain, and prints a
+warning that says so rather than a report that reads like a clean design.
+
 ## What it checks
 
 - **Structure**: undriven, unused and multiply driven signals, combinational

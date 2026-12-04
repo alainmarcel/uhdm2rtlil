@@ -1,0 +1,11 @@
+# 1 finding, not waived, with the mark and with -cdc-attr none.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top one
+checkrtl -rule cdc -expect cdc 1
+design -reset
+# and through read_verilog
+read_verilog -sv lone.sv
+hierarchy -check -top one
+checkrtl -rule cdc -expect cdc 1
+checkrtl -rule cdc -cdc-attr none -expect cdc 1

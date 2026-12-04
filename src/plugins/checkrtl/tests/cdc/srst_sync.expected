@@ -1,0 +1,94 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst_b                        2 flip-flop bits (synchronous, active high)
+  (no reset)                   1 flip-flop bit
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst_b                        2 flip-flop bits (synchronous, active high)
+  (no reset)                   1 flip-flop bit
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst_b                        2 flip-flop bits (synchronous, active high)
+  (no reset)                   1 flip-flop bit
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst_b                        2 flip-flop bits (synchronous, active high)
+  (no reset)                   1 flip-flop bit
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. srst_en.m1  [sync_enable]  srst_sync.sv:11.14-11.16
+        first flop of a synchronizer from clock clk_a into clock clk_b has a load enable: while it
+        holds, a metastable value goes round through its own input. Synchronize every cycle and
+        apply the enable after the synchronizer
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst_b                        2 flip-flop bits (synchronous, active high)
+  (no reset)                   1 flip-flop bit
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. srst_en.m1  [sync_enable]  srst_sync.sv:11.14-11.16
+        first flop of a synchronizer from clock clk_a into clock clk_b has a load enable: while it
+        holds, a metastable value goes round through its own input. Synchronize every cycle and
+        apply the enable after the synchronizer
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====

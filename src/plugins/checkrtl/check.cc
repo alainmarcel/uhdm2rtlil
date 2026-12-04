@@ -140,8 +140,11 @@ void Reporter::report(Finding finding)
 	}
 	// A register that captures one register of another clock, straight,
 	// and says so: the designer's own mark of an intended crossing.  Logic
-	// that mixes clocks before the register stays a finding.
+	// that mixes clocks before the register stays a finding.  So does a
+	// marked register that is seen not to be the first flop of a
+	// synchronizer: nothing of its clock captures it straight.
 	if (!finding.waived && finding.wire != nullptr && finding.rule == "cdc" && finding.kind == "single_flop" &&
+	    std::find(finding.pins.begin(), finding.pins.end(), "no second stage") == finding.pins.end() &&
 	    marked_crossing(finding.wire, cdc_attr_)) {
 		finding.waived = true;
 		finding.waiver_reason = "(* " + cdc_attr_ + " *) on the register: a crossing marked as intended";

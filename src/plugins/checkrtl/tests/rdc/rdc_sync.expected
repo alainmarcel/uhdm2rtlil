@@ -1,0 +1,57 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 5 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        4 flip-flop bits (4 on the clock itself)
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_a_n                      1 flip-flop bit (asynchronous, active low)
+  rst_b_n                      1 flip-flop bit (asynchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 5 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        4 flip-flop bits (4 on the clock itself)
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_a_n                      1 flip-flop bit (asynchronous, active low)
+  rst_b_n                      1 flip-flop bit (asynchronous, active low)
+  (no reset)                   3 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 3 flip-flop bits
+  clk                          3 flip-flop bits (3 on the clock itself)
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_a_n                      1 flip-flop bit (asynchronous, active low)
+  rst_b_n                      1 flip-flop bit (asynchronous, active low)
+  (no reset)                   1 flip-flop bit
+
+Violations: 1
+
+  rdc: a signal that crosses to another reset domain without a synchronizer
+    1. rdc_same.y  [single_flop]  rdc_sync.sv:13.69-13.70
+        register reset by rst_b_n captures p, which rst_a_n resets, with no synchronizer: its output
+        leaves the module
+        from p  rdc_sync.sv:14.14-14.15
+
+Summary
+  rule           violations   waived
+  rdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====

@@ -546,7 +546,8 @@ struct DesignCdc::Elab {
 	// resets.  Without `with_inputs` only what is launched inside the
 	// instance and below it is counted: that is what the instance
 	// contributes to its outputs.
-	Launch propagate(uint32_t ci, int which, bool with_inputs)
+	// `clocks`, for the reset domains: what the clocks of this instance launch.
+	Launch propagate(uint32_t ci, int which, bool with_inputs, const Launch *clocks = nullptr)
 	{
 		const ModuleSeq *seq = dc.instances_[ci].seq;
 		const ModuleGraph &g = seq->graph();
@@ -671,6 +672,13 @@ struct DesignCdc::Elab {
 					const ModuleSeq::Reg &reg = seq->regs()[r];
 					if (ctx[ci].reg_domain[RESET][r] != kNoDomain || ctx[ci].reg_domain[CLOCK][r] == kNoDomain)
 						continue;
+					// ... unless what it captures comes from another clock:
+					// it is then the first flop of a clock synchronizer
+					// (or a crossing `cdc` reports).  What settles there
+					// settles whatever made the signal change, a reset
+					// included, so the reset domain ends with it.
+					if (clocks != nullptr && reg.d != none && carries_foreign(*clocks, CLOCK, reg.d, ctx[ci].reg_domain[CLOCK][r]))
+						continue;
 					uint32_t in = reg.d != none ? l.set[reg.d] : 0;
 					for (CombNode control : reg.controls)
 						if (control != none)
@@ -711,11 +719,11 @@ struct DesignCdc::Elab {
 	}
 
 	// What the instance contributes to its outputs, for the instance above.
-	void summarize_outputs(uint32_t ci, int which)
+	Launch summarize_outputs(uint32_t ci, int which, const Launch *clocks = nullptr)
 	{
 		const ModuleSeq *seq = dc.instances_[ci].seq;
 		const ModuleGraph &g = seq->graph();
-		Launch l = propagate(ci, which, false);
+		Launch l = propagate(ci, which, false, clocks);
 		for (auto wire : g.wires()) {
 			if (!wire->port_output)
 				continue;
@@ -729,6 +737,7 @@ struct DesignCdc::Elab {
 					ctx[ci].out_label[which][bit] = labels_of(ci, l, net);
 			}
 		}
+		return l;
 	}
 
 	// A source name found inside an instance, as it reads from anywhere in
@@ -1068,10 +1077,11 @@ struct DesignCdc::Elab {
 					todo.push_back(arc.to);
 			}
 		}
-		for (CombNode control : reg.controls)
-			if (control != none) {
-				conditions.push_back(control);
-				holds = true;
+		for (size_t i = 0; i < reg.controls.size(); i++)
+			if (reg.controls[i] != none) {
+				conditions.push_back(reg.controls[i]);
+				// an enable holds; a synchronous reset gives a value
+				holds = holds || i < reg.enables;
 			}
 		return conditions;
 	}
@@ -1200,6 +1210,7 @@ struct DesignCdc::Elab {
 	}
 
 	enum CrossingKind { SingleFlop, Logic, Memory };
+	static constexpr const char *kNoSecondStage = "no second stage";
 
 	// ---- the constraints (checks/sdc_check.cc) ---------------------------
 	bool sdc_bound = false;              // the clocks of the file were found in the design
@@ -1253,6 +1264,12 @@ struct DesignCdc::Elab {
 		std::vector<std::string> pins = {stringf("from %s %s", domain, from), stringf("to %s %s", domain, to)};
 		if (!source.empty())
 			pins.push_back("source " + source);
+		// A mark of intent (ASYNC_REG) is for the first flop of a
+		// synchronizer.  When the flop is seen not to be one (what it
+		// captures goes on into logic, to another clock, or nowhere), the
+		// mark does not waive the finding (check.cc).
+		if (kind == SingleFlop && !reset && why != "its output leaves the module" && why != "its output enters an instance")
+			pins.push_back(kNoSecondStage);
 		// "in clock clk_b" / "reset by rst_b_n" / "with no asynchronous reset"
 		std::string where = !reset ? "in clock " + to : to_domain == kNoDomain ? "with no asynchronous reset" : "reset by " + to;
 		std::string launched = reset ? "which " + from + " resets" : "from clock " + from;
@@ -1507,9 +1524,9 @@ struct DesignCdc::Elab {
 		// An instance comes after the one above it, so walking backwards
 		// handles every instance before the one that contains it.
 		for (uint32_t ci = uint32_t(ctx.size()); ci-- > 0;) {
-			summarize_outputs(ci, CLOCK);
+			Launch clocks = summarize_outputs(ci, CLOCK);
 			if (want_reset)
-				summarize_outputs(ci, RESET);
+				summarize_outputs(ci, RESET, &clocks);
 		}
 		profile.lap("4 launch domains");
 		for (uint32_t ci = 0; ci < ctx.size(); ci++) {
@@ -1518,7 +1535,7 @@ struct DesignCdc::Elab {
 			seed_children(ci, CLOCK, clocks);
 			Launch resets;
 			if (want_reset) {
-				resets = propagate(ci, RESET, true);
+				resets = propagate(ci, RESET, true, &clocks);
 				seed_children(ci, RESET, resets);
 			}
 			if (trusted)
