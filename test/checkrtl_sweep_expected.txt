@@ -20,3 +20,15 @@ combloop  typedef_2d_unpacked_elem_select     yosys-only
 combloop  func_local_read_before_write_loop   checkrtl-only
 
 
+
+# A combinational process that assigns part of a signal holds a copy of the
+# whole of it: the bits it never assigns come in as themselves (`$0\x = \x`)
+# and go out unchanged (`update \x $0\x`).  yosys `check` counts that as a
+# driver next to the cell that really drives the bits; checkrtl does not
+# (#1799), and yosys agrees once `proc` has run (`proc; check` is clean).
+multidriven  array_elem_field_write_whole_default  yosys-only
+multidriven  comb_loop_runtime_exit                yosys-only
+multidriven  mixed_array_elem_field_write_loop     yosys-only
+multidriven  struct_member_trailing_index          yosys-only
+multidriven  sync_nested_zero_trip_loop_write      yosys-only
+multidriven  unpacked_2d_comb_dyn_row              yosys-only
