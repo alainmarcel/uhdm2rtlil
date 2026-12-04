@@ -190,8 +190,11 @@ the reset net of each flip-flop was launched, in terms of clock domains
 
 The flops of a reset synchronizer take the raw reset on purpose. They are
 recognised by what they capture: a constant, or the output of another such
-stage with the same clock and reset. Instances of a synchronizer module are
-not looked into. There is one finding per reset and per pair of clock
+stage with the same clock and reset. The value is followed across module
+boundaries, so a synchronizer whose stages are instances of a flop module,
+with the constant tied at the instance two levels up, is recognised too.
+Instances of a synchronizer module are not looked into. There is one finding
+per reset and per pair of clock
 domains, on the first flop concerned, with the number of bits involved.
 
 ## Clock usage

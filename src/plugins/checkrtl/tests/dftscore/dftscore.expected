@@ -114,7 +114,7 @@ Summary
 ==== checkrtl report ====
 
 Clocks: 1 domain, 15 flip-flop bits
-  clk                          14 flip-flop bits (10 on the clock itself, 3 on a gated clock, 1 on a divided clock)
+  clk                          14 flip-flop bits (11 on the clock itself, 2 on a gated clock, 1 on a divided clock)
       divided clock from register u0.div
   (clock not identified)       1 flip-flop bit; 'cdc' and 'rdc' leave them out
 

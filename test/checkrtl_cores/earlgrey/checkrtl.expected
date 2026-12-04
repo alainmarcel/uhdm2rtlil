@@ -77,7 +77,7 @@ Resets: 4 asynchronous, 237 synchronous
 Constraints: test/checkrtl_cores/earlgrey/earlgrey.sdc
   8 clocks, 2 case-analysis bits (108569 nets constant)
 
-Violations: 1061, 1149 waived
+Violations: 1055, 1149 waived
 
   cdc: a signal that crosses to another clock domain without a synchronizer
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [logic]  alert_handler_ping_timer.sv:108.34-108.39
@@ -369,14 +369,6 @@ Violations: 1061, 1149 waived
         u_clkmgr.u_main_cg.i_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o
         prim_generic_flop.sv:15.28-15.31
    55. prim_generic_flop#(Width=1,ResetValue=0).q_o  [logic]  prim_generic_flop.sv:15.28-15.31
-        register in clock clk_io (clk_io_i) captures
-        u_rstmgr.u_0_sys.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o, from
-        clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
-        (in instance
-        u_rstmgr.u_cpu_reset_synced.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
-        from u_rstmgr.u_0_sys.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o 
-        prim_generic_flop.sv:15.28-15.31
-   56. prim_generic_flop#(Width=1,ResetValue=0).q_o  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_main (clk_main_i) captures
         u_otp_ctrl.gen_partitions[5].gen_buffered.u_part_buf.u_otp_ctrl_ecc_reg.data_q, from clock
         clk_io (clk_io_i), with no synchronizer: it goes through combinational logic first (in
@@ -384,33 +376,33 @@ Violations: 1061, 1149 waived
         u_keymgr.u_ctrl.u_key_valid_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_otp_ctrl.gen_partitions[5].gen_buffered.u_part_buf.u_otp_ctrl_ecc_reg.data_q 
         otp_ctrl_ecc_reg.sv:35.40-35.46
-   57. prim_generic_flop#(Width=1,ResetValue=0).q_o  [logic]  prim_generic_flop.sv:15.28-15.31
+   56. prim_generic_flop#(Width=1,ResetValue=0).q_o  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_main (clk_main_i) captures
         u_rv_core_ibex.u_prim_esc_receiver.i_decode_esc.level_q, from clock clk_io (clk_io_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_rv_core_ibex.u_prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_rv_core_ibex.u_prim_esc_receiver.i_decode_esc.level_q 
         prim_diff_decode.sv:40.18-40.25
-   58. prim_generic_flop#(Width=3,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
+   57. prim_generic_flop#(Width=3,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_aon (clk_aon_i) captures
         u_nmi_gen.gen_esc_sev[0].i_prim_esc_receiver.i_decode_esc.level_q, from clock clk_io
         (clk_io_i), with no synchronizer: it goes through combinational logic first (in instance
         u_pwrmgr.i_cdc.i_slow_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_nmi_gen.gen_esc_sev[0].i_prim_esc_receiver.i_decode_esc.level_q 
         prim_diff_decode.sv:40.18-40.25
-   59. prim_generic_flop#(Width=3,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
+   58. prim_generic_flop#(Width=3,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures u_pwrmgr.i_cdc.slow_reset_en_o, from clock
         clk_aon (clk_aon_i), with no synchronizer: it goes through combinational logic first (in
         instance
         u_pwrmgr.i_cdc.i_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_pwrmgr.i_cdc.slow_reset_en_o  pwrmgr_cdc.sv:24.33-24.48
-   60. prim_generic_flop#(Width=3,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
+   59. prim_generic_flop#(Width=3,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_aon (clk_aon_i) captures u_pwrmgr.u_esc_rx.i_decode_esc.level_q, from
         clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic first (in
         instance
         u_pwrmgr.i_cdc.i_slow_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_pwrmgr.u_esc_rx.i_decode_esc.level_q  prim_diff_decode.sv:40.18-40.25
-   61. prim_generic_flop#(Width=3,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
+   60. prim_generic_flop#(Width=3,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_pwrmgr.i_cdc.i_slow_ext_req_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o,
         from clock clk_aon (clk_aon_i), with no synchronizer: it goes through combinational logic
@@ -419,86 +411,86 @@ Violations: 1061, 1149 waived
         from
         u_pwrmgr.i_cdc.i_slow_ext_req_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o
         prim_generic_flop.sv:15.28-15.31
-   62. prim_generic_flop#(Width=3,ResetValue=0).q_o [2]  [logic]  prim_generic_flop.sv:15.28-15.31
+   61. prim_generic_flop#(Width=3,ResetValue=0).q_o [2]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures u_pwrmgr.i_cdc.slow_wakeup_en_o, from clock
         clk_aon (clk_aon_i), with no synchronizer: it goes through combinational logic first (in
         instance
         u_pwrmgr.i_cdc.i_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_pwrmgr.i_cdc.slow_wakeup_en_o  pwrmgr_cdc.sv:23.31-23.47
-   63. prim_generic_flop#(Width=5,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
+   62. prim_generic_flop#(Width=5,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, from clock clk_usb (clk_usb_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.syncevent.prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o  usbdev_linkstate.sv:26.22-26.34
-   64. prim_generic_flop#(Width=5,ResetValue=0).q_o [2]  [logic]  prim_generic_flop.sv:15.28-15.31
+   63. prim_generic_flop#(Width=5,ResetValue=0).q_o [2]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, from clock clk_usb (clk_usb_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.syncevent.prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o  usbdev_linkstate.sv:26.22-26.34
-   65. prim_generic_flop#(Width=5,ResetValue=0).q_o [3]  [logic]  prim_generic_flop.sv:15.28-15.31
+   64. prim_generic_flop#(Width=5,ResetValue=0).q_o [3]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_rst_state_q, from clock clk_usb (clk_usb_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.syncevent.prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_rst_state_q 
         usbdev_linkstate.sv:61.38-61.54
-   66. prim_generic_flop#(Width=5,ResetValue=0).q_o [4]  [logic]  prim_generic_flop.sv:15.28-15.31
+   65. prim_generic_flop#(Width=5,ResetValue=0).q_o [4]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, from clock clk_usb (clk_usb_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.syncevent.prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o  usbdev_linkstate.sv:26.22-26.34
-   67. prim_generic_flop#(Width=10,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
+   66. prim_generic_flop#(Width=10,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, from clock clk_usb (clk_usb_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.i_usbdev_iomux.cdc_io_to_sys.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o  usbdev_linkstate.sv:26.22-26.34
-   68. prim_generic_flop#(Width=10,ResetValue=0).q_o [6:5]  [logic]  prim_generic_flop.sv:15.28-15.31
+   67. prim_generic_flop#(Width=10,ResetValue=0).q_o [6:5]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx.usb_d_o, from clock clk_usb (clk_usb_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.i_usbdev_iomux.cdc_io_to_sys.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
         from u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx.usb_d_o  usb_fs_tx.sv:22.16-22.23
-   69. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).a_rdata_o [31:0]  [logic]  prim_generic_ram_2p.sv:25.28-25.37
+   68. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).a_rdata_o [31:0]  [logic]  prim_generic_ram_2p.sv:25.28-25.37
         register in clock clk_io (clk_io_i) captures memory mem, from clock clk_main (clk_main_i),
         clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in instance
         u_usbdev.u_memory_2p.u_mem.gen_generic.u_impl_generic)
         from memory mem  prim_generic_ram_2p.sv:39.25-39.28
-   70. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=1,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
+   69. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=1,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.i_ping_timer.i_prim_lfsr)
         from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
-   71. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=32,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
+   70. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=32,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
         register in clock clk_main (clk_main_i) captures u_lc_ctrl.lc_otp_token_o, from clock clk_io
         (clk_io_i), with no synchronizer: it goes through combinational logic first (in instance
         u_flash_ctrl.u_lfsr)
         from u_lc_ctrl.lc_otp_token_o  lc_ctrl.sv:52.54-52.68
-   72. prim_packer#(InW=64,OutW=64,HintByteData=1).stored_data [127:0]  [logic]  prim_packer.sv:37.23-37.34
+   71. prim_packer#(InW=64,OutW=64,HintByteData=1).stored_data [127:0]  [logic]  prim_packer.sv:37.23-37.34
         register in clock clk_main (clk_main_i) captures
         u_otp_ctrl.gen_partitions[2].gen_buffered.u_part_buf.dout_gate_q, from clock clk_io
         (clk_io_i), with no synchronizer: it is selected among several sources (in instance
         u_kmac.u_msgfifo.u_packer)
         from u_otp_ctrl.gen_partitions[2].gen_buffered.u_part_buf.dout_gate_q 
         otp_ctrl_part_buf.sv:149.25-149.36
-   73. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   72. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in 3
         instances, the first is u_pwrmgr.u_reg.u_escalate_reset_status)
         from u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o 
         prim_generic_flop.sv:15.28-15.31
-   74. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   73. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_aes.u_aes_core.u_aes_control.clear_in_out_status, from clock clk_main (clk_main_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_aes_val)
         from u_aes.u_aes_core.u_aes_control.clear_in_out_status  aes_control.sv:148.15-148.34
-   75. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   74. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_clkmgr.u_clk_main_hmac_hint_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o,
         from clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic
@@ -506,141 +498,146 @@ Violations: 1061, 1149 waived
         from
         u_clkmgr.u_clk_main_hmac_hint_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o
         prim_generic_flop.sv:15.28-15.31
-   76. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   75. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_kmac.idle_o, from clock clk_main
         (clk_main_i), with no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_kmac_val)
         from u_kmac.idle_o  kmac.sv:45.16-45.22
-   77. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   76. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_otbn.u_reg.u_reg_if.tl_o, from clock clk_main
         (clk_main_i), with no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_otbn_val)
         from u_otbn.u_reg.u_reg_if.tl_o  tlul_adapter_reg.sv:21.19-21.23
-   78. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   77. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_13)
         from u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
-   79. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   78. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_16)
         from u_entropy_src.u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
-   80. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   79. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_14)
         from u_keymgr.u_fault_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
-   81. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   80. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_15)
         from u_keymgr.u_op_err_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
-   82. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   81. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in 4 instances, the first is
         u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_2)
         from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
-   83. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   82. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe.in_ep_current_o, from clock clk_main
         (clk_main_i), clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in 12
         instances, the first is u_usbdev.u_reg.u_in_sent_sent_11)
         from u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe.in_ep_current_o 
         usb_fs_nb_in_pe.sv:30.33-30.48
-   84. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
+   83. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe.out_ep_current_o, from clock clk_main
         (clk_main_i), clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in 12
         instances, the first is u_usbdev.u_reg.u_configin_11_pend_11)
         from u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe.out_ep_current_o 
         usb_fs_nb_out_pe.sv:30.34-30.50
-   85. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
+   84. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in 4 instances, the first is
         u_alert_handler.i_reg_wrap.u_reg.u_classd_clren)
         from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
-   86. pwrmgr#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).lowpwr_cfg_wen  [logic]  pwrmgr.sv:133.9-133.23
+   85. pwrmgr#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).lowpwr_cfg_wen  [logic]  pwrmgr.sv:133.9-133.23
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr)
         from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
-   87. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).ip_clk_en_q  [logic]  pwrmgr_fsm.sv:100.9-100.20
+   86. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).ip_clk_en_q  [logic]  pwrmgr_fsm.sv:100.9-100.20
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
         from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
-   88. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).reset_cause_q [1:0]  [logic]  pwrmgr_fsm.sv:91.17-91.30
+   87. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).reset_cause_q [1:0]  [logic]  pwrmgr_fsm.sv:91.17-91.30
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
         from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
-   89. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [logic]  pwrmgr_fsm.sv:96.20-96.27
+   88. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [logic]  pwrmgr_fsm.sv:96.20-96.27
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
         from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
-   90. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).info_o [1]  [logic]  pwrmgr_wake_info.sv:21.37-21.43
+   89. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).info_o [1]  [logic]  pwrmgr_wake_info.sv:21.37-21.43
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_wake_info)
         from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
-   91. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).record_en  [logic]  pwrmgr_wake_info.sv:24.9-24.18
+   90. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).record_en  [logic]  pwrmgr_wake_info.sv:24.9-24.18
         register in clock clk_io (clk_io_i) captures
         u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_pwrmgr.i_wake_info)
         from u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o 
         prim_generic_flop.sv:15.28-15.31
-   92. rv_plic_gateway#(N_SOURCE=99).ia [32:1]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   91. rv_plic_gateway#(N_SOURCE=99).ia [32:1]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures u_gpio.intr_hw.intr_o, from clock clk_io
         (clk_io_i), with no synchronizer: it goes through combinational logic first (in instance
         u_rv_plic.u_gateway)
         from u_gpio.intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
-   93. rv_plic_gateway#(N_SOURCE=99).ia [33]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   92. rv_plic_gateway#(N_SOURCE=99).ia [33]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_tx_watermark.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
         from u_uart.uart_core.intr_hw_tx_watermark.intr_o  prim_intr_hw.sv:28.29-28.35
-   94. rv_plic_gateway#(N_SOURCE=99).ia [34]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   93. rv_plic_gateway#(N_SOURCE=99).ia [34]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_watermark.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
         from u_uart.uart_core.intr_hw_rx_watermark.intr_o  prim_intr_hw.sv:28.29-28.35
-   95. rv_plic_gateway#(N_SOURCE=99).ia [35]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   94. rv_plic_gateway#(N_SOURCE=99).ia [35]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures u_uart.uart_core.intr_hw_tx_empty.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic
         first (in instance u_rv_plic.u_gateway)
         from u_uart.uart_core.intr_hw_tx_empty.intr_o  prim_intr_hw.sv:28.29-28.35
-   96. rv_plic_gateway#(N_SOURCE=99).ia [36]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   95. rv_plic_gateway#(N_SOURCE=99).ia [36]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_overflow.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
         from u_uart.uart_core.intr_hw_rx_overflow.intr_o  prim_intr_hw.sv:28.29-28.35
-   97. rv_plic_gateway#(N_SOURCE=99).ia [37]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   96. rv_plic_gateway#(N_SOURCE=99).ia [37]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_frame_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
         from u_uart.uart_core.intr_hw_rx_frame_err.intr_o  prim_intr_hw.sv:28.29-28.35
-   98. rv_plic_gateway#(N_SOURCE=99).ia [38]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   97. rv_plic_gateway#(N_SOURCE=99).ia [38]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_break_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
         from u_uart.uart_core.intr_hw_rx_break_err.intr_o  prim_intr_hw.sv:28.29-28.35
-   99. rv_plic_gateway#(N_SOURCE=99).ia [39]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   98. rv_plic_gateway#(N_SOURCE=99).ia [39]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures u_uart.uart_core.intr_hw_rx_timeout.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic
         first (in instance u_rv_plic.u_gateway)
         from u_uart.uart_core.intr_hw_rx_timeout.intr_o  prim_intr_hw.sv:28.29-28.35
-  100. rv_plic_gateway#(N_SOURCE=99).ia [40]  [logic]  rv_plic_gateway.sv:22.24-22.26
+   99. rv_plic_gateway#(N_SOURCE=99).ia [40]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_parity_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
         from u_uart.uart_core.intr_hw_rx_parity_err.intr_o  prim_intr_hw.sv:28.29-28.35
-       ... and 161 more (-max-violations 100; the JSON file has them all)
+  100. rv_plic_gateway#(N_SOURCE=99).ia [41]  [logic]  rv_plic_gateway.sv:22.24-22.26
+        register in clock clk_main (clk_main_i) captures u_spi_device.u_reg.u_intr_state_rxf.q, from
+        clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic first (in
+        instance u_rv_plic.u_gateway)
+        from u_spi_device.u_reg.u_intr_state_rxf.q  prim_subreg.sv:26.25-26.26
+       ... and 160 more (-max-violations 100; the JSON file has them all)
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).abstractauto_q [31:0]  [logic]  WAIVED  dm_csrs.sv:166.39-166.53
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
@@ -2713,10 +2710,10 @@ Violations: 1061, 1149 waived
         instance on done_i after 44 levels and goes through state_d (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.u_erase)
    12. flash_phy_prog#(NumBanks=2,InfosPerBank=10,PagesPerBank=128,WordsPerPage=256,+25 more).packed_data [31]  [path]  flash_phy_prog.sv:76.43-76.54
-        the longest combinational path into this register is 241 levels deep (limit 40); it starts
+        the longest combinational path into this register is 240 levels deep (limit 40); it starts
         at u_xbar_main.u_sm1_30.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr [0], enters this
-        instance on mask_i [31] after 240 levels; 3 more registers of this instance end a path from
-        the same start: mask_q (240), idx (144), state_q (144) (in 2 instances, the first is
+        instance on mask_i [31] after 239 levels; 3 more registers of this instance end a path from
+        the same start: mask_q (239), idx (144), state_q (144) (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.gen_prog_data.u_prog)
    13. flash_phy_rd#(NumBanks=2,InfosPerBank=10,PagesPerBank=128,WordsPerPage=256,+25 more).alloc_q [0]  [path]  flash_phy_rd.sv:246.22-246.29
         the longest combinational path into this register is 152 levels deep (limit 40); it starts
@@ -2847,13 +2844,13 @@ Violations: 1061, 1149 waived
         after 40 levels and goes through otp_prog_error_d; 1 more register of this instance ends a
         path from the same start: trans_success_q (42) (in instance u_lc_ctrl)
    36. lc_ctrl#(AlertAsyncOn=3,IdcodeValue=1,RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,+105 more).token_invalid_error_q  [path]  lc_ctrl.sv:209.41-209.62
-        the longest combinational path into this register is 388 levels deep (limit 40); it starts
+        the longest combinational path into this register is 384 levels deep (limit 40); it starts
         at u_otp_ctrl.u_otp_ctrl_token_const.state [0], enters this instance on otp_lc_data_i [592]
-        after 384 levels and goes through token_invalid_error_d (in instance u_lc_ctrl)
+        after 380 levels and goes through token_invalid_error_d (in instance u_lc_ctrl)
    37. lc_ctrl_fsm#(RndCnstLcKeymgrDivInvalid=1575975009,RndCnstLcKeymgrDivTestDevRma=-2132259151,RndCnstLcKeymgrDivProduction=1286354821,A0=0,+75 more).lc_state_q [0]  [path]  lc_ctrl_fsm.sv:94.29-94.39
-        the longest combinational path into this register is 388 levels deep (limit 40); it starts
+        the longest combinational path into this register is 384 levels deep (limit 40); it starts
         at u_otp_ctrl.u_otp_ctrl_token_const.state [0], enters this instance on all_zero_token_i
-        [64] after 384 levels and goes through hashed_tokens [64], hashed_token_mux [0], lc_state_d
+        [64] after 380 levels and goes through hashed_tokens [64], hashed_token_mux [0], lc_state_d
         [0] (in instance u_lc_ctrl.u_lc_ctrl_fsm)
    38. otbn#(RegFile=0,AlertAsyncOn=3,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5,+29 more).busy_q  [path]  otbn.sv:52.17-52.23
         the longest combinational path into this register is 48 levels deep (limit 40); it starts at
@@ -2970,10 +2967,10 @@ Violations: 1061, 1149 waived
         u_otp_ctrl.u_reg.u_direct_access_address.q [0], enters this instance on otp_rvalid_i after
         37 levels and goes through cnt_en, cnt_d [0] (in instance
         u_otp_ctrl.gen_partitions[6].gen_lifecycle.u_part_buf)
-   59. otp_ctrl_scrmbl#(RndCnstKey=631845188,RndCnstDigestConst=2073236335,RndCnstDigestIV=998346310,NumSramKeyReqSlots=2,+134 more).key_state_q [0]  [path]  otp_ctrl_scrmbl.sv:118.46-118.57
+   59. otp_ctrl_scrmbl#(RndCnstKey=631845188,RndCnstDigestConst=2073236335,RndCnstDigestIV=998346310,NumSramKeyReqSlots=2,+134 more).key_state_q [64]  [path]  otp_ctrl_scrmbl.sv:118.46-118.57
         the longest combinational path into this register is 69 levels deep (limit 40); it starts at
         u_xbar_main.u_asf_28.reqfifo.fifo_rptr [0], enters this instance on cmd_i [0] after 61
-        levels and goes through key_state_sel [0], key_state_d [0]; 5 more registers of this
+        levels and goes through key_state_sel [0], key_state_d [64]; 5 more registers of this
         instance end a path from the same start: data_shadow_q (67), data_state_q (67), idx_state_q
         (66), digest_state_q (63), +1 more (in instance u_otp_ctrl.u_scrmbl)
    60. prim_alert_sender#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).alert_nq  [path]  prim_alert_sender.sv:101.37-101.45
@@ -3194,9 +3191,9 @@ Violations: 1061, 1149 waived
         registers of this instance end a path from the same start: gen_normal_fifo.fifo_wptr (66),
         gen_normal_fifo.storage (65) (in instance u_tl_adapter_eflash.u_rspfifo)
    99. prim_fifo_sync#(Width=64,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [0]  [path]
-        the longest combinational path into this register is 242 levels deep (limit 40); it starts
+        the longest combinational path into this register is 241 levels deep (limit 40); it starts
         at u_xbar_main.u_sm1_30.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr [0], enters this
-        instance on wdata_i [31] after 240 levels (in 2 instances, the first is
+        instance on wdata_i [31] after 239 levels (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.u_rd.u_mask_storage)
   100. prim_fifo_sync#(Width=67,Pass=0,Depth=2,OutputZeroIfEmpty=1).gen_normal_fifo.storage [0]  [path]
         the longest combinational path into this register is 166 levels deep (limit 40); it starts
@@ -4015,44 +4012,19 @@ Violations: 1061, 1149 waived
 
   rstsync: an asynchronous reset that reaches flip-flops without a reset synchronizer of their clock
     1. prim_generic_flop#(Width=1,ResetValue=0).q_o  [unsynchronized]  prim_generic_flop.sv:15.28-15.31
-        asynchronous reset rstmgr_ast_i is generated in clock clk_aon (clk_aon_i) and resets 2
-        flip-flop bits of clock clk_main (clk_main_i) without a reset synchronizer in that clock;
-        this is the first of them (in instance
-        u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic)
-    2. prim_generic_flop#(Width=1,ResetValue=0).q_o  [unsynchronized]  prim_generic_flop.sv:15.28-15.31
-        asynchronous reset rstmgr_ast_i is generated in clock clk_aon (clk_aon_i) and resets 2
-        flip-flop bits of clock clk_usb (clk_usb_i) without a reset synchronizer in that clock; this
-        is the first of them (in instance
-        u_rstmgr.u_aon_por_usb.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic)
-    3. prim_generic_flop#(Width=1,ResetValue=0).q_o  [unsynchronized]  prim_generic_flop.sv:15.28-15.31
-        asynchronous reset rstmgr_ast_i is generated in clock clk_aon (clk_aon_i) and resets 6
-        flip-flop bits of clock clk_io (clk_io_i) without a reset synchronizer in that clock; this
-        is the first of them (in instance
-        u_rstmgr.u_aon_por_io_div4.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic)
-    4. prim_generic_flop#(Width=1,ResetValue=0).q_o  [unsynchronized]  prim_generic_flop.sv:15.28-15.31
-        asynchronous reset rstmgr_ast_i is generated in clock clk_io (clk_io_i) and resets 2
-        flip-flop bits of clock clk_aon (clk_aon_i) without a reset synchronizer in that clock; this
-        is the first of them (in instance
-        u_rstmgr.u_aon_sys_aon.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic)
-    5. prim_generic_flop#(Width=1,ResetValue=0).q_o  [unsynchronized]  prim_generic_flop.sv:15.28-15.31
         asynchronous reset rstmgr_ast_i is generated in clock clk_io (clk_io_i) and resets 2
         flip-flop bits of clock clk_usb (clk_usb_i) without a reset synchronizer in that clock; this
         is the first of them (in instance
         u_rstmgr.u_aon_usb.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic)
-    6. prim_generic_flop#(Width=1,ResetValue=0).q_o  [unsynchronized]  prim_generic_flop.sv:15.28-15.31
-        asynchronous reset rstmgr_ast_i is generated in clock clk_io (clk_io_i) and resets 6
-        flip-flop bits of clock clk_main (clk_main_i) without a reset synchronizer in that clock;
-        this is the first of them (in instance
-        u_rstmgr.u_0_sys.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic)
-    7. prim_intr_hw#(Width=1,FlopOutput=1).intr_o  [unsynchronized]  prim_intr_hw.sv:28.29-28.35
+    2. prim_intr_hw#(Width=1,FlopOutput=1).intr_o  [unsynchronized]  prim_intr_hw.sv:28.29-28.35
         asynchronous reset rstmgr_ast_i is generated in clock clk_main (clk_main_i) and resets 127
         flip-flop bits of clock clk_io (clk_io_i) without a reset synchronizer in that clock; this
         is the first of them (in instance u_pwrmgr.intr_wakeup)
-    8. spi_device#(SramAw=9,SramDw=32,SPI_DEVICE_INTR_STATE_OFFSET=0,SPI_DEVICE_INTR_ENABLE_OFFSET=4,+13 more).txf_empty_q  [unsynchronized]  spi_device.sv:191.21-191.32
+    3. spi_device#(SramAw=9,SramDw=32,SPI_DEVICE_INTR_STATE_OFFSET=0,SPI_DEVICE_INTR_ENABLE_OFFSET=4,+13 more).txf_empty_q  [unsynchronized]  spi_device.sv:191.21-191.32
         asynchronous reset rstmgr_ast_i is generated in clock clk_io (clk_io_i) and resets 38
         flip-flop bits of clock spi_sck (dio_in_i [14]) without a reset synchronizer in that clock;
         this is the first of them (in instance u_spi_device)
-    9. spi_fwmode.tx_bitcount [0]  [unsynchronized]  spi_fwmode.sv:93.24-93.35
+    4. spi_fwmode.tx_bitcount [0]  [unsynchronized]  spi_fwmode.sv:93.24-93.35
         asynchronous reset {rstmgr_ast_i, dio_in_i [13]} is generated in clock clk_io (clk_io_i) and
         resets 6 flip-flop bits of clock spi_sck (dio_in_i [14]) without a reset synchronizer in
         that clock; this is the first of them (in instance u_spi_device.u_fwmode)
@@ -4385,7 +4357,7 @@ Violations: 1061, 1149 waived
 
 Summary
   rule           violations   waived
-  cdc                   261      673
+  cdc                   260      673
   cdcbus                 75      439
   clkgate                 2        0
   dead                   45        0
@@ -4393,9 +4365,9 @@ Summary
   fsm                     2        0
   rdc                    38        0
   reconv                 52       37
-  rstsync                 9        0
+  rstsync                 4        0
   stuck                   2        0
   unused                382        0
   xsource                 2        0
-  total                1061     1149
+  total                1055     1149
 ==== end of checkrtl report ====

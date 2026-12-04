@@ -1,0 +1,9 @@
+# -testmode test_en (1) with a constraint file that holds test_en at 0: the
+# two are different modes of the design, and nothing found with both applied
+# would mean anything.  The run stops with an error.
+read_verilog -sv sdc.sv
+hierarchy -check -top sdc
+# the same value twice is no conflict
+checkrtl -rule sdc -sdc sdc.sdc -testmode test_en=0
+logger -expect error "hold the same signal at different values" 1
+checkrtl -rule sdc -sdc sdc.sdc -testmode test_en

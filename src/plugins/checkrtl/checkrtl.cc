@@ -176,7 +176,9 @@ struct CheckRtlPass : public Pass {
 		log("        A pin held at a value during scan test (default 1); may be\n");
 		log("        repeated.  Propagated as a constant, and turns on the rules\n");
 		log("        'dftclk', 'dftrst', 'dftx', 'dftlatch', 'dfttri', 'dftpulse',\n");
-		log("        'dftscan' and 'dftscore'.\n");
+		log("        'dftscan' and 'dftscore'.  It is an error to hold a signal at\n");
+		log("        another value than a 'set_case_analysis' of the -sdc file does:\n");
+		log("        those are two modes, to check in two runs.\n");
 		log("\n");
 		log("    -sdc <file.sdc>\n");
 		log("        The constraint file of the design.  Its 'set_case_analysis' commands\n");
@@ -468,6 +470,10 @@ struct CheckRtlPass : public Pass {
 		// folded into `FALL_THROUGH & push_i` cuts what depends on `push_i`
 		// there, with or without a constraint file.
 		std::unique_ptr<DesignConstants> constants = std::make_unique<DesignConstants>(graph, sdc);
+		if (!constants->conflict().empty())
+			log_cmd_error("checkrtl: %s: these are two modes of the design. Check each mode in a run of its own, with the "
+				      "constraint file of that mode.\n",
+				      constants->conflict());
 		if (constants->constant_nets() > 0)
 			graph.set_constants(constants.get());
 		if (testmode && !sdc.loaded) {

@@ -1,11 +1,11 @@
 ==== checkrtl report ====
 
-Clocks: 2 domains, 12 flip-flop bits
+Clocks: 2 domains, 15 flip-flop bits
   clk_a                        5 flip-flop bits (5 on the clock itself)
-  clk_b                        7 flip-flop bits (7 on the clock itself)
+  clk_b                        10 flip-flop bits (10 on the clock itself)
 
 Resets: 4 asynchronous, 0 synchronous
-  por_n                        6 flip-flop bits (asynchronous, active low)
+  por_n                        9 flip-flop bits (asynchronous, active low)
   raw_rst_n                    2 flip-flop bits (asynchronous, active low)
   soft_a                       1 flip-flop bit (asynchronous, active high)
   soft_b                       1 flip-flop bit (asynchronous, active high)
@@ -14,10 +14,10 @@ Resets: 4 asynchronous, 0 synchronous
 Violations: 2
 
   rstsync: an asynchronous reset that reaches flip-flops without a reset synchronizer of their clock
-    1. rstsync.b1  [shared]  rstsync.sv:26.15-26.17
+    1. rstsync.b1  [shared]  rstsync.sv:38.15-38.17
         asynchronous reset raw_rst_n comes from outside the design and resets 2 flip-flop bits of 2
         clocks (clk_b, clk_a) without a reset synchronizer in each; this is the first of them
-    2. rstsync.b2  [unsynchronized]  rstsync.sv:36.19-36.21
+    2. rstsync.b2  [unsynchronized]  rstsync.sv:48.19-48.21
         asynchronous reset soft_a is generated in clock clk_a and resets 1 flip-flop bit of clock
         clk_b without a reset synchronizer in that clock; this is the first of them
 
@@ -28,12 +28,12 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 2 domains, 12 flip-flop bits
+Clocks: 2 domains, 15 flip-flop bits
   clk_a                        5 flip-flop bits (5 on the clock itself)
-  clk_b                        7 flip-flop bits (7 on the clock itself)
+  clk_b                        10 flip-flop bits (10 on the clock itself)
 
 Resets: 4 asynchronous, 0 synchronous
-  por_n                        6 flip-flop bits (asynchronous, active low)
+  por_n                        9 flip-flop bits (asynchronous, active low)
   raw_rst_n                    2 flip-flop bits (asynchronous, active low)
   soft_a                       1 flip-flop bit (asynchronous, active high)
   soft_b                       1 flip-flop bit (asynchronous, active high)
@@ -42,10 +42,10 @@ Resets: 4 asynchronous, 0 synchronous
 Violations: 2
 
   rstsync: an asynchronous reset that reaches flip-flops without a reset synchronizer of their clock
-    1. rstsync.b1  [shared]  rstsync.sv:26.15-26.17
+    1. rstsync.b1  [shared]  rstsync.sv:38.15-38.17
         asynchronous reset raw_rst_n comes from outside the design and resets 2 flip-flop bits of 2
         clocks (clk_b, clk_a) without a reset synchronizer in each; this is the first of them
-    2. rstsync.b2  [unsynchronized]  rstsync.sv:36.19-36.21
+    2. rstsync.b2  [unsynchronized]  rstsync.sv:48.19-48.21
         asynchronous reset soft_a is generated in clock clk_a and resets 1 flip-flop bit of clock
         clk_b without a reset synchronizer in that clock; this is the first of them
 
@@ -56,12 +56,12 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 2 domains, 12 flip-flop bits
+Clocks: 2 domains, 15 flip-flop bits
   clk_a                        5 flip-flop bits (5 on the clock itself)
-  clk_b                        7 flip-flop bits (7 on the clock itself)
+  clk_b                        10 flip-flop bits (10 on the clock itself)
 
 Resets: 4 asynchronous, 0 synchronous
-  por_n                        6 flip-flop bits (asynchronous, active low)
+  por_n                        9 flip-flop bits (asynchronous, active low)
   raw_rst_n                    2 flip-flop bits (asynchronous, active low)
   soft_a                       1 flip-flop bit (asynchronous, active high)
   soft_b                       1 flip-flop bit (asynchronous, active high)
@@ -70,10 +70,10 @@ Resets: 4 asynchronous, 0 synchronous
 Violations: 2
 
   rstsync: an asynchronous reset that reaches flip-flops without a reset synchronizer of their clock
-    1. rstsync.b1  [shared]  rstsync.sv:26.15-26.17
+    1. rstsync.b1  [shared]  rstsync.sv:38.15-38.17
         asynchronous reset raw_rst_n comes from outside the design and resets 2 flip-flop bits of 2
         clocks (clk_b, clk_a) without a reset synchronizer in each; this is the first of them
-    2. rstsync.b2  [unsynchronized]  rstsync.sv:36.19-36.21
+    2. rstsync.b2  [unsynchronized]  rstsync.sv:48.19-48.21
         asynchronous reset soft_a is generated in clock clk_a and resets 1 flip-flop bit of clock
         clk_b without a reset synchronizer in that clock; this is the first of them
 

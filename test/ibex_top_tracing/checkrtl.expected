@@ -121,11 +121,11 @@ Violations: 103
         the same start: stored_addr_q (42) (in instance
         u_ibex_top.u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i)
    21. ibex_register_file_ff#(RV32E=0,DataWidth=32,DummyInstructions=0,WordZeroVal=0).g_rf_flops[10].rf_reg_q [0]  [path]
-        the longest combinational path into this register is 46 levels deep (limit 40); it starts at
-        u_ibex_top.u_ibex_core.id_stage_i.id_fsm_q, enters this instance on wdata_a_i [0] after 46
+        the longest combinational path into this register is 45 levels deep (limit 40); it starts at
+        u_ibex_top.u_ibex_core.id_stage_i.id_fsm_q, enters this instance on wdata_a_i [0] after 45
         levels; 30 more registers of this instance end a path from the same start:
-        g_rf_flops[11].rf_reg_q (46), g_rf_flops[12].rf_reg_q (46), g_rf_flops[13].rf_reg_q (46),
-        g_rf_flops[14].rf_reg_q (46), +26 more (in instance
+        g_rf_flops[11].rf_reg_q (45), g_rf_flops[12].rf_reg_q (45), g_rf_flops[13].rf_reg_q (45),
+        g_rf_flops[14].rf_reg_q (45), +26 more (in instance
         u_ibex_top.gen_regfile_ff.register_file_i)
    22. ibex_top_tracing.instr_addr_o [2]  [path]  ibex_top_tracing.sv:60.72-60.84
         the longest combinational path to this output is 42 levels deep (limit 40); it starts at

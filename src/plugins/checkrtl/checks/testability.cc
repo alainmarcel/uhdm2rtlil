@@ -60,29 +60,43 @@ struct Analysis {
 	std::vector<double> prob, obs;
 	std::vector<bool> fixed; // a module input: stays at 1/2
 
-	explicit Analysis(RTLIL::Module *m) : module(m), sigmap(m) {}
+	// The id of each wire bit, once it has been asked for: the analysis asks
+	// for the same bits on every round, and `sigmap` and `index` are two
+	// hash lookups of a SigBit each time.  kUnseen until then.
+	const ModuleGraph &graph;
+	std::vector<int> seen;
+	static constexpr int kUnseen = -2;
+
+	explicit Analysis(const ModuleGraph &g) : module(g.module()), sigmap(g.module()), graph(g), seen(g.num_bits(), kUnseen) {}
 
 	int id(RTLIL::SigBit bit)
 	{
-		bit = sigmap(bit);
 		if (bit.wire == nullptr)
 			return -1;
+		int &slot = seen[graph.bit_id(bit)];
+		if (slot != kUnseen)
+			return slot;
+		bit = sigmap(bit);
+		if (bit.wire == nullptr)
+			return slot = -1;
 		auto it = index.find(bit);
 		if (it != index.end())
-			return it->second;
+			return slot = it->second;
 		int n = int(prob.size());
 		index[bit] = n;
 		prob.push_back(0.5);
 		obs.push_back(0.0);
 		fixed.push_back(false);
-		return n;
+		return slot = n;
 	}
 	double p(RTLIL::SigBit bit)
 	{
-		bit = sigmap(bit);
-		if (bit.wire == nullptr)
-			return bit.data == RTLIL::State::S1 ? 1.0 : bit.data == RTLIL::State::S0 ? 0.0 : 0.5;
-		return prob[id(bit)];
+		int n = id(bit);
+		if (n >= 0)
+			return prob[n];
+		if (bit.wire != nullptr)
+			bit = sigmap(bit); // a wire tied to a constant
+		return bit.data == RTLIL::State::S1 ? 1.0 : bit.data == RTLIL::State::S0 ? 0.0 : 0.5;
 	}
 	double delta = 0;
 	void set(RTLIL::SigBit bit, double value)
@@ -466,40 +480,51 @@ struct Analysis {
 			}
 		}
 	}
-	// Returns the bits assigned below `rule`, for the conditions above them.
-	void backward_case(const RTLIL::CaseRule *rule, double path, std::set<int> &assigned)
+	// Appends the bits assigned below `rule` to `assigned`, for the conditions
+	// above them.  One list for the whole process, used as a stack: a switch
+	// looks at what its cases added.  (A set per switch, merged into the one
+	// above, made a deep process cost its depth times its size.)
+	//
+	// The walk goes against the order of the text, the last statement first:
+	// what is seen flows from what is assigned last to what it was computed
+	// from, and a chain of assignments is then done in one pass instead of
+	// one pass per link.
+	void backward_case(const RTLIL::CaseRule *rule, double path, std::vector<int> &assigned)
 	{
-		for (auto &action : rule->actions) {
-			RTLIL::SigSpec lhs = action.first, rhs = action.second;
-			for (int i = 0; i < std::min(lhs.size(), rhs.size()); i++) {
-				see(rhs[i], path * o(lhs[i]));
-				int n = id(lhs[i]);
-				if (n >= 0)
-					assigned.insert(n);
-			}
-		}
-		for (auto sw : rule->switches) {
-			std::set<int> below;
+		for (auto sw_it = rule->switches.rbegin(); sw_it != rule->switches.rend(); ++sw_it) {
+			auto sw = *sw_it;
+			size_t below = assigned.size();
 			double remaining = 1;
+			std::vector<double> paths;
 			for (auto cs : sw->cases) {
 				double hit = 1.0, miss = 1;
 				for (auto &compare : cs->compare)
 					miss *= 1 - match(sw->signal, compare);
 				if (!cs->compare.empty())
 					hit = 1 - miss;
-				backward_case(cs, path * remaining * hit, below);
+				paths.push_back(path * remaining * hit);
 				remaining *= 1 - hit;
 			}
+			for (size_t k = sw->cases.size(); k-- > 0;)
+				backward_case(sw->cases[k], paths[k], assigned);
 			double best = 0;
-			for (int n : below)
-				best = std::max(best, obs[n]);
+			for (size_t i = below; i < assigned.size(); i++)
+				best = std::max(best, obs[assigned[i]]);
 			for (auto bit : sw->signal)
 				see(bit, path * best * 0.5);
 			for (auto cs : sw->cases)
 				for (auto &compare : cs->compare)
 					for (auto bit : compare)
 						see(bit, path * best * 0.5);
-			assigned.insert(below.begin(), below.end());
+		}
+		for (auto it = rule->actions.rbegin(); it != rule->actions.rend(); ++it) {
+			const RTLIL::SigSpec &lhs = it->first, &rhs = it->second;
+			for (int i = 0; i < std::min(lhs.size(), rhs.size()); i++) {
+				see(rhs[i], path * o(lhs[i]));
+				int n = id(lhs[i]);
+				if (n >= 0)
+					assigned.push_back(n);
+			}
 		}
 	}
 	const RTLIL::CaseRule *body(const ModuleGraph &graph, RTLIL::Process *proc)
@@ -538,7 +563,7 @@ struct Analysis {
 					for (auto bit : *sig)
 						see(bit, 1.0);
 		}
-		std::set<int> assigned;
+		std::vector<int> assigned;
 		backward_case(body(graph, proc), 1.0, assigned);
 	}
 };
@@ -560,33 +585,46 @@ struct Scoap {
 	std::vector<uint32_t> cc[2], co;
 	bool changed = false;
 
-	explicit Scoap(RTLIL::Module *m) : module(m), sigmap(m) {}
+	// As in Analysis: the id of each wire bit, once it has been asked for.
+	const ModuleGraph &graph;
+	std::vector<int> seen;
+	static constexpr int kUnseen = -2;
+
+	explicit Scoap(const ModuleGraph &g) : module(g.module()), sigmap(g.module()), graph(g), seen(g.num_bits(), kUnseen) {}
 
 	static uint32_t add(uint32_t a, uint32_t b) { return a >= INF || b >= INF ? INF : std::min<uint32_t>(INF, a + b); }
 	int id(RTLIL::SigBit bit)
 	{
-		bit = sigmap(bit);
 		if (bit.wire == nullptr)
 			return -1;
+		int &slot = seen[graph.bit_id(bit)];
+		if (slot != kUnseen)
+			return slot;
+		bit = sigmap(bit);
+		if (bit.wire == nullptr)
+			return slot = -1;
 		auto it = index.find(bit);
 		if (it != index.end())
-			return it->second;
+			return slot = it->second;
 		int n = int(co.size());
 		index[bit] = n;
 		cc[0].push_back(INF);
 		cc[1].push_back(INF);
 		co.push_back(INF);
-		return n;
+		return slot = n;
 	}
 	uint32_t c(RTLIL::SigBit bit, int value)
 	{
-		bit = sigmap(bit);
-		if (bit.wire == nullptr) {
+		int n = id(bit);
+		if (n >= 0)
+			return cc[value][n];
+		if (bit.wire != nullptr)
+			bit = sigmap(bit); // a wire tied to a constant
+		{
 			if (bit.data == RTLIL::State::S0 || bit.data == RTLIL::State::S1)
 				return (bit.data == RTLIL::State::S1) == (value == 1) ? 0 : INF;
 			return 0; // x: whatever is wanted
 		}
-		return cc[value][id(bit)];
 	}
 	uint32_t either(RTLIL::SigBit bit) { return std::min(c(bit, 0), c(bit, 1)); }
 	void setc(RTLIL::SigBit bit, int value, uint32_t cost)
@@ -617,6 +655,29 @@ struct Scoap {
 			best = std::min(best, o(bit));
 		return best;
 	}
+	// The saturating sum of a list of costs, and the same sum with one of
+	// them left out: what "every other bit" costs, for each bit in turn,
+	// without adding the list up again for each (a reduction over a wide
+	// bus was quadratic).  The sum saturates at INF exactly as `add` does:
+	// when a term is INF, or when the total reaches it.
+	struct Sum {
+		uint64_t finite = 0;
+		int infinite = 0;
+		void term(uint32_t cost)
+		{
+			if (cost >= INF)
+				infinite++;
+			else
+				finite += cost;
+		}
+		uint32_t without(uint32_t cost) const
+		{
+			if (infinite - (cost >= INF ? 1 : 0) > 0)
+				return INF;
+			uint64_t rest = finite - (cost >= INF ? 0 : cost);
+			return rest >= INF ? INF : uint32_t(rest);
+		}
+	};
 	uint32_t all(const RTLIL::SigSpec &sig, int value) // every bit at `value`
 	{
 		uint32_t sum = 0;
@@ -837,42 +898,34 @@ struct Scoap {
 			}
 		} else if (type.in(ID($reduce_and), ID($reduce_or), ID($reduce_bool), ID($logic_not), ID($reduce_xor), ID($reduce_xnor))) {
 			RTLIL::SigSpec a = cell->getPort(ID::A);
-			for (int i = 0; i < a.size(); i++) {
-				uint32_t others = 0;
-				for (int j = 0; j < a.size(); j++)
-					if (j != i)
-						others = add(others, type == ID($reduce_and) ? c(a[j], 1) : type.in(ID($reduce_xor), ID($reduce_xnor)) ? either(a[j]) : c(a[j], 0));
-				see(a[i], add(add(o(y[0]), others), 1));
-			}
+			auto cost = [&](RTLIL::SigBit bit) {
+				return type == ID($reduce_and) ? c(bit, 1) : type.in(ID($reduce_xor), ID($reduce_xnor)) ? either(bit) : c(bit, 0);
+			};
+			Sum sum;
+			for (auto bit : a)
+				sum.term(cost(bit));
+			for (int i = 0; i < a.size(); i++)
+				see(a[i], add(add(o(y[0]), sum.without(cost(a[i]))), 1));
 		} else if (type.in(ID($logic_and), ID($logic_or))) {
 			RTLIL::SigSpec a = cell->getPort(ID::A), b = cell->getPort(ID::B);
 			auto side = [&](const RTLIL::SigSpec &sig, const RTLIL::SigSpec &other) {
 				uint32_t open = type == ID($logic_and) ? one(other, 1) : all(other, 0);
-				for (int i = 0; i < sig.size(); i++) {
-					uint32_t quiet = 0;
-					for (int j = 0; j < sig.size(); j++)
-						if (j != i)
-							quiet = add(quiet, c(sig[j], 0));
-					see(sig[i], add(add(o(y[0]), add(quiet, open)), 1));
-				}
+				Sum sum;
+				for (auto bit : sig)
+					sum.term(c(bit, 0));
+				for (int i = 0; i < sig.size(); i++)
+					see(sig[i], add(add(o(y[0]), add(sum.without(c(sig[i], 0)), open)), 1));
 			};
 			side(a, b);
 			side(b, a);
 		} else if (type.in(ID($eq), ID($ne), ID($eqx), ID($nex))) {
 			int n = std::max(cell->getPort(ID::A).size(), cell->getPort(ID::B).size());
 			RTLIL::SigSpec a = Analysis::operand(cell, ID::A, ID::A_SIGNED, n), b = Analysis::operand(cell, ID::B, ID::B_SIGNED, n);
-			uint32_t total = 0;
+			Sum sum;
 			for (int i = 0; i < n; i++)
-				total = add(total, x(a[i], b[i], 0));
+				sum.term(x(a[i], b[i], 0));
 			for (int i = 0; i < n; i++) {
-				uint32_t own = x(a[i], b[i], 0);
-				uint32_t others = total >= INF || own >= INF ? INF : total - own;
-				if (others >= INF) {
-					others = 0;
-					for (int j = 0; j < n; j++)
-						if (j != i)
-							others = add(others, x(a[j], b[j], 0));
-				}
+				uint32_t others = sum.without(x(a[i], b[i], 0));
 				see(a[i], add(add(o(y[0]), add(others, either(b[i]))), 1));
 				see(b[i], add(add(o(y[0]), add(others, either(a[i]))), 1));
 			}
@@ -986,13 +1039,46 @@ struct Scoap {
 					for (int v = 0; v < 2; v++)
 						setc(action.first[i], v, add(c(action.second[i], v), 1));
 	}
-	void assigned_below(const RTLIL::CaseRule *rule, uint32_t &best)
+	// The walk of `walk`, for observability: a condition is seen through what
+	// is assigned below it.  `assigned` lists those bits for the whole
+	// process, used as a stack: a switch looks at what its cases added.
+	// (Going through the cases again for each switch made a deep process
+	// cost its depth times its size.)
+	// Last statement first, as in Analysis::backward_case.
+	void backward_case(const RTLIL::CaseRule *rule, uint32_t path, std::vector<int> &assigned)
 	{
-		for (auto &action : rule->actions)
-			best = std::min(best, min_obs(action.first));
-		for (auto sw : rule->switches)
-			for (auto cs : sw->cases)
-				assigned_below(cs, best);
+		for (auto sw_it = rule->switches.rbegin(); sw_it != rule->switches.rend(); ++sw_it) {
+			auto sw = *sw_it;
+			size_t below = assigned.size();
+			uint32_t earlier = 0; // none of the cases before
+			std::vector<uint32_t> paths;
+			for (auto cs : sw->cases) {
+				uint32_t here = cs->compare.empty() ? 0 : INF, away = 0;
+				for (auto &compare : cs->compare) {
+					here = std::min(here, hit(sw->signal, compare));
+					away = add(away, miss(sw->signal, compare));
+				}
+				paths.push_back(add(path, cs->compare.empty() ? earlier : here));
+				earlier = add(earlier, away);
+			}
+			for (size_t k = sw->cases.size(); k-- > 0;)
+				backward_case(sw->cases[k], paths[k], assigned);
+			uint32_t best = INF;
+			for (size_t i = below; i < assigned.size(); i++)
+				best = std::min(best, co[assigned[i]]);
+			for (auto bit : sw->signal)
+				see(bit, add(add(best, path), 1));
+		}
+		for (auto it = rule->actions.rbegin(); it != rule->actions.rend(); ++it) {
+			const RTLIL::SigSpec &lhs = it->first, &rhs = it->second;
+			for (int i = 0; i < std::min(lhs.size(), rhs.size()); i++)
+				see(rhs[i], add(add(o(lhs[i]), path), 1));
+			for (auto bit : lhs) {
+				int n = id(bit);
+				if (n >= 0)
+					assigned.push_back(n);
+			}
+		}
 	}
 	void backward(const RTLIL::CaseRule *body, RTLIL::Process *proc)
 	{
@@ -1005,21 +1091,117 @@ struct Scoap {
 					for (auto bit : *sig)
 						see(bit, 0);
 		}
-		walk(
-			body, 0,
-			[&](const RTLIL::SigSpec &lhs, const RTLIL::SigSpec &rhs, uint32_t path) {
-				for (int i = 0; i < std::min(lhs.size(), rhs.size()); i++)
-					see(rhs[i], add(add(o(lhs[i]), path), 1));
-			},
-			[&](const RTLIL::SwitchRule *sw, uint32_t path) {
-				uint32_t best = INF;
-				for (auto cs : sw->cases)
-					assigned_below(cs, best);
-				for (auto bit : sw->signal)
-					see(bit, add(add(best, path), 1));
-			});
+		std::vector<int> assigned;
+		backward_case(body, 0, assigned);
 	}
 };
+
+// The cells and the processes of a module in the order the values flow:
+// what drives a signal before what reads it.  The measures are fixed points,
+// reached by going over the module again and again; in the order the design
+// happens to list its cells a value moves one level per round, and a deep
+// combinational block (the rounds of a hash, unrolled) takes as many rounds
+// as it has levels.  In this order it takes one, plus what the registers
+// feed back.  Registers and clocked processes start the order; what is in a
+// combinational loop comes last, as listed.
+struct Step {
+	RTLIL::Cell *cell = nullptr;
+	RTLIL::Process *proc = nullptr;
+};
+
+void collect_case(const RTLIL::CaseRule *rule, std::vector<RTLIL::SigBit> &reads, std::vector<RTLIL::SigBit> &writes)
+{
+	for (auto &action : rule->actions) {
+		for (auto bit : action.first)
+			writes.push_back(bit);
+		for (auto bit : action.second)
+			reads.push_back(bit);
+	}
+	for (auto sw : rule->switches) {
+		for (auto bit : sw->signal)
+			reads.push_back(bit);
+		for (auto cs : sw->cases) {
+			for (auto &compare : cs->compare)
+				for (auto bit : compare)
+					reads.push_back(bit);
+			collect_case(cs, reads, writes);
+		}
+	}
+}
+
+std::vector<Step> flow_order(const ModuleGraph &graph)
+{
+	RTLIL::Module *module = graph.module();
+	SigMap sigmap(module);
+	std::vector<Step> steps;
+	for (auto cell : module->cells())
+		steps.push_back({cell, nullptr});
+	for (auto &it : module->processes)
+		steps.push_back({nullptr, it.second});
+	size_t n = steps.size();
+	std::vector<std::vector<RTLIL::SigBit>> reads(n);
+	std::vector<int> driver(graph.num_bits(), -1);
+	auto net = [&](RTLIL::SigBit bit) -> int {
+		bit = sigmap(bit);
+		return bit.wire == nullptr ? -1 : int(graph.bit_id(bit));
+	};
+	for (size_t i = 0; i < n; i++) {
+		std::vector<RTLIL::SigBit> writes;
+		bool clocked = false;
+		if (steps[i].cell != nullptr) {
+			RTLIL::Cell *cell = steps[i].cell;
+			clocked = cell->is_builtin_ff() && cell->hasPort(ID::CLK);
+			for (auto &conn : cell->connections())
+				for (auto bit : conn.second)
+					(cell->output(conn.first) ? writes : reads[i]).push_back(bit);
+		} else {
+			RTLIL::Process *proc = steps[i].proc;
+			for (auto sync : proc->syncs)
+				if (sync->type != RTLIL::SyncType::STa && sync->type != RTLIL::SyncType::STi)
+					clocked = true;
+			collect_case(&proc->root_case, reads[i], writes);
+		}
+		if (clocked)
+			reads[i].clear(); // a register: what it gives does not wait for what it takes
+		for (auto bit : writes) {
+			int b = net(bit);
+			if (b >= 0)
+				driver[b] = int(i);
+		}
+	}
+	std::vector<std::vector<int>> after(n);
+	std::vector<int> waiting(n, 0);
+	for (size_t i = 0; i < n; i++) {
+		for (auto bit : reads[i]) {
+			int b = net(bit);
+			int d = b < 0 ? -1 : driver[b];
+			if (d >= 0 && d != int(i)) {
+				after[d].push_back(int(i));
+				waiting[i]++;
+			}
+		}
+		std::vector<RTLIL::SigBit>().swap(reads[i]);
+	}
+	std::vector<Step> order;
+	std::vector<bool> placed(n, false);
+	std::vector<int> ready;
+	for (size_t i = n; i-- > 0;)
+		if (waiting[i] == 0)
+			ready.push_back(int(i));
+	while (!ready.empty()) {
+		int i = ready.back();
+		ready.pop_back();
+		placed[i] = true;
+		order.push_back(steps[i]);
+		for (int next : after[i])
+			if (--waiting[next] == 0)
+				ready.push_back(next);
+	}
+	for (size_t i = 0; i < n; i++)
+		if (!placed[i])
+			order.push_back(steps[i]);
+	return order;
+}
 
 struct TestabilityCheck : Check {
 	std::vector<Rule> rules() const override
@@ -1032,7 +1214,7 @@ struct TestabilityCheck : Check {
 		if (!context.enabled.count("testability"))
 			return;
 		RTLIL::Module *module = graph.module();
-		Analysis an(module);
+		Analysis an(graph);
 		// The inputs are random and stay so; the outputs are observed.
 		for (auto wire : module->wires())
 			for (int i = 0; i < wire->width; i++) {
@@ -1040,17 +1222,12 @@ struct TestabilityCheck : Check {
 				if (wire->port_input && !wire->port_output)
 					an.fixed[n] = true;
 			}
-		std::vector<RTLIL::Cell *> cells(module->cells().begin(), module->cells().end());
-		std::vector<RTLIL::Process *> procs;
-		for (auto &it : module->processes)
-			procs.push_back(it.second);
+		std::vector<Step> steps = flow_order(graph);
 		const int rounds = 40;
 		for (int round = 0; round < rounds; round++) {
 			an.delta = 0;
-			for (auto cell : cells)
-				an.forward(cell);
-			for (auto proc : procs)
-				an.forward(graph, proc);
+			for (auto &step : steps)
+				step.cell != nullptr ? an.forward(step.cell) : an.forward(graph, step.proc);
 			if (an.delta < 1e-4)
 				break;
 		}
@@ -1060,16 +1237,14 @@ struct TestabilityCheck : Check {
 					an.see(RTLIL::SigBit(wire, i), 1.0);
 		for (int round = 0; round < rounds; round++) {
 			an.delta = 0;
-			for (auto it = cells.rbegin(); it != cells.rend(); ++it)
-				an.backward(*it);
-			for (auto it = procs.rbegin(); it != procs.rend(); ++it)
-				an.backward(graph, *it);
+			for (auto it = steps.rbegin(); it != steps.rend(); ++it)
+				it->cell != nullptr ? an.backward(it->cell) : an.backward(graph, it->proc);
 			if (an.delta < 1e-4)
 				break;
 		}
 
 		// The same on SCOAP's counts: to a fixed point, the costs only go down.
-		Scoap sc(module);
+		Scoap sc(graph);
 		for (auto wire : module->wires())
 			for (int i = 0; i < wire->width; i++) {
 				RTLIL::SigBit bit(wire, i);
@@ -1079,15 +1254,11 @@ struct TestabilityCheck : Check {
 					sc.setc(bit, 1, 1);
 				}
 			}
-		std::vector<const RTLIL::CaseRule *> bodies;
-		for (auto proc : procs)
-			bodies.push_back(&proc->root_case); // with the reset branch: it is how a register gets its first value
+		// A process with its reset branch: it is how a register gets its first value.
 		for (int round = 0; round < 200; round++) {
 			sc.changed = false;
-			for (auto cell : cells)
-				sc.forward(cell);
-			for (size_t k = 0; k < procs.size(); k++)
-				sc.forward(bodies[k], procs[k]);
+			for (auto &step : steps)
+				step.cell != nullptr ? sc.forward(step.cell) : sc.forward(&step.proc->root_case, step.proc);
 			if (!sc.changed)
 				break;
 		}
@@ -1097,10 +1268,8 @@ struct TestabilityCheck : Check {
 					sc.see(RTLIL::SigBit(wire, i), 0);
 		for (int round = 0; round < 200; round++) {
 			sc.changed = false;
-			for (auto it = cells.rbegin(); it != cells.rend(); ++it)
-				sc.backward(*it);
-			for (size_t k = procs.size(); k-- > 0;)
-				sc.backward(bodies[k], procs[k]);
+			for (auto it = steps.rbegin(); it != steps.rend(); ++it)
+				it->cell != nullptr ? sc.backward(it->cell) : sc.backward(&it->proc->root_case, it->proc);
 			if (!sc.changed)
 				break;
 		}
@@ -1192,23 +1361,18 @@ struct TestabilityCheck : Check {
 ModuleTestability module_testability(const ModuleGraph &graph)
 {
 	RTLIL::Module *module = graph.module();
-	Analysis an(module);
+	Analysis an(graph);
 	for (auto wire : module->wires())
 		for (int i = 0; i < wire->width; i++) {
 			int n = an.id(RTLIL::SigBit(wire, i));
 			if (wire->port_input && !wire->port_output)
 				an.fixed[n] = true;
 		}
-	std::vector<RTLIL::Cell *> cells(module->cells().begin(), module->cells().end());
-	std::vector<RTLIL::Process *> procs;
-	for (auto &it : module->processes)
-		procs.push_back(it.second);
+	std::vector<Step> steps = flow_order(graph);
 	for (int round = 0; round < 40; round++) {
 		an.delta = 0;
-		for (auto cell : cells)
-			an.forward(cell);
-		for (auto proc : procs)
-			an.forward(graph, proc);
+		for (auto &step : steps)
+			step.cell != nullptr ? an.forward(step.cell) : an.forward(graph, step.proc);
 		if (an.delta < 1e-4)
 			break;
 	}
@@ -1218,10 +1382,8 @@ ModuleTestability module_testability(const ModuleGraph &graph)
 				an.see(RTLIL::SigBit(wire, i), 1.0);
 	for (int round = 0; round < 40; round++) {
 		an.delta = 0;
-		for (auto it = cells.rbegin(); it != cells.rend(); ++it)
-			an.backward(*it);
-		for (auto it = procs.rbegin(); it != procs.rend(); ++it)
-			an.backward(graph, *it);
+		for (auto it = steps.rbegin(); it != steps.rend(); ++it)
+			it->cell != nullptr ? an.backward(it->cell) : an.backward(graph, it->proc);
 		if (an.delta < 1e-4)
 			break;
 	}

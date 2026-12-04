@@ -67,12 +67,17 @@ public:
 		std::string object, text;
 	};
 	const std::vector<Note> &notes() const { return notes_; }
+	// Two constants that hold one signal at different values (a test mode
+	// pin that the constraint file of another mode ties off): empty when
+	// there are none.  Nothing found with both applied means anything.
+	const std::string &conflict() const { return conflict_; }
 
 private:
 	std::unordered_map<const ModuleGraph *, std::vector<uint8_t>> values_;
 	std::unordered_map<const RTLIL::Cell *, std::vector<uint8_t>> cell_pins_;
 	size_t seeds_ = 0, nets_ = 0;
 	std::vector<Note> notes_;
+	std::string conflict_;
 };
 
 // A top-level port, or a hierarchical pin / net (`u_a/u_b/x`, `u_a.u_b.x`,

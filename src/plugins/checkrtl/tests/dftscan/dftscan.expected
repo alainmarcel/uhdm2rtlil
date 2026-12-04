@@ -28,7 +28,7 @@ Summary
 ==== checkrtl report ====
 
 Clocks: 1 domain, 31 flip-flop bits
-  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+  clk                          31 flip-flop bits (19 on the clock itself, 4 on a gated clock, 8 on a divided clock)
       divided clock from register div
 
 Resets: 2 asynchronous, 0 synchronous
@@ -142,7 +142,7 @@ Summary
 ==== checkrtl report ====
 
 Clocks: 1 domain, 31 flip-flop bits
-  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+  clk                          31 flip-flop bits (19 on the clock itself, 4 on a gated clock, 8 on a divided clock)
       divided clock from register div
 
 Resets: 2 asynchronous, 0 synchronous
@@ -212,7 +212,7 @@ Summary
 ==== checkrtl report ====
 
 Clocks: 1 domain, 31 flip-flop bits
-  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+  clk                          31 flip-flop bits (19 on the clock itself, 4 on a gated clock, 8 on a divided clock)
       divided clock from register div
 
 Resets: 2 asynchronous, 0 synchronous

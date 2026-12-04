@@ -44,10 +44,20 @@ comes from), on the first flip-flop, with the number of flip-flop bits behind
 it. Constants are kept per module, so the instances of a module that the mode
 puts in different states are told apart first: a clock gate whose test enable
 is the test pin in most instances and tied to 0 in one is analysed as two
-modules, open in the first and still gating in the second. The copies exist
+modules, open in the first and still gating in the second. A multiplexer
+whose two inputs are the same signal in test mode (an inverter bypassed for
+scan, in front of a polarity select) is a wire: its select is not part of the
+clock. The copies exist
 only during the analysis (the design is the same afterwards) and are
 reported under the module's own name. The same holds for the
 `set_case_analysis` of a constraint file.
+
+A constraint file is the description of one mode. When `-testmode` and a
+`set_case_analysis` of the file given with `-sdc` hold the same signal at
+different values (the functional constraints hold `scanmode_i` at 0), the
+run stops with an error: the numbers of a design that is in two modes at once
+mean nothing. Check test mode in a run of its own, without the functional
+constraint file or with the one written for test.
 
 ## Scan test: the registers off scan (`dftscan`)
 

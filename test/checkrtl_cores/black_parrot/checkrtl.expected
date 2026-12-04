@@ -1,7 +1,7 @@
 ==== checkrtl report ====
 
 Clocks: 1 domain, 15232 flip-flop bits
-  clk_i                        15232 flip-flop bits (11287 on the clock itself, 3945 on a gated clock; 152 memory write ports)
+  clk_i                        15232 flip-flop bits (11860 on the clock itself, 3372 on a gated clock; 152 memory write ports)
 
 Resets: 1 asynchronous, 2 synchronous
   reset_i                      6 flip-flop bits (asynchronous, active low)
@@ -9,7 +9,7 @@ Resets: 1 asynchronous, 2 synchronous
   unicore_lite.core_minimal.be.calculator.pipe_sys.csr.debug_mode_reg.reset_i 1 flip-flop bit (synchronous, active high)
   (no reset)                   12275 flip-flop bits
 
-Violations: 650
+Violations: 649
 
   clkedge: flip-flops on both edges of one clock in a module
     1. bsg_dff_reset_half#(width_p=1).data_r_nr  [both_edges]  bsg_dff_reset_half.v:24.32-24.41
@@ -38,144 +38,140 @@ Violations: 650
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on
         cache_req_yumi_i after 36 levels and goes through state_n [0] (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache)
-    2. bsg_counter_clear_up#(max_val_p=63,init_val_p=0,ptr_width_lp=6,disable_overflow_warning_p=1).count_o [0]  [path]  bsg_counter_clear_up.v:23.39-23.46
-        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
-        unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on up_i
-        after 38 levels (in 2 instances, the first is unicore_lite.icache_uce.index_counter)
-    3. bsg_counter_up_down#(max_val_p=3,init_val_p=0,max_step_p=1,step_width_lp=1,+1 more).count_o [0]  [path]  bsg_counter_up_down.v:41.39-41.46
+    2. bsg_counter_up_down#(max_val_p=3,init_val_p=0,max_step_p=1,step_width_lp=1,+1 more).count_o [0]  [path]  bsg_counter_up_down.v:41.39-41.46
         the longest combinational path into this register is 45 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on up_i
         after 44 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.num_els_counter)
-    4. bsg_dff#(width_p=1,harden_p=0,strength_p=1).data_r  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 42 levels deep (limit 40); it starts at
-        cache.addr_tag_v [0], enters this instance on data_i after 42 levels (in 64 instances, the
+    3. bsg_dff#(width_p=1,harden_p=0,strength_p=1).data_r  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 41 levels deep (limit 40); it starts at
+        cache.addr_tag_v [0], enters this instance on data_i after 41 levels (in 64 instances, the
         first is cache.data_mem.synth.nz.bk[63].mem_1rw_sync.synth.nz.llr.read_en_dff)
-    5. bsg_dff#(width_p=3,harden_p=0,strength_p=1).data_r [1]  [path]  bsg_dff.v:13.22-13.28
+    4. bsg_dff#(width_p=3,harden_p=0,strength_p=1).data_r [1]  [path]  bsg_dff.v:13.22-13.28
         the longest combinational path into this register is 43 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
         instance on data_i [1] after 43 levels (in 3 instances, the first is
         unicore_lite.core_minimal.be.scheduler.fp_regfile.bypass[2].rs_r_v_reg)
-    6. bsg_dff#(width_p=3,harden_p=0,strength_p=1).data_r [2]  [path]  bsg_dff.v:13.22-13.28
+    5. bsg_dff#(width_p=3,harden_p=0,strength_p=1).data_r [2]  [path]  bsg_dff.v:13.22-13.28
         the longest combinational path into this register is 44 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
         instance on data_i [2] after 44 levels (in 2 instances, the first is
         unicore_lite.core_minimal.be.scheduler.int_regfile.bypass[1].rs_r_v_reg)
-    7. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [52]  [path]  bsg_dff.v:13.22-13.28
+    6. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [61]  [path]  bsg_dff.v:13.22-13.28
         the longest combinational path into this register is 74 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.reservation_reg.data_o [236], enters this instance
-        on data_i [52] after 74 levels (in instance
+        on data_i [61] after 74 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_fma.fma_retiming_chain.chained.genblk1[1].ch_reg)
-    8. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [62]  [path]  bsg_dff.v:13.22-13.28
+    7. bsg_dff#(width_p=72,harden_p=0,strength_p=1).data_r [62]  [path]  bsg_dff.v:13.22-13.28
         the longest combinational path into this register is 50 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.reservation_reg.data_o [236], enters this instance
         on data_i [62] after 50 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_aux.retiming_chain.chained.genblk1[1].ch_reg)
-    9. bsg_dff#(width_p=204,harden_p=0,strength_p=1).data_r [33]  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 64 levels deep (limit 40); it starts at
+    8. bsg_dff#(width_p=204,harden_p=0,strength_p=1).data_r [33]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 63 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.exc_stage_reg.data_o [86], enters this instance on
-        data_i [33] after 64 levels (in instance
+        data_i [33] after 63 levels (in instance
         unicore_lite.core_minimal.be.calculator.exc_stage_reg)
-   10. bsg_dff#(width_p=337,harden_p=0,strength_p=1).data_r [99]  [path]  bsg_dff.v:13.22-13.28
+    9. bsg_dff#(width_p=337,harden_p=0,strength_p=1).data_r [99]  [path]  bsg_dff.v:13.22-13.28
         the longest combinational path into this register is 41 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
         instance on data_i [99] after 41 levels (in instance
         unicore_lite.core_minimal.be.calculator.reservation_reg)
-   11. bsg_dff#(width_p=480,harden_p=0,strength_p=1).data_r [5]  [path]  bsg_dff.v:13.22-13.28
-        the longest combinational path into this register is 65 levels deep (limit 40); it starts at
+   10. bsg_dff#(width_p=480,harden_p=0,strength_p=1).data_r [5]  [path]  bsg_dff.v:13.22-13.28
+        the longest combinational path into this register is 64 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.exc_stage_reg.data_o [86], enters this instance on
-        data_i [5] after 65 levels (in instance
+        data_i [5] after 64 levels (in instance
         unicore_lite.core_minimal.be.calculator.comp_stage_reg)
-   12. bsg_dff_en#(width_p=5,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+   11. bsg_dff_en#(width_p=5,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
         the longest combinational path into this register is 42 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
         instance on en_i after 41 levels (in 5 instances, the first is
         unicore_lite.core_minimal.be.scheduler.fp_regfile.bypass[2].rs_addr_reg)
-   13. bsg_dff_en#(width_p=26,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+   12. bsg_dff_en#(width_p=26,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
         the longest combinational path into this register is 43 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
         after 42 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.l1_lrsc.load_reserved_addr)
-   14. bsg_dff_en#(width_p=64,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+   13. bsg_dff_en#(width_p=64,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
         the longest combinational path into this register is 44 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
         after 43 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.st_data_tv_reg)
-   15. bsg_dff_en#(width_p=96,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+   14. bsg_dff_en#(width_p=96,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
         the longest combinational path into this register is 43 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
         after 42 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.tv_stage_reg)
-   16. bsg_dff_en#(width_p=115,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+   15. bsg_dff_en#(width_p=115,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
         the longest combinational path into this register is 46 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
         after 45 levels (in 2 instances, the first is
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.wbuf_entry1_reg)
-   17. bsg_dff_en#(width_p=213,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+   16. bsg_dff_en#(width_p=213,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
         the longest combinational path into this register is 43 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
         after 42 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.dm_stage_reg)
-   18. bsg_dff_en#(width_p=512,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
+   17. bsg_dff_en#(width_p=512,harden_p=1,strength_p=1).data_r [0]  [path]  bsg_dff_en.v:18.23-18.29
         the longest combinational path into this register is 43 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
         after 42 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.ld_data_tv_reg)
-   19. bsg_dff_reset#(width_p=1,reset_val_p=0,harden_p=0).data_r  [path]  bsg_dff_reset.v:10.22-10.28
+   18. bsg_dff_reset#(width_p=1,reset_val_p=0,harden_p=0).data_r  [path]  bsg_dff_reset.v:10.22-10.28
         the longest combinational path into this register is 42 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on data_i
         after 42 levels (in 2 instances, the first is
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.v_dm_reg)
-   20. bsg_dff_reset#(width_p=15,reset_val_p=0,harden_p=0).data_r [9]  [path]  bsg_dff_reset.v:10.22-10.28
-        the longest combinational path into this register is 57 levels deep (limit 40); it starts at
+   19. bsg_dff_reset#(width_p=15,reset_val_p=0,harden_p=0).data_r [9]  [path]  bsg_dff_reset.v:10.22-10.28
+        the longest combinational path into this register is 55 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.reservation_reg.data_o [246], enters this instance
-        on data_i [9] after 57 levels (in instance
+        on data_i [9] after 55 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.mstatus_reg)
-   21. bsg_dff_reset#(width_p=72,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset.v:10.22-10.28
+   20. bsg_dff_reset#(width_p=72,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset.v:10.22-10.28
         the longest combinational path into this register is 47 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on data_i
         [0] after 47 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.bypass_reg)
-   22. bsg_dff_reset_en#(width_p=24,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset_en.v:20.24-20.30
+   21. bsg_dff_reset_en#(width_p=24,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset_en.v:20.24-20.30
         the longest combinational path into this register is 41 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
         instance on data_i [0] after 41 levels (in instance
         unicore_lite.core_minimal.be.scheduler.fe_queue_fifo.issue_reg)
-   23. bsg_dff_reset_en#(width_p=100,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset_en.v:20.24-20.30
+   22. bsg_dff_reset_en#(width_p=100,reset_val_p=0,harden_p=0).data_r [0]  [path]  bsg_dff_reset_en.v:20.24-20.30
         the longest combinational path into this register is 43 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on en_i
         after 42 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.tl_stage_reg)
-   24. bsg_dff_reset_half#(width_p=1).data_r  [path]  bsg_dff_reset_half.v:24.24-24.30
+   23. bsg_dff_reset_half#(width_p=1).data_r  [path]  bsg_dff_reset_half.v:24.24-24.30
         the longest combinational path into this register is 42 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on data_i
         after 42 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.v_tv_reg)
-   25. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=0).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
+   24. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=0).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
         the longest combinational path into this register is 45 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on set_i
         after 44 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.td.gdirty_reg)
-   26. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=1).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
+   25. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=1).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
         the longest combinational path into this register is 41 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on clear_i
         after 39 levels (in 2 instances, the first is unicore_lite.icache_uce.mem_cmd_done_reg)
-   27. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=1).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
+   26. bsg_dff_reset_set_clear#(width_p=1,clear_over_set_p=1).data_r  [path]  bsg_dff_reset_set_clear.v:24.23-24.29
         the longest combinational path into this register is 44 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.fe.icache.tv_stage_reg.data_o [1], enters this instance on set_i
         after 42 levels (in instance
         unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.l1_lrsc.load_reserved_v_reg)
-   28. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).nz.addr_r [0]  [path]
-        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
-        cache.addr_tag_v [0], enters this instance on v_i after 41 levels and goes through
+   27. bsg_mem_1rw_sync_synth#(width_p=8,els_p=1024,latch_last_read_p=1,addr_width_lp=10,+1 more).nz.addr_r [0]  [path]
+        the longest combinational path into this register is 42 levels deep (limit 40); it starts at
+        cache.addr_tag_v [0], enters this instance on v_i after 40 levels and goes through
         nz.read_en (in 64 instances, the first is cache.data_mem.synth.nz.bk[63].mem_1rw_sync.synth)
-   29. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [0]  [path]
+   28. bsg_mem_2r1w_sync_synth#(width_p=64,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [0]  [path]
         the longest combinational path into this register is 46 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
         instance on r0_v_i after 45 levels; 1 more register of this instance ends a path from the
         same start: nz.r1_addr_r (46) (in instance
         unicore_lite.core_minimal.be.scheduler.int_regfile.tworonew.rf.synth)
-   30. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [0]  [path]
+   29. bsg_mem_3r1w_sync_synth#(width_p=66,els_p=32,read_write_same_addr_p=0,addr_width_lp=5,+1 more).nz.r0_addr_r [0]  [path]
         the longest combinational path into this register is 46 levels deep (limit 40); it starts at
         unicore_lite.core_minimal.be.calculator.pipe_sys.csr.priv_mode_reg.data_o [0], enters this
         instance on r0_v_i after 45 levels; 2 more registers of this instance end a path from the
@@ -466,9 +462,9 @@ Summary
   rule           violations   waived
   clkedge                 1        0
   dead                    4        0
-  depth                  30        0
+  depth                  29        0
   undriven                3        0
   unused                597        0
   xsource                15        0
-  total                 650        0
+  total                 649        0
 ==== end of checkrtl report ====

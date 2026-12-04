@@ -718,15 +718,19 @@ void dftscore_run(DesignCdc::Elab &e)
 				any.insert(found->second.begin(), found->second.end());
 			}
 			row.off_any = any.size();
-			row.t = module_testability(seq->graph());
 			row.off_any = std::min(row.off_any, row.flops);
 			if (row.flops > 0)
 				row.scan = 1.0 - double(row.off_any) / double(row.flops);
-			row.score = 100.0 * (0.5 * row.scan + 0.25 * row.t.controllability + 0.25 * row.t.observability);
 			rows.push_back(row);
 		}
 		rows[it->second].instances++;
 	}
+	// The measure of each module is its own: the modules in parallel.
+	parallel_for(rows.size(), [&](size_t i) {
+		Row &row = rows[i];
+		row.t = module_testability(row.seq->graph());
+		row.score = 100.0 * (0.5 * row.scan + 0.25 * row.t.controllability + 0.25 * row.t.observability);
+	});
 	if (rows.empty() || top < 0)
 		return;
 	// A signal of the module to hang the finding on.

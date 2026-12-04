@@ -45,26 +45,35 @@ bool is_sync_stage(const Elab &e, uint32_t ci, uint32_t reg_index, int depth = 0
 		return true;
 	if (depth > 4)
 		return false;
-	// Walk back through plain copies to what is captured.
-	const CombGraph &cg = seq->comb();
+	DomainId clock = e.ctx[ci].reg_domain[Elab::CLOCK][reg_index], reset = e.ctx[ci].reg_domain[Elab::RESET][reg_index];
+	// Walk back through plain copies to what is captured.  `at` is the
+	// instance the walk is in: a flop is often a module of its own
+	// (`prim_flop`), so the stages of one synchronizer are in several
+	// instances, and the constant the first captures is given by the
+	// instance above.
+	uint32_t at = ci;
 	CombNode cur = reg.d, own_q = CombNode(seq->graph().net(reg.q));
 	for (int steps = 0; steps < 64; steps++) {
+		const ModuleSeq *aseq = e.dc.instances_[at].seq;
+		const ModuleGraph &g = aseq->graph();
+		const CombGraph &cg = aseq->comb();
 		// Is `cur` the output of a register?
 		// (asked for every register: the index, not a scan of them all)
-		const std::vector<uint32_t> *drivers = seq->regs_driving(cur);
+		const std::vector<uint32_t> *drivers = aseq->regs_driving(cur);
 		for (uint32_t other : drivers ? *drivers : std::vector<uint32_t>()) {
-			if (other == reg_index)
+			if (at == ci && other == reg_index)
 				continue;
-			return e.ctx[ci].reg_domain[Elab::CLOCK][other] == e.ctx[ci].reg_domain[Elab::CLOCK][reg_index] &&
-			       e.ctx[ci].reg_domain[Elab::RESET][other] == e.ctx[ci].reg_domain[Elab::RESET][reg_index] &&
-			       is_sync_stage(e, ci, other, depth + 1);
+			return e.ctx[at].reg_domain[Elab::CLOCK][other] == clock && e.ctx[at].reg_domain[Elab::RESET][other] == reset &&
+			       is_sync_stage(e, at, other, depth + 1);
 		}
 		CombNode next = Elab::none;
 		int copies = 0;
 		bool logic = false;
 		for (auto &arc : cg.in(cur)) {
-			if (arc.to == own_q && arc.copy)
+			if (at == ci && arc.to == own_q && arc.copy)
 				continue;
+			if (arc.async)
+				continue; // the reset of a stage below, through its instance
 			if (!arc.copy) {
 				logic = logic || cg.is_net(arc.to);
 				continue; // the reset condition itself
@@ -74,9 +83,57 @@ bool is_sync_stage(const Elab &e, uint32_t ci, uint32_t reg_index, int depth = 0
 		}
 		if (logic || copies > 1)
 			return false;
-		if (copies == 0)
-			return cur == reg.d; // only constants are assigned to the flop itself
-		cur = next;
+		if (copies == 1) {
+			cur = next;
+			continue;
+		}
+		if (at == ci && cur == reg.d)
+			return true; // only constants are assigned to the flop itself
+		if (!cg.is_net(cur))
+			return false;
+		// Nothing in this module gives it a value: an input of the module
+		// (on with what the instance above connects to it), or the output
+		// of an instance below (on with that output, inside it).
+		bool moved = false;
+		for (BitId bit : g.net_bits(NetId(cur))) {
+			RTLIL::SigBit sig = g.sigbit(bit);
+			if (sig.wire->port_input && !sig.wire->port_output) {
+				const DesignCdc::Instance &inst = e.dc.instances_[at];
+				if (inst.parent < 0)
+					return false; // an input of the design
+				const ModuleSeq *pseq = e.dc.instances_[inst.parent].seq;
+				RTLIL::Cell *cell = pseq->insts()[inst.inst].cell;
+				if (!cell->hasPort(sig.wire->name) || sig.offset >= cell->getPort(sig.wire->name).size())
+					return false;
+				RTLIL::SigBit actual = cell->getPort(sig.wire->name)[sig.offset];
+				if (actual.wire == nullptr)
+					return actual.data == RTLIL::State::S0 || actual.data == RTLIL::State::S1; // it captures a constant
+				at = uint32_t(inst.parent);
+				cur = pseq->net_of(actual);
+				moved = true;
+				break;
+			}
+			for (auto &pin : g.drivers(bit)) {
+				const Node &node = g.node(pin.node);
+				if (node.kind != NodeKind::Cell || pin.port.empty() || g.module()->design->module(node.cell->type) == nullptr)
+					continue;
+				int child = e.child_of(at, node.cell);
+				if (child < 0)
+					return false;
+				const ModuleGraph &cgraph = e.dc.instances_[child].seq->graph();
+				RTLIL::Wire *port = cgraph.module()->wire(pin.port);
+				if (port == nullptr || pin.offset >= port->width)
+					return false;
+				at = uint32_t(child);
+				cur = CombNode(cgraph.net(cgraph.wire_base(port) + pin.offset));
+				moved = true;
+				break;
+			}
+			if (moved)
+				break;
+		}
+		if (!moved)
+			return false;
 	}
 	return false;
 }

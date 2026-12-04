@@ -14,6 +14,18 @@ module reset_release (input logic clk, input logic arst_n, output logic rst_n);
         end
 endmodule
 
+// A flop that is a module of its own, and a synchronizer made of two of them.
+module flop (input logic clk, input logic rst_n, input logic d, output logic q);
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) q <= 1'b0;
+        else        q <= d;
+endmodule
+module flop_2sync (input logic clk, input logic rst_n, input logic d, output logic q);
+    logic m;
+    flop u_sync_1 (.clk, .rst_n, .d,    .q(m));
+    flop u_sync_2 (.clk, .rst_n, .d(m), .q);
+endmodule
+
 module rstsync (
     input  logic       clk_a,
     input  logic       clk_b,
@@ -57,5 +69,14 @@ module rstsync (
         if (soft_b) b4 <= 1'b0;
         else        b4 <= d[3];
 
-    assign y = {a1, b1, b2, a3, b3, b4, 2'b00};
+    // fine: a reset generated in clk_a (rst_a_n) goes to clk_b through a
+    // synchronizer whose stages are instances: the constant they capture is
+    // given two levels up
+    logic rst_ab_n, b5;
+    flop_2sync u_rab (.clk(clk_b), .rst_n(rst_a_n), .d(1'b1), .q(rst_ab_n));
+    always_ff @(posedge clk_b or negedge rst_ab_n)
+        if (!rst_ab_n) b5 <= 1'b0;
+        else           b5 <= d[2];
+
+    assign y = {a1, b1, b2, a3, b3, b4, b5, 1'b0};
 endmodule

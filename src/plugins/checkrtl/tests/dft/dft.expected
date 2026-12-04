@@ -1,17 +1,18 @@
 ==== checkrtl report ====
 
-Clocks: 1 domain, 15 flip-flop bits
-  clk                          15 flip-flop bits (10 on the clock itself, 4 on a gated clock, 1 on a divided clock)
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (11 on the clock itself, 5 on a gated clock, 1 on a divided clock)
       divided clock from register u0.div
       clock gate enable computed from register u1.div
+      clock gate enable computed from register u8.pol_q
 
 Resets: 3 asynchronous, 0 synchronous
   rst_n                        8 flip-flop bits (asynchronous, active low)
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   {tm, rst_n}                  1 flip-flop bit (asynchronous, active low)
-  (no reset)                   5 flip-flop bits
+  (no reset)                   7 flip-flop bits
 
-Violations: 3
+Violations: 4
 
   clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
     1. div_clk_tm.q  [no_latch]  dft.sv:8.64-8.65
@@ -20,31 +21,35 @@ Violations: 3
     2. off_clk.q  [no_latch]  dft.sv:30.54-30.55
         1 flip-flop bit is clocked by g, a clock of domain clk gated by tm with no latch to hold the
         enable; this is the first of them (in instance u4)
+    3. pol_clk_tm.q  [no_latch]  dft.sv:49.62-49.63
+        1 flip-flop bit is clocked by c, a clock of domain clk gated by tm, pol_q with no latch to
+        hold the enable; this is the first of them (in instance u8)
 
   unused: a signal that is driven but never read, or not connected at all
-    1. dft.g  [unconnected]  dft.sv:50.9-50.10
+    1. dft.g  [unconnected]  dft.sv:57.9-57.10
         wire is neither driven nor used (1 bit)
 
 Summary
   rule           violations   waived
-  clkgate                 2        0
+  clkgate                 3        0
   unused                  1        0
-  total                   3        0
+  total                   4        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 15 flip-flop bits
-  clk                          15 flip-flop bits (10 on the clock itself, 4 on a gated clock, 1 on a divided clock)
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (11 on the clock itself, 5 on a gated clock, 1 on a divided clock)
       divided clock from register u0.div
       clock gate enable computed from register u1.div
+      clock gate enable computed from register u8.pol_q
 
 Resets: 3 asynchronous, 0 synchronous
   rst_n                        8 flip-flop bits (asynchronous, active low)
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   {tm, rst_n}                  1 flip-flop bit (asynchronous, active low)
-  (no reset)                   5 flip-flop bits
+  (no reset)                   7 flip-flop bits
 
-Violations: 8
+Violations: 9
 
   dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. div_clk.q  [generated]  dft.sv:3.57-3.58
@@ -68,6 +73,10 @@ Violations: 8
         1 flip-flop bit is clocked by a clock that depends on several signals (clk, tm): a tester
         cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
         Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u4)
+    6. pol_clk_tm.q  [gated]  dft.sv:49.62-49.63
+        1 flip-flop bit is clocked by a clock that also depends on the register u8.pol_q: a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u8)
 
   dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. soft_rst.q  [gated]  dft.sv:45.63-45.64
@@ -88,21 +97,21 @@ Violations: 8
 
 Summary
   rule           violations   waived
-  dftclk                  5        0
+  dftclk                  6        0
   dftrst                  3        0
-  total                   8        0
+  total                   9        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 15 flip-flop bits
-  clk                          14 flip-flop bits (10 on the clock itself, 3 on a gated clock, 1 on a divided clock)
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          16 flip-flop bits (13 on the clock itself, 2 on a gated clock, 1 on a divided clock)
       divided clock from register u0.div
   (clock not identified)       1 flip-flop bit; 'cdc' and 'rdc' leave them out
 
 Resets: 2 asynchronous, 0 synchronous
   rst_n                        9 flip-flop bits (asynchronous, active low)
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
-  (no reset)                   5 flip-flop bits
+  (no reset)                   7 flip-flop bits
 
 Violations: 17
 
@@ -151,32 +160,32 @@ Violations: 17
         the register u5.s [1] (in instance u5)
 
   dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
-    1. dft.q [8]  [design]  dft.sv:49.72-49.73
-        DFT score of the design: 81/100. Scan 0.67 (10 of 15 flip-flop bits have a clock and a reset
-        a tester controls and capture no unknown value), average controllability 0.96, average
-        observability 0.92, over 10 modules; the 5 lowest are listed as kind module
+    1. dft.q [8]  [design]  dft.sv:56.72-56.73
+        DFT score of the design: 83/100. Scan 0.71 (12 of 17 flip-flop bits have a clock and a reset
+        a tester controls and capture no unknown value), average controllability 0.97, average
+        observability 0.93, over 11 modules; the 5 lowest are listed as kind module
     2. div_clk.q  [module]  dft.sv:3.57-3.58
-        rank 4 of 10, DFT score 75/100: 1 of 2 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        rank 4 of 11, DFT score 75/100: 1 of 2 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
         0); average controllability 1.00, average observability 1.00; 1 instance, the first is u0
         (in instance u0)
     3. gate_clk.q  [module]  dft.sv:19.55-19.56
-        rank 3 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        rank 3 of 11, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
         0); average controllability 0.94, average observability 1.00; 1 instance, the first is u2
         (in instance u2)
     4. icg.clk  [module]  dft.sv:14.25-14.28
-        rank 5 of 10, DFT score 81/100: no flip-flop; average controllability 0.88, average
+        rank 5 of 11, DFT score 81/100: no flip-flop; average controllability 0.88, average
         observability 0.37; 1 instance, the first is u3.u_icg (in instance u3.u_icg)
     5. off_clk.q  [module]  dft.sv:30.54-30.55
-        rank 1 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        rank 1 of 11, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
         0); average controllability 0.91, average observability 1.00; 1 instance, the first is u4
         (in instance u4)
     6. soft_rst.q  [module]  dft.sv:45.63-45.64
-        rank 2 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 0, dftrst 1, dftx
+        rank 2 of 11, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 0, dftrst 1, dftx
         0); average controllability 0.91, average observability 1.00; 1 instance, the first is u7
         (in instance u7)
 
   unused: a signal that is driven but never read, or not connected at all
-    1. dft.g  [unconnected]  dft.sv:50.9-50.10
+    1. dft.g  [unconnected]  dft.sv:57.9-57.10
         wire is neither driven nor used (1 bit)
 
 Summary
@@ -190,18 +199,19 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 15 flip-flop bits
-  clk                          15 flip-flop bits (10 on the clock itself, 4 on a gated clock, 1 on a divided clock)
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (11 on the clock itself, 5 on a gated clock, 1 on a divided clock)
       divided clock from register u0.div
       clock gate enable computed from register u1.div
+      clock gate enable computed from register u8.pol_q
 
 Resets: 3 asynchronous, 0 synchronous
   rst_n                        8 flip-flop bits (asynchronous, active low)
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   {tm, rst_n}                  1 flip-flop bit (asynchronous, active low)
-  (no reset)                   5 flip-flop bits
+  (no reset)                   7 flip-flop bits
 
-Violations: 8
+Violations: 9
 
   dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. div_clk.q  [generated]  dft.sv:3.57-3.58
@@ -225,6 +235,10 @@ Violations: 8
         1 flip-flop bit is clocked by a clock that depends on several signals (clk, tm): a tester
         cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
         Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u4)
+    6. pol_clk_tm.q  [gated]  dft.sv:49.62-49.63
+        1 flip-flop bit is clocked by a clock that also depends on the register u8.pol_q: a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u8)
 
   dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. soft_rst.q  [gated]  dft.sv:45.63-45.64
@@ -245,21 +259,21 @@ Violations: 8
 
 Summary
   rule           violations   waived
-  dftclk                  5        0
+  dftclk                  6        0
   dftrst                  3        0
-  total                   8        0
+  total                   9        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 15 flip-flop bits
-  clk                          14 flip-flop bits (10 on the clock itself, 3 on a gated clock, 1 on a divided clock)
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          16 flip-flop bits (13 on the clock itself, 2 on a gated clock, 1 on a divided clock)
       divided clock from register u0.div
   (clock not identified)       1 flip-flop bit; 'cdc' and 'rdc' leave them out
 
 Resets: 2 asynchronous, 0 synchronous
   rst_n                        9 flip-flop bits (asynchronous, active low)
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
-  (no reset)                   5 flip-flop bits
+  (no reset)                   7 flip-flop bits
 
 Violations: 17
 
@@ -308,32 +322,32 @@ Violations: 17
         the register u5.s [1] (in instance u5)
 
   dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
-    1. dft.q [8]  [design]  dft.sv:49.72-49.73
-        DFT score of the design: 81/100. Scan 0.67 (10 of 15 flip-flop bits have a clock and a reset
-        a tester controls and capture no unknown value), average controllability 0.96, average
-        observability 0.92, over 10 modules; the 5 lowest are listed as kind module
+    1. dft.q [8]  [design]  dft.sv:56.72-56.73
+        DFT score of the design: 83/100. Scan 0.71 (12 of 17 flip-flop bits have a clock and a reset
+        a tester controls and capture no unknown value), average controllability 0.97, average
+        observability 0.93, over 11 modules; the 5 lowest are listed as kind module
     2. div_clk.q  [module]  dft.sv:3.57-3.58
-        rank 4 of 10, DFT score 75/100: 1 of 2 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        rank 4 of 11, DFT score 75/100: 1 of 2 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
         0); average controllability 1.00, average observability 1.00; 1 instance, the first is u0
         (in instance u0)
     3. gate_clk.q  [module]  dft.sv:19.55-19.56
-        rank 3 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        rank 3 of 11, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
         0); average controllability 0.94, average observability 1.00; 1 instance, the first is u2
         (in instance u2)
     4. icg.clk  [module]  dft.sv:14.25-14.28
-        rank 5 of 10, DFT score 81/100: no flip-flop; average controllability 0.88, average
+        rank 5 of 11, DFT score 81/100: no flip-flop; average controllability 0.88, average
         observability 0.37; 1 instance, the first is u3.u_icg (in instance u3.u_icg)
     5. off_clk.q  [module]  dft.sv:30.54-30.55
-        rank 1 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        rank 1 of 11, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
         0); average controllability 0.91, average observability 1.00; 1 instance, the first is u4
         (in instance u4)
     6. soft_rst.q  [module]  dft.sv:45.63-45.64
-        rank 2 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 0, dftrst 1, dftx
+        rank 2 of 11, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 0, dftrst 1, dftx
         0); average controllability 0.91, average observability 1.00; 1 instance, the first is u7
         (in instance u7)
 
   unused: a signal that is driven but never read, or not connected at all
-    1. dft.g  [unconnected]  dft.sv:50.9-50.10
+    1. dft.g  [unconnected]  dft.sv:57.9-57.10
         wire is neither driven nor used (1 bit)
 
 Summary

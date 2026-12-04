@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <map>
 #include <set>
+#include <unordered_map>
 
 #include "kernel/celledges.h"
 #include "kernel/celltypes.h"
@@ -209,8 +210,9 @@ struct CombGraph::Builder {
 			if (sel != RTLIL::State::S0 && sel != RTLIL::State::S1)
 				return false;
 			const RTLIL::SigSpec &data = cell->getPort(sel == RTLIL::State::S1 ? ID::B : ID::A), &y = cell->getPort(ID::Y);
+			// The output is the selected input, bit for bit: a plain copy.
 			for (int i = 0; i < y.size() && i < data.size(); i++)
-				edge(net_of(data[i]), net_of(y[i]));
+				edge(net_of(data[i]), net_of(y[i]), true);
 			return true;
 		}
 		bool right = cell->type.in(ID($shr), ID($sshr), ID($shift), ID($shiftx));
@@ -306,6 +308,12 @@ struct CombGraph::Builder {
 				continue;
 			if (add_constant_selector(cell))
 				continue;
+			if (cell->type == ID($mux)) {
+				const RTLIL::SigSpec &a = cell->getPort(ID::A), &b = cell->getPort(ID::B), &y = cell->getPort(ID::Y);
+				CombNode sel = net_of(cell->getPort(ID::S)[0]);
+				for (int i = 0; i < y.size() && i < a.size() && i < b.size(); i++)
+					muxes.push_back({net_of(y[i]), net_of(a[i]), net_of(b[i]), sel});
+			}
 			if (costly(cell) || !db.add_edges_from_cell(cell))
 				all_inputs_to_all_outputs(cell);
 		}
@@ -610,6 +618,60 @@ struct CombGraph::Builder {
 								cg.latch_[net_of(bit)] = true;
 	}
 
+	// A multiplexer whose two inputs are the same signal gives that signal
+	// whatever the select is: `sel ? clk : clk_n` when test mode has made
+	// `clk_n` a copy of `clk` (an inverter bypassed for scan).  The output
+	// is then a plain copy, and does not depend on the select.  "The same
+	// signal" is looked for through plain copies only.
+	struct MuxBit {
+		CombNode y, a, b, sel;
+	};
+	std::vector<MuxBit> muxes;
+	void fold_same_input_muxes()
+	{
+		if (muxes.empty())
+			return;
+		// node -> the one node it is a plain copy of
+		std::unordered_map<CombNode, CombNode> copy_of;
+		std::unordered_map<CombNode, int> fanin;
+		for (auto &e : edges)
+			fanin[e.to]++;
+		for (auto &e : edges)
+			if (e.copy && !e.latched && !e.async && fanin[e.to] == 1)
+				copy_of[e.to] = e.from;
+		auto source = [&](CombNode n) {
+			for (int hops = 0; hops < 64; hops++) {
+				auto it = copy_of.find(n);
+				if (it == copy_of.end())
+					break;
+				n = it->second;
+			}
+			return n;
+		};
+		std::set<std::pair<CombNode, CombNode>> drop, copies;
+		for (auto &m : muxes) {
+			if (m.y == none || m.a == none || m.b == none || m.sel == none || source(m.a) != source(m.b))
+				continue;
+			// One arc is enough, and two would read as two paths.
+			drop.insert({m.sel, m.y});
+			copies.insert({m.a, m.y});
+			if (m.b != m.a)
+				drop.insert({m.b, m.y});
+		}
+		if (drop.empty())
+			return;
+		std::vector<Edge> kept;
+		kept.reserve(edges.size());
+		for (auto &e : edges) {
+			if (drop.count({e.from, e.to}))
+				continue;
+			if (copies.count({e.from, e.to}))
+				e.copy = true;
+			kept.push_back(e);
+		}
+		edges.swap(kept);
+	}
+
 	// -------------------------------------------------------------- finish
 	void pack()
 	{
@@ -795,6 +857,7 @@ CombGraph::CombGraph(const ModuleGraph &graph, const DesignGraph &design, const 
 	}
 	builder.add_cells(design, children);
 	builder.add_processes();
+	builder.fold_same_input_muxes();
 	builder.mark_latches();
 	builder.mark_x_sources();
 	builder.pack();

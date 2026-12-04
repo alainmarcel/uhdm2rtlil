@@ -270,6 +270,8 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 		uint8_t value;
 	};
 	std::unordered_map<const ModuleGraph *, std::vector<Seed>> seeds;
+	// What already holds a bit, to tell two constants that disagree.
+	std::map<std::pair<const ModuleGraph *, BitId>, std::pair<uint8_t, std::string>> held;
 	for (auto &c : sdc.cases) {
 		std::vector<BitId> bits;
 		std::string path, why;
@@ -285,8 +287,12 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 									 int(design.instances_of(g->module()).size()))});
 			continue;
 		}
-		for (BitId bit : bits)
+		for (BitId bit : bits) {
+			auto before = held.emplace(std::make_pair(g, bit), std::make_pair(uint8_t(c.value), where));
+			if (!before.second && before.first->second.first != uint8_t(c.value) && conflict_.empty())
+				conflict_ = stringf("%s and %s hold the same signal at different values", before.first->second.second, where);
 			seeds[g].push_back(Seed{bit, uint8_t(c.value)});
+		}
 		seeds_ += bits.size();
 	}
 	// --- down the hierarchy: a module after every module that instantiates it

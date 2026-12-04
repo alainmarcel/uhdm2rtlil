@@ -1,0 +1,34 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 11 flip-flop bits
+  clk                          7 flip-flop bits (6 on the clock itself, 1 on a gated clock)
+  clk_b                        4 flip-flop bits (3 on the clock itself, 1 on a divided clock)
+      divided clock from register div
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        4 flip-flop bits (asynchronous, active low)
+  (no reset)                   7 flip-flop bits
+
+Constraints: sdc.sdc
+  5 clocks, 2 case-analysis bits (3 nets constant)
+
+Violations: 4
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc.clk_b  [unconstrained]  sdc.sv:18.24-18.29
+        clock clk_b of the design (4 flip-flop bits and memory ports) is not a clock of sdc.sdc
+    2. sdc.clk_old  [no_object]
+        clock old (sdc.sdc:6) is on `clk_old`, which is not in the design: no signal `clk_old` in
+        the top module
+    3. sdc.d [0]  [not_a_clock]  sdc.sv:23.24-23.25
+        clock data_clk of the constraints (sdc.sdc:5) is on this signal, which clocks no flip-flop
+        of the design
+    4. sdc.scan_clk  [not_a_clock]  sdc.sv:19.24-19.32
+        clock scan_clk of the constraints (sdc.sdc:3) is on this signal, which clocks no flip-flop
+        of the design
+
+Summary
+  rule           violations   waived
+  sdc                     4        0
+  total                   4        0
+==== end of checkrtl report ====

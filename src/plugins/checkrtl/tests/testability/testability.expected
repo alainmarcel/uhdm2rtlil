@@ -25,14 +25,14 @@ Violations: 6
         controllability 0.00027: with random inputs it is 1 with probability 1.5e-05, so random
         patterns rarely set it (SCOAP: 2 signals to set for a 0, 17 for a 1); one of the 3 least
         controllable signals of the module
-    5. testability.masked [0]  [observability]  testability.sv:6.16-6.22
-        observability 1.5e-05: that is the share of its changes that reach an output of the module
-        along the best path (SCOAP: 19 signals to set for one to show); one of the 3 least
-        observable signals of the module
-    6. testability.rare_q  [controllability]  testability.sv:5.16-5.22
+    5. testability.rare_q  [controllability]  testability.sv:5.16-5.22
         controllability 2e-05: with random inputs it is 1 with probability 9.5e-07, so random
         patterns rarely set it (SCOAP: 4 signals to set for a 0, 27 for a 1); one of the 3 least
         controllable signals of the module
+    6. testability.sel [0]  [observability]  testability.sv:1.88-1.91
+        observability 9.5e-07: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 28 signals to set for one to show); one of the 3 least
+        observable signals of the module
 
 Summary
   rule           violations   waived
@@ -92,7 +92,7 @@ Violations: 6
         of the 3 least controllable signals of the module
     6. testability.sel [0]  [observability]  testability.sv:1.88-1.91
         observability (SCOAP): 28 signals to set for a change of it to show at an output (entropy
-        measure 0); one of the 3 least observable signals of the module
+        measure 9.5e-07); one of the 3 least observable signals of the module
 
 Summary
   rule           violations   waived
@@ -140,14 +140,14 @@ Violations: 6
         controllability 0.00027: with random inputs it is 1 with probability 1.5e-05, so random
         patterns rarely set it (SCOAP: 2 signals to set for a 0, 17 for a 1); one of the 3 least
         controllable signals of the module
-    5. testability.masked [0]  [observability]  testability.sv:6.16-6.22
-        observability 1.5e-05: that is the share of its changes that reach an output of the module
-        along the best path (SCOAP: 25 signals to set for one to show); one of the 3 least
-        observable signals of the module
-    6. testability.rare_q  [controllability]  testability.sv:5.16-5.22
+    5. testability.rare_q  [controllability]  testability.sv:5.16-5.22
         controllability 2e-05: with random inputs it is 1 with probability 9.5e-07, so random
         patterns rarely set it (SCOAP: 4 signals to set for a 0, 27 for a 1); one of the 3 least
         controllable signals of the module
+    6. testability.sel [0]  [observability]  testability.sv:1.88-1.91
+        observability 9.5e-07: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 29 signals to set for one to show); one of the 3 least
+        observable signals of the module
 
 Summary
   rule           violations   waived
