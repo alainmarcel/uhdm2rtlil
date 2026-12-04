@@ -15,7 +15,7 @@ library of [wireguard-fpga](https://github.com/chili-chips/wireguard-fpga)
 is in [`LICENSE.models`](../LICENSE.models).
 
 - [Use](#use)
-- [Built-in models](#built-in-models)
+- [The models that come with the plugin](#the-models-that-come-with-the-plugin)
 - [A library of your own (-dir)](#a-library-of-your-own--dir)
 - [Blocks with one clock (-one-clock)](#blocks-with-one-clock--one-clock)
 - [Writing a model](#writing-a-model)
@@ -29,21 +29,44 @@ yosys -m build/checkrtl.so -p "read_verilog -sv top.sv; checkrtl_models; hierarc
 ```
 
 Every cell type the design instantiates and has no description of (no
-module, or a module with the `blackbox` attribute) is looked up, in this
-order:
+module, or a module with the `blackbox` attribute) is looked up. A model is
+a file `<module>.sv` (or `.v`), found at run time: **adding a model never
+needs a rebuild of the plugin**. The first of these that has it wins:
 
 1. a `-one-clock` option for it;
-2. a file `<name>.sv` or `<name>.v` in a `-dir` directory;
-3. the built-in models.
+2. the `-dir` directories, in the order given;
+3. the directories of the environment variable `CHECKRTL_MODELS_PATH`,
+   separated by `:`;
+4. the models that come with the plugin, in three places:
+   - the directory `checkrtl_models/` next to `checkrtl.so`,
+   - `checkrtl_models/` in the share directory of yosys
+     (`<prefix>/share/yosys/checkrtl_models`),
+   - the copies kept in the plugin itself, for a `checkrtl.so` that was moved
+     away from both.
 
 A block with none of these stays a black box. The command prints what it
 read:
 
 ```
-  BUFGMUX                  built-in model BUFGMUX
+  BUFGMUX                  model that comes with the plugin (BUFGMUX.sv)
+  MYSYNC                   my_models/MYSYNC.sv
   DSP48E1                  a clocked shell, clock CLK
-  2 black boxes given a model.
+  3 black boxes given a model.
 ```
+
+So there are three ways to add a model, none of which compiles anything:
+
+- for one project, a directory given with `-dir`;
+- for every run of a user or of a site, a directory in
+  `CHECKRTL_MODELS_PATH`;
+- for an installation, a file dropped into `checkrtl_models/` next to the
+  plugin. That directory is a copy of `src/plugins/checkrtl/models/` made by
+  the build, so a model added to the sources is installed by `make`, and is
+  the way to contribute one.
+
+`checkrtl_models -list` shows every model the search finds, with what it
+makes visible and the file it is in. The description is the line
+`// checkrtl_model: <text>` of the file.
 
 `checkrtl` itself never modifies the design; `checkrtl_models` does, and that
 is its purpose. The models are for checking only, never for synthesis or
@@ -52,15 +75,17 @@ design.
 
 | option | what |
 |---|---|
-| `-dir <directory>` | a directory of models, one file per black box. May be repeated; the first directory that has the file wins, before the built-in models. |
+| `-dir <directory>` | a directory of models, one file per black box. May be repeated, and may be a list separated by `:`; the first directory that has the file wins. |
 | `-one-clock <module> <clock port>` | make a clocked shell of a black box with one clock. May be repeated. |
 | `-one-clock-file <file>` | the same from a file: one `<module> <clock port>` per line, `#` starts a comment. |
-| `-no-builtin` | do not use the built-in models. |
-| `-list` | list the built-in models and stop. |
-| `-write <directory>` | write the built-in models as files and stop: a start for a library of your own. |
+| `-no-builtin` | do not use the models that come with the plugin. |
+| `-list` | list every model the search finds, with its file, and stop. |
+| `-write <directory>` | write the models kept in the plugin as files and stop: a start for a library of your own. |
 | `-expect <n>` | fail unless exactly `<n>` black boxes were given a model. |
 
-## Built-in models
+## The models that come with the plugin
+
+The files of [`models/`](../models).
 
 | block | what the model makes visible |
 |---|---|
@@ -86,13 +111,14 @@ guarantee, and the same select is accepted.
 
 ```
 checkrtl_models -dir my_models -dir vendor_models
+CHECKRTL_MODELS_PATH=/site/checkrtl_models:$HOME/checkrtl_models yosys ...
 ```
 
 One file `<module>.sv` (or `.v`) per black box, with the ports and the
 parameters of the block: an instance sets them as it does on the real one.
 The file may hold helper modules too. A model in a directory replaces the
-built-in one of the same name. `checkrtl_models -write my_models` writes the
-built-in ones there to start from.
+one of the same name that comes with the plugin. `checkrtl_models -write
+my_models` writes those there to start from.
 
 ## Blocks with one clock (`-one-clock`)
 

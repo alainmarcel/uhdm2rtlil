@@ -80,3 +80,13 @@ read_verilog -sv stubs.sv dsp48e1_enable.sv
 checkrtl_models -no-builtin -expect 0
 hierarchy -check -top t
 checkrtl -rule cdc -cdc-attr none -expect cdc 0
+design -reset
+# --- a model the plugin does not have, found on the search path: a list of
+# directories separated by `:`, the first of which does not exist.  -list
+# shows what the search finds.  The plain flop next to MYSYNC is 1 finding.
+read_verilog -sv mysync.sv
+checkrtl_models -dir nowhere:extra -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -cdc-attr none -expect cdc 1
+design -reset
+checkrtl_models -dir extra -no-builtin -list

@@ -2,239 +2,107 @@
 // the black boxes so that the rules of checkrtl see what goes on at their
 // pins (docs/models.md).
 //
-// The built-in models below are from the checkrtl_models library of
-// wireguard-fpga (Chili.CHIPS*ba, BSD-3-Clause), contributed in
-// YosysHQ/yosys#6565; each keeps its own header.  Their license is in
-// LICENSE.models.  They are for checking
-// only, never for synthesis or simulation of a design.
+// A model is a file <module>.sv found on a search path, so adding one needs
+// no rebuild.  The models that come with the plugin are the files of
+// models/: the build copies them next to the plugin (checkrtl_models/) and
+// into the share directory of yosys, and also embeds them here
+// (models_builtin.inc, generated) for a plugin moved away from both.
+//
+// Those models are from the checkrtl_models library of wireguard-fpga
+// (Chili.CHIPS*ba, BSD-3-Clause), contributed in YosysHQ/yosys#6565; each
+// keeps its own header.  Their license is in LICENSE.models.  They are for
+// checking only, never for synthesis or simulation of a design.
 
 #include "kernel/yosys.h"
+#include <dirent.h>
+#include <dlfcn.h>
 #include <fstream>
 #include <sstream>
 
 USING_YOSYS_NAMESPACE
 PRIVATE_NAMESPACE_BEGIN
 
-struct BuiltinModel {
+struct EmbeddedModel {
 	const char *name;
-	const char *what;
 	const char *text;
 };
 
-static const BuiltinModel builtin_models[] = {
-	{"BUFGMUX", "the output has the clocks of both inputs; a select from another clock is a finding",
-	 R"SV(// SPDX-FileCopyrightText: 2026 Chili.CHIPS*ba
-//
-// SPDX-License-Identifier: BSD-3-Clause
-//
-// BUFGMUX in plain RTL for checkrtl: a
-// glitch-free clock multiplexer. With it instead of a black box, the checker
-// sees that the output has the clocks of both inputs, and that both clocks
-// sample the select.
-//
-// Each clock has an enable in a latch that is open while that clock is low, and
-// goes on only after the other one is off. S is sampled with no synchronizer,
-// so a select from another clock is a finding. It must hold for a few clocks of
-// both inputs. The primitive switches on its clock enables, whose missed setup can
-// glitch the output (UG953, BUFGCTRL): the model never does, so only the finding on
-// S says it. CLK_SEL_TYPE is not modeled ("SYNC", the default).
-
-module BUFGMUX #(
-    parameter CLK_SEL_TYPE = "SYNC"
-) (
-    input  logic I0,
-    input  logic I1,
-    input  logic S,
-    output logic O
-);
-
-  logic s0 = 1'b0, s1 = 1'b0;  // the select, as each clock samples it
-  logic on0_m = 1'b1, on0 = 1'b1;  // clock 0 is on, as clock 1 sees it
-  logic on1_m = 1'b0, on1 = 1'b0;  // clock 1 is on, as clock 0 sees it
-  logic en0, en1;  // which clock is on
-  logic run0 = 1'b1, run1 = 1'b0;  // en0, en1 from a flop, for the other clock
-
-  always_ff @(posedge I0) begin
-    s0    <= S;
-    run0  <= ~s0 & ~on1;
-    on1_m <= run1;
-    on1   <= on1_m;
-  end
-
-  always_ff @(posedge I1) begin
-    s1    <= S;
-    run1  <= s1 & ~on0;
-    on0_m <= run0;
-    on0   <= on0_m;
-  end
-
-  always_latch if (!I0) en0 = ~s0 & ~on1;
-  always_latch if (!I1) en1 = s1 & ~on0;
-
-  assign O = (I0 & en0) | (I1 & en1);
-
-endmodule
-)SV"},
-	{"BUFGMUX_CTRL", "the output has the clocks of both inputs; its select may come from any clock",
-	 R"SV(// SPDX-FileCopyrightText: 2026 Chili.CHIPS*ba
-//
-// SPDX-License-Identifier: BSD-3-Clause
-//
-// BUFGMUX_CTRL in plain RTL for checkrtl: the
-// clock multiplexer whose select may change at any time (UG472). With it instead
-// of a black box, the checker sees that the output has the clocks of both inputs,
-// and accepts a select from a flop of any clock.
-//
-// Each clock has an enable in a latch that is open while that clock is low, after
-// a two-flop synchronizer of S. The primitive has no such flops: they stand for
-// its guarantee, the difference from BUFGMUX, whose select from another clock
-// stays a finding. The wait of one clock for the other is left out: it changes no
-// crossing. So this is no simulation model, unlike BUFGMUX.sv.
-
-module BUFGMUX_CTRL (
-    input  logic I0,
-    input  logic I1,
-    input  logic S,
-    output logic O
-);
-
-  logic s0_m, s0;  // the select, synchronized to each clock
-  logic s1_m, s1;
-  logic en0, en1;  // which clock is on
-
-  always_ff @(posedge I0) begin
-    s0_m <= S;
-    s0   <= s0_m;
-  end
-
-  always_ff @(posedge I1) begin
-    s1_m <= S;
-    s1   <= s1_m;
-  end
-
-  always_latch if (!I0) en0 = ~s0;
-  always_latch if (!I1) en1 = s1;
-
-  assign O = (I0 & en0) | (I1 & en1);
-
-endmodule
-)SV"},
-	{"ODDR", "data or enable from another clock; an asynchronous set or reset made in logic",
-	 R"SV(// SPDX-FileCopyrightText: 2026 Chili.CHIPS*ba
-//
-// SPDX-License-Identifier: BSD-3-Clause
-//
-// ODDR in plain RTL for checkrtl. With it instead
-// of a black box, the checker sees that C samples D1, D2 and CE, and that R and
-// S are asynchronous unless SRTYPE is "SYNC".
-//
-// D2 is sampled on the rising edge too, as in "SAME_EDGE"; the falling edge of
-// "OPPOSITE_EDGE", the IS_*_INVERTED parameters and the timing of Q are not
-// modeled: they change the edge, not the clock.
-
-module ODDR #(
-    parameter DDR_CLK_EDGE = "OPPOSITE_EDGE",
-    parameter INIT = 1'b0,
-    parameter IS_C_INVERTED = 1'b0,
-    parameter IS_D1_INVERTED = 1'b0,
-    parameter IS_D2_INVERTED = 1'b0,
-    parameter SRTYPE = "SYNC"
-) (
-    output logic Q,
-    input  logic C,
-    input  logic CE,
-    input  logic D1,
-    input  logic D2,
-    input  logic R,
-    input  logic S
-);
-
-  // one copy of the two flops for R and one for S: read_slang takes one
-  // asynchronous reset per flop
-  logic [1:0] r_q, s_q;
-
-  if (SRTYPE == "ASYNC") begin : g_async
-    always_ff @(posedge C or posedge R) begin
-      if (R) r_q <= 2'b00;
-      else if (CE) r_q <= {D2, D1};
-    end
-    always_ff @(posedge C or posedge S) begin
-      if (S) s_q <= 2'b11;
-      else if (CE) s_q <= {D2, D1};
-    end
-  end
-  else begin : g_sync
-    always_ff @(posedge C) begin
-      if (R) r_q <= 2'b00;
-      else if (CE) r_q <= {D2, D1};
-      if (S) s_q <= 2'b11;
-      else if (CE) s_q <= {D2, D1};
-    end
-  end
-
-  assign Q = C ? (r_q[0] & s_q[0]) : (r_q[1] & s_q[1]);
-
-endmodule
-)SV"},
-	{"STARTUPE2", "EOS comes from the configuration clock: used without a synchronizer it is a finding",
-	 R"SV(// SPDX-FileCopyrightText: 2026 Chili.CHIPS*ba
-//
-// SPDX-License-Identifier: BSD-3-Clause
-//
-// STARTUPE2 in plain RTL for checkrtl. With it
-// instead of a black box, the checker sees that EOS comes from a flop of the
-// configuration clock, which is asynchronous to every clock of the design.
-//
-// Only EOS is modeled. The other inputs are not sampled here (USRCCLKO is the
-// CCLK pin), the other outputs are 0.
-
-(* blackbox *)
-module STARTUPE2_config (
-    output logic clk,
-    output logic done
-);
-endmodule
-
-module STARTUPE2 #(
-    parameter PROG_USR = "FALSE",
-    parameter SIM_CCLK_FREQ = "0.0"
-) (
-    output logic CFGCLK,
-    output logic CFGMCLK,
-    output logic EOS,
-    output logic PREQ,
-    input  logic CLK,
-    input  logic GSR,
-    input  logic GTS,
-    input  logic KEYCLEARB,
-    input  logic PACK,
-    input  logic USRCCLKO,
-    input  logic USRCCLKTS,
-    input  logic USRDONEO,
-    input  logic USRDONETS
-);
-
-  logic cfg_clk, done;
-
-  STARTUPE2_config u_config (
-      .clk  (cfg_clk),
-      .done (done)
-  );
-
-  always_ff @(posedge cfg_clk) EOS <= done;
-
-  assign CFGCLK  = 1'b0;
-  assign CFGMCLK = 1'b0;
-  assign PREQ    = 1'b0;
-
-endmodule
-)SV"},
+static const EmbeddedModel embedded_models[] = {
+#include "models_builtin.inc"
 };
 
-// A black box with one clock, as a clocked shell made from its ports: every
-// input bit is captured by a flop of that clock and every output bit comes
-// from one.  What goes on in between is not modeled: each output follows all
-// the inputs.  A crossing at its pins is then seen.
+// The line `// checkrtl_model: <what the model shows>` of a model.
+static std::string description_of(const std::string &text)
+{
+	const std::string tag = "checkrtl_model:";
+	size_t at = text.find(tag);
+	if (at == std::string::npos)
+		return "";
+	size_t from = text.find_first_not_of(" \t", at + tag.size()), to = text.find('\n', at);
+	return from == std::string::npos || from >= to ? "" : text.substr(from, to - from);
+}
+
+static bool read_file(const std::string &filename, std::string &text)
+{
+	std::ifstream in(filename);
+	if (!in)
+		return false;
+	std::stringstream buffer;
+	buffer << in.rdbuf();
+	text = buffer.str();
+	return true;
+}
+
+static void split_path(const std::string &path, std::vector<std::string> &dirs)
+{
+	std::istringstream in(path);
+	std::string dir;
+	while (std::getline(in, dir, ':'))
+		if (!dir.empty())
+			dirs.push_back(dir);
+}
+
+// The directory the plugin was loaded from.
+static std::string plugin_dir()
+{
+	Dl_info info;
+	if (dladdr((void *)&plugin_dir, &info) == 0 || info.dli_fname == nullptr)
+		return "";
+	std::string file = info.dli_fname;
+	size_t slash = file.rfind('/');
+	return slash == std::string::npos ? "." : file.substr(0, slash);
+}
+
+// Where the models that come with the plugin are looked for.
+static std::vector<std::string> installed_dirs()
+{
+	std::vector<std::string> dirs;
+	std::string next_to = plugin_dir();
+	if (!next_to.empty())
+		dirs.push_back(next_to + "/checkrtl_models");
+	dirs.push_back(proc_share_dirname() + "checkrtl_models");
+	return dirs;
+}
+
+// The models of a directory: module name -> file.
+static std::map<std::string, std::string> models_in(const std::string &dir)
+{
+	std::map<std::string, std::string> found;
+	DIR *d = opendir(dir.c_str());
+	if (d == nullptr)
+		return found;
+	while (struct dirent *entry = readdir(d)) {
+		std::string file = entry->d_name;
+		for (const char *ext : {".v", ".sv"}) { // .sv wins
+			size_t n = strlen(ext);
+			if (file.size() > n && file.compare(file.size() - n, n, ext) == 0)
+				found[file.substr(0, file.size() - n)] = dir + "/" + file;
+		}
+	}
+	closedir(d);
+	return found;
+}
+
 static void make_shell(RTLIL::Design *design, RTLIL::Module *module, const std::string &clock_port)
 {
 	RTLIL::Wire *clock = module->wire(RTLIL::escape_id(clock_port));
@@ -299,15 +167,24 @@ struct CheckRtlModelsPass : public Pass {
 		log("    read_verilog -sv top.sv; checkrtl_models; hierarchy -check -top top; checkrtl\n");
 		log("\n");
 		log("Every cell type that the design instantiates and has no description of (no\n");
-		log("module, or a module with the blackbox attribute) is looked up, in this order:\n");
-		log("a -one-clock option, a file <name>.sv or <name>.v in a -dir directory, the\n");
-		log("built-in models.  The design is changed: the models are for checking only,\n");
-		log("never for synthesis or simulation.\n");
+		log("module, or a module with the blackbox attribute) is looked up.  A model is a\n");
+		log("file <module>.sv (or .v) with the ports and the parameters of the block, so\n");
+		log("adding one needs no rebuild.  The first of these that has it wins:\n");
+		log("\n");
+		log("    1. a -one-clock option;\n");
+		log("    2. the -dir directories, in the order given;\n");
+		log("    3. the directories of the environment variable CHECKRTL_MODELS_PATH\n");
+		log("       (separated by `:`);\n");
+		log("    4. the models that come with the plugin: the directory checkrtl_models\n");
+		log("       next to checkrtl.so, then the one in the share directory of yosys,\n");
+		log("       then the copies kept in the plugin itself.\n");
+		log("\n");
+		log("The design is changed: the models are for checking only, never for synthesis\n");
+		log("or simulation.\n");
 		log("\n");
 		log("    -dir <directory>\n");
-		log("        a directory of models, one file <module>.sv (or .v) per black box,\n");
-		log("        with the ports and the parameters of the block.  May be repeated;\n");
-		log("        the first directory that has the file wins, before the built-in ones.\n");
+		log("        a directory of models.  May be repeated, and may be a list separated\n");
+		log("        by `:`.\n");
 		log("\n");
 		log("    -one-clock <module> <clock port>\n");
 		log("        the block has one clock: make a clocked shell from the ports of its\n");
@@ -320,21 +197,21 @@ struct CheckRtlModelsPass : public Pass {
 		log("        starts a comment.\n");
 		log("\n");
 		log("    -no-builtin\n");
-		log("        do not use the built-in models.\n");
+		log("        do not use the models that come with the plugin (4).\n");
 		log("\n");
 		log("    -list\n");
-		log("        list the built-in models and stop.\n");
+		log("        list every model the search finds, with the file it is in, and stop.\n");
 		log("\n");
 		log("    -write <directory>\n");
-		log("        write the built-in models as files into the directory and stop: a\n");
-		log("        start for a library of your own.\n");
+		log("        write the models kept in the plugin as files into the directory and\n");
+		log("        stop: a start for a library of your own.\n");
 		log("\n");
 		log("    -expect <n>\n");
 		log("        fail unless exactly <n> black boxes were given a model.\n");
 		log("\n");
-		log("Built-in models:\n");
-		for (auto &model : builtin_models)
-			log("    %-14s %s\n", model.name, model.what);
+		log("Models kept in the plugin:\n");
+		for (auto &model : embedded_models)
+			log("    %-14s %s\n", model.name, description_of(model.text));
 		log("\n");
 	}
 
@@ -348,7 +225,7 @@ struct CheckRtlModelsPass : public Pass {
 		size_t argidx;
 		for (argidx = 1; argidx < args.size(); argidx++) {
 			if (args[argidx] == "-dir" && argidx + 1 < args.size()) {
-				dirs.push_back(args[++argidx]);
+				split_path(args[++argidx], dirs);
 				continue;
 			}
 			if (args[argidx] == "-one-clock" && argidx + 2 < args.size()) {
@@ -394,13 +271,29 @@ struct CheckRtlModelsPass : public Pass {
 		extra_args(args, argidx, design, false);
 
 		log_header(design, "Executing CHECKRTL_MODELS pass (models of black boxes, for checkrtl).\n");
+		if (const char *env = getenv("CHECKRTL_MODELS_PATH"))
+			split_path(env, dirs);
+		// from here on, the directories of the models that come with the plugin
+		size_t first_installed = dirs.size();
+		if (builtin)
+			for (auto &dir : installed_dirs())
+				dirs.push_back(dir);
 		if (list) {
-			for (auto &model : builtin_models)
-				log("  %-14s %s\n", model.name, model.what);
+			std::set<std::string> seen;
+			for (auto &dir : dirs)
+				for (auto &it : models_in(dir)) {
+					std::string text;
+					if (seen.insert(it.first).second && read_file(it.second, text))
+						log("  %-14s %s\n  %-14s   %s\n", it.first, description_of(text), "", it.second);
+				}
+			if (builtin)
+				for (auto &model : embedded_models)
+					if (seen.insert(model.name).second)
+						log("  %-14s %s\n  %-14s   kept in the plugin\n", model.name, description_of(model.text), "");
 			return;
 		}
 		if (!write_dir.empty()) {
-			for (auto &model : builtin_models) {
+			for (auto &model : embedded_models) {
 				std::string filename = write_dir + "/" + model.name + ".sv";
 				std::ofstream out(filename);
 				if (!out)
@@ -447,26 +340,25 @@ struct CheckRtlModelsPass : public Pass {
 					changed = true;
 					continue;
 				}
-				std::string text, origin;
-				for (auto &dir : dirs) {
-					for (const char *ext : {".sv", ".v"}) {
-						std::ifstream in(dir + "/" + name + ext);
-						if (!in)
-							continue;
-						std::stringstream buffer;
-						buffer << in.rdbuf();
-						text = buffer.str();
-						origin = dir + "/" + name + ext;
-						break;
-					}
-					if (!origin.empty())
-						break;
-				}
+				std::string text, origin, shown;
+				for (size_t i = 0; i < dirs.size() && origin.empty(); i++)
+					for (const char *ext : {".sv", ".v"})
+						if (origin.empty() && read_file(dirs[i] + "/" + name + ext, text)) {
+							origin = dirs[i] + "/" + name + ext;
+							// the same text wherever the plugin is installed
+							if (i >= first_installed) {
+								shown = "model that comes with the plugin (" + name + ext + ")";
+								origin = "checkrtl_models/" + name + ext;
+							} else {
+								shown = origin;
+							}
+						}
 				if (origin.empty() && builtin)
-					for (auto &model : builtin_models)
+					for (auto &model : embedded_models)
 						if (name == model.name) {
 							text = model.text;
-							origin = "built-in model " + name;
+							shown = "model kept in the plugin (" + name + ".sv)";
+							origin = "checkrtl_models/" + name + ".sv";
 						}
 				if (origin.empty())
 					continue;
@@ -476,7 +368,7 @@ struct CheckRtlModelsPass : public Pass {
 				if (model == nullptr || model->get_blackbox_attribute())
 					log_cmd_error("checkrtl_models: %s does not define module %s.\n", origin, name);
 				model->set_bool_attribute(design->twines().add("\\checkrtl_model"));
-				log("  %-24s %s\n", name, origin);
+				log("  %-24s %s\n", name, shown);
 				modeled++;
 				changed = true;
 			}

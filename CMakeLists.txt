@@ -297,13 +297,32 @@ set(CHECKRTL_HEADERS
     ${CHECKRTL_DIR}/clock_elab.h
     ${CHECKRTL_DIR}/loops.h)
 set(CHECKRTL_SO ${CMAKE_CURRENT_BINARY_DIR}/checkrtl.so)
+# The models of checkrtl_models are the files of models/.  They are found at
+# run time, so adding one needs no rebuild: the build copies them next to the
+# plugin and into the share directory of yosys, and embeds them in the plugin
+# (models_builtin.inc) as the last place looked in.
+file(GLOB CHECKRTL_MODEL_FILES CONFIGURE_DEPENDS ${CHECKRTL_DIR}/models/*.sv)
+set(CHECKRTL_MODELS_INC ${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen/models_builtin.inc)
+set(CHECKRTL_MODELS_STAMP ${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen/models.stamp)
+add_custom_command(
+    OUTPUT ${CHECKRTL_MODELS_INC} ${CHECKRTL_MODELS_STAMP}
+    COMMAND ${CMAKE_COMMAND} -DSRC=${CHECKRTL_DIR}/models -DOUT=${CHECKRTL_MODELS_INC}
+            -P ${CHECKRTL_DIR}/models_embed.cmake
+    COMMAND ${CMAKE_COMMAND} -E remove_directory ${CMAKE_CURRENT_BINARY_DIR}/checkrtl_models
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CHECKRTL_DIR}/models ${CMAKE_CURRENT_BINARY_DIR}/checkrtl_models
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CHECKRTL_DIR}/models ${INSTALL_DIR}/share/yosys/checkrtl_models
+    COMMAND ${CMAKE_COMMAND} -E touch ${CHECKRTL_MODELS_STAMP}
+    DEPENDS ${CHECKRTL_MODEL_FILES} ${CHECKRTL_DIR}/models_embed.cmake yosys
+    COMMENT "Installing the checkrtl models"
+)
 add_custom_command(
     OUTPUT ${CHECKRTL_SO}
     COMMAND ${YOSYS_CONFIG} --build ${CHECKRTL_SO} ${CHECKRTL_SOURCES} -Wall -Werror
-    DEPENDS ${CHECKRTL_SOURCES} ${CHECKRTL_HEADERS} yosys ${INSTALL_DIR}/bin/yosys
+            -I${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen
+    DEPENDS ${CHECKRTL_SOURCES} ${CHECKRTL_HEADERS} ${CHECKRTL_MODELS_INC} yosys ${INSTALL_DIR}/bin/yosys
     COMMENT "Building checkrtl Yosys plugin"
 )
-add_custom_target(checkrtl ALL DEPENDS ${CHECKRTL_SO})
+add_custom_target(checkrtl ALL DEPENDS ${CHECKRTL_SO} ${CHECKRTL_MODELS_STAMP})
 add_custom_target(test-checkrtl
     COMMAND ${CHECKRTL_DIR}/tests/run_tests.sh ${INSTALL_DIR}/bin/yosys ${CHECKRTL_SO}
             $<TARGET_FILE:surelog-bin> $<TARGET_FILE:uhdm2rtlil>

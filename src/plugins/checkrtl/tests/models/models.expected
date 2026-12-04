@@ -91,11 +91,11 @@ Resets: 0 asynchronous, 0 synchronous
 Violations: 2
 
   cdc: a signal that crosses to another clock domain without a synchronizer
-    1. BUFGMUX.s0  [single_flop]  built-in model BUFGMUX:26.9-26.11
+    1. BUFGMUX.s0  [single_flop]  checkrtl_models/BUFGMUX.sv:28.9-28.11
         register in clock clk_a captures sel_q, from clock clk_c, with no synchronizer: its output
         is used by logic (in instance u_mux)
         from sel_q  bufgmux_select.sv:17.16-17.21
-    2. BUFGMUX.s1  [single_flop]  built-in model BUFGMUX:26.20-26.22
+    2. BUFGMUX.s1  [single_flop]  checkrtl_models/BUFGMUX.sv:28.20-28.22
         register in clock clk_m captures sel_q, from clock clk_c, with no synchronizer: its output
         is used by logic (in instance u_mux)
         from sel_q  bufgmux_select.sv:17.16-17.21
@@ -176,11 +176,11 @@ Resets: 0 asynchronous, 1 synchronous
 Violations: 2
 
   cdc: a signal that crosses to another clock domain without a synchronizer
-    1. ODDR#(SRTYPE=1398361667).r_q [0]  [single_flop]  built-in model ODDR:32.15-32.18
+    1. ODDR#(SRTYPE=1398361667).r_q [0]  [single_flop]  checkrtl_models/ODDR.sv:34.15-34.18
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_oddr)
         from a_q  oddr_data.sv:15.9-15.12
-    2. ODDR#(SRTYPE=1398361667).s_q [0]  [single_flop]  built-in model ODDR:32.20-32.23
+    2. ODDR#(SRTYPE=1398361667).s_q [0]  [single_flop]  checkrtl_models/ODDR.sv:34.20-34.23
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_oddr)
         from a_q  oddr_data.sv:15.9-15.12
@@ -202,7 +202,7 @@ Resets: 1 asynchronous, 0 synchronous
 Violations: 1
 
   rstglitch: an asynchronous reset computed from two or more register outputs
-    1. ODDR#(SRTYPE=280571235907).r_q [0]  [computed]  built-in model ODDR:32.15-32.18
+    1. ODDR#(SRTYPE=280571235907).r_q [0]  [computed]  checkrtl_models/ODDR.sv:34.15-34.18
         2 flip-flop bits are asynchronously reset by a signal computed from the register outputs
         d_q, e_q: it can glitch, and a glitch resets them; this is the first of them. Register the
         reset, or make it synchronous (in instance u_oddr)
@@ -227,7 +227,7 @@ Violations: 1
     1. t.eos_q  [single_flop]  startupe2_eos.sv:14.9-14.14
         register in clock clk captures u_startup.EOS, from clock u_startup.cfg_clk, with no
         synchronizer: its output is used by logic
-        from u_startup.EOS  built-in model STARTUPE2:25.18-25.21
+        from u_startup.EOS  checkrtl_models/STARTUPE2.sv:27.18-27.21
 
 Summary
   rule           violations   waived
@@ -279,4 +279,26 @@ Violations: 0
 Summary
   rule           violations   waived
   total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 4 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        3 flip-flop bits (3 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. t.r  [single_flop]  mysync.sv:5.56-5.57
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output
+        leaves the module
+        from a_q  mysync.sv:6.9-6.12
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
 ==== end of checkrtl report ====

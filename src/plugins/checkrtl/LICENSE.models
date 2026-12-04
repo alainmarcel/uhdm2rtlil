@@ -1,4 +1,4 @@
-The built-in models of checkrtl_models (models.cc) and the test cases in
+The models of checkrtl_models (the files of models/) and the test cases in
 tests/models/ that carry an SPDX BSD-3-Clause header are from the
 checkrtl_models library of wireguard-fpga
 (https://github.com/chili-chips/wireguard-fpga), under this license:
