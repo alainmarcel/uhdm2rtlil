@@ -304,6 +304,31 @@ void UhdmImporter::import_interface_instances(const UHDM::module_inst* uhdm_modu
                     -> const UHDM::typespec* {
                 if (iface_signal_struct_ts_.count(wire_name))
                     return iface_signal_struct_ts_[wire_name];
+                // The INSTANCE's own member first: a `REQ_TYPE req_payload`
+                // over a `parameter type` the instance overrides carries the
+                // BOUND struct here, while the definition below keeps the
+                // default (cv32e40x obi_if: `.we` / `.be` of data_req_t do
+                // not exist in the default inst_req_t, and read as X).
+                auto own_struct_ts = [&](const UHDM::any* m) -> const UHDM::typespec* {
+                    const UHDM::ref_typespec* rt = nullptr;
+                    if (auto n = dynamic_cast<const UHDM::net*>(m)) rt = n->Typespec();
+                    else if (auto v = dynamic_cast<const UHDM::variables*>(m)) rt = v->Typespec();
+                    const UHDM::typespec* ats = rt ? rt->Actual_typespec() : nullptr;
+                    if (ats && (ats->UhdmType() == uhdmstruct_typespec ||
+                                ats->UhdmType() == uhdmunion_typespec))
+                        return ats;
+                    return nullptr;
+                };
+                if (interface->Nets())
+                    for (auto n : *interface->Nets())
+                        if (std::string(n->VpiName()) == sig_name)
+                            if (auto ats = own_struct_ts(n))
+                                return iface_signal_struct_ts_[wire_name] = ats;
+                if (interface->Variables())
+                    for (auto v : *interface->Variables())
+                        if (std::string(v->VpiName()) == sig_name)
+                            if (auto ats = own_struct_ts(v))
+                                return iface_signal_struct_ts_[wire_name] = ats;
                 if (!uhdm_design || !uhdm_design->AllInterfaces())
                     return nullptr;
                 for (auto ii : *uhdm_design->AllInterfaces()) {

@@ -1,0 +1,15 @@
+# Issue #1803: `dif.req_payload` was sized from the DEFAULT type (32 bits,
+# inst_req_t) and the members only the bound data_req_t has (`we`, `be`) read
+# as a constant X.  Prove every output equals its input -- an X output is a
+# free value to the solver and fails the proof.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+flatten
+opt_clean
+select -assert-count 1 w:dif.req_payload
+select -assert-count 1 w:dif.req_payload s:37 %i
+sat -verify -prove we_o w
+sat -verify -prove be_o b
+sat -verify -prove addr_o a
+check -assert
