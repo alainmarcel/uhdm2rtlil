@@ -1,0 +1,15 @@
+# Latches that hold data (1: `hold`, not the latch of the clock gate),
+# tri-state enables from registers (2, 1 once test mode forces one off), a
+# pulse generator on an asynchronous reset (1, 0 once test mode cuts it).
+# Only when named or with -testmode.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top dftstruct
+checkrtl -expect dftlatch 0 -expect dfttri 0 -expect dftpulse 0
+checkrtl -rule dftlatch -rule dfttri -rule dftpulse -expect dftlatch 1 -expect dfttri 2 -expect dftpulse 1
+checkrtl -testmode tm -expect dftlatch 1 -expect dfttri 1 -expect dftpulse 0
+design -reset
+# and through read_verilog
+read_verilog -sv dftstruct.sv
+hierarchy -check -top dftstruct
+checkrtl -rule dftlatch -rule dfttri -rule dftpulse -expect dftlatch 1 -expect dfttri 2 -expect dftpulse 1

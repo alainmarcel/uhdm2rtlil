@@ -69,7 +69,8 @@ struct CheckRtlPass : public Pass {
 		log("    -testmode <port>[=0|1]\n");
 		log("        A pin held at a value during scan test (default 1); may be\n");
 		log("        repeated.  Propagated as a constant, and turns on the rules\n");
-		log("        'dftclk', 'dftrst', 'dftx' and 'dftscore'.\n");
+		log("        'dftclk', 'dftrst', 'dftx', 'dftlatch', 'dfttri', 'dftpulse'\n");
+		log("        and 'dftscore'.\n");
 		log("\n");
 		log("    -sdc <file.sdc>\n");
 		log("        The constraint file of the design.  Its 'set_case_analysis' commands\n");
@@ -298,6 +299,9 @@ struct CheckRtlPass : public Pass {
 				enabled.erase("dftrst");
 				enabled.erase("dftx");
 				enabled.erase("dftscore");
+				enabled.erase("dftlatch");
+				enabled.erase("dfttri");
+				enabled.erase("dftpulse");
 			}
 			// A rule about a file that was not given has nothing to say.
 			if (!sdc.loaded)

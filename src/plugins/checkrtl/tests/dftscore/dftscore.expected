@@ -135,9 +135,10 @@ Violations: 10
         cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
         Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u2)
     3. off_clk.q  [constant]  dftscore.sv:30.54-30.55
-        1 flip-flop bit is clocked by a clock that is constant in test mode: a tester cannot clock
-        them from a pin, so they cannot go in a scan chain; this is the first of them. Give it a
-        bypass in test mode, and name the test mode pin with -testmode (in instance u4)
+        1 flip-flop bit is clocked by a clock that is constant: tied off, or switched off by test
+        mode: a tester cannot clock them from a pin, so they cannot go in a scan chain; this is the
+        first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
+        instance u4)
 
   dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. soft_rst.q  [gated]  dftscore.sv:45.63-45.64

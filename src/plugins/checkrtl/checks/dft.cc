@@ -13,7 +13,7 @@
 //    the output of a flip-flop, a reset synchronizer).
 //  * `gated`: it also depends on other signals (an enable ANDed into the
 //    clock, a soft reset ORed into the reset), from inputs or registers.
-//  * `constant` (clocks, with -testmode): test mode switches the clock off.
+//  * `constant` (clocks): the clock is tied off, or test mode switches it off.
 //  * `internal`: it starts somewhere that is not an input of the design: the
 //    output of a cell the design has no description of, a net with no driver.
 //
@@ -113,7 +113,7 @@ void dft_run(DesignCdc::Elab &e)
 				cause.kind = "generated";
 				for (auto &name : made_by)
 					cause.names += (cause.names.empty() ? "" : ", ") + name;
-			} else if (which == 0 && e.dc.testmode && trace.roots.empty() && trace.dividers.empty()) {
+			} else if (which == 0 && trace.roots.empty() && trace.dividers.empty()) {
 				cause.kind = "constant";
 				cause.names = e.dc.root_names_[e.named_root(ci, q)];
 			} else if (!trace.dividers.empty()) {
@@ -166,7 +166,7 @@ void dft_run(DesignCdc::Elab &e)
 			if (c.kind == "generated")
 				how = stringf("made by the register%s %s", c.names.find(',') == std::string::npos ? "" : "s", c.names);
 			else if (c.kind == "constant")
-				how = "that is constant in test mode";
+				how = e.dc.testmode ? "that is constant: tied off, or switched off by test mode" : "that is constant: tied off";
 			else if (c.kind == "internal")
 				how = stringf("that starts at %s, which is not an input of the design", c.names);
 			else if (by_register)
@@ -380,6 +380,262 @@ void dftx_run(DesignCdc::Elab &e)
 		x.first_instance.emplace(e.dc.instances_[ci].seq, ci);
 	for (uint32_t ci = 0; ci < e.ctx.size(); ci++)
 		x.analyse(e.dc.instances_[ci].seq);
+}
+
+// `dftlatch`, `dfttri`, `dftpulse`: the other structures scan design rules
+// ask about (Williams and Parker, 1982; Abramovici, Breuer and Friedman, 1990).
+//
+//  * `dftlatch`: a latch that holds data.  It is not a scan cell: what it
+//    holds at capture is whatever went through it last, unless test mode
+//    makes it transparent.  The latch of a clock gate (its value reaches a
+//    clock) is left out: `clkgate` and `dftclk` look at those.
+//  * `dfttri`: a tri-state driver whose enable depends on registers.  While a
+//    chain shifts the registers take arbitrary values: two drivers of a bus
+//    can be on at once, and a pad can turn round against the tester.
+//  * `dftpulse`: a clock or an asynchronous set / reset in whose logic one
+//    signal arrives by more than one path (`a & ~a_delayed`): a pulse
+//    generator, or a glitch when the paths have different delays.  A tester
+//    cannot time it.
+//
+// With -testmode the constant of test mode is applied first, so an enable
+// forced off, a latch forced open or a path cut by a bypass does not count.
+// What is behind a pin of a module, back to its registers and its inputs.
+static void dft_cone(const ModuleSeq *seq, CombNode pin, std::set<CombNode> &cone, std::set<CombNode> &registers)
+{
+	const CombGraph &cg = seq->comb();
+	std::vector<CombNode> stack = {pin};
+	cone.insert(pin);
+	while (!stack.empty() && cone.size() < 4096) {
+		CombNode n = stack.back();
+		stack.pop_back();
+		if (cg.is_net(n) && seq->regs_driving(n) != nullptr) {
+			registers.insert(n);
+			continue;
+		}
+		// What a latch holds is not a second path of its enable: the
+		// latch of a clock gate is clocked by the clock it gates.
+		if (cg.is_net(n) && n != pin && cg.is_latch(n))
+			continue;
+		for (auto &arc : cg.in(n))
+			if (!arc.async && !arc.latched && cone.insert(arc.to).second)
+				stack.push_back(arc.to);
+	}
+}
+
+void dft_structures_run(DesignCdc::Elab &e)
+{
+	// The nets that make clocks, per module: what is behind the clock of a
+	// register, and, in the modules below, what is behind an output that
+	// such a net is connected to (the latch of a clock gate cell).
+	std::map<const ModuleSeq *, std::set<CombNode>> clock_nets;
+	{
+		std::set<const ModuleSeq *> seqs;
+		for (uint32_t ci = 0; ci < e.ctx.size(); ci++)
+			seqs.insert(e.dc.instances_[ci].seq);
+		for (auto seq : seqs) {
+			std::set<CombNode> registers, pins;
+			for (auto &reg : seq->regs())
+				if (reg.clock != DesignCdc::Elab::none && pins.insert(reg.clock).second)
+					dft_cone(seq, reg.clock, clock_nets[seq], registers);
+		}
+		for (int round = 0, changed = 1; changed && round < 16; round++) {
+			changed = 0;
+			for (auto seq : seqs) {
+				const std::set<CombNode> &mine = clock_nets[seq];
+				if (mine.empty())
+					continue;
+				for (auto &inst : seq->insts()) {
+					if (inst.child == nullptr)
+						continue;
+					const ModuleGraph &cg = inst.child->graph();
+					std::set<CombNode> &theirs = clock_nets[inst.child];
+					for (auto wire : cg.wires()) {
+						if (!wire->port_output || !inst.cell->hasPort(wire->name))
+							continue;
+						RTLIL::SigSpec actual = inst.cell->getPort(wire->name);
+						for (int i = 0; i < wire->width && i < actual.size(); i++) {
+							if (actual[i].wire == nullptr || !mine.count(seq->net_of(actual[i])))
+								continue;
+							CombNode port = CombNode(cg.net(cg.wire_base(wire) + i));
+							if (theirs.count(port))
+								continue;
+							std::set<CombNode> registers;
+							dft_cone(inst.child, port, theirs, registers);
+							// through the latch too: it is part of the gate
+							for (bool more = true; more;) {
+								more = false;
+								for (CombNode n : std::set<CombNode>(theirs))
+									if (inst.child->comb().is_net(n) && inst.child->comb().is_latch(n))
+										for (auto &arc : inst.child->comb().in(n))
+											if (!arc.async && theirs.insert(arc.to).second)
+												more = true;
+							}
+							changed = 1;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	using Elab = DesignCdc::Elab;
+	std::set<const ModuleSeq *> done;
+	for (uint32_t ci = 0; ci < e.ctx.size(); ci++) {
+		const ModuleSeq *seq = e.dc.instances_[ci].seq;
+		if (!done.insert(seq).second)
+			continue;
+		const ModuleGraph &g = seq->graph();
+		const CombGraph &cg = seq->comb();
+		RTLIL::Module *module = g.module();
+
+		// What is behind a pin, back to the registers and the inputs.
+		auto cone_of = [&](CombNode pin, std::set<CombNode> &cone, std::set<CombNode> &registers) { dft_cone(seq, pin, cone, registers); };
+		auto net_name = [&](CombNode n) {
+			RTLIL::SigBit best = g.sigbit(g.net_bits(NetId(n))[0]);
+			for (BitId bit : g.net_bits(NetId(n)))
+				if (g.sigbit(bit).wire->name.isPublic()) {
+					best = g.sigbit(bit);
+					break;
+				}
+			return Elab::bit_name(best);
+		};
+
+		// --- dftpulse, and the nets that make clocks (for dftlatch)
+		const std::set<CombNode> &clock_logic = clock_nets[seq];
+		std::map<std::pair<CombNode, int>, std::vector<uint32_t>> pins; // (net, clock / reset) -> registers
+		for (uint32_t r = 0; r < seq->regs().size(); r++) {
+			auto &reg = seq->regs()[r];
+			if (reg.clock != Elab::none)
+				pins[{reg.clock, 0}].push_back(r);
+			for (CombNode control : reg.async)
+				if (control != Elab::none)
+					pins[{control, 1}].push_back(r);
+		}
+		for (auto &it : pins) {
+			std::set<CombNode> cone, registers;
+			cone_of(it.first.first, cone, registers);
+			if (!e.wants("dftpulse") || cone.size() < 3)
+				continue;
+			// A net that feeds the cone twice reaches the pin by two paths.
+			std::set<std::string> twice;
+			for (CombNode n : cone) {
+				if (!cg.is_net(n) || n == it.first.first || cg.is_const(n))
+					continue;
+				std::set<CombNode> into;
+				for (auto &arc : cg.out(n))
+					if (!arc.async && !arc.copy && cone.count(arc.to))
+						into.insert(arc.to);
+				if (into.size() >= 2)
+					twice.insert(net_name(n));
+			}
+			if (twice.empty())
+				continue;
+			std::string names;
+			int listed = 0;
+			for (auto &name : twice) {
+				if (listed++ == 3) {
+					names += stringf(" and %d more", int(twice.size()) - 3);
+					break;
+				}
+				names += (names.empty() ? "" : ", ") + name;
+			}
+			e.add_finding("dftpulse", it.first.second == 0 ? "clock" : "reset", ci, seq->regs()[it.second[0]].q,
+				      stringf("%d flip-flop bit%s %s %s, in whose logic %s arrive%s by more than one path: a pulse generator, or a "
+					      "glitch when the paths differ in delay, that a tester cannot time; this is the first of them. Take the "
+					      "signal from a pin in test mode",
+					      int(it.second.size()), it.second.size() == 1 ? " is" : "s are",
+					      it.first.second == 0 ? "clocked by" : "asynchronously reset by", net_name(it.first.first), names,
+					      twice.size() == 1 ? "s" : ""),
+				      {"reconvergent " + names});
+		}
+
+		// --- dftlatch
+		if (e.wants("dftlatch")) {
+			auto report = [&](RTLIL::Wire *wire, int bits, BitId first) {
+				e.add_finding("dftlatch", "data", ci, first,
+					      stringf("latch (%d bit%s) that holds data: it is not a scan cell, and what it holds at capture is unknown "
+						      "unless test mode makes it transparent",
+						      bits, bits == 1 ? "" : "s"),
+					      {"latch " + wire->name.unescape()});
+			};
+			std::set<CombNode> cell_latches;
+			for (auto cell : module->cells())
+				if (cell->type.in(ID($dlatch), ID($adlatch), ID($dlatchsr)))
+					for (auto bit : cell->getPort(ID::Q))
+						if (bit.wire != nullptr)
+							cell_latches.insert(seq->net_of(bit));
+			for (auto wire : g.wires()) {
+				if (!wire->name.isPublic() || wire->name.unescape().find("$func$") != std::string::npos)
+					continue;
+				BitId base = g.wire_base(wire);
+				int bits = 0;
+				for (int i = 0; i < wire->width; i++) {
+					CombNode net = CombNode(g.net(base + i));
+					if ((cg.is_latch(net) || cell_latches.count(net)) && !clock_logic.count(net))
+						bits++;
+				}
+				if (bits > 0)
+					report(wire, bits, base);
+			}
+		}
+
+		// --- dfttri
+		if (e.wants("dfttri"))
+			for (auto cell : module->cells()) {
+				RTLIL::SigBit enable;
+				if (cell->type.in(ID($tribuf), ID($_TBUF_))) {
+					enable = cell->getPort(cell->type == ID($tribuf) ? ID::EN : ID::E)[0];
+				} else if (cell->type == ID($mux)) {
+					auto all_z = [](const RTLIL::SigSpec &sig) {
+						for (auto bit : sig)
+							if (bit.wire != nullptr || bit.data != RTLIL::State::Sz)
+								return false;
+						return sig.size() > 0;
+					};
+					if (!all_z(cell->getPort(ID::A)) && !all_z(cell->getPort(ID::B)))
+						continue;
+					enable = cell->getPort(ID::S)[0];
+				} else
+					continue;
+				if (enable.wire == nullptr)
+					continue;
+				std::set<CombNode> cone, registers;
+				cone_of(seq->net_of(enable), cone, registers);
+				if (registers.empty())
+					continue;
+				RTLIL::SigBit out;
+				for (auto bit : cell->getPort(ID::Y))
+					if (bit.wire != nullptr) {
+						out = bit;
+						break;
+					}
+				if (out.wire == nullptr)
+					continue;
+				// The name the designer gave the net (the pad), not the
+				// frontend's name for the output of the multiplexer.
+				for (BitId bit : g.net_bits(g.net(g.bit_id(out))))
+					if (g.sigbit(bit).wire->name.isPublic()) {
+						out = g.sigbit(bit);
+						break;
+					}
+				std::string names;
+				int listed = 0;
+				for (CombNode n : registers) {
+					if (listed++ == 3) {
+						names += stringf(" and %d more", int(registers.size()) - 3);
+						break;
+					}
+					names += (names.empty() ? "" : ", ") + net_name(n);
+				}
+				e.add_finding("dfttri", "enable_from_register", ci, g.bit_id(out),
+					      stringf("tri-state driver (%d bit%s) whose enable depends on the register%s %s: while a scan chain shifts "
+						      "they take arbitrary values, so drivers of one bus can be on together and a pad can turn round. "
+						      "Force the enable in test mode",
+						      cell->getPort(ID::Y).size(), cell->getPort(ID::Y).size() == 1 ? "" : "s",
+						      registers.size() == 1 ? "" : "s", names),
+					      {"enable from " + names});
+			}
+	}
 }
 
 // `dftscore`: how ready for test the design is, and where it is worst.

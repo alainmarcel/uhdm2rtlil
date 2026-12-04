@@ -4,6 +4,7 @@
 
 - [Scan test: clocks and resets (dftclk, dftrst)](#scan-test-clocks-and-resets-dftclk-dftrst)
 - [Scan test: unknown values (dftx)](#scan-test-unknown-values-dftx)
+- [Scan test: latches, tri-states, pulse generators (dftlatch, dfttri, dftpulse)](#scan-test-latches-tri-states-pulse-generators-dftlatch-dfttri-dftpulse)
 - [DFT score (dftscore)](#dft-score-dftscore)
 - [Testability (testability)](#testability-testability)
 
@@ -23,7 +24,7 @@ when that is not one input of the design:
 | `generated` | made by a register: a divided clock, a reset that is the output of a flip-flop or of a reset synchronizer |
 | `gated` | it also depends on other signals: an enable ANDed into the clock, a soft reset combined with the reset |
 | `internal` | it starts somewhere that is not an input of the design: the output of a cell with no description, a net with no driver |
-| `constant` | (`dftclk`, with `-testmode`) test mode switches the clock off |
+| `constant` | (`dftclk`) the clock is tied off, or test mode switches it off |
 
 Designs deal with these by a test mode: a multiplexer that puts the test
 clock in place of the divided one, a scan enable ORed into the enable of a
@@ -41,7 +42,10 @@ One finding per cause (the registers or the signals the clock or the reset
 comes from), on the first flip-flop, with the number of flip-flop bits behind
 it. As with a constraint file, a constant is kept per module: a clock gate
 module whose test enable is tied to the test pin in some instances and to 0 in
-others is not seen as bypassed in any.
+others is not seen as bypassed in any. This matters on a real design: in
+OpenTitan Earlgrey one clock gate out of some twenty has its test enable tied
+to 0, so `-testmode scanmode_i` does not open the others either, and nearly
+every flip-flop stays reported as on a gated clock.
 
 ## Scan test: unknown values (`dftx`)
 
@@ -71,6 +75,29 @@ reaches there. What leaves a module unknown is followed in the modules above
 it, so a memory inside a wrapper is reported where its output is registered,
 as `memory u_ram.mem`. The register a synchronous memory reads into counts as
 part of the memory.
+
+## Scan test: latches, tri-states, pulse generators (`dftlatch`, `dfttri`, `dftpulse`)
+
+Only with `-rule`, or when `-testmode` is given (`checks/dft.cc`). The other
+structures the classical scan design rules ask about (Williams and Parker,
+1982; Abramovici, Breuer and Friedman, 1990):
+
+| rule | what | why |
+|---|---|---|
+| `dftlatch` | a latch that holds data | it is not a scan cell: what it holds at capture is whatever went through it last, unless test mode makes it transparent |
+| `dfttri` | a tri-state driver whose enable depends on registers | while a chain shifts the registers take arbitrary values: two drivers of a bus can be on together, and a pad can turn round against the tester |
+| `dftpulse` | a clock or an asynchronous set / reset in whose logic one signal arrives by more than one path (`a & ~a_delayed`) | a pulse generator, or a glitch when the paths differ in delay: a tester cannot time it |
+
+- `dftlatch` leaves out the latch of a clock gate (its value reaches a
+  clock): `clkgate` and `dftclk` look at those. It reports a latch written as
+  `always_latch` too, which `latch` does not.
+- `dfttri` names the registers the enable comes from, on the net the driver
+  drives. An enable that comes straight from an input of the module is fine.
+- `dftpulse` stops at registers and at latches, so the latch of a clock
+  gate, which is clocked by the clock it gates, is not a second path.
+
+With `-testmode` the constant is applied first: an enable forced off, or a
+path cut by a bypass, does not count.
 
 ## DFT score (`dftscore`)
 

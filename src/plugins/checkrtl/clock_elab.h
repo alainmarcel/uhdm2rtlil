@@ -79,6 +79,7 @@ void cdcdup_finish(DesignCdc::Elab &e);
 void dft_run(DesignCdc::Elab &e);
 void dftx_run(DesignCdc::Elab &e);
 void dftscore_run(DesignCdc::Elab &e);
+void dft_structures_run(DesignCdc::Elab &e);
 
 struct DesignCdc::Elab {
 	DesignCdc &dc;
@@ -1420,6 +1421,8 @@ struct DesignCdc::Elab {
 			dft_run(*this);
 		if (wants("dftx") || wants("dftscore"))
 			dftx_run(*this);
+		if (wants("dftlatch") || wants("dfttri") || wants("dftpulse"))
+			dft_structures_run(*this);
 		if (wants("dftscore"))
 			dftscore_run(*this);
 		profile.lap("4 dft");
