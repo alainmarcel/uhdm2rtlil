@@ -13,6 +13,7 @@ Violations: 1
     1. cdc_shared_reset.y_bad [3:0]  [single_flop]  cdc_shared_reset.sv:11.24-11.29
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_shared_reset.sv:14.17-14.23
 
 Summary
   rule           violations   waived
@@ -34,6 +35,7 @@ Violations: 1
     1. cdc_shared_reset.y_bad [3:0]  [single_flop]  cdc_shared_reset.sv:11.24-11.29
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_shared_reset.sv:14.17-14.23
 
 Summary
   rule           violations   waived

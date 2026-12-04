@@ -104,6 +104,7 @@ Violations: 2, 1 waived
     1. top.leak [3:0]  [single_flop]  top.sv:21.17-21.21
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  top.sv:14.17-14.20
 
   unused: a signal that is driven but never read, or not connected at all
     1. top.spare_in  [unused]  top.sv:6.24-6.32
@@ -152,6 +153,12 @@ counts, with the description of each rule), `clocks`, `resets` (name, `type`
 `asynchronous` or `synchronous`, bits active high and low), `modules`, and
 `findings`: one object per violation, waived or not, with rule, kind, module,
 wire, range, source location, the attributes of the wire, and the text.
+
+The location on the first line of a violation is where its signal is declared.
+A `cdc` or `rdc` violation sits on the capturing register, so it has a second
+one: the line `from <register>  <file>:<line>` says where the launching
+register or memory is declared (`source_src` in the JSON output; empty when
+the netlist carries no location for it).
 
 ### Phases
 

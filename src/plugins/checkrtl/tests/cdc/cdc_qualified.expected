@@ -14,9 +14,11 @@ Violations: 2
     1. cdc_qualified.y_bad [7:0]  [single_flop]  cdc_qualified.sv:13.24-13.29
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_qualified.sv:16.17-16.23
     2. cdc_qualified.y_free [7:0]  [single_flop]  cdc_qualified.sv:14.24-14.30
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_qualified.sv:16.17-16.23
 
 Summary
   rule           violations   waived
@@ -39,17 +41,21 @@ Violations: 4
     1. cdc_qualified.y_bad [7:0]  [single_flop]  cdc_qualified.sv:13.24-13.29
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_qualified.sv:16.17-16.23
     2. cdc_qualified.y_free [7:0]  [single_flop]  cdc_qualified.sv:14.24-14.30
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_qualified.sv:16.17-16.23
     3. cdc_qualified.y_fsm [7:0]  [qualified]  cdc_qualified.sv:12.24-12.29
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer, when an
         enable synchronized from that clock allows it (a_toggle): a multi-cycle path formulation,
         safe as long as the data is held until the enable has crossed
+        from a_data  cdc_qualified.sv:16.17-16.23
     4. cdc_qualified.y_pulse [7:0]  [qualified]  cdc_qualified.sv:11.24-11.31
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer, when an
         enable synchronized from that clock allows it (a_toggle): a multi-cycle path formulation,
         safe as long as the data is held until the enable has crossed
+        from a_data  cdc_qualified.sv:16.17-16.23
 
 Summary
   rule           violations   waived
@@ -72,9 +78,11 @@ Violations: 2
     1. cdc_qualified.y_bad [7:0]  [single_flop]  cdc_qualified.sv:13.24-13.29
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_qualified.sv:16.17-16.23
     2. cdc_qualified.y_free [7:0]  [single_flop]  cdc_qualified.sv:14.24-14.30
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_qualified.sv:16.17-16.23
 
 Summary
   rule           violations   waived
@@ -97,17 +105,21 @@ Violations: 4
     1. cdc_qualified.y_bad [7:0]  [single_flop]  cdc_qualified.sv:13.24-13.29
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_qualified.sv:16.17-16.23
     2. cdc_qualified.y_free [7:0]  [single_flop]  cdc_qualified.sv:14.24-14.30
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_data  cdc_qualified.sv:16.17-16.23
     3. cdc_qualified.y_fsm [7:0]  [qualified]  cdc_qualified.sv:12.24-12.29
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer, when an
         enable synchronized from that clock allows it (a_toggle): a multi-cycle path formulation,
         safe as long as the data is held until the enable has crossed
+        from a_data  cdc_qualified.sv:16.17-16.23
     4. cdc_qualified.y_pulse [7:0]  [qualified]  cdc_qualified.sv:11.24-11.31
         register in clock clk_b captures a_data, from clock clk_a, with no synchronizer, when an
         enable synchronized from that clock allows it (a_toggle): a multi-cycle path formulation,
         safe as long as the data is held until the enable has crossed
+        from a_data  cdc_qualified.sv:16.17-16.23
 
 Summary
   rule           violations   waived

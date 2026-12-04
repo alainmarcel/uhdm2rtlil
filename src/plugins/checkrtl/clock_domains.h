@@ -250,6 +250,7 @@ struct DesignFinding {
 	BitId dest;        // a bit of the instance's module
 	std::string text;
 	std::vector<std::string> pins;
+	std::string source_src; // where the launching register or memory is declared, when the finding names one
 };
 
 // The design, elaborated.

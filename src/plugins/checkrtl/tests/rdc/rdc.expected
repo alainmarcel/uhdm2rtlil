@@ -16,12 +16,15 @@ Violations: 3
     1. r_rx.r  [single_flop]  rdc.sv:14.11-14.12
         register reset by rst_b_n captures u_tx3.q, which rst_a_n resets, with no synchronizer: its
         output is used by logic (in instance u_rx3)
+        from u_tx3.q  rdc.sv:6.78-6.79
     2. rdc.b1  [single_flop]  rdc.sv:64.11-64.13
         register reset by rst_b_n captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
     3. rdc.b4  [single_flop]  rdc.sv:84.11-84.13
         register reset by soft_rst captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
 
 Summary
   rule           violations   waived
@@ -46,15 +49,19 @@ Violations: 4
     1. r_rx.r  [single_flop]  rdc.sv:14.11-14.12
         register reset by rst_b_n captures u_tx3.q, which rst_a_n resets, with no synchronizer: its
         output is used by logic (in instance u_rx3)
+        from u_tx3.q  rdc.sv:6.78-6.79
     2. rdc.b1  [single_flop]  rdc.sv:64.11-64.13
         register reset by rst_b_n captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
     3. rdc.b2  [logic]  rdc.sv:71.11-71.13
         register with no asynchronous reset captures a_q, which rst_a_n resets, with no
         synchronizer: it goes through combinational logic first
+        from a_q  rdc.sv:56.11-56.14
     4. rdc.b4  [single_flop]  rdc.sv:84.11-84.13
         register reset by soft_rst captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
 
 Summary
   rule           violations   waived
@@ -79,13 +86,16 @@ Violations: 1, 2 waived
     1. rdc.b1  [single_flop]  rdc.sv:64.11-64.13
         register reset by rst_b_n captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
      - r_rx.r  [single_flop]  WAIVED  rdc.sv:14.11-14.12
         register reset by rst_b_n captures u_tx3.q, which rst_a_n resets, with no synchronizer: its
         output is used by logic (in instance u_rx3)
+        from u_tx3.q  rdc.sv:6.78-6.79
         waiver: the two resets are sequenced by the reset controller
      - rdc.b4  [single_flop]  WAIVED  rdc.sv:84.11-84.13
         register reset by soft_rst captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
         waiver: soft reset is only issued while the block is idle
 
 Summary
@@ -111,12 +121,15 @@ Violations: 3
     1. r_rx.r  [single_flop]  rdc.sv:14.11-14.12
         register reset by rst_b_n captures u_tx3.q, which rst_a_n resets, with no synchronizer: its
         output is used by logic (in instance u_rx3)
+        from u_tx3.q  rdc.sv:6.78-6.79
     2. rdc.b1  [single_flop]  rdc.sv:64.11-64.13
         register reset by rst_b_n captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
     3. rdc.b4  [single_flop]  rdc.sv:84.11-84.13
         register reset by soft_rst captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
 
 Summary
   rule           violations   waived
@@ -141,15 +154,19 @@ Violations: 4
     1. r_rx.r  [single_flop]  rdc.sv:14.11-14.12
         register reset by rst_b_n captures u_tx3.q, which rst_a_n resets, with no synchronizer: its
         output is used by logic (in instance u_rx3)
+        from u_tx3.q  rdc.sv:6.78-6.79
     2. rdc.b1  [single_flop]  rdc.sv:64.11-64.13
         register reset by rst_b_n captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
     3. rdc.b2  [logic]  rdc.sv:71.11-71.13
         register with no asynchronous reset captures a_q, which rst_a_n resets, with no
         synchronizer: it goes through combinational logic first
+        from a_q  rdc.sv:56.11-56.14
     4. rdc.b4  [single_flop]  rdc.sv:84.11-84.13
         register reset by soft_rst captures a_q, which rst_a_n resets, with no synchronizer: its
         output is used by logic
+        from a_q  rdc.sv:56.11-56.14
 
 Summary
   rule           violations   waived

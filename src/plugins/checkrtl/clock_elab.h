@@ -738,10 +738,51 @@ struct DesignCdc::Elab {
 	{
 		if (source.first.empty() || source.second)
 			return source.first;
-		if (source.first.rfind("memory ", 0) == 0)
-			return "memory " + qualified(ci, source.first.substr(7));
-		return qualified(ci, source.first);
+		std::string name = source.first.rfind("memory ", 0) == 0 ? "memory " + qualified(ci, source.first.substr(7))
+									    : qualified(ci, source.first);
+		// The name leaves the instance here: keep where it is declared,
+		// for the instance that reports a crossing from it.
+		std::string src = local_src(ci, source.first);
+		if (!src.empty())
+			design_src_.emplace(name, src);
+		return name;
 	}
+
+	// Where the register or memory `name` of instance `ci` is declared
+	// (`a.sv:12.9-12.12`); empty when the netlist does not say.
+	std::string local_src(uint32_t ci, const std::string &name) const
+	{
+		RTLIL::Module *module = dc.instances_[ci].seq->graph().module();
+		std::string src;
+		if (name.rfind("memory ", 0) == 0) {
+			std::string memid = name.substr(7);
+			for (auto &it : module->memories)
+				if (it.second->name.unescape() == memid)
+					src = it.second->get_src_attribute();
+			if (src.empty())
+				for (auto cell : module->cells())
+					if (cell->type.in(ID($mem), ID($mem_v2)) && cell->hasParam(ID::MEMID)) {
+						std::string id = cell->getParam(ID::MEMID).decode_string();
+						if (id == memid || id == "\\" + memid)
+							src = cell->get_src_attribute();
+					}
+		} else if (RTLIL::Wire *wire = module->wire(name[0] == '$' ? name : "\\" + name)) {
+			src = wire->get_src_attribute();
+		}
+		return src.substr(0, src.find('|'));
+	}
+
+	// Where the source of a crossing found in instance `ci` is declared.
+	std::string source_src(uint32_t ci, const std::pair<std::string, bool> &source) const
+	{
+		if (source.first.empty())
+			return "";
+		if (!source.second)
+			return local_src(ci, source.first);
+		auto it = design_src_.find(source.first);
+		return it == design_src_.end() ? std::string() : it->second;
+	}
+	mutable std::unordered_map<std::string, std::string> design_src_; // design name of a source -> where it is declared
 
 	// ----------------------------------------------------------- crossings
 	bool carries_foreign(const Launch &l, int which, CombNode node, DomainId to) const
@@ -1141,13 +1182,13 @@ struct DesignCdc::Elab {
 
 	// Record a finding of a design-level rule, on bit `dest` of an instance.
 	void add_finding(const std::string &rule, const std::string &kind, uint32_t ci, BitId dest, const std::string &text,
-			 std::vector<std::string> pins = {})
+			 std::vector<std::string> pins = {}, const std::string &source_src = "")
 	{
 		if (!wants(rule.c_str()))
 			return; // the analysis ran for another rule
 		const ModuleGraph *graph = &dc.instances_[ci].seq->graph();
 		dc.by_module_[graph].push_back(uint32_t(dc.findings_.size()));
-		dc.findings_.push_back(DesignFinding{rule, kind, ci, dest, text, std::move(pins)});
+		dc.findings_.push_back(DesignFinding{rule, kind, ci, dest, text, std::move(pins), source_src});
 	}
 
 	std::string domain_list(const std::vector<DomainId> &domains, bool reset) const
@@ -1191,8 +1232,9 @@ struct DesignCdc::Elab {
 
 	// A clock (`cdc`) or reset (`rdc`) domain crossing.
 	void add_crossing(CrossingKind kind, bool reset, uint32_t ci, BitId dest, const std::vector<DomainId> &from_domains, DomainId to_domain,
-			  const std::string &source, const std::string &why)
+			  const std::pair<std::string, bool> &found, const std::string &why)
 	{
+		const std::string &source = found.first;
 		// With constraints, two clocks they do not declare asynchronous
 		// are timed as one: no crossing to synchronize.  The pair is what
 		// rule `sdc` reports, once.
@@ -1216,7 +1258,7 @@ struct DesignCdc::Elab {
 		std::string launched = reset ? "which " + from + " resets" : "from clock " + from;
 		std::string text = kind == Memory ? stringf("%s is written in clock %s and read through a port clocked by %s", what, from, to)
 						  : stringf("register %s captures %s, %s, with no synchronizer: %s", where, what, launched, why);
-		add_finding(reset ? "rdc" : "cdc", kind == SingleFlop ? "single_flop" : kind == Logic ? "logic" : "memory", ci, dest, text, pins);
+		add_finding(reset ? "rdc" : "cdc", kind == SingleFlop ? "single_flop" : kind == Logic ? "logic" : "memory", ci, dest, text, pins, source_src(ci, found));
 	}
 
 	// `clocks` is the clock launch of the same instance: a path that already
@@ -1241,7 +1283,7 @@ struct DesignCdc::Elab {
 			for (CombNode control : reg.controls)
 				if (control != none && carries_foreign(l, which, control, to) && !is_clock_crossing(control))
 					add_crossing(Logic, reset, ci, reg.q, foreign_domains(l, which, control, to), to,
-						     find_source(seq, l, which, control, to).first, "it is used as an enable or reset");
+						     find_source(seq, l, which, control, to), "it is used as an enable or reset");
 			if (reg.d == none || !carries_foreign(l, which, reg.d, to) || is_clock_crossing(reg.d))
 				continue;
 			// Clock crossings: not what only the reset test brings.
@@ -1253,7 +1295,7 @@ struct DesignCdc::Elab {
 			std::string why;
 			if (!direct_source(seq, l, which, reg.d, CombNode(g.net(reg.q)), to, source, why, skip)) {
 				size_t before = dc.findings_.size();
-				add_crossing(Logic, reset, ci, reg.q, foreign, to, find_source(seq, l, which, reg.d, to, skip).first, why);
+				add_crossing(Logic, reset, ci, reg.q, foreign, to, find_source(seq, l, which, reg.d, to, skip), why);
 				// A register that holds its value and loads under conditions
 				// that are all of its own clock: the multi-cycle path
 				// formulation, if one of them was synchronized from the
@@ -1270,7 +1312,7 @@ struct DesignCdc::Elab {
 			}
 			if (!has_second_stage(ci, which, r, why)) {
 				size_t before = dc.findings_.size();
-				add_crossing(SingleFlop, reset, ci, reg.q, foreign, to, find_source(seq, l, which, source, to).first, why);
+				add_crossing(SingleFlop, reset, ci, reg.q, foreign, to, find_source(seq, l, which, source, to), why);
 				if (!reset && dc.findings_.size() == before + 1)
 					single_flops.push_back({ci, r, before, foreign, to, skip, false});
 			} else if (!reset) {
@@ -1352,7 +1394,7 @@ struct DesignCdc::Elab {
 			std::string label = "memory " + (read.memid.rfind("\\", 0) == 0 ? read.memid.substr(1) : read.memid);
 			for (auto bit : read.cell->getPort(ID::DATA))
 				if (bit.wire != nullptr)
-					add_crossing(Memory, false, ci, g.bit_id(bit), from, to, label, "");
+					add_crossing(Memory, false, ci, g.bit_id(bit), from, to, {label, false}, "");
 		}
 	}
 

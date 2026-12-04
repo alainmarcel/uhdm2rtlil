@@ -15,15 +15,16 @@ Violations: 2
     1. sdc.s  [logic]  sdc.sv:26.24-26.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: it goes through
         combinational logic first
+        from b_q  sdc.sv:44.11-44.14
     2. sdc.u  [single_flop]  sdc.sv:28.24-28.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
         leaves the module
+        from b_q  sdc.sv:44.11-44.14
 
 Summary
   rule           violations   waived
   cdc                     2        0
   total                   2        0
-  no violation of: rdc, sdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -45,6 +46,7 @@ Violations: 5
     1. sdc.u  [single_flop]  sdc.sv:28.24-28.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
         leaves the module
+        from b_q  sdc.sv:44.11-44.14
 
   sdc: the design does not match its constraint file (-sdc), which is the reference
     1. sdc.clk_b  [unconstrained]  sdc.sv:18.24-18.29
@@ -64,7 +66,6 @@ Summary
   cdc                     1        0
   sdc                     4        0
   total                   5        0
-  no violation of: rdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -92,7 +93,6 @@ Summary
   rule           violations   waived
   sdc                     1        0
   total                   1        0
-  no violation of: cdc, rdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -114,6 +114,7 @@ Violations: 6
     1. sdc.u  [single_flop]  sdc.sv:28.24-28.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
         leaves the module
+        from b_q  sdc.sv:44.11-44.14
 
   sdc: the design does not match its constraint file (-sdc), which is the reference
     1. sdc.clk  [same_clock]  sdc.sv:17.24-17.27
@@ -136,7 +137,6 @@ Summary
   cdc                     1        0
   sdc                     5        0
   total                   6        0
-  no violation of: rdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -155,15 +155,16 @@ Violations: 2
     1. sdc.s  [logic]  sdc.sv:26.24-26.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: it goes through
         combinational logic first
+        from b_q  sdc.sv:44.11-44.14
     2. sdc.u  [single_flop]  sdc.sv:28.24-28.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
         leaves the module
+        from b_q  sdc.sv:44.11-44.14
 
 Summary
   rule           violations   waived
   cdc                     2        0
   total                   2        0
-  no violation of: rdc, sdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -185,6 +186,7 @@ Violations: 5
     1. sdc.u  [single_flop]  sdc.sv:28.24-28.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
         leaves the module
+        from b_q  sdc.sv:44.11-44.14
 
   sdc: the design does not match its constraint file (-sdc), which is the reference
     1. sdc.clk_b  [unconstrained]  sdc.sv:18.24-18.29
@@ -204,7 +206,6 @@ Summary
   cdc                     1        0
   sdc                     4        0
   total                   5        0
-  no violation of: rdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -232,7 +233,6 @@ Summary
   rule           violations   waived
   sdc                     1        0
   total                   1        0
-  no violation of: cdc, rdc
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -254,6 +254,7 @@ Violations: 6
     1. sdc.u  [single_flop]  sdc.sv:28.24-28.25
         register in clock clk captures b_q, from clock clk_b, with no synchronizer: its output
         leaves the module
+        from b_q  sdc.sv:44.11-44.14
 
   sdc: the design does not match its constraint file (-sdc), which is the reference
     1. sdc.clk  [same_clock]  sdc.sv:17.24-17.27
@@ -276,5 +277,4 @@ Summary
   cdc                     1        0
   sdc                     5        0
   total                   6        0
-  no violation of: rdc
 ==== end of checkrtl report ====

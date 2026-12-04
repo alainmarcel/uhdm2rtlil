@@ -33,6 +33,7 @@ Violations: 1
         register in clock rclk captures memory mem, from clock wclk, with no synchronizer, when an
         enable synchronized from that clock allows it (wgray): a multi-cycle path formulation, safe
         as long as the data is held until the enable has crossed
+        from memory mem  cdc_fifo.sv:21.20-21.23
 
 Summary
   rule           violations   waived
@@ -74,6 +75,7 @@ Violations: 1
         register in clock rclk captures memory mem, from clock wclk, with no synchronizer, when an
         enable synchronized from that clock allows it (wgray): a multi-cycle path formulation, safe
         as long as the data is held until the enable has crossed
+        from memory mem  cdc_fifo.sv:21.20-21.23
 
 Summary
   rule           violations   waived

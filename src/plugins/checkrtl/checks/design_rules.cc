@@ -74,6 +74,7 @@ struct DesignRuleCheck : Check {
 			const DesignFinding &d = *group.first;
 			int bits = group.hi - group.lo + 1;
 			Finding f{rule, d.kind, graph.module(), group.wire, group.lo, group.hi, d.text, d.pins, "", 1, bits};
+			f.source_src = d.source_src;
 			std::string id = stringf("%s|%d|%d|%s|%s", group.wire->name.unescape(), group.lo, group.hi, d.kind, d.text);
 			auto it = seen.find(id);
 			if (it == seen.end()) {

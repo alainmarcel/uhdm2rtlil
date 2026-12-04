@@ -14,6 +14,7 @@ Violations: 1
     1. clkbuf.q_mux  [single_flop]  clkbuf.sv:7.67-7.72
         register in clock {clk2, clk, sel} captures r, from clock clk, with no synchronizer: its
         output leaves the module
+        from r  clkbuf.sv:8.9-8.10
 
 Summary
   rule           violations   waived
@@ -37,9 +38,11 @@ Violations: 2
     1. clkbuf.q_buf  [single_flop]  clkbuf.sv:7.60-7.65
         register in clock cb captures r, from clock clk, with no synchronizer: its output leaves the
         module
+        from r  clkbuf.sv:8.9-8.10
     2. clkbuf.q_mux  [single_flop]  clkbuf.sv:7.67-7.72
         register in clock cm captures r, from clock clk, with no synchronizer: its output leaves the
         module
+        from r  clkbuf.sv:8.9-8.10
 
 Summary
   rule           violations   waived
@@ -62,6 +65,7 @@ Violations: 1
     1. clkbuf.q_mux  [single_flop]  clkbuf.sv:7.67-7.72
         register in clock {clk2, clk, sel} captures r, from clock clk, with no synchronizer: its
         output leaves the module
+        from r  clkbuf.sv:8.9-8.10
 
 Summary
   rule           violations   waived
@@ -85,9 +89,11 @@ Violations: 2
     1. clkbuf.q_buf  [single_flop]  clkbuf.sv:7.60-7.65
         register in clock cb captures r, from clock clk, with no synchronizer: its output leaves the
         module
+        from r  clkbuf.sv:8.9-8.10
     2. clkbuf.q_mux  [single_flop]  clkbuf.sv:7.67-7.72
         register in clock cm captures r, from clock clk, with no synchronizer: its output leaves the
         module
+        from r  clkbuf.sv:8.9-8.10
 
 Summary
   rule           violations   waived

@@ -13,15 +13,19 @@ Violations: 7, 2 waived
     1. waivers.leak [3:0]  [single_flop]  waivers.sv:21.17-21.21
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  waivers.sv:14.17-14.20
     2. waivers.quasi_static [3:0]  [single_flop]  waivers.sv:18.17-18.29
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  waivers.sv:14.17-14.20
     3. waivers.use1  [logic]  waivers.sv:28.11-28.15
         register in clock clk_b captures cfg_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from cfg_q  waivers.sv:26.11-26.16
     4. waivers.use2  [logic]  waivers.sv:28.17-28.21
         register in clock clk_b captures cfg_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from cfg_q  waivers.sv:26.11-26.16
 
   undriven: a signal that is read but has no driver
     1. waivers.open_out  [undriven]  waivers.sv:8.24-8.32
@@ -48,8 +52,6 @@ Summary
   undriven                1        0
   unused                  2        2
   total                   7        2
-  no violation of: cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly, latch,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -66,17 +68,21 @@ Violations: 3, 6 waived
     1. waivers.leak [3:0]  [single_flop]  waivers.sv:21.17-21.21
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  waivers.sv:14.17-14.20
      - waivers.quasi_static [3:0]  [single_flop]  WAIVED  waivers.sv:18.17-18.29
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  waivers.sv:14.17-14.20
         waiver: configuration register, written once before clk_b starts
      - waivers.use1  [logic]  WAIVED  waivers.sv:28.11-28.15
         register in clock clk_b captures cfg_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from cfg_q  waivers.sv:26.11-26.16
         waiver: static configuration, set before clk_b is enabled
      - waivers.use2  [logic]  WAIVED  waivers.sv:28.17-28.21
         register in clock clk_b captures cfg_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from cfg_q  waivers.sv:26.11-26.16
         waiver: static configuration, set before clk_b is enabled
 
   undriven: a signal that is read but has no driver
@@ -105,6 +111,4 @@ Summary
   undriven                1        0
   unused                  1        3
   total                   3        6
-  no violation of: cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly, latch,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, xsource
 ==== end of checkrtl report ====

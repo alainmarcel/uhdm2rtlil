@@ -16,9 +16,11 @@ Violations: 2
     1. capture.q  [logic]  cdc_stages.sv:29.62-29.63
         register in clock clk_a captures b_q, from clock clk_b, with no synchronizer: it goes
         through combinational logic first (in instance u_cap)
+        from b_q  cdc_stages.sv:39.22-39.25
     2. flop_stage.q  [single_flop]  cdc_stages.sv:5.65-5.66
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_used.u_s1)
+        from a_q  cdc_stages.sv:39.11-39.14
 
 Summary
   rule           violations   waived
@@ -43,9 +45,11 @@ Violations: 2
     1. capture.q  [logic]  cdc_stages.sv:29.62-29.63
         register in clock clk_a captures b_q, from clock clk_b, with no synchronizer: it goes
         through combinational logic first (in instance u_cap)
+        from b_q  cdc_stages.sv:39.22-39.25
     2. flop_stage.q  [single_flop]  cdc_stages.sv:5.65-5.66
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_used.u_s1)
+        from a_q  cdc_stages.sv:39.11-39.14
 
 Summary
   rule           violations   waived

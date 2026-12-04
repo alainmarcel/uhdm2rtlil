@@ -68,6 +68,9 @@ struct Finding {
 	std::string array;
 	int elements = 1;
 	int bits = 0;                    // wire bits covered, over all elements
+	// For a finding about a path (cdc, rdc): where the launching register
+	// or memory is declared.  `wire` is the capturing end.
+	std::string source_src;
 	// Set by the Reporter when a waiver covers the finding.
 	bool waived = false;
 	std::string waiver_reason;

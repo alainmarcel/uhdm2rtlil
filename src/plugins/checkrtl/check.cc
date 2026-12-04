@@ -524,6 +524,8 @@ void Reporter::print(const std::map<std::string, std::string> &rules, const Desi
 				std::string number = pass == 0 ? stringf("%3d.", ++index) : std::string("   -");
 				log("  %s %s  [%s]%s%s%s\n", number, finding_where(*f), f->kind, pass == 1 ? "  WAIVED" : "", src.empty() ? "" : "  ", src);
 				log_wrapped(f->text, 8);
+				if (!f->source_src.empty())
+					log_wrapped(stringf("from %s  %s", pin_value(*f, {"source "}), f->source_src), 8);
 				if (pass == 1)
 					log_wrapped("waiver: " + f->waiver_reason, 8);
 			}
@@ -718,7 +720,8 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 		    << ", \"public\": " << (w->name.isPublic() ? "true" : "false") << ", \"width\": " << w->width
 		    << ", \"lo\": " << f.lo << ", \"hi\": " << f.hi << ", \"range\": " << json_str(wire_range_str(w, f.lo, f.hi))
 		    << ", \"array\": " << json_str(f.array) << ", \"elements\": " << f.elements << ", \"bits\": " << f.bits
-		    << ", \"port\": " << json_str(port) << ", \"src\": " << json_str(w->get_src_attribute()) << ", \"attrs\": [";
+		    << ", \"port\": " << json_str(port) << ", \"src\": " << json_str(w->get_src_attribute()) << ", \"source_src\": " << json_str(f.source_src)
+		    << ", \"attrs\": [";
 		bool first_attr = true;
 		for (auto &attr : w->attributes) {
 			out << (first_attr ? "" : ", ") << json_str(f.module->twines().unescaped_str(attr.first));

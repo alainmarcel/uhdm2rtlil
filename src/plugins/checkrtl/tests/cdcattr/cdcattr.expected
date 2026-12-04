@@ -13,15 +13,19 @@ Violations: 3, 1 waived
     1. cdcattr.mixed  [logic]  cdcattr.sv:11.34-11.39
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdcattr.sv:6.9-6.12
     2. cdcattr.other  [single_flop]  cdcattr.sv:10.34-10.39
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
     3. cdcattr.plain  [single_flop]  cdcattr.sv:12.9-12.14
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
      - cdcattr.marked  [single_flop]  WAIVED  cdcattr.sv:9.34-9.40
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q  cdcattr.sv:6.9-6.12
         waiver: (* ASYNC_REG *) on the register: a crossing marked as intended
 
 Summary
@@ -44,15 +48,19 @@ Violations: 3, 1 waived
     1. cdcattr.marked  [single_flop]  cdcattr.sv:9.34-9.40
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q  cdcattr.sv:6.9-6.12
     2. cdcattr.mixed  [logic]  cdcattr.sv:11.34-11.39
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdcattr.sv:6.9-6.12
     3. cdcattr.plain  [single_flop]  cdcattr.sv:12.9-12.14
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
      - cdcattr.other  [single_flop]  WAIVED  cdcattr.sv:10.34-10.39
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
         waiver: (* my_cdc *) on the register: a crossing marked as intended
 
 Summary
@@ -75,15 +83,19 @@ Violations: 4
     1. cdcattr.marked  [single_flop]  cdcattr.sv:9.34-9.40
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q  cdcattr.sv:6.9-6.12
     2. cdcattr.mixed  [logic]  cdcattr.sv:11.34-11.39
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdcattr.sv:6.9-6.12
     3. cdcattr.other  [single_flop]  cdcattr.sv:10.34-10.39
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
     4. cdcattr.plain  [single_flop]  cdcattr.sv:12.9-12.14
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
 
 Summary
   rule           violations   waived
@@ -105,15 +117,19 @@ Violations: 3, 1 waived
     1. cdcattr.mixed  [logic]  cdcattr.sv:11.34-11.39
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdcattr.sv:6.9-6.12
     2. cdcattr.other  [single_flop]  cdcattr.sv:10.34-10.39
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
     3. cdcattr.plain  [single_flop]  cdcattr.sv:12.9-12.14
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
      - cdcattr.marked  [single_flop]  WAIVED  cdcattr.sv:9.34-9.40
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q  cdcattr.sv:6.9-6.12
         waiver: (* ASYNC_REG *) on the register: a crossing marked as intended
 
 Summary
@@ -136,15 +152,19 @@ Violations: 4
     1. cdcattr.marked  [single_flop]  cdcattr.sv:9.34-9.40
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q  cdcattr.sv:6.9-6.12
     2. cdcattr.mixed  [logic]  cdcattr.sv:11.34-11.39
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdcattr.sv:6.9-6.12
     3. cdcattr.other  [single_flop]  cdcattr.sv:10.34-10.39
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
     4. cdcattr.plain  [single_flop]  cdcattr.sv:12.9-12.14
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output
         leaves the module
+        from a_q2  cdcattr.sv:6.14-6.18
 
 Summary
   rule           violations   waived

@@ -16,24 +16,31 @@ Violations: 7
     1. cdc.b1  [single_flop]  cdc.sv:53.11-53.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  cdc.sv:37.17-37.20
     2. cdc.b2  [logic]  cdc.sv:58.11-58.13
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q2  cdc.sv:37.22-37.26
     3. cdc.b3  [logic]  cdc.sv:65.11-65.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it is used as
         a condition
+        from a_q  cdc.sv:37.17-37.20
     4. cdc.b6  [logic]  cdc.sv:80.11-80.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdc.sv:37.17-37.20
     5. cdc.b_bus [3:0]  [single_flop]  cdc.sv:72.17-72.22
         register in clock clk_b captures a_bus, from clock clk_a, with no synchronizer: its output
         is used by logic
+        from a_bus  cdc.sv:38.17-38.22
     6. consumer.r  [single_flop]  cdc.sv:22.11-22.12
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_consumer)
+        from a_q2  cdc.sv:37.22-37.26
     7. handshake_cell.m  [single_flop]  cdc.sv:15.11-15.12
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_hs)
+        from a_q  cdc.sv:37.17-37.20
 
 Summary
   rule           violations   waived
@@ -58,21 +65,27 @@ Violations: 6
     1. cdc.b1  [single_flop]  cdc.sv:53.11-53.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  cdc.sv:37.17-37.20
     2. cdc.b2  [logic]  cdc.sv:58.11-58.13
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q2  cdc.sv:37.22-37.26
     3. cdc.b3  [logic]  cdc.sv:65.11-65.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it is used as
         a condition
+        from a_q  cdc.sv:37.17-37.20
     4. cdc.b6  [logic]  cdc.sv:80.11-80.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdc.sv:37.17-37.20
     5. cdc.b_bus [3:0]  [single_flop]  cdc.sv:72.17-72.22
         register in clock clk_b captures a_bus, from clock clk_a, with no synchronizer: its output
         is used by logic
+        from a_bus  cdc.sv:38.17-38.22
     6. consumer.r  [single_flop]  cdc.sv:22.11-22.12
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_consumer)
+        from a_q2  cdc.sv:37.22-37.26
 
 Summary
   rule           violations   waived
@@ -97,24 +110,31 @@ Violations: 7
     1. cdc.b1  [single_flop]  cdc.sv:53.11-53.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  cdc.sv:37.17-37.20
     2. cdc.b2  [logic]  cdc.sv:58.11-58.13
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q2  cdc.sv:37.22-37.26
     3. cdc.b3  [logic]  cdc.sv:65.11-65.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it is used as
         a condition
+        from a_q  cdc.sv:37.17-37.20
     4. cdc.b6  [logic]  cdc.sv:80.11-80.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdc.sv:37.17-37.20
     5. cdc.b_bus [3:0]  [single_flop]  cdc.sv:72.17-72.22
         register in clock clk_b captures a_bus, from clock clk_a, with no synchronizer: its output
         is used by logic
+        from a_bus  cdc.sv:38.17-38.22
     6. consumer.r  [single_flop]  cdc.sv:22.11-22.12
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_consumer)
+        from a_q2  cdc.sv:37.22-37.26
     7. handshake_cell.m  [single_flop]  cdc.sv:15.11-15.12
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_hs)
+        from a_q  cdc.sv:37.17-37.20
 
 Summary
   rule           violations   waived
@@ -139,21 +159,27 @@ Violations: 6
     1. cdc.b1  [single_flop]  cdc.sv:53.11-53.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
         used by logic
+        from a_q  cdc.sv:37.17-37.20
     2. cdc.b2  [logic]  cdc.sv:58.11-58.13
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q2  cdc.sv:37.22-37.26
     3. cdc.b3  [logic]  cdc.sv:65.11-65.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it is used as
         a condition
+        from a_q  cdc.sv:37.17-37.20
     4. cdc.b6  [logic]  cdc.sv:80.11-80.13
         register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: it goes
         through combinational logic first
+        from a_q  cdc.sv:37.17-37.20
     5. cdc.b_bus [3:0]  [single_flop]  cdc.sv:72.17-72.22
         register in clock clk_b captures a_bus, from clock clk_a, with no synchronizer: its output
         is used by logic
+        from a_bus  cdc.sv:38.17-38.22
     6. consumer.r  [single_flop]  cdc.sv:22.11-22.12
         register in clock clk_b captures a_q2, from clock clk_a, with no synchronizer: its output is
         used by logic (in instance u_consumer)
+        from a_q2  cdc.sv:37.22-37.26
 
 Summary
   rule           violations   waived
