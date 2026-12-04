@@ -13,6 +13,7 @@ Violations: 1
     1. asym_ram_sdp_read_wider.readB [15:0]  [logic]  dut.sv:50.19-50.24
         register in clock clkB captures memory RAM, from clock clkA, with no synchronizer: it goes
         through combinational logic first
+        from memory RAM  dut.sv:49.21-49.24
 
 Summary
   rule           violations   waived

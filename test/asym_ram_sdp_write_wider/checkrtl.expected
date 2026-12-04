@@ -13,6 +13,7 @@ Violations: 1
     1. asym_ram_sdp_write_wider.readB [3:0]  [single_flop]  dut.sv:50.19-50.24
         register in clock clkB captures memory RAM, from clock clkA, with no synchronizer: its
         output leaves the module
+        from memory RAM  dut.sv:49.21-49.24
 
 Summary
   rule           violations   waived

@@ -84,223 +84,275 @@ Violations: 1059, 1149 waived
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_alert_handler.i_ping_timer)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
     2. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).state_q [1:0]  [logic]  alert_handler_ping_timer.sv:121.20-121.27
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_alert_handler.i_ping_timer)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
     3. ibex_controller#(WritebackStage=1,BranchPredictor=0,PMP_MAX_REGIONS=16,PMP_CFG_W=8,+16 more).ctrl_fsm_cs [3:0]  [logic]  ibex_controller.sv:119.14-119.25
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.id_stage_i.controller_i)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
     4. ibex_controller#(WritebackStage=1,BranchPredictor=0,PMP_MAX_REGIONS=16,PMP_CFG_W=8,+16 more).nmi_mode_q  [logic]  ibex_controller.sv:121.9-121.19
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.id_stage_i.controller_i)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
     5. ibex_cs_registers#(DbgTriggerEn=1,DbgHwBreakNum=1,DataIndTiming=0,DummyInstructions=0,+27 more).priv_lvl_q [1:0]  [logic]  ibex_cs_registers.sv:182.16-182.26
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.cs_registers_i)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
     6. ibex_csr#(Width=1,ShadowCopy=0,ResetValue=0).rdata_q  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.cs_registers_i.gen_trigger_regs.u_tselect_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
     7. ibex_csr#(Width=3,ShadowCopy=0,ResetValue=4).rdata_q [2:0]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.cs_registers_i.u_mstack_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
     8. ibex_csr#(Width=6,ShadowCopy=0,ResetValue=0).rdata_q [5:0]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in 2
         instances, the first is u_rv_core_ibex.u_core.cs_registers_i.u_mstack_cause_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
     9. ibex_csr#(Width=6,ShadowCopy=0,ResetValue=0).rdata_q [5]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in 4
         instances, the first is
         u_rv_core_ibex.u_core.cs_registers_i.g_pmp_registers.g_pmp_csrs[12].u_pmp_cfg_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    10. ibex_csr#(Width=6,ShadowCopy=0,ResetValue=16).rdata_q [5:2]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.cs_registers_i.u_mstatus_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    11. ibex_csr#(Width=18,ShadowCopy=0,ResetValue=0).rdata_q [16]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    12. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [31:0]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in 4
         instances, the first is u_rv_core_ibex.u_core.cs_registers_i.u_mstack_epc_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    13. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=0).rdata_q [7]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in 20
         instances, the first is u_rv_core_ibex.u_core.cs_registers_i.u_dscratch1_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    14. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1073741827).rdata_q [1:0]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.cs_registers_i.u_dcsr_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    15. ibex_csr#(Width=32,ShadowCopy=0,ResetValue=1073741827).rdata_q [8:6]  [logic]  ibex_csr.sv:26.21-26.28
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.cs_registers_i.u_dcsr_csr)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    16. ibex_wb_stage#(WritebackStage=1,PMP_MAX_REGIONS=16,PMP_CFG_W=8,PMP_I=0,+15 more).g_writeback_stage.rf_wdata_wb_q [7]  [logic]
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_rv_core_ibex.u_core.wb_stage_i)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    17. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qn  [logic]  prim_alert_receiver.sv:82.38-82.44
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.gen_alerts[13].i_alert_receiver)
+        from u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    18. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qn  [logic]  prim_alert_receiver.sv:82.38-82.44
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_alert_handler.gen_alerts[16].i_alert_receiver)
+        from u_entropy_src.u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    19. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qn  [logic]  prim_alert_receiver.sv:82.38-82.44
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first (in
         instance u_alert_handler.gen_alerts[14].i_alert_receiver)
+        from u_keymgr.u_fault_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    20. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qn  [logic]  prim_alert_receiver.sv:82.38-82.44
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first (in
         instance u_alert_handler.gen_alerts[15].i_alert_receiver)
+        from u_keymgr.u_op_err_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    21. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qn  [logic]  prim_alert_receiver.sv:82.38-82.44
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.gen_alerts[19].i_alert_receiver)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    22. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qp  [logic]  prim_alert_receiver.sv:82.22-82.28
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[13].i_alert_receiver)
+        from u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    23. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qp  [logic]  prim_alert_receiver.sv:82.22-82.28
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[16].i_alert_receiver)
+        from u_entropy_src.u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    24. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qp  [logic]  prim_alert_receiver.sv:82.22-82.28
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[14].i_alert_receiver)
+        from u_keymgr.u_fault_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    25. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qp  [logic]  prim_alert_receiver.sv:82.22-82.28
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[15].i_alert_receiver)
+        from u_keymgr.u_op_err_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    26. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ack_qp  [logic]  prim_alert_receiver.sv:82.22-82.28
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[19].i_alert_receiver)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    27. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ping_pending_q  [logic]  prim_alert_receiver.sv:84.25-84.39
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.gen_alerts[13].i_alert_receiver)
+        from u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    28. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ping_pending_q  [logic]  prim_alert_receiver.sv:84.25-84.39
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_alert_handler.gen_alerts[16].i_alert_receiver)
+        from u_entropy_src.u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    29. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ping_pending_q  [logic]  prim_alert_receiver.sv:84.25-84.39
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first (in
         instance u_alert_handler.gen_alerts[14].i_alert_receiver)
+        from u_keymgr.u_fault_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    30. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ping_pending_q  [logic]  prim_alert_receiver.sv:84.25-84.39
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first (in
         instance u_alert_handler.gen_alerts[15].i_alert_receiver)
+        from u_keymgr.u_op_err_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    31. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).ping_pending_q  [logic]  prim_alert_receiver.sv:84.25-84.39
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.gen_alerts[19].i_alert_receiver)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    32. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).state_q [1:0]  [logic]  prim_alert_receiver.sv:79.20-79.27
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[13].i_alert_receiver)
+        from u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    33. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).state_q [1:0]  [logic]  prim_alert_receiver.sv:79.20-79.27
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[16].i_alert_receiver)
+        from u_entropy_src.u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    34. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).state_q [1:0]  [logic]  prim_alert_receiver.sv:79.20-79.27
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[14].i_alert_receiver)
+        from u_keymgr.u_fault_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    35. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).state_q [1:0]  [logic]  prim_alert_receiver.sv:79.20-79.27
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[15].i_alert_receiver)
+        from u_keymgr.u_op_err_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    36. prim_alert_receiver#(AsyncOn=0,ALERT_TX_DEFAULT=1,ALERT_RX_DEFAULT=5).state_q [1:0]  [logic]  prim_alert_receiver.sv:79.20-79.27
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance
         u_alert_handler.gen_alerts[19].i_alert_receiver)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    37. prim_arbiter_ppc#(N=2,DW=102,EnDataPort=1,EnReqStabA=0).gen_normal_case.mask [1]  [logic]
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in instance
         u_xbar_main.u_sm1_24.gen_arb_ppc.u_reqarb)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    38. prim_arbiter_ppc#(N=3,DW=102,EnDataPort=1,EnReqStabA=0).gen_normal_case.mask [1]  [logic]
         register in clock clk_main (clk_main_i) captures u_rv_timer.gen_harts[0].u_intr_hw.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it is used as a condition (in 3
         instances, the first is u_xbar_main.u_sm1_26.gen_arb_ppc.u_reqarb)
+        from u_rv_timer.gen_harts[0].u_intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    39. prim_diff_decode#(AsyncOn=0).gen_no_async.diff_pq  [single_flop]
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: its output is used by logic (in instance
         u_alert_handler.gen_alerts[13].i_alert_receiver.i_decode_alert)
+        from u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    40. prim_diff_decode#(AsyncOn=0).gen_no_async.diff_pq  [single_flop]
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: its output is used by logic (in instance
         u_alert_handler.gen_alerts[16].i_alert_receiver.i_decode_alert)
+        from u_entropy_src.u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    41. prim_diff_decode#(AsyncOn=0).gen_no_async.diff_pq  [single_flop]
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: its output is used by logic (in instance
         u_alert_handler.gen_alerts[14].i_alert_receiver.i_decode_alert)
+        from u_keymgr.u_fault_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    42. prim_diff_decode#(AsyncOn=0).gen_no_async.diff_pq  [single_flop]
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: its output is used by logic (in instance
         u_alert_handler.gen_alerts[15].i_alert_receiver.i_decode_alert)
+        from u_keymgr.u_op_err_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    43. prim_diff_decode#(AsyncOn=0).gen_no_async.diff_pq  [single_flop]
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: its output is used by logic (in instance
         u_alert_handler.gen_alerts[19].i_alert_receiver.i_decode_alert)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    44. prim_diff_decode#(AsyncOn=0).level_q  [logic]  prim_diff_decode.sv:40.18-40.25
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.gen_alerts[13].i_alert_receiver.i_decode_alert)
+        from u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    45. prim_diff_decode#(AsyncOn=0).level_q  [logic]  prim_diff_decode.sv:40.18-40.25
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_alert_handler.gen_alerts[16].i_alert_receiver.i_decode_alert)
+        from u_entropy_src.u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    46. prim_diff_decode#(AsyncOn=0).level_q  [logic]  prim_diff_decode.sv:40.18-40.25
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first (in
         instance u_alert_handler.gen_alerts[14].i_alert_receiver.i_decode_alert)
+        from u_keymgr.u_fault_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    47. prim_diff_decode#(AsyncOn=0).level_q  [logic]  prim_diff_decode.sv:40.18-40.25
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first (in
         instance u_alert_handler.gen_alerts[15].i_alert_receiver.i_decode_alert)
+        from u_keymgr.u_op_err_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    48. prim_diff_decode#(AsyncOn=0).level_q  [logic]  prim_diff_decode.sv:40.18-40.25
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.gen_alerts[19].i_alert_receiver.i_decode_alert)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    49. prim_fifo_async#(Width=8,Depth=8).fifo_rptr [3:0]  [logic]  prim_fifo_async.sv:37.39-37.48
         register in clock spi_sck (dio_in_i [14]) captures
         u_spi_device.u_reg.u_control_rst_txfifo.q, from clock clk_io (clk_io_i), with no
         synchronizer: it is used as a condition (in instance u_spi_device.u_tx_fifo)
+        from u_spi_device.u_reg.u_control_rst_txfifo.q  prim_subreg.sv:26.25-26.26
    50. prim_fifo_async#(Width=8,Depth=8).fifo_rptr_gray [3:0]  [logic]  prim_fifo_async.sv:40.52-40.66
         register in clock spi_sck (dio_in_i [14]) captures
         u_spi_device.u_reg.u_control_rst_txfifo.q, from clock clk_io (clk_io_i), with no
         synchronizer: it is used as a condition (in instance u_spi_device.u_tx_fifo)
+        from u_spi_device.u_reg.u_control_rst_txfifo.q  prim_subreg.sv:26.25-26.26
    51. prim_fifo_async#(Width=8,Depth=8).fifo_wptr [3:0]  [logic]  prim_fifo_async.sv:37.28-37.37
         register in clock spi_sck (dio_in_i [14]) captures
         u_spi_device.u_reg.u_control_rst_rxfifo.q, from clock clk_io (clk_io_i), with no
         synchronizer: it is used as a condition (in instance u_spi_device.u_rx_fifo)
+        from u_spi_device.u_reg.u_control_rst_rxfifo.q  prim_subreg.sv:26.25-26.26
    52. prim_fifo_async#(Width=8,Depth=8).fifo_wptr_gray [3:0]  [logic]  prim_fifo_async.sv:40.28-40.42
         register in clock spi_sck (dio_in_i [14]) captures
         u_spi_device.u_reg.u_control_rst_rxfifo.q, from clock clk_io (clk_io_i), with no
         synchronizer: it is used as a condition (in instance u_spi_device.u_rx_fifo)
+        from u_spi_device.u_reg.u_control_rst_rxfifo.q  prim_subreg.sv:26.25-26.26
    53. prim_generic_flop#(Width=1,ResetValue=0).q_o  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_aon (clk_aon_i) captures
         u_xbar_main.u_sm1_38.u_devicefifo.reqfifo.gen_normal_fifo.fifo_rptr, from clock clk_main
@@ -313,337 +365,420 @@ Violations: 1059, 1149 waived
         from clock clk_main (clk_main_i), clk_usb (clk_usb_i), with no synchronizer: it goes through
         combinational logic first (in 2 instances, the first is
         u_clkmgr.u_roots_or_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from
+        u_clkmgr.u_main_cg.i_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o
+        prim_generic_flop.sv:15.28-15.31
    55. prim_generic_flop#(Width=1,ResetValue=0).q_o  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_rstmgr.u_0_sys.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance
         u_rstmgr.u_cpu_reset_synced.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_rstmgr.u_0_sys.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o 
+        prim_generic_flop.sv:15.28-15.31
    56. prim_generic_flop#(Width=1,ResetValue=0).q_o  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_main (clk_main_i) captures
         u_otp_ctrl.gen_partitions[5].gen_buffered.u_part_buf.u_otp_ctrl_ecc_reg.data_q, from clock
         clk_io (clk_io_i), with no synchronizer: it goes through combinational logic first (in
         instance
         u_keymgr.u_ctrl.u_key_valid_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_otp_ctrl.gen_partitions[5].gen_buffered.u_part_buf.u_otp_ctrl_ecc_reg.data_q 
+        otp_ctrl_ecc_reg.sv:35.40-35.46
    57. prim_generic_flop#(Width=1,ResetValue=0).q_o  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_main (clk_main_i) captures
         u_rv_core_ibex.u_prim_esc_receiver.i_decode_esc.level_q, from clock clk_io (clk_io_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_rv_core_ibex.u_prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_rv_core_ibex.u_prim_esc_receiver.i_decode_esc.level_q 
+        prim_diff_decode.sv:40.18-40.25
    58. prim_generic_flop#(Width=3,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_aon (clk_aon_i) captures
         u_nmi_gen.gen_esc_sev[0].i_prim_esc_receiver.i_decode_esc.level_q, from clock clk_io
         (clk_io_i), with no synchronizer: it goes through combinational logic first (in instance
         u_pwrmgr.i_cdc.i_slow_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_nmi_gen.gen_esc_sev[0].i_prim_esc_receiver.i_decode_esc.level_q 
+        prim_diff_decode.sv:40.18-40.25
    59. prim_generic_flop#(Width=3,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures u_pwrmgr.i_cdc.slow_reset_en_o, from clock
         clk_aon (clk_aon_i), with no synchronizer: it goes through combinational logic first (in
         instance
         u_pwrmgr.i_cdc.i_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_pwrmgr.i_cdc.slow_reset_en_o  pwrmgr_cdc.sv:24.33-24.48
    60. prim_generic_flop#(Width=3,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_aon (clk_aon_i) captures u_pwrmgr.u_esc_rx.i_decode_esc.level_q, from
         clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic first (in
         instance
         u_pwrmgr.i_cdc.i_slow_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_pwrmgr.u_esc_rx.i_decode_esc.level_q  prim_diff_decode.sv:40.18-40.25
    61. prim_generic_flop#(Width=3,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_pwrmgr.i_cdc.i_slow_ext_req_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o,
         from clock clk_aon (clk_aon_i), with no synchronizer: it goes through combinational logic
         first (in instance
         u_pwrmgr.i_cdc.i_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from
+        u_pwrmgr.i_cdc.i_slow_ext_req_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o
+        prim_generic_flop.sv:15.28-15.31
    62. prim_generic_flop#(Width=3,ResetValue=0).q_o [2]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures u_pwrmgr.i_cdc.slow_wakeup_en_o, from clock
         clk_aon (clk_aon_i), with no synchronizer: it goes through combinational logic first (in
         instance
         u_pwrmgr.i_cdc.i_ext_req_sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_pwrmgr.i_cdc.slow_wakeup_en_o  pwrmgr_cdc.sv:23.31-23.47
    63. prim_generic_flop#(Width=5,ResetValue=0).q_o [0]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, from clock clk_usb (clk_usb_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.syncevent.prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o  usbdev_linkstate.sv:26.22-26.34
    64. prim_generic_flop#(Width=5,ResetValue=0).q_o [2]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, from clock clk_usb (clk_usb_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.syncevent.prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o  usbdev_linkstate.sv:26.22-26.34
    65. prim_generic_flop#(Width=5,ResetValue=0).q_o [3]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_rst_state_q, from clock clk_usb (clk_usb_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.syncevent.prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_rst_state_q 
+        usbdev_linkstate.sv:61.38-61.54
    66. prim_generic_flop#(Width=5,ResetValue=0).q_o [4]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, from clock clk_usb (clk_usb_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.syncevent.prim_flop_2sync.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o  usbdev_linkstate.sv:26.22-26.34
    67. prim_generic_flop#(Width=10,ResetValue=0).q_o [1]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o, from clock clk_usb (clk_usb_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.i_usbdev_iomux.cdc_io_to_sys.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_usbdev.usbdev_impl.u_usbdev_linkstate.link_state_o  usbdev_linkstate.sv:26.22-26.34
    68. prim_generic_flop#(Width=10,ResetValue=0).q_o [6:5]  [logic]  prim_generic_flop.sv:15.28-15.31
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx.usb_d_o, from clock clk_usb (clk_usb_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_usbdev.i_usbdev_iomux.cdc_io_to_sys.gen_generic.u_impl_generic.u_sync_1.gen_generic.u_impl_generic)
+        from u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_tx.usb_d_o  usb_fs_tx.sv:22.16-22.23
    69. prim_generic_ram_2p#(Width=32,Depth=512,DataBitsPerMask=32).a_rdata_o [31:0]  [logic]  prim_generic_ram_2p.sv:25.28-25.37
         register in clock clk_io (clk_io_i) captures memory mem, from clock clk_main (clk_main_i),
         clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in instance
         u_usbdev.u_memory_2p.u_mem.gen_generic.u_impl_generic)
+        from memory mem  prim_generic_ram_2p.sv:39.25-39.28
    70. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=1,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it goes through combinational logic first (in instance
         u_alert_handler.i_ping_timer.i_prim_lfsr)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    71. prim_lfsr#(LfsrType="GAL_XOR",LfsrDw=32,EntropyDw=32,StateOutDw=32,+7 more).lfsr_q [31:0]  [logic]  prim_lfsr.sv:299.30-299.36
         register in clock clk_main (clk_main_i) captures u_lc_ctrl.lc_otp_token_o, from clock clk_io
         (clk_io_i), with no synchronizer: it goes through combinational logic first (in instance
         u_flash_ctrl.u_lfsr)
+        from u_lc_ctrl.lc_otp_token_o  lc_ctrl.sv:52.54-52.68
    72. prim_packer#(InW=64,OutW=64,HintByteData=1).stored_data [127:0]  [logic]  prim_packer.sv:37.23-37.34
         register in clock clk_main (clk_main_i) captures
         u_otp_ctrl.gen_partitions[2].gen_buffered.u_part_buf.dout_gate_q, from clock clk_io
         (clk_io_i), with no synchronizer: it is selected among several sources (in instance
         u_kmac.u_msgfifo.u_packer)
+        from u_otp_ctrl.gen_partitions[2].gen_buffered.u_part_buf.dout_gate_q 
+        otp_ctrl_part_buf.sv:149.25-149.36
    73. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in 3
         instances, the first is u_pwrmgr.u_reg.u_escalate_reset_status)
+        from u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o 
+        prim_generic_flop.sv:15.28-15.31
    74. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_aes.u_aes_core.u_aes_control.clear_in_out_status, from clock clk_main (clk_main_i), with
         no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_aes_val)
+        from u_aes.u_aes_core.u_aes_control.clear_in_out_status  aes_control.sv:148.15-148.34
    75. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_clkmgr.u_clk_main_hmac_hint_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o,
         from clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic
         first (in instance u_clkmgr.u_reg.u_clk_hints_status_clk_main_hmac_val)
+        from
+        u_clkmgr.u_clk_main_hmac_hint_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o
+        prim_generic_flop.sv:15.28-15.31
    76. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_kmac.idle_o, from clock clk_main
         (clk_main_i), with no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_kmac_val)
+        from u_kmac.idle_o  kmac.sv:45.16-45.22
    77. prim_subreg#(DW=1,SWACCESS="RO",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_otbn.u_reg.u_reg_if.tl_o, from clock clk_main
         (clk_main_i), with no synchronizer: it goes through combinational logic first (in instance
         u_clkmgr.u_reg.u_clk_hints_status_clk_main_otbn_val)
+        from u_otbn.u_reg.u_reg_if.tl_o  tlul_adapter_reg.sv:21.19-21.23
    78. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o, from clock clk_main (clk_main_i), with no
         synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_13)
+        from u_aes.gen_alert_tx[1].u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    79. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_entropy_src.u_alert_sender_i.alert_tx_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_16)
+        from u_entropy_src.u_alert_sender_i.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    80. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_keymgr.u_fault_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_14)
+        from u_keymgr.u_fault_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    81. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures u_keymgr.u_op_err_alert.alert_tx_o, from clock
         clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_15)
+        from u_keymgr.u_op_err_alert.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    82. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in 4 instances, the first is
         u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_2)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    83. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe.in_ep_current_o, from clock clk_main
         (clk_main_i), clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in 12
         instances, the first is u_usbdev.u_reg.u_in_sent_sent_11)
+        from u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_in_pe.in_ep_current_o 
+        usb_fs_nb_in_pe.sv:30.33-30.48
    84. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=0).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe.out_ep_current_o, from clock clk_main
         (clk_main_i), clk_usb (clk_usb_i), with no synchronizer: it is used as a condition (in 12
         instances, the first is u_usbdev.u_reg.u_configin_11_pend_11)
+        from u_usbdev.usbdev_impl.u_usb_fs_nb_pe.u_usb_fs_nb_out_pe.out_ep_current_o 
+        usb_fs_nb_out_pe.sv:30.34-30.50
    85. prim_subreg#(DW=1,SWACCESS="W1C",RESVAL=1).q  [logic]  prim_subreg.sv:26.25-26.26
         register in clock clk_io (clk_io_i) captures
         u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in 4 instances, the first is
         u_alert_handler.i_reg_wrap.u_reg.u_classd_clren)
+        from u_otbn.gen_alert_tx[1].i_prim_alert_sender.alert_tx_o  prim_alert_sender.sv:47.21-47.31
    86. pwrmgr#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).lowpwr_cfg_wen  [logic]  pwrmgr.sv:133.9-133.23
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr)
+        from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
    87. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).ip_clk_en_q  [logic]  pwrmgr_fsm.sv:100.9-100.20
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
+        from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
    88. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).reset_cause_q [1:0]  [logic]  pwrmgr_fsm.sv:91.17-91.30
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
+        from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
    89. pwrmgr_fsm#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).state_q [4:0]  [logic]  pwrmgr_fsm.sv:96.20-96.27
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_fsm)
+        from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
    90. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).info_o [1]  [logic]  pwrmgr_wake_info.sv:21.37-21.43
         register in clock clk_io (clk_io_i) captures
         u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o, from clock clk_main (clk_main_i),
         with no synchronizer: it is used as a condition (in instance u_pwrmgr.i_wake_info)
+        from u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr.rd_data_o  ibex_csr.sv:21.30-21.39
    91. pwrmgr_wake_info#(ALWAYS_ON_DOMAIN=0,PowerDomains=2,PWR_AST_RSP_DEFAULT=341,PWR_AST_RSP_SYNC_DEFAULT=170,+26 more).record_en  [logic]  pwrmgr_wake_info.sv:24.9-24.18
         register in clock clk_io (clk_io_i) captures
         u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o, from
         clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in instance
         u_pwrmgr.i_wake_info)
+        from u_rstmgr.u_aon_por.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o 
+        prim_generic_flop.sv:15.28-15.31
    92. rv_plic_gateway#(N_SOURCE=99).ia [32:1]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures u_gpio.intr_hw.intr_o, from clock clk_io
         (clk_io_i), with no synchronizer: it goes through combinational logic first (in instance
         u_rv_plic.u_gateway)
+        from u_gpio.intr_hw.intr_o  prim_intr_hw.sv:28.29-28.35
    93. rv_plic_gateway#(N_SOURCE=99).ia [33]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_tx_watermark.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
+        from u_uart.uart_core.intr_hw_tx_watermark.intr_o  prim_intr_hw.sv:28.29-28.35
    94. rv_plic_gateway#(N_SOURCE=99).ia [34]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_watermark.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
+        from u_uart.uart_core.intr_hw_rx_watermark.intr_o  prim_intr_hw.sv:28.29-28.35
    95. rv_plic_gateway#(N_SOURCE=99).ia [35]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures u_uart.uart_core.intr_hw_tx_empty.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic
         first (in instance u_rv_plic.u_gateway)
+        from u_uart.uart_core.intr_hw_tx_empty.intr_o  prim_intr_hw.sv:28.29-28.35
    96. rv_plic_gateway#(N_SOURCE=99).ia [36]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_overflow.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
+        from u_uart.uart_core.intr_hw_rx_overflow.intr_o  prim_intr_hw.sv:28.29-28.35
    97. rv_plic_gateway#(N_SOURCE=99).ia [37]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_frame_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
+        from u_uart.uart_core.intr_hw_rx_frame_err.intr_o  prim_intr_hw.sv:28.29-28.35
    98. rv_plic_gateway#(N_SOURCE=99).ia [38]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_break_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
+        from u_uart.uart_core.intr_hw_rx_break_err.intr_o  prim_intr_hw.sv:28.29-28.35
    99. rv_plic_gateway#(N_SOURCE=99).ia [39]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures u_uart.uart_core.intr_hw_rx_timeout.intr_o,
         from clock clk_io (clk_io_i), with no synchronizer: it goes through combinational logic
         first (in instance u_rv_plic.u_gateway)
+        from u_uart.uart_core.intr_hw_rx_timeout.intr_o  prim_intr_hw.sv:28.29-28.35
   100. rv_plic_gateway#(N_SOURCE=99).ia [40]  [logic]  rv_plic_gateway.sv:22.24-22.26
         register in clock clk_main (clk_main_i) captures
         u_uart.uart_core.intr_hw_rx_parity_err.intr_o, from clock clk_io (clk_io_i), with no
         synchronizer: it goes through combinational logic first (in instance u_rv_plic.u_gateway)
+        from u_uart.uart_core.intr_hw_rx_parity_err.intr_o  prim_intr_hw.sv:28.29-28.35
        ... and 161 more (-max-violations 100; the JSON file has them all)
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).abstractauto_q [31:0]  [logic]  WAIVED  dm_csrs.sv:166.39-166.53
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).cmd_valid_q  [logic]  WAIVED  dm_csrs.sv:165.36-165.47
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).cmderr_q [2:0]  [logic]  WAIVED  dm_csrs.sv:163.33-163.41
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).command_q [31:0]  [logic]  WAIVED  dm_csrs.sv:164.34-164.43
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).data_q [63:0]  [logic]  WAIVED  dm_csrs.sv:174.43-174.49
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).dmcontrol_q [0]  [logic]  WAIVED  dm_csrs.sv:161.36-161.47
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is selected among several sources (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).dmcontrol_q [1]  [logic]  WAIVED  dm_csrs.sv:161.36-161.47
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).dmcontrol_q [25:6]  [logic]  WAIVED  dm_csrs.sv:161.36-161.47
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).dmcontrol_q [31:30]  [logic]  WAIVED  dm_csrs.sv:161.36-161.47
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).havereset_q  [logic]  WAIVED  dm_csrs.sv:171.36-171.47
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it goes through combinational logic first (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).progbuf_q [255:0]  [logic]  WAIVED  dm_csrs.sv:173.48-173.57
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).sbaddr_q [63:0]  [logic]  WAIVED  dm_csrs.sv:168.33-168.41
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).sbcs_q [16:12]  [logic]  WAIVED  dm_csrs.sv:167.31-167.37
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).sbcs_q [20]  [logic]  WAIVED  dm_csrs.sv:167.31-167.37
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).sbcs_q [28:22]  [logic]  WAIVED  dm_csrs.sv:167.31-167.37
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_csrs#(NrHarts=1,BusWidth=32,SelectableHarts=1).sbdata_q [63:0]  [logic]  WAIVED  dm_csrs.sv:169.33-169.41
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_csrs)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_mem#(NrHarts=1,BusWidth=32,SelectableHarts=1,DmBaseAddress=1).resuming_q  [logic]  WAIVED  dm_mem.sv:87.35-87.45
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it goes through combinational logic first (in instance u_dm_top.i_dm_mem)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dm_sba#(BusWidth=32).state_q [2:0]  [logic]  WAIVED  dm_sba.sv:56.20-56.27
         register in clock clk_main (clk_main_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage, from clock jtag_tck (jtag_tck_i), with no
         synchronizer: it is used as a condition (in instance u_dm_top.i_dm_sba)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_req.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - dmi_jtag#(IdcodeValue=83183693).data_q [31:0]  [logic]  WAIVED  dmi_jtag.sv:78.24-78.30
         register in clock jtag_tck (jtag_tck_i) captures memory
         u_dm_top.dap.i_dmi_cdc.i_cdc_resp.storage, from clock clk_main (clk_main_i), with no
         synchronizer: it is selected among several sources (in instance u_dm_top.dap)
+        from memory u_dm_top.dap.i_dmi_cdc.i_cdc_resp.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of the asynchronous FIFOs between JTAG and the debug module (dmi_cdc): same
         protocol as tlul_fifo_async
      - flash_ctrl#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,RndCnstLfsrSeed=-660627972,RndCnstLfsrPerm=1521065044,+167 more).adapter_rvalid  [logic]  WAIVED  flash_ctrl.sv:182.9-182.23
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         goes through combinational logic first (in instance u_flash_ctrl)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -651,6 +786,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_ctrl_arb)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -658,6 +794,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_hw_if)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -665,6 +802,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_hw_if)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -672,6 +810,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_hw_if)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -679,6 +818,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_hw_if)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -686,6 +826,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_hw_if)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -693,6 +834,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_hw_if)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -700,6 +842,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_hw_if)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -707,6 +850,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_hw_if)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -714,6 +858,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_ctrl_prog)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -721,6 +866,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_ctrl_prog)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -728,6 +874,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_ctrl_rd)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -735,6 +882,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_flash_ctrl.u_flash_ctrl_rd)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -743,6 +891,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -751,6 +900,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -759,6 +909,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.gen_prog_data.u_prog)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -767,6 +918,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.gen_prog_data.u_prog)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -775,6 +927,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.gen_prog_data.u_prog)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -783,6 +936,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.u_rd)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -791,6 +945,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.u_rd)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -799,6 +954,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.u_rd)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -807,6 +963,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.u_rd)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -815,6 +972,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 8 instances, the first is
         u_flash_eflash.gen_flash_cores[1].u_core.u_rd.gen_bufs[3].u_rd_buf)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -822,6 +980,7 @@ Violations: 1059, 1149 waived
         register in clock clk_io (clk_io_i) captures memory u_xbar_main.u_asf_28.reqfifo.storage,
         from clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in
         instance u_gpio)
+        from memory u_xbar_main.u_asf_28.reqfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -829,6 +988,7 @@ Violations: 1059, 1149 waived
         register in clock clk_io (clk_io_i) captures memory u_xbar_main.u_asf_28.reqfifo.storage,
         from clock clk_main (clk_main_i), with no synchronizer: it is used as a condition (in
         instance u_gpio)
+        from memory u_xbar_main.u_asf_28.reqfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -836,192 +996,224 @@ Violations: 1059, 1149 waived
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_0_in_0.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_0_in_0.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [1]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_0_in_1.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_0_in_1.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [2]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_0_in_2.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_0_in_2.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [3]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_0_in_3.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_0_in_3.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [4]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_0_in_4.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_0_in_4.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [5]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_1_in_5.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_1_in_5.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [6]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_1_in_6.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_1_in_6.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [7]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_1_in_7.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_1_in_7.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [8]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_1_in_8.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_1_in_8.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [9]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_1_in_9.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_1_in_9.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [10]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_2_in_10.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_2_in_10.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [11]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_2_in_11.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_2_in_11.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [12]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_2_in_12.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_2_in_12.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [13]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_2_in_13.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_2_in_13.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [14]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_2_in_14.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_2_in_14.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [15]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_3_in_15.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_3_in_15.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [16]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_3_in_16.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_3_in_16.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [17]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_3_in_17.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_3_in_17.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [18]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_3_in_18.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_3_in_18.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [19]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_3_in_19.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_3_in_19.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [20]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_4_in_20.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_4_in_20.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [21]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_4_in_21.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_4_in_21.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [22]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_4_in_22.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_4_in_22.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [23]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_4_in_23.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_4_in_23.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [24]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_4_in_24.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_4_in_24.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [25]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_5_in_25.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_5_in_25.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [26]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_5_in_26.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_5_in_26.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [27]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_5_in_27.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_5_in_27.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [28]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_5_in_28.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_5_in_28.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [29]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_5_in_29.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_5_in_29.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [30]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_6_in_30.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_6_in_30.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - gpio#(GPIO_INTR_STATE_OFFSET=0,GPIO_INTR_ENABLE_OFFSET=4,GPIO_INTR_TEST_OFFSET=8,GPIO_DATA_IN_OFFSET=12,+12 more).data_in_q [31]  [logic]  WAIVED  gpio.sv:99.16-99.25
         register in clock clk_io (clk_io_i) captures u_pinmux.u_reg.u_periph_insel_6_in_31.q, from
         clock clk_main (clk_main_i), with no synchronizer: it goes through combinational logic first
         (in instance u_gpio)
+        from u_pinmux.u_reg.u_periph_insel_6_in_31.q  prim_subreg.sv:26.25-26.26
         waiver: pin multiplexer and wakeup detector configuration: written while the pins it selects
         are not in use; the value that crosses is the pad, which is asynchronous by nature
      - ibex_controller#(WritebackStage=1,BranchPredictor=0,PMP_MAX_REGIONS=16,PMP_CFG_W=8,+16 more).exc_req_q  [logic]  WAIVED  ibex_controller.sv:125.9-125.18
@@ -1029,6 +1221,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         goes through combinational logic first (in instance
         u_rv_core_ibex.u_core.id_stage_i.controller_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1037,6 +1230,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         goes through combinational logic first (in instance
         u_rv_core_ibex.u_core.id_stage_i.controller_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1045,6 +1239,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         goes through combinational logic first (in instance
         u_rv_core_ibex.u_core.id_stage_i.controller_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1053,6 +1248,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         goes through combinational logic first (in instance
         u_rv_core_ibex.u_core.id_stage_i.controller_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1060,6 +1256,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         goes through combinational logic first (in instance u_rv_core_ibex.u_core)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1068,6 +1265,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 10 instances, the first is
         u_rv_core_ibex.u_core.cs_registers_i.gen_cntrs[9].gen_imp.mcounters_variable_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1076,6 +1274,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 2 instances, the first is
         u_rv_core_ibex.u_core.cs_registers_i.minstret_counter_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1083,6 +1282,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.cs_registers_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1091,6 +1291,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance
         u_rv_core_ibex.u_core.cs_registers_i.gen_trigger_regs.g_dbg_tmatch_reg[0].u_tmatch_control_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1099,6 +1300,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 13 instances, the first is
         u_rv_core_ibex.u_core.cs_registers_i.u_cpuctrl_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1107,6 +1309,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 4 instances, the first is
         u_rv_core_ibex.u_core.cs_registers_i.g_pmp_registers.g_pmp_csrs[12].u_pmp_cfg_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1114,6 +1317,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.cs_registers_i.u_mstatus_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1121,6 +1325,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1128,6 +1333,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.cs_registers_i.u_mie_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1136,6 +1342,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 20 instances, the first is
         u_rv_core_ibex.u_core.cs_registers_i.u_dscratch1_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1144,6 +1351,7 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in 20 instances, the first is
         u_rv_core_ibex.u_core.cs_registers_i.u_dscratch1_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1151,6 +1359,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.cs_registers_i.u_mtvec_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1158,6 +1367,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.cs_registers_i.u_dcsr_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1165,6 +1375,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.cs_registers_i.u_dcsr_csr)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1172,6 +1383,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1179,6 +1391,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1186,6 +1399,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -1193,6 +1407,7 @@ Violations: 1059, 1149 waived
         register in clock clk_main (clk_main_i) captures memory
         u_xbar_main.u_asf_28.rspfifo.storage, from clock clk_io (clk_io_i), with no synchronizer: it
         is used as a condition (in instance u_rv_core_ibex.u_core.if_stage_i.gen_icache.icache_i)
+        from memory u_xbar_main.u_asf_28.rspfifo.storage  prim_fifo_async.sv:166.21-166.28
         waiver: data of an asynchronous TL-UL FIFO (tlul_fifo_async): the entry is written before
         the Gray-coded write pointer that makes it visible is synchronized, and is not rewritten
         until it has been read
@@ -2994,153 +3209,199 @@ Violations: 1059, 1149 waived
     1. rstmgr_crash_info#(CrashDumpWidth=128,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [127:0]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_rstmgr.u_reg.u_cpu_info_ctrl_en.q, which rstmgr_ast_i
         resets, with no synchronizer: it is used as a condition (in instance u_rstmgr.u_cpu_info)
+        from u_rstmgr.u_reg.u_cpu_info_ctrl_en.q  prim_subreg.sv:26.25-26.26
     2. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [2:0]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[0].i_esc_timer.esc_state_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[0].i_esc_timer.esc_state_o 
+        alert_handler_esc_timer.sv:39.32-39.43
     3. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [5:3]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[1].i_esc_timer.esc_state_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[1].i_esc_timer.esc_state_o 
+        alert_handler_esc_timer.sv:39.32-39.43
     4. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [8:6]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[2].i_esc_timer.esc_state_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[2].i_esc_timer.esc_state_o 
+        alert_handler_esc_timer.sv:39.32-39.43
     5. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [11:9]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[3].i_esc_timer.esc_state_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[3].i_esc_timer.esc_state_o 
+        alert_handler_esc_timer.sv:39.32-39.43
     6. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [43:12]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[0].i_esc_timer.esc_cnt_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[0].i_esc_timer.esc_cnt_o 
+        alert_handler_esc_timer.sv:35.32-35.41
     7. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [75:44]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[1].i_esc_timer.esc_cnt_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[1].i_esc_timer.esc_cnt_o 
+        alert_handler_esc_timer.sv:35.32-35.41
     8. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [107:76]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[2].i_esc_timer.esc_cnt_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[2].i_esc_timer.esc_cnt_o 
+        alert_handler_esc_timer.sv:35.32-35.41
     9. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [139:108]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[3].i_esc_timer.esc_cnt_o,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[3].i_esc_timer.esc_cnt_o 
+        alert_handler_esc_timer.sv:35.32-35.41
    10. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [155:140]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[0].i_accu.accu_cnt_o, which
         rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[0].i_accu.accu_cnt_o  alert_handler_accu.sv:22.32-22.42
    11. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [171:156]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[1].i_accu.accu_cnt_o, which
         rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[1].i_accu.accu_cnt_o  alert_handler_accu.sv:22.32-22.42
    12. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [187:172]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[2].i_accu.accu_cnt_o, which
         rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[2].i_accu.accu_cnt_o  alert_handler_accu.sv:22.32-22.42
    13. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [203:188]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.gen_classes[3].i_accu.accu_cnt_o, which
         rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.gen_classes[3].i_accu.accu_cnt_o  alert_handler_accu.sv:22.32-22.42
    14. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [204]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_0.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_0.q  prim_subreg.sv:26.25-26.26
    15. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [205]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_1.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_1.q  prim_subreg.sv:26.25-26.26
    16. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [206]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_2.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_2.q  prim_subreg.sv:26.25-26.26
    17. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [207]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_3.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_loc_alert_cause_la_3.q  prim_subreg.sv:26.25-26.26
    18. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [208]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_0.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_0.q  prim_subreg.sv:26.25-26.26
    19. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [209]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_1.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_1.q  prim_subreg.sv:26.25-26.26
    20. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [210]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_2.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_2.q  prim_subreg.sv:26.25-26.26
    21. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [211]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_3.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_3.q  prim_subreg.sv:26.25-26.26
    22. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [212]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_4.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_4.q  prim_subreg.sv:26.25-26.26
    23. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [213]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_5.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_5.q  prim_subreg.sv:26.25-26.26
    24. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [214]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_6.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_6.q  prim_subreg.sv:26.25-26.26
    25. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [215]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_7.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_7.q  prim_subreg.sv:26.25-26.26
    26. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [216]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_8.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_8.q  prim_subreg.sv:26.25-26.26
    27. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [217]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_9.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_9.q  prim_subreg.sv:26.25-26.26
    28. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [218]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_10.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_10.q  prim_subreg.sv:26.25-26.26
    29. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [219]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_11.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_11.q  prim_subreg.sv:26.25-26.26
    30. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [220]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_12.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_12.q  prim_subreg.sv:26.25-26.26
    31. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [221]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_13.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_13.q  prim_subreg.sv:26.25-26.26
    32. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [222]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_14.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_14.q  prim_subreg.sv:26.25-26.26
    33. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [223]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_15.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_15.q  prim_subreg.sv:26.25-26.26
    34. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [224]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_16.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_16.q  prim_subreg.sv:26.25-26.26
    35. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [225]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_17.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_17.q  prim_subreg.sv:26.25-26.26
    36. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [226]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_18.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_18.q  prim_subreg.sv:26.25-26.26
    37. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [227]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_19.q,
         which rstmgr_ast_i resets, with no synchronizer: it is used as a condition (in instance
         u_rstmgr.u_alert_info)
+        from u_alert_handler.i_reg_wrap.u_reg.u_alert_cause_a_19.q  prim_subreg.sv:26.25-26.26
    38. rstmgr_crash_info#(CrashDumpWidth=228,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [255:228]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_rstmgr.u_reg.u_alert_info_ctrl_en.q, which rstmgr_ast_i
         resets, with no synchronizer: it is used as a condition (in instance u_rstmgr.u_alert_info)
+        from u_rstmgr.u_reg.u_alert_info_ctrl_en.q  prim_subreg.sv:26.25-26.26
 
   reconv: signals synchronized separately from one clock domain and then combined
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [reconvergence]  alert_handler_ping_timer.sv:108.34-108.39
