@@ -78,6 +78,7 @@ void cdcpulse_finish(DesignCdc::Elab &e);
 void cdcdup_finish(DesignCdc::Elab &e);
 void dft_run(DesignCdc::Elab &e);
 void dftx_run(DesignCdc::Elab &e);
+void dftscore_run(DesignCdc::Elab &e);
 
 struct DesignCdc::Elab {
 	DesignCdc &dc;
@@ -1415,10 +1416,12 @@ struct DesignCdc::Elab {
 			reset_rules_finish(*this);
 		}
 		profile.lap("4 reset rules");
-		if (wants("dftclk") || wants("dftrst"))
+		if (wants("dftclk") || wants("dftrst") || wants("dftscore"))
 			dft_run(*this);
-		if (wants("dftx"))
+		if (wants("dftx") || wants("dftscore"))
 			dftx_run(*this);
+		if (wants("dftscore"))
+			dftscore_run(*this);
 		profile.lap("4 dft");
 		profile.lap("4 looppath");
 		if (wants("depth"))

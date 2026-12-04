@@ -114,6 +114,7 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("dftclk", "a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)");
 	add("dftrst", "an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)");
 	add("dftx", "an unknown value that a flip-flop captures in test mode: a memory output, a black box output, an undriven net, an assigned x (only with -rule or -testmode)");
+	add("dftscore", "the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)");
 	add("xctrl", "a register with no reset that decides what other registers capture (only with -rule xctrl)");
 	add("rstenable", "a register with no reset written in the block of registers that have one (only with -rule rstenable)");
 	add("clkgate", "a clock gated by an enable that no latch holds, or that the wrong latch holds");

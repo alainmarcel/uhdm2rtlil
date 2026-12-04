@@ -69,7 +69,7 @@ struct CheckRtlPass : public Pass {
 		log("    -testmode <port>[=0|1]\n");
 		log("        A pin held at a value during scan test (default 1); may be\n");
 		log("        repeated.  Propagated as a constant, and turns on the rules\n");
-		log("        'dftclk', 'dftrst' and 'dftx'.\n");
+		log("        'dftclk', 'dftrst', 'dftx' and 'dftscore'.\n");
 		log("\n");
 		log("    -sdc <file.sdc>\n");
 		log("        The constraint file of the design.  Its 'set_case_analysis' commands\n");
@@ -149,6 +149,7 @@ struct CheckRtlPass : public Pass {
 		int threads = 1;
 		checkrtl_sdc::Sdc sdc;
 		bool testmode = false, all_rules = false;
+		int dftscore_modules = 5;
 
 		auto rule_arg = [&](const std::string &id) {
 			if (!known.count(id))
@@ -202,6 +203,10 @@ struct CheckRtlPass : public Pass {
 				c.line = 0;
 				sdc.cases.push_back(c);
 				testmode = true;
+				continue;
+			}
+			if (args[argidx] == "-dftscore-modules" && argidx + 1 < args.size()) {
+				dftscore_modules = atoi(args[++argidx].c_str());
 				continue;
 			}
 			if (args[argidx] == "-testability-measure" && argidx + 1 < args.size()) {
@@ -292,6 +297,7 @@ struct CheckRtlPass : public Pass {
 				enabled.erase("dftclk");
 				enabled.erase("dftrst");
 				enabled.erase("dftx");
+				enabled.erase("dftscore");
 			}
 			// A rule about a file that was not given has nothing to say.
 			if (!sdc.loaded)
@@ -388,6 +394,7 @@ struct CheckRtlPass : public Pass {
 		log("\nPhase 4: checks.\n");
 		cdc.max_depth = options.max_depth;
 		cdc.testmode = testmode;
+		cdc.dftscore_modules = dftscore_modules;
 		cdc.conn_specs = conn_specs;
 		if (sdc.loaded) {
 			cdc.sdc = &sdc;

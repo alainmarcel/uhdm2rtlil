@@ -24,6 +24,7 @@
 | `dftclk` | A flip-flop clock a tester does not control from one input of the design: generated, gated, internal, or constant in test mode. Only with `-rule` or `-testmode`. |
 | `dftrst` | The same for an asynchronous set / reset. Only with `-rule` or `-testmode`. |
 | `dftx` | An unknown value that a flip-flop captures in test: a memory output, a black box output, an undriven net, an assigned `x`. Only with `-rule` or `-testmode`. |
+| `dftscore` | The DFT score of the design (0 to 100) and its lowest modules: scan rule offences, average controllability and observability. Only with `-rule` or `-testmode`. |
 | `testability` | The least controllable and the least observable signals of every module. Only with `-rule testability`. |
 | `xctrl` | A register with no reset that decides what other registers capture. Only with `-rule xctrl`. |
 | `rstenable` | A register with no reset written in the block of registers that have one. Only with `-rule rstenable`. |
@@ -56,7 +57,8 @@ Options (`help checkrtl` prints the same list):
 | `-all` | Also report what the rules leave out by default; see below. |
 | `-connections <file.json>` | For `connspec`: the connections the design must or must not have. |
 | `-power <file.json>` | For `power`: the power domains and the isolation cell modules. |
-| `-testmode <port>[=0\|1]` | A pin held at a value during test (default 1); may be repeated. Propagated as a constant, like `set_case_analysis`, and turns on `dftclk`, `dftrst` and `dftx`. |
+| `-testmode <port>[=0\|1]` | A pin held at a value during test (default 1); may be repeated. Propagated as a constant, like `set_case_analysis`, and turns on `dftclk`, `dftrst`, `dftx` and `dftscore`. |
+| `-dftscore-modules <n>` | For `dftscore`: list the `<n>` lowest modules (default 5). |
 | `-testability-measure entropy\|scoap` | For `testability`: what the signals are ranked by (default `entropy`). |
 | `-testability-points <n>` | For `testability`: report the `<n>` lowest signals of each module for each measure (default 3). |
 | `-max-depth <n>` | For `depth`: report combinational paths of more than `<n>` levels (default 40). |

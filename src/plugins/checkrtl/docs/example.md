@@ -76,7 +76,7 @@ Resets: 1 asynchronous, 1 synchronous
   srst                         1 flip-flop bit (synchronous, active high)
   (no reset)                   10 flip-flop bits
 
-Violations: 16
+Violations: 18
 
   clkedge: flip-flops on both edges of one clock in a module
     1. demo.neg_q  [both_edges]  example_demo.sv:8.35-8.40
@@ -98,6 +98,16 @@ Violations: 16
         8 flip-flop bits are clocked by a clock that depends on several signals (clk, en): a tester
         cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
         Give it a bypass in test mode, and name the test mode pin with -testmode
+
+  dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
+    1. demo.mode  [design]  example_demo.sv:8.42-8.46
+        DFT score of the design: 68/100. Scan 0.66 (19 of 29 flip-flop bits have a clock and a reset
+        a tester controls and capture no unknown value), average controllability 0.95, average
+        observability 0.46, over 1 module; the 1 lowest are listed as kind module
+    2. demo.mode  [module]  example_demo.sv:8.42-8.46
+        rank 1 of 1, DFT score 68/100: 10 of 29 flip-flop bits are off scan (dftclk 9, dftrst 0,
+        dftx 1); average controllability 0.95, average observability 0.46; 1 instance, the first is
+        the top
 
   dftx: an unknown value that a flip-flop captures in test mode: a memory output, a black box output, an undriven net, an assigned x (only with -rule or -testmode)
     1. demo.neg_q  [undriven]  example_demo.sv:8.35-8.40
@@ -158,12 +168,13 @@ Summary
   clkedge                 1        0
   clkgate                 1        0
   dftclk                  2        0
+  dftscore                2        0
   dftx                    1        0
   rststyle                2        0
   testability             6        0
   undriven                1        0
   unused                  2        0
-  total                  16        0
+  total                  18        0
   no violation of: casepragma, cdc, cdcbus, cdcdup, cdcpulse, clkdata, combloop, connspec, dead,
   depth, dftrst, fsm, initonly, latch, looppath, multidriven, oneclock, portwidth, power, rdc,
   reconv, rstclk, rstenable, rstglitch, rstmix, rstsync, stuck, tristate, xctrl, xsource
@@ -186,5 +197,8 @@ Summary
   controllable. `cnt`, `en` and `sel` show at an output only when one of
   those is 1: the least observable. Each line gives the entropy measure and
   the SCOAP count.
+- **`dftscore`**: 68/100 for the design; with a single module the
+  list of lowest modules is that module. Its 10 flip-flop bits off scan are
+  the ones `dftclk` and `dftx` name.
 - **`unused`**: `spare` is written and never read, and the test pin `tm` is
   not connected to anything.

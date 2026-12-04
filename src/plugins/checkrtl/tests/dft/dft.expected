@@ -104,7 +104,7 @@ Resets: 2 asynchronous, 0 synchronous
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   (no reset)                   5 flip-flop bits
 
-Violations: 6
+Violations: 12
 
   dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. div_clk.q  [generated]  dft.sv:3.57-3.58
@@ -132,6 +132,31 @@ Violations: 6
         first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
         instance u5)
 
+  dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
+    1. dft.q [8]  [design]  dft.sv:49.72-49.73
+        DFT score of the design: 81/100. Scan 0.67 (10 of 15 flip-flop bits have a clock and a reset
+        a tester controls and capture no unknown value), average controllability 0.96, average
+        observability 0.92, over 10 modules; the 5 lowest are listed as kind module
+    2. div_clk.q  [module]  dft.sv:3.57-3.58
+        rank 4 of 10, DFT score 75/100: 1 of 2 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        0); average controllability 1.00, average observability 1.00; 1 instance, the first is u0
+        (in instance u0)
+    3. gate_clk.q  [module]  dft.sv:19.55-19.56
+        rank 3 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        0); average controllability 0.94, average observability 1.00; 1 instance, the first is u2
+        (in instance u2)
+    4. icg.clk  [module]  dft.sv:14.25-14.28
+        rank 5 of 10, DFT score 81/100: no flip-flop; average controllability 0.88, average
+        observability 0.37; 1 instance, the first is u3.u_icg (in instance u3.u_icg)
+    5. off_clk.q  [module]  dft.sv:30.54-30.55
+        rank 1 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        0); average controllability 0.91, average observability 1.00; 1 instance, the first is u4
+        (in instance u4)
+    6. soft_rst.q  [module]  dft.sv:45.63-45.64
+        rank 2 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 0, dftrst 1, dftx
+        0); average controllability 0.91, average observability 1.00; 1 instance, the first is u7
+        (in instance u7)
+
   unused: a signal that is driven but never read, or not connected at all
     1. dft.g  [unconnected]  dft.sv:50.9-50.10
         wire is neither driven nor used (1 bit)
@@ -140,8 +165,9 @@ Summary
   rule           violations   waived
   dftclk                  3        0
   dftrst                  2        0
+  dftscore                6        0
   unused                  1        0
-  total                   6        0
+  total                  12        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -216,7 +242,7 @@ Resets: 2 asynchronous, 0 synchronous
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   (no reset)                   5 flip-flop bits
 
-Violations: 6
+Violations: 12
 
   dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. div_clk.q  [generated]  dft.sv:3.57-3.58
@@ -244,6 +270,31 @@ Violations: 6
         first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
         instance u5)
 
+  dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
+    1. dft.q [8]  [design]  dft.sv:49.72-49.73
+        DFT score of the design: 81/100. Scan 0.67 (10 of 15 flip-flop bits have a clock and a reset
+        a tester controls and capture no unknown value), average controllability 0.96, average
+        observability 0.92, over 10 modules; the 5 lowest are listed as kind module
+    2. div_clk.q  [module]  dft.sv:3.57-3.58
+        rank 4 of 10, DFT score 75/100: 1 of 2 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        0); average controllability 1.00, average observability 1.00; 1 instance, the first is u0
+        (in instance u0)
+    3. gate_clk.q  [module]  dft.sv:19.55-19.56
+        rank 3 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        0); average controllability 0.94, average observability 1.00; 1 instance, the first is u2
+        (in instance u2)
+    4. icg.clk  [module]  dft.sv:14.25-14.28
+        rank 5 of 10, DFT score 81/100: no flip-flop; average controllability 0.88, average
+        observability 0.37; 1 instance, the first is u3.u_icg (in instance u3.u_icg)
+    5. off_clk.q  [module]  dft.sv:30.54-30.55
+        rank 1 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx
+        0); average controllability 0.91, average observability 1.00; 1 instance, the first is u4
+        (in instance u4)
+    6. soft_rst.q  [module]  dft.sv:45.63-45.64
+        rank 2 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 0, dftrst 1, dftx
+        0); average controllability 0.91, average observability 1.00; 1 instance, the first is u7
+        (in instance u7)
+
   unused: a signal that is driven but never read, or not connected at all
     1. dft.g  [unconnected]  dft.sv:50.9-50.10
         wire is neither driven nor used (1 bit)
@@ -252,6 +303,7 @@ Summary
   rule           violations   waived
   dftclk                  3        0
   dftrst                  2        0
+  dftscore                6        0
   unused                  1        0
-  total                   6        0
+  total                  12        0
 ==== end of checkrtl report ====

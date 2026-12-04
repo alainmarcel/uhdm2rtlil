@@ -29,6 +29,9 @@
 // One finding per cause (the registers or the signals the clock comes from),
 // on the first flip-flop, with the number of flip-flop bits behind it.
 
+#include <cmath>
+
+#include "../check.h"
 #include "../clock_elab.h"
 
 YOSYS_NAMESPACE_BEGIN
@@ -132,18 +135,24 @@ void dft_run(DesignCdc::Elab &e)
 			}
 			return memo[key] = id;
 		};
-		for (auto &reg : seq->regs()) {
-			if (reg.clock != Elab::none && e.wants("dftclk")) {
+		bool score = e.wants("dftscore");
+		for (uint32_t r = 0; r < seq->regs().size(); r++) {
+			auto &reg = seq->regs()[r];
+			if (reg.clock != Elab::none && (score || e.wants("dftclk"))) {
 				std::string id = classify(reg.clock, 0, reg.q);
-				if (!id.empty())
+				if (!id.empty()) {
 					causes[0][id].bits++;
+					e.dc.dft_offenders[0][seq].insert(r);
+				}
 			}
-			if (e.wants("dftrst"))
+			if (score || e.wants("dftrst"))
 				for (CombNode control : reg.async)
 					if (control != Elab::none) {
 						std::string id = classify(control, 1, reg.q);
-						if (!id.empty())
+						if (!id.empty()) {
 							causes[1][id].bits++;
+							e.dc.dft_offenders[1][seq].insert(r);
+						}
 					}
 		}
 	}
@@ -345,6 +354,7 @@ struct DftX {
 			}
 			if (regs.empty())
 				continue;
+			e.dc.dft_offenders[2][seq].insert(regs.begin(), regs.end());
 			const char *why = src.kind == "memory"	   ? "its content is not set by scan"
 					  : src.kind == "blackbox" ? "the design has no description of it"
 					  : src.kind == "undriven" ? "it has no driver"
@@ -370,6 +380,146 @@ void dftx_run(DesignCdc::Elab &e)
 		x.first_instance.emplace(e.dc.instances_[ci].seq, ci);
 	for (uint32_t ci = 0; ci < e.ctx.size(); ci++)
 		x.analyse(e.dc.instances_[ci].seq);
+}
+
+// `dftscore`: how ready for test the design is, and where it is worst.
+//
+// Per module, three figures between 0 and 1:
+//
+//  * scan: the share of its flip-flop bits that no scan rule (`dftclk`,
+//    `dftrst`, `dftx`) objects to;
+//  * controllability and observability: the entropy measure of rule
+//    `testability`, averaged over the signals of the module.
+//
+// The score of a module is 100 * (scan / 2 + controllability / 4 +
+// observability / 4): half for what stops scan from working at all, half for
+// how hard the logic is to test once it does.  The score of the design is
+// the same formula on the figures of all its modules, each instance counted,
+// weighted by flip-flop bits for scan and by signal bits for the other two.
+// The rule reports it on the top module (kind `design`) and then the
+// -dftscore-modules lowest modules (kind `module`), worst first, with what
+// costs them their points: the place to start.
+void dftscore_run(DesignCdc::Elab &e)
+{
+	struct Row {
+		const ModuleSeq *seq;
+		uint32_t ci;
+		size_t instances = 0, flops = 0, off[3] = {0, 0, 0}, off_any = 0;
+		ModuleTestability t;
+		double scan = 1.0, score = 100.0;
+		std::string name;
+	};
+	std::map<const ModuleSeq *, size_t> index;
+	std::vector<Row> rows;
+	int top = -1;
+	for (uint32_t ci = 0; ci < e.ctx.size(); ci++) {
+		const ModuleSeq *seq = e.dc.instances_[ci].seq;
+		if (top < 0 && e.dc.instances_[ci].parent < 0)
+			top = int(ci);
+		auto it = index.find(seq);
+		if (it == index.end()) {
+			it = index.emplace(seq, rows.size()).first;
+			Row row;
+			row.seq = seq;
+			row.ci = ci;
+			row.name = readable_module_name(seq->graph().module());
+			// (read_verilog keeps the address and data of a memory write
+			// in wires that look like registers: not flip-flops)
+			for (auto &reg : seq->regs())
+				if (seq->graph().sigbit(reg.q).wire->name.unescape().find("$memwr$") == std::string::npos)
+					row.flops++;
+			std::set<uint32_t> any;
+			for (int k = 0; k < 3; k++) {
+				auto found = e.dc.dft_offenders[k].find(seq);
+				if (found == e.dc.dft_offenders[k].end())
+					continue;
+				row.off[k] = found->second.size();
+				any.insert(found->second.begin(), found->second.end());
+			}
+			row.off_any = any.size();
+			row.t = module_testability(seq->graph());
+			row.off_any = std::min(row.off_any, row.flops);
+			if (row.flops > 0)
+				row.scan = 1.0 - double(row.off_any) / double(row.flops);
+			row.score = 100.0 * (0.5 * row.scan + 0.25 * row.t.controllability + 0.25 * row.t.observability);
+			rows.push_back(row);
+		}
+		rows[it->second].instances++;
+	}
+	if (rows.empty() || top < 0)
+		return;
+	// A signal of the module to hang the finding on.
+	auto anchor = [&](const Row &row, BitId &bit) {
+		const ModuleGraph &g = row.seq->graph();
+		for (auto &reg : row.seq->regs())
+			if (g.sigbit(reg.q).wire->name.isPublic()) {
+				bit = reg.q;
+				return true;
+			}
+		for (auto wire : g.wires())
+			if (wire->name.isPublic()) {
+				bit = g.wire_base(wire);
+				return true;
+			}
+		return false;
+	};
+
+	double flops = 0, off = 0, bits = 0, control = 0, observe = 0;
+	for (auto &row : rows) {
+		double n = double(row.instances);
+		flops += n * double(row.flops);
+		off += n * double(row.off_any);
+		bits += n * double(row.t.bits);
+		control += n * double(row.t.bits) * row.t.controllability;
+		observe += n * double(row.t.bits) * row.t.observability;
+	}
+	double scan = flops > 0 ? 1.0 - off / flops : 1.0;
+	double c = bits > 0 ? control / bits : 1.0, o = bits > 0 ? observe / bits : 1.0;
+	double design = 100.0 * (0.5 * scan + 0.25 * c + 0.25 * o);
+
+	std::vector<const Row *> worst;
+	for (auto &row : rows)
+		if (row.flops > 0 || row.t.bits > 0)
+			worst.push_back(&row);
+	std::sort(worst.begin(), worst.end(), [](const Row *a, const Row *b) {
+		long sa = std::lround(a->score * 10), sb = std::lround(b->score * 10);
+		if (sa != sb)
+			return sa < sb;
+		if (a->off_any != b->off_any)
+			return a->off_any > b->off_any;
+		return a->name < b->name;
+	});
+	int listed = std::min<int>(std::max(0, e.dc.dftscore_modules), int(worst.size()));
+
+	BitId bit;
+	for (auto &row : rows)
+		if (row.ci == uint32_t(top) && anchor(row, bit))
+			e.add_finding("dftscore", "design", row.ci, bit,
+				      stringf("DFT score of the design: %.0f/100. Scan %.2f (%.0f of %.0f flip-flop bits have a clock and a reset a "
+					      "tester controls and capture no unknown value), average controllability %.2f, average observability "
+					      "%.2f, over %d module%s; the %d lowest are listed as kind module",
+					      design, scan, flops - off, flops, c, o, int(worst.size()), worst.size() == 1 ? "" : "s", listed),
+				      {stringf("score %.0f", design)});
+	for (int k = 0; k < listed; k++) {
+		const Row &row = *worst[k];
+		if (!anchor(row, bit))
+			continue;
+		std::string why;
+		if (row.off_any > 0)
+			why = stringf("%d of %d flip-flop bits are off scan (dftclk %d, dftrst %d, dftx %d)", int(row.off_any), int(row.flops),
+				      int(row.off[0]), int(row.off[1]), int(row.off[2]));
+		else if (row.flops > 0)
+			why = stringf("all %d flip-flop bits are ready for scan", int(row.flops));
+		else
+			why = "no flip-flop";
+		const std::string &path = e.dc.instances_[row.ci].path;
+		e.add_finding("dftscore", "module", row.ci, bit,
+			      stringf("rank %d of %d, DFT score %.0f/100: %s; average controllability %.2f, average observability %.2f; %d "
+				      "instance%s, the first is %s",
+				      k + 1, int(worst.size()), row.score, why, row.t.controllability, row.t.observability, int(row.instances),
+				      row.instances == 1 ? "" : "s", path.empty() ? "the top" : path),
+			      {stringf("score %.0f", row.score)});
+	}
 }
 
 } // namespace checkrtl

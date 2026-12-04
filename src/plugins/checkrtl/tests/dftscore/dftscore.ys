@@ -1,0 +1,17 @@
+# The DFT score of a design and its lowest modules.  The design of tests/dft:
+# 8 of its 15 flip-flop bits have a clock or a reset a tester does not
+# control, 5 once the test mode pin is named.  One finding for the design and
+# one per module listed (-dftscore-modules, default 5).  Only when named or
+# with -testmode.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top dftscore
+checkrtl -expect dftscore 0
+checkrtl -rule dftscore -expect dftscore 6
+checkrtl -rule dftscore -dftscore-modules 2 -expect dftscore 3
+checkrtl -testmode tm -dftscore-modules 3 -expect dftscore 4
+design -reset
+# and through read_verilog
+read_verilog -sv dftscore.sv
+hierarchy -check -top dftscore
+checkrtl -rule dftscore -dftscore-modules 2 -expect dftscore 3

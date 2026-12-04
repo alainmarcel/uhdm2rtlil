@@ -24,7 +24,8 @@ the graph built from it.
 - **Design for test**: with a test mode pin (`-testmode`), the clocks and
   asynchronous resets a tester does not control, and the unknown values a
   scan flip-flop would capture; an entropy and a SCOAP measure of the least
-  controllable and least observable signals of every module.
+  controllable and least observable signals of every module; a DFT score for
+  the design that names its worst modules.
 - **Against other inputs**: a constraint file (SDC) checked against the
   clocks found, required and forbidden connections, power domain isolation.
 - **Reports**: a text report that is stable from run to run, a JSON file,
@@ -57,12 +58,13 @@ Summary
   clkedge                 1        0
   clkgate                 1        0
   dftclk                  2        0
+  dftscore                2        0
   dftx                    1        0
   rststyle                2        0
   testability             6        0
   undriven                1        0
   unused                  2        0
-  total                  16        0
+  total                  18        0
 ```
 
 The design, the command and the full report are in

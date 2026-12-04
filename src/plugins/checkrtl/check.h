@@ -164,6 +164,16 @@ public:
 	virtual void run(const CheckContext &context, const ModuleGraph &graph, Reporter &reporter) const = 0;
 };
 
+// The entropy measure of rule `testability`, averaged over the signals the
+// designer wrote in a module (checks/testability.cc).  Constants and signals
+// nothing observes are left out, as in the rule.
+struct ModuleTestability {
+	double controllability = 1.0; // mean over the bits that are not inputs
+	double observability = 1.0;   // mean over the bits that are not outputs
+	size_t bits = 0;              // bits measured
+};
+ModuleTestability module_testability(const ModuleGraph &graph);
+
 // Every check checkrtl knows, in the order they run.
 std::vector<std::unique_ptr<Check>> all_checks();
 

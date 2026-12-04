@@ -4,6 +4,7 @@
 
 - [Scan test: clocks and resets (dftclk, dftrst)](#scan-test-clocks-and-resets-dftclk-dftrst)
 - [Scan test: unknown values (dftx)](#scan-test-unknown-values-dftx)
+- [DFT score (dftscore)](#dft-score-dftscore)
 - [Testability (testability)](#testability-testability)
 
 ## Scan test: clocks and resets (`dftclk`, `dftrst`)
@@ -70,6 +71,51 @@ reaches there. What leaves a module unknown is followed in the modules above
 it, so a memory inside a wrapper is reported where its output is registered,
 as `memory u_ram.mem`. The register a synchronous memory reads into counts as
 part of the memory.
+
+## DFT score (`dftscore`)
+
+Only with `-rule dftscore`, or when `-testmode` is given (`checks/dft.cc`).
+One number for how ready for test the design is, and the modules to look at
+first.
+
+Per module, three figures between 0 and 1:
+
+| figure | what |
+|---|---|
+| scan | the share of its flip-flop bits that no scan rule (`dftclk`, `dftrst`, `dftx`) objects to |
+| controllability | the entropy measure of [`testability`](#testability-testability), averaged over the signals of the module |
+| observability | the same for observability |
+
+```
+score = 100 * (scan / 2 + controllability / 4 + observability / 4)
+```
+
+Half of the score is what stops scan from working at all, half is how hard
+the logic is to test once it does. The score of the design is the same
+formula on the figures of all its modules, each instance counted: scan
+weighted by flip-flop bits, the two averages by signal bits.
+
+The rule gives one finding of kind `design` on the top module:
+
+```
+DFT score of the design: 71/100. Scan 0.47 (7 of 15 flip-flop bits have a clock and a reset a
+tester controls and capture no unknown value), average controllability 0.96, average
+observability 0.92, over 10 modules; the 5 lowest are listed as kind module
+```
+
+and one of kind `module` for each of the `-dftscore-modules` (default 5)
+lowest modules, with its rank, what costs it its points and where it is:
+
+```
+rank 1 of 10, DFT score 48/100: 1 of 1 flip-flop bits are off scan (dftclk 1, dftrst 0, dftx 0);
+average controllability 1.00, average observability 0.92; 1 instance, the first is u4
+```
+
+The scan rules run for the score whether or not they are enabled
+themselves; name them (or give `-testmode`) to see the findings behind the
+counts. With `-testmode` the score is that of the design in test mode: a
+bypass that works gives its flip-flops back. A module's figures are its own:
+the flip-flops and signals of the instances below it count in their modules.
 
 ## Testability (`testability`)
 

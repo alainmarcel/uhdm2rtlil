@@ -1189,6 +1189,69 @@ struct TestabilityCheck : Check {
 
 } // namespace
 
+ModuleTestability module_testability(const ModuleGraph &graph)
+{
+	RTLIL::Module *module = graph.module();
+	Analysis an(module);
+	for (auto wire : module->wires())
+		for (int i = 0; i < wire->width; i++) {
+			int n = an.id(RTLIL::SigBit(wire, i));
+			if (wire->port_input && !wire->port_output)
+				an.fixed[n] = true;
+		}
+	std::vector<RTLIL::Cell *> cells(module->cells().begin(), module->cells().end());
+	std::vector<RTLIL::Process *> procs;
+	for (auto &it : module->processes)
+		procs.push_back(it.second);
+	for (int round = 0; round < 40; round++) {
+		an.delta = 0;
+		for (auto cell : cells)
+			an.forward(cell);
+		for (auto proc : procs)
+			an.forward(graph, proc);
+		if (an.delta < 1e-4)
+			break;
+	}
+	for (auto wire : module->wires())
+		if (wire->port_output)
+			for (int i = 0; i < wire->width; i++)
+				an.see(RTLIL::SigBit(wire, i), 1.0);
+	for (int round = 0; round < 40; round++) {
+		an.delta = 0;
+		for (auto it = cells.rbegin(); it != cells.rend(); ++it)
+			an.backward(*it);
+		for (auto it = procs.rbegin(); it != procs.rend(); ++it)
+			an.backward(graph, *it);
+		if (an.delta < 1e-4)
+			break;
+	}
+	ModuleTestability result;
+	double control = 0, observe = 0;
+	size_t nc = 0, no = 0;
+	for (auto wire : graph.wires()) {
+		if (!wire->name.isPublic() || wire->name.unescape().find("$func$") != std::string::npos)
+			continue;
+		for (int i = 0; i < wire->width; i++) {
+			RTLIL::SigBit bit(wire, i);
+			double pr = an.p(bit), seen = an.o(bit);
+			if (!(wire->port_input && !wire->port_output) && pr > 0.0 && pr < 1.0) {
+				control += entropy(pr);
+				nc++;
+			}
+			if (!wire->port_output && seen > 0.0) {
+				observe += seen;
+				no++;
+			}
+		}
+	}
+	if (nc > 0)
+		result.controllability = control / double(nc);
+	if (no > 0)
+		result.observability = observe / double(no);
+	result.bits = std::max(nc, no);
+	return result;
+}
+
 std::unique_ptr<Check> make_testability_check() { return std::make_unique<TestabilityCheck>(); }
 
 } // namespace checkrtl

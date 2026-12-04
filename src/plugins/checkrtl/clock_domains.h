@@ -316,6 +316,9 @@ public:
 	// The `depth` rule reports combinational paths longer than this.
 	int max_depth = 40;
 	bool testmode = false; // -testmode was given: constants are those of test
+	int dftscore_modules = 5; // `dftscore`: how many of the worst modules to list
+	// Per module, the registers the scan rules object to: dftclk, dftrst, dftx.
+	std::map<const ModuleSeq *, std::set<uint32_t>> dft_offenders[3];
 
 	// Internal: the elaboration (clock_elab.h).  Public so that the rule
 	// files can work on it.
