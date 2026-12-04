@@ -71,6 +71,9 @@ yosys -m build/uhdm2rtlil.so -m build/checkrtl.so \
 - **Structure**: undriven, unused and multiply driven signals, combinational
   loops, inferred latches, assigned `x`, stuck registers, width mismatches,
   dead logic.
+- **State machines**: states that cannot be reached, states no case item
+  handles, states that are never left (deadlock), and state registers with
+  no reset.
 - **Clocks and resets**: clock and reset domain crossings and their
   synchronizers, reconvergence, clock gating, reset synchronizers and reset
   coding.
