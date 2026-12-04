@@ -43,7 +43,7 @@
 | `portwidth` | A signal connected to a wider port. |
 | `tristate` | Tri-state drivers that can fight, or that are not at a port. |
 | `depth` | A combinational path with more levels of logic than `-max-depth`. |
-| `fsm` | A state that cannot be reached, or that no case item handles. |
+| `fsm` | A state that is unreachable, unhandled or never left; a state machine with no reset. |
 | `dead` | An instance or a case item that can have no effect. |
 | `casepragma` | A case declared full or parallel (`full_case`, `parallel_case`, `unique`, `priority`) that is not. |
 | `connspec` | A connection required or forbidden by the `-connections` file. |

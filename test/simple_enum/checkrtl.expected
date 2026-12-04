@@ -8,7 +8,7 @@ Resets: 0 asynchronous, 1 synchronous
 
 Violations: 4
 
-  fsm: a state that cannot be reached, or that no case item handles
+  fsm: a state that is unreachable, unhandled or never left; a state machine with no reset
     1. enum_simple.state [1:0]  [unreachable]  dut.sv:8.11-8.16
         state machine with 3 states: 2'b11 is tested but never assigned
 
@@ -32,6 +32,4 @@ Summary
   stuck                   1        0
   unused                  1        0
   total                   4        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, latch, looppath,
-  multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, xsource
 ==== end of checkrtl report ====

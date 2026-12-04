@@ -259,7 +259,23 @@ own value, and that the design compares with constants (`case (state)`, or
 | Kind | Meaning |
 |---|---|
 | `unreachable` | A state is tested (a `case` item, or a comparison) but never assigned, and is not the reset or initial value: the logic for it is dead. |
+| `unreachable` | Also: a state is assigned, but only in states the machine cannot reach from its reset or initial state. |
 | `unhandled` | A state is assigned but no `case` item tests it, and the `case` has no `default`, or an empty one. Only reported when every test of the state is a `case` item. |
+| `deadlock` | A state the machine can reach and never leaves: no transition goes to another state, only a reset gets out. A state already reported `unhandled` is not reported again. |
+| `noreset` | The state register has no reset, asynchronous or synchronous, and no initial value: the machine starts in a state nobody chose. |
+
+For the last three the transitions are worked out state by state: the
+processes are evaluated with the register held at one state, taking the
+matching item of every `case (state)` and the right branch of
+`if (state == S)`, and every branch of any other test. The reset is set
+aside: an asynchronous one, or the first test of the clocked block when one
+of its branches only gives the register a constant (so `if (abort) state <=
+IDLE; else ...` counts as a reset, as it does in the report of the resets).
+What the reset gives is where the machine starts. When a next state cannot be
+followed to constants, the machine gets none of the three.
+
+A state that is meant to be final (a terminal error state that only a reset
+clears) is a `deadlock` by this definition: waive it.
 
 Not recognised: one-hot machines written as `case (1'b1)`, state held in a
 struct field or an array element, and a next state computed by arithmetic.

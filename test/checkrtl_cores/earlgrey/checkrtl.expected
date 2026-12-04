@@ -77,7 +77,7 @@ Resets: 4 asynchronous, 237 synchronous
 Constraints: test/checkrtl_cores/earlgrey/earlgrey.sdc
   8 clocks, 2 case-analysis bits (108569 nets constant)
 
-Violations: 1059, 1149 waived
+Violations: 1061, 1149 waived
 
   cdc: a signal that crosses to another clock domain without a synchronizer
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [logic]  alert_handler_ping_timer.sv:108.34-108.39
@@ -3205,6 +3205,12 @@ Violations: 1059, 1149 waived
         u_xbar_main.u_sm1_30.u_devicefifo.rspfifo)
        ... and 91 more (-max-violations 100; the JSON file has them all)
 
+  fsm: a state that is unreachable, unhandled or never left; a state machine with no reset
+    1. flash_ctrl_lcmgr#(RndCnstAddrKey=1575975009,RndCnstDataKey=1286354821,NumBanks=2,PagesPerBank=128,+62 more).err_sts [3:0]  [deadlock]  flash_ctrl_lcmgr.sv:103.24-103.31
+        state machine with 2 states: 4'b0101 has no way out: once entered, only a reset leaves it
+    2. keymgr_ctrl#(KeyWidth=256,DigestWidth=128,KmacDataIfWidth=64,KeyMgrStages=3,+28 more).state_q [3:0]  [deadlock]  keymgr_ctrl.sv:72.23-72.30
+        state machine with 9 states: 4'b1000 has no way out: once entered, only a reset leaves it
+
   rdc: a signal that crosses to another reset domain without a synchronizer
     1. rstmgr_crash_info#(CrashDumpWidth=128,PowerDomains=2,DomainAonSel=0,Domain0Sel=1,+7 more).slots_q [127:0]  [logic]  rstmgr_crash_info.sv:29.43-29.50
         register reset by rst_ni captures u_rstmgr.u_reg.u_cpu_info_ctrl_en.q, which rstmgr_ast_i
@@ -4384,11 +4390,12 @@ Summary
   clkgate                 2        0
   dead                   45        0
   depth                 191        0
+  fsm                     2        0
   rdc                    38        0
   reconv                 52       37
   rstsync                 9        0
   stuck                   2        0
   unused                382        0
   xsource                 2        0
-  total                1059     1149
+  total                1061     1149
 ==== end of checkrtl report ====
