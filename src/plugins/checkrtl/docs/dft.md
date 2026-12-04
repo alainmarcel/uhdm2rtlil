@@ -1,0 +1,128 @@
+# checkrtl: Design for test
+
+[Back to the checkrtl README](../README.md)
+
+- [Scan test: clocks and resets (dftclk, dftrst)](#scan-test-clocks-and-resets-dftclk-dftrst)
+- [Scan test: unknown values (dftx)](#scan-test-unknown-values-dftx)
+- [Testability (testability)](#testability-testability)
+
+## Scan test: clocks and resets (`dftclk`, `dftrst`)
+
+Only with `-rule dftclk` / `-rule dftrst`, or when `-testmode` is given
+(`checks/dft.cc`). For scan test every flip-flop has to be clocked from a pin
+of the design, and its asynchronous set / reset held off from one, while the
+chains shift (Williams and Parker, *Design for testability: a survey*, 1982;
+Abramovici, Breuer and Friedman, *Digital Systems Testing and Testable
+Design*, 1990). Each clock and each asynchronous control is traced back to
+where it starts, the way the clock and reset domains are found, and reported
+when that is not one input of the design:
+
+| kind | what |
+|---|---|
+| `generated` | made by a register: a divided clock, a reset that is the output of a flip-flop or of a reset synchronizer |
+| `gated` | it also depends on other signals: an enable ANDed into the clock, a soft reset combined with the reset |
+| `internal` | it starts somewhere that is not an input of the design: the output of a cell with no description, a net with no driver |
+| `constant` | (`dftclk`, with `-testmode`) test mode switches the clock off |
+
+Designs deal with these by a test mode: a multiplexer that puts the test
+clock in place of the divided one, a scan enable ORed into the enable of a
+clock gate, a test reset in place of the synchronized one.
+`-testmode <port>[=0|1]` gives the value of such a pin during test. It is a
+case-analysis constant, propagated before anything is traced, so a bypass
+that works makes the finding go away and what remains is what test mode does
+not cover:
+
+```
+checkrtl -testmode scanmode_i -testmode scan_en=1
+```
+
+One finding per cause (the registers or the signals the clock or the reset
+comes from), on the first flip-flop, with the number of flip-flop bits behind
+it. As with a constraint file, a constant is kept per module: a clock gate
+module whose test enable is tied to the test pin in some instances and to 0 in
+others is not seen as bypassed in any.
+
+## Scan test: unknown values (`dftx`)
+
+Only with `-rule dftx`, or when `-testmode` is given (`checks/dft.cc`). A scan
+flip-flop that captures an `x` during test masks the faults seen with it and
+spoils a compacted response (Bushnell and Agrawal, *Essentials of Electronic
+Testing*, 2000; Wang, Wu and Wen, *VLSI Test Principles and Architectures*,
+2006). The rule starts from the places whose value a pattern generator does
+not know and follows each forward, through the combinational logic, to the
+flip-flops that capture it:
+
+| kind | source |
+|---|---|
+| `memory` | what a memory reads: its content is not set by scan |
+| `blackbox` | an output of a cell the design only has a declaration of (an analog block, a hard macro) |
+| `undriven` | a net with no driver |
+| `assigned_x` | an `x` the RTL assigns (what `xsource` reports) |
+
+The usual cure is a bypass in test mode: a multiplexer that takes the write
+data, or a constant, in place of the read data. With `-testmode` the path
+through the functional side is cut by the constant, so a register behind a
+working bypass is no longer counted, and the finding goes away when none is
+left.
+
+One finding per source and per module, with the number of flip-flop bits it
+reaches there. What leaves a module unknown is followed in the modules above
+it, so a memory inside a wrapper is reported where its output is registered,
+as `memory u_ram.mem`. The register a synchronous memory reads into counts as
+part of the memory.
+
+## Testability (`testability`)
+
+Only with `-rule testability`. For every module, the signals that random
+patterns have the hardest time setting, and the ones whose value shows least
+at the outputs: the places where a test point pays most
+(`checks/testability.cc`). An information measure, after Dussault (*A
+testability measure*, 1978), Agrawal (*An information theoretic approach to
+digital fault testing*, 1981) and Thearling and Abraham (*An easily computed
+functional level testability measure*, ITC 1989).
+
+- **Controllability** of a bit is the entropy of its value when the inputs of
+  the module are random: `-p log2 p - (1-p) log2 (1-p)`, with `p` the
+  probability that the bit is 1. It is 1 for a bit that is 0 and 1 equally
+  often and close to 0 for the output of a wide comparison
+  (`a == 16'hCAFE` is 1 once in 65536 patterns), or for a register that
+  needs several such conditions at once.
+- **Observability** of a bit is the share of its changes that reach an
+  output of the module, along the best path: the product of the probability
+  that each piece of logic on the way lets a change through (the other input
+  of an AND at 1, a multiplexer that selects it, a comparison whose other
+  bits already match).
+
+The rule reports the `-testability-points` (default 3) lowest signals of each
+module for each measure, kinds `controllability` and `observability`, on the
+lowest bit of the signal and with the value. Only signals the designer wrote;
+module inputs have no controllability to report and outputs no
+observability. A constant, and a signal nothing observes at all, are left to
+`stuck`, `unused` and `dead`. Signals at 1 are not listed, so a module where
+everything is easy has no finding.
+
+`-testability-measure scoap` ranks by SCOAP's counts instead (Goldstein,
+1979): the least number of signals to set to bring the bit to 0 and to 1, and
+to make a change of it show at an output. An input costs 1 and every cell
+and every register on the way adds 1. The gate rules are extended to the
+word-level operators: a comparison needs every pair of bits to agree, an
+adder is a chain of full adders, a multiplexer needs its select, a branch of
+a process needs its conditions; a multiplier or an ordered comparison is
+counted as needing every input bit. Unlike the entropy measure it counts the
+reset branch of a register, since that is how the register gets its first
+value, and it shows sequential depth: the top bit of a 16-bit counter costs
+some 200000. Whichever ranks, each finding gives both figures.
+
+These are estimates, good for ranking the signals of a module and not as
+absolute figures:
+
+- signals are taken as independent, so reconvergent fanout is not modelled;
+- a process is read as the mixture of its branches, weighted by the
+  probability of each condition;
+- a register passes on what it captures, iterated to a fixed point, with its
+  asynchronous reset inactive; a synchronous reset is a condition like any
+  other;
+- the measure is local to the module: its inputs are random and its outputs
+  observed, and so are the outputs and inputs of the instances in it.
+  Arithmetic other than addition, memories and unknown cells give random
+  outputs.

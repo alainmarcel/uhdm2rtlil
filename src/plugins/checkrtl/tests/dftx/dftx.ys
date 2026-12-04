@@ -1,0 +1,18 @@
+# Unknown values a flip-flop captures in test: a memory output, a black box
+# output, an undriven net, an x the RTL assigns (4 findings).  The memory is
+# in a module below: what leaves it unknown is followed up.  With -testmode tm
+# the bypassed registers are no longer counted (16 -> 8 bits for the memory,
+# 8 -> 4 for the black box).  The rule runs only when named or with -testmode;
+# -rule all names every rule.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top dftx
+checkrtl -expect dftx 0
+checkrtl -rule dftx -expect dftx 4
+checkrtl -testmode tm -expect dftx 4
+checkrtl -rule all -expect dftx 4
+design -reset
+# and through read_verilog
+read_verilog -sv dftx.sv
+hierarchy -check -top dftx
+checkrtl -rule dftx -expect dftx 4

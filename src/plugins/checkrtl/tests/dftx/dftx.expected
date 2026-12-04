@@ -1,0 +1,223 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 27 flip-flop bits
+  clk                          27 flip-flop bits (27 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   27 flip-flop bits
+
+Violations: 2
+
+  undriven: a signal that is read but has no driver
+    1. dftx.nothing  [undriven]  dftx.sv:16.15-16.22
+        wire has no driver (1 bit); used by: port A[0] of cell $and$dftx.sv:31$N ($and)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. dftx.pick  [assign]  dftx.sv:17.15-17.19
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  xsource                 1        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 27 flip-flop bits
+  clk                          27 flip-flop bits (27 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   27 flip-flop bits
+
+Violations: 4
+
+  dftx: an unknown value that a flip-flop captures in test mode: a memory output, a black box output, an undriven net, an assigned x (only with -rule or -testmode)
+    1. dftx.q_bb [0]  [blackbox]  dftx.sv:12.69-12.73
+        8 flip-flop bits capture a value that depends on cell u_ana (analog), which is unknown
+        during test (the design has no description of it): an unknown captured in a scan chain masks
+        faults and spoils a compacted response; this is the first of them. Bypass it in test mode,
+        and name the test mode pin with -testmode
+    2. dftx.q_mem [0]  [memory]  dftx.sv:12.33-12.38
+        16 flip-flop bits capture a value that depends on memory u_ram.mem, which is unknown during
+        test (its content is not set by scan): an unknown captured in a scan chain masks faults and
+        spoils a compacted response; this is the first of them. Bypass it in test mode, and name the
+        test mode pin with -testmode
+    3. dftx.q_und  [undriven]  dftx.sv:13.27-13.32
+        1 flip-flop bit captures a value that depends on signal nothing, which is unknown during
+        test (it has no driver): an unknown captured in a scan chain masks faults and spoils a
+        compacted response; this is the first of them. Bypass it in test mode, and name the test
+        mode pin with -testmode
+    4. dftx.q_x  [assigned_x]  dftx.sv:13.34-13.37
+        1 flip-flop bit captures a value that depends on signal pick, which is unknown during test
+        (the RTL assigns it x): an unknown captured in a scan chain masks faults and spoils a
+        compacted response; this is the first of them. Bypass it in test mode, and name the test
+        mode pin with -testmode
+
+Summary
+  rule           violations   waived
+  dftx                    4        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 27 flip-flop bits
+  clk                          27 flip-flop bits (27 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   27 flip-flop bits
+
+Violations: 6
+
+  dftx: an unknown value that a flip-flop captures in test mode: a memory output, a black box output, an undriven net, an assigned x (only with -rule or -testmode)
+    1. dftx.q_bb [0]  [blackbox]  dftx.sv:12.69-12.73
+        4 flip-flop bits capture a value that depends on cell u_ana (analog), which is unknown
+        during test (the design has no description of it): an unknown captured in a scan chain masks
+        faults and spoils a compacted response; this is the first of them. Bypass it in test mode,
+        and name the test mode pin with -testmode
+    2. dftx.q_mem [0]  [memory]  dftx.sv:12.33-12.38
+        8 flip-flop bits capture a value that depends on memory u_ram.mem, which is unknown during
+        test (its content is not set by scan): an unknown captured in a scan chain masks faults and
+        spoils a compacted response; this is the first of them. Bypass it in test mode, and name the
+        test mode pin with -testmode
+    3. dftx.q_und  [undriven]  dftx.sv:13.27-13.32
+        1 flip-flop bit captures a value that depends on signal nothing, which is unknown during
+        test (it has no driver): an unknown captured in a scan chain masks faults and spoils a
+        compacted response; this is the first of them. Bypass it in test mode, and name the test
+        mode pin with -testmode
+    4. dftx.q_x  [assigned_x]  dftx.sv:13.34-13.37
+        1 flip-flop bit captures a value that depends on signal pick, which is unknown during test
+        (the RTL assigns it x): an unknown captured in a scan chain masks faults and spoils a
+        compacted response; this is the first of them. Bypass it in test mode, and name the test
+        mode pin with -testmode
+
+  undriven: a signal that is read but has no driver
+    1. dftx.nothing  [undriven]  dftx.sv:16.15-16.22
+        wire has no driver (1 bit); used by: port A[0] of cell $and$dftx.sv:31$N ($and)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. dftx.pick  [assign]  dftx.sv:17.15-17.19
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  dftx                    4        0
+  undriven                1        0
+  xsource                 1        0
+  total                   6        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 27 flip-flop bits
+  clk                          27 flip-flop bits (27 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   27 flip-flop bits
+
+Violations: 13
+
+  dftx: an unknown value that a flip-flop captures in test mode: a memory output, a black box output, an undriven net, an assigned x (only with -rule or -testmode)
+    1. dftx.q_bb [0]  [blackbox]  dftx.sv:12.69-12.73
+        8 flip-flop bits capture a value that depends on cell u_ana (analog), which is unknown
+        during test (the design has no description of it): an unknown captured in a scan chain masks
+        faults and spoils a compacted response; this is the first of them. Bypass it in test mode,
+        and name the test mode pin with -testmode
+    2. dftx.q_mem [0]  [memory]  dftx.sv:12.33-12.38
+        16 flip-flop bits capture a value that depends on memory u_ram.mem, which is unknown during
+        test (its content is not set by scan): an unknown captured in a scan chain masks faults and
+        spoils a compacted response; this is the first of them. Bypass it in test mode, and name the
+        test mode pin with -testmode
+    3. dftx.q_und  [undriven]  dftx.sv:13.27-13.32
+        1 flip-flop bit captures a value that depends on signal nothing, which is unknown during
+        test (it has no driver): an unknown captured in a scan chain masks faults and spoils a
+        compacted response; this is the first of them. Bypass it in test mode, and name the test
+        mode pin with -testmode
+    4. dftx.q_x  [assigned_x]  dftx.sv:13.34-13.37
+        1 flip-flop bit captures a value that depends on signal pick, which is unknown during test
+        (the RTL assigns it x): an unknown captured in a scan chain masks faults and spoils a
+        compacted response; this is the first of them. Bypass it in test mode, and name the test
+        mode pin with -testmode
+
+  testability: the least controllable and the least observable signals of a module (only with -rule testability)
+    1. dftx.nothing  [observability]  dftx.sv:16.15-16.22
+        observability 0.5: that is the share of its changes that reach an output of the module along
+        the best path (SCOAP: 4 signals to set for one to show); one of the 3 least observable
+        signals of the module
+    2. dftx.q_bb_tm [0]  [controllability]  dftx.sv:12.75-12.82
+        controllability 0.81: with random inputs it is 1 with probability 0.25, so random patterns
+        rarely set it (SCOAP: 4 signals to set for a 0, 6 for a 1); one of the 3 least controllable
+        signals of the module
+    3. dftx.q_und  [controllability]  dftx.sv:13.27-13.32
+        controllability 0.81: with random inputs it is 1 with probability 0.25, so random patterns
+        rarely set it (SCOAP: 4 signals to set for a 0, inf for a 1); one of the 3 least
+        controllable signals of the module
+    4. dftx.tm  [observability]  dftx.sv:11.35-11.37
+        observability 0.5: that is the share of its changes that reach an output of the module along
+        the best path (SCOAP: 5 signals to set for one to show); one of the 3 least observable
+        signals of the module
+    5. ram.wa [0]  [observability]  dftx.sv:6.52-6.54
+        observability 0.5: that is the share of its changes that reach an output of the module along
+        the best path (SCOAP: 2 signals to set for one to show); one of the 3 least observable
+        signals of the module
+    6. ram.wd [0]  [observability]  dftx.sv:6.78-6.80
+        observability 0.5: that is the share of its changes that reach an output of the module along
+        the best path (SCOAP: 2 signals to set for one to show); one of the 3 least observable
+        signals of the module
+    7. ram.we  [observability]  dftx.sv:6.30-6.32
+        observability 0.5: that is the share of its changes that reach an output of the module along
+        the best path (SCOAP: 1 signals to set for one to show); one of the 3 least observable
+        signals of the module
+
+  undriven: a signal that is read but has no driver
+    1. dftx.nothing  [undriven]  dftx.sv:16.15-16.22
+        wire has no driver (1 bit); used by: port A[0] of cell $and$dftx.sv:31$N ($and)
+
+  xsource: an `x` assigned to a signal that can reach an output or a register
+    1. dftx.pick  [assign]  dftx.sv:17.15-17.19
+        a procedural assignment gives it `x` on some path
+
+Summary
+  rule           violations   waived
+  dftx                    4        0
+  testability             7        0
+  undriven                1        0
+  xsource                 1        0
+  total                  13        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   47 flip-flop bits
+
+Violations: 4
+
+  dftx: an unknown value that a flip-flop captures in test mode: a memory output, a black box output, an undriven net, an assigned x (only with -rule or -testmode)
+    1. dftx.q_bb [0]  [blackbox]  dftx.sv:12.69-12.73
+        8 flip-flop bits capture a value that depends on cell u_ana (analog), which is unknown
+        during test (the design has no description of it): an unknown captured in a scan chain masks
+        faults and spoils a compacted response; this is the first of them. Bypass it in test mode,
+        and name the test mode pin with -testmode
+    2. dftx.q_mem [0]  [memory]  dftx.sv:12.33-12.38
+        16 flip-flop bits capture a value that depends on memory u_ram.mem, which is unknown during
+        test (its content is not set by scan): an unknown captured in a scan chain masks faults and
+        spoils a compacted response; this is the first of them. Bypass it in test mode, and name the
+        test mode pin with -testmode
+    3. dftx.q_und  [undriven]  dftx.sv:13.27-13.32
+        1 flip-flop bit captures a value that depends on signal nothing, which is unknown during
+        test (it has no driver): an unknown captured in a scan chain masks faults and spoils a
+        compacted response; this is the first of them. Bypass it in test mode, and name the test
+        mode pin with -testmode
+    4. dftx.q_x  [assigned_x]  dftx.sv:13.34-13.37
+        1 flip-flop bit captures a value that depends on signal pick, which is unknown during test
+        (the RTL assigns it x): an unknown captured in a scan chain masks faults and spoils a
+        compacted response; this is the first of them. Bypass it in test mode, and name the test
+        mode pin with -testmode
+
+Summary
+  rule           violations   waived
+  dftx                    4        0
+  total                   4        0
+==== end of checkrtl report ====

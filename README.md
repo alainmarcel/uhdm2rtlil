@@ -57,6 +57,33 @@ reference are in [docs/getting_started.md](docs/getting_started.md).
 | [What `read_slang` cannot read](docs/slang_unsupported.md) · [incomplete test cases](docs/incomplete_testcases.md) | the reference frontend's failures with reproduce recipes; tests no frontend can be judged on |
 | [To do: cores and IP to bring under the sweeps](docs/todo.md) | what is not swept yet, what blocks each, and how it would be swept |
 
+## checkrtl: an RTL checker
+
+The repository also builds `checkrtl`, a Yosys command that checks a design
+after `hierarchy` and before synthesis, on what `read_uhdm` (or any other
+frontend) produces. It never modifies the design.
+
+```bash
+yosys -m build/uhdm2rtlil.so -m build/checkrtl.so \
+  -p "read_uhdm slpp_all/surelog.uhdm; hierarchy -check -top top; checkrtl"
+```
+
+- **Structure**: undriven, unused and multiply driven signals, combinational
+  loops, inferred latches, assigned `x`, stuck registers, width mismatches,
+  dead logic.
+- **Clocks and resets**: clock and reset domain crossings and their
+  synchronizers, reconvergence, clock gating, reset synchronizers and reset
+  coding.
+- **Design for test**: uncontrolled clocks and resets and unknown values in
+  scan test (`-testmode`), and the least controllable and observable signals
+  of every module.
+- **Constraints**: a constraint file (SDC) checked against the design,
+  connection rules, power domains; waivers and a JSON report.
+
+See the [checkrtl README](src/plugins/checkrtl/README.md), which has the rule
+table, an [example report](src/plugins/checkrtl/docs/example.md) and one page
+per group of rules.
+
 ## Supported core IP
 
 Upstream RTL imported verbatim and swept every other day -- formal equivalence against

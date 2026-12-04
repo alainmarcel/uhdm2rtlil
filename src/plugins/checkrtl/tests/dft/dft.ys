@@ -1,0 +1,17 @@
+# Clocks and asynchronous resets a tester does not control.
+# Without a test mode pin: every divided or gated clock (5) and every reset
+# made by a register or gated (3).  With -testmode tm the bypassed ones go
+# away, and the clock that test mode switches off is `constant`.
+# Neither rule runs unless named or -testmode is given.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top dft
+checkrtl -expect dftclk 0 -expect dftrst 0
+checkrtl -rule dftclk -rule dftrst -expect dftclk 5 -expect dftrst 3
+checkrtl -testmode tm -expect dftclk 3 -expect dftrst 2
+design -reset
+# and through read_verilog
+read_verilog -sv dft.sv
+hierarchy -check -top dft
+checkrtl -rule dftclk -rule dftrst -expect dftclk 5 -expect dftrst 3
+checkrtl -testmode tm=1 -expect dftclk 3 -expect dftrst 2

@@ -274,7 +274,8 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 		std::vector<BitId> bits;
 		std::string path, why;
 		const ModuleGraph *g = find_design_object(design, c.object.name, bits, path, why);
-		std::string where = stringf("%s:%d: set_case_analysis %d %s", sdc.file, c.line, int(c.value), c.object.name);
+		std::string where = c.line == 0 ? stringf("-testmode %s=%d", c.object.name, int(c.value))
+					   : stringf("%s:%d: set_case_analysis %d %s", sdc.file, c.line, int(c.value), c.object.name);
 		if (g == nullptr) {
 			notes_.push_back({c.object.name, where + ": not applied, " + why});
 			continue;

@@ -284,6 +284,7 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checks/dead.cc
     ${CHECKRTL_DIR}/checks/casepragma.cc
     ${CHECKRTL_DIR}/checks/testability.cc
+    ${CHECKRTL_DIR}/checks/dft.cc
     ${CHECKRTL_DIR}/checks/connspec.cc
     ${CHECKRTL_DIR}/checks/power.cc)
 set(CHECKRTL_HEADERS

@@ -1,0 +1,257 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 15 flip-flop bits
+  clk                          15 flip-flop bits (10 on the clock itself, 4 on a gated clock, 1 on a divided clock)
+      divided clock from register u0.div
+      clock gate enable computed from register u1.div
+
+Resets: 3 asynchronous, 0 synchronous
+  rst_n                        8 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
+  {tm, rst_n}                  1 flip-flop bit (asynchronous, active low)
+  (no reset)                   5 flip-flop bits
+
+Violations: 3
+
+  clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
+    1. div_clk_tm.q  [no_latch]  dft.sv:8.64-8.65
+        1 flip-flop bit is clocked by c, a clock of domain clk gated by tm, div with no latch to
+        hold the enable; this is the first of them (in instance u1)
+    2. off_clk.q  [no_latch]  dft.sv:30.54-30.55
+        1 flip-flop bit is clocked by g, a clock of domain clk gated by tm with no latch to hold the
+        enable; this is the first of them (in instance u4)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dft.g  [unconnected]  dft.sv:50.9-50.10
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  clkgate                 2        0
+  unused                  1        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 15 flip-flop bits
+  clk                          15 flip-flop bits (10 on the clock itself, 4 on a gated clock, 1 on a divided clock)
+      divided clock from register u0.div
+      clock gate enable computed from register u1.div
+
+Resets: 3 asynchronous, 0 synchronous
+  rst_n                        8 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
+  {tm, rst_n}                  1 flip-flop bit (asynchronous, active low)
+  (no reset)                   5 flip-flop bits
+
+Violations: 8
+
+  dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. div_clk.q  [generated]  dft.sv:3.57-3.58
+        1 flip-flop bit is clocked by a clock made by the register u0.div: a tester cannot clock
+        them from a pin, so they cannot go in a scan chain; this is the first of them. Give it a
+        bypass in test mode, and name the test mode pin with -testmode (in instance u0)
+    2. div_clk_tm.q  [gated]  dft.sv:8.64-8.65
+        1 flip-flop bit is clocked by a clock that also depends on the register u1.div: a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u1)
+    3. gate_clk.q  [gated]  dft.sv:19.55-19.56
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en): a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u2)
+    4. gate_clk_tm.q  [gated]  dft.sv:25.62-25.63
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en, tm): a
+        tester cannot clock them from a pin, so they cannot go in a scan chain; this is the first of
+        them. Give it a bypass in test mode, and name the test mode pin with -testmode (in instance
+        u3)
+    5. off_clk.q  [gated]  dft.sv:30.54-30.55
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, tm): a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u4)
+
+  dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. soft_rst.q  [gated]  dft.sv:45.63-45.64
+        1 flip-flop bit is asynchronously reset by a signal that depends on several signals (clr,
+        rst_n): a tester cannot hold it off from a pin, so it can reset them while a scan chain
+        shifts; this is the first of them. Give it a bypass in test mode, and name the test mode pin
+        with -testmode (in instance u7)
+    2. sync_rst.q  [generated]  dft.sv:34.58-34.59
+        1 flip-flop bit is asynchronously reset by a signal made by the register u5.s [1]: a tester
+        cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
+        first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
+        instance u5)
+    3. sync_rst_tm.q  [generated]  dft.sv:39.65-39.66
+        1 flip-flop bit is asynchronously reset by a signal made by the register u6.s [1]: a tester
+        cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
+        first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
+        instance u6)
+
+Summary
+  rule           violations   waived
+  dftclk                  5        0
+  dftrst                  3        0
+  total                   8        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 15 flip-flop bits
+  clk                          14 flip-flop bits (10 on the clock itself, 3 on a gated clock, 1 on a divided clock)
+      divided clock from register u0.div
+  (clock not identified)       1 flip-flop bit; 'cdc' and 'rdc' leave them out
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_n                        9 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
+  (no reset)                   5 flip-flop bits
+
+Violations: 6
+
+  dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. div_clk.q  [generated]  dft.sv:3.57-3.58
+        1 flip-flop bit is clocked by a clock made by the register u0.div: a tester cannot clock
+        them from a pin, so they cannot go in a scan chain; this is the first of them. Give it a
+        bypass in test mode, and name the test mode pin with -testmode (in instance u0)
+    2. gate_clk.q  [gated]  dft.sv:19.55-19.56
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en): a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u2)
+    3. off_clk.q  [constant]  dft.sv:30.54-30.55
+        1 flip-flop bit is clocked by a clock that is constant in test mode: a tester cannot clock
+        them from a pin, so they cannot go in a scan chain; this is the first of them. Give it a
+        bypass in test mode, and name the test mode pin with -testmode (in instance u4)
+
+  dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. soft_rst.q  [gated]  dft.sv:45.63-45.64
+        1 flip-flop bit is asynchronously reset by a signal that depends on several signals (clr,
+        rst_n): a tester cannot hold it off from a pin, so it can reset them while a scan chain
+        shifts; this is the first of them. Give it a bypass in test mode, and name the test mode pin
+        with -testmode (in instance u7)
+    2. sync_rst.q  [generated]  dft.sv:34.58-34.59
+        1 flip-flop bit is asynchronously reset by a signal made by the register u5.s [1]: a tester
+        cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
+        first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
+        instance u5)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dft.g  [unconnected]  dft.sv:50.9-50.10
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  dftclk                  3        0
+  dftrst                  2        0
+  unused                  1        0
+  total                   6        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 15 flip-flop bits
+  clk                          15 flip-flop bits (10 on the clock itself, 4 on a gated clock, 1 on a divided clock)
+      divided clock from register u0.div
+      clock gate enable computed from register u1.div
+
+Resets: 3 asynchronous, 0 synchronous
+  rst_n                        8 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
+  {tm, rst_n}                  1 flip-flop bit (asynchronous, active low)
+  (no reset)                   5 flip-flop bits
+
+Violations: 8
+
+  dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. div_clk.q  [generated]  dft.sv:3.57-3.58
+        1 flip-flop bit is clocked by a clock made by the register u0.div: a tester cannot clock
+        them from a pin, so they cannot go in a scan chain; this is the first of them. Give it a
+        bypass in test mode, and name the test mode pin with -testmode (in instance u0)
+    2. div_clk_tm.q  [gated]  dft.sv:8.64-8.65
+        1 flip-flop bit is clocked by a clock that also depends on the register u1.div: a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u1)
+    3. gate_clk.q  [gated]  dft.sv:19.55-19.56
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en): a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u2)
+    4. gate_clk_tm.q  [gated]  dft.sv:25.62-25.63
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en, tm): a
+        tester cannot clock them from a pin, so they cannot go in a scan chain; this is the first of
+        them. Give it a bypass in test mode, and name the test mode pin with -testmode (in instance
+        u3)
+    5. off_clk.q  [gated]  dft.sv:30.54-30.55
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, tm): a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u4)
+
+  dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. soft_rst.q  [gated]  dft.sv:45.63-45.64
+        1 flip-flop bit is asynchronously reset by a signal that depends on several signals (clr,
+        rst_n): a tester cannot hold it off from a pin, so it can reset them while a scan chain
+        shifts; this is the first of them. Give it a bypass in test mode, and name the test mode pin
+        with -testmode (in instance u7)
+    2. sync_rst.q  [generated]  dft.sv:34.58-34.59
+        1 flip-flop bit is asynchronously reset by a signal made by the register u5.s [1]: a tester
+        cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
+        first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
+        instance u5)
+    3. sync_rst_tm.q  [generated]  dft.sv:39.65-39.66
+        1 flip-flop bit is asynchronously reset by a signal made by the register u6.s [1]: a tester
+        cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
+        first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
+        instance u6)
+
+Summary
+  rule           violations   waived
+  dftclk                  5        0
+  dftrst                  3        0
+  total                   8        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 15 flip-flop bits
+  clk                          14 flip-flop bits (10 on the clock itself, 3 on a gated clock, 1 on a divided clock)
+      divided clock from register u0.div
+  (clock not identified)       1 flip-flop bit; 'cdc' and 'rdc' leave them out
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_n                        9 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
+  (no reset)                   5 flip-flop bits
+
+Violations: 6
+
+  dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. div_clk.q  [generated]  dft.sv:3.57-3.58
+        1 flip-flop bit is clocked by a clock made by the register u0.div: a tester cannot clock
+        them from a pin, so they cannot go in a scan chain; this is the first of them. Give it a
+        bypass in test mode, and name the test mode pin with -testmode (in instance u0)
+    2. gate_clk.q  [gated]  dft.sv:19.55-19.56
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en): a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode (in instance u2)
+    3. off_clk.q  [constant]  dft.sv:30.54-30.55
+        1 flip-flop bit is clocked by a clock that is constant in test mode: a tester cannot clock
+        them from a pin, so they cannot go in a scan chain; this is the first of them. Give it a
+        bypass in test mode, and name the test mode pin with -testmode (in instance u4)
+
+  dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. soft_rst.q  [gated]  dft.sv:45.63-45.64
+        1 flip-flop bit is asynchronously reset by a signal that depends on several signals (clr,
+        rst_n): a tester cannot hold it off from a pin, so it can reset them while a scan chain
+        shifts; this is the first of them. Give it a bypass in test mode, and name the test mode pin
+        with -testmode (in instance u7)
+    2. sync_rst.q  [generated]  dft.sv:34.58-34.59
+        1 flip-flop bit is asynchronously reset by a signal made by the register u5.s [1]: a tester
+        cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
+        first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
+        instance u5)
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dft.g  [unconnected]  dft.sv:50.9-50.10
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  dftclk                  3        0
+  dftrst                  2        0
+  unused                  1        0
+  total                   6        0
+==== end of checkrtl report ====

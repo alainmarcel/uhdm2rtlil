@@ -315,6 +315,7 @@ public:
 	std::vector<ConnSpec> conn_specs;
 	// The `depth` rule reports combinational paths longer than this.
 	int max_depth = 40;
+	bool testmode = false; // -testmode was given: constants are those of test
 
 	// Internal: the elaboration (clock_elab.h).  Public so that the rule
 	// files can work on it.
