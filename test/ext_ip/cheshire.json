@@ -188,7 +188,13 @@
   "/\\.bender_resolved/[^/]+/test/",
   "/tb/",
   "_tb\\.sv$",
-  "/idma/target/rtl/idma_generated\\.sv$"
+  "/idma/target/rtl/idma_generated\\.sv$",
+  "/cva6/core/cvfpu/",
+  "/tech_cells_generic/src/fpga/",
+  "/cva6/corev_apu/",
+  "/cva6/verif/",
+  "/cva6/vendor/(?!pulp-platform/fpga-support/)",
+  "/cva6/core/include/cv(?!64a6_imafdchsclic_sv39_wb_config_pkg\\.sv$)[^/]*config_pkg[^/]*\\.sv$"
  ],
  "bind": {
   "prelude_raw": [
@@ -362,5 +368,11 @@
     8
    ]
   ]
- }
+ },
+ "_exclude_srcs_note": [
+  "cva6 vendors its own fpnew (core/cvfpu); Bender's sources.flist uses .bender_resolved/fpnew, so the closure must not pick the cvfpu copy of fpnew_top and friends (#1804).",
+  "tech_cells_generic's src/fpga variants (tc_clk_xilinx.sv: BUFGMUX, the Xilinx primitives) define the same tc_clk_* modules as src/rtl/tc_clk.sv, which is what Bender's sources.flist uses; with cvfpu excluded the closure picked the fpga copy and read_uhdm refused the undefined BUFGMUX.",
+  "More generally: of the cva6 checkout Bender's sources.flist uses only core/, common/local and vendor/pulp-platform/fpga-support.  Its corev_apu/ (an older rv_plic, riscv-dbg, clint), verif/ and vendor/ trees redefine modules Bender takes from their own packages, and the closure keeps the FIRST definition in path order -- `.bender_resolved/cva6/...` sorts before fpnew, opentitan_peripherals, riscv-dbg and tech_cells_generic -- so cheshire_soc bound rv_plic without reg_req_t (EL0552), dm_top without master_r_err_i (EL0550) and rv_plic_reg_pkg without NumSrc.",
+  "cva6 ships ~25 files that all declare `package cva6_config_pkg`, one per configuration; Bender picks ONE by target (cheshire.mk: -t cv64a6_imafdchsclic_sv39_wb).  The closure took the first in path order, cv32a60x_config_pkg.sv, whose pattern names a member XF8ALT this config_pkg lacks (Surelog UH0713, read_slang refuses), so the row was skipped.  Keep only cheshire's configuration."
+ ]
 }

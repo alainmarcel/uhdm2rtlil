@@ -152,5 +152,11 @@
   "   the way serv's board tops are.  They are left IN for this first sweep so",
   "   the numbers above match the manifest exactly; excluding them is the first",
   "   follow-up and will take the row count to 324."
+ ],
+ "exclude_srcs": [
+  "/cv32e40p/rtl/vendor/"
+ ],
+ "_exclude_srcs_note": [
+  "cv32e40p vendors an OLDER fpnew (and common_cells) under rtl/vendor; the closure picked its fpnew_top over Bender's .bender_resolved/fpnew, so cv32e40p_fp_wrapper's .hart_id_i / .simd_mask_i hit a port list without them (Surelog EL0550) and read_uhdm aborted on the misaligned ports (#1804).  Bender's sources.flist never lists the vendored tree."
  ]
 }
