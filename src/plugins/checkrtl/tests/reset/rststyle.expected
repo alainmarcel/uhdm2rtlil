@@ -1,0 +1,73 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 2 asynchronous, 1 synchronous
+  arst                         1 flip-flop bit (asynchronous, active high)
+  arst_n                       5 flip-flop bits (asynchronous, active low)
+  srst                         1 flip-flop bit (synchronous, active high)
+  (no reset)                   1 flip-flop bit
+
+Violations: 2
+
+  rststyle: reset styles mixed in one module: asynchronous and synchronous, or active high and active low (only with -rule rststyle)
+    1. rststyle.q [3]  [polarity]  rststyle.sv:9.95-9.96
+        module has 2 flip-flop bits with an active-high reset (arst, srst) and 3 with an active-low
+        reset (arst_n): one style per module is easier to constrain, to verify and to test; this is
+        the first of the smaller group
+    2. rststyle.q [4]  [sync_and_async]  rststyle.sv:9.95-9.96
+        module has 4 flip-flop bits with an asynchronous reset (arst_n, arst) and 1 with a
+        synchronous reset (srst): one style per module is easier to constrain, to verify and to
+        test; this is the first of the smaller group
+
+Summary
+  rule           violations   waived
+  rststyle                2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 2 asynchronous, 1 synchronous
+  arst                         1 flip-flop bit (asynchronous, active high)
+  arst_n                       5 flip-flop bits (asynchronous, active low)
+  srst                         1 flip-flop bit (synchronous, active high)
+  (no reset)                   1 flip-flop bit
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 2 asynchronous, 1 synchronous
+  arst                         1 flip-flop bit (asynchronous, active high)
+  arst_n                       5 flip-flop bits (asynchronous, active low)
+  srst                         1 flip-flop bit (synchronous, active high)
+  (no reset)                   1 flip-flop bit
+
+Violations: 2
+
+  rststyle: reset styles mixed in one module: asynchronous and synchronous, or active high and active low (only with -rule rststyle)
+    1. rststyle.q [3]  [polarity]  rststyle.sv:9.95-9.96
+        module has 2 flip-flop bits with an active-high reset (arst, srst) and 3 with an active-low
+        reset (arst_n): one style per module is easier to constrain, to verify and to test; this is
+        the first of the smaller group
+    2. rststyle.q [4]  [sync_and_async]  rststyle.sv:9.95-9.96
+        module has 4 flip-flop bits with an asynchronous reset (arst_n, arst) and 1 with a
+        synchronous reset (srst): one style per module is easier to constrain, to verify and to
+        test; this is the first of the smaller group
+
+Summary
+  rule           violations   waived
+  rststyle                2        0
+  total                   2        0
+==== end of checkrtl report ====

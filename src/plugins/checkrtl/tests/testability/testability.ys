@@ -1,0 +1,17 @@
+# The least controllable and the least observable signals of the module.
+# magic is a 16-bit comparison (1 once in 65536 random patterns) and rare_q a
+# register that needs it and a 4-bit one: the least controllable.  masked and
+# cnt reach the output only when one of them is 1: the least observable.
+# Only when the rule is named.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top testability
+checkrtl -rule testability -expect testability 6
+checkrtl -rule testability -testability-points 1 -expect testability 2
+checkrtl -rule testability -testability-measure scoap -expect testability 6
+checkrtl -expect testability 0
+design -reset
+# and through read_verilog
+read_verilog -sv testability.sv
+hierarchy -check -top testability
+checkrtl -rule testability -expect testability 6

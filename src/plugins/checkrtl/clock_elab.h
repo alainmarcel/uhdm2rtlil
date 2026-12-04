@@ -1407,7 +1407,7 @@ struct DesignCdc::Elab {
 		for (uint32_t ci = 0; ci < ctx.size(); ci++)
 			if (wants("looppath"))
 				looppath_instance(*this, ci);
-		if (wants("rstglitch") || wants("rstmix") || wants("rstenable") || wants("xctrl")) {
+		if (wants("rstglitch") || wants("rstmix") || wants("rstenable") || wants("xctrl") || wants("rststyle") || wants("clkedge")) {
 			for (uint32_t ci = 0; ci < ctx.size(); ci++)
 				reset_rules_instance(*this, ci);
 			reset_rules_finish(*this);

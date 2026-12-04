@@ -1,0 +1,12 @@
+# 1 finding: module clkedge clocks flip-flops on both edges of clk.  A clock
+# used on its falling edge only (clk2), and a module that only has
+# falling-edge flops (one_edge), are fine.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top clkedge
+checkrtl -rule clkedge -expect clkedge 1
+design -reset
+# and through read_verilog
+read_verilog -sv clkedge.sv
+hierarchy -check -top clkedge
+checkrtl -rule clkedge -expect clkedge 1

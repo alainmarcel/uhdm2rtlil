@@ -9,7 +9,14 @@ Resets: 1 asynchronous, 2 synchronous
   unicore_lite.core_minimal.be.calculator.pipe_sys.csr.debug_mode_reg.reset_i 1 flip-flop bit (synchronous, active high)
   (no reset)                   12275 flip-flop bits
 
-Violations: 649
+Violations: 650
+
+  clkedge: flip-flops on both edges of one clock in a module
+    1. bsg_dff_reset_half#(width_p=1).data_r_nr  [both_edges]  bsg_dff_reset_half.v:24.32-24.41
+        clock clk_i clocks 2 flip-flop bits on its rising edge and 1 on its falling edge: paths
+        between the two groups have half a cycle, and a scan chain through both needs lock-up
+        latches; this is the first of the smaller group (in instance
+        unicore_lite.core_minimal.be.calculator.pipe_mem.dcache.v_tv_reg)
 
   dead: an instance or a case item that can have no effect
     1. bp_be_dcache#(bp_params_p=0,amo_support_p=6,coherent_p=0,writethrough_p=0,+6 more).stat_mem_pkt_way_r [2:0]  [instance]  bp_be_dcache.sv:1221.34-1221.52
@@ -457,10 +464,11 @@ Violations: 649
 
 Summary
   rule           violations   waived
+  clkedge                 1        0
   dead                    4        0
   depth                  30        0
   undriven                3        0
   unused                597        0
   xsource                15        0
-  total                 649        0
+  total                 650        0
 ==== end of checkrtl report ====

@@ -36,6 +36,10 @@ struct CheckOptions {
 	int max_listed = 100;
 	// `depth`: the longest combinational path accepted, in levels.
 	int max_depth = 40;
+	// `testability`: how many signals to report per module and measure.
+	int testability_points = 3;
+	// `testability`: rank by SCOAP's counts instead of the entropy measure.
+	bool testability_scoap = false;
 };
 
 // What a check gets to look at.  All of it is read-only.
@@ -175,6 +179,7 @@ std::unique_ptr<Check> make_tristate_check();     // tristate
 std::unique_ptr<Check> make_fsm_check();          // fsm
 std::unique_ptr<Check> make_casepragma_check();   // casepragma
 std::unique_ptr<Check> make_dead_check();         // dead
+std::unique_ptr<Check> make_testability_check();  // testability
 
 // The rules that work on the elaborated design (checks/design_rules.cc).
 std::vector<std::unique_ptr<Check>> make_design_rule_checks();

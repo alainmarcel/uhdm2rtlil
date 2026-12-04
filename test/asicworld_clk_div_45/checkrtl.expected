@@ -6,12 +6,16 @@ Clocks: 1 domain, 10 flip-flop bits
 Resets: 0 asynchronous, 1 synchronous
   enable                       10 flip-flop bits (synchronous, active low)
 
-Violations: 0
+Violations: 1
+
+  clkedge: flip-flops on both edges of one clock in a module
+    1. clk_div_45.counter2 [0]  [both_edges]  dut.sv:25.13-25.21
+        clock clk_in clocks 5 flip-flop bits on its rising edge and 5 on its falling edge: paths
+        between the two groups have half a cycle, and a scan chain through both needs lock-up
+        latches; this is the first of the smaller group
 
 Summary
   rule           violations   waived
-  total                   0        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
-  unused, xsource
+  clkedge                 1        0
+  total                   1        0
 ==== end of checkrtl report ====

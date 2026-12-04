@@ -1,0 +1,44 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 6 flip-flop bits
+  clk                          5 flip-flop bits (5 on the clock itself)
+  clk2                         1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   6 flip-flop bits
+
+Violations: 1
+
+  clkedge: flip-flops on both edges of one clock in a module
+    1. clkedge.q [3]  [both_edges]  clkedge.sv:7.80-7.81
+        clock clk clocks 3 flip-flop bits on its rising edge and 1 on its falling edge: paths
+        between the two groups have half a cycle, and a scan chain through both needs lock-up
+        latches; this is the first of the smaller group
+
+Summary
+  rule           violations   waived
+  clkedge                 1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 6 flip-flop bits
+  clk                          5 flip-flop bits (5 on the clock itself)
+  clk2                         1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   6 flip-flop bits
+
+Violations: 1
+
+  clkedge: flip-flops on both edges of one clock in a module
+    1. clkedge.q [3]  [both_edges]  clkedge.sv:7.80-7.81
+        clock clk clocks 3 flip-flop bits on its rising edge and 1 on its falling edge: paths
+        between the two groups have half a cycle, and a scan chain through both needs lock-up
+        latches; this is the first of the smaller group
+
+Summary
+  rule           violations   waived
+  clkedge                 1        0
+  total                   1        0
+==== end of checkrtl report ====

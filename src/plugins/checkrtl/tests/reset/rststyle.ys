@@ -1,0 +1,13 @@
+# 2 findings, both in module rststyle: asynchronous next to synchronous
+# resets, and active-high next to active-low ones.  Module one_style has one
+# style and is fine.  The rule is a matter of style: only when it is named.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top rststyle
+checkrtl -rule rststyle -expect rststyle 2
+checkrtl -expect rststyle 0
+design -reset
+# and through read_verilog
+read_verilog -sv rststyle.sv
+hierarchy -check -top rststyle
+checkrtl -rule rststyle -expect rststyle 2

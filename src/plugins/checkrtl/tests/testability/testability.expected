@@ -1,0 +1,156 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        17 flip-flop bits (asynchronous, active low)
+
+Violations: 6
+
+  testability: the least controllable and the least observable signals of a module (only with -rule testability)
+    1. testability.cnt [0]  [observability]  testability.sv:4.16-4.19
+        observability 9.5e-07: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 29 signals to set for one to show); one of the 3 least
+        observable signals of the module
+    2. testability.en  [observability]  testability.sv:1.105-1.107
+        observability 4.8e-07: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 33 signals to set for one to show); one of the 3 least
+        observable signals of the module
+    3. testability.hit_o  [controllability]  testability.sv:2.49-2.54
+        controllability 0.00027: with random inputs it is 1 with probability 1.5e-05, so random
+        patterns rarely set it (SCOAP: 2 signals to set for a 0, 17 for a 1); one of the 3 least
+        controllable signals of the module
+    4. testability.magic  [controllability]  testability.sv:3.16-3.21
+        controllability 0.00027: with random inputs it is 1 with probability 1.5e-05, so random
+        patterns rarely set it (SCOAP: 2 signals to set for a 0, 17 for a 1); one of the 3 least
+        controllable signals of the module
+    5. testability.masked [0]  [observability]  testability.sv:6.16-6.22
+        observability 1.5e-05: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 19 signals to set for one to show); one of the 3 least
+        observable signals of the module
+    6. testability.rare_q  [controllability]  testability.sv:5.16-5.22
+        controllability 2e-05: with random inputs it is 1 with probability 9.5e-07, so random
+        patterns rarely set it (SCOAP: 4 signals to set for a 0, 27 for a 1); one of the 3 least
+        controllable signals of the module
+
+Summary
+  rule           violations   waived
+  testability             6        0
+  total                   6        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        17 flip-flop bits (asynchronous, active low)
+
+Violations: 2
+
+  testability: the least controllable and the least observable signals of a module (only with -rule testability)
+    1. testability.en  [observability]  testability.sv:1.105-1.107
+        observability 4.8e-07: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 33 signals to set for one to show); one of the 1 least
+        observable signals of the module
+    2. testability.rare_q  [controllability]  testability.sv:5.16-5.22
+        controllability 2e-05: with random inputs it is 1 with probability 9.5e-07, so random
+        patterns rarely set it (SCOAP: 4 signals to set for a 0, 27 for a 1); one of the 1 least
+        controllable signals of the module
+
+Summary
+  rule           violations   waived
+  testability             2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        17 flip-flop bits (asynchronous, active low)
+
+Violations: 6
+
+  testability: the least controllable and the least observable signals of a module (only with -rule testability)
+    1. testability.cnt [0]  [observability]  testability.sv:4.16-4.19
+        observability (SCOAP): 29 signals to set for a change of it to show at an output (entropy
+        measure 9.5e-07); one of the 3 least observable signals of the module
+    2. testability.cnt [15]  [controllability]  testability.sv:4.16-4.19
+        controllability (SCOAP): 4 signals to set for a 0, 327680 for a 1 (entropy measure 1); one
+        of the 3 least controllable signals of the module
+    3. testability.en  [observability]  testability.sv:1.105-1.107
+        observability (SCOAP): 33 signals to set for a change of it to show at an output (entropy
+        measure 4.8e-07); one of the 3 least observable signals of the module
+    4. testability.par  [controllability]  testability.sv:2.69-2.72
+        controllability (SCOAP): 49 signals to set for a 0, 49 for a 1 (entropy measure 1); one of
+        the 3 least controllable signals of the module
+    5. testability.rare_q  [controllability]  testability.sv:5.16-5.22
+        controllability (SCOAP): 4 signals to set for a 0, 27 for a 1 (entropy measure 2e-05); one
+        of the 3 least controllable signals of the module
+    6. testability.sel [0]  [observability]  testability.sv:1.88-1.91
+        observability (SCOAP): 28 signals to set for a change of it to show at an output (entropy
+        measure 0); one of the 3 least observable signals of the module
+
+Summary
+  rule           violations   waived
+  testability             6        0
+  total                   6        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        17 flip-flop bits (asynchronous, active low)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 17 flip-flop bits
+  clk                          17 flip-flop bits (17 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        17 flip-flop bits (asynchronous, active low)
+
+Violations: 6
+
+  testability: the least controllable and the least observable signals of a module (only with -rule testability)
+    1. testability.cnt [0]  [observability]  testability.sv:4.16-4.19
+        observability 9.5e-07: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 30 signals to set for one to show); one of the 3 least
+        observable signals of the module
+    2. testability.en  [observability]  testability.sv:1.105-1.107
+        observability 4.8e-07: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 34 signals to set for one to show); one of the 3 least
+        observable signals of the module
+    3. testability.hit_o  [controllability]  testability.sv:2.49-2.54
+        controllability 0.00027: with random inputs it is 1 with probability 1.5e-05, so random
+        patterns rarely set it (SCOAP: 2 signals to set for a 0, 17 for a 1); one of the 3 least
+        controllable signals of the module
+    4. testability.magic  [controllability]  testability.sv:3.16-3.21
+        controllability 0.00027: with random inputs it is 1 with probability 1.5e-05, so random
+        patterns rarely set it (SCOAP: 2 signals to set for a 0, 17 for a 1); one of the 3 least
+        controllable signals of the module
+    5. testability.masked [0]  [observability]  testability.sv:6.16-6.22
+        observability 1.5e-05: that is the share of its changes that reach an output of the module
+        along the best path (SCOAP: 25 signals to set for one to show); one of the 3 least
+        observable signals of the module
+    6. testability.rare_q  [controllability]  testability.sv:5.16-5.22
+        controllability 2e-05: with random inputs it is 1 with probability 9.5e-07, so random
+        patterns rarely set it (SCOAP: 4 signals to set for a 0, 27 for a 1); one of the 3 least
+        controllable signals of the module
+
+Summary
+  rule           violations   waived
+  testability             6        0
+  total                   6        0
+==== end of checkrtl report ====

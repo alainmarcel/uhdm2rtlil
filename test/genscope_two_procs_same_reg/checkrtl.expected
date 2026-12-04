@@ -6,7 +6,13 @@ Clocks: 1 domain, 3 flip-flop bits
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   3 flip-flop bits
 
-Violations: 1
+Violations: 2
+
+  clkedge: flip-flops on both edges of one clock in a module
+    1. genscope_two_procs_same_reg.genblk1.q_reg  [both_edges]
+        clock clk clocks 2 flip-flop bits on its rising edge and 1 on its falling edge: paths
+        between the two groups have half a cycle, and a scan chain through both needs lock-up
+        latches; this is the first of the smaller group
 
   multidriven: a signal with more than one driver
     1. genscope_two_procs_same_reg.q  [multidriven]  dut.sv:17.16-17.17
@@ -15,9 +21,7 @@ Violations: 1
 
 Summary
   rule           violations   waived
+  clkedge                 1        0
   multidriven             1        0
-  total                   1        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused,
-  xsource
+  total                   2        0
 ==== end of checkrtl report ====

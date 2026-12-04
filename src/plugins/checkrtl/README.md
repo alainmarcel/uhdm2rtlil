@@ -28,6 +28,9 @@ the graph built from it.
 | `rstclk` | An asynchronous set or reset that is also used as a clock. |
 | `rstglitch` | An asynchronous reset computed from two or more register outputs. |
 | `rstmix` | One reset signal used with both polarities in a module. |
+| `rststyle` | Reset styles mixed in one module: asynchronous and synchronous, or active high and active low. Only with `-rule rststyle`. |
+| `clkedge` | Flip-flops on both edges of one clock in a module. |
+| `testability` | The least controllable and the least observable signals of every module. Only with `-rule testability`. |
 | `xctrl` | A register with no reset that decides what other registers capture. Only with `-rule xctrl`. |
 | `rstenable` | A register with no reset written in the block of registers that have one. Only with `-rule rstenable`. |
 | `clkgate` | A clock gated by an enable that no latch holds, or that the wrong latch holds. |
@@ -58,6 +61,8 @@ Options (`help checkrtl` prints the same list):
 | `-all` | Also report what the rules leave out by default; see below. |
 | `-connections <file.json>` | For `connspec`: the connections the design must or must not have. |
 | `-power <file.json>` | For `power`: the power domains and the isolation cell modules. |
+| `-testability-measure entropy\|scoap` | For `testability`: what the signals are ranked by (default `entropy`). |
+| `-testability-points <n>` | For `testability`: report the `<n>` lowest signals of each module for each measure (default 3). |
 | `-max-depth <n>` | For `depth`: report combinational paths of more than `<n>` levels (default 40). |
 | `-sdc <file.sdc>` | The constraint file of the design: `set_case_analysis` gives the mode it is analysed in, the clocks are what rule `sdc` checks. See [Constraints](#constraints-sdc). |
 | `-mt <n>` | Use up to `<n>` threads (0 to 512, or `max`; default 1), like the Surelog option of the same name. See [Runtime and memory](#runtime-and-memory). |
@@ -665,6 +670,76 @@ encoding that changes one bit at a time (a Gray pointer computed another way,
 a one-hot token) is reported, and waived. A bus that is
 synchronized bit by bit and merely passed on as a bus is not reported.
 
+## Both clock edges (`clkedge`)
+
+A module that clocks flip-flops on the rising edge and on the falling edge of
+the same clock net (`checks/reset_rules.cc`). The paths between the two
+groups have half a cycle, and a scan chain that goes through both needs
+lock-up latches, or the falling-edge flip-flops first. One finding per module
+and clock, on the first flip-flop of the smaller group, with the number of
+bits on each edge.
+
+A clock used on its falling edge only is fine, and so is a module whose
+flip-flops are all on the falling edge next to a parent on the rising edge:
+the rule looks at one module at a time, so a mix across the hierarchy is not
+seen. Latches are not counted.
+
+## Testability (`testability`)
+
+Only with `-rule testability`. For every module, the signals that random
+patterns have the hardest time setting, and the ones whose value shows least
+at the outputs: the places where a test point pays most
+(`checks/testability.cc`). An information measure, after Dussault (*A
+testability measure*, 1978), Agrawal (*An information theoretic approach to
+digital fault testing*, 1981) and Thearling and Abraham (*An easily computed
+functional level testability measure*, ITC 1989).
+
+- **Controllability** of a bit is the entropy of its value when the inputs of
+  the module are random: `-p log2 p - (1-p) log2 (1-p)`, with `p` the
+  probability that the bit is 1. It is 1 for a bit that is 0 and 1 equally
+  often and close to 0 for the output of a wide comparison
+  (`a == 16'hCAFE` is 1 once in 65536 patterns), or for a register that
+  needs several such conditions at once.
+- **Observability** of a bit is the share of its changes that reach an
+  output of the module, along the best path: the product of the probability
+  that each piece of logic on the way lets a change through (the other input
+  of an AND at 1, a multiplexer that selects it, a comparison whose other
+  bits already match).
+
+The rule reports the `-testability-points` (default 3) lowest signals of each
+module for each measure, kinds `controllability` and `observability`, on the
+lowest bit of the signal and with the value. Only signals the designer wrote;
+module inputs have no controllability to report and outputs no
+observability. A constant, and a signal nothing observes at all, are left to
+`stuck`, `unused` and `dead`. Signals at 1 are not listed, so a module where
+everything is easy has no finding.
+
+`-testability-measure scoap` ranks by SCOAP's counts instead (Goldstein,
+1979): the least number of signals to set to bring the bit to 0 and to 1, and
+to make a change of it show at an output. An input costs 1 and every cell
+and every register on the way adds 1. The gate rules are extended to the
+word-level operators: a comparison needs every pair of bits to agree, an
+adder is a chain of full adders, a multiplexer needs its select, a branch of
+a process needs its conditions; a multiplier or an ordered comparison is
+counted as needing every input bit. Unlike the entropy measure it counts the
+reset branch of a register, since that is how the register gets its first
+value, and it shows sequential depth: the top bit of a 16-bit counter costs
+some 200000. Whichever ranks, each finding gives both figures.
+
+These are estimates, good for ranking the signals of a module and not as
+absolute figures:
+
+- signals are taken as independent, so reconvergent fanout is not modelled;
+- a process is read as the mixture of its branches, weighted by the
+  probability of each condition;
+- a register passes on what it captures, iterated to a fixed point, with its
+  asynchronous reset inactive; a synchronous reset is a condition like any
+  other;
+- the measure is local to the module: its inputs are random and its outputs
+  observed, and so are the outputs and inputs of the instances in it.
+  Arithmetic other than addition, memories and unknown cells give random
+  outputs.
+
 ## Unreset control registers (`xctrl`)
 
 After Sutherland, *I'm Still In Love With My X!* (DVCon 2013). Only with
@@ -727,6 +802,17 @@ q <= d;` in a block sensitive to the edges of both, does not simulate like
 the flop it makes: when the reset is released while the set is still active,
 no edge runs the block and `q` stays 0 until the next clock, where the real
 flop goes to 1 at once. Two asynchronous resets to the same value are fine.
+
+**`rststyle`** (only with `-rule rststyle`): reset styles mixed in one
+module, on different signals (the same signal used two ways is `rstmix`).
+Kind `sync_and_async`: some flip-flops have an asynchronous reset and others
+a synchronous one. Kind `polarity`: some reset signals are active high and
+others active low. One finding per module and kind, on the first flip-flop of
+the smaller group, with the number of bits and the reset signals of each
+group. Flip-flops with no reset are not counted. The paper's advice is to
+choose one style and keep it; plenty of sound designs do not, and a
+synchronous clear (`if (clear) cnt <= 0`) counts as a synchronous reset, so
+the rule runs only when it is named.
 
 **`rstenable`** (only with `-rule rstenable`): a register with no reset,
 written in the clocked block of registers that have one.

@@ -172,6 +172,95 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 			}
 		}
 
+	// --- rststyle -----------------------------------------------------------
+	// Reset styles mixed in one module, on different signals (the same signal
+	// used two ways is rstmix): asynchronous next to synchronous, active high
+	// next to active low.  Cummings, Mills and Golson, "Asynchronous &
+	// Synchronous Reset Design Techniques - Part Deux" (SNUG 2003): choose one
+	// style and keep it.  A matter of style, so only when the rule is named.
+	if (e.wants("rststyle")) {
+		struct Group {
+			std::set<CombNode> nets;
+			size_t bits = 0;
+			int first = -1;
+		};
+		Group group[4]; // async, sync, high, low
+		for (auto &it : uses) {
+			const Use &u = it.second;
+			for (int slot = 0; slot < 4; slot++) {
+				if (u.bits[slot] == 0)
+					continue;
+				for (Group *gr : {&group[slot < 2 ? 0 : 1], &group[2 + slot % 2]}) {
+					gr->nets.insert(it.first);
+					gr->bits += u.bits[slot];
+					if (gr->first < 0)
+						gr->first = u.first[slot];
+				}
+			}
+		}
+		auto names = [&](const Group &gr) {
+			std::string text;
+			int shown = 0;
+			for (CombNode n : gr.nets)
+				if (++shown <= 3)
+					text += (text.empty() ? "" : ", ") + reset_net_name(g, n);
+			if (gr.nets.size() > 3)
+				text += stringf(" and %d more", int(gr.nets.size()) - 3);
+			return text;
+		};
+		auto mixed = [&](const Group &a, const Group &b, const char *kind, const char *what_a, const char *what_b) {
+			// The same signal on both sides is what rstmix reports.
+			bool distinct = false;
+			for (CombNode n : a.nets)
+				distinct = distinct || !b.nets.count(n);
+			for (CombNode n : b.nets)
+				distinct = distinct || !a.nets.count(n);
+			if (a.bits == 0 || b.bits == 0 || !distinct)
+				return;
+			const Group &small = a.bits <= b.bits ? a : b;
+			e.add_finding("rststyle", kind, ci, seq->regs()[small.first].q,
+				      stringf("module has %d flip-flop bit%s with %s reset (%s) and %d with %s reset (%s): one style per "
+					      "module is easier to constrain, to verify and to test; this is the first of the smaller group",
+					      int(a.bits), a.bits == 1 ? "" : "s", what_a, names(a), int(b.bits), what_b, names(b)),
+				      {std::string(what_a) + " " + names(a), std::string(what_b) + " " + names(b)});
+		};
+		mixed(group[0], group[1], "sync_and_async", "an asynchronous", "a synchronous");
+		mixed(group[2], group[3], "polarity", "an active-high", "an active-low");
+	}
+
+	// --- clkedge ------------------------------------------------------------
+	// Flip-flops on both edges of one clock in a module: the paths between
+	// the two groups have half a cycle, and a scan chain through both needs
+	// lock-up latches or the negative-edge flops first.  One finding per
+	// clock, on the smaller group.
+	if (e.wants("clkedge")) {
+		struct Edges {
+			size_t bits[2] = {0, 0}; // falling, rising
+			int first[2] = {-1, -1};
+		};
+		std::map<CombNode, Edges> by_clock;
+		for (uint32_t r = 0; r < seq->regs().size(); r++) {
+			const ModuleSeq::Reg &reg = seq->regs()[r];
+			if (reg.clock == Elab::none)
+				continue;
+			Edges &ed = by_clock[reg.clock];
+			if (ed.bits[reg.clock_rising]++ == 0)
+				ed.first[reg.clock_rising] = int(r);
+		}
+		for (auto &it : by_clock) {
+			const Edges &ed = it.second;
+			if (ed.bits[0] == 0 || ed.bits[1] == 0)
+				continue;
+			bool on_falling = ed.bits[0] <= ed.bits[1];
+			e.add_finding("clkedge", "both_edges", ci, seq->regs()[ed.first[on_falling ? 0 : 1]].q,
+				      stringf("clock %s clocks %d flip-flop bit%s on its rising edge and %d on its falling edge: paths between "
+					      "the two groups have half a cycle, and a scan chain through both needs lock-up latches; this is "
+					      "the first of the smaller group",
+					      reset_net_name(g, it.first), int(ed.bits[1]), ed.bits[1] == 1 ? "" : "s", int(ed.bits[0])),
+				      {"clock " + reset_net_name(g, it.first)});
+		}
+	}
+
 	// --- xctrl ----------------------------------------------------------------
 	// A register with no reset and no power-up value that decides what other
 	// registers capture (Sutherland, "I'm Still In Love With My X!", DVCon

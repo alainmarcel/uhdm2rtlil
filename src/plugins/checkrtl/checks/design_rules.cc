@@ -109,6 +109,8 @@ std::vector<std::unique_ptr<Check>> make_design_rule_checks()
 	add("rstclk", "an asynchronous set or reset that is also used as a clock");
 	add("rstglitch", "an asynchronous reset computed from two or more register outputs");
 	add("rstmix", "one reset signal used with both polarities in a module");
+	add("rststyle", "reset styles mixed in one module: asynchronous and synchronous, or active high and active low (only with -rule rststyle)");
+	add("clkedge", "flip-flops on both edges of one clock in a module");
 	add("xctrl", "a register with no reset that decides what other registers capture (only with -rule xctrl)");
 	add("rstenable", "a register with no reset written in the block of registers that have one (only with -rule rstenable)");
 	add("clkgate", "a clock gated by an enable that no latch holds, or that the wrong latch holds");
