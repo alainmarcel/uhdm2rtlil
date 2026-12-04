@@ -111,6 +111,27 @@ What this means in practice:
 - Every instance is analysed, so the cost grows with the elaborated design,
   not with the number of modules.
 
+### Clocks through vendor buffers
+
+A black box cell whose module name is in the list of clock buffers is
+followed: the clock behind it is the clock at its input, not a clock of its
+own. A cell with several inputs (a gated buffer, a clock multiplexer) gives
+its output all of them, as a multiplexer written in RTL does. The default
+list has the buffers of the common FPGA libraries (`BUFG*`, `BUFH*`, `BUFR`,
+`BUFIO`, `BUFMR*`, `IBUF`, `IBUFG*`, `IBUFDS*`, `CC_BUFG`, `SB_GB`, `DCCA`,
+`DCC`, `CLKINT`, `CLKBUF*`); `-clock-buffers a,b*` replaces it, `none` empties
+it. The cell has to be known as a black box with port directions (for
+instance from `read_verilog -lib` of the vendor's cell library).
+
+### Marking an intended crossing
+
+A register that captures one register of another clock, with no logic in
+between, and carries `(* ASYNC_REG = "TRUE" *)` is recorded as waived instead
+of reported: the mark FPGA tools use for the first flop of a synchronizer.
+`-cdc-attr <name>` names another attribute, `-cdc-attr none` turns this off.
+The mark does not cover logic that mixes clocks before the register (kind
+`logic`): that stays a finding, as it is not something a mark can make safe.
+
 ## Reset domain crossings
 
 `rdc` is the reset counterpart of `cdc`, on the same elaborated design and

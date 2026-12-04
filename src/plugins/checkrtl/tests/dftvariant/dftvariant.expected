@@ -1,0 +1,78 @@
+==== checkrtl report ====
+
+Clocks: 3 domains, 3 flip-flop bits
+  {clk, tm, en [0]}            1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+  {clk, tm, en [1]}            1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+  {en [2], clk}                1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Violations: 3
+
+  dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. blk.q  [gated]  dftvariant.sv:10.54-10.55
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en [0], tm): a
+        tester cannot clock them from a pin, so they cannot go in a scan chain; this is the first of
+        them. Give it a bypass in test mode, and name the test mode pin with -testmode (in instance
+        u0)
+    2. blk.q  [gated]  dftvariant.sv:10.54-10.55
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en [1], tm): a
+        tester cannot clock them from a pin, so they cannot go in a scan chain; this is the first of
+        them. Give it a bypass in test mode, and name the test mode pin with -testmode (in instance
+        u1)
+    3. blk.q  [gated]  dftvariant.sv:10.54-10.55
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en [2]): a
+        tester cannot clock them from a pin, so they cannot go in a scan chain; this is the first of
+        them. Give it a bypass in test mode, and name the test mode pin with -testmode (in instance
+        u2)
+
+Summary
+  rule           violations   waived
+  dftclk                  3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 3 flip-flop bits
+  clk                          3 flip-flop bits (0 on the clock itself, 3 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Violations: 1
+
+  dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. blk.q  [gated]  dftvariant.sv:10.54-10.55
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en [2]): a
+        tester cannot clock them from a pin, so they cannot go in a scan chain; this is the first of
+        them. Give it a bypass in test mode, and name the test mode pin with -testmode (in instance
+        u2)
+
+Summary
+  rule           violations   waived
+  dftclk                  1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 3 flip-flop bits
+  clk                          3 flip-flop bits (0 on the clock itself, 3 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Violations: 1
+
+  dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. blk.q  [gated]  dftvariant.sv:10.54-10.55
+        1 flip-flop bit is clocked by a clock that depends on several signals (clk, en [2]): a
+        tester cannot clock them from a pin, so they cannot go in a scan chain; this is the first of
+        them. Give it a bypass in test mode, and name the test mode pin with -testmode (in instance
+        u2)
+
+Summary
+  rule           violations   waived
+  dftclk                  1        0
+  total                   1        0
+==== end of checkrtl report ====

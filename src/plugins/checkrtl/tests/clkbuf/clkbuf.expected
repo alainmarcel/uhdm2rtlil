@@ -1,0 +1,96 @@
+==== checkrtl report ====
+
+Clocks: 3 domains, 4 flip-flop bits
+  clk                          2 flip-flop bits (2 on the clock itself)
+  clk2                         1 flip-flop bit (1 on the clock itself)
+  {clk2, clk, sel}             1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. clkbuf.q_mux  [single_flop]  clkbuf.sv:7.67-7.72
+        register in clock {clk2, clk, sel} captures r, from clock clk, with no synchronizer: its
+        output leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 4 domains, 4 flip-flop bits
+  cb                           1 flip-flop bit (1 on the clock itself)
+  clk                          1 flip-flop bit (1 on the clock itself)
+  clk2                         1 flip-flop bit (1 on the clock itself)
+  cm                           1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. clkbuf.q_buf  [single_flop]  clkbuf.sv:7.60-7.65
+        register in clock cb captures r, from clock clk, with no synchronizer: its output leaves the
+        module
+    2. clkbuf.q_mux  [single_flop]  clkbuf.sv:7.67-7.72
+        register in clock cm captures r, from clock clk, with no synchronizer: its output leaves the
+        module
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 4 flip-flop bits
+  clk                          2 flip-flop bits (2 on the clock itself)
+  clk2                         1 flip-flop bit (1 on the clock itself)
+  {clk2, clk, sel}             1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. clkbuf.q_mux  [single_flop]  clkbuf.sv:7.67-7.72
+        register in clock {clk2, clk, sel} captures r, from clock clk, with no synchronizer: its
+        output leaves the module
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 4 domains, 4 flip-flop bits
+  cb                           1 flip-flop bit (1 on the clock itself)
+  clk                          1 flip-flop bit (1 on the clock itself)
+  clk2                         1 flip-flop bit (1 on the clock itself)
+  cm                           1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. clkbuf.q_buf  [single_flop]  clkbuf.sv:7.60-7.65
+        register in clock cb captures r, from clock clk, with no synchronizer: its output leaves the
+        module
+    2. clkbuf.q_mux  [single_flop]  clkbuf.sv:7.67-7.72
+        register in clock cm captures r, from clock clk, with no synchronizer: its output leaves the
+        module
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====

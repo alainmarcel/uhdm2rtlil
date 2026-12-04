@@ -1,0 +1,16 @@
+# (* ASYNC_REG = "TRUE" *) marks an intended crossing: a straight capture of
+# one register of another clock is then waived, not reported (3 findings
+# left of 4).  -cdc-attr names another attribute; 'none' turns it off.
+# Logic that mixes clocks before a marked register is still reported.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdcattr
+checkrtl -rule cdc -expect cdc 3
+checkrtl -rule cdc -cdc-attr my_cdc -expect cdc 3
+checkrtl -rule cdc -cdc-attr none -expect cdc 4
+design -reset
+# and through read_verilog
+read_verilog -sv cdcattr.sv
+hierarchy -check -top cdcattr
+checkrtl -rule cdc -expect cdc 3
+checkrtl -rule cdc -cdc-attr none -expect cdc 4

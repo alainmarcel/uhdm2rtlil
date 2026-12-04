@@ -107,6 +107,26 @@ static bool domain_matches(const std::string &pattern, const std::string &domain
 	return true;
 }
 
+// The register is marked as an intended clock crossing: (* ASYNC_REG = "TRUE" *),
+// or the attribute named with -cdc-attr.
+static bool marked_crossing(const RTLIL::Wire *wire, const std::string &name)
+{
+	if (name.empty())
+		return false;
+	for (auto &attr : wire->attributes) {
+		std::string id = wire->module->twines().unescaped_str(attr.first);
+		if (id.size() != name.size() || !std::equal(id.begin(), id.end(), name.begin(), [](char a, char b) { return tolower(a) == tolower(b); }))
+			continue;
+		if (!(attr.second.flags & RTLIL::CONST_FLAG_STRING))
+			return attr.second.as_bool();
+		std::string value = attr.second.decode_string();
+		for (auto &ch : value)
+			ch = char(tolower(ch));
+		return value != "false" && value != "0" && value != "no";
+	}
+	return false;
+}
+
 void Reporter::report(Finding finding)
 {
 	std::lock_guard<std::mutex> lock(mutex_);
@@ -117,6 +137,14 @@ void Reporter::report(Finding finding)
 	if (finding.wire != nullptr && waived_by_attribute(finding.wire, finding.rule)) {
 		finding.waived = true;
 		finding.waiver_reason = "(* checkrtl_waive *) on the signal";
+	}
+	// A register that captures one register of another clock, straight,
+	// and says so: the designer's own mark of an intended crossing.  Logic
+	// that mixes clocks before the register stays a finding.
+	if (!finding.waived && finding.wire != nullptr && finding.rule == "cdc" && finding.kind == "single_flop" &&
+	    marked_crossing(finding.wire, cdc_attr_)) {
+		finding.waived = true;
+		finding.waiver_reason = "(* " + cdc_attr_ + " *) on the register: a crossing marked as intended";
 	}
 	for (auto &w : waivers_) {
 		if (finding.waived)
@@ -216,7 +244,7 @@ std::string readable_type_name(const std::string &full_name)
 {
 	// `...$ifcfg2`: the read_uhdm name of a module specialised for the
 	// interfaces connected to it; kept as a suffix of the readable name.
-	std::string name = full_name, suffix;
+	std::string name = strip_variant(full_name), suffix;
 	size_t variant = name.rfind("$ifcfg");
 	if (variant != std::string::npos && variant + 6 < name.size() &&
 	    name.find_first_not_of("0123456789", variant + 6) == std::string::npos) {

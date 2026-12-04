@@ -1,0 +1,15 @@
+# Clocks through black box buffer cells: BUFG is wiring (q_buf is in the
+# domain of clk), BUFGMUX gives its output the clocks of all its inputs
+# (q_mux crosses).  With -clock-buffers none each output is a clock of its
+# own, and both registers cross.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top clkbuf
+checkrtl -rule cdc -expect cdc 1
+checkrtl -rule cdc -clock-buffers none -expect cdc 2
+design -reset
+# and through read_verilog
+read_verilog -sv clkbuf.sv
+hierarchy -check -top clkbuf
+checkrtl -rule cdc -expect cdc 1
+checkrtl -rule cdc -clock-buffers none -expect cdc 2

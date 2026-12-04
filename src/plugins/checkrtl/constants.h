@@ -52,6 +52,15 @@ public:
 		auto it = values_.find(graph);
 		return it == values_.end() ? nullptr : &it->second;
 	}
+	// What an instance has on the input ports of its module, bit by bit in
+	// the order of the module's input ports (0, 1 or kUnknown), before
+	// the instances of that module are put together; nullptr for a cell
+	// that is not an instance of a module of the design.
+	const std::vector<uint8_t> *pins_of(const RTLIL::Cell *cell) const
+	{
+		auto it = cell_pins_.find(cell);
+		return it == cell_pins_.end() ? nullptr : &it->second;
+	}
 	size_t seeds() const { return seeds_; }          // case-analysis bits applied
 	size_t constant_nets() const { return nets_; }   // nets that became constant, seeds included
 	struct Note {
@@ -61,6 +70,7 @@ public:
 
 private:
 	std::unordered_map<const ModuleGraph *, std::vector<uint8_t>> values_;
+	std::unordered_map<const RTLIL::Cell *, std::vector<uint8_t>> cell_pins_;
 	size_t seeds_ = 0, nets_ = 0;
 	std::vector<Note> notes_;
 };

@@ -40,12 +40,13 @@ checkrtl -testmode scanmode_i -testmode scan_en=1
 
 One finding per cause (the registers or the signals the clock or the reset
 comes from), on the first flip-flop, with the number of flip-flop bits behind
-it. As with a constraint file, a constant is kept per module: a clock gate
-module whose test enable is tied to the test pin in some instances and to 0 in
-others is not seen as bypassed in any. This matters on a real design: in
-OpenTitan Earlgrey one clock gate out of some twenty has its test enable tied
-to 0, so `-testmode scanmode_i` does not open the others either, and nearly
-every flip-flop stays reported as on a gated clock.
+it. Constants are kept per module, so the instances of a module that the mode
+puts in different states are told apart first: a clock gate whose test enable
+is the test pin in most instances and tied to 0 in one is analysed as two
+modules, open in the first and still gating in the second. The copies exist
+only during the analysis (the design is the same afterwards) and are
+reported under the module's own name. The same holds for the
+`set_case_analysis` of a constraint file.
 
 ## Scan test: unknown values (`dftx`)
 

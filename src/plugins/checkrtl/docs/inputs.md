@@ -51,7 +51,9 @@ On Ibex lockstep, where the reset of the shadow core is muxed with
 from 29 findings to none.
 
 Limits: a value is kept per module, so a `set_case_analysis` on a pin of a
-module with several instances is not applied (a warning says so); logic in
+module with several instances is not applied (a warning says so), while a
+constant that reaches the instances of a module from above with different
+values is: those instances are analysed as separate modules; logic in
 always blocks is not evaluated, only the branch a constant selects is kept.
 
 ### The constraints are the reference: rule `sdc`

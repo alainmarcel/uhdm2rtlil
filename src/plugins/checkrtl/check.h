@@ -105,6 +105,9 @@ public:
 	// (* checkrtl_waive = "cdc unused" *) (the rules listed).
 	void set_waivers(std::vector<Waiver> waivers) { waivers_ = std::move(waivers); }
 	const std::vector<Waiver> &waivers() const { return waivers_; }
+	// The attribute that marks a register as an intended clock crossing
+	// (-cdc-attr; empty: none).
+	void set_cdc_attr(const std::string &name) { cdc_attr_ = name; }
 
 	void report(Finding finding);
 
@@ -130,6 +133,7 @@ private:
 	std::mutex mutex_; // report() is called from the threads of the module checks
 	std::vector<Finding> findings_;
 	std::vector<Waiver> waivers_;
+	std::string cdc_attr_ = "ASYNC_REG";
 	std::map<std::string, int> counts_, waived_;
 	int total_ = 0;
 };

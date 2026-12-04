@@ -336,6 +336,7 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 			if (cg == nullptr)
 				continue;
 			auto &child_pins = pins[cg];
+			std::vector<uint8_t> &mine = cell_pins_[cell];
 			for (auto wire : cg->wires()) {
 				if (!wire->port_input)
 					continue;
@@ -343,6 +344,7 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 					uint8_t v = kUnknown;
 					if (cell->hasPort(wire->name) && k < cell->getPort(wire->name).size())
 						v = reader.get(cell->getPort(wire->name)[k]);
+					mine.push_back(v);
 					auto slot = child_pins.emplace(cg->wire_base(wire) + k, uint8_t(3)).first;
 					slot->second = slot->second == 3 ? v : slot->second == v ? v : kUnknown;
 				}

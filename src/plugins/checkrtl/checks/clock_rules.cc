@@ -95,9 +95,14 @@ void clkdata_instance(Elab &e, uint32_t ci)
 		const Elab::GTrace &clock = e.gtrace(ci, reg.clock, ModuleSeq::Trace::Clock);
 		if (!clock.logic_then_register || clock.has_direct_root || clock.dividers.empty())
 			continue;
+		// One register, gated by enables that latches hold: a divided
+		// clock behind clock gates, which does not glitch.
+		if (!clock.held.empty() && clock.dividers.size() - clock.held.size() <= 1)
+			continue;
 		std::string from;
 		for (uint32_t divider : clock.dividers)
-			from += (from.empty() ? "" : ", ") + e.dc.root_names_[divider];
+			if (!std::binary_search(clock.held.begin(), clock.held.end(), divider))
+				from += (from.empty() ? "" : ", ") + e.dc.root_names_[divider];
 		Elab::ClockUse &use = e.clkdata_generated[from];
 		if (use.bits++ == 0) {
 			use.instance = ci;

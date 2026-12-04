@@ -21,6 +21,99 @@ using namespace checkrtl;
 
 PRIVATE_NAMESPACE_BEGIN
 
+// Constants are kept per module.  A module whose instances a test mode (or
+// a case analysis) puts in different states -- a clock gate whose test
+// enable is the test pin in most instances and tied to 0 in one -- would be
+// in none of them: its instances are given copies of the module, one per
+// state, for the time of the analysis.  The design is put back when this
+// goes out of scope.
+struct ModuleVariants {
+	RTLIL::Design *design;
+	std::vector<std::pair<RTLIL::Cell *, RTLIL::IdString>> retyped;
+	std::vector<RTLIL::Module *> copies;
+	int serial = 0;
+
+	explicit ModuleVariants(RTLIL::Design *design) : design(design) {}
+	~ModuleVariants()
+	{
+		for (auto it = retyped.rbegin(); it != retyped.rend(); ++it)
+			it->first->type = it->second;
+		for (auto module : copies)
+			design->remove(module);
+	}
+
+	// One pass over the design.  True when a module was copied.
+	bool round(const checkrtl_sdc::Sdc &sdc, size_t max_copies)
+	{
+		DesignGraph graph(design, design->selected_unboxed_modules());
+		DesignConstants with(graph, sdc);
+		if (with.seeds() == 0)
+			return false;
+		checkrtl_sdc::Sdc rtl_only = sdc;
+		rtl_only.cases.clear();
+		DesignConstants without(graph, rtl_only);
+		// Per module, its instances in the order of the design.
+		std::vector<RTLIL::Module *> order;
+		std::map<RTLIL::Module *, std::vector<RTLIL::Cell *>> instances;
+		std::vector<const ModuleGraph *> bottom_up = graph.bottom_up();
+		for (auto it = bottom_up.rbegin(); it != bottom_up.rend(); ++it)
+			for (auto cell : (*it)->module()->cells()) {
+				RTLIL::Module *child = design->module(cell->type);
+				if (child == nullptr || graph.graph(child) == nullptr || with.pins_of(cell) == nullptr)
+					continue;
+				if (instances.count(child) == 0)
+					order.push_back(child);
+				instances[child].push_back(cell);
+			}
+		bool changed = false;
+		for (auto child : order) {
+			const std::vector<RTLIL::Cell *> &cells = instances[child];
+			if (cells.size() < 2)
+				continue;
+			// The pins the mode changes in at least one instance.
+			size_t width = with.pins_of(cells[0])->size();
+			std::vector<bool> mask(width, false);
+			bool any = false;
+			for (auto cell : cells) {
+				const std::vector<uint8_t> *a = with.pins_of(cell), *b = without.pins_of(cell);
+				for (size_t i = 0; i < width && i < a->size(); i++)
+					if (b == nullptr || i >= b->size() || (*a)[i] != (*b)[i])
+						mask[i] = any = true;
+			}
+			if (!any)
+				continue;
+			std::vector<std::vector<uint8_t>> states;
+			std::vector<std::vector<RTLIL::Cell *>> members;
+			for (auto cell : cells) {
+				std::vector<uint8_t> state;
+				const std::vector<uint8_t> *a = with.pins_of(cell);
+				for (size_t i = 0; i < width && i < a->size(); i++)
+					if (mask[i])
+						state.push_back((*a)[i]);
+				size_t k = std::find(states.begin(), states.end(), state) - states.begin();
+				if (k == states.size()) {
+					states.push_back(state);
+					members.emplace_back();
+				}
+				members[k].push_back(cell);
+			}
+			for (size_t k = 1; k < states.size(); k++) {
+				if (copies.size() >= max_copies)
+					return changed;
+				std::string name = strip_variant(child->name.str()) + stringf("$variant%d", ++serial);
+				RTLIL::Module *copy = child->clone(design, design->twines().add(name));
+				copies.push_back(copy);
+				for (auto cell : members[k]) {
+					retyped.push_back({cell, cell->type});
+					cell->type = copy->name;
+				}
+				changed = true;
+			}
+		}
+		return changed;
+	}
+};
+
 struct CheckRtlPass : public Pass {
 	CheckRtlPass() : Pass("checkrtl", "structural checks on RTLIL before synthesis") {}
 
@@ -65,6 +158,19 @@ struct CheckRtlPass : public Pass {
 		log("        1), like the Surelog option of the same name.  The graphs of the\n");
 		log("        modules, the loop analysis and the module-level rules run in\n");
 		log("        parallel; the report does not depend on the number of threads.\n");
+		log("\n");
+		log("    -clock-buffers <list>\n");
+		log("        The black box cells a clock goes through: a clock behind one is\n");
+		log("        the clock (or clocks) at its inputs, not a clock of its own.\n");
+		log("        Shell patterns separated by commas; 'none' for none.  Default:\n");
+		log("        the buffers of the common FPGA libraries (BUFG*, BUFH*, IBUFG*,\n");
+		log("        CC_BUFG, SB_GB, DCCA, CLKINT, CLKBUF*, ...).\n");
+		log("\n");
+		log("    -cdc-attr <name>\n");
+		log("        The attribute that marks a register as an intended clock\n");
+		log("        crossing (default ASYNC_REG; 'none' for none).  A register that\n");
+		log("        captures one register of another clock, with no logic, and has\n");
+		log("        it is recorded as waived instead of reported by 'cdc'.\n");
 		log("\n");
 		log("    -testmode <port>[=0|1]\n");
 		log("        A pin held at a value during scan test (default 1); may be\n");
@@ -151,6 +257,7 @@ struct CheckRtlPass : public Pass {
 		checkrtl_sdc::Sdc sdc;
 		bool testmode = false, all_rules = false;
 		int dftscore_modules = 5;
+		std::string cdc_attr = "ASYNC_REG";
 
 		auto rule_arg = [&](const std::string &id) {
 			if (!known.count(id))
@@ -204,6 +311,25 @@ struct CheckRtlPass : public Pass {
 				c.line = 0;
 				sdc.cases.push_back(c);
 				testmode = true;
+				continue;
+			}
+			if (args[argidx] == "-clock-buffers" && argidx + 1 < args.size()) {
+				sync_modules.clock_buffers.clear();
+				std::string list = args[++argidx];
+				for (size_t pos = 0; pos < list.size();) {
+					size_t end = list.find_first_of(" ,", pos);
+					if (end == std::string::npos)
+						end = list.size();
+					if (end > pos && list.substr(pos, end - pos) != "none")
+						sync_modules.clock_buffers.push_back(list.substr(pos, end - pos));
+					pos = end + 1;
+				}
+				continue;
+			}
+			if (args[argidx] == "-cdc-attr" && argidx + 1 < args.size()) {
+				cdc_attr = args[++argidx];
+				if (cdc_attr == "none")
+					cdc_attr.clear();
 				continue;
 			}
 			if (args[argidx] == "-dftscore-modules" && argidx + 1 < args.size()) {
@@ -311,6 +437,7 @@ struct CheckRtlPass : public Pass {
 		log_header(design, "Executing CHECKRTL pass (structural checks on RTLIL).\n");
 		Reporter reporter;
 		reporter.set_waivers(waivers);
+		reporter.set_cdc_attr(cdc_attr);
 
 		// ---- Phase 1: the design-level graph --------------------------
 		// Connectivity of every module, what is observable from the top of
@@ -320,6 +447,16 @@ struct CheckRtlPass : public Pass {
 		Profile &profile = Profile::get();
 		profile.start();
 		set_thread_count(threads);
+		ModuleVariants variants(design);
+		if (!sdc.cases.empty()) {
+			const size_t max_copies = 4096;
+			for (int pass = 0; pass < 32 && variants.round(sdc, max_copies); pass++)
+				;
+			if (!variants.copies.empty())
+				log("  %d module cop%s for instances that the mode puts in different states%s.\n", int(variants.copies.size()),
+				    variants.copies.size() == 1 ? "y" : "ies", variants.copies.size() >= max_copies ? " (limit reached)" : "");
+			profile.lap("1 module variants");
+		}
 		DesignGraph graph(design, design->selected_unboxed_modules());
 		profile.lap("1 connectivity graph");
 		DesignLiveness liveness(graph);

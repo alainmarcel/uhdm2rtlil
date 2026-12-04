@@ -77,10 +77,19 @@ struct SyncModules {
 	// parameter suffix.  A name containing `_sync` always matches.
 	std::vector<std::string> patterns;
 	bool matches(const RTLIL::Module *module) const;
+	// Black box cells a clock goes through: the buffers and clock
+	// multiplexers of a vendor library (-clock-buffers).  Shell patterns.
+	std::vector<std::string> clock_buffers = {"BUFG*", "BUFH*", "BUFR", "BUFIO", "BUFMR*", "IBUF", "IBUFG*", "IBUFDS*",
+						   "CC_BUFG", "SB_GB", "DCCA", "DCC", "CLKINT", "CLKBUF*"};
+	bool is_clock_buffer(const RTLIL::Module *module) const;
 	// Reads `["name", ...]` or `{"synchronizers": ["name", ...]}`.
 	// Returns an error message, empty on success.
 	std::string load_json(const std::string &filename);
 };
+
+// A module name without the mark of a copy made for the instances that a
+// test mode or a case analysis puts in a different state (`...$variant3`).
+std::string strip_variant(std::string name);
 
 // `$paramod\name\W=8` and `$paramod$<hash>\name` -> `name`.
 std::string module_base_name(const RTLIL::Module *module);
@@ -193,6 +202,9 @@ public:
 		// Logic between a register output and the pin: not a plain divided
 		// clock, but one computed from register outputs.
 		bool logic_then_register = false;
+		// Of `dividers` and of `roots`: those reached only behind a latch.
+		// What a latch holds is the enable of a clock gate, not the clock.
+		std::vector<uint32_t> held, latched_roots;
 	};
 	const Traced &trace(CombNode net, Trace mode) const;
 	const std::vector<uint32_t> &raw_roots(CombNode net) const { return trace(net, Trace::Clock).roots; }
@@ -210,6 +222,8 @@ private:
 	std::unordered_map<CombNode, std::vector<uint32_t>> regs_by_q_, regs_by_d_;
 	// Nets driven by an output of a child: (instance, child output bit).
 	std::unordered_map<CombNode, std::vector<std::pair<uint32_t, BitId>>> child_outputs_;
+	// The output of a black box clock buffer -> its inputs.
+	std::unordered_map<CombNode, std::vector<CombNode>> buffer_outputs_;
 	// raw_roots() is computed on demand.
 	mutable std::vector<LocalRoot> roots_;
 	mutable std::map<std::tuple<int, BitId, uint32_t, uint32_t>, uint32_t> root_ids_;

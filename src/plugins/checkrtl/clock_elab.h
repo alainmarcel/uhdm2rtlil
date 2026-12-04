@@ -129,6 +129,7 @@ struct DesignCdc::Elab {
 		std::vector<uint32_t> roots;    // global root ids
 		std::vector<uint32_t> dividers; // global ids of the dividing registers
 		std::vector<uint32_t> direct;   // the roots reached without going through a register
+		std::vector<uint32_t> held;     // of dividers: reached only behind a latch (clock gate enables)
 		bool through_logic = false;
 		bool through_loop = false;
 		bool logic_then_register = false; // computed from register outputs
@@ -309,9 +310,16 @@ struct DesignCdc::Elab {
 		result.through_loop = local.through_loop;
 		result.logic_then_register = local.logic_then_register;
 		result.all_direct = local.dividers.empty();
+		std::vector<uint32_t> plain;
+		auto in = [](const std::vector<uint32_t> &set, uint32_t id) { return std::find(set.begin(), set.end(), id) != set.end(); };
+		auto side = [&](const GTrace &up, bool latched) {
+			for (uint32_t id : up.dividers)
+				(latched || in(up.held, id) ? result.held : plain).push_back(id);
+		};
 		for (uint32_t root : local.roots) {
 			const GTrace &up = groot(ci, root, mode);
 			merge(result, up);
+			side(up, in(local.latched_roots, root));
 			if (!up.all_direct || std::find(local.direct_roots.begin(), local.direct_roots.end(), root) == local.direct_roots.end())
 				result.all_direct = false;
 			if (std::find(local.direct_roots.begin(), local.direct_roots.end(), root) != local.direct_roots.end()) {
@@ -319,8 +327,17 @@ struct DesignCdc::Elab {
 				add_all(result.direct, up.direct);
 			}
 		}
-		for (uint32_t divider : local.dividers)
-			merge(result, groot(ci, divider, mode));
+		for (uint32_t divider : local.dividers) {
+			const GTrace &up = groot(ci, divider, mode);
+			merge(result, up);
+			side(up, in(local.held, divider));
+		}
+		std::sort(plain.begin(), plain.end());
+		std::sort(result.held.begin(), result.held.end());
+		result.held.erase(std::unique(result.held.begin(), result.held.end()), result.held.end());
+		result.held.erase(std::remove_if(result.held.begin(), result.held.end(),
+						 [&](uint32_t id) { return std::binary_search(plain.begin(), plain.end(), id); }),
+				  result.held.end());
 		return ctx[ci].gtraces[key] = std::move(result);
 	}
 
@@ -418,7 +435,8 @@ struct DesignCdc::Elab {
 					if (clock.through_loop)
 						info.loop_bits++;
 					for (uint32_t divider : clock.dividers)
-						(gated ? info.enables : info.dividers).insert(dc.root_names_[divider]);
+						(gated || std::binary_search(clock.held.begin(), clock.held.end(), divider) ? info.enables : info.dividers)
+							.insert(dc.root_names_[divider]);
 				}
 				DomainId rdomain = reset_domain(ci, reg);
 				ctx[ci].reg_domain[RESET][r] = rdomain;

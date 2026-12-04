@@ -2,11 +2,11 @@
 
 Clocks: 6 domains, 77900 flip-flop bits
   clk_aon (clk_aon_i)          381 flip-flop bits (381 on the clock itself)
-  clk_io (clk_io_i)            14886 flip-flop bits (7 on the clock itself, 14879 on a gated clock; 9 memory write ports)
+  clk_io (clk_io_i)            14886 flip-flop bits (7 on the clock itself, 14879 on a divided clock; 9 memory write ports)
+      divided clock from register u_clkmgr.u_io_div2_div.gen_div2.u_div2.gen_generic.u_impl_generic.q_o
+      divided clock from register u_clkmgr.u_io_div4_div.clk_int
       clock gate enable computed from register u_clkmgr.u_clk_io_div4_peri_sw_en_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o
-      clock gate enable computed from register u_clkmgr.u_io_div2_div.gen_div2.u_div2.gen_generic.u_impl_generic.q_o
       clock gate enable computed from register u_clkmgr.u_io_div4_cg.i_sync.gen_generic.u_impl_generic.u_sync_2.gen_generic.u_impl_generic.q_o
-      clock gate enable computed from register u_clkmgr.u_io_div4_div.clk_int
   clk_main (clk_main_i)        61608 flip-flop bits (18 on the clock itself, 61590 on a gated clock; 27 memory write ports)
       clock gate enable computed from register u_aes.u_aes_core.u_aes_cipher_core.u_aes_cipher_control.dec_key_gen_q
       clock gate enable computed from register u_aes.u_aes_core.u_aes_control.aes_ctrl_cs [0..2]
@@ -75,9 +75,9 @@ Resets: 4 asynchronous, 237 synchronous
   (no reset)                   29489 flip-flop bits
 
 Constraints: test/checkrtl_cores/earlgrey/earlgrey.sdc
-  8 clocks, 2 case-analysis bits (108564 nets constant)
+  8 clocks, 2 case-analysis bits (108569 nets constant)
 
-Violations: 1060, 1149 waived
+Violations: 1059, 1149 waived
 
   cdc: a signal that crosses to another clock domain without a synchronizer
     1. alert_handler_ping_timer#(RndCnstLfsrSeed=1575975009,RndCnstLfsrPerm=-1787984717,MaxLenSVA=1,LockupSVA=1).cnt_q [23:0]  [logic]  alert_handler_ping_timer.sv:108.34-108.39
@@ -2287,11 +2287,6 @@ Violations: 1060, 1149 waived
         may be synchronized one by one
        ... and 339 more waived (-max-violations 100; the JSON file has them all)
 
-  clkdata: a clock sampled as data, or a clock computed from register outputs
-    1. prim_clock_div#(Divisor=4,ResetValue=0).clk_int  [clock_as_data]  prim_clock_div.sv:18.9-18.16
-        register samples clk_i, which is used as a clock in this module (in instance
-        u_clkmgr.u_io_div4_div)
-
   clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
     1. spi_device#(SramAw=9,SramDw=32,SPI_DEVICE_INTR_STATE_OFFSET=0,SPI_DEVICE_INTR_ENABLE_OFFSET=4,+13 more).rxf_full_q  [no_latch]  spi_device.sv:191.9-191.19
         1 flip-flop bit is clocked by clk_spi_in_buf, a clock of domain spi_sck (dio_in_i [14])
@@ -4125,7 +4120,6 @@ Summary
   rule           violations   waived
   cdc                   261      673
   cdcbus                 75      439
-  clkdata                 1        0
   clkgate                 2        0
   dead                   45        0
   depth                 191        0
@@ -4135,5 +4129,5 @@ Summary
   stuck                   2        0
   unused                382        0
   xsource                 2        0
-  total                1060     1149
+  total                1059     1149
 ==== end of checkrtl report ====

@@ -1,0 +1,16 @@
+# -testmode with instances of one module in different states: only the
+# instance whose test enable is tied off keeps its gated clock (1 finding,
+# not 3), and the design is the same afterwards (3 modules).
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top dftvariant
+checkrtl -rule dftclk -expect dftclk 3
+checkrtl -testmode tm -rule dftclk -expect dftclk 1
+select -assert-mod-count 3 =*
+select -assert-none =*$variant?
+design -reset
+# and through read_verilog
+read_verilog -sv dftvariant.sv
+hierarchy -check -top dftvariant
+checkrtl -testmode tm -rule dftclk -expect dftclk 1
+select -assert-mod-count 3 =*
