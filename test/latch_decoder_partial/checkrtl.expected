@@ -4,13 +4,18 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 3
+Violations: 4
 
   latch: a latch inferred from a combinational block that does not assign a variable on every path
     1. ldp_leaf#(Cfg=257).ex_d [127:1]  [inferred]  dut.sv:43.8-43.12
         latch inferred (127 bits): process $proc$dut.sv:45$N does not assign it on every path
     2. ldp_leaf#(Cfg=257).instr_o [127:1]  [inferred]  dut.sv:33.26-33.33
         latch inferred (127 bits): process $proc$dut.sv:45$N does not assign it on every path
+
+  undriven: a signal that is read but has no driver
+    1. ldp_leaf#(Cfg=257).ex_d [127:1]  [undriven]  dut.sv:43.8-43.12
+        wire has no driver (127 bits) [same net as \instr_o [1]]; used by: process assignment value
+        in combinational process $proc$dut.sv:45$N
 
   unused: a signal that is driven but never read, or not connected at all
     1. ldp_leaf#(Cfg=257).tval2_i [63:0]  [unused]  dut.sv:30.25-30.32
@@ -19,8 +24,7 @@ Violations: 3
 Summary
   rule           violations   waived
   latch                   2        0
+  undriven                1        0
   unused                  1        0
-  total                   3        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+  total                   4        0
 ==== end of checkrtl report ====

@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 1 flip-flop bit
+  clk                          1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   1 flip-flop bit
+
+Violations: 2
+
+  dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
+    1. tied_input.y  [design]
+        DFT score of the design: 100/100. Scan 1.00 (1 of 1 flip-flop bits have a clock and a reset
+        a tester controls and capture no unknown value), average controllability 1.00, average
+        observability 1.00, over 1 module; the 1 lowest are listed as kind module
+    2. tied_input.y  [module]
+        rank 1 of 1, DFT score 100/100: all 1 flip-flop bits are ready for scan; average
+        controllability 1.00, average observability 1.00; 1 instance, the first is the top
+
+Summary
+  rule           violations   waived
+  dftscore                2        0
+  total                   2        0
+==== end of checkrtl report ====

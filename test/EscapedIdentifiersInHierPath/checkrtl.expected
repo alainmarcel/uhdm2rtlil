@@ -4,18 +4,10 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 5
-
-  latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. top.o.b.j [63:32]  [inferred]  dut.sv:19.27-19.53
-        latch inferred (32 bits): process $proc$dut.sv:21$N does not assign it on every path
+Violations: 3
 
   multidriven: a signal with more than one driver
-    1. top.o.b.j [63:32]  [multidriven]  dut.sv:19.27-19.53
-        signal has 2 drivers (32 bits): constant in connect \o.b.j =
-        64'0000000000000000000001000101011100000000000000000000100010101110; process assignment
-        target in combinational process $proc$dut.sv:21$N
-    2. top.o1 [31:0]  [multidriven]  dut.sv:16.29-16.31
+    1. top.o1 [31:0]  [multidriven]  dut.sv:16.29-16.31
         signal has 2 drivers (32 bits): constant in connect \o.b.j =
         64'0000000000000000000001000101011100000000000000000000100010101110; process assignment
         target in combinational process $proc$dut.sv:21$N
@@ -30,9 +22,8 @@ Violations: 5
 
 Summary
   rule           violations   waived
-  latch                   1        0
-  multidriven             2        0
+  multidriven             1        0
   unused                  1        0
   xsource                 1        0
-  total                   5        0
+  total                   3        0
 ==== end of checkrtl report ====

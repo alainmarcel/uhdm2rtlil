@@ -1,0 +1,40 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 1 flip-flop bit
+  {scan_i, en_i, clk_i}        1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   1 flip-flop bit
+
+Violations: 1
+
+  dftlatch: a latch that holds data: not a scan cell (only with -rule or -testmode)
+    1. gate_sibling.hold [0]  [data]  gate_sibling.sv:15.116-15.120
+        latch (2 bits) that holds data: it is not a scan cell, and what it holds at capture is
+        unknown unless test mode makes it transparent
+
+Summary
+  rule           violations   waived
+  dftlatch                1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 1 flip-flop bit
+  {scan_i, en_i, clk_i}        1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   1 flip-flop bit
+
+Violations: 1
+
+  dftlatch: a latch that holds data: not a scan cell (only with -rule or -testmode)
+    1. gate_sibling.hold [0]  [data]  gate_sibling.sv:15.116-15.120
+        latch (2 bits) that holds data: it is not a scan cell, and what it holds at capture is
+        unknown unless test mode makes it transparent
+
+Summary
+  rule           violations   waived
+  dftlatch                1        0
+  total                   1        0
+==== end of checkrtl report ====

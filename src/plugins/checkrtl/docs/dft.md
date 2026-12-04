@@ -130,7 +130,9 @@ structures the classical scan design rules ask about (Williams and Parker,
 | `dftpulse` | a clock or an asynchronous set / reset in whose logic one signal arrives by more than one path (`a & ~a_delayed`) | a pulse generator, or a glitch when the paths differ in delay: a tester cannot time it |
 
 - `dftlatch` leaves out the latch of a clock gate (its value reaches a
-  clock): `clkgate` and `dftclk` look at those. It reports a latch written as
+  clock): `clkgate` and `dftclk` look at those. The clock is followed
+  through the hierarchy, up and down, so the gate and the registers it
+  clocks can be in sibling modules. It reports a latch written as
   `always_latch` too, which `latch` does not.
 - `dfttri` names the registers the enable comes from, on the net the driver
   drives. An enable that comes straight from an input of the module is fine.

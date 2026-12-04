@@ -1219,7 +1219,7 @@ struct TestabilityCheck : Check {
 		for (auto wire : module->wires())
 			for (int i = 0; i < wire->width; i++) {
 				int n = an.id(RTLIL::SigBit(wire, i));
-				if (wire->port_input && !wire->port_output)
+				if (n >= 0 && wire->port_input && !wire->port_output)
 					an.fixed[n] = true;
 			}
 		std::vector<Step> steps = flow_order(graph);
@@ -1365,7 +1365,7 @@ ModuleTestability module_testability(const ModuleGraph &graph)
 	for (auto wire : module->wires())
 		for (int i = 0; i < wire->width; i++) {
 			int n = an.id(RTLIL::SigBit(wire, i));
-			if (wire->port_input && !wire->port_output)
+			if (n >= 0 && wire->port_input && !wire->port_output)
 				an.fixed[n] = true;
 		}
 	std::vector<Step> steps = flow_order(graph);

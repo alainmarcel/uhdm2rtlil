@@ -212,6 +212,23 @@ struct ModuleGraph::Builder {
 		}
 	}
 
+	static void collect_holds(const RTLIL::CaseRule &rule, dict<RTLIL::SigBit, RTLIL::SigBit> &holds)
+	{
+		for (auto &action : rule.actions) {
+			int width = std::min(action.first.size(), action.second.size());
+			for (int k = 0; k < width; k++) {
+				auto found = holds.find(action.first[k]);
+				if (found == holds.end())
+					holds[action.first[k]] = action.second[k];
+				else if (found->second != action.second[k])
+					found->second = RTLIL::SigBit(RTLIL::State::Sm);
+			}
+		}
+		for (auto sw : rule.switches)
+			for (auto sub : sw->cases)
+				collect_holds(*sub, holds);
+	}
+
 	void add_processes()
 	{
 		// Sort by name: module->processes is a dict, whose order is not stable.
@@ -232,10 +249,34 @@ struct ModuleGraph::Builder {
 			for (auto sync : proc->syncs)
 				is_init = is_init || sync->type == RTLIL::SyncType::STi;
 			add_case(proc->root_case, id, is_init);
+			// temporary bit -> the one bit it is ever assigned (a wire
+			// bit with no wire when it is assigned anything else)
+			dict<RTLIL::SigBit, RTLIL::SigBit> holds;
+			collect_holds(proc->root_case, holds);
 			for (auto sync : proc->syncs) {
 				read(sync->signal, id, PinRole::ProcSync);
-				for (auto &action : sync->actions)
-					assign(action, id, is_init);
+				for (auto &action : sync->actions) {
+					// A combinational block that assigns part of a
+					// signal is given a copy of the whole of it: the
+					// bits it never assigns come in as themselves
+					// (`$1\x = \x`) and go out unchanged (`update \x
+					// $1\x`).  That is no driver of those bits: another
+					// block drives them.
+					RTLIL::SigSig kept;
+					int width = std::min(action.first.size(), action.second.size());
+					if (sync->type == RTLIL::SyncType::STa && !is_init)
+						for (int k = 0; k < width; k++) {
+							auto held = holds.find(action.second[k]);
+							if (held != holds.end() && held->second.wire != nullptr && held->second == action.first[k])
+								continue;
+							kept.first.append(action.first[k]);
+							kept.second.append(action.second[k]);
+						}
+					else
+						kept = action;
+					if (kept.first.size() > 0)
+						assign(kept, id, is_init);
+				}
 				for (auto &memwr : sync->mem_write_actions) {
 					read(memwr.address, id, PinRole::ProcMemWrite);
 					read(memwr.data, id, PinRole::ProcMemWrite);

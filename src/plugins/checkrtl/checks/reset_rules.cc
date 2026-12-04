@@ -31,6 +31,7 @@
 // puts the reset net, with its fanout, on a data path.  The fix is a block
 // of its own for the registers that are not reset.
 
+#include <functional>
 #include "../clock_elab.h"
 
 YOSYS_NAMESPACE_BEGIN
@@ -269,9 +270,57 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 	// the simulation goes on with a definite value where the silicon has an
 	// unknown one, and the X that would have shown the problem is gone.
 	if (e.wants("xctrl")) {
+		std::set<RTLIL::SigBit> captures_constant;
+		for (auto cell : g.module()->cells())
+			if (cell->is_builtin_ff() && cell->hasPort(ID::D) && cell->hasPort(ID::Q) && !cell->hasPort(ID::EN) &&
+			    !cell->hasPort(ID::E)) {
+				RTLIL::SigSpec d = cell->getPort(ID::D), q = cell->getPort(ID::Q);
+				for (int i = 0; i < q.size() && i < d.size(); i++)
+					if (d[i].wire == nullptr && q[i].wire != nullptr)
+						captures_constant.insert(q[i]);
+			}
+		for (auto &it : g.module()->processes) {
+			RTLIL::Process *proc = it.second;
+			// What the block assigns: constants only, and one of them
+			// whatever the branch taken.
+			std::map<RTLIL::SigBit, int> assigned; // 0 not always, 1 always a constant, -1 something else
+			std::function<void(const RTLIL::CaseRule *, bool)> walk = [&](const RTLIL::CaseRule *cs, bool root) {
+				for (auto &action : cs->actions)
+					for (int i = 0; i < action.first.size() && i < action.second.size(); i++) {
+						int &state = assigned[action.first[i]];
+						if (action.second[i].wire != nullptr)
+							state = -1;
+						else if (state != -1 && root)
+							state = 1;
+					}
+				for (auto sw : cs->switches)
+					for (auto sub : sw->cases)
+						walk(sub, false);
+			};
+			walk(&proc->root_case, true);
+			for (auto sync : proc->syncs) {
+				if (sync->type != RTLIL::SyncType::STp && sync->type != RTLIL::SyncType::STn)
+					continue;
+				for (auto &action : sync->actions)
+					for (int i = 0; i < action.first.size() && i < action.second.size(); i++) {
+						auto found = assigned.find(action.second[i]);
+						if (action.first[i].wire != nullptr &&
+						    (action.second[i].wire == nullptr || (found != assigned.end() && found->second == 1)))
+							captures_constant.insert(action.first[i]);
+					}
+			}
+		}
 		auto unreset = [&](uint32_t r) {
 			const ModuleSeq::Reg &reg = seq->regs()[r];
-			return reg.sync_reset == Elab::none && (reg.async.empty() || reg.async_unreset) && !g.has_init(reg.q);
+			if (reg.sync_reset != Elab::none || !(reg.async.empty() || reg.async_unreset) || g.has_init(reg.q))
+				return false;
+			// One that captures a constant at every edge (`always_ff
+			// @(posedge clk) q <= '0`, a bit tied off the long way) is
+			// known after the first clock edge: there is nothing to
+			// write before it can be read.
+			if (captures_constant.count(g.sigbit(reg.q)))
+				return false;
+			return true;
 		};
 		std::map<uint32_t, std::pair<uint32_t, size_t>> decides; // unreset register -> (first register it decides, how many)
 		for (uint32_t r = 0; r < seq->regs().size(); r++) {

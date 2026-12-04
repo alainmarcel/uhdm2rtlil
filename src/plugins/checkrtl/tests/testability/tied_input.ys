@@ -1,0 +1,32 @@
+# An input of a module that is also tied to a constant inside it (a port a
+# generator ties off) has no signal behind it: the measures leave it out.
+# The run used to stop on it.
+read_rtlil <<EOT
+module \tied_input
+  wire input 1 \clk
+  wire input 2 \a
+  wire input 3 \t
+  wire output 4 \y
+  wire \n
+  connect \t 1'0
+  cell $and $g
+    parameter \A_SIGNED 0
+    parameter \B_SIGNED 0
+    parameter \A_WIDTH 1
+    parameter \B_WIDTH 1
+    parameter \Y_WIDTH 1
+    connect \A \a
+    connect \B \t
+    connect \Y \n
+  end
+  cell $dff $r
+    parameter \WIDTH 1
+    parameter \CLK_POLARITY 1
+    connect \CLK \clk
+    connect \D \n
+    connect \Q \y
+  end
+end
+EOT
+hierarchy -check -top tied_input
+checkrtl -rule testability -rule dftscore -expect dftscore 2

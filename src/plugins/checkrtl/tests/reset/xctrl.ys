@@ -1,5 +1,5 @@
 # 1 finding: `sel` has no reset and selects what `y` captures.  `dat` has no
-# reset either but is only data; `sel_r` is reset.  Not a default rule.
+# reset either but is only data; `sel_r` is reset; `tie` captures a constant.  Not a default rule.
 # through the UHDM frontend (run_tests.sh replaces @UHDM@)
 read_uhdm @UHDM@
 hierarchy -check -top xctrl

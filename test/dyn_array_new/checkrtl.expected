@@ -4,11 +4,16 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 2
+Violations: 3
 
   latch: a latch inferred from a combinational block that does not assign a variable on every path
     1. dyn_array_new.memb[4] [7:0]  [inferred]  dut.sv:13.13-13.17
         latch inferred (8 bits): process $proc$dut.sv:17$N does not assign it on every path
+
+  undriven: a signal that is read but has no driver
+    1. dyn_array_new.memb[4] [7:0]  [undriven]  dut.sv:13.13-13.17
+        wire has no driver (8 bits); used by: process assignment value in combinational process
+        $proc$dut.sv:17$N
 
   xsource: an `x` assigned to a signal that can reach an output or a register
     1. dyn_array_new.a[2]  [assign]  dut.sv:10.7-10.8
@@ -17,8 +22,7 @@ Violations: 2
 Summary
   rule           violations   waived
   latch                   1        0
+  undriven                1        0
   xsource                 1        0
-  total                   2        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, unused
+  total                   3        0
 ==== end of checkrtl report ====

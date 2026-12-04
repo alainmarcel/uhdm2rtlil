@@ -6,7 +6,7 @@ Clocks: 1 domain, 48 flip-flop bits
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   48 flip-flop bits
 
-Violations: 15
+Violations: 14
 
   latch: a latch inferred from a combinational block that does not assign a variable on every path
     1. dut.o2_8 [15:0]  [inferred]  dut.sv:11.17-11.21
@@ -14,9 +14,6 @@ Violations: 15
 
   multidriven: a signal with more than one driver
     1. dut.$N\o2_8 [15:0]  [multidriven]  dut.sv:28.3-29.40
-        signal has 2 drivers (16 bits): process assignment target in combinational process
-        $proc$dut.sv:28$N; process assignment target in combinational process $proc$dut.sv:30$N
-    2. dut.o2_8 [15:0]  [multidriven]  dut.sv:11.17-11.21
         signal has 2 drivers (16 bits): process assignment target in combinational process
         $proc$dut.sv:28$N; process assignment target in combinational process $proc$dut.sv:30$N
 
@@ -53,10 +50,8 @@ Violations: 15
 Summary
   rule           violations   waived
   latch                   1        0
-  multidriven             2        0
+  multidriven             1        0
   stuck                   6        0
   xsource                 6        0
-  total                  15        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  looppath, portwidth, power, rdc, reconv, rstsync, tristate, undriven, unused
+  total                  14        0
 ==== end of checkrtl report ====

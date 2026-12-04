@@ -366,6 +366,9 @@ goes on with a definite value where the silicon has an unknown one. The rule
 reports such a register (kind `unreset_control`) with the number of register
 bits it decides, within its module. It cannot know that the register is
 always written before it is used, which is why it is not a default rule.
+A register that captures a constant at every clock edge with no enable
+(`always_ff @(posedge clk) q <= '0`, a bit tied off) is left out: it is known
+after the first edge.
 
 ## Duplicate synchronizers (`cdcdup`)
 

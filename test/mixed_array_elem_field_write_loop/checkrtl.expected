@@ -6,41 +6,7 @@ Clocks: 1 domain, 98 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst_ni                       98 flip-flop bits (asynchronous, active low)
 
-Violations: 12
-
-  multidriven: a signal with more than one driver
-    1. dut.$auto$expression.cpp:import_hier_path$N [15:0]  [multidriven]
-        signal has 2 drivers (16 bits): port Y[0] of cell
-        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
-        combinational process $proc$dut.sv:10$N
-    2. dut.$auto$expression.cpp:import_hier_path$N [7:0]  [multidriven]
-        signal has 2 drivers (8 bits): port Y[0] of cell
-        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
-        combinational process $proc$dut.sv:10$N
-    3. dut.$auto$expression.cpp:import_hier_path$N [7:0]  [multidriven]
-        signal has 2 drivers (8 bits): port Y[0] of cell
-        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
-        combinational process $proc$dut.sv:10$N
-    4. dut.$auto$expression.cpp:import_hier_path$N [7:0]  [multidriven]
-        signal has 2 drivers (8 bits): port Y[0] of cell
-        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
-        combinational process $proc$dut.sv:10$N
-    5. dut.$auto$expression.cpp:import_hier_path$N [15:0]  [multidriven]
-        signal has 2 drivers (16 bits): port Y[0] of cell
-        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
-        combinational process $proc$dut.sv:10$N
-    6. dut.$auto$expression.cpp:import_hier_path$N [15:0]  [multidriven]
-        signal has 2 drivers (16 bits): port Y[0] of cell
-        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
-        combinational process $proc$dut.sv:10$N
-    7. dut.$auto$expression.cpp:import_hier_path$N [15:0]  [multidriven]
-        signal has 2 drivers (16 bits): port Y[0] of cell
-        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
-        combinational process $proc$dut.sv:10$N
-    8. dut.$auto$expression.cpp:import_hier_path$N [15:0]  [multidriven]
-        signal has 2 drivers (16 bits): port Y[0] of cell
-        $auto$expression.cpp:import_hier_path$N ($mux); process assignment target in
-        combinational process $proc$dut.sv:10$N
+Violations: 4
 
   unused: a signal that is driven but never read, or not connected at all
     1. dut.din [3:2]  [unused]  dut.sv:4.146-4.149
@@ -55,9 +21,6 @@ Violations: 12
 
 Summary
   rule           violations   waived
-  multidriven             8        0
   unused                  4        0
-  total                  12        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+  total                   4        0
 ==== end of checkrtl report ====

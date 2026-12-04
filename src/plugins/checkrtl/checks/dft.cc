@@ -466,14 +466,34 @@ void dft_structures_run(DesignCdc::Elab &e)
 		for (int round = 0, changed = 1; changed && round < 16; round++) {
 			changed = 0;
 			for (auto seq : seqs) {
-				const std::set<CombNode> &mine = clock_nets[seq];
-				if (mine.empty())
-					continue;
+				std::set<CombNode> &mine = clock_nets[seq];
 				for (auto &inst : seq->insts()) {
 					if (inst.child == nullptr)
 						continue;
 					const ModuleGraph &cg = inst.child->graph();
 					std::set<CombNode> &theirs = clock_nets[inst.child];
+					// Up: the clock of a register below comes in by an
+					// input of its module, so what is connected to that
+					// input here makes a clock too (a core whose clock
+					// gate and whose registers are in sibling modules).
+					if (!theirs.empty())
+						for (auto wire : cg.wires()) {
+							if (!wire->port_input || !inst.cell->hasPort(wire->name))
+								continue;
+							RTLIL::SigSpec actual = inst.cell->getPort(wire->name);
+							for (int i = 0; i < wire->width && i < actual.size(); i++) {
+								if (actual[i].wire == nullptr || !theirs.count(CombNode(cg.net(cg.wire_base(wire) + i))))
+									continue;
+								CombNode net = seq->net_of(actual[i]);
+								if (mine.count(net))
+									continue;
+								std::set<CombNode> registers;
+								dft_cone(seq, net, mine, registers);
+								changed = 1;
+							}
+						}
+					if (mine.empty())
+						continue;
 					for (auto wire : cg.wires()) {
 						if (!wire->port_output || !inst.cell->hasPort(wire->name))
 							continue;
