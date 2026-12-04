@@ -3,6 +3,8 @@
 #include "clock_elab.h"
 
 #include <algorithm>
+#include <unordered_map>
+#include <unordered_set>
 #include <fstream>
 #include <sstream>
 
@@ -394,43 +396,32 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	Traced result;
 	// `direct`: the other trace is the same wire seen from further up (a
 	// port connection), as opposed to what clocks a register on the way.
-	// The three sets are collected unsorted and put in order once, at the
-	// end: the walk of a clock-gate enable goes through thousands of
-	// registers, and keeping the sets sorted after each one made the walk
-	// quadratic (OpenTitan Earlgrey: 20 minutes in this function).  A trace
-	// that was already merged adds nothing.
-	auto add_all = [](std::vector<uint32_t> &into, const std::vector<uint32_t> &from) { into.insert(into.end(), from.begin(), from.end()); };
+	// The roots and the dividers are collected in hash tables and put in
+	// order once, at the end.  Two earlier forms did not scale: sets kept
+	// sorted after each register (OpenTitan Earlgrey: 20 minutes here), then
+	// vectors that took every root of every trace merged, duplicates
+	// included, to be sorted at the end (Caliptra Subsystem: thousands of
+	// traces that share the same thousands of roots, hours and 34 GB).
+	// Each entry records whether it was reached behind a latch, not behind
+	// one, or both.
+	enum : uint8_t { Plain = 1, Latched = 2 };
+	std::unordered_map<uint32_t, uint8_t> roots, dividers;
+	std::unordered_set<uint32_t> direct_roots;
+	auto has = [](const std::vector<uint32_t> &set, uint32_t id) { return std::binary_search(set.begin(), set.end(), id); };
 	std::set<std::pair<const Traced *, bool>> merged;
-	// Behind a latch or not: what was added to the dividers and the roots
-	// since the last call is put on one side or the other.
-	std::vector<uint32_t> plain_dividers, plain_roots;
-	size_t counted_dividers = 0, counted_roots = 0;
-	// The sets of a finished trace are sorted (see the end of this function):
-	// a linear search here, once per root and per divider of every trace
-	// merged, was hours on Caliptra Subsystem.
-	auto has = [](const std::vector<uint32_t> *set, uint32_t id) { return set != nullptr && std::binary_search(set->begin(), set->end(), id); };
-	auto account = [&](bool latched, const std::vector<uint32_t> *held = nullptr, const std::vector<uint32_t> *latched_roots = nullptr) {
-		for (; counted_dividers < result.dividers.size(); counted_dividers++) {
-			uint32_t id = result.dividers[counted_dividers];
-			(latched || has(held, id) ? result.held : plain_dividers).push_back(id);
-		}
-		for (; counted_roots < result.roots.size(); counted_roots++) {
-			uint32_t id = result.roots[counted_roots];
-			(latched || has(latched_roots, id) ? result.latched_roots : plain_roots).push_back(id);
-		}
-	};
 	bool cur_latched = false, force_latched = false;
 	auto merge = [&](const Traced &other, bool direct) {
 		if (!merged.insert({&other, direct}).second)
 			return;
 		if (direct)
-			add_all(result.direct_roots, other.direct_roots);
+			direct_roots.insert(other.direct_roots.begin(), other.direct_roots.end());
 		if (merged.count({&other, !direct}))
 			return; // its roots and flags are already in
-		account(cur_latched);
-		add_all(result.roots, other.roots);
-		add_all(result.dividers, other.dividers);
-		account(cur_latched || force_latched, &other.held, &other.latched_roots);
+		bool latched = cur_latched || force_latched;
+		for (uint32_t id : other.roots)
+			roots[id] |= latched || has(other.latched_roots, id) ? Latched : Plain;
+		for (uint32_t id : other.dividers)
+			dividers[id] |= latched || has(other.held, id) ? Latched : Plain;
 		result.through_logic = result.through_logic || other.through_logic;
 		result.through_loop = result.through_loop || other.through_loop;
 		result.logic_then_register = result.logic_then_register || other.logic_then_register;
@@ -449,7 +440,6 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	while (!stack.empty()) {
 		CombNode n = stack.back();
 		stack.pop_back();
-		account(cur_latched);
 		cur_latched = !plain.count(n);
 		if (comb_.loop_of(n) != 0)
 			result.through_loop = true;
@@ -460,14 +450,14 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 				for (uint32_t reg : q->second) {
 					if (mode == Trace::Clock) {
 						// A divided / generated clock: synchronous to its source.
-						add_all(result.dividers, {root_id(LocalRoot::Register, regs_[reg].q, 0, 0)});
+						dividers[root_id(LocalRoot::Register, regs_[reg].q, 0, 0)] |= cur_latched ? Latched : Plain;
 						if (saw_logic)
 							result.logic_then_register = true;
 						merge(trace(regs_[reg].clock, mode), false);
 					} else if (regs_[reg].async.empty()) {
 						// A reset produced by synchronous logic: its own source.
-						add_all(result.roots, {root_id(LocalRoot::Internal, regs_[reg].q, 0, 0)});
-						add_all(result.direct_roots, {root_id(LocalRoot::Internal, regs_[reg].q, 0, 0)});
+						roots[root_id(LocalRoot::Internal, regs_[reg].q, 0, 0)] |= cur_latched ? Latched : Plain;
+						direct_roots.insert(root_id(LocalRoot::Internal, regs_[reg].q, 0, 0));
 					} else {
 						for (CombNode control : regs_[reg].async)
 							merge(trace(control, mode), false);
@@ -485,25 +475,18 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 					result.through_loop = result.through_loop || inner.through_loop;
 					result.logic_then_register = result.logic_then_register || inner.logic_then_register ||
 								     (saw_logic && !inner.dividers.empty());
-					account(cur_latched);
-					for (uint32_t divider : inner.dividers) {
-						uint32_t id = root_id(LocalRoot::Child, 0, out.first, divider);
-						add_all(result.dividers, {id});
-						(cur_latched || has(&inner.held, divider) ? result.held : plain_dividers).push_back(id);
-						counted_dividers = result.dividers.size();
-					}
+					for (uint32_t divider : inner.dividers)
+						dividers[root_id(LocalRoot::Child, 0, out.first, divider)] |=
+							cur_latched || has(inner.held, divider) ? Latched : Plain;
 					for (uint32_t child_root : inner.roots) {
 						const LocalRoot &r = inst.child->root(child_root);
-						bool direct = has(&inner.direct_roots, child_root);
-						bool behind = has(&inner.latched_roots, child_root);
+						bool direct = has(inner.direct_roots, child_root);
+						bool behind = has(inner.latched_roots, child_root);
 						if (r.kind != LocalRoot::Port) {
-							account(cur_latched);
 							uint32_t id = root_id(LocalRoot::Child, 0, out.first, child_root);
-							add_all(result.roots, {id});
-							(cur_latched || behind ? result.latched_roots : plain_roots).push_back(id);
-							counted_roots = result.roots.size();
+							roots[id] |= cur_latched || behind ? Latched : Plain;
 							if (direct)
-								add_all(result.direct_roots, {root_id(LocalRoot::Child, 0, out.first, child_root)});
+								direct_roots.insert(id);
 							continue;
 						}
 						// An input of the child: follow what is connected to it.
@@ -554,11 +537,11 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 					constant = constant || pin.role == PinRole::ConnectConst;
 				}
 			if (input != BitId(-1)) {
-				add_all(result.roots, {root_id(LocalRoot::Port, input, 0, 0)});
-				add_all(result.direct_roots, {root_id(LocalRoot::Port, input, 0, 0)});
+				roots[root_id(LocalRoot::Port, input, 0, 0)] |= cur_latched ? Latched : Plain;
+				direct_roots.insert(root_id(LocalRoot::Port, input, 0, 0));
 			} else if (!constant) {
-				add_all(result.roots, {root_id(LocalRoot::Internal, first, 0, 0)});
-				add_all(result.direct_roots, {root_id(LocalRoot::Internal, first, 0, 0)});
+				roots[root_id(LocalRoot::Internal, first, 0, 0)] |= cur_latched ? Latched : Plain;
+				direct_roots.insert(root_id(LocalRoot::Internal, first, 0, 0));
 			}
 			continue;
 		}
@@ -570,17 +553,21 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 			push(arc.to, cur_latched || arc.latched || (comb_.is_net(n) && comb_.is_latch(n)));
 		}
 	}
-	account(cur_latched);
-	for (auto set : {&result.roots, &result.dividers, &result.direct_roots, &result.held, &result.latched_roots, &plain_dividers, &plain_roots}) {
-		std::sort(set->begin(), set->end());
-		set->erase(std::unique(set->begin(), set->end()), set->end());
+	// In order, for the binary searches above.  Behind a latch: on no path
+	// was it reached without one.
+	for (auto &it : roots) {
+		result.roots.push_back(it.first);
+		if (it.second == Latched)
+			result.latched_roots.push_back(it.first);
 	}
-	auto without = [](std::vector<uint32_t> &set, const std::vector<uint32_t> &minus) {
-		set.erase(std::remove_if(set.begin(), set.end(), [&](uint32_t id) { return std::binary_search(minus.begin(), minus.end(), id); }),
-			  set.end());
-	};
-	without(result.held, plain_dividers);
-	without(result.latched_roots, plain_roots);
+	for (auto &it : dividers) {
+		result.dividers.push_back(it.first);
+		if (it.second == Latched)
+			result.held.push_back(it.first);
+	}
+	result.direct_roots.assign(direct_roots.begin(), direct_roots.end());
+	for (auto set : {&result.roots, &result.dividers, &result.direct_roots, &result.held, &result.latched_roots})
+		std::sort(set->begin(), set->end());
 	trace_in_progress_[m].erase(start);
 	return trace_memo_[m][start] = result;
 }
