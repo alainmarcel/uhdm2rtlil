@@ -74,6 +74,20 @@ void dft_run(DesignCdc::Elab &e)
 		return text;
 	};
 
+	// "made by the register div", "that depends on several signals (a, b)"
+	auto how_text = [&](const std::string &id, const Cause &c) {
+		bool by_register = id.size() > 4 && id.compare(id.size() - 4, 4, ":reg") == 0;
+		if (c.kind == "generated")
+			return stringf("made by the register%s %s", c.names.find(',') == std::string::npos ? "" : "s", c.names);
+		if (c.kind == "constant")
+			return std::string(e.dc.testmode ? "that is constant: tied off, or switched off by test mode" : "that is constant: tied off");
+		if (c.kind == "internal")
+			return stringf("that starts at %s, which is not an input of the design", c.names);
+		if (by_register)
+			return stringf("that also depends on the register%s %s", c.names.find(',') == std::string::npos ? "" : "s", c.names);
+		return stringf("that depends on several signals (%s)", c.names);
+	};
+
 	for (uint32_t ci = 0; ci < e.ctx.size(); ci++) {
 		const ModuleSeq *seq = e.dc.instances_[ci].seq;
 		// (net, which) -> key into causes, empty when the net is fine.
@@ -135,44 +149,55 @@ void dft_run(DesignCdc::Elab &e)
 			}
 			return memo[key] = id;
 		};
-		bool score = e.wants("dftscore");
+		bool score = e.wants("dftscore"), scan = e.wants("dftscan");
 		for (uint32_t r = 0; r < seq->regs().size(); r++) {
 			auto &reg = seq->regs()[r];
-			if (reg.clock != Elab::none && (score || e.wants("dftclk"))) {
-				std::string id = classify(reg.clock, 0, reg.q);
-				if (!id.empty()) {
-					causes[0][id].bits++;
+			std::string clock_id;
+			std::set<std::string> reset_ids;
+			if (reg.clock != Elab::none && (score || scan || e.wants("dftclk"))) {
+				clock_id = classify(reg.clock, 0, reg.q);
+				if (!clock_id.empty()) {
+					causes[0][clock_id].bits++;
 					e.dc.dft_offenders[0][seq].insert(r);
 				}
 			}
-			if (score || e.wants("dftrst"))
+			if (score || scan || e.wants("dftrst"))
 				for (CombNode control : reg.async)
 					if (control != Elab::none) {
 						std::string id = classify(control, 1, reg.q);
 						if (!id.empty()) {
 							causes[1][id].bits++;
 							e.dc.dft_offenders[1][seq].insert(r);
+							reset_ids.insert(id);
 						}
 					}
+			// `dftscan`: the register itself, with why.
+			if (!scan || (clock_id.empty() && reset_ids.empty()))
+				continue;
+			std::string why;
+			std::vector<std::string> pins;
+			if (!clock_id.empty()) {
+				const Cause &c = causes[0][clock_id];
+				why = "it is clocked by a clock " + how_text(clock_id, c);
+				pins.push_back("clock from " + c.names);
+			}
+			for (auto &id : reset_ids) {
+				const Cause &c = causes[1][id];
+				why += std::string(why.empty() ? "it is" : "; it is also") + " asynchronously reset by a signal " + how_text(id, c);
+				pins.push_back("reset from " + c.names);
+			}
+			e.add_finding("dftscan", clock_id.empty() ? "reset" : reset_ids.empty() ? "clock" : "clock_and_reset", ci, reg.q,
+				      "register cannot go in a scan chain as it is: " + why, pins);
 		}
 	}
 
 	for (int which = 0; which < 2; which++)
 		for (auto &it : causes[which]) {
+			if (!e.wants(rules[which]))
+				continue;
 			const Cause &c = it.second;
-			bool by_register = it.first.size() > 4 && it.first.compare(it.first.size() - 4, 4, ":reg") == 0;
 			const char *what = which == 0 ? "clocked by a clock" : "asynchronously reset by a signal";
-			std::string how;
-			if (c.kind == "generated")
-				how = stringf("made by the register%s %s", c.names.find(',') == std::string::npos ? "" : "s", c.names);
-			else if (c.kind == "constant")
-				how = e.dc.testmode ? "that is constant: tied off, or switched off by test mode" : "that is constant: tied off";
-			else if (c.kind == "internal")
-				how = stringf("that starts at %s, which is not an input of the design", c.names);
-			else if (by_register)
-				how = stringf("that also depends on the register%s %s", c.names.find(',') == std::string::npos ? "" : "s", c.names);
-			else
-				how = stringf("that depends on several signals (%s)", c.names);
+			std::string how = how_text(it.first, c);
 			std::string fix = which == 0 ? "a tester cannot clock them from a pin, so they cannot go in a scan chain"
 						     : "a tester cannot hold it off from a pin, so it can reset them while a scan chain shifts";
 			e.add_finding(rules[which], c.kind, c.instance, c.bit,

@@ -1,0 +1,244 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 31 flip-flop bits
+  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+      divided clock from register div
+      clock gate enable computed from register div
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_n                        19 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 4 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 2
+
+  clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
+    1. dftscan.e [0]  [no_latch]  dftscan.sv:13.33-13.34
+        4 flip-flop bits are clocked by gclk, a clock of domain clk gated by en with no latch to
+        hold the enable; this is the first of them
+    2. dftscan.f [0]  [no_latch]  dftscan.sv:13.36-13.37
+        4 flip-flop bits are clocked by tclk, a clock of domain clk gated by tm, div with no latch
+        to hold the enable; this is the first of them
+
+Summary
+  rule           violations   waived
+  clkgate                 2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 31 flip-flop bits
+  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+      divided clock from register div
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_n                        19 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 4 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 12
+
+  clkgate: a clock gated by an enable that no latch holds, or that the wrong latch holds
+    1. dftscan.e [0]  [no_latch]  dftscan.sv:13.33-13.34
+        4 flip-flop bits are clocked by gclk, a clock of domain clk gated by en with no latch to
+        hold the enable; this is the first of them
+
+  dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. dftscan.b [0]  [generated]  dftscan.sv:13.27-13.28
+        8 flip-flop bits are clocked by a clock made by the register div: a tester cannot clock them
+        from a pin, so they cannot go in a scan chain; this is the first of them. Give it a bypass
+        in test mode, and name the test mode pin with -testmode
+    2. dftscan.e [0]  [gated]  dftscan.sv:13.33-13.34
+        4 flip-flop bits are clocked by a clock that depends on several signals (clk, en): a tester
+        cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
+        Give it a bypass in test mode, and name the test mode pin with -testmode
+
+  dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
+    1. dftscan.c [0]  [gated]  dftscan.sv:13.30-13.31
+        4 flip-flop bits are asynchronously reset by a signal that depends on several signals (clr,
+        rst_n): a tester cannot hold it off from a pin, so it can reset them while a scan chain
+        shifts; this is the first of them. Give it a bypass in test mode, and name the test mode pin
+        with -testmode
+    2. dftscan.e [0]  [generated]  dftscan.sv:13.33-13.34
+        4 flip-flop bits are asynchronously reset by a signal made by the register s [1]: a tester
+        cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
+        first of them. Give it a bypass in test mode, and name the test mode pin with -testmode
+
+  dftscan: every register that cannot go in a scan chain as it is, with why: its clock or its asynchronous reset (only with -rule or -testmode)
+    1. dftscan.b [3:0]  [clock]  dftscan.sv:13.27-13.28
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div
+    2. dftscan.c [3:0]  [reset]  dftscan.sv:13.30-13.31
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal that
+        depends on several signals (clr, rst_n)
+    3. dftscan.e [3:0]  [clock_and_reset]  dftscan.sv:13.33-13.34
+        register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+        several signals (clk, en); it is also asynchronously reset by a signal made by the register
+        s [1]
+    4. leaf.q [3:0]  [clock]  dftscan.sv:2.78-2.79
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div (in instance u_bad)
+
+  dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
+    1. dftscan.f [0]  [design]  dftscan.sv:13.36-13.37
+        DFT score of the design: 68/100. Scan 0.35 (11 of 31 flip-flop bits have a clock and a reset
+        a tester controls and capture no unknown value), average controllability 0.99, average
+        observability 1.00, over 2 modules; the 2 lowest are listed as kind module
+    2. dftscan.f [0]  [module]  dftscan.sv:13.36-13.37
+        rank 2 of 2, DFT score 74/100: 12 of 23 flip-flop bits are off scan (dftclk 8, dftrst 8,
+        dftx 0); average controllability 0.99, average observability 1.00; 1 instance, the first is
+        the top
+    3. leaf.q [0]  [module]  dftscan.sv:2.78-2.79
+        rank 1 of 2, DFT score 50/100: 4 of 4 flip-flop bits are off scan (dftclk 4, dftrst 0, dftx
+        0); average controllability 1.00, average observability 1.00; 2 instances, the first is
+        u_good (in instance u_good)
+
+Summary
+  rule           violations   waived
+  clkgate                 1        0
+  dftclk                  2        0
+  dftrst                  2        0
+  dftscan                 4        0
+  dftscore                3        0
+  total                  12        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 31 flip-flop bits
+  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+      divided clock from register div
+      clock gate enable computed from register div
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_n                        19 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 4 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 5
+
+  dftscan: every register that cannot go in a scan chain as it is, with why: its clock or its asynchronous reset (only with -rule or -testmode)
+    1. dftscan.b [3:0]  [clock]  dftscan.sv:13.27-13.28
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div
+    2. dftscan.c [3:0]  [reset]  dftscan.sv:13.30-13.31
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal that
+        depends on several signals (clr, rst_n)
+    3. dftscan.e [3:0]  [clock_and_reset]  dftscan.sv:13.33-13.34
+        register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+        several signals (clk, en); it is also asynchronously reset by a signal made by the register
+        s [1]
+    4. dftscan.f [3:0]  [clock]  dftscan.sv:13.36-13.37
+        register cannot go in a scan chain as it is: it is clocked by a clock that also depends on
+        the register div
+    5. leaf.q [3:0]  [clock]  dftscan.sv:2.78-2.79
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div (in instance u_bad)
+
+Summary
+  rule           violations   waived
+  dftscan                 5        0
+  total                   5        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 31 flip-flop bits
+  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+      divided clock from register div
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_n                        19 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 4 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 4
+
+  dftscan: every register that cannot go in a scan chain as it is, with why: its clock or its asynchronous reset (only with -rule or -testmode)
+    1. dftscan.b [3:0]  [clock]  dftscan.sv:13.27-13.28
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div
+    2. dftscan.c [3:0]  [reset]  dftscan.sv:13.30-13.31
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal that
+        depends on several signals (clr, rst_n)
+    3. dftscan.e [3:0]  [clock_and_reset]  dftscan.sv:13.33-13.34
+        register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+        several signals (clk, en); it is also asynchronously reset by a signal made by the register
+        s [1]
+    4. leaf.q [3:0]  [clock]  dftscan.sv:2.78-2.79
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div (in instance u_bad)
+
+Summary
+  rule           violations   waived
+  dftscan                 4        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 31 flip-flop bits
+  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+      divided clock from register div
+      clock gate enable computed from register div
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_n                        19 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 4 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 5
+
+  dftscan: every register that cannot go in a scan chain as it is, with why: its clock or its asynchronous reset (only with -rule or -testmode)
+    1. dftscan.b [3:0]  [clock]  dftscan.sv:13.27-13.28
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div
+    2. dftscan.c [3:0]  [reset]  dftscan.sv:13.30-13.31
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal that
+        depends on several signals (clr, rst_n)
+    3. dftscan.e [3:0]  [clock_and_reset]  dftscan.sv:13.33-13.34
+        register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+        several signals (clk, en); it is also asynchronously reset by a signal made by the register
+        s [1]
+    4. dftscan.f [3:0]  [clock]  dftscan.sv:13.36-13.37
+        register cannot go in a scan chain as it is: it is clocked by a clock that also depends on
+        the register div
+    5. leaf.q [3:0]  [clock]  dftscan.sv:2.78-2.79
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div (in instance u_bad)
+
+Summary
+  rule           violations   waived
+  dftscan                 5        0
+  total                   5        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 31 flip-flop bits
+  clk                          31 flip-flop bits (15 on the clock itself, 8 on a gated clock, 8 on a divided clock)
+      divided clock from register div
+
+Resets: 2 asynchronous, 0 synchronous
+  rst_n                        19 flip-flop bits (asynchronous, active low)
+  {rst_n, clr}                 4 flip-flop bits (asynchronous, active low)
+  (no reset)                   8 flip-flop bits
+
+Violations: 4
+
+  dftscan: every register that cannot go in a scan chain as it is, with why: its clock or its asynchronous reset (only with -rule or -testmode)
+    1. dftscan.b [3:0]  [clock]  dftscan.sv:13.27-13.28
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div
+    2. dftscan.c [3:0]  [reset]  dftscan.sv:13.30-13.31
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal that
+        depends on several signals (clr, rst_n)
+    3. dftscan.e [3:0]  [clock_and_reset]  dftscan.sv:13.33-13.34
+        register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+        several signals (clk, en); it is also asynchronously reset by a signal made by the register
+        s [1]
+    4. leaf.q [3:0]  [clock]  dftscan.sv:2.78-2.79
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div (in instance u_bad)
+
+Summary
+  rule           violations   waived
+  dftscan                 4        0
+  total                   4        0
+==== end of checkrtl report ====

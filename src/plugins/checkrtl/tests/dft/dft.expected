@@ -104,7 +104,7 @@ Resets: 2 asynchronous, 0 synchronous
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   (no reset)                   5 flip-flop bits
 
-Violations: 12
+Violations: 17
 
   dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. div_clk.q  [generated]  dft.sv:3.57-3.58
@@ -132,6 +132,23 @@ Violations: 12
         cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
         first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
         instance u5)
+
+  dftscan: every register that cannot go in a scan chain as it is, with why: its clock or its asynchronous reset (only with -rule or -testmode)
+    1. div_clk.q  [clock]  dft.sv:3.57-3.58
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        u0.div (in instance u0)
+    2. gate_clk.q  [clock]  dft.sv:19.55-19.56
+        register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+        several signals (clk, en) (in instance u2)
+    3. off_clk.q  [clock]  dft.sv:30.54-30.55
+        register cannot go in a scan chain as it is: it is clocked by a clock that is constant: tied
+        off, or switched off by test mode (in instance u4)
+    4. soft_rst.q  [reset]  dft.sv:45.63-45.64
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal that
+        depends on several signals (clr, rst_n) (in instance u7)
+    5. sync_rst.q  [reset]  dft.sv:34.58-34.59
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal made by
+        the register u5.s [1] (in instance u5)
 
   dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
     1. dft.q [8]  [design]  dft.sv:49.72-49.73
@@ -166,9 +183,10 @@ Summary
   rule           violations   waived
   dftclk                  3        0
   dftrst                  2        0
+  dftscan                 5        0
   dftscore                6        0
   unused                  1        0
-  total                  12        0
+  total                  17        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -243,7 +261,7 @@ Resets: 2 asynchronous, 0 synchronous
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   (no reset)                   5 flip-flop bits
 
-Violations: 12
+Violations: 17
 
   dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. div_clk.q  [generated]  dft.sv:3.57-3.58
@@ -271,6 +289,23 @@ Violations: 12
         cannot hold it off from a pin, so it can reset them while a scan chain shifts; this is the
         first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
         instance u5)
+
+  dftscan: every register that cannot go in a scan chain as it is, with why: its clock or its asynchronous reset (only with -rule or -testmode)
+    1. div_clk.q  [clock]  dft.sv:3.57-3.58
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        u0.div (in instance u0)
+    2. gate_clk.q  [clock]  dft.sv:19.55-19.56
+        register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+        several signals (clk, en) (in instance u2)
+    3. off_clk.q  [clock]  dft.sv:30.54-30.55
+        register cannot go in a scan chain as it is: it is clocked by a clock that is constant: tied
+        off, or switched off by test mode (in instance u4)
+    4. soft_rst.q  [reset]  dft.sv:45.63-45.64
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal that
+        depends on several signals (clr, rst_n) (in instance u7)
+    5. sync_rst.q  [reset]  dft.sv:34.58-34.59
+        register cannot go in a scan chain as it is: it is asynchronously reset by a signal made by
+        the register u5.s [1] (in instance u5)
 
   dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
     1. dft.q [8]  [design]  dft.sv:49.72-49.73
@@ -305,7 +340,8 @@ Summary
   rule           violations   waived
   dftclk                  3        0
   dftrst                  2        0
+  dftscan                 5        0
   dftscore                6        0
   unused                  1        0
-  total                  12        0
+  total                  17        0
 ==== end of checkrtl report ====

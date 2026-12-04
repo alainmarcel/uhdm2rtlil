@@ -175,8 +175,8 @@ struct CheckRtlPass : public Pass {
 		log("    -testmode <port>[=0|1]\n");
 		log("        A pin held at a value during scan test (default 1); may be\n");
 		log("        repeated.  Propagated as a constant, and turns on the rules\n");
-		log("        'dftclk', 'dftrst', 'dftx', 'dftlatch', 'dfttri', 'dftpulse'\n");
-		log("        and 'dftscore'.\n");
+		log("        'dftclk', 'dftrst', 'dftx', 'dftlatch', 'dfttri', 'dftpulse',\n");
+		log("        'dftscan' and 'dftscore'.\n");
 		log("\n");
 		log("    -sdc <file.sdc>\n");
 		log("        The constraint file of the design.  Its 'set_case_analysis' commands\n");
@@ -421,6 +421,7 @@ struct CheckRtlPass : public Pass {
 			enabled.erase("rststyle");
 			enabled.erase("testability");
 			if (!testmode) {
+				enabled.erase("dftscan");
 				enabled.erase("dftclk");
 				enabled.erase("dftrst");
 				enabled.erase("dftx");

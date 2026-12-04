@@ -1,0 +1,17 @@
+# One finding per register that cannot go in a scan chain as it is, with the
+# reason: its clock (b, f, the q of u_bad), its asynchronous reset (c), or
+# both (e).  With -testmode tm the bypassed register (f) goes away.
+# The rule only runs when it is named or -testmode is given.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top dftscan
+checkrtl -expect dftscan 0
+checkrtl -testmode tm -expect dftscan 4
+checkrtl -rule dftscan -expect dftscan 5
+checkrtl -rule dftscan -testmode tm -expect dftscan 4
+design -reset
+# and through read_verilog
+read_verilog -sv dftscan.sv
+hierarchy -check -top dftscan
+checkrtl -rule dftscan -expect dftscan 5
+checkrtl -rule dftscan -testmode tm -expect dftscan 4

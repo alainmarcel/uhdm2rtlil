@@ -27,6 +27,7 @@
 | `dftlatch` | A latch that holds data: not a scan cell. Only with `-rule` or `-testmode`. |
 | `dfttri` | A tri-state driver whose enable depends on registers: contention while a scan chain shifts. Only with `-rule` or `-testmode`. |
 | `dftpulse` | A clock or an asynchronous reset in whose logic a signal arrives by more than one path: a pulse generator. Only with `-rule` or `-testmode`. |
+| `dftscan` | Every register that cannot go in a scan chain as it is, one finding each, with why: its clock or its asynchronous set / reset. Only with `-rule` or `-testmode`. |
 | `dftscore` | The DFT score of the design (0 to 100) and its lowest modules: scan rule offences, average controllability and observability. Only with `-rule` or `-testmode`. |
 | `testability` | The least controllable and the least observable signals of every module. Only with `-rule testability`. |
 | `xctrl` | A register with no reset that decides what other registers capture. Only with `-rule xctrl`. |
@@ -62,7 +63,7 @@ Options (`help checkrtl` prints the same list):
 | `-power <file.json>` | For `power`: the power domains and the isolation cell modules. |
 | `-clock-buffers <list>` | The black box cells a clock goes through (default: the buffers of the common FPGA libraries). See [Clocks](clocks_resets.md#clocks-through-vendor-buffers). |
 | `-cdc-attr <name>` | The attribute that marks a register as an intended clock crossing (default `ASYNC_REG`; `none` for none). See [Clock domain crossings](clocks_resets.md#clock-domain-crossings). |
-| `-testmode <port>[=0\|1]` | A pin held at a value during test (default 1); may be repeated. Propagated as a constant, like `set_case_analysis`, and turns on the scan rules (`dftclk`, `dftrst`, `dftx`, `dftlatch`, `dfttri`, `dftpulse`) and `dftscore`. |
+| `-testmode <port>[=0\|1]` | A pin held at a value during test (default 1); may be repeated. Propagated as a constant, like `set_case_analysis`, and turns on the scan rules (`dftclk`, `dftrst`, `dftx`, `dftlatch`, `dfttri`, `dftpulse`, `dftscan`) and `dftscore`. |
 | `-dftscore-modules <n>` | For `dftscore`: list the `<n>` lowest modules (default 5). |
 | `-testability-measure entropy\|scoap` | For `testability`: what the signals are ranked by (default `entropy`). |
 | `-testability-points <n>` | For `testability`: report the `<n>` lowest signals of each module for each measure (default 3). |

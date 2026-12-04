@@ -58,13 +58,14 @@ Summary
   clkedge                 1        0
   clkgate                 1        0
   dftclk                  2        0
+  dftscan                 2        0
   dftscore                2        0
   dftx                    1        0
   rststyle                2        0
   testability             6        0
   undriven                1        0
   unused                  2        0
-  total                  18        0
+  total                  20        0
 ```
 
 The design, the command and the full report are in

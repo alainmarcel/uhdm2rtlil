@@ -1477,7 +1477,7 @@ struct DesignCdc::Elab {
 			reset_rules_finish(*this);
 		}
 		profile.lap("4 reset rules");
-		if (wants("dftclk") || wants("dftrst") || wants("dftscore"))
+		if (wants("dftclk") || wants("dftrst") || wants("dftscore") || wants("dftscan"))
 			dft_run(*this);
 		if (wants("dftx") || wants("dftscore"))
 			dftx_run(*this);

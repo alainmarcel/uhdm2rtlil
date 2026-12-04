@@ -76,7 +76,7 @@ Resets: 1 asynchronous, 1 synchronous
   srst                         1 flip-flop bit (synchronous, active high)
   (no reset)                   10 flip-flop bits
 
-Violations: 18
+Violations: 20
 
   clkedge: flip-flops on both edges of one clock in a module
     1. demo.neg_q  [both_edges]  example_demo.sv:8.35-8.40
@@ -98,6 +98,14 @@ Violations: 18
         8 flip-flop bits are clocked by a clock that depends on several signals (clk, en): a tester
         cannot clock them from a pin, so they cannot go in a scan chain; this is the first of them.
         Give it a bypass in test mode, and name the test mode pin with -testmode
+
+  dftscan: every register that cannot go in a scan chain as it is, with why: its clock or its asynchronous reset (only with -rule or -testmode)
+    1. demo.half_o  [clock]  example_demo.sv:5.41-5.47
+        register cannot go in a scan chain as it is: it is clocked by a clock made by the register
+        div
+    2. demo.spare [7:0]  [clock]  example_demo.sv:9.16-9.21
+        register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+        several signals (clk, en)
 
   dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
     1. demo.mode  [design]  example_demo.sv:8.42-8.46
@@ -168,16 +176,18 @@ Summary
   clkedge                 1        0
   clkgate                 1        0
   dftclk                  2        0
+  dftscan                 2        0
   dftscore                2        0
   dftx                    1        0
   rststyle                2        0
   testability             6        0
   undriven                1        0
   unused                  2        0
-  total                  18        0
+  total                  20        0
   no violation of: casepragma, cdc, cdcbus, cdcdup, cdcpulse, clkdata, combloop, connspec, dead,
-  depth, dftrst, fsm, initonly, latch, looppath, multidriven, oneclock, portwidth, power, rdc,
-  reconv, rstclk, rstenable, rstglitch, rstmix, rstsync, stuck, tristate, xctrl, xsource
+  depth, dftlatch, dftpulse, dftrst, dfttri, fsm, initonly, latch, looppath, multidriven, oneclock,
+  portwidth, power, rdc, reconv, rstclk, rstenable, rstglitch, rstmix, rstsync, stuck, tristate,
+  xctrl, xsource
 ==== end of checkrtl report ====
 ```
 
@@ -187,6 +197,8 @@ Summary
   hold the enable, and in test nothing forces it open: `tm` is not used.
 - **`dftclk` on `half_o`**: its clock is the register `div`, which a tester
   cannot drive from a pin.
+- **`dftscan` on `half_o` and `spare`**: the same two causes, as the list of
+  the registers that cannot go in a scan chain because of them.
 - **`clkedge` on `neg_q`**: the one register on the falling edge of `clk`.
 - **`rststyle` on `mode`**: the one register with a synchronous, active-high
   reset, in a module whose other registers use `rst_n`.

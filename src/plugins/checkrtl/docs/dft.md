@@ -3,6 +3,7 @@
 [Back to the checkrtl README](../README.md)
 
 - [Scan test: clocks and resets (dftclk, dftrst)](#scan-test-clocks-and-resets-dftclk-dftrst)
+- [Scan test: the registers off scan (dftscan)](#scan-test-the-registers-off-scan-dftscan)
 - [Scan test: unknown values (dftx)](#scan-test-unknown-values-dftx)
 - [Scan test: latches, tri-states, pulse generators (dftlatch, dfttri, dftpulse)](#scan-test-latches-tri-states-pulse-generators-dftlatch-dfttri-dftpulse)
 - [DFT score (dftscore)](#dft-score-dftscore)
@@ -47,6 +48,35 @@ modules, open in the first and still gating in the second. The copies exist
 only during the analysis (the design is the same afterwards) and are
 reported under the module's own name. The same holds for the
 `set_case_analysis` of a constraint file.
+
+## Scan test: the registers off scan (`dftscan`)
+
+Only with `-rule dftscan`, or when `-testmode` is given (`checks/dft.cc`). `dftclk` and `dftrst` give one
+finding per cause, on the first flip-flop behind it. `dftscan` gives the
+list: one finding per register that cannot go in a scan chain as it is, with
+the reason, for a script or a review that goes register by register.
+
+| kind | what |
+|---|---|
+| `clock` | its clock is one `dftclk` reports |
+| `reset` | its asynchronous set / reset is one `dftrst` reports |
+| `clock_and_reset` | both |
+
+```
+1. top.e [3:0]  [clock_and_reset]  top.sv:13.33-13.34
+    register cannot go in a scan chain as it is: it is clocked by a clock that depends on
+    several signals (clk, en); it is also asynchronously reset by a signal made by the register
+    s [1]
+```
+
+The causes are those of `dftclk` and `dftrst`, found the same way, so
+`-testmode` removes the registers a bypass gives back. A register in a module
+is reported once, with the instances it is off scan in: an instance of the
+same module on a clock a tester controls is not counted. Without a test mode pin it lists every
+register behind a clock gate, a divided clock or a synchronized reset, which
+can be most of a design: the list is meant for what test mode does not cover.
+Latches are `dftlatch`; a register that is on a chain and
+captures an unknown value is `dftx`.
 
 ## Scan test: unknown values (`dftx`)
 
