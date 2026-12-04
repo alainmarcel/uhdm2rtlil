@@ -49,9 +49,9 @@ proof gap is never mistaken for a bug.
 
 **Benchmarking against the reference frontend.**  Every row also co-simulates
 the `read_slang` netlist, so the reference is measured by the same yardstick:
-over the latest passing run of each of the 23 sweeps (2026-11-13 to 2026-11-20,
-counted by `test/sweep_table.py`), **12985 rows, 9859 formally proven,
-`read_uhdm` 10307 co-sim passes, `read_slang` 10112**, 0 undriven anywhere.
+over the latest passing run of each of the 24 sweeps (2026-12-02 to 2026-12-04,
+counted by `test/sweep_table.py`), **12989 rows, 9883 formally proven,
+`read_uhdm` 10355 co-sim passes, `read_slang` 10169**, 0 undriven anywhere.
 
 NVDLA's own figure is **776 / 914 proven**.  Its 41 slang-CLEAN co-sim
 divergences are closed, and so are its 29 rows with no `read_slang` oracle:

@@ -39,74 +39,72 @@ line and in the total:
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Ibex** | 28 | 22 | 24 | 21 | 0 | 3 | 25 | 21 | 0 | 4 | 0 |
 | **rp32 (R5P)** | 13 | 5 | 5 | 2 | 0 | 3 | 6 | 2 | 0 | 4 | 0 |
-| **fx68k** | 22 | 19 | 13 | 7 | 0 | 6 | 12 | 8 | 0 | 4 | 0 |
+| **fx68k** | 22 | 19 | 11 | 7 | 0 | 4 | 12 | 8 | 0 | 4 | 0 |
 | **Syntacore SCR1** | 37 | 29 | 36 | 36 | 0 | 0 | 36 | 36 | 0 | 0 | 0 |
-| **RgGen** | 25 | 23 | 23 | 23 | 0 | 0 | 23 | 23 | 0 | 0 | 0 |
-| **VeeR EH1** | 67 | 54 | 62 | 62 | 0 | 0 | 62 | 62 | 0 | 0 | 0 |
-| **TNoC** | 43 | 18 | 9 | 9 | 0 | 0 | 9 | 9 | 0 | 0 | 0 |
+| **RgGen** | 25 | 25 | 23 | 23 | 0 | 0 | 23 | 23 | 0 | 0 | 0 |
+| **VeeR EH1** | 67 | 55 | 62 | 62 | 0 | 0 | 62 | 62 | 0 | 0 | 0 |
+| **TNoC** | 43 | 15 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
 | **VeeR EL2** | 91 | 78 | 82 | 82 | 0 | 0 | 83 | 83 | 0 | 0 | 0 |
-| **VeeR EH2** | 100 | 81 | 94 | 92 | **2** | 0 | 94 | 93 | 0 | 1 | 0 |
-| **RSD** | 165 | 118 | 137 | 133 | **3** | 1 | 140 | 139 | 0 | 1 | 0 |
-| **BlackParrot** | 121 | 54 | 62 | 58 | **2** | 2 | 69 | 61 | **6** | 2 | 0 |
-| **OpenTitan** (upstream) | 32 | 28 | 29 | 28 | 0 | 1 | 29 | 28 | 0 | 1 | 0 |
-| **OpenTitan IP library** (upstream, the other 44 blocks) | 605 | 508 | 506 | 498 | **2** | 6 | 506 | 500 | **1** | 5 | 0 |
-| **Pavona** (300 modules + 100 chip instances) | 400 | 382 | 389 | 380 | 0 | 9 | 389 | 380 | 0 | 9 | 0 |
-| **Ariane CVA6** (142 modules + 138 core instantiations, the latter formal-only) | 280 | 228 | 133 | 126 | **1** | 6 | 133 | 127 | 0 | 6 | 0 |
-| **Ariane CVA6 flavours** (the three other sv-tests configurations: HPDcache, H-extension, RV32) | 429 | 304 | 396 | 368 | **8** | 20 | 396 | 376 | 0 | 20 | 0 |
-| **Caliptra** | 22 | 19 | 21 | 21 | 0 | 0 | 21 | 21 | 0 | 0 | 0 |
-| **XiangShan** (香山) | 21 | 18 | 21 | 21 | 0 | 0 | 21 | 21 | 0 | 0 | 0 |
-| **XiangShan core** (香山) | 2002 | 1608 | 1876 | 1873 | **3** | 0 | 1877 | 1877 | 0 | 0 | 0 |
-| **External IP** (the other 40 repos; the XiangShan library is the row above) | 6812 | 5551 | 5721 | 5635 | **37** | 49 | 5848 | 5756 | **9** | 83 | 0 |
+| **VeeR EH2** | 100 | 82 | 91 | 90 | **1** | 0 | 91 | 91 | 0 | 0 | 0 |
+| **RSD** | 165 | 120 | 137 | 133 | **3** | 1 | 140 | 138 | **1** | 1 | 0 |
+| **BlackParrot** | 124 | 61 | 68 | 64 | **3** | 1 | 78 | 77 | 0 | 1 | 0 |
+| **OpenTitan** (upstream) | 32 | 28 | 29 | 26 | 0 | 3 | 29 | 26 | 0 | 3 | 0 |
+| **OpenTitan IP library** (upstream, the other 44 blocks) | 605 | 532 | 532 | 526 | **2** | 4 | 534 | 528 | **1** | 5 | 0 |
+| **OpenTitan Earlgrey** (the `top_earlgrey` chip top) | 1 | 0 | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| **Pavona** (300 modules + 100 chip instances) | 400 | 380 | 390 | 380 | 0 | 10 | 389 | 379 | 0 | 10 | 0 |
+| **Ariane CVA6** (142 modules + 138 core instantiations, the latter formal-only) | 280 | 228 | 133 | 126 | **1** | 6 | 131 | 125 | 0 | 6 | 0 |
+| **Ariane CVA6 flavours** (the three other sv-tests configurations: HPDcache, H-extension, RV32) | 429 | 305 | 403 | 380 | **5** | 18 | 396 | 378 | 0 | 18 | 0 |
+| **Caliptra** | 22 | 19 | 19 | 19 | 0 | 0 | 19 | 19 | 0 | 0 | 0 |
+| **XiangShan** (香山) | 21 | 19 | 21 | 21 | 0 | 0 | 21 | 21 | 0 | 0 | 0 |
+| **XiangShan core** (香山) | 2002 | 1603 | 1877 | 1871 | **6** | 0 | 1877 | 1877 | 0 | 0 | 0 |
+| **External IP** (the other 40 repos; the XiangShan library is the row above) | 6812 | 5544 | 5742 | 5638 | **36** | 68 | 5879 | 5764 | **12** | 103 | 0 |
 | **chipsalliance/sv-tests** | 708 | 17 | 10 | 10 | 0 | 0 | 10 | 10 | 0 | 0 | 0 |
-| **sv-synth-tests** (the converted sv-tests of `test/sv_tests`) | 434 | 419 | 401 | 391 | **1** | 9 | 411 | 401 | 0 | 10 | 0 |
-| **sv-yosys-issues** (the YosysHQ/yosys SystemVerilog-issue corpus of `test/yosys_issues`) | 212 | 151 | 150 | 141 | 0 | 9 | 177 | 162 | **1** | 14 | 0 |
-| **sv-elab-issues** (the povik/sv-elab issue corpus of `test/sv_elab_issues`) | 138 | 60 | 49 | 46 | **1** | 2 | 62 | 58 | 0 | 4 | 0 |
-| **slang-issues** (the MikePopoloski/slang synthesizable issue corpus of `test/slang_issues`) | 178 | 65 | 55 | 49 | **2** | 4 | 65 | 53 | **3** | 9 | 0 |
-| **All sweeps** (23 workflows) | **12985** | **9859** | **10304** | **10112** | **62** | **130** | **10504** | **10307** | **20** | **177** | **0** |
+| **sv-synth-tests** (the converted sv-tests of `test/sv_tests`) | 434 | 420 | 405 | 401 | 0 | 4 | 411 | 406 | 0 | 5 | 0 |
+| **sv-yosys-issues** (the YosysHQ/yosys SystemVerilog-issue corpus of `test/yosys_issues`) | 212 | 151 | 154 | 145 | 0 | 9 | 176 | 161 | **1** | 14 | 0 |
+| **sv-elab-issues** (the povik/sv-elab issue corpus of `test/sv_elab_issues`) | 138 | 60 | 49 | 46 | **1** | 2 | 61 | 57 | **1** | 3 | 0 |
+| **slang-issues** (the MikePopoloski/slang synthesizable issue corpus of `test/slang_issues`) | 178 | 66 | 57 | 51 | **2** | 4 | 65 | 54 | **2** | 9 | 0 |
+| **All sweeps** (24 workflows) | **12989** | **9883** | **10369** | **10169** | **60** | **140** | **10563** | **10355** | **18** | **190** | **0** |
 
-**20 `read_uhdm` divergences** across 10504 co-simulated rows: 10307 pass
-outright and 177 are divergences a SAT miter proved to be simulation
-artefacts.  The 20:
+**18 `read_uhdm` divergences** across 10563 co-simulated rows: 10355 pass
+outright and 190 are divergences a SAT miter proved to be simulation
+artefacts.  The 18:
 
 | family | rows | status |
 |---|---|---|
-| BlackParrot | 6 | `bp_be_dcache` (106 cycles), `bp_be_pipe_mem` (10) and `bp_core_lite` (212), `read_slang` clean; all three contain the data cache.  `bp_be_dcache` is FIXED by #1633 (basejump `bsg_decode`'s port `i` folded to the instantiating loop's genvar) and re-measured co-sim PASS; it drops out of this count at the next black-parrot sweep.  `bp_core_lite` needs a second fix as well; `bp_be_pipe_mem` -- OPEN.  `bp_core_complex` (46), `bp_l2e_tile_node` (29) and `bp_multicore` (279): no `read_slang` netlist to adjudicate against.  None of the six had been co-simulated before: `read_slang` could not read the first three until #1628, and the whole cores did not elaborate until Surelog 1.89 |
-| Cheshire, CORE-V MCU, PULPissimo | 7 | rows `read_slang` cannot read, so there is no reference to adjudicate against: simulation models (`SimDTM`, `tcdm_model`, `obi_sim_mem`, `cam_vip`) and interface shims (`apbt1_interface`, `tcdm_interface`, `axi_rt_unit_top_xilinx`) |
-| OpenPiton | 2 | `l2_state` / `l2_state_wrap`, 1 and 4 cycles, `read_slang` clean -- FIXED by #1626 (a reduction operand sized by its comparison's context); both rows re-measured equivalent with co-sim PASS, and drop out of this count at the next openpiton sweep |
+| Cheshire, CORE-V MCU, PULPissimo | 8 | rows `read_slang` cannot read, so there is no reference to adjudicate against: simulation models and interface shims (`SimDTM`, `tcdm_model`, `obi_sim_mem`, `cam_vip`, `rand_stream_mst`, `apbt1_interface`, `tcdm_interface`) and `axi_rt_unit_top_xilinx` -- OPEN, no reference |
+| OpenPiton | 4 | `oled_transform`, 67 cycles, `read_slang` clean -- OPEN (listed in [slang_unsupported.md](slang_unsupported.md#the-other-direction-read_slang-right-read_uhdm-wrong)); the clock-header cells `bw_clk_cl_fpu_cmp`, `bw_clk_cl_sparc_cmp` and `cluster_header`, 1 to 3 cycles, which `read_slang` cannot read -- OPEN, no reference |
+| RSD | 1 | `DCacheArray`, 98 cycles, `read_slang` clean -- OPEN (listed in slang_unsupported.md) |
 | OpenTitan IP library | 1 | `rstmgr_crash_info`, 202 cycles; `read_slang` cannot elaborate it -- OPEN |
 | sv-yosys-issues | 1 | issue #4574 (shareable memory ports), 161 cycles; `read_slang` cannot run it -- OPEN |
-| slang-issues | 3 | #1124 and #331 (`read_slang` cannot read them) and #1154 -- OPEN |
+| sv-elab-issues | 1 | issue #249 (initializers ignored), 135 cycles; `read_slang` errors on it -- OPEN |
+| slang-issues | 2 | #1124 and #331 (`read_slang` cannot read them) -- OPEN |
+
+BlackParrot's three data-cache rows and slang-issues #1154, listed here before,
+now co-simulate clean.
 
 `read_slang`, measured on the same rows under the same stimulus, diverges on
-62 of its own (130 more rows are divergences both netlists share, the miter
+60 of its own (140 more rows are divergences both netlists share, the miter
 adjudicated, or have no oracle).  The `read_slang` divergences are listed with
 their reasons in [slang_unsupported.md](slang_unsupported.md).
 
 ### Provenance
 
-The numbers are the **latest passing run of each of the 23 sweep workflows**,
-2026-11-13 to 2026-11-20, 83 family reports in `build/sweeps/_night1120`,
-counted by [`test/sweep_table.py`](../test/sweep_table.py): **12985 rows, 9859
-formally proven, `read_uhdm` 10307 co-sim passes, `read_slang` 10112**, 0
-undriven.  Two reports come from an earlier run because their latest one is
-not a measurement: `cva6-chip` (CVA6's 138 core instantiations) from run
-43412896065 (2026-11-13) -- the 2026-11-19 run checked 0 instances, because
-Yosys 0.71's `write_rtlil` emits opaque names the chip flow's parser does not
-match -- and Pavona's `dragonfly` chip from run 43418474506 (2026-11-17) --
-the 2026-11-18 run's `read_uhdm` aborted on it.  BlackParrot is run
-44762800276 (2026-11-20, the first on Surelog 1.89) for 93 rows; two of its
-eight shards lost their runner (`bp_processor`, `bp_unicore` and `bp_core_tile`
-exhaust a 16 GB runner after elaboration), so their other 28 rows come from
-run 44569024237 (2026-11-19).
+The numbers are the **latest passing run of each of the 24 sweep workflows**,
+2026-12-02 to 2026-12-04, 84 family reports in `build/sweeps/_night1204`,
+counted by [`test/sweep_table.py`](../test/sweep_table.py): **12989 rows, 9883
+formally proven, `read_uhdm` 10355 co-sim passes, `read_slang` 10169**, 0
+undriven.  Every report is from the latest run of its workflow: CVA6's 138 core
+instantiations, Pavona's `dragonfly` chip and all 124 BlackParrot rows are
+measured in those runs.
 
-Run ids: ibex 44504032091, rp32 44288489743, fx68k 44350613084, scr1
-44285880138, rggen 44240724529, veer-eh1 43587204429, tnoc 44240875698,
-veer-el2 44545955378, veer-eh2 44308586589, rsd 43591293624, black-parrot
-44762800276 (+ 44569024237), opentitan 43446954850, ext (External IP + OpenTitan IP library +
-XiangShan library) 43587707813, pavona 44302889060, cva6 44517128170,
-cva6-flavours 44313299440, caliptra 44319308050, xiangshan-core 44314007261,
-sv-tests 44521091542, sv-synth-tests 44309068602, sv-yosys-issues
-44537507899, sv-elab-issues 44318203781, slang-issues 44546639557.
+Run ids: black-parrot 47060540774, caliptra 46817326338, cva6 47028366425,
+cva6-flavours 46812649207, earlgrey 46826521553, ext (External IP + OpenTitan
+IP library + XiangShan library) 46962608448, fx68k 46836548213, ibex
+47020616470, opentitan 47054462731, pavona 46806171558, rggen 47067490904, rp32
+46798862953, rsd 47037680212, scr1 47253176388, slang-issues 47045648677,
+sv-elab-issues 46816706056, sv-synth-tests 47265417057, sv-tests 47030900909,
+sv-yosys-issues 47038079893, tnoc 47069944747, veer-eh1 47030417948, veer-eh2
+46809263414, veer-el2 47044856827, xiangshan-core 46813251052.
 
 ### Formal-only `differs` rows that are adjudicated non-defects
 
