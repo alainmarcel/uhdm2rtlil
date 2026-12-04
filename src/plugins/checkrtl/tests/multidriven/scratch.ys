@@ -1,0 +1,46 @@
+# A scratch variable shared by several blocks (`integer i;` at module level,
+# the loop variable of two `always @(*)`): each block writes it and nothing
+# else reads it, so it is not a signal with two drivers (\i: no finding).
+# The same variable read by a third party is one (\j: 1 finding).
+read_rtlil <<EOT
+module \scratch
+  wire input 1 \a
+  wire input 2 \b
+  wire output 3 \x
+  wire output 4 \y
+  wire width 32 output 5 \z
+  wire width 32 \i
+  wire width 32 \j
+  wire width 32 $0\i
+  wire width 32 $1\i
+  wire width 32 $0\j
+  wire width 32 $1\j
+  wire $0\x
+  wire $0\y
+  process $comb1
+    assign $0\i \i
+    assign $0\j \j
+    assign $0\x \a
+    assign $0\i 4
+    assign $0\j 4
+    sync always
+      update \x $0\x
+      update \i $0\i
+      update \j $0\j
+  end
+  process $comb2
+    assign $1\i \i
+    assign $1\j \j
+    assign $0\y \b
+    assign $1\i 2
+    assign $1\j 2
+    sync always
+      update \y $0\y
+      update \i $1\i
+      update \j $1\j
+  end
+  connect \z \j
+end
+EOT
+hierarchy -check -top scratch
+checkrtl -rule multidriven -expect multidriven 1

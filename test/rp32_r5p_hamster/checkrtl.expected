@@ -6,7 +6,7 @@ Clocks: 1 domain, 148 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst                          148 flip-flop bits (asynchronous, active high)
 
-Violations: 22
+Violations: 23
 
   stuck: a register that only ever gets one constant, or its own value
     1. r5p_hamster.gpr_wad [4:0]  [constant]  r5p_hamster.sv:125.25-125.32
@@ -51,17 +51,19 @@ Violations: 22
         a procedural assignment gives it `x` on some path
    13. r5p_hamster.rdm_fn3 [0]  [assign]  r5p_hamster.sv:159.25-159.32
         a procedural assignment gives it `x` on some path
-   14. r5p_hamster.shf_op1 [31:0]  [assign]  r5p_hamster.sv:144.25-144.32
+   14. r5p_hamster.shf_ext [32:0]  [assign]  r5p_hamster.sv:147.25-147.32
         a procedural assignment gives it `x` on some path
-   15. r5p_hamster.shf_op2 [4:0]  [assign]  r5p_hamster.sv:145.25-145.32
+   15. r5p_hamster.shf_op1 [31:0]  [assign]  r5p_hamster.sv:144.25-144.32
         a procedural assignment gives it `x` on some path
-   16. r5p_hamster.shf_tmp [31:0]  [assign]  r5p_hamster.sv:146.25-146.32
+   16. r5p_hamster.shf_op2 [4:0]  [assign]  r5p_hamster.sv:145.25-145.32
+        a procedural assignment gives it `x` on some path
+   17. r5p_hamster.shf_tmp [31:0]  [assign]  r5p_hamster.sv:146.25-146.32
         a procedural assignment gives it `x` on some path
 
 Summary
   rule           violations   waived
   stuck                   2        0
   unused                  4        0
-  xsource                16        0
-  total                  22        0
+  xsource                17        0
+  total                  23        0
 ==== end of checkrtl report ====

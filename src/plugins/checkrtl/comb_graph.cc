@@ -364,18 +364,33 @@ struct CombGraph::Builder {
 			// (`unique case`, `full_case`).
 			// An item with don't-care bits (`casez`: `4'b1???`) covers
 			// every value those bits can take.
+			// The constant bits of the selector do not count: `case (r)` with
+			// unsized items compares { 62'0, r } with 64-bit constants.  An
+			// item that disagrees with one of them is never taken.
 			bool enumerated = false;
-			if (sw->signal.size() > 0 && sw->signal.size() <= 16) {
-				int width = sw->signal.size();
+			std::vector<int> free_bits;
+			for (int b = 0; b < sw->signal.size(); b++)
+				if (sw->signal[b].wire != nullptr)
+					free_bits.push_back(b);
+			if (!free_bits.empty() && free_bits.size() <= 16) {
+				int width = int(free_bits.size());
 				std::vector<bool> covered(size_t(1) << width, false);
 				size_t n_covered = 0;
 				for (auto sub : sw->cases)
 					for (auto &compare : sub->compare) {
-						if (!compare.is_fully_const() || compare.size() != width)
+						if (!compare.is_fully_const() || compare.size() != sw->signal.size())
+							continue;
+						bool possible = true;
+						for (int b = 0; b < compare.size() && possible; b++) {
+							RTLIL::State bit = compare[b].data, held = sw->signal[b].data;
+							if (sw->signal[b].wire == nullptr && (bit == RTLIL::State::S0 || bit == RTLIL::State::S1) && bit != held)
+								possible = false;
+						}
+						if (!possible)
 							continue;
 						uint32_t fixed = 0, free_mask = 0;
 						for (int b = 0; b < width; b++) {
-							RTLIL::State bit = compare[b].data;
+							RTLIL::State bit = compare[free_bits[b]].data;
 							if (bit == RTLIL::State::S1)
 								fixed |= 1u << b;
 							else if (bit != RTLIL::State::S0)

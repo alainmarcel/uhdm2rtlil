@@ -1,0 +1,11 @@
+# A case with an unsized item for every value of a 2-bit selector, and no
+# default: complete, no latch (`full`).  One item short: a latch (`partial`).
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top fullcase
+checkrtl -rule latch -expect latch 1
+design -reset
+# and through read_verilog
+read_verilog -sv fullcase.sv
+hierarchy -check -top fullcase
+checkrtl -rule latch -expect latch 1

@@ -104,6 +104,33 @@ std::vector<Driver> drivers_of_net(const ModuleGraph &graph, BitId bit)
 			if (!seen)
 				drivers.push_back({pin.node, pin});
 		}
+	// A scratch variable shared by several blocks: `integer i;` at module
+	// level, the loop variable of four `always @(*)`.  Each combinational block writes it
+	// before it reads it, so nothing outside the blocks that write it sees a
+	// value, and no hardware is made of it.
+	if (drivers.size() > 1) {
+		bool scratch = true;
+		for (auto &d : drivers) {
+			const Node &node = graph.node(d.node);
+			scratch = scratch && node.kind == NodeKind::Process;
+			// a clocked block makes a register of it: that one is real
+			if (scratch)
+				for (auto sync : node.process->syncs)
+					scratch = scratch && sync->type == RTLIL::SyncType::STa;
+		}
+		for (BitId name : graph.net_bits(graph.net(bit))) {
+			// a variable the designer wrote, not a temporary of a frontend
+			scratch = scratch && graph.sigbit(name).wire->name.isPublic();
+			for (auto &pin : graph.readers(name)) {
+				bool own = false;
+				for (auto &d : drivers)
+					own = own || d.node == pin.node;
+				scratch = scratch && own;
+			}
+		}
+		if (scratch)
+			return {};
+	}
 	std::sort(drivers.begin(), drivers.end(), [](const Driver &a, const Driver &b) {
 		if (a.node != b.node)
 			return a.node < b.node;
