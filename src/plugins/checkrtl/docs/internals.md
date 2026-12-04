@@ -3,6 +3,8 @@
 [Back to the checkrtl README](../README.md)
 
 - [Layout](#layout)
+- [The models of checkrtl_models](#the-models-of-checkrtl_models)
+- [Installation](#installation)
 - [The connectivity graph](#the-connectivity-graph)
 - [Liveness](#liveness)
 - [Runtime and memory](#runtime-and-memory)
@@ -25,6 +27,13 @@
 | `checks/multi_driver.cc` | Rule `multidriven`. |
 | `clock_elab.h` | Internal: the elaboration behind `DesignCdc`, shared by the rule files that work on the elaborated design. |
 | `checks/design_rules.cc` | The rules that work on the elaborated design (`cdc`, `rdc` ...): one shared path from per-instance findings to reports. |
+| `constants.h`, `constants.cc` | The constants of case analysis (`-testmode`, `set_case_analysis`), propagated before the rules run. |
+| `sdc.h`, `sdc.cc` | The reader of the constraint file given with `-sdc`. |
+| `checks/*.cc` | The other rule files, one per family of rules (`latch.cc`, `clock_rules.cc`, `reset_rules.cc`, `dft.cc`, `testability.cc` ...). |
+| `models.cc` | The second `Pass` of the plugin, `checkrtl_models`: the search for a model of each black box, the clocked shells of `-one-clock`. It holds no model text. |
+| `models/` | The models that come with the plugin, one file `<module>.sv` per block. The only copy in the sources. |
+| `models_embed.cmake` | Build script: turns the files of `models/` into `models_builtin.inc`, the copies kept in the plugin. |
+| `LICENSE.models` | The licence of the files of `models/`. |
 | `tests/` | One subdirectory per rule; in it, per test, a `<name>.sv` or `.il` design, a `<name>.ys` script, and `<name>.expected`: the reports the script must produce. `run_tests.sh` runs them all and compares. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
 
 Build and test from the repository root:
@@ -44,6 +53,69 @@ not compared.
 `test/checkrtl_sweep.py` runs the command over every test design of the
 repository and cross-checks the findings against the RTL; see the end of this
 file.
+
+## The models of `checkrtl_models`
+
+A model is a file, found when the command runs. Nothing about a model is
+compiled: `models.cc` only knows where to look
+([Models of black boxes](models.md) has the user's view).
+
+| Where | What | Made by |
+|---|---|---|
+| `src/plugins/checkrtl/models/<module>.sv` | the source of a model that comes with the plugin; its line `// checkrtl_model: <text>` is the description `-list` and the help print | hand |
+| `build/checkrtl_gen/models_builtin.inc` | every file of `models/` as one `{"<module>", R"CHECKRTL_SV(...)CHECKRTL_SV"},` entry, included by `models.cc` | `models_embed.cmake` |
+| `build/checkrtl_models/` | a copy of `models/`, next to `build/checkrtl.so` | the build |
+| `<prefix>/share/yosys/checkrtl_models/` | the same copy, in the share directory of yosys (`out/current/share/yosys/` for the build of this repository) | the build |
+| `tests/models/` | the tests: `stubs.sv` (black-box declarations), `extra/` and `user/` (directories of models given with `-dir`), `models.ys` | hand |
+
+The search of `execute()` in `models.cc`, first match wins:
+
+1. `-one-clock` / `-one-clock-file`: `make_shell()` builds the model from the
+   ports of the declaration;
+2. the `-dir` directories, in the order given (`split_path()` splits a `:`
+   list);
+3. the directories of `$CHECKRTL_MODELS_PATH`;
+4. `installed_dirs()`: `checkrtl_models/` next to the plugin (`plugin_dir()`
+   asks `dladdr` where `checkrtl.so` was loaded from), then
+   `proc_share_dirname() + "checkrtl_models"`;
+5. `embedded_models[]`, the copies in the plugin.
+
+`-no-builtin` leaves out 4 and 5. `models_in()` lists a directory: a file
+`<module>.sv` or `<module>.v` is a model of `<module>`, and `.sv` is taken
+when both exist. A directory that does not exist is skipped.
+
+A model from 4 or 5 is parsed under the file name `checkrtl_models/<module>.sv`
+whatever directory it was found in, so the source locations in the reports,
+and the `.expected` files of the tests, are the same on every machine. A
+model from 2 or 3 keeps the path it was given with.
+
+To add a model to the plugin: add `models/<module>.sv` with a
+`// checkrtl_model:` line and a test in `tests/models/`, then `make checkrtl`.
+The file list is a `CONFIGURE_DEPENDS` glob, so the build sees the new file,
+copies it to the two directories and regenerates the `.inc`.
+
+## Installation
+
+`make checkrtl` (part of the default build) leaves:
+
+| File | Use |
+|---|---|
+| `build/checkrtl.so` | `yosys -m build/checkrtl.so` |
+| `build/checkrtl_models/` | found as "next to the plugin" |
+| `<prefix>/share/yosys/plugins/checkrtl.so` | `yosys -m checkrtl`, with the yosys of `<prefix>` |
+| `<prefix>/share/yosys/checkrtl_models/` | found through the share directory of yosys |
+
+`<prefix>` is `INSTALL_DIR` of the top-level `CMakeLists.txt`, `out/current`
+by default.
+
+To install the plugin for another yosys, built from the same version (the
+plugin is compiled against its headers by `yosys-config --build`): copy
+`checkrtl.so` to `<its prefix>/share/yosys/plugins/` and `checkrtl_models/`
+to `<its prefix>/share/yosys/`, or keep the two side by side anywhere and
+load the plugin by path. A `checkrtl.so` copied alone still works: it falls
+back on the copies it holds, and `checkrtl_models -write <directory>` writes
+them out as files. `checkrtl_models -list` shows which files a given
+installation finds.
 
 ## The connectivity graph
 

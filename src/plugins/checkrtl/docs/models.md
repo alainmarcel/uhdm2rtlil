@@ -64,6 +64,13 @@ So there are three ways to add a model, none of which compiles anything:
   the build, so a model added to the sources is installed by `make`, and is
   the way to contribute one.
 
+The build also copies the plugin to `<prefix>/share/yosys/plugins/`, so
+`yosys -m checkrtl` loads it without a path, and the models to
+`<prefix>/share/yosys/checkrtl_models/`. To install somewhere else, copy
+`checkrtl.so` and the directory `checkrtl_models/` next to it; the files and
+the build rules are described in
+[Internals](internals.md#the-models-of-checkrtl_models).
+
 `checkrtl_models -list` shows every model the search finds, with what it
 makes visible and the file it is in. The description is the line
 `// checkrtl_model: <text>` of the file.

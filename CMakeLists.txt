@@ -301,6 +301,8 @@ set(CHECKRTL_SO ${CMAKE_CURRENT_BINARY_DIR}/checkrtl.so)
 # run time, so adding one needs no rebuild: the build copies them next to the
 # plugin and into the share directory of yosys, and embeds them in the plugin
 # (models_builtin.inc) as the last place looked in.
+# The plugin itself is copied to the plugin directory of yosys, so
+# `yosys -m checkrtl` finds it without a path.
 file(GLOB CHECKRTL_MODEL_FILES CONFIGURE_DEPENDS ${CHECKRTL_DIR}/models/*.sv)
 set(CHECKRTL_MODELS_INC ${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen/models_builtin.inc)
 set(CHECKRTL_MODELS_STAMP ${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen/models.stamp)
@@ -319,6 +321,8 @@ add_custom_command(
     OUTPUT ${CHECKRTL_SO}
     COMMAND ${YOSYS_CONFIG} --build ${CHECKRTL_SO} ${CHECKRTL_SOURCES} -Wall -Werror
             -I${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${INSTALL_DIR}/share/yosys/plugins
+    COMMAND ${CMAKE_COMMAND} -E copy ${CHECKRTL_SO} ${INSTALL_DIR}/share/yosys/plugins/checkrtl.so
     DEPENDS ${CHECKRTL_SOURCES} ${CHECKRTL_HEADERS} ${CHECKRTL_MODELS_INC} yosys ${INSTALL_DIR}/bin/yosys
     COMMENT "Building checkrtl Yosys plugin"
 )
