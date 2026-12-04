@@ -6,11 +6,7 @@ Clocks: 1 domain, 1 flip-flop bit
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   1 flip-flop bit
 
-Violations: 2
-
-  latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. partial_comb.x [1]  [inferred]
-        latch inferred (1 bit): process $comb does not assign it on every path
+Violations: 1
 
   multidriven: a signal with more than one driver
     1. partial_comb.y  [multidriven]
@@ -19,7 +15,6 @@ Violations: 2
 
 Summary
   rule           violations   waived
-  latch                   1        0
   multidriven             1        0
-  total                   2        0
+  total                   1        0
 ==== end of checkrtl report ====

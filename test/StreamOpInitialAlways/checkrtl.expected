@@ -9,8 +9,8 @@ Resets: 0 asynchronous, 0 synchronous
 Violations: 14
 
   latch: a latch inferred from a combinational block that does not assign a variable on every path
-    1. dut.o2_8 [15:0]  [inferred]  dut.sv:11.17-11.21
-        latch inferred (16 bits): process $proc$dut.sv:30$N does not assign it on every path
+    1. dut.o2_8 [7:0]  [inferred]  dut.sv:11.17-11.21
+        latch inferred (8 bits): process $proc$dut.sv:30$N does not assign it on every path
 
   multidriven: a signal with more than one driver
     1. dut.$N\o2_8 [15:0]  [multidriven]  dut.sv:28.3-29.40

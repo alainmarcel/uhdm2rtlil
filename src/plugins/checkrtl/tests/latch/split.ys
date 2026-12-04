@@ -1,0 +1,12 @@
+# Two always_comb blocks each write one half of a packed array.  A frontend
+# makes each one update the whole array, copying the other half to itself:
+# that copy is no latch.  `lat`, assigned under a condition only, is one.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top split
+checkrtl -rule latch -rule undriven -rule multidriven -rule combloop -expect latch 1 -expect undriven 0 -expect multidriven 0 -expect combloop 0
+design -reset
+# and through read_verilog
+read_verilog -sv split.sv
+hierarchy -check -top split
+checkrtl -rule latch -expect latch 1

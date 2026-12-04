@@ -405,7 +405,10 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	// since the last call is put on one side or the other.
 	std::vector<uint32_t> plain_dividers, plain_roots;
 	size_t counted_dividers = 0, counted_roots = 0;
-	auto has = [](const std::vector<uint32_t> *set, uint32_t id) { return set != nullptr && std::find(set->begin(), set->end(), id) != set->end(); };
+	// The sets of a finished trace are sorted (see the end of this function):
+	// a linear search here, once per root and per divider of every trace
+	// merged, was hours on Caliptra Subsystem.
+	auto has = [](const std::vector<uint32_t> *set, uint32_t id) { return set != nullptr && std::binary_search(set->begin(), set->end(), id); };
 	auto account = [&](bool latched, const std::vector<uint32_t> *held = nullptr, const std::vector<uint32_t> *latched_roots = nullptr) {
 		for (; counted_dividers < result.dividers.size(); counted_dividers++) {
 			uint32_t id = result.dividers[counted_dividers];
@@ -491,8 +494,7 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 					}
 					for (uint32_t child_root : inner.roots) {
 						const LocalRoot &r = inst.child->root(child_root);
-						bool direct = std::find(inner.direct_roots.begin(), inner.direct_roots.end(), child_root) !=
-							      inner.direct_roots.end();
+						bool direct = has(&inner.direct_roots, child_root);
 						bool behind = has(&inner.latched_roots, child_root);
 						if (r.kind != LocalRoot::Port) {
 							account(cur_latched);

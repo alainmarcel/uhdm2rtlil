@@ -115,6 +115,7 @@ struct CombGraph::Builder {
 		RTLIL::Process *process;
 	};
 	std::vector<LatchCopy> latch_copies;
+	std::map<CombNode, CombNode> only_holds; // a staged value that is only the copy of its variable -> the variable
 
 	Builder(CombGraph &cg) : cg(cg), g(cg.graph_) {}
 
@@ -516,6 +517,10 @@ struct CombGraph::Builder {
 				// keeps its old value on the others.  That is a latch.
 				if (!clocked && !r.second.always)
 					latches.push_back({to, proc});
+				// The block never assigns the bit: all it has is the copy of
+				// the variable a frontend puts first (`$0\q = \q`).
+				if (r.second.always && r.second.deps.size() == 1 && r.second.deps[0].second)
+					only_holds[to] = r.second.deps[0].first;
 				if (r.second.x)
 					x_sources.push_back({to, XProcess});
 			}
@@ -530,7 +535,14 @@ struct CombGraph::Builder {
 						CombNode to = net_of(action.first[k]);
 						if (to != none && level)
 							latches.push_back({to, proc}); // an explicit level-sensitive update
-						if (to != none && net_of(action.second[k]) != none)
+						// Two blocks that each write a part of a variable
+						// (`re[0][i]` in one, `re[1][i]` in the other) are
+						// both read as updating all of it, each one copying
+						// the part of the other to itself.  That copy holds
+						// nothing: the other block drives those bits.
+						auto holds = only_holds.find(net_of(action.second[k]));
+						bool no_op = !level && holds != only_holds.end() && holds->second == to;
+						if (to != none && net_of(action.second[k]) != none && !no_op)
 							latch_copies.push_back({net_of(action.second[k]), to, proc});
 						edge(net_of(action.second[k]), to, true);
 						if (level)
