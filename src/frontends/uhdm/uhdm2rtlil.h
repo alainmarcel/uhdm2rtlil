@@ -522,6 +522,12 @@ struct UhdmImporter {
     // size each field to its actual (possibly UNEQUAL) member width instead of
     // assuming ctx_width/field_count.  Null when unknown.
     const UHDM::typespec* expression_context_typespec = nullptr;
+    // Width of the LEAF element of the packed-array type a nested assignment
+    // pattern fills (`unit_type_t [0:4][0:1]` -> the 2-bit enum).  The inner
+    // `'{default: V}` of `'{'{default: V}, ...}` sees only its row width, so
+    // without this it filled per BIT (Surelog#2100).  0 = unknown.
+    int pattern_elem_leaf_w_ = 0;
+    int packed_array_leaf_width(const UHDM::typespec* ts, const UHDM::scope* inst);
     // reeval_stamped_param_assign: every param_assign of a definition, indexed
     // by `<scope>.<param>` (last two full-name segments), built once per
     // definition (the collection is a subtree walk).

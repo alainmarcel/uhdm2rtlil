@@ -1,0 +1,11 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc
+flatten
+opt
+# rows 0 and 4 are PARALLEL (2'b01) in every element, rows 1..3 DISABLED
+sat -verify -prove all 20'h50005
+sat -verify -prove c41 2'b01
+sat -verify -prove c01 2'b01
+sat -verify -prove c10 2'b00
+sat -verify -prove dyn 2'b01 -set i 4 -set j 0

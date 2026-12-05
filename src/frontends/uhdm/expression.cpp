@@ -9492,6 +9492,13 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                     }
                 }
                 if (tw <= 0) tw = expression_context_width;
+                // A row of a packed array of TYPED elements (enum / typedef'd
+                // vector): its elements are the leaf type, not bits
+                // (Surelog#2100: `'{default: PARALLEL}` on a row of a
+                // `unit_type_t [0:4][0:1]` struct member filled 2'b11).
+                if (ew == 1 && !ats && pattern_elem_leaf_w_ > 1 && tw > 0 &&
+                    tw % pattern_elem_leaf_w_ == 0)
+                    ew = pattern_elem_leaf_w_;
                 RTLIL::SigSpec defval = import_expression(
                     any_cast<const expr*>(deftp->Pattern()), input_mapping);
                 // In a PROCEDURAL assignment the pattern carries no typespec,
@@ -9607,6 +9614,7 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
             // PRINCE datapath wrong).  Only a pattern with no typespec of its
             // own (an anonymous `'{…}` in an assignment) is sized by context.
             int ctx_w = expression_context_width;
+            int own_leaf_w = 0;
             {
                 const UHDM::typespec* myts = nullptr;
                 if (uhdm_op->Typespec()) myts = uhdm_op->Typespec()->Actual_typespec();
@@ -9621,6 +9629,15 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                     int w = get_width_from_typespec(myts, inst);
                     if (w > 0) ctx_w = w;
                 }
+                // The pattern's OWN packed-array type of typed elements
+                // (`'{'{default: PARALLEL}, ...}` imported on its own as a
+                // `unit_type_t [0:4][0:1]` value): its rows' defaults fill
+                // leaf elements (Surelog#2100).
+                own_leaf_w = packed_array_leaf_width(myts, inst);
+                if (!own_leaf_w && expression_context_typespec &&
+                    expression_context_width > 0 &&
+                    get_width_from_typespec(expression_context_typespec, inst) == expression_context_width)
+                    own_leaf_w = packed_array_leaf_width(expression_context_typespec, inst);
             }
             int pelem_w = (ctx_w > 0 && pat_count > 0 && ctx_w % pat_count == 0)
                           ? ctx_w / pat_count : 0;
@@ -9978,7 +9995,16 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                 else if (!field_member_ts && elem_struct_ts &&
                          field_expr->VpiType() == vpiOperation)
                     expression_context_typespec = elem_struct_ts;   // one ELEMENT of an array of structs
+                // A packed-array member of TYPED elements: the nested rows'
+                // `'{default: V}` fills elements of the leaf type.  A struct /
+                // union member starts a new scope (its own members size it).
+                const int saved_leaf_w = pattern_elem_leaf_w_;
+                if (field_member_ts)
+                    pattern_elem_leaf_w_ = packed_array_leaf_width(field_member_ts, inst);
+                else if (own_leaf_w > 0)
+                    pattern_elem_leaf_w_ = own_leaf_w;
                 RTLIL::SigSpec val = import_expression(field_expr, input_mapping);
+                pattern_elem_leaf_w_ = saved_leaf_w;
                 expression_context_typespec = saved_ctx_ts;
                 expression_context_width = saved_ctx;
                 if (field_w > 0) {
@@ -26938,6 +26964,26 @@ bool UhdmImporter::calculate_struct_member_offset(const typespec* ts, const std:
     if (final_member_ts) *final_member_ts = current_ts;
 
     return member_width > 0;
+}
+
+// Width of the LEAF element of a packed array of TYPED elements (an enum or a
+// typedef'd vector: `unit_type_t [0:4][0:1]` -> 2), following nested
+// Elem_typespec chains; 0 for anything else -- a plain vector (its elements
+// are bits), a struct / union leaf (sized by its members), or an unknown
+// shape.  Feeds the `'{default: V}` element width of nested patterns
+// (pattern_elem_leaf_w_, Surelog#2100).
+int UhdmImporter::packed_array_leaf_width(const UHDM::typespec* ts, const UHDM::scope* inst) {
+    auto pat = dynamic_cast<const UHDM::packed_array_typespec*>(ts);
+    if (!pat) return 0;
+    const UHDM::typespec* leaf = pat;
+    while (auto lp = dynamic_cast<const UHDM::packed_array_typespec*>(leaf)) {
+        if (!lp->Elem_typespec() || !lp->Elem_typespec()->Actual_typespec()) return 0;
+        leaf = lp->Elem_typespec()->Actual_typespec();
+    }
+    if (!leaf || leaf->UhdmType() == uhdmstruct_typespec || leaf->UhdmType() == uhdmunion_typespec)
+        return 0;
+    int lw = get_width_from_typespec(leaf, inst);
+    return lw > 1 ? lw : 0;
 }
 
 YOSYS_NAMESPACE_END
