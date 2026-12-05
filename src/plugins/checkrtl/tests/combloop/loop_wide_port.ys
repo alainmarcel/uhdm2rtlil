@@ -1,0 +1,8 @@
+# No loop: 15000 registers behind one wide port whose top bit is their
+# asynchronous reset, with the outputs fed back into the data bits.  The
+# outputs depend on the reset bit only.
+# (read_verilog only: read_uhdm needs minutes and gigabytes for the 15000
+# always blocks that each write one bit of the same vector.)
+read_verilog -sv loop_wide_port.sv
+hierarchy -check -top loop_wide_port
+checkrtl -rule combloop -expect combloop 0

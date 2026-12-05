@@ -11,7 +11,8 @@
 //   unreachable  a state is tested (it has a `case` item, or a comparison)
 //                but is never assigned, and is not the reset or initial
 //                value: the machine cannot get there, and the logic for it
-//                is dead.
+//                is dead.  Not when more values are tested than there are
+//                states: that is the decode of an index, `table[state]`.
 //   unhandled    a state is assigned but no `case` item tests it, and the
 //                `case` has no `default` (or an empty one): the machine can
 //                get there and
@@ -514,6 +515,12 @@ struct FsmCheck : Check {
 			for (auto &state : t.constants)
 				if (!assigned.count(state))
 					unreachable.push_back(state);
+			// More values tested and never assigned than there are states:
+			// the register is decoded as an index (`table[state]`, which
+			// compares it with every index of the table), not tested state
+			// by state.  Those are not states somebody forgot to assign.
+			if (unreachable.size() > assigned.size())
+				unreachable.clear();
 			if (!t.has_default && !t.by_cell)
 				for (auto &state : assigned)
 					if (!t.constants.count(state))

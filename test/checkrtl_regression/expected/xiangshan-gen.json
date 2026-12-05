@@ -2,10 +2,10 @@
  "core": "xiangshan-gen",
  "status": "ok",
  "top": "XSTop",
- "violations": 177506,
+ "violations": 177533,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 4, "cdcbus": 3, "dead": 72, "depth": 298, "dftclk": 48, "dftrst": 1, "dftscan": 39832, "dftscore": 6, "dftx": 319, "oneclock": 1, "portwidth": 151, "rdc": 18, "rstenable": 1, "rststyle": 40, "stuck": 423, "testability": 8415, "unused": 21200, "xctrl": 106674},
+ "rules": {"cdc": 4, "cdcbus": 3, "dead": 72, "depth": 298, "dftclk": 48, "dftrst": 1, "dftscan": 39832, "dftscore": 6, "dftx": 319, "oneclock": 1, "portwidth": 151, "rdc": 18, "rstenable": 1, "rststyle": 40, "stuck": 423, "testability": 8415, "unused": 21200, "xctrl": 106701},
  "findings": {
   "cdc": {
    "AsyncResetSynchronizerPrimitiveShiftReg_d3_i0": [

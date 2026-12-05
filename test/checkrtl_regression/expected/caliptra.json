@@ -2,10 +2,10 @@
  "core": "caliptra",
  "status": "ok",
  "top": "caliptra_top",
- "violations": 6474,
+ "violations": 6202,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 39, "clkedge": 1, "combloop": 10, "dead": 80, "depth": 329, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "looppath": 266, "multidriven": 112, "portwidth": 3, "rdc": 85, "reconv": 26, "rststyle": 282, "stuck": 26, "testability": 1978, "undriven": 3, "unused": 1599},
+ "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "multidriven": 112, "portwidth": 3, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "undriven": 3, "unused": 1599},
  "findings": {
   "cdc": {
    "caliptra_prim_generic_flop": [
@@ -41,21 +41,16 @@
     ["logic", "dout [31:0]", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [3:0]", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [4:0]", "beh_lib.sv:26.31-26.35"],
-    ["logic", "dout [63:0]", "beh_lib.sv:26.31-26.35"],
     ["single_flop", "dout [6:3]", "beh_lib.sv:26.31-26.35"]
    ],
    "rvjtag_tap": [
     ["logic", "sr [33:2]", "rvjtag_tap.v:50.26-50.28"]
-   ],
-   "skidbuffer": [
-    ["logic", "BUF_STAGE.r_data [74:43]", ""]
    ],
    "soc_ifc_reg": [
     ["logic", "field_storage [1196:1133]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["logic", "field_storage [1337:1207]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["logic", "field_storage [1515:1419]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["logic", "field_storage [1899:1644]", "soc_ifc_reg.sv:2656.21-2656.34"],
-    ["logic", "field_storage [604:573]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["logic", "field_storage [6236:6204]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ],
    "soc_ifc_top": [
@@ -67,36 +62,6 @@
   "clkedge": {
    "rvjtag_tap": [
     ["both_edges", "tdo", "rvjtag_tap.v:24.21-24.24"]
-   ]
-  },
-  "combloop": {
-   "abr_top": [
-    ["combloop", "abr_reg_hwif_in [9]", "abr_top.sv:311.17-311.32"]
-   ],
-   "caliptra_top": [
-    ["combloop", "clear_obf_secrets_debugScanQ", "caliptra_top.sv:318.43-318.71"],
-    ["combloop", "pv_rd_resp [0]", "caliptra_top.sv:305.36-305.46"]
-   ],
-   "dv": [
-    ["combloop", "dv_reg_hwif_in [0]", "dv.sv:56.14-56.28"]
-   ],
-   "ecc_top": [
-    ["combloop", "ecc_reg_hwif_in [1]", "ecc_top.sv:74.19-74.34"]
-   ],
-   "hmac": [
-    ["combloop", "hwif_in [2]", "hmac.sv:103.18-103.25"]
-   ],
-   "kv": [
-    ["combloop", "kv_monitor_alert", "kv.sv:46.18-46.34"]
-   ],
-   "pv": [
-    ["combloop", "pv_reg_hwif_in [0]", "pv.sv:69.14-69.28"]
-   ],
-   "sha512": [
-    ["combloop", "dest_data_avail", "sha512.sv:146.9-146.24"]
-   ],
-   "soc_ifc_top": [
-    ["combloop", "trng_req", "soc_ifc_top.sv:93.30-93.38"]
    ]
   },
   "dead": {
@@ -223,8 +188,11 @@
    "abr_ahb_slv_sif": [
     ["path", "addr [0]", "abr_ahb_slv_sif.sv:48.42-48.46"]
    ],
+   "abr_ctrl": [
+    ["path", "kv_mlkem_msg_nonzero", "abr_ctrl.sv:219.9-219.29"]
+   ],
    "abr_reg": [
-    ["path", "field_storage [363]", "abr_reg.sv:852.21-852.34"]
+    ["path", "field_storage [4546]", "abr_reg.sv:852.21-852.34"]
    ],
    "abr_sample_buffer": [
     ["path", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53"],
@@ -290,6 +258,9 @@
    ],
    "axi_dma_reg": [
     ["path", "field_storage [15]", "axi_dma_reg.sv:1117.21-1117.34"]
+   ],
+   "axi_sub_wr": [
+    ["path", "txn_active", "axi_sub_wr.sv:115.26-115.36"]
    ],
    "boot_flow_monitor": [
     ["path", "boot_flow_error_q [0]", "boot_flow_monitor.sv:60.13-60.30"]
@@ -406,6 +377,9 @@
     ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
     ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
     ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
+    ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
+    ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
+    ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
     ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"]
    ],
    "caliptra_prim_subreg_shadow": [
@@ -442,6 +416,7 @@
     ["path", "num_req_outstanding [0]", "caliptra_tlul_socket_1n.sv:107.28-107.47"]
    ],
    "caliptra_top": [
+    ["path", "abr_memory_export.sk_mem_bank0_wdata_i [0]", "abr_mem_if.sv:25.32-25.52"],
     ["path", "el2_mem_export.iccm_clken [0]", "el2_mem_if.sv:32.71-32.81"],
     ["path", "imem_cs", "caliptra_top.sv:78.18-78.25"],
     ["path", "s_axi_r_if.rdata [0]", "axi_if.sv:39.36-39.41"]
@@ -463,10 +438,10 @@
     ["path", "doutb [0]", "ecc_ram_tdp_file.sv:43.38-43.43"]
    ],
    "ecc_reg": [
-    ["path", "field_storage [2]", "ecc_reg.sv:705.21-705.34"]
+    ["path", "field_storage [911]", "ecc_reg.sv:705.21-705.34"]
    ],
    "hmac_reg": [
-    ["path", "field_storage [5]", "hmac_reg.sv:759.21-759.34"]
+    ["path", "field_storage [1979]", "hmac_reg.sv:759.21-759.34"]
    ],
    "kmac": [
     ["path", "alerts_q [1]", "kmac.sv:1474.45-1474.53"]
@@ -683,19 +658,21 @@
     ["path", "w_mem[15] [127]", "sha512_masked_w_mem.sv:60.16-60.21"]
    ],
    "sha512_reg": [
-    ["path", "field_storage [5]", "sha512_reg.sv:731.21-731.34"]
+    ["path", "field_storage [2524]", "sha512_reg.sv:731.21-731.34"]
    ],
    "sigdecode_h": [
     ["path", "sigdecode_h_error", "sigdecode_h.sv:46.22-46.39"]
    ],
    "skidbuffer": [
-    ["path", "BUF_STAGE.r_data [43]", ""]
+    ["path", "BUF_STAGE.r_data [43]", ""],
+    ["path", "BUF_STAGE.r_valid", ""]
    ],
    "soc_ifc_reg": [
     ["path", "field_storage [7311]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ],
    "soc_ifc_top": [
-    ["path", "cptra_error_fatal", "soc_ifc_top.sv:91.30-91.47"]
+    ["path", "cptra_error_fatal", "soc_ifc_top.sv:91.30-91.47"],
+    ["path", "cptra_error_non_fatal", "soc_ifc_top.sv:92.30-92.51"]
    ]
   },
   "dftclk": {
@@ -2029,596 +2006,6 @@
     ["inferred", "en_ff", "beh_lib.sv:777.11-777.16"]
    ]
   },
-  "looppath": {
-   "abr_add_sub_mod": [
-    ["clock", "push_result_reg [0]", "abr_add_sub_mod.sv:54.28-54.43"]
-   ],
-   "abr_ahb_slv_sif": [
-    ["clock", "addr [0]", "abr_ahb_slv_sif.sv:48.42-48.46"]
-   ],
-   "abr_ctrl": [
-    ["clock", "zeroize_mem_addr [0]", "abr_ctrl.sv:603.34-603.50"]
-   ],
-   "abr_keccak_round": [
-    ["clock", "complete_o", "abr_keccak_round.sv:79.34-79.44"]
-   ],
-   "abr_msg_buffer": [
-    ["clock", "buffer [0]", "abr_msg_buffer.sv:58.47-58.53"]
-   ],
-   "abr_ntt_add_sub_mod": [
-    ["clock", "push_result_reg [0]", "abr_ntt_add_sub_mod.sv:59.28-59.43"],
-    ["clock", "push_result_reg [0]", "abr_ntt_add_sub_mod.sv:59.28-59.43"]
-   ],
-   "abr_piso_multi": [
-    ["clock", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"],
-    ["clock", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"],
-    ["clock", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"]
-   ],
-   "abr_prim_generic_flop": [
-    ["clock", "q_o [0]", "abr_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "abr_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "abr_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "abr_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "abr_prim_generic_flop.sv:14.28-14.31"]
-   ],
-   "abr_prim_generic_flop_en": [
-    ["clock", "q_o [0]", "abr_prim_generic_flop_en.sv:16.28-16.31"]
-   ],
-   "abr_prim_lfsr": [
-    ["clock", "lfsr_q [0]", "abr_prim_lfsr.sv:311.30-311.36"],
-    ["clock", "lfsr_q [0]", "abr_prim_lfsr.sv:311.30-311.36"],
-    ["clock", "lfsr_q [0]", "abr_prim_lfsr.sv:311.30-311.36"]
-   ],
-   "abr_rd_lat_buffer": [
-    ["clock", "buffer [0]", "abr_rd_lat_buffer.sv:48.28-48.34"],
-    ["clock", "buffer [0]", "abr_rd_lat_buffer.sv:48.28-48.34"],
-    ["clock", "buffer [0]", "abr_rd_lat_buffer.sv:48.28-48.34"]
-   ],
-   "abr_reg": [
-    ["clock", "field_storage [0]", "abr_reg.sv:852.21-852.34"]
-   ],
-   "abr_sample_buffer": [
-    ["clock", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53"],
-    ["clock", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53"],
-    ["clock", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53"],
-    ["clock", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53"]
-   ],
-   "abr_sampler_top": [
-    ["clock", "split_addr_d1 [0]", "abr_sampler_top.sv:762.34-762.47"]
-   ],
-   "abr_seq": [
-    ["clock", "data_o_rom [0]", "abr_seq.sv:37.21-37.31"]
-   ],
-   "abr_sha3": [
-    ["clock", "state_valid", "abr_sha3.sv:98.22-98.33"]
-   ],
-   "abr_sha3pad": [
-    ["clock", "serial_buffer [0]", "abr_sha3pad.sv:641.40-641.53"]
-   ],
-   "abr_splitter": [
-    ["clock", "share1_coeff_reg[0] [0]", "abr_splitter.sv:60.30-60.46"]
-   ],
-   "abr_top": [
-    ["clock", "ntt_sib_rd_detect_d1 [0]", "abr_top.sv:375.27-375.47"]
-   ],
-   "aes": [
-    ["clock", "edn_req_hold_q", "aes.sv:87.46-87.60"]
-   ],
-   "aes_cipher_control": [
-    ["clock", "data_out_clear_q", "aes_cipher_control.sv:82.58-82.74"]
-   ],
-   "aes_cipher_control_fsm": [
-    ["clock", "num_rounds_q [0]", "aes_cipher_control_fsm.sv:99.35-99.47"]
-   ],
-   "aes_cipher_core": [
-    ["clock", "sp_enc_err_q", "aes_cipher_core.sv:222.53-222.65"]
-   ],
-   "aes_clp_reg": [
-    ["clock", "field_storage [0]", "aes_clp_reg.sv:623.21-623.34"]
-   ],
-   "aes_clp_wrapper": [
-    ["clock", "trivium_seeded", "aes_clp_wrapper.sv:632.7-632.21"]
-   ],
-   "aes_control_fsm": [
-    ["clock", "output_valid_q", "aes_control_fsm.sv:155.29-155.43"]
-   ],
-   "aes_core": [
-    ["clock", "ctrl_err_storage_q", "aes_core.sv:85.47-85.65"]
-   ],
-   "aes_ctr_fsm": [
-    ["clock", "ctr_carry_q", "aes_ctr_fsm.sv:31.42-31.53"]
-   ],
-   "aes_ghash": [
-    ["clock", "first_block_q", "aes_ghash.sv:167.25-167.38"]
-   ],
-   "aes_key_expand": [
-    ["clock", "rcon_q [0]", "aes_key_expand.sv:39.29-39.35"]
-   ],
-   "aes_prng_clearing": [
-    ["clock", "gen_buffer.buffer_q [0]", ""]
-   ],
-   "aes_reg_status": [
-    ["clock", "clean_q", "aes_reg_status.sv:29.30-29.37"],
-    ["clock", "clean_q", "aes_reg_status.sv:29.30-29.37"]
-   ],
-   "aes_reg_top": [
-    ["clock", "shadow_rst_done", "aes_reg_top.sv:1896.9-1896.24"]
-   ],
-   "aes_sbox_dom": [
-    ["clock", "count_q [0]", "aes_sbox_dom.sv:1050.24-1050.31"]
-   ],
-   "ahb_lite_2to1_mux": [
-    ["clock", "initiator0_data_ph_nq", "ahb_lite_2to1_mux.sv:85.7-85.28"],
-    ["clock", "initiator0_data_ph_nq", "ahb_lite_2to1_mux.sv:85.7-85.28"]
-   ],
-   "ahb_lite_address_decoder": [
-    ["clock", "hresp_error_r", "ahb_lite_address_decoder.sv:89.57-89.70"]
-   ],
-   "ahb_slv_sif": [
-    ["clock", "addr [0]", "ahb_slv_sif.sv:48.42-48.46"],
-    ["clock", "addr [0]", "ahb_slv_sif.sv:48.42-48.46"],
-    ["clock", "addr [0]", "ahb_slv_sif.sv:48.42-48.46"],
-    ["clock", "addr [0]", "ahb_slv_sif.sv:48.42-48.46"]
-   ],
-   "axi_sub_arb": [
-    ["clock", "r_pri", "axi_sub_arb.sv:85.11-85.16"]
-   ],
-   "axi_sub_rd": [
-    ["clock", "txn_cnt [0]", "axi_sub_rd.sv:117.26-117.33"]
-   ],
-   "axi_sub_wr": [
-    ["clock", "txn_ctx [0]", "axi_sub_wr.sv:113.26-113.33"]
-   ],
-   "caliptra_ahb_srom": [
-    ["clock", "sram_error_data_ph", "caliptra_ahb_srom.sv:54.41-54.59"]
-   ],
-   "caliptra_prim_alert_sender": [
-    ["clock", "alert_set_q", "caliptra_prim_alert_sender.sv:149.22-149.33"],
-    ["clock", "alert_set_q", "caliptra_prim_alert_sender.sv:149.22-149.33"]
-   ],
-   "caliptra_prim_count": [
-    ["clock", "err_q", "caliptra_prim_count.sv:145.16-145.21"]
-   ],
-   "caliptra_prim_diff_decode": [
-    ["clock", "gen_async.diff_nq", ""]
-   ],
-   "caliptra_prim_fifo_sync": [
-    ["clock", "gen_normal_fifo.storage [0]", ""],
-    ["clock", "gen_normal_fifo.storage [0]", ""],
-    ["clock", "gen_normal_fifo.storage [0]", ""],
-    ["clock", "gen_normal_fifo.storage [0]", ""]
-   ],
-   "caliptra_prim_fifo_sync_cnt": [
-    ["clock", "rptr_wrap_cnt_q [0]", "caliptra_prim_fifo_sync_cnt.sv:38.24-38.39"],
-    ["clock", "rptr_wrap_cnt_q [0]", "caliptra_prim_fifo_sync_cnt.sv:38.24-38.39"]
-   ],
-   "caliptra_prim_generic_flop": [
-    ["clock", "q_o", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop.sv:14.28-14.31"]
-   ],
-   "caliptra_prim_generic_flop_en": [
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop_en.sv:16.28-16.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop_en.sv:16.28-16.31"],
-    ["clock", "q_o [0]", "caliptra_prim_generic_flop_en.sv:16.28-16.31"]
-   ],
-   "caliptra_prim_gf_mult": [
-    ["clock", "prod_q [0]", "caliptra_prim_gf_mult.sv:81.21-81.27"]
-   ],
-   "caliptra_prim_intr_hw": [
-    ["clock", "intr_o", "caliptra_prim_intr_hw.sv:55.29-55.35"],
-    ["clock", "intr_o", "caliptra_prim_intr_hw.sv:55.29-55.35"]
-   ],
-   "caliptra_prim_lfsr": [
-    ["clock", "lfsr_q [0]", "caliptra_prim_lfsr.sv:246.30-246.36"],
-    ["clock", "lfsr_q [0]", "caliptra_prim_lfsr.sv:246.30-246.36"]
-   ],
-   "caliptra_prim_mubi4_sender": [
-    ["clock", "gen_no_flops.unused_logic [0]", ""]
-   ],
-   "caliptra_prim_packer": [
-    ["clock", "flush_st", "caliptra_prim_packer.sv:232.14-232.22"]
-   ],
-   "caliptra_prim_subreg": [
-    ["clock", "q", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
-    ["clock", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"]
-   ],
-   "caliptra_prim_subreg_shadow": [
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"],
-    ["clock", "phase_q", "caliptra_prim_subreg_shadow.sv:64.18-64.25"]
-   ],
-   "caliptra_prim_sync_reqack": [
-    ["clock", "gen_nrz_hs_protocol.dst_ack_q", ""],
-    ["clock", "gen_nrz_hs_protocol.src_fsm_cs", ""]
-   ],
-   "caliptra_prim_trivium": [
-    ["clock", "seed_req_q", "caliptra_prim_trivium.sv:112.21-112.31"],
-    ["clock", "seed_req_q", "caliptra_prim_trivium.sv:112.21-112.31"]
-   ],
-   "caliptra_tlul_adapter_reg": [
-    ["clock", "reqid_q [0]", "caliptra_tlul_adapter_reg.sv:70.19-70.26"],
-    ["clock", "reqid_q [0]", "caliptra_tlul_adapter_reg.sv:70.19-70.26"]
-   ],
-   "caliptra_tlul_adapter_sram": [
-    ["clock", "missed_err_gnt_q", "caliptra_tlul_adapter_sram.sv:356.27-356.43"],
-    ["clock", "missed_err_gnt_q", "caliptra_tlul_adapter_sram.sv:356.27-356.43"]
-   ],
-   "caliptra_tlul_adapter_vh": [
-    ["clock", "pending_q", "caliptra_tlul_adapter_vh.sv:68.20-68.29"],
-    ["clock", "pending_q", "caliptra_tlul_adapter_vh.sv:68.20-68.29"]
-   ],
-   "caliptra_tlul_err_resp": [
-    ["clock", "err_instr_type [0]", "caliptra_tlul_err_resp.sv:22.38-22.52"]
-   ],
-   "caliptra_tlul_socket_1n": [
-    ["clock", "dev_select_outstanding [0]", "caliptra_tlul_socket_1n.sv:108.28-108.50"]
-   ],
-   "compress_ctrl": [
-    ["clock", "read_fsm_state_ps", "compress_ctrl.sv:43.22-43.39"]
-   ],
-   "compress_top": [
-    ["clock", "api_rw_addr [0]", "compress_top.sv:46.47-46.58"]
-   ],
-   "decompose": [
-    ["clock", "mem_wr_data [0]", "decompose.sv:59.41-59.52"]
-   ],
-   "decompose_ctrl": [
-    ["clock", "write_fsm_state_ps", "decompose_ctrl.sv:49.24-49.42"]
-   ],
-   "decompose_mod_2gamma2": [
-    ["clock", "ready_o", "decompose_mod_2gamma2.sv:37.33-37.40"]
-   ],
-   "decompose_usehint": [
-    ["clock", "ready", "decompose_usehint.sv:48.11-48.16"]
-   ],
-   "decompose_w1_encode": [
-    ["clock", "w1_o [0]", "decompose_w1_encode.sv:41.29-41.33"]
-   ],
-   "decompress_ctrl": [
-    ["clock", "done", "decompress_ctrl.sv:33.22-33.26"]
-   ],
-   "decompress_top": [
-    ["clock", "done_pipe [0]", "decompress_top.sv:309.17-309.26"]
-   ],
-   "doe_cbc": [
-    ["clock", "block_reg [0]", "doe_cbc.sv:88.40-88.49"]
-   ],
-   "doe_core_cbc": [
-    ["clock", "doe_core_ctrl_reg [0]", "doe_core_cbc.sv:82.15-82.32"]
-   ],
-   "doe_decipher_block": [
-    ["clock", "block_w0_reg [0]", "doe_decipher_block.sv:209.17-209.29"]
-   ],
-   "doe_encipher_block": [
-    ["clock", "block_w0_reg [0]", "doe_encipher_block.sv:174.17-174.29"]
-   ],
-   "doe_fsm": [
-    ["clock", "lock_fe_flow", "doe_fsm.sv:69.18-69.30"]
-   ],
-   "doe_key_mem": [
-    ["clock", "key_mem[0] [0]", "doe_key_mem.sv:76.17-76.24"]
-   ],
-   "doe_reg": [
-    ["clock", "field_storage [0]", "doe_reg.sv:513.21-513.34"]
-   ],
-   "dv_reg": [
-    ["clock", "field_storage [224]", "dv_reg.sv:233.21-233.34"]
-   ],
-   "ecc_add_sub_mod_alter": [
-    ["clock", "push_result_reg [0]", "ecc_add_sub_mod_alter.sv:54.28-54.43"]
-   ],
-   "ecc_arith_unit": [
-    ["clock", "d_o [0]", "ecc_arith_unit.sv:79.41-79.44"]
-   ],
-   "ecc_dsa_ctrl": [
-    ["clock", "ecc_status_done_d", "ecc_dsa_ctrl.sv:138.11-138.28"]
-   ],
-   "ecc_dsa_sequencer": [
-    ["clock", "douta [0]", "ecc_dsa_sequencer.sv:49.38-49.43"]
-   ],
-   "ecc_fau": [
-    ["clock", "add_start_dly", "ecc_fau.sv:55.29-55.42"]
-   ],
-   "ecc_hmac_drbg_interface": [
-    ["clock", "counter_nonce_reg [0]", "ecc_hmac_drbg_interface.sv:98.29-98.46"]
-   ],
-   "ecc_montgomerymultiplier": [
-    ["clock", "push_reg_eq_zero_ff", "ecc_montgomerymultiplier.sv:98.39-98.58"]
-   ],
-   "ecc_pe": [
-    ["clock", "m_out [0]", "ecc_pe.sv:45.30-45.35"]
-   ],
-   "ecc_pe_final": [
-    ["clock", "s_out [0]", "ecc_pe_final.sv:44.30-44.35"]
-   ],
-   "ecc_pe_first": [
-    ["clock", "m_out [0]", "ecc_pe_first.sv:44.30-44.35"]
-   ],
-   "ecc_pm_ctrl": [
-    ["clock", "instr_o [0]", "ecc_pm_ctrl.sv:58.45-58.52"]
-   ],
-   "ecc_pm_sequencer": [
-    ["clock", "douta [0]", "ecc_pm_sequencer.sv:46.38-46.43"]
-   ],
-   "ecc_ram_tdp_file": [
-    ["clock", "mem[0] [0]", "ecc_ram_tdp_file.sv:48.29-48.32"]
-   ],
-   "ecc_reg": [
-    ["clock", "field_storage [0]", "ecc_reg.sv:705.21-705.34"]
-   ],
-   "ecc_scalar_blinding": [
-    ["clock", "add1_cin", "ecc_scalar_blinding.sv:104.37-104.45"]
-   ],
-   "hmac": [
-    ["clock", "error_flag_reg", "hmac.sv:139.9-139.23"]
-   ],
-   "hmac_core": [
-    ["clock", "counter_reg [0]", "hmac_core.sv:120.32-120.43"]
-   ],
-   "hmac_drbg": [
-    ["clock", "drbg_st_reg_last [0]", "hmac_drbg.sv:113.14-113.30"]
-   ],
-   "hmac_reg": [
-    ["clock", "field_storage [0]", "hmac_reg.sv:759.21-759.34"]
-   ],
-   "kmac": [
-    ["clock", "alerts_q [0]", "kmac.sv:1474.45-1474.53"]
-   ],
-   "kmac_app": [
-    ["clock", "keccak_strength_o [0]", "kmac_app.sv:66.52-66.69"]
-   ],
-   "kmac_errchk": [
-    ["clock", "sw_cmd_o [0]", "kmac_errchk.sv:73.21-73.29"]
-   ],
-   "kmac_msgfifo": [
-    ["clock", "flush_st [0]", "kmac_msgfifo.sv:183.14-183.22"]
-   ],
-   "kmac_reg_top": [
-    ["clock", "shadow_rst_done", "kmac_reg_top.sv:1506.9-1506.24"]
-   ],
-   "kmac_staterd": [
-    ["clock", "tlram_rvalid", "kmac_staterd.sv:50.21-50.33"]
-   ],
-   "kv": [
-    ["clock", "boot_flow_fmc_d [0]", "kv.sv:332.9-332.24"]
-   ],
-   "kv_fsm": [
-    ["clock", "offset [0]", "kv_fsm.sv:91.20-91.26"],
-    ["clock", "offset [0]", "kv_fsm.sv:91.20-91.26"],
-    ["clock", "offset [0]", "kv_fsm.sv:91.20-91.26"],
-    ["clock", "offset [0]", "kv_fsm.sv:91.20-91.26"],
-    ["clock", "offset [0]", "kv_fsm.sv:91.20-91.26"]
-   ],
-   "kv_read_client": [
-    ["clock", "stored_last_dword [0]", "kv_read_client.sv:57.29-57.46"],
-    ["clock", "stored_last_dword [0]", "kv_read_client.sv:57.29-57.46"],
-    ["clock", "stored_last_dword [0]", "kv_read_client.sv:57.29-57.46"],
-    ["clock", "stored_last_dword [0]", "kv_read_client.sv:57.29-57.46"],
-    ["clock", "stored_last_dword [0]", "kv_read_client.sv:57.29-57.46"],
-    ["clock", "stored_last_dword [0]", "kv_read_client.sv:57.29-57.46"],
-    ["clock", "stored_last_dword [0]", "kv_read_client.sv:57.29-57.46"]
-   ],
-   "kv_read_rule_check": [
-    ["clock", "read_allow", "kv_read_rule_check.sv:27.41-27.51"]
-   ],
-   "kv_reg": [
-    ["clock", "field_storage [0]", "kv_reg.sv:188.21-188.34"]
-   ],
-   "kv_write_client": [
-    ["clock", "error_code [0]", "kv_write_client.sv:50.28-50.38"],
-    ["clock", "error_code [0]", "kv_write_client.sv:50.28-50.38"],
-    ["clock", "error_code [0]", "kv_write_client.sv:50.28-50.38"],
-    ["clock", "error_code [0]", "kv_write_client.sv:50.28-50.38"]
-   ],
-   "kv_write_rule_check": [
-    ["clock", "write_allow", "kv_write_rule_check.sv:23.42-23.53"]
-   ],
-   "makehint": [
-    ["clock", "read_fsm_state_ps [0]", "makehint.sv:97.21-97.38"]
-   ],
-   "mbox": [
-    ["clock", "dir_req_rd_phase", "mbox.sv:170.21-170.37"]
-   ],
-   "mbox_csr": [
-    ["clock", "field_storage [0]", "mbox_csr.sv:266.21-266.34"]
-   ],
-   "norm_check_ctrl": [
-    ["clock", "read_fsm_state_ps [0]", "norm_check_ctrl.sv:48.22-48.39"]
-   ],
-   "norm_check_top": [
-    ["clock", "norm_check_ready", "norm_check_top.sv:52.22-52.38"]
-   ],
-   "ntt_butterfly": [
-    ["clock", "add_res_d1 [0]", "ntt_butterfly.sv:79.35-79.45"]
-   ],
-   "ntt_ctrl": [
-    ["clock", "bf_enable_reg [0]", "ntt_ctrl.sv:108.26-108.39"]
-   ],
-   "ntt_hybrid_butterfly_2x2": [
-    ["clock", "ready_reg [0]", "ntt_hybrid_butterfly_2x2.sv:346.28-346.37"]
-   ],
-   "ntt_karatsuba_pairwm": [
-    ["clock", "m0_red_d1 [0]", "ntt_karatsuba_pairwm.sv:107.37-107.46"]
-   ],
-   "ntt_shuffle_buffer": [
-    ["clock", "lo_hi_reg", "ntt_shuffle_buffer.sv:58.22-58.31"]
-   ],
-   "ntt_top": [
-    ["clock", "bf_enable_reg [0]", "ntt_top.sv:103.17-103.30"]
-   ],
-   "ot_keccak_round": [
-    ["clock", "complete_o", "ot_keccak_round.sv:79.28-79.38"]
-   ],
-   "ot_sha3": [
-    ["clock", "processing", "ot_sha3.sv:128.9-128.19"]
-   ],
-   "ot_sha3pad": [
-    ["clock", "msg_buf[0] [0]", "ot_sha3pad.sv:661.26-661.33"]
-   ],
-   "pkdecode": [
-    ["clock", "locked_dest_addr [0]", "pkdecode.sv:66.36-66.52"]
-   ],
-   "power2round_ctrl": [
-    ["clock", "done", "power2round_ctrl.sv:39.22-39.26"]
-   ],
-   "power2round_top": [
-    ["clock", "mem_data_reg_valid", "power2round_top.sv:57.11-57.29"]
-   ],
-   "pv_gen_hash": [
-    ["clock", "block_offset_i [0]", "pv_gen_hash.sv:85.26-85.40"]
-   ],
-   "pv_reg": [
-    ["clock", "field_storage [12256]", "pv_reg.sv:147.21-147.34"]
-   ],
-   "rvdff": [
-    ["clock", "dout", "beh_lib.sv:26.31-26.35"],
-    ["clock", "dout [0]", "beh_lib.sv:26.31-26.35"],
-    ["clock", "dout [0]", "beh_lib.sv:26.31-26.35"],
-    ["clock", "dout [0]", "beh_lib.sv:26.31-26.35"]
-   ],
-   "sample_in_ball_ctrl": [
-    ["clock", "sampler_mask [0]", "sample_in_ball_ctrl.sv:66.32-66.44"]
-   ],
-   "sample_in_ball_shuffler": [
-    ["clock", "read_valid", "sample_in_ball_shuffler.sv:45.9-45.19"]
-   ],
-   "sha256": [
-    ["clock", "core_digest_valid_reg", "sha256.sv:105.21-105.42"]
-   ],
-   "sha256_core": [
-    ["clock", "H0_reg [0]", "sha256_core.v:109.16-109.22"]
-   ],
-   "sha256_reg": [
-    ["clock", "field_storage [0]", "sha256_reg.sv:532.21-532.34"]
-   ],
-   "sha256_w_mem": [
-    ["clock", "w_ctr_reg [0]", "sha256_w_mem.v:76.15-76.24"]
-   ],
-   "sha3_ctrl": [
-    ["clock", "intr_fifo_empty_reg", "sha3_ctrl.sv:82.24-82.43"]
-   ],
-   "sha3_reg": [
-    ["clock", "field_storage [0]", "sha3_reg.sv:541.21-541.34"]
-   ],
-   "sha512": [
-    ["clock", "block_reg_lock [0]", "sha512.sv:147.16-147.30"]
-   ],
-   "sha512_acc_csr": [
-    ["clock", "field_storage [0]", "sha512_acc_csr.sv:583.21-583.34"]
-   ],
-   "sha512_acc_top": [
-    ["clock", "block_reg [0]", "sha512_acc_top.sv:120.40-120.49"]
-   ],
-   "sha512_core": [
-    ["clock", "H0_reg [0]", "sha512_core.v:92.16-92.22"]
-   ],
-   "sha512_masked_core": [
-    ["clock", "init_reg", "sha512_masked_core.sv:105.9-105.17"]
-   ],
-   "sha512_masked_w_mem": [
-    ["clock", "w_ctr_reg [0]", "sha512_masked_w_mem.sv:79.15-79.24"]
-   ],
-   "sha512_reg": [
-    ["clock", "field_storage [0]", "sha512_reg.sv:731.21-731.34"]
-   ],
-   "sha512_w_mem": [
-    ["clock", "w_ctr_reg [0]", "sha512_w_mem.v:75.15-75.24"]
-   ],
-   "sib_mem": [
-    ["clock", "rdata_o [0]", "sib_mem.sv:31.50-31.57"]
-   ],
-   "sigdecode_h": [
-    ["clock", "bitmap [0]", "sigdecode_h.sv:57.25-57.31"]
-   ],
-   "sigdecode_h_ctrl": [
-    ["clock", "write_fsm_state_ps [0]", "sigdecode_h_ctrl.sv:67.23-67.41"]
-   ],
-   "sigdecode_z_top": [
-    ["clock", "sigmem_rd_req [0]", "sigdecode_z_top.sv:50.29-50.42"]
-   ],
-   "sigdecode_z_unit": [
-    ["clock", "carry0_reg", "sigdecode_z_unit.sv:48.11-48.21"]
-   ],
-   "sigencode_z_top": [
-    ["clock", "mem_a_rd_req [0]", "sigencode_z_top.sv:44.25-44.37"]
-   ],
-   "sigencode_z_unit": [
-    ["clock", "carry0_reg", "sigencode_z_unit.sv:49.11-49.21"]
-   ],
-   "skdecode_ctrl": [
-    ["clock", "s1s2_enable", "skdecode_ctrl.sv:43.22-43.33"]
-   ],
-   "skdecode_t0_unpack": [
-    ["clock", "valid_o", "skdecode_t0_unpack.sv:34.22-34.29"]
-   ],
-   "skdecode_top": [
-    ["clock", "split_pipe_active [0]", "skdecode_top.sv:229.17-229.34"]
-   ],
-   "skencode": [
-    ["clock", "buffer [0]", "skencode.sv:81.18-81.24"]
-   ],
-   "skidbuffer": [
-    ["clock", "BUF_STAGE.r_data [0]", ""],
-    ["clock", "BUF_STAGE.r_data [0]", ""],
-    ["clock", "BUF_STAGE.r_data [0]", ""],
-    ["clock", "o_data [0]", "skidbuffer.v:105.49-105.55"]
-   ],
-   "soc_ifc_arb": [
-    ["clock", "soc_priority", "soc_ifc_arb.sv:70.7-70.19"]
-   ],
-   "soc_ifc_top": [
-    ["clock", "wdt_error_t1_intr_serviced", "soc_ifc_top.sv:343.7-343.33"]
-   ]
-  },
   "multidriven": {
    "kv_reg": [
     ["multidriven", "genblk2[0].load_next_c", "kv_reg.sv:194.29-194.40"],
@@ -2827,11 +2214,13 @@
     ["logic", "dout", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout", "beh_lib.sv:26.31-26.35"],
+    ["logic", "dout", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [1:0]", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [1]", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [2:0]", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [31:0]", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [3:0]", "beh_lib.sv:26.31-26.35"],
+    ["logic", "dout [63:0]", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [63:0]", "beh_lib.sv:26.31-26.35"],
     ["logic", "dout [7:0]", "beh_lib.sv:26.31-26.35"]
    ],
@@ -2863,7 +2252,7 @@
     ["logic", "field_storage [5873:5777]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["logic", "field_storage [6074:6011]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["logic", "field_storage [6269:6237]", "soc_ifc_reg.sv:2656.21-2656.34"],
-    ["logic", "field_storage [636:605]", "soc_ifc_reg.sv:2656.21-2656.34"],
+    ["logic", "field_storage [636:573]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["logic", "field_storage [6855]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["logic", "field_storage [7311:6917]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ],
@@ -2894,18 +2283,13 @@
     ["reconvergence", "dout [2:0]", "beh_lib.sv:26.31-26.35"],
     ["reconvergence", "dout [31:0]", "beh_lib.sv:26.31-26.35"],
     ["reconvergence", "dout [3:0]", "beh_lib.sv:26.31-26.35"],
-    ["reconvergence", "dout [4:0]", "beh_lib.sv:26.31-26.35"],
-    ["reconvergence", "dout [63:0]", "beh_lib.sv:26.31-26.35"]
-   ],
-   "skidbuffer": [
-    ["reconvergence", "BUF_STAGE.r_data [74:43]", ""]
+    ["reconvergence", "dout [4:0]", "beh_lib.sv:26.31-26.35"]
    ],
    "soc_ifc_reg": [
     ["reconvergence", "field_storage [1196:1133]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["reconvergence", "field_storage [1337:1207]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["reconvergence", "field_storage [1515:1419]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["reconvergence", "field_storage [1899:1644]", "soc_ifc_reg.sv:2656.21-2656.34"],
-    ["reconvergence", "field_storage [604:573]", "soc_ifc_reg.sv:2656.21-2656.34"],
     ["reconvergence", "field_storage [6236:6204]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ],
    "soc_ifc_top": [

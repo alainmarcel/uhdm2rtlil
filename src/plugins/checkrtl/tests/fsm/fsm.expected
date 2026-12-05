@@ -1,10 +1,10 @@
 ==== checkrtl report ====
 
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
+Clocks: 1 domain, 21 flip-flop bits
+  clk                          21 flip-flop bits (21 on the clock itself)
 
 Resets: 1 asynchronous, 1 synchronous
-  rst_n                        12 flip-flop bits (asynchronous, active low)
+  rst_n                        15 flip-flop bits (asynchronous, active low)
   rst_n                        2 flip-flop bits (synchronous, active low)
   (no reset)                   4 flip-flop bits
 
@@ -32,11 +32,11 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 18 flip-flop bits
-  clk                          18 flip-flop bits (18 on the clock itself)
+Clocks: 1 domain, 21 flip-flop bits
+  clk                          21 flip-flop bits (21 on the clock itself)
 
 Resets: 1 asynchronous, 1 synchronous
-  rst_n                        12 flip-flop bits (asynchronous, active low)
+  rst_n                        15 flip-flop bits (asynchronous, active low)
   rst_n                        2 flip-flop bits (synchronous, active low)
   (no reset)                   4 flip-flop bits
 

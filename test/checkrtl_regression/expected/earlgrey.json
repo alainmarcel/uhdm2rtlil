@@ -2,10 +2,10 @@
  "core": "earlgrey",
  "status": "ok",
  "top": "top_earlgrey",
- "violations": 13961,
+ "violations": 13956,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 1716, "cdcbus": 207, "clkdata": 1, "dead": 93, "depth": 929, "dftclk": 18, "dftpulse": 1, "dftrst": 7, "dftscan": 3405, "dftscore": 6, "dftx": 58, "fsm": 5, "multidriven": 2, "oneclock": 11, "portwidth": 2, "rdc": 129, "reconv": 1082, "rstenable": 5, "rststyle": 296, "rstsync": 7, "testability": 4929, "unused": 1026, "xctrl": 23, "xsource": 3},
+ "rules": {"cdc": 1711, "cdcbus": 207, "clkdata": 1, "dead": 93, "depth": 929, "dftclk": 18, "dftpulse": 1, "dftrst": 7, "dftscan": 3405, "dftscore": 6, "dftx": 58, "fsm": 5, "multidriven": 2, "oneclock": 11, "portwidth": 2, "rdc": 129, "reconv": 1082, "rstenable": 5, "rststyle": 296, "rstsync": 7, "testability": 4929, "unused": 1026, "xctrl": 23, "xsource": 3},
  "findings": {
   "cdc": {
    "adc_ctrl_reg_top": [
@@ -283,7 +283,6 @@
     ["logic", "storage [3199:0]", "keccak_round.sv:465.21-465.28"]
    ],
    "keymgr_cfg_en": [
-    ["logic", "out_q", "keymgr_cfg_en.sv:23.9-23.14"],
     ["logic", "out_q", "keymgr_cfg_en.sv:23.9-23.14"]
    ],
    "keymgr_dpe": [
@@ -1152,6 +1151,7 @@
     ["logic", "src_q [19:10]", "prim_reg_cdc.sv:61.25-61.30"],
     ["logic", "src_q [1:0]", "prim_reg_cdc.sv:61.25-61.30"],
     ["logic", "src_q [1:0]", "prim_reg_cdc.sv:61.25-61.30"],
+    ["logic", "src_q [1]", "prim_reg_cdc.sv:61.25-61.30"],
     ["logic", "src_q [1]", "prim_reg_cdc.sv:61.25-61.30"],
     ["logic", "src_q [1]", "prim_reg_cdc.sv:61.25-61.30"],
     ["logic", "src_q [1]", "prim_reg_cdc.sv:61.25-61.30"],

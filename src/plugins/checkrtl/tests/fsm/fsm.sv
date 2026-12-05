@@ -116,5 +116,20 @@ module fsm (
         if (!rst_n) h_q <= 2'd0;
         else        h_q <= h_d;
 
-    assign y = {^cnt ^ (d_q == D_HALT) ^ e_q[1] ^ f_q[1] ^ g_q[1] ^ h_q[1], c_q == 2'd2, b_q[1], a_q == A_DONE};
+    // fine: the state is also decoded as an index, one comparison per value
+    // (what `table[state]` becomes): the five values that are never assigned
+    // are not missing states
+    logic [2:0] t_q;
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) t_q <= 3'd0;
+        else case (t_q)
+            3'd0: if (go) t_q <= 3'd1;
+            3'd1: if (stop) t_q <= 3'd2;
+            default: t_q <= 3'd0;
+        endcase
+    wire [7:0] t_hit = {t_q == 3'd7, t_q == 3'd6, t_q == 3'd5, t_q == 3'd4,
+                        t_q == 3'd3, t_q == 3'd2, t_q == 3'd1, t_q == 3'd0};
+    wire [3:0] t_y = {t_hit[7] | t_hit[3], t_hit[6] | t_hit[2], t_hit[5] | t_hit[1], t_hit[4] | t_hit[0]};
+
+    assign y = {^cnt ^ (d_q == D_HALT) ^ e_q[1] ^ f_q[1] ^ g_q[1] ^ h_q[1] ^ (^t_y), c_q == 2'd2, b_q[1], a_q == A_DONE};
 endmodule

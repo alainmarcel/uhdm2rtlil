@@ -6,16 +6,12 @@ Clocks: 1 domain, 50 flip-flop bits
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   50 flip-flop bits
 
-Violations: 10
+Violations: 9
 
   fsm: a state that is unreachable, unhandled or never left; a state machine with no reset
     1. dut.csr_addr_i [11:0]  [noreset]  dut.sv:274.13-274.23
         state machine with 13 states has no reset and no initial value: it starts in a state nobody
         chose
-    2. dut.csr_addr_i [11:0]  [unreachable]  dut.sv:274.13-274.23
-        state machine with 13 states: 12'b001100100100, 12'b001100100101, 12'b001100100110,
-        12'b001100100111, 12'b001100101000, 12'b001100101001 and 21 more are tested but never
-        assigned
 
   stuck: a register that only ever gets one constant, or its own value
     1. dut.csr_addr_i [9:8]  [constant]  dut.sv:274.13-274.23
@@ -48,10 +44,10 @@ Violations: 10
 
 Summary
   rule           violations   waived
-  fsm                     2        0
+  fsm                     1        0
   stuck                   2        0
   undriven                2        0
   unused                  3        0
   xsource                 1        0
-  total                  10        0
+  total                   9        0
 ==== end of checkrtl report ====

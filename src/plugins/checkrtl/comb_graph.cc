@@ -730,24 +730,30 @@ struct CombGraph::Builder {
 	}
 
 	// Which input port bits each output port bit depends on: one forward
-	// search per input bit.  On a module where that would cost too much the
-	// search is done once per input PORT, and an output is then said to
-	// depend on every bit of the port (more arcs than there really are).
+	// search per input bit.  A search costs what the bit reaches, which is
+	// little for most bits of a wide port (a data bit stops at a register;
+	// only a reset or an enable reaches every output), so the searches are
+	// counted as they go, not estimated from the size of the module: the
+	// arcs they walk (time) and the dependencies they record (memory).  When
+	// either count passes its budget, the bits that are left of a port are
+	// searched together, and an output is then said to depend on every one
+	// of them (more arcs than there really are: a loop that goes through
+	// such a group may not exist).
 	void summarize()
 	{
 		std::vector<RTLIL::Wire *> inputs;
 		std::vector<std::vector<BitId>> outputs_of_net(g.num_nets());
-		size_t input_bits = 0;
 		for (auto wire : g.wires()) {
-			if (wire->port_input) {
+			if (wire->port_input)
 				inputs.push_back(wire);
-				input_bits += wire->width;
-			}
 			if (wire->port_output)
 				for (int i = 0; i < wire->width; i++)
 					outputs_of_net[g.net(g.wire_base(wire) + i)].push_back(g.wire_base(wire) + i);
 		}
-		bool per_port = double(input_bits) * double(cg.arcs_.size() + 1) > 2e8;
+		// The register block of Caliptra's key vault, the largest seen (a
+		// 13,000-bit port), walks 3e8 arcs.
+		const uint64_t walk_budget = 4000000000ULL, record_budget = 200000000;
+		uint64_t walked = 0, recorded = 0;
 		std::vector<uint32_t> seen(cg.num_nodes(), 0);
 		uint32_t stamp = 0;
 		std::vector<CombNode> stack;
@@ -820,7 +826,8 @@ struct CombGraph::Builder {
 				stack.pop_back();
 				if (cg.is_net(n))
 					for (BitId out : outputs_of_net[n])
-						cg.output_deps_[out].push_back(group);
+						cg.output_deps_[out].push_back(group), recorded++;
+				walked += 1 + cg.out(n).size();
 				for (auto &arc : cg.out(n))
 					if (seen[arc.to] != stamp) {
 						seen[arc.to] = stamp;
@@ -853,23 +860,18 @@ struct CombGraph::Builder {
 		}
 		for (auto wire : inputs) {
 			BitId base = g.wire_base(wire);
-			if (per_port) {
-				std::vector<BitId> all;
-				for (int i = 0; i < wire->width; i++)
-					all.push_back(base + i);
+			for (int i = 0; i < wire->width; i++) {
+				// Over the budget: the rest of the port as one group.
+				int width = walked < walk_budget && recorded < record_budget ? 1 : wire->width - i;
+				std::vector<BitId> bits;
+				for (int k = 0; k < width; k++)
+					bits.push_back(base + i + k);
 				group = uint32_t(cg.dep_groups_.size());
-				cg.dep_groups_.push_back({base, uint32_t(wire->width)});
-				search(all);
-				search_unlatched(all);
-				search_data(all);
-			} else {
-				for (int i = 0; i < wire->width; i++) {
-					group = uint32_t(cg.dep_groups_.size());
-					cg.dep_groups_.push_back({base + i, 1});
-					search({base + i});
-					search_unlatched({base + i});
-					search_data({base + i});
-				}
+				cg.dep_groups_.push_back({base + i, uint32_t(width)});
+				search(bits);
+				search_unlatched(bits);
+				search_data(bits);
+				i += width - 1;
 			}
 		}
 		// Kept: the dependencies that are NOT in the restricted search.

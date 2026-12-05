@@ -2,10 +2,10 @@
  "core": "pavona-dragonfly",
  "status": "ok",
  "top": "top_dragonfly",
- "violations": 11628,
+ "violations": 11614,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 1027, "cdcbus": 244, "dead": 64, "depth": 1065, "dftclk": 9, "dftpulse": 1, "dftrst": 6, "dftscan": 2667, "dftscore": 6, "dftx": 61, "fsm": 6, "multidriven": 1, "oneclock": 4, "portwidth": 1, "rdc": 92, "reconv": 593, "rstenable": 3, "rststyle": 206, "rstsync": 4, "testability": 4512, "undriven": 1, "unused": 1039, "xctrl": 15, "xsource": 1},
+ "rules": {"cdc": 1019, "cdcbus": 245, "dead": 64, "depth": 1065, "dftclk": 9, "dftpulse": 1, "dftrst": 6, "dftscan": 2667, "dftscore": 6, "dftx": 61, "fsm": 6, "multidriven": 1, "oneclock": 4, "portwidth": 1, "rdc": 92, "reconv": 586, "rstenable": 3, "rststyle": 206, "rstsync": 4, "testability": 4512, "undriven": 1, "unused": 1039, "xctrl": 15, "xsource": 1},
  "findings": {
   "cdc": {
    "alert_handler_reg_top": [
@@ -56,7 +56,6 @@
     ["logic", "storage [3199:0]", "keccak_round.sv:465.21-465.28"]
    ],
    "keymgr_cfg_en": [
-    ["logic", "out_q", "keymgr_cfg_en.sv:23.9-23.14"],
     ["logic", "out_q", "keymgr_cfg_en.sv:23.9-23.14"]
    ],
    "keymgr_dpe": [
@@ -103,7 +102,6 @@
    ],
    "lc_ctrl": [
     ["logic", "fatal_bus_integ_error_q", "lc_ctrl.sv:152.9-152.32"],
-    ["logic", "fatal_prog_error_q", "lc_ctrl.sv:330.36-330.54"],
     ["logic", "flash_rma_error_q", "lc_ctrl.sv:329.37-329.54"],
     ["logic", "otp_vendor_test_ctrl_q [31:0]", "lc_ctrl.sv:370.59-370.81"],
     ["logic", "sw_claim_transition_if_q [7:0]", "lc_ctrl.sv:333.44-333.68"],
@@ -280,11 +278,8 @@
     ["logic", "fifo_rptr_q", "prim_fifo_async.sv:40.25-40.36"],
     ["logic", "fifo_rptr_q", "prim_fifo_async.sv:40.25-40.36"],
     ["logic", "fifo_rptr_q [1:0]", "prim_fifo_async.sv:40.25-40.36"],
-    ["logic", "fifo_wptr_gray_q", "prim_fifo_async.sv:43.25-43.41"],
     ["logic", "fifo_wptr_gray_q [1:0]", "prim_fifo_async.sv:43.25-43.41"],
-    ["logic", "fifo_wptr_q", "prim_fifo_async.sv:39.25-39.36"],
-    ["logic", "fifo_wptr_q [1:0]", "prim_fifo_async.sv:39.25-39.36"],
-    ["logic", "storage[0] [63:0]", "prim_fifo_async.sv:47.25-47.32"]
+    ["logic", "fifo_wptr_q [1:0]", "prim_fifo_async.sv:39.25-39.36"]
    ],
    "prim_fifo_async_sram_adapter": [
     ["logic", "r_rptr_gray_q [4:0]", "prim_fifo_async_sram_adapter.sv:90.56-90.69"],
@@ -962,8 +957,6 @@
     ["logic", "q", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q", "prim_subreg.sv:29.25-29.26"],
-    ["logic", "q", "prim_subreg.sv:29.25-29.26"],
-    ["logic", "q", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q [0]", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q [10:0]", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q [11:0]", "prim_subreg.sv:29.25-29.26"],
@@ -979,7 +972,6 @@
     ["logic", "q [1:0]", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q [1:0]", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q [1:0]", "prim_subreg.sv:29.25-29.26"],
-    ["logic", "q [1]", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q [23:0]", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q [29:0]", "prim_subreg.sv:29.25-29.26"],
     ["logic", "q [2:0]", "prim_subreg.sv:29.25-29.26"],
@@ -1176,7 +1168,17 @@
     ["logic", "rspop_q [2:0]", "tlul_adapter_reg.sv:148.19-148.26"],
     ["logic", "rspop_q [2:0]", "tlul_adapter_reg.sv:148.19-148.26"],
     ["logic", "rspop_q [2:0]", "tlul_adapter_reg.sv:148.19-148.26"],
+    ["logic", "rspop_q [2:0]", "tlul_adapter_reg.sv:148.19-148.26"],
+    ["logic", "rspop_q [2:0]", "tlul_adapter_reg.sv:148.19-148.26"],
     ["logic", "rspop_q [2:0]", "tlul_adapter_reg.sv:148.19-148.26"]
+   ],
+   "tlul_adapter_sram": [
+    ["logic", "intg_error_q", "tlul_adapter_sram.sv:128.9-128.21"],
+    ["logic", "missed_err_gnt_q", "tlul_adapter_sram.sv:363.27-363.43"],
+    ["logic", "missed_err_gnt_q", "tlul_adapter_sram.sv:363.27-363.43"],
+    ["logic", "missed_err_gnt_q", "tlul_adapter_sram.sv:363.27-363.43"],
+    ["logic", "missed_err_gnt_q", "tlul_adapter_sram.sv:363.27-363.43"],
+    ["logic", "missed_err_gnt_q", "tlul_adapter_sram.sv:363.27-363.43"]
    ]
   },
   "cdcbus": {
@@ -1313,6 +1315,9 @@
    ],
    "kmac_staterd": [
     ["recombined", "tlram_rdata [31:0]", "kmac_staterd.sv:48.21-48.32"]
+   ],
+   "lc_ctrl": [
+    ["recombined", "fatal_prog_error_q", "lc_ctrl.sv:330.36-330.54"]
    ],
    "mbx_core_reg_top": [
     ["recombined", "err_q", "mbx_core_reg_top.sv:76.9-76.14"]
@@ -4722,7 +4727,6 @@
    ],
    "lc_ctrl": [
     ["reconvergence", "fatal_bus_integ_error_q", "lc_ctrl.sv:152.9-152.32"],
-    ["reconvergence", "fatal_prog_error_q", "lc_ctrl.sv:330.36-330.54"],
     ["reconvergence", "flash_rma_error_q", "lc_ctrl.sv:329.37-329.54"],
     ["reconvergence", "otp_vendor_test_ctrl_q [31:0]", "lc_ctrl.sv:370.59-370.81"],
     ["reconvergence", "sw_claim_transition_if_q [7:0]", "lc_ctrl.sv:333.44-333.68"],
@@ -4788,15 +4792,10 @@
    ],
    "prim_fifo_async": [
     ["reconvergence", "fifo_rptr_gray_q", "prim_fifo_async.sv:44.25-44.41"],
-    ["reconvergence", "fifo_rptr_gray_q", "prim_fifo_async.sv:44.25-44.41"],
-    ["reconvergence", "fifo_rptr_q", "prim_fifo_async.sv:40.25-40.36"],
     ["reconvergence", "fifo_rptr_q", "prim_fifo_async.sv:40.25-40.36"],
     ["reconvergence", "fifo_wptr_gray_q", "prim_fifo_async.sv:43.25-43.41"],
-    ["reconvergence", "fifo_wptr_gray_q", "prim_fifo_async.sv:43.25-43.41"],
     ["reconvergence", "fifo_wptr_q", "prim_fifo_async.sv:39.25-39.36"],
-    ["reconvergence", "fifo_wptr_q", "prim_fifo_async.sv:39.25-39.36"],
-    ["reconvergence", "storage[0] [111:0]", "prim_fifo_async.sv:47.25-47.32"],
-    ["reconvergence", "storage[0] [63:0]", "prim_fifo_async.sv:47.25-47.32"]
+    ["reconvergence", "storage[0] [111:0]", "prim_fifo_async.sv:47.25-47.32"]
    ],
    "prim_fifo_sync": [
     ["reconvergence", "gen_normal_fifo.storage [101:0]", ""],
@@ -5180,7 +5179,6 @@
     ["reconvergence", "dev_select_outstanding [2:0]", "tlul_socket_1n.sv:108.28-108.50"],
     ["reconvergence", "dev_select_outstanding [2:0]", "tlul_socket_1n.sv:108.28-108.50"],
     ["reconvergence", "dev_select_outstanding [3:0]", "tlul_socket_1n.sv:108.28-108.50"],
-    ["reconvergence", "dev_select_outstanding [4:0]", "tlul_socket_1n.sv:108.28-108.50"],
     ["reconvergence", "dev_select_outstanding [5:0]", "tlul_socket_1n.sv:108.28-108.50"],
     ["reconvergence", "dev_select_outstanding [5:0]", "tlul_socket_1n.sv:108.28-108.50"],
     ["reconvergence", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:107.28-107.47"],

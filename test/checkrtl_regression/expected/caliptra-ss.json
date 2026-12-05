@@ -2,10 +2,10 @@
  "core": "caliptra-ss",
  "status": "ok",
  "top": "caliptra_ss_top_w_stub",
- "violations": 15694,
+ "violations": 15711,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 2346, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 16, "dead": 635, "depth": 741, "dftclk": 53, "dftrst": 7, "dftscan": 2925, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "looppath": 4, "multidriven": 112, "oneclock": 1, "portwidth": 5, "rdc": 62, "reconv": 70, "rststyle": 425, "rstsync": 7, "stuck": 30, "testability": 4062, "undriven": 79, "unused": 3942},
+ "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftrst": 7, "dftscan": 2925, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "multidriven": 112, "oneclock": 1, "portwidth": 5, "rdc": 62, "reconv": 63, "rststyle": 425, "rstsync": 7, "stuck": 30, "testability": 4062, "undriven": 79, "unused": 3942},
  "findings": {
   "cdc": {
    "abr_add_sub_mod": [
@@ -18,7 +18,6 @@
    "abr_ahb_slv_sif": [
     ["logic", "addr [15:0]", "abr_ahb_slv_sif.sv:48.42-48.46"],
     ["logic", "dv", "abr_ahb_slv_sif.sv:43.42-43.44"],
-    ["logic", "err_f", "abr_ahb_slv_sif.sv:53.7-53.12"],
     ["logic", "write", "abr_ahb_slv_sif.sv:46.42-46.47"]
    ],
    "abr_ctrl": [
@@ -130,17 +129,21 @@
    "abr_reg": [
     ["logic", "external_pending", "abr_reg.sv:58.11-58.27"],
     ["logic", "field_storage [0]", "abr_reg.sv:852.21-852.34"],
+    ["logic", "field_storage [3041:469]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [31:1]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [32]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [33]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [354:98]", "abr_reg.sv:852.21-852.34"],
+    ["logic", "field_storage [3553:3042]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [356:355]", "abr_reg.sv:852.21-852.34"],
-    ["logic", "field_storage [430:357]", "abr_reg.sv:852.21-852.34"],
+    ["logic", "field_storage [360:357]", "abr_reg.sv:852.21-852.34"],
+    ["logic", "field_storage [362:361]", "abr_reg.sv:852.21-852.34"],
+    ["logic", "field_storage [430:363]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [432:431]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [436:433]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [437]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [468:438]", "abr_reg.sv:852.21-852.34"],
-    ["logic", "field_storage [5089:469]", "abr_reg.sv:852.21-852.34"],
+    ["logic", "field_storage [5089:3554]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [5091:5090]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [5092]", "abr_reg.sv:852.21-852.34"],
     ["logic", "field_storage [5098:5093]", "abr_reg.sv:852.21-852.34"],
@@ -563,7 +566,6 @@
     ["logic", "q_o [9:0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
     ["logic", "q_o [9:0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
     ["logic", "q_o [9:0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
-    ["logic", "q_o [9:0]", "caliptra_prim_generic_flop.sv:14.28-14.31"],
     ["logic", "q_o [9:0]", "caliptra_prim_generic_flop.sv:14.28-14.31"]
    ],
    "caliptra_prim_generic_flop_en": [
@@ -667,7 +669,6 @@
     ["logic", "state_q [176:0]", "caliptra_prim_trivium.sv:110.35-110.42"]
    ],
    "caliptra_ss_top": [
-    ["logic", "caliptra_ss_otp_state_valid_d", "caliptra_ss_top.sv:1415.11-1415.40"],
     ["logic", "cptra_ss_otp_dft_en_o", "caliptra_ss_top.sv:278.18-278.39"]
    ],
    "caliptra_tlul_adapter_reg": [
@@ -740,7 +741,6 @@
     ["logic", "dout [1:0]", "css_mcu0_beh_lib.sv:26.31-26.35"],
     ["logic", "dout [1:0]", "css_mcu0_beh_lib.sv:26.31-26.35"],
     ["logic", "dout [27:0]", "css_mcu0_beh_lib.sv:26.31-26.35"],
-    ["logic", "dout [2:0]", "css_mcu0_beh_lib.sv:26.31-26.35"],
     ["logic", "dout [2:0]", "css_mcu0_beh_lib.sv:26.31-26.35"],
     ["logic", "dout [2:1]", "css_mcu0_beh_lib.sv:26.31-26.35"],
     ["logic", "dout [2:1]", "css_mcu0_beh_lib.sv:26.31-26.35"],
@@ -1395,51 +1395,8 @@
    ]
   },
   "combloop": {
-   "abr_top": [
-    ["combloop", "abr_reg_hwif_in [9]", "abr_top.sv:311.17-311.32"]
-   ],
-   "caliptra_ss_top": [
-    ["combloop", "mcu_dmi_uncore_en", "caliptra_ss_top.sv:441.18-441.35"]
-   ],
    "caliptra_ss_top_w_stub": [
     ["combloop", "cptra_ss_uart_rx_i", "caliptra_ss_top_w_stub.sv:396.11-396.29"]
-   ],
-   "caliptra_top": [
-    ["combloop", "clear_obf_secrets_debugScanQ", "caliptra_top.sv:318.43-318.71"],
-    ["combloop", "pv_rd_resp [0]", "caliptra_top.sv:305.36-305.46"]
-   ],
-   "dv": [
-    ["combloop", "dv_reg_hwif_in [0]", "dv.sv:56.14-56.28"]
-   ],
-   "ecc_top": [
-    ["combloop", "ecc_reg_hwif_in [1]", "ecc_top.sv:74.19-74.34"]
-   ],
-   "hci": [
-    ["combloop", "hwif_out_o [1349]", "hci.sv:140.38-140.48"]
-   ],
-   "hmac": [
-    ["combloop", "hwif_in [2]", "hmac.sv:103.18-103.25"]
-   ],
-   "i3c": [
-    ["combloop", "arbitration_lost_q", "i3c.sv:493.27-493.45"]
-   ],
-   "kv": [
-    ["combloop", "kv_monitor_alert", "kv.sv:46.18-46.34"]
-   ],
-   "mci_reg_top": [
-    ["combloop", "mci_reg_hwif_out [3081]", "mci_reg_top.sv:50.27-50.43"]
-   ],
-   "mci_top": [
-    ["combloop", "nmi_intr", "mci_top.sv:109.18-109.26"]
-   ],
-   "pv": [
-    ["combloop", "pv_reg_hwif_in [0]", "pv.sv:69.14-69.28"]
-   ],
-   "sha512": [
-    ["combloop", "dest_data_avail", "sha512.sv:146.9-146.24"]
-   ],
-   "soc_ifc_top": [
-    ["combloop", "trng_req", "soc_ifc_top.sv:93.30-93.38"]
    ]
   },
   "dead": {
@@ -2157,8 +2114,11 @@
    "abr_ahb_slv_sif": [
     ["path", "addr [0]", "abr_ahb_slv_sif.sv:48.42-48.46"]
    ],
+   "abr_ctrl": [
+    ["path", "kv_mlkem_msg_nonzero", "abr_ctrl.sv:219.9-219.29"]
+   ],
    "abr_reg": [
-    ["path", "field_storage [363]", "abr_reg.sv:852.21-852.34"]
+    ["path", "field_storage [4546]", "abr_reg.sv:852.21-852.34"]
    ],
    "abr_sample_buffer": [
     ["path", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53"],
@@ -2238,6 +2198,7 @@
     ["path", "txn_active", "axi_sub_rd.sv:118.26-118.36"]
    ],
    "axi_sub_wr": [
+    ["path", "txn_active", "axi_sub_wr.sv:115.26-115.36"],
     ["path", "txn_active", "axi_sub_wr.sv:115.26-115.36"],
     ["path", "txn_active", "axi_sub_wr.sv:115.26-115.36"],
     ["path", "txn_err", "axi_sub_wr.sv:119.26-119.33"]
@@ -2518,6 +2479,9 @@
     ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
     ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
     ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
+    ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
+    ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
+    ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"],
     ["path", "q [0]", "caliptra_prim_subreg.sv:29.25-29.26"]
    ],
    "caliptra_prim_subreg_shadow": [
@@ -2743,13 +2707,13 @@
     ["path", "doutb [0]", "ecc_ram_tdp_file.sv:43.38-43.43"]
    ],
    "ecc_reg": [
-    ["path", "field_storage [2]", "ecc_reg.sv:705.21-705.34"]
+    ["path", "field_storage [911]", "ecc_reg.sv:705.21-705.34"]
    ],
    "entropy_combiner_reg": [
     ["path", "field_storage [6]", "entropy_combiner_reg.sv:589.21-589.34"]
    ],
    "hmac_reg": [
-    ["path", "field_storage [5]", "hmac_reg.sv:759.21-759.34"]
+    ["path", "field_storage [1979]", "hmac_reg.sv:759.21-759.34"]
    ],
    "kmac": [
     ["path", "alerts_q [1]", "kmac.sv:1474.45-1474.53"]
@@ -3071,7 +3035,7 @@
     ["path", "w_mem[15] [127]", "sha512_masked_w_mem.sv:60.16-60.21"]
    ],
    "sha512_reg": [
-    ["path", "field_storage [5]", "sha512_reg.sv:731.21-731.34"]
+    ["path", "field_storage [2524]", "sha512_reg.sv:731.21-731.34"]
    ],
    "sigdecode_h": [
     ["path", "sigdecode_h_error", "sigdecode_h.sv:46.22-46.39"]
@@ -3093,7 +3057,8 @@
     ["path", "field_storage [7311]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ],
    "soc_ifc_top": [
-    ["path", "cptra_error_fatal", "soc_ifc_top.sv:91.30-91.47"]
+    ["path", "cptra_error_fatal", "soc_ifc_top.sv:91.30-91.47"],
+    ["path", "cptra_error_non_fatal", "soc_ifc_top.sv:92.30-92.51"]
    ],
    "sub2tlul": [
     ["path", "cur_txn [0]", "sub2tlul.sv:84.17-84.24"]
@@ -4525,14 +4490,6 @@
     ["inferred", "en_ff", "css_mcu0_beh_lib.sv:777.11-777.16"]
    ]
   },
-  "looppath": {
-   "rvdff": [
-    ["clock", "dout", "beh_lib.sv:26.31-26.35"],
-    ["clock", "dout [0]", "beh_lib.sv:26.31-26.35"],
-    ["clock", "dout [0]", "beh_lib.sv:26.31-26.35"],
-    ["clock", "dout [0]", "beh_lib.sv:26.31-26.35"]
-   ]
-  },
   "multidriven": {
    "kv_reg": [
     ["multidriven", "genblk2[0].load_next_c", "kv_reg.sv:194.29-194.40"],
@@ -4727,7 +4684,7 @@
     ["logic", "field_storage [6140]", "mci_reg.sv:6344.21-6344.34"],
     ["logic", "field_storage [6141]", "mci_reg.sv:6344.21-6344.34"],
     ["logic", "field_storage [6558:6335]", "mci_reg.sv:6344.21-6344.34"],
-    ["logic", "field_storage [7035:6972]", "mci_reg.sv:6344.21-6344.34"],
+    ["logic", "field_storage [7067:6972]", "mci_reg.sv:6344.21-6344.34"],
     ["logic", "field_storage [7195:7068]", "mci_reg.sv:6344.21-6344.34"],
     ["logic", "field_storage [7462:7330]", "mci_reg.sv:6344.21-6344.34"],
     ["logic", "field_storage [7912:7463]", "mci_reg.sv:6344.21-6344.34"],
@@ -4824,11 +4781,6 @@
     ["reconvergence", "dout [9:3]", "css_mcu0_beh_lib.sv:26.31-26.35"],
     ["reconvergence", "dout [9:6]", "css_mcu0_beh_lib.sv:26.31-26.35"]
    ],
-   "mci_reg": [
-    ["reconvergence", "field_storage [7067:7036]", "mci_reg.sv:6344.21-6344.34"],
-    ["reconvergence", "field_storage [7067:7036]", "mci_reg.sv:6344.21-6344.34"],
-    ["reconvergence", "field_storage [7067:7036]", "mci_reg.sv:6344.21-6344.34"]
-   ],
    "mci_reg_top": [
     ["reconvergence", "all_error_fatal", "mci_reg_top.sv:117.18-117.33"],
     ["reconvergence", "all_error_non_fatal", "mci_reg_top.sv:118.18-118.37"]
@@ -4840,13 +4792,7 @@
     ["reconvergence", "dout [2:0]", "beh_lib.sv:26.31-26.35"],
     ["reconvergence", "dout [31:0]", "beh_lib.sv:26.31-26.35"],
     ["reconvergence", "dout [3:0]", "beh_lib.sv:26.31-26.35"],
-    ["reconvergence", "dout [4:0]", "beh_lib.sv:26.31-26.35"],
-    ["reconvergence", "dout [63:0]", "beh_lib.sv:26.31-26.35"]
-   ],
-   "skidbuffer": [
-    ["reconvergence", "BUF_STAGE.r_data [74:43]", ""],
-    ["reconvergence", "BUF_STAGE.r_data [74:43]", ""],
-    ["reconvergence", "BUF_STAGE.r_data [74:43]", ""]
+    ["reconvergence", "dout [4:0]", "beh_lib.sv:26.31-26.35"]
    ]
   },
   "rststyle": {

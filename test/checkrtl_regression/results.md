@@ -17,14 +17,14 @@ Written by `test/checkrtl_regression.py --update`; do not edit. The same data, w
 | cva6-rv32 | CVA6, cv32a6_imac_sv32 | `cva6` | ok | 44,481 | 1,462 | 0 | 8 | 1,521 | 34 | 2,860 |
 | earlgrey-surelog | OpenTitan Earlgrey (Surelog submodule copy), with its SDC and waivers | `top_earlgrey` | ok | 77,900 | 5,975 | 1,149 | 14 | 1,719 | 37 | 3,708 |
 | black-parrot-unicore | BlackParrot (Surelog submodule copy), bp_unicore | `bp_unicore` | ok | 15,232 | 1,839 | 0 | 45 | 7,653 | 61 | 6,085 |
-| caliptra | Caliptra, caliptra_top | `caliptra_top` | ok | 204,838 | 6,474 | 0 | 24 | 3,283 | 321 | 23,553 |
+| caliptra | Caliptra, caliptra_top | `caliptra_top` | ok | 204,838 | 6,202 | 0 | 24 | 3,283 | 321 | 23,553 |
 | pavona-egret | Pavona, top_egret | `top_egret` | ok | 149,451 | 13,530 | 0 | 66 | 5,317 | 318 | 10,126 |
-| pavona-dragonfly | Pavona, top_dragonfly | `top_dragonfly` | ok | 176,385 | 11,628 | 0 | 83 | 6,303 | 488 | 12,027 |
-| earlgrey | OpenTitan Earlgrey (lowRISC/opentitan) | `top_earlgrey` | ok | 154,181 | 13,961 | 0 | 82 | 5,473 | 645 | 11,471 |
+| pavona-dragonfly | Pavona, top_dragonfly | `top_dragonfly` | ok | 176,385 | 11,614 | 0 | 83 | 6,303 | 488 | 12,027 |
+| earlgrey | OpenTitan Earlgrey (lowRISC/opentitan) | `top_earlgrey` | ok | 154,181 | 13,956 | 0 | 82 | 5,473 | 645 | 11,471 |
 | opentitan-otbn | OpenTitan IP, otbn | `otbn` | ok | 21,903 | 750 | 0 | 10 | 948 | 10 | 1,284 |
 | opentitan-rv-core-ibex | OpenTitan IP, rv_core_ibex | `rv_core_ibex` | ok | 13,053 | 1,069 | 0 | 8 | 902 | 6 | 548 |
-| caliptra-ss | Caliptra Subsystem, caliptra_ss_top_w_stub | `caliptra_ss_top_w_stub` | ok | 350,852 | 15,694 | 0 | 64 | 5,837 | 900 | 33,525 |
-| adams-bridge | Adams Bridge, abr_top | `abr_top` | ok | 40,700 | 846 | 0 | 5 | 529 | 52 | 6,464 |
+| caliptra-ss | Caliptra Subsystem, caliptra_ss_top_w_stub | `caliptra_ss_top_w_stub` | ok | 350,852 | 15,711 | 0 | 64 | 5,837 | 900 | 33,525 |
+| adams-bridge | Adams Bridge, abr_top | `abr_top` | ok | 40,700 | 845 | 0 | 5 | 529 | 52 | 6,464 |
 | black-parrot | BlackParrot, bp_processor | `bp_processor` | ok | 32,920 | 3,400 | 0 | 71 | 11,100 | 228 | 8,615 |
 | scr1 | Syntacore SCR1, scr1_top_ahb | `scr1_top_ahb` | ok | 2,887 | 581 | 0 | 1 | 216 | 0 | 89 |
 | veer-eh1 | VeeR EH1, veer_wrapper | `veer_wrapper` | ok | 15,512 | 1,022 | 0 | 5 | 524 | 4 | 368 |
@@ -45,8 +45,8 @@ Written by `test/checkrtl_regression.py --update`; do not edit. The same data, w
 | boom | BOOM, ExampleRocketSystem | `ExampleRocketSystem` | ok | 376,658 | 112,265 | 0 | 173 | 11,878 | 155 | 3,532 |
 | rocket-chip | Rocket Chip, ExampleRocketSystem | `ExampleRocketSystem` | ok | 59,410 | 29,022 | 0 | 25 | 2,758 | 19 | 891 |
 | gemmini | Gemmini, ExampleRocketSystem | `ExampleRocketSystem` | ok | 412,510 | 57,803 | 0 | 40 | 5,547 | 38 | 2,784 |
-| xiangshan | XiangShan core (checked-in RTL), XSTop | `XSTop` | ok | 981,883 | 105,346 | 0 | 178 | 23,426 | 144 | 8,090 |
-| xiangshan-gen | XiangShan core (generated), XSTop | `XSTop` | ok | 1,484,305 | 177,506 | 0 | 315 | 35,810 | 582 | 12,138 |
+| xiangshan | XiangShan core (checked-in RTL), XSTop | `XSTop` | ok | 981,883 | 105,373 | 0 | 178 | 23,426 | 144 | 8,090 |
+| xiangshan-gen | XiangShan core (generated), XSTop | `XSTop` | ok | 1,484,305 | 177,533 | 0 | 315 | 35,810 | 582 | 12,138 |
 | xiangshan-lib | XS-Verilog-Library, fpdiv_scalar_r64 | `fpdiv_scalar_r64` | ok | 338 | 190 | 0 | 1 | 87 | 0 | 63 |
 | openpiton | OpenPiton, chip | `chip` | ok | 671,036 | 45,024 | 0 | 36 | 4,156 | 38 | 3,105 |
 | biriscv | biRISC-V, riscv_top | `riscv_top` | ok | 8,431 | 352 | 0 | 1 | 169 | 1 | 162 |
@@ -73,8 +73,8 @@ Written by `test/checkrtl_regression.py --update`; do not edit. The same data, w
 | register-interface | PULP register_interface, axi_to_reg_v2 | `axi_to_reg_v2` | ok | 185 | 201 | 0 | 1 | 122 | 0 | 67 |
 | verilog-ethernet | verilog-ethernet, udp_complete_64 | `udp_complete_64` | ok | 5,536 | 198 | 0 | 1 | 130 | 1 | 119 |
 | verilog-pcie | verilog-pcie, pcie_us_if | `pcie_us_if` | ok | 10,490 | 233 | 0 | 1 | 106 | 0 | 87 |
-| hdmi | hdl-util hdmi, hdmi | `hdmi` | ok | 551 | 116 | 0 | 0 | 64 | 0 | 96 |
-| **65 of 68 checked** |  |  |  | 6,838,308 | 714,720 | 1,149 | 1,586 | 35,810 | 4,671 | 33,525 |
+| hdmi | hdl-util hdmi, hdmi | `hdmi` | ok | 551 | 115 | 0 | 0 | 64 | 0 | 96 |
+| **65 of 68 checked** |  |  |  | 6,838,308 | 714,498 | 1,149 | 1,586 | 35,810 | 4,671 | 33,525 |
 
 Not checked:
 

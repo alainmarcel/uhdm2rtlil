@@ -2,16 +2,11 @@
  "core": "adams-bridge",
  "status": "ok",
  "top": "abr_top",
- "violations": 846,
+ "violations": 845,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"combloop": 1, "dead": 2, "depth": 7, "dftscore": 6, "dftx": 2, "rststyle": 112, "stuck": 16, "testability": 458, "unused": 242},
+ "rules": {"dead": 2, "depth": 7, "dftscore": 6, "dftx": 2, "rststyle": 112, "stuck": 16, "testability": 458, "unused": 242},
  "findings": {
-  "combloop": {
-   "abr_top": [
-    ["combloop", "abr_reg_hwif_in [56]", "abr_top.sv:311.17-311.32"]
-   ]
-  },
   "dead": {
    "abr_prim_count": [
     ["instance", "gen_cnts[1].cnt_unforced_q [4:0]", ""]
