@@ -117,6 +117,20 @@ back on the copies it holds, and `checkrtl_models -write <directory>` writes
 them out as files. `checkrtl_models -list` shows which files a given
 installation finds.
 
+### Optimization level
+
+`yosys-config --build`, which compiles the plugin, passes no optimization
+level, so the build rule adds one: `-O2` (`-O0 -g` in a Debug build). The
+same flags go to `extract_clocks_resets.so`; the reader is a CMake target
+and takes the level of the build type (`-O3` in Release). To override the
+level of all three plugins:
+
+```bash
+cmake -DUHDM2RTLIL_PLUGIN_OPT_FLAGS="-O1 -g" ..
+```
+
+The configure step prints the flags in use (`Plugin optimization: ...`).
+
 ## The connectivity graph
 
 RTLIL does not record who drives or reads a wire. That information is spread

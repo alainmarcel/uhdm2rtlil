@@ -23,6 +23,30 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the type of build, options are: Debug Release." FORCE)
 endif()
 
+# Optimization level of the three Yosys plugins this project builds:
+# uhdm2rtlil.so (the reader), checkrtl.so and extract_clocks_resets.so.
+#
+# The reader is a CMake target and takes the level of the build type
+# (Release: -O3).  The other two are built by `yosys-config --build`, which
+# passes NO optimization level, so without a flag they are compiled at -O0:
+# checkrtl ran several times slower that way.  They get -O2 (Debug: -O0 -g).
+#
+# Not set by default.  To override the level of all three, for example
+#   cmake -DUHDM2RTLIL_PLUGIN_OPT_FLAGS="-O1 -g" ..
+set(UHDM2RTLIL_PLUGIN_OPT_FLAGS "" CACHE STRING
+    "Optimization flags of the Yosys plugins (reader, checkrtl, extract_clocks_resets); empty: by build type")
+if(UHDM2RTLIL_PLUGIN_OPT_FLAGS)
+  separate_arguments(PLUGIN_OPT_FLAGS UNIX_COMMAND "${UHDM2RTLIL_PLUGIN_OPT_FLAGS}")
+  set(READER_OPT_FLAGS ${PLUGIN_OPT_FLAGS})
+elseif(CMAKE_BUILD_TYPE STREQUAL "Debug")
+  set(PLUGIN_OPT_FLAGS -O0 -g)
+  set(READER_OPT_FLAGS "")
+else()
+  set(PLUGIN_OPT_FLAGS -O2)
+  set(READER_OPT_FLAGS "")
+endif()
+message(STATUS "Plugin optimization: checkrtl / extract_clocks_resets '${PLUGIN_OPT_FLAGS}', reader '${READER_OPT_FLAGS}' after the ${CMAKE_BUILD_TYPE} flags")
+
 # Build Surelog using CMake
 # Surelog links tcmalloc when the system has it (SURELOG_WITH_TCMALLOC
 # defaults ON), and the uhdm2rtlil plugin inherits that link from the
@@ -175,6 +199,11 @@ target_include_directories(uhdm2rtlil PRIVATE
     ${INSTALL_DIR}/share/yosys/include
 )
 
+# An explicit override comes after the build type's flags, so it wins.
+if(READER_OPT_FLAGS)
+  target_compile_options(uhdm2rtlil PRIVATE ${READER_OPT_FLAGS})
+endif()
+
 # Add compiler warning flags - treat all warnings as errors
 target_compile_options(uhdm2rtlil PRIVATE
     -Wall
@@ -243,7 +272,7 @@ set(YOSYS_CONFIG ${INSTALL_DIR}/bin/yosys-config)
 # rebuilt whenever the yosys it loads into changes.
 add_custom_command(
     OUTPUT ${EXTRACT_CR_SO}
-    COMMAND ${YOSYS_CONFIG} --build ${EXTRACT_CR_SO} ${EXTRACT_CR_SRC}
+    COMMAND ${YOSYS_CONFIG} --build ${EXTRACT_CR_SO} ${EXTRACT_CR_SRC} ${PLUGIN_OPT_FLAGS}
     DEPENDS ${EXTRACT_CR_SRC} yosys ${INSTALL_DIR}/bin/yosys
     COMMENT "Building extract_clocks_resets Yosys plugin"
 )
@@ -317,11 +346,10 @@ add_custom_command(
     DEPENDS ${CHECKRTL_MODEL_FILES} ${CHECKRTL_DIR}/models_embed.cmake yosys
     COMMENT "Installing the checkrtl models"
 )
-# yosys-config --build passes no optimization level: without -O2 the plugin
-# is compiled at -O0 and the checks run several times slower.
+# The optimization level: see UHDM2RTLIL_PLUGIN_OPT_FLAGS at the top.
 add_custom_command(
     OUTPUT ${CHECKRTL_SO}
-    COMMAND ${YOSYS_CONFIG} --build ${CHECKRTL_SO} ${CHECKRTL_SOURCES} -Wall -Werror -O2
+    COMMAND ${YOSYS_CONFIG} --build ${CHECKRTL_SO} ${CHECKRTL_SOURCES} -Wall -Werror ${PLUGIN_OPT_FLAGS}
             -I${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen
     COMMAND ${CMAKE_COMMAND} -E make_directory ${INSTALL_DIR}/share/yosys/plugins
     COMMAND ${CMAKE_COMMAND} -E copy ${CHECKRTL_SO} ${INSTALL_DIR}/share/yosys/plugins/checkrtl.so
