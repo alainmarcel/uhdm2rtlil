@@ -105,6 +105,52 @@ static void promote_programs_to_modules(UHDM::design* d) {
     }
 }
 
+// An interface connection is expanded member by member, and the member list
+// comes from the INTERFACE (its variables, nets and its own ports).  A child
+// that takes it through a MODPORT declares only the members the modport
+// exposes, so an interface's own port -- `clk` of pulp's
+// hwpe_stream_intf_stream -- was connected as `pop_o.clk` / `pop_o[0].clk` to
+// a cell with no such port, and `hierarchy -check` rejected it (#1821).  Run
+// after the whole import (a child paramod can be created after the cell that
+// instantiates it): drop a dotted member connection the child does not declare
+// as a port, but only when the child's interface port IS flattened (it has
+// other `<port>.` / `<port>[` member ports), so an unknown child is left alone.
+static void drop_unexposed_iface_member_conns(RTLIL::Design* design, bool debug)
+{
+    for (auto mod : design->modules())
+        for (auto cell : mod->cells()) {
+            RTLIL::Module* cm = design->module(cell->type);
+            if (!cm) continue;
+            std::vector<RTLIL::IdString> drop;
+            for (auto& conn : cell->connections()) {
+                std::string pn = ustr(conn.first);
+                if (pn.empty() || pn[0] != '\\') continue;
+                size_t dot = pn.find('.');
+                if (dot == std::string::npos) continue;
+                if (RTLIL::Wire* pw = cm->wire(conn.first); pw && pw->port_id) continue;
+                std::string base = pn.substr(0, std::min(dot, pn.find('[')));
+                bool flattened = false;
+                for (auto w : cm->wires()) {
+                    if (!w->port_id) continue;
+                    std::string wn = w->name.str();
+                    if (wn.size() > base.size() && wn.compare(0, base.size(), base) == 0 &&
+                        (wn[base.size()] == '.' || wn[base.size()] == '[')) {
+                        flattened = true;
+                        break;
+                    }
+                }
+                if (flattened) drop.push_back(conn.first);
+            }
+            for (auto& id : drop) {
+                if (debug)
+                    log("UHDM: dropping connection %s of %s: not a port of %s "
+                        "(its modport does not expose it)\n", ustr(id).c_str(),
+                        ustr(cell->name).c_str(), ustr(cell->type).c_str());
+                cell->unsetPort(id);
+            }
+        }
+}
+
 // Main UHDM frontend pass
 struct ReadUHDMPass : public Frontend {
     ReadUHDMPass() : Frontend("=read_uhdm", "read UHDM design") {}
@@ -242,7 +288,8 @@ struct ReadUHDMPass : public Frontend {
         importer.mode_formal = formal;
         importer.allow_undefined_modules = allow_undefined_modules;
         importer.import_design(uhdm_design);
-        
+        drop_unexposed_iface_member_conns(design, debug);
+
         log("Successfully imported %zu modules from UHDM.\n", 
             uhdm_design->AllModules()->size());
     }

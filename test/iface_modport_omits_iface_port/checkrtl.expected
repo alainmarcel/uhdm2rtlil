@@ -1,0 +1,38 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 11
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. fence#(N=2).clk_i  [unused]  dut.sv:21.16-21.21
+        input port is never used (1 bit)
+    2. dut.a[0].clk  [unused]  dut.sv:6.34-6.37
+        wire is never used (1 bit) [same net as \clk, \a[1].clk and 4 more]
+    3. dut.a[1].clk  [unused]  dut.sv:6.34-6.37
+        wire is never used (1 bit) [same net as \clk, \a[0].clk and 4 more]
+    4. dut.b[0].clk  [unused]  dut.sv:6.34-6.37
+        wire is never used (1 bit) [same net as \clk, \a[0].clk and 4 more]
+    5. dut.b[1].clk  [unused]  dut.sv:6.34-6.37
+        wire is never used (1 bit) [same net as \clk, \a[0].clk and 4 more]
+    6. dut.s.clk  [unused]  dut.sv:6.34-6.37
+        wire is never used (1 bit) [same net as \clk, \a[0].clk and 4 more]
+    7. dut.s.ready  [unused]  dut.sv:8.15-8.20
+        wire is driven but never used (1 bit); driven by: port push_i.ready[0] of cell
+        gen_fence.i_fifo (fifo1)
+    8. dut.t.clk  [unused]  dut.sv:6.34-6.37
+        wire is never used (1 bit) [same net as \clk, \a[0].clk and 4 more]
+    9. fifo1.clk_i  [unused]  dut.sv:14.27-14.32
+        input port is never used (1 bit)
+   10. fifo1.pop_o.ready  [unused]  dut.sv:8.15-8.20
+        input port is never used (1 bit) [same net as \push_i.ready]
+   11. fifo1.push_i.ready  [unused]  dut.sv:8.15-8.20
+        output port is not read by any instance of the module (1 bit) [same net as \pop_o.ready]
+
+Summary
+  rule           violations   waived
+  unused                 11        0
+  total                  11        0
+==== end of checkrtl report ====

@@ -1,0 +1,13 @@
+read_uhdm slpp_all/surelog.uhdm
+# The interface's own port `clk` is not in either modport: no cell may be
+# connected through a `<port>.clk` / `<port>[i].clk` the child does not declare
+# (#1821).  hierarchy -check rejects such a cell.
+hierarchy -check -top dut
+proc
+flatten
+opt
+sat -verify -prove dout 16'h3412 -set d 16'h3512
+sat -verify -prove vo 2'b10 -set v 2'b10
+sat -verify -prove ro 2'b01 -set r 2'b01
+sat -verify -prove fd 8'hf0 -set d 16'h000f
+sat -verify -prove fv 1 -set v 2'b01

@@ -3843,10 +3843,43 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                         // over every element the module knows.
                         {
                             std::string rn = std::string(ref->VpiName());
+                            // The array may also be this module's OWN
+                            // interface-array PORT passed through whole
+                            // (pulpissimo fc_subsystem's `l2_hwpe_master
+                            // [NB_HWPE_PORTS-1:0]` -> fc_hwpe, #1821).  Then
+                            // no interface instance is recorded for it, only
+                            // the per-element member wires the port import
+                            // created (`l2_hwpe_master[k].req`), so take the
+                            // member list from the bound element interface.
+                            std::vector<std::string> port_members;
                             if (!rn.empty() && rn != std::string(iface->VpiName()) &&
-                                iface_inst_vars_.count(rn + "[0]")) {
+                                !iface_inst_vars_.count(rn + "[0]")) {
+                                auto add_m = [&](const UHDM::any* v) {
+                                    std::string vn = std::string(v->VpiName());
+                                    if (!vn.empty()) port_members.push_back(vn);
+                                };
+                                if (iface->Variables())
+                                    for (auto v : *iface->Variables()) add_m(v);
+                                if (iface->Nets())
+                                    for (auto n : *iface->Nets()) add_m(n);
+                                bool any0 = false;
+                                for (auto& m : port_members)
+                                    if (name_map.count(rn + "[0]." + m)) { any0 = true; break; }
+                                if (!any0) port_members.clear();
+                            }
+                            auto elem_members = [&](const std::string& elem)
+                                    -> const std::vector<std::string>* {
+                                auto it = iface_inst_vars_.find(elem);
+                                if (it != iface_inst_vars_.end()) return &it->second;
+                                if (port_members.empty()) return nullptr;
+                                for (auto& m : port_members)
+                                    if (name_map.count(elem + "." + m)) return &port_members;
+                                return nullptr;
+                            };
+                            if (!rn.empty() && rn != std::string(iface->VpiName()) &&
+                                elem_members(rn + "[0]")) {
                                 int bound = 0, nelem = 0;
-                                while (iface_inst_vars_.count(rn + "[" + std::to_string(nelem) + "]")) nelem++;
+                                while (elem_members(rn + "[" + std::to_string(nelem) + "]")) nelem++;
                                 // Pair by POSITION when both declared ranges
                                 // are known (see iface_array_decl_range).
                                 int aL = 0, aR = nelem - 1, fL = 0, fR = nelem - 1;
@@ -3858,8 +3891,9 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                                     int ai = array_ordinal_index(aL, aR, k);
                                     int fi = array_ordinal_index(fL, fR, k);
                                     std::string elem = rn + "[" + std::to_string(ai) + "]";
-                                    if (!iface_inst_vars_.count(elem)) continue;
-                                    for (auto &var_name : iface_inst_vars_[elem]) {
+                                    auto members = elem_members(elem);
+                                    if (!members) continue;
+                                    for (auto &var_name : *members) {
                                         std::string full_signal_name = elem + "." + var_name;
                                         if (!name_map.count(full_signal_name)) continue;
                                         cell->setPort(RTLIL::escape_id(port_name + "[" + std::to_string(fi) + "]." + var_name),
@@ -4290,7 +4324,7 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
     } else {
         uhdm_trace("UHDM: No ports found for instance\n");
     }
-    
+
     // Set parameters on the cell
     //for (const auto& [pname, pval] : params) {
     //    cell->setParam(RTLIL::escape_id(pname), pval);
