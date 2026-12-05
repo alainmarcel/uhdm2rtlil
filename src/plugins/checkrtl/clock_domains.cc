@@ -390,7 +390,7 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	int m = int(mode);
 	auto memo = trace_memo_[m].find(start);
 	if (memo != trace_memo_[m].end())
-		return memo->second;
+		return *memo->second;
 	if (!trace_in_progress_[m].insert(start).second)
 		return empty; // depends on itself: no new root on this path
 	Traced result;
@@ -580,28 +580,35 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	for (auto set : {&result.roots, &result.dividers, &result.direct_roots, &result.held, &result.latched_roots})
 		std::sort(set->begin(), set->end());
 	trace_in_progress_[m].erase(start);
-	Traced &stored = trace_memo_[m][start] = result;
-	// Number the content: the same as an earlier trace of the module, or new.
+	// One copy per content: the bits of a bus that goes through one cone of
+	// logic have thousands of traces with the same roots and dividers, each
+	// of them thousands of entries long.
 	uint64_t hash = 1469598103934665603ull;
 	auto mix = [&](uint64_t v) { hash = (hash ^ v) * 1099511628211ull; };
-	for (auto set : {&stored.roots, &stored.dividers, &stored.direct_roots, &stored.held, &stored.latched_roots}) {
+	for (auto set : {&result.roots, &result.dividers, &result.direct_roots, &result.held, &result.latched_roots}) {
 		mix(set->size());
 		for (uint32_t id : *set)
 			mix(id);
 	}
-	mix((stored.through_logic ? 1 : 0) | (stored.through_loop ? 2 : 0) | (stored.logic_then_register ? 4 : 0));
+	mix((result.through_logic ? 1 : 0) | (result.through_loop ? 2 : 0) | (result.logic_then_register ? 4 : 0));
 	std::vector<const Traced *> &same_hash = trace_contents_[hash];
+	const Traced *stored = nullptr;
 	for (const Traced *other : same_hash)
-		if (other->roots == stored.roots && other->dividers == stored.dividers && other->direct_roots == stored.direct_roots &&
-		    other->held == stored.held && other->latched_roots == stored.latched_roots &&
-		    other->through_logic == stored.through_logic && other->through_loop == stored.through_loop &&
-		    other->logic_then_register == stored.logic_then_register)
-			stored.content = other->content;
-	if (stored.content == 0) {
-		stored.content = ++trace_content_count_;
-		same_hash.push_back(&stored);
+		if (other->roots == result.roots && other->dividers == result.dividers && other->direct_roots == result.direct_roots &&
+		    other->held == result.held && other->latched_roots == result.latched_roots &&
+		    other->through_logic == result.through_logic && other->through_loop == result.through_loop &&
+		    other->logic_then_register == result.logic_then_register)
+			stored = other;
+	if (stored == nullptr) {
+		result.content = uint32_t(trace_store_.size()) + 1;
+		for (auto set : {&result.roots, &result.dividers, &result.direct_roots, &result.held, &result.latched_roots})
+			set->shrink_to_fit();
+		trace_store_.push_back(std::move(result));
+		stored = &trace_store_.back();
+		same_hash.push_back(stored);
 	}
-	return stored;
+	trace_memo_[m][start] = stored;
+	return *stored;
 }
 
 DesignSeq::DesignSeq(const DesignGraph &design, const DesignCombGraph &comb, const SyncModules &sync_modules)

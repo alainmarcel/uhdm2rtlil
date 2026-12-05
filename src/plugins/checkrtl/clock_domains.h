@@ -55,6 +55,7 @@
 #ifndef CHECKRTL_CLOCK_DOMAINS_H
 #define CHECKRTL_CLOCK_DOMAINS_H
 
+#include <deque>
 #include <map>
 #include <memory>
 #include <set>
@@ -235,10 +236,10 @@ private:
 	// raw_roots() is computed on demand.
 	mutable std::vector<LocalRoot> roots_;
 	mutable std::map<std::tuple<int, BitId, uint32_t, uint32_t>, uint32_t> root_ids_;
-	mutable std::unordered_map<CombNode, Traced> trace_memo_[2];
+	mutable std::unordered_map<CombNode, const Traced *> trace_memo_[2]; // into trace_store_
+	mutable std::deque<Traced> trace_store_;                            // one per content
 	mutable std::set<CombNode> trace_in_progress_[2];
 	mutable std::unordered_map<uint64_t, std::vector<const Traced *>> trace_contents_;
-	mutable uint32_t trace_content_count_ = 0;
 };
 
 // One ModuleSeq per module, built children first.

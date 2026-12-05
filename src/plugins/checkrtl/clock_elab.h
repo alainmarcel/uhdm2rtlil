@@ -139,12 +139,42 @@ struct DesignCdc::Elab {
 		bool all_direct = false;          // ... and reaches none through a register
 	};
 
+	// One copy of each distinct trace: the nets of an instance, and the
+	// instances of a module, share most of theirs.
+	std::deque<GTrace> gtrace_store;
+	std::unordered_map<uint64_t, std::vector<const GTrace *>> gtrace_by_hash;
+	const GTrace *shared(GTrace &&t)
+	{
+		uint64_t hash = 1469598103934665603ull;
+		auto mix = [&](uint64_t v) { hash = (hash ^ v) * 1099511628211ull; };
+		for (auto set : {&t.roots, &t.dividers, &t.direct, &t.held}) {
+			mix(set->size());
+			for (uint32_t id : *set)
+				mix(id);
+		}
+		auto flags = [](const GTrace &g) {
+			return (g.through_logic ? 1 : 0) | (g.through_loop ? 2 : 0) | (g.logic_then_register ? 4 : 0) |
+			       (g.has_direct_root ? 8 : 0) | (g.all_direct ? 16 : 0);
+		};
+		mix(flags(t));
+		std::vector<const GTrace *> &same_hash = gtrace_by_hash[hash];
+		for (const GTrace *other : same_hash)
+			if (other->roots == t.roots && other->dividers == t.dividers && other->direct == t.direct &&
+			    other->held == t.held && flags(*other) == flags(t))
+				return other;
+		for (auto set : {&t.roots, &t.dividers, &t.direct, &t.held})
+			set->shrink_to_fit();
+		gtrace_store.push_back(std::move(t));
+		same_hash.push_back(&gtrace_store.back());
+		return same_hash.back();
+	}
+
 	// Per instance.
 	struct Ctx {
 		std::vector<int> children; // by index in seq->insts()
-		std::map<std::pair<uint32_t, int>, GTrace> groots; // (local root, mode) -> design level
+		std::map<std::pair<uint32_t, int>, const GTrace *> groots; // (local root, mode) -> design level
 		std::set<std::pair<uint32_t, int>> groots_busy;
-		std::map<std::pair<CombNode, int>, GTrace> gtraces; // (net, mode) -> design level
+		std::map<std::pair<CombNode, int>, const GTrace *> gtraces; // (net, mode) -> design level
 		std::vector<DomainId> reg_domain[2];
 		// What arrives on / leaves by each port bit: (set of domains, and
 		// whether the value is an untouched copy of a launching register).
@@ -244,7 +274,7 @@ struct DesignCdc::Elab {
 		auto key = std::make_pair(local, int(mode));
 		auto memo = ctx[ci].groots.find(key);
 		if (memo != ctx[ci].groots.end())
-			return memo->second;
+			return *memo->second;
 		if (!ctx[ci].groots_busy.insert(key).second)
 			return empty;
 		const Instance inst = dc.instances_[ci];
@@ -282,7 +312,7 @@ struct DesignCdc::Elab {
 			}
 		}
 		ctx[ci].groots_busy.erase(key);
-		return ctx[ci].groots[key] = result;
+		return *(ctx[ci].groots[key] = shared(std::move(result)));
 	}
 
 	// A net of an instance, traced to the design's roots.
@@ -297,7 +327,7 @@ struct DesignCdc::Elab {
 		auto key = std::make_pair(net, int(mode));
 		auto memo = ctx[ci].gtraces.find(key);
 		if (memo != ctx[ci].gtraces.end())
-			return memo->second;
+			return *memo->second;
 		const ModuleSeq::Traced &local = dc.instances_[ci].seq->trace(net, mode);
 		result.through_logic = local.through_logic;
 		result.through_loop = local.through_loop;
@@ -356,7 +386,7 @@ struct DesignCdc::Elab {
 		result.held.erase(std::remove_if(result.held.begin(), result.held.end(),
 						 [&](uint32_t id) { return std::binary_search(plain.begin(), plain.end(), id); }),
 				  result.held.end());
-		return ctx[ci].gtraces[key] = std::move(result);
+		return *(ctx[ci].gtraces[key] = shared(std::move(result)));
 	}
 
 	// The roots that make the domain of a clock.  A root reached through a
