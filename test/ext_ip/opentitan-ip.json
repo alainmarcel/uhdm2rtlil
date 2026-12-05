@@ -18,11 +18,13 @@
     "opentitan/hw/vendor/pulp_riscv_dbg/src/*.sv",
     "opentitan/hw/vendor/pulp_riscv_dbg/debug_rom/*.sv",
     "opentitan/hw/vendor/pulp_common_cells/src/*.sv",
-    "opentitan/hw/top_earlgrey/rtl/autogen/testing/*.sv"
+    "opentitan/hw/top_earlgrey/rtl/autogen/testing/*.sv",
+    "opentitan/hw/vendor/lowrisc_ibex/rtl/*.sv"
   ],
   "incdirs": [
     "opentitan/hw/ip/prim/rtl",
-    "opentitan/hw/ip/bkdr_loader/rtl"
+    "opentitan/hw/ip/bkdr_loader/rtl",
+    "opentitan/hw/dv/sv/dv_utils"
   ],
   "defines": [
     "SYNTHESIS"
@@ -56,7 +58,8 @@
     "roots: hw/vendor/pulp_riscv_dbg + pulp_common_cells": "CLOSURE, not sweep targets (sweep_paths keeps the rows to OpenTitan's own IP): rv_dm and lc_ctrl's JTAG TAP are built over the vendored RISC-V debug module, so without dm_pkg read_slang reports \"unknown class or package 'dm'\" and lc_ctrl's DMI ports collapse to 1 bit and then drive constants.  pulp_common_cells is what that debug module is built on.",
     "roots: top_earlgrey/rtl/autogen/testing": "lc_ctrl's life-cycle TOKENS live in a generated, top-specific package (`lc_ctrl_token_pkg`), so without this directory read_slang reports \"unknown package 'lc_ctrl_token_pkg'\" and the row has no reference.",
     "exclude_srcs: dmi_bscane_tap.sv": "a XILINX-only FPGA JTAG tap in the vendored debug module: it instantiates the hard macro `BSCANE2`, which no generic closure defines, and it is an ALTERNATIVE to the tap the generic flow uses rather than something the design needs.  Leaving it in cost lc_ctrl and rv_dm their read_slang reference (\"unknown module 'BSCANE2'\").",
-    "^chip_earlgrey_ / ^top_earlgrey$ / ^earlgrey_pd_": "CHIP tops, not IP blocks: this family's scope is the IP library, and a chip top needs its analog model and pad ring, which are deliberately not in this closure (`chip_earlgrey_asic` elab-fails for exactly that reason).  The chip top has its own route -- test/opentitan_equiv/scripts/fusesoc_closure.py resolves `lowrisc:systems:top_earlgrey` to 635 files with 0 unresolved cores and read_uhdm reads it clean -- and belongs in a family of its own; read_uhdm reads it in 5.3 GB."
+    "^chip_earlgrey_ / ^top_earlgrey$ / ^earlgrey_pd_": "CHIP tops, not IP blocks: this family's scope is the IP library, and a chip top needs its analog model and pad ring, which are deliberately not in this closure (`chip_earlgrey_asic` elab-fails for exactly that reason).  The chip top has its own route -- test/opentitan_equiv/scripts/fusesoc_closure.py resolves `lowrisc:systems:top_earlgrey` to 635 files with 0 unresolved cores and read_uhdm reads it clean -- and belongs in a family of its own; read_uhdm reads it in 5.3 GB.",
+    "roots: hw/vendor/lowrisc_ibex/rtl": "CLOSURE, not sweep targets (sweep_paths keeps the rows to OpenTitan's own IP): rv_core_ibex instantiates ibex_top and reads ibex_pkg::SCRAMBLE_KEY_W, both from the vendored Ibex.  Without them Surelog reports `undeclared identifier SCRAMBLE_KEY_W` and read_uhdm stops on the unresolved package references (#1817).  hw/dv/sv/dv_utils is on the include path for dv_fcov_macros.svh, which the Ibex RTL includes."
   },
   "overrides": {
     "rram_ctrl_mp": {
