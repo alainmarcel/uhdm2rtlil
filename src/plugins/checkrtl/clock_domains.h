@@ -209,6 +209,10 @@ public:
 		// Of `dividers` and of `roots`: those reached only behind a latch.
 		// What a latch holds is the enable of a clock gate, not the clock.
 		std::vector<uint32_t> held, latched_roots;
+		// The same number for two traces of the module with the same
+		// content (0: the empty trace).  The bits of a bus that goes through
+		// one cone of logic have thousands of traces with the same roots.
+		uint32_t content = 0;
 	};
 	const Traced &trace(CombNode net, Trace mode) const;
 	const std::vector<uint32_t> &raw_roots(CombNode net) const { return trace(net, Trace::Clock).roots; }
@@ -233,6 +237,8 @@ private:
 	mutable std::map<std::tuple<int, BitId, uint32_t, uint32_t>, uint32_t> root_ids_;
 	mutable std::unordered_map<CombNode, Traced> trace_memo_[2];
 	mutable std::set<CombNode> trace_in_progress_[2];
+	mutable std::unordered_map<uint64_t, std::vector<const Traced *>> trace_contents_;
+	mutable uint32_t trace_content_count_ = 0;
 };
 
 // One ModuleSeq per module, built children first.

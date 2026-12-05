@@ -408,24 +408,31 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	std::unordered_map<uint32_t, uint8_t> roots, dividers;
 	std::unordered_set<uint32_t> direct_roots;
 	auto has = [](const std::vector<uint32_t> &set, uint32_t id) { return std::binary_search(set.begin(), set.end(), id); };
-	std::set<std::pair<const Traced *, bool>> merged;
+	// What a trace adds depends on its content and on whether it is merged
+	// behind a latch: each (content, side) is taken once.  Thousands of the
+	// traces merged here have the same content (the bits of a bus through
+	// one enable cone, VeeR EL2 in Caliptra Subsystem: 11 minutes for 27000
+	// flip-flop bits when each was taken in full).
+	std::set<std::pair<uint32_t, bool>> merged;
+	std::set<uint32_t> merged_direct;
 	bool cur_latched = false, force_latched = false;
 	auto merge = [&](const Traced &other, bool direct) {
-		if (!merged.insert({&other, direct}).second)
-			return;
-		if (direct)
+		result.through_logic = result.through_logic || other.through_logic;
+		result.through_loop = result.through_loop || other.through_loop;
+		result.logic_then_register = result.logic_then_register || other.logic_then_register;
+		if (direct && merged_direct.insert(other.content).second)
 			direct_roots.insert(other.direct_roots.begin(), other.direct_roots.end());
-		if (merged.count({&other, !direct}))
-			return; // its roots and flags are already in
 		bool latched = cur_latched || force_latched;
+		// Merged not behind a latch: merging it behind one adds nothing.
+		if (merged.count({other.content, false}) || !merged.insert({other.content, latched}).second)
+			return;
 		for (uint32_t id : other.roots)
 			roots[id] |= latched || has(other.latched_roots, id) ? Latched : Plain;
 		for (uint32_t id : other.dividers)
 			dividers[id] |= latched || has(other.held, id) ? Latched : Plain;
-		result.through_logic = result.through_logic || other.through_logic;
-		result.through_loop = result.through_loop || other.through_loop;
-		result.logic_then_register = result.logic_then_register || other.logic_then_register;
 	};
+	// (instance, content of the trace of its output, behind a latch)
+	std::set<std::tuple<uint32_t, uint32_t, bool>> children_taken;
 	bool saw_logic = false; // on this walk, before reaching the current node
 	std::set<CombNode> seen = {start}, plain = {start};
 	std::vector<CombNode> stack = {start};
@@ -475,6 +482,10 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 					result.through_loop = result.through_loop || inner.through_loop;
 					result.logic_then_register = result.logic_then_register || inner.logic_then_register ||
 								     (saw_logic && !inner.dividers.empty());
+					// Another output bit of the instance with the same trace
+					// leads to the same roots.
+					if (!children_taken.insert(std::make_tuple(out.first, inner.content, cur_latched)).second)
+						continue;
 					for (uint32_t divider : inner.dividers)
 						dividers[root_id(LocalRoot::Child, 0, out.first, divider)] |=
 							cur_latched || has(inner.held, divider) ? Latched : Plain;
@@ -569,7 +580,28 @@ const ModuleSeq::Traced &ModuleSeq::trace(CombNode start, Trace mode) const
 	for (auto set : {&result.roots, &result.dividers, &result.direct_roots, &result.held, &result.latched_roots})
 		std::sort(set->begin(), set->end());
 	trace_in_progress_[m].erase(start);
-	return trace_memo_[m][start] = result;
+	Traced &stored = trace_memo_[m][start] = result;
+	// Number the content: the same as an earlier trace of the module, or new.
+	uint64_t hash = 1469598103934665603ull;
+	auto mix = [&](uint64_t v) { hash = (hash ^ v) * 1099511628211ull; };
+	for (auto set : {&stored.roots, &stored.dividers, &stored.direct_roots, &stored.held, &stored.latched_roots}) {
+		mix(set->size());
+		for (uint32_t id : *set)
+			mix(id);
+	}
+	mix((stored.through_logic ? 1 : 0) | (stored.through_loop ? 2 : 0) | (stored.logic_then_register ? 4 : 0));
+	std::vector<const Traced *> &same_hash = trace_contents_[hash];
+	for (const Traced *other : same_hash)
+		if (other->roots == stored.roots && other->dividers == stored.dividers && other->direct_roots == stored.direct_roots &&
+		    other->held == stored.held && other->latched_roots == stored.latched_roots &&
+		    other->through_logic == stored.through_logic && other->through_loop == stored.through_loop &&
+		    other->logic_then_register == stored.logic_then_register)
+			stored.content = other->content;
+	if (stored.content == 0) {
+		stored.content = ++trace_content_count_;
+		same_hash.push_back(&stored);
+	}
+	return stored;
 }
 
 DesignSeq::DesignSeq(const DesignGraph &design, const DesignCombGraph &comb, const SyncModules &sync_modules)

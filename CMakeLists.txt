@@ -317,9 +317,11 @@ add_custom_command(
     DEPENDS ${CHECKRTL_MODEL_FILES} ${CHECKRTL_DIR}/models_embed.cmake yosys
     COMMENT "Installing the checkrtl models"
 )
+# yosys-config --build passes no optimization level: without -O2 the plugin
+# is compiled at -O0 and the checks run several times slower.
 add_custom_command(
     OUTPUT ${CHECKRTL_SO}
-    COMMAND ${YOSYS_CONFIG} --build ${CHECKRTL_SO} ${CHECKRTL_SOURCES} -Wall -Werror
+    COMMAND ${YOSYS_CONFIG} --build ${CHECKRTL_SO} ${CHECKRTL_SOURCES} -Wall -Werror -O2
             -I${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen
     COMMAND ${CMAKE_COMMAND} -E make_directory ${INSTALL_DIR}/share/yosys/plugins
     COMMAND ${CMAKE_COMMAND} -E copy ${CHECKRTL_SO} ${INSTALL_DIR}/share/yosys/plugins/checkrtl.so

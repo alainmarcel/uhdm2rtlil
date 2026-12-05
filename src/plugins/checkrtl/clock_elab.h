@@ -423,6 +423,7 @@ struct DesignCdc::Elab {
 			for (auto &read : seq->mem_reads())
 				note(read.clock);
 		}
+		std::set<std::tuple<const GTrace *, DomainId, bool>> names_taken;
 		for (uint32_t ci = 0; ci < ctx.size(); ci++) {
 			const ModuleSeq *seq = dc.instances_[ci].seq;
 			ctx[ci].reg_domain[CLOCK].resize(seq->regs().size());
@@ -452,9 +453,12 @@ struct DesignCdc::Elab {
 						info.gated_bits++;
 					if (clock.through_loop)
 						info.loop_bits++;
-					for (uint32_t divider : clock.dividers)
-						(gated || std::binary_search(clock.held.begin(), clock.held.end(), divider) ? info.enables : info.dividers)
-							.insert(dc.root_names_[divider]);
+					// The registers of a bank share the trace of their clock:
+					// its names are taken once per domain, not once per bit.
+					if (names_taken.insert(std::make_tuple(&clock, domain, gated)).second)
+						for (uint32_t divider : clock.dividers)
+							(gated || std::binary_search(clock.held.begin(), clock.held.end(), divider) ? info.enables : info.dividers)
+								.insert(dc.root_names_[divider]);
 				}
 				DomainId rdomain = reset_domain(ci, reg);
 				ctx[ci].reg_domain[RESET][r] = rdomain;
