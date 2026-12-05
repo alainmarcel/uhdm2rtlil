@@ -7,6 +7,8 @@
 
 #include <functional>
 #include <algorithm>
+#include <unordered_map>
+#include <unordered_set>
 
 #include "check.h"
 #include "clock_domains.h"
@@ -234,15 +236,6 @@ struct DesignCdc::Elab {
 		return global_root(qualified(ci, bit_name(best)), ci, g.bit_id(best));
 	}
 
-	static void merge(GTrace &into, const GTrace &from)
-	{
-		add_all(into.roots, from.roots);
-		add_all(into.dividers, from.dividers);
-		into.through_logic = into.through_logic || from.through_logic;
-		into.through_loop = into.through_loop || from.through_loop;
-		into.logic_then_register = into.logic_then_register || from.logic_then_register;
-	}
-
 	// One local root of an instance at design level: up through the port
 	// connections of the instance above, down into the instances below.
 	const GTrace &groot(uint32_t ci, uint32_t local, Trace mode)
@@ -311,27 +304,52 @@ struct DesignCdc::Elab {
 		result.logic_then_register = local.logic_then_register;
 		result.all_direct = local.dividers.empty();
 		std::vector<uint32_t> plain;
-		auto in = [](const std::vector<uint32_t> &set, uint32_t id) { return std::find(set.begin(), set.end(), id) != set.end(); };
-		auto side = [&](const GTrace &up, bool latched) {
-			for (uint32_t id : up.dividers)
-				(latched || in(up.held, id) ? result.held : plain).push_back(id);
+		// The sets searched here are those of finished traces, which are in
+		// order.  What is collected is put in order once, at the end:
+		// thousands of roots of one net lead to the same design roots, and
+		// merging each sorted copy in as it came made this function hours on
+		// Caliptra Subsystem.
+		auto in = [](const std::vector<uint32_t> &set, uint32_t id) { return std::binary_search(set.begin(), set.end(), id); };
+		std::unordered_set<uint32_t> seen_roots, seen_dividers, seen_direct;
+		auto add_new = [](std::vector<uint32_t> &into, std::unordered_set<uint32_t> &seen, const std::vector<uint32_t> &from) {
+			for (uint32_t id : from)
+				if (seen.insert(id).second)
+					into.push_back(id);
+		};
+		// (latched, plain) already recorded for a divider
+		std::unordered_map<uint32_t, uint8_t> sides;
+		auto take = [&](const GTrace &up, bool latched) {
+			add_new(result.roots, seen_roots, up.roots);
+			add_new(result.dividers, seen_dividers, up.dividers);
+			result.through_logic = result.through_logic || up.through_logic;
+			result.through_loop = result.through_loop || up.through_loop;
+			result.logic_then_register = result.logic_then_register || up.logic_then_register;
+			for (uint32_t id : up.dividers) {
+				uint8_t bit = latched || in(up.held, id) ? 2 : 1;
+				uint8_t &had = sides[id];
+				if (had & bit)
+					continue;
+				had |= bit;
+				(bit == 2 ? result.held : plain).push_back(id);
+			}
 		};
 		for (uint32_t root : local.roots) {
 			const GTrace &up = groot(ci, root, mode);
-			merge(result, up);
-			side(up, in(local.latched_roots, root));
-			if (!up.all_direct || std::find(local.direct_roots.begin(), local.direct_roots.end(), root) == local.direct_roots.end())
+			take(up, in(local.latched_roots, root));
+			bool direct = in(local.direct_roots, root);
+			if (!up.all_direct || !direct)
 				result.all_direct = false;
-			if (std::find(local.direct_roots.begin(), local.direct_roots.end(), root) != local.direct_roots.end()) {
+			if (direct) {
 				result.has_direct_root = result.has_direct_root || up.has_direct_root;
-				add_all(result.direct, up.direct);
+				add_new(result.direct, seen_direct, up.direct);
 			}
 		}
 		for (uint32_t divider : local.dividers) {
 			const GTrace &up = groot(ci, divider, mode);
-			merge(result, up);
-			side(up, in(local.held, divider));
+			take(up, in(local.held, divider));
 		}
+		for (auto set : {&result.roots, &result.dividers, &result.direct})
+			std::sort(set->begin(), set->end());
 		std::sort(plain.begin(), plain.end());
 		std::sort(result.held.begin(), result.held.end());
 		result.held.erase(std::unique(result.held.begin(), result.held.end()), result.held.end());
