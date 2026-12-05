@@ -1,0 +1,12 @@
+read_uhdm slpp_all/surelog.uhdm
+# strb.VERIFY_RES must be written (no latch) and read back as the decode,
+# not as the parent interface's VERIFY_RES parameter (#1811).
+hierarchy -top dut
+proc
+flatten
+opt
+select -assert-count 0 t:$dlatch
+sat -verify -prove res_o 4'b0100 -set req 1 -set addr 4'h6
+sat -verify -prove res_o 4'b0000 -set req 1 -set addr 4'h2
+sat -verify -prove msg_o 4'b0100 -set req 1 -set addr 4'h2
+sat -verify -prove mu_o  4'b1000 -set req 1 -set addr 4'hb

@@ -1349,11 +1349,21 @@ bool UhdmImporter::resolve_iface_param(const hier_path* hp,
                 if (std::string(p->VpiName()) == pname) return true;
         return false;
     };
+    //
+    // When the BASE resolved to no interface at all, the only parent interface
+    // that may stand in for it is one NAMED like the base.  Matching on the
+    // parameter name alone binds an ordinary struct member select
+    // (`decoded_reg_strb.MLDSA_VERIFY_RES[i0]` in adams-bridge abr_reg) to an
+    // unrelated parent interface that happens to carry a parameter of the
+    // member's name (abr_mem_if, through a file-scope `import abr_ctrl_pkg::*`
+    // of a package localparam MLDSA_VERIFY_RES), and the write and read of the
+    // member were folded to that constant (#1811).
     if (!has_param(iface))
         if (auto parent = dynamic_cast<const module_inst*>(child_inst->VpiParent()))
             if (parent->Interfaces())
                 for (auto ii : *parent->Interfaces())
-                    if (has_param(ii)) { iface = ii; break; }
+                    if ((iface || std::string(ii->VpiName()) == base) &&
+                        has_param(ii)) { iface = ii; break; }
     // Multi-level (SoC -> wrapper -> device): the elaborated interface copy
     // reachable from here may lack the parameter, and the connected instance
     // lives further up the hierarchy (the parent only has a modport PORT, not an
