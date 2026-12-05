@@ -5,6 +5,7 @@
 #include "constants.h"
 
 #include <algorithm>
+#include <iterator>
 #include <map>
 #include <set>
 #include <unordered_map>
@@ -281,15 +282,14 @@ struct CombGraph::Builder {
 				if (to == none)
 					continue;
 				BitId copy_of = child.output_copy_of(base + i);
-				for (BitId in : child.output_deps(base + i)) {
+				child.for_each_output_dep(base + i, [&](BitId in, bool latched, bool async) {
 					RTLIL::SigBit child_in = cgraph.sigbit(in);
 					if (!cell->hasPort(child_in.wire->name))
-						continue;
+						return;
 					const RTLIL::SigSpec &actual = cell->getPort(child_in.wire->name);
 					if (child_in.offset < actual.size())
-						edge(net_of(actual[child_in.offset]), to, in == copy_of, child.output_dep_is_latched(base + i, in),
-						     child.output_dep_is_async(base + i, in));
-				}
+						edge(net_of(actual[child_in.offset]), to, in == copy_of, latched, async);
+				});
 			}
 		}
 	}
@@ -703,6 +703,9 @@ struct CombGraph::Builder {
 	void pack()
 	{
 		size_t nodes = g.num_nets() + cg.helpers_.size();
+		if (nodes >= kMaxNodes)
+			log_error("checkrtl: module %s has %zu nets and cells, more than the %zu the combinational graph can number.\n",
+				  g.module()->name.unescape().c_str(), nodes, kMaxNodes);
 		cg.out_start_.assign(nodes + 1, 0);
 		for (auto &e : edges)
 			cg.out_start_[e.from + 1]++;
@@ -748,6 +751,11 @@ struct CombGraph::Builder {
 		std::vector<uint32_t> seen(cg.num_nodes(), 0);
 		uint32_t stamp = 0;
 		std::vector<CombNode> stack;
+		// The searches start from a group of input bits (one bit, or a whole
+		// port in a module too large to search bit by bit) and record the
+		// group, not its bits, on each output they reach.
+		std::unordered_map<BitId, std::vector<uint32_t>> unlatched_deps, data_deps;
+		uint32_t group = 0;
 		// The same search, stopping at latches: the outputs an input reaches
 		// WITHOUT going through a latch of this module.
 		auto search_unlatched = [&](const std::vector<BitId> &from) {
@@ -765,9 +773,7 @@ struct CombGraph::Builder {
 				stack.pop_back();
 				if (cg.is_net(n))
 					for (BitId out : outputs_of_net[n])
-						for (BitId in : from)
-							if (in != out)
-								cg.unlatched_deps_[out].push_back(in);
+						unlatched_deps[out].push_back(group);
 				for (auto &arc : cg.out(n))
 					if (seen[arc.to] != stamp && !arc.latched && !cg.is_latch(arc.to)) {
 						seen[arc.to] = stamp;
@@ -791,9 +797,7 @@ struct CombGraph::Builder {
 				stack.pop_back();
 				if (cg.is_net(n))
 					for (BitId out : outputs_of_net[n])
-						for (BitId in : from)
-							if (in != out)
-								cg.data_deps_[out].push_back(in);
+						data_deps[out].push_back(group);
 				for (auto &arc : cg.out(n))
 					if (seen[arc.to] != stamp && !arc.async) {
 						seen[arc.to] = stamp;
@@ -816,9 +820,7 @@ struct CombGraph::Builder {
 				stack.pop_back();
 				if (cg.is_net(n))
 					for (BitId out : outputs_of_net[n])
-						for (BitId in : from)
-							if (in != out)
-								cg.output_deps_[out].push_back(in);
+						cg.output_deps_[out].push_back(group);
 				for (auto &arc : cg.out(n))
 					if (seen[arc.to] != stamp) {
 						seen[arc.to] = stamp;
@@ -855,22 +857,39 @@ struct CombGraph::Builder {
 				std::vector<BitId> all;
 				for (int i = 0; i < wire->width; i++)
 					all.push_back(base + i);
+				group = uint32_t(cg.dep_groups_.size());
+				cg.dep_groups_.push_back({base, uint32_t(wire->width)});
 				search(all);
 				search_unlatched(all);
 				search_data(all);
 			} else {
 				for (int i = 0; i < wire->width; i++) {
+					group = uint32_t(cg.dep_groups_.size());
+					cg.dep_groups_.push_back({base + i, 1});
 					search({base + i});
 					search_unlatched({base + i});
 					search_data({base + i});
 				}
 			}
 		}
-		for (auto deps : {&cg.unlatched_deps_, &cg.data_deps_})
-			for (auto &it : *deps) {
-				std::sort(it.second.begin(), it.second.end());
-				it.second.erase(std::unique(it.second.begin(), it.second.end()), it.second.end());
+		// Kept: the dependencies that are NOT in the restricted search.
+		auto keep_rest = [&](std::unordered_map<BitId, std::vector<uint32_t>> &found, std::unordered_map<BitId, std::vector<uint32_t>> &rest) {
+			std::vector<uint32_t> all;
+			for (auto &it : cg.output_deps_) {
+				it.second.shrink_to_fit();
+				all = it.second;
+				std::sort(all.begin(), all.end());
+				std::vector<uint32_t> &in = found[it.first];
+				std::sort(in.begin(), in.end());
+				std::vector<uint32_t> only;
+				std::set_difference(all.begin(), all.end(), in.begin(), in.end(), std::back_inserter(only));
+				if (!only.empty())
+					rest[it.first] = std::move(only);
+				std::vector<uint32_t>().swap(in);
 			}
+		};
+		keep_rest(unlatched_deps, cg.latched_only_deps_);
+		keep_rest(data_deps, cg.async_only_deps_);
 	}
 };
 
@@ -905,10 +924,13 @@ BitId CombGraph::output_copy_of(BitId output_bit) const
 	return it == output_copy_of_.end() ? BitId(-1) : it->second;
 }
 
-const std::vector<BitId> &CombGraph::output_deps(BitId output_bit) const
+void CombGraph::drop_port_deps()
 {
-	auto it = output_deps_.find(output_bit);
-	return it == output_deps_.end() ? no_deps_ : it->second;
+	std::unordered_map<BitId, std::vector<uint32_t>>().swap(output_deps_);
+	std::unordered_map<BitId, std::vector<uint32_t>>().swap(latched_only_deps_);
+	std::unordered_map<BitId, std::vector<uint32_t>>().swap(async_only_deps_);
+	std::vector<PortDep>().swap(dep_groups_);
+	std::unordered_map<BitId, BitId>().swap(output_copy_of_);
 }
 
 DesignCombGraph::DesignCombGraph(const DesignGraph &design)
@@ -939,6 +961,9 @@ DesignCombGraph::DesignCombGraph(const DesignGraph &design)
 			slots.push_back(&graphs_[graph]);
 		parallel_for(same_level.size(), [&](size_t i) { *slots[i] = std::make_unique<CombGraph>(*same_level[i], design, *this); });
 	}
+	for (auto &it : graphs_)
+		if (it.second)
+			it.second->drop_port_deps();
 }
 
 const CombGraph *DesignCombGraph::of(const ModuleGraph *graph) const

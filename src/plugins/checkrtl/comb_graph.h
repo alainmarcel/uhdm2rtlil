@@ -65,18 +65,21 @@ class DesignCombGraph;
 
 class CombGraph {
 public:
+	// Four bytes: a design has hundreds of millions of arcs, each stored
+	// twice (out of a node and into one).
 	struct Arc {
-		CombNode to;
-		bool copy;
+		uint32_t to : 29; // a CombNode: kMaxNodes per module
+		uint32_t copy : 1;
 		// The dependency goes through a latch inside a child instance (the
 		// enable of a clock-gating cell, for example).
-		bool latched = false;
+		uint32_t latched : 1;
 		// The dependency is the asynchronous control of a register (its
 		// reset or set, to its output), here or inside a child instance.
 		// Real for a loop, a reset or a glitch; not a path the DATA of
 		// one clock takes to a register of another.
-		bool async = false;
+		uint32_t async : 1;
 	};
+	static constexpr size_t kMaxNodes = size_t(1) << 29;
 
 	CombGraph(const ModuleGraph &graph, const DesignGraph &design, const DesignCombGraph &children);
 
@@ -123,25 +126,37 @@ public:
 	// The cell or process a helper node stands for.
 	std::string describe_helper(CombNode node) const;
 
-	// For a bit of an output port: the bits of input ports it depends on.
-	const std::vector<BitId> &output_deps(BitId output_bit) const;
-	// Whether every path from input bit `in` to output bit `out` goes through
-	// a latch of this module.
-	// The output only depends on the input through the asynchronous
-	// control of a register of this module.
-	bool output_dep_is_async(BitId output_bit, BitId input_bit) const
+	// For a bit of an output port: f(input bit, latched, async) for each bit
+	// of an input port it depends on.  `latched`: every path from the input
+	// goes through a latch of this module.  `async`: the output only
+	// depends on the input through the asynchronous control of a register
+	// of this module.
+	template <typename F> void for_each_output_dep(BitId output_bit, F f) const
 	{
-		auto it = data_deps_.find(output_bit);
-		return it == data_deps_.end() || !std::binary_search(it->second.begin(), it->second.end(), input_bit);
-	}
-	bool output_dep_is_latched(BitId output_bit, BitId input_bit) const
-	{
-		auto it = unlatched_deps_.find(output_bit);
-		return it == unlatched_deps_.end() || !std::binary_search(it->second.begin(), it->second.end(), input_bit);
+		auto it = output_deps_.find(output_bit);
+		if (it == output_deps_.end())
+			return;
+		auto only = [&](const std::unordered_map<BitId, std::vector<uint32_t>> &table) {
+			auto rest = table.find(output_bit);
+			return rest == table.end() ? nullptr : &rest->second;
+		};
+		const std::vector<uint32_t> *latched_only = only(latched_only_deps_), *async_only = only(async_only_deps_);
+		for (uint32_t group : it->second) {
+			bool latched = latched_only != nullptr && std::binary_search(latched_only->begin(), latched_only->end(), group);
+			bool async = async_only != nullptr && std::binary_search(async_only->begin(), async_only->end(), group);
+			for (uint32_t k = 0; k < dep_groups_[group].width; k++)
+				if (dep_groups_[group].base + k != output_bit)
+					f(BitId(dep_groups_[group].base + k), latched, async);
+		}
 	}
 	// The input port bit an output bit is a plain copy of (`assign o = i;`,
 	// or a port wired straight through): BitId(-1) when it is anything else.
 	BitId output_copy_of(BitId output_bit) const;
+	// The two queries above serve the construction of the graphs of the
+	// modules that instantiate this one: once every graph of the design is
+	// built their tables (one entry per output bit and input bit it depends
+	// on) are released.
+	void drop_port_deps();
 
 private:
 	struct Builder;
@@ -161,11 +176,20 @@ private:
 		RTLIL::Process *process;
 	};
 	std::vector<Helper> helpers_;
-	std::unordered_map<BitId, std::vector<BitId>> output_deps_;
+	// What an output bit depends on, as groups of input bits: one bit, or
+	// all the bits of a port.  A module with wide ports has one entry per
+	// output bit and port, not per output bit and input bit.
+	struct PortDep {
+		BitId base;
+		uint32_t width;
+	};
+	std::vector<PortDep> dep_groups_;
+	std::unordered_map<BitId, std::vector<uint32_t>> output_deps_; // groups, in increasing order
 	std::unordered_map<BitId, BitId> output_copy_of_;
-	std::unordered_map<BitId, std::vector<BitId>> unlatched_deps_; // sorted input bits
-	std::unordered_map<BitId, std::vector<BitId>> data_deps_;      // sorted input bits: no asynchronous control on the way
-	std::vector<BitId> no_deps_;
+	// Of output_deps_, sorted: the groups that reach the output only
+	// through a latch, and only through an asynchronous control.  Most
+	// outputs have none.
+	std::unordered_map<BitId, std::vector<uint32_t>> latched_only_deps_, async_only_deps_;
 };
 
 // One CombGraph per module, built children first.
