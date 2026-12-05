@@ -2617,6 +2617,15 @@ void confine_listener_to_def(UHDM::UhdmListener& l, const UHDM::design* d,
         for (auto pg : *d->AllPrograms()) if (pg != def) v.insert(pg);
     if (d->AllUdps())
         for (auto u : *d->AllUdps()) if (u != def) v.insert(u);
+    // An ELABORATED scope's ancestors are not in any of those lists, and the
+    // listener climbs to them through `Instance()` / `VpiInstance` pointers --
+    // then walks the WHOLE enclosing design.  pulpissimo fc_subsystem's
+    // hwpe_ctrl_regfile_latch scan for its loop variable `k` reached riscv
+    // hwloop_regs' unrelated `k` that way, kept the variable live and emitted
+    // `$0\k` in an always_latch that proc_dlatch then rejected (#1821).
+    if (def)
+        for (const UHDM::any* a = def->VpiParent(); a; a = a->VpiParent())
+            v.insert(a);
 }
 
 // LRM 7.4.6 / 7.10.1: reading a dynamic array, queue or associative array

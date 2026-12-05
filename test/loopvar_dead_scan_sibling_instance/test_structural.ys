@@ -1,0 +1,11 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+# proc_dlatch errors out ("No latch inferred for signal \k") when the dead
+# loop variable is assigned in the always_latch (#1821).
+proc
+flatten
+opt
+select -assert-count 0 w:*u_rf.k w:*u_rf.l w:k w:l
+select -assert-count 6 t:$dlatch
+async2sync
+sat -seq 1 -verify -prove y 4'b0011 -set a 4'b0101
