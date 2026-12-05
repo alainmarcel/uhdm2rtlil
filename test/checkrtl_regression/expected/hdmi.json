@@ -1,0 +1,207 @@
+{
+ "core": "hdmi",
+ "status": "ok",
+ "top": "hdmi",
+ "violations": 116,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"cdc": 4, "depth": 2, "dftscore": 6, "dftx": 3, "fsm": 1, "oneclock": 2, "stuck": 5, "testability": 61, "undriven": 3, "unused": 26, "xsource": 3},
+ "findings": {
+  "cdc": {
+   "OSERDESE2": [
+    ["logic", "sr [9:0]", "OSERDESE2.sv:43.13-43.23"],
+    ["logic", "sr [9:0]", "OSERDESE2.sv:43.13-43.23"]
+   ],
+   "audio_clock_regeneration_packet": [
+    ["single_flop", "clk_audio_counter_wrap_synchronizer_chain [1]", "audio_clock_regeneration_packet.sv:36.13-36.61"]
+   ],
+   "packet_picker": [
+    ["single_flop", "audio_sample_word_transfer_control_synchronizer_chain [1]", "packet_picker.sv:74.13-74.73"]
+   ]
+  },
+  "depth": {
+   "hdmi": [
+    ["path", "data_island_data [2]", "hdmi.sv:241.14-241.38"]
+   ],
+   "packet_assembler": [
+    ["path", "parity[4] [0]", "packet_assembler.sv:27.13-27.19"]
+   ]
+  },
+  "dftscore": {
+   "OSERDESE2": [
+    ["module", "clkdiv_q", "OSERDESE2.sv:44.7-44.22"],
+    ["module", "clkdiv_q", "OSERDESE2.sv:44.7-44.22"]
+   ],
+   "hdmi": [
+    ["design", "true_hdmi_output.video_guard", ""]
+   ],
+   "tmds_channel": [
+    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31"],
+    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31"],
+    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31"]
+   ]
+  },
+  "dftx": {
+   "hdmi": [
+    ["undriven", "data_island_data [2]", "hdmi.sv:241.14-241.38"],
+    ["assigned_x", "data_island_data [4]", "hdmi.sv:241.14-241.38"]
+   ],
+   "packet_picker": [
+    ["assigned_x", "packet_type [0]", "packet_picker.sv:28.13-28.31"]
+   ]
+  },
+  "fsm": {
+   "packet_picker": [
+    ["unreachable", "packet_type [7:0]", "packet_picker.sv:28.13-28.31"]
+   ]
+  },
+  "oneclock": {
+   "audio_clock_regeneration_packet": [
+    ["module", "clk_audio_counter [0]", "audio_clock_regeneration_packet.sv:23.37-23.84"]
+   ],
+   "packet_picker": [
+    ["module", "audio_sample_word_transfer [0]", "packet_picker.sv:66.29-66.55"]
+   ]
+  },
+  "stuck": {
+   "audio_clock_regeneration_packet": [
+    ["constant", "cycle_time_stamp [19:15]", "audio_clock_regeneration_packet.sv:43.14-43.38"]
+   ],
+   "hdmi": [
+    ["constant", "control_data [5:3]", "hdmi.sv:240.13-240.32"]
+   ],
+   "packet_picker": [
+    ["constant", "audio_sample_word_packet [191:24]", "packet_picker.sv:113.14-113.38"],
+    ["constant", "audio_sample_word_present_packet [3:0]", "packet_picker.sv:114.13-114.45"],
+    ["constant", "packet_type [6:3]", "packet_picker.sv:28.13-28.31"]
+   ]
+  },
+  "testability": {
+   "OSERDESE2": [
+    ["observability", "D6", "OSERDESE2.sv:34.32-34.34"],
+    ["observability", "D6", "OSERDESE2.sv:34.32-34.34"],
+    ["observability", "D7", "OSERDESE2.sv:34.36-34.38"],
+    ["observability", "D7", "OSERDESE2.sv:34.36-34.38"],
+    ["controllability", "OFB", "OSERDESE2.sv:25.12-25.15"],
+    ["controllability", "OFB", "OSERDESE2.sv:25.12-25.15"],
+    ["controllability", "OQ", "OSERDESE2.sv:26.12-26.14"],
+    ["controllability", "OQ", "OSERDESE2.sv:26.12-26.14"],
+    ["observability", "sr [7]", "OSERDESE2.sv:43.13-43.23"],
+    ["observability", "sr [7]", "OSERDESE2.sv:43.13-43.23"],
+    ["controllability", "sr [9]", "OSERDESE2.sv:43.13-43.23"],
+    ["controllability", "sr [9]", "OSERDESE2.sv:43.13-43.23"]
+   ],
+   "audio_clock_regeneration_packet": [
+    ["observability", "clk_audio_counter [3]", "audio_clock_regeneration_packet.sv:23.37-23.84"],
+    ["observability", "clk_audio_counter_wrap_synchronizer_chain [0]", "audio_clock_regeneration_packet.sv:36.13-36.61"],
+    ["controllability", "cycle_time_stamp [15]", "audio_clock_regeneration_packet.sv:43.14-43.38"],
+    ["observability", "cycle_time_stamp_counter [0]", "audio_clock_regeneration_packet.sv:44.44-44.105"],
+    ["controllability", "cycle_time_stamp_counter [14]", "audio_clock_regeneration_packet.sv:44.44-44.105"],
+    ["controllability", "sub [8]", "audio_clock_regeneration_packet.sv:15.25-15.28"]
+   ],
+   "audio_sample_packet": [
+    ["observability", "aligned_frame_counter[0] [0]", "audio_sample_packet.sv:78.13-78.34"],
+    ["observability", "aligned_frame_counter[1] [0]", "audio_sample_packet.sv:78.13-78.34"],
+    ["observability", "frame_counter [0]", "audio_sample_packet.sv:51.23-51.36"],
+    ["controllability", "header [20]", "audio_sample_packet.sv:58.25-58.31"],
+    ["controllability", "sub [50]", "audio_sample_packet.sv:59.25-59.28"],
+    ["controllability", "sub[0] [50]", "audio_sample_packet.sv:59.25-59.28"]
+   ],
+   "hdmi": [
+    ["controllability", "cx [9]", "hdmi.sv:81.34-81.36"],
+    ["controllability", "cy [9]", "hdmi.sv:82.35-82.37"],
+    ["observability", "true_hdmi_output.num_packets_alongside [0]", ""],
+    ["controllability", "true_hdmi_output.packet_enable", ""],
+    ["observability", "true_hdmi_output.video_guard", ""],
+    ["observability", "video_data_period", "hdmi.sv:229.7-229.28"]
+   ],
+   "packet_assembler": [
+    ["controllability", "counter [4]", "packet_assembler.sv:11.24-11.31"],
+    ["controllability", "counter_t2 [5]", "packet_assembler.sv:23.12-23.22"],
+    ["controllability", "counter_t2_p1 [5]", "packet_assembler.sv:24.12-24.25"],
+    ["observability", "parity_next[0] [0]", "packet_assembler.sv:47.13-47.24"],
+    ["observability", "parity_next[1] [0]", "packet_assembler.sv:47.13-47.24"],
+    ["observability", "parity_next[4] [0]", "packet_assembler.sv:47.13-47.24"]
+   ],
+   "packet_picker": [
+    ["controllability", "auxiliary_video_information_info_frame_sent", "packet_picker.sv:148.7-148.57"],
+    ["observability", "auxiliary_video_information_info_frame_sent", "packet_picker.sv:148.7-148.57"],
+    ["controllability", "frame_counter [0]", "packet_picker.sv:116.13-116.33"],
+    ["observability", "packet_pixel_counter [0]", "packet_picker.sv:21.23-21.43"],
+    ["controllability", "source_product_description_info_frame_sent", "packet_picker.sv:149.7-149.56"],
+    ["observability", "source_product_description_info_frame_sent", "packet_picker.sv:149.7-149.56"]
+   ],
+   "serializer": [
+    ["observability", "internal_reset", "serializer.sv:26.19-26.40"]
+   ],
+   "tmds_channel": [
+    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27"],
+    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27"],
+    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27"],
+    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27"],
+    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27"],
+    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27"],
+    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27"],
+    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27"],
+    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27"],
+    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27"],
+    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27"],
+    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27"],
+    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31"],
+    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31"],
+    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31"],
+    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16"],
+    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16"],
+    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16"]
+   ]
+  },
+  "undriven": {
+   "packet_picker": [
+    ["undriven", "headers[100] [23:0]", "packet_picker.sv:29.14-29.21"],
+    ["undriven", "subs [29119:672]", "packet_picker.sv:30.14-30.18"],
+    ["undriven", "subs [57343:29792]", "packet_picker.sv:30.14-30.18"]
+   ]
+  },
+  "unused": {
+   "OSERDESE2": [
+    ["unused", "OFB", "OSERDESE2.sv:25.12-25.15"],
+    ["unused", "OFB", "OSERDESE2.sv:25.12-25.15"],
+    ["unused", "OQ", "OSERDESE2.sv:26.12-26.14"],
+    ["unused", "SHIFTOUT1", "OSERDESE2.sv:27.12-27.21"],
+    ["unused", "SHIFTOUT2", "OSERDESE2.sv:28.12-28.21"],
+    ["unused", "T1", "OSERDESE2.sv:39.12-39.14"],
+    ["unused", "T1", "OSERDESE2.sv:39.12-39.14"],
+    ["unused", "T2", "OSERDESE2.sv:39.16-39.18"],
+    ["unused", "T2", "OSERDESE2.sv:39.16-39.18"],
+    ["unused", "T3", "OSERDESE2.sv:39.20-39.22"],
+    ["unused", "T3", "OSERDESE2.sv:39.20-39.22"],
+    ["unused", "T4", "OSERDESE2.sv:39.24-39.26"],
+    ["unused", "T4", "OSERDESE2.sv:39.24-39.26"],
+    ["unused", "TBYTEIN", "OSERDESE2.sv:40.12-40.19"],
+    ["unused", "TBYTEIN", "OSERDESE2.sv:40.12-40.19"],
+    ["unused", "TBYTEOUT", "OSERDESE2.sv:29.12-29.20"],
+    ["unused", "TBYTEOUT", "OSERDESE2.sv:29.12-29.20"],
+    ["unused", "TCE", "OSERDESE2.sv:41.12-41.15"],
+    ["unused", "TCE", "OSERDESE2.sv:41.12-41.15"],
+    ["unused", "TFB", "OSERDESE2.sv:30.12-30.15"],
+    ["unused", "TFB", "OSERDESE2.sv:30.12-30.15"],
+    ["unused", "TQ", "OSERDESE2.sv:31.12-31.14"],
+    ["unused", "TQ", "OSERDESE2.sv:31.12-31.14"]
+   ],
+   "packet_picker": [
+    ["unused", "k [31:0]", "packet_picker.sv:117.5-117.6"],
+    ["unused", "memrd_audio_sample_word_buffer_DATA [7:0]", ""],
+    ["unused", "memrd_audio_sample_word_buffer_DATA_1 [7:0]", ""]
+   ]
+  },
+  "xsource": {
+   "audio_sample_packet": [
+    ["assign", "sub[0] [55:0]", "audio_sample_packet.sv:59.25-59.28"]
+   ],
+   "packet_picker": [
+    ["assign", "packet_type [7:0]", "packet_picker.sv:28.13-28.31"],
+    ["constant", "subs [223:0]", "packet_picker.sv:30.14-30.18"]
+   ]
+  }
+ }
+}

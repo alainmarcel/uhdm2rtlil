@@ -1,0 +1,313 @@
+{
+ "core": "verilog-ethernet",
+ "status": "ok",
+ "top": "udp_complete_64",
+ "violations": 198,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dead": 1, "dftscore": 6, "dftx": 13, "fsm": 2, "stuck": 3, "testability": 101, "unused": 72},
+ "findings": {
+  "dead": {
+   "arbiter": [
+    ["instance", "masked_request_mask [1:0]", "arbiter.v:85.18-85.37"]
+   ]
+  },
+  "dftscore": {
+   "arp_eth_tx": [
+    ["module", "arp_htype_reg [0]", "arp_eth_tx.v:132.12-132.33"]
+   ],
+   "axis_fifo": [
+    ["module", "depth_commit_reg [0]", "axis_fifo.v:211.20-211.40"]
+   ],
+   "ip_eth_rx_64": [
+    ["module", "m_ip_payload_axis_tdata_reg [0]", "ip_eth_rx_64.v:602.12-602.39"]
+   ],
+   "ip_eth_tx_64": [
+    ["module", "m_eth_payload_axis_tdata_reg [0]", "ip_eth_tx_64.v:564.12-564.40"]
+   ],
+   "udp_complete_64": [
+    ["design", "s_select_ip_reg", "udp_complete_64.v:293.5-293.27"]
+   ],
+   "udp_ip_rx_64": [
+    ["module", "busy_reg", "udp_ip_rx_64.v:188.5-188.13"]
+   ]
+  },
+  "dftx": {
+   "arp_cache": [
+    ["memory", "query_response_error_reg", "arp_cache.v:88.5-88.33"],
+    ["memory", "query_response_error_reg", "arp_cache.v:88.5-88.33"]
+   ],
+   "axis_fifo": [
+    ["memory", "m_axis_pipe_reg[1] [0]", "axis_fifo.v:195.17-195.32"]
+   ],
+   "ip_eth_rx_64": [
+    ["assigned_x", "m_ip_payload_axis_tkeep_reg [0]", "ip_eth_rx_64.v:603.12-603.39"],
+    ["assigned_x", "m_ip_payload_axis_tuser_reg", "ip_eth_rx_64.v:606.12-606.39"]
+   ],
+   "ip_eth_tx_64": [
+    ["assigned_x", "m_eth_payload_axis_tkeep_reg [0]", "ip_eth_tx_64.v:565.12-565.40"],
+    ["assigned_x", "m_eth_payload_axis_tkeep_reg [0]", "ip_eth_tx_64.v:565.12-565.40"],
+    ["assigned_x", "m_eth_payload_axis_tkeep_reg [0]", "ip_eth_tx_64.v:565.12-565.40"],
+    ["assigned_x", "m_eth_payload_axis_tuser_reg", "ip_eth_tx_64.v:568.12-568.40"]
+   ],
+   "udp_ip_rx_64": [
+    ["assigned_x", "error_payload_early_termination_reg", "udp_ip_rx_64.v:190.5-190.40"],
+    ["assigned_x", "last_word_keep_reg [0]", "udp_ip_rx_64.v:161.11-161.29"]
+   ],
+   "udp_ip_tx_64": [
+    ["assigned_x", "m_ip_payload_axis_tkeep_reg [0]", "udp_ip_tx_64.v:466.12-466.39"],
+    ["assigned_x", "m_ip_payload_axis_tuser_reg", "udp_ip_tx_64.v:469.12-469.39"]
+   ]
+  },
+  "fsm": {
+   "udp_ip_rx_64": [
+    ["unreachable", "state_reg [2:0]", "udp_ip_rx_64.v:151.11-151.20"]
+   ],
+   "udp_ip_tx_64": [
+    ["unreachable", "state_reg [2:0]", "udp_ip_tx_64.v:148.11-148.20"]
+   ]
+  },
+  "stuck": {
+   "axis_fifo": [
+    ["constant", "drop_frame_reg", "axis_fifo.v:207.5-207.26"],
+    ["constant", "mark_frame_reg", "axis_fifo.v:208.5-208.26"],
+    ["constant", "send_frame_reg", "axis_fifo.v:209.5-209.26"]
+   ]
+  },
+  "testability": {
+   "arbiter": [
+    ["observability", "acknowledge [0]", "arbiter.v:51.37-51.48"],
+    ["controllability", "grant [0]", "arbiter.v:53.37-53.42"],
+    ["controllability", "mask_next [0]", "arbiter.v:81.31-81.40"],
+    ["controllability", "mask_reg [0]", "arbiter.v:81.17-81.29"],
+    ["observability", "request_index", "arbiter.v:67.26-67.39"],
+    ["observability", "request_mask [0]", "arbiter.v:68.18-68.30"]
+   ],
+   "arp": [
+    ["observability", "arp_request_ip [0]", "arp.v:91.35-91.49"],
+    ["observability", "arp_request_retry_cnt_next [0]", "arp.v:261.45-261.71"],
+    ["controllability", "arp_response_valid_next", "arp.v:257.36-257.59"],
+    ["controllability", "cache_write_request_valid_next", "arp.v:222.43-222.73"],
+    ["controllability", "cache_write_request_valid_reg", "arp.v:222.5-222.41"],
+    ["observability", "subnet_mask [0]", "arp.v:103.35-103.46"]
+   ],
+   "arp_cache": [
+    ["observability", "query_response_ready", "arp_cache.v:49.24-49.44"],
+    ["controllability", "query_response_valid", "arp_cache.v:48.24-48.44"],
+    ["controllability", "wr_ptr_next [8]", "arp_cache.v:78.67-78.78"],
+    ["controllability", "wr_ptr_reg [8]", "arp_cache.v:78.28-78.65"],
+    ["observability", "write_request_hash [0]", "arp_cache.v:94.13-94.31"],
+    ["observability", "write_request_valid", "arp_cache.v:56.24-56.43"]
+   ],
+   "arp_eth_rx": [
+    ["observability", "m_frame_ready", "arp_eth_rx.v:67.35-67.48"],
+    ["controllability", "m_frame_valid", "arp_eth_rx.v:66.35-66.48"],
+    ["controllability", "m_frame_valid_next", "arp_eth_rx.v:141.31-141.49"],
+    ["controllability", "m_frame_valid_reg", "arp_eth_rx.v:141.5-141.29"],
+    ["observability", "ptr_next [1]", "arp_eth_rx.v:136.34-136.42"],
+    ["observability", "s_eth_payload_axis_tuser", "arp_eth_rx.v:61.35-61.59"]
+   ],
+   "arp_eth_tx": [
+    ["observability", "arp_tpa_reg [0]", "arp_eth_tx.v:138.12-138.31"],
+    ["controllability", "m_eth_payload_axis_tlast_int", "arp_eth_tx.v:154.22-154.50"],
+    ["controllability", "m_eth_payload_axis_tuser_int", "arp_eth_tx.v:155.22-155.50"],
+    ["observability", "s_arp_spa [0]", "arp_eth_tx.v:60.35-60.44"],
+    ["observability", "s_arp_tpa [0]", "arp_eth_tx.v:62.35-62.44"],
+    ["controllability", "temp_m_eth_payload_axis_tvalid_reg", "arp_eth_tx.v:288.22-288.63"]
+   ],
+   "axis_fifo": [
+    ["controllability", "drop_frame_reg", "axis_fifo.v:207.5-207.26"],
+    ["observability", "empty", "axis_fifo.v:201.6-201.11"],
+    ["observability", "m_axis_tready", "axis_fifo.v:115.35-115.48"],
+    ["controllability", "mark_frame_reg", "axis_fifo.v:208.5-208.26"],
+    ["observability", "mark_frame_reg", "axis_fifo.v:208.5-208.26"],
+    ["controllability", "rd_ptr_reg [8]", "axis_fifo.v:188.20-188.53"]
+   ],
+   "eth_arb_mux": [
+    ["observability", "current_s_tvalid", "eth_arb_mux.v:130.23-130.39"],
+    ["observability", "s_eth_payload_axis_tvalid [0]", "eth_arb_mux.v:65.42-65.67"],
+    ["controllability", "store_axis_int_to_temp", "eth_arb_mux.v:233.5-233.27"],
+    ["observability", "store_axis_int_to_temp", "eth_arb_mux.v:233.5-233.27"],
+    ["controllability", "temp_m_eth_payload_axis_tvalid_next", "eth_arb_mux.v:225.65-225.100"],
+    ["controllability", "temp_m_eth_payload_axis_tvalid_reg", "eth_arb_mux.v:225.22-225.63"]
+   ],
+   "ip_64": [
+    ["observability", "arp_response_mac [0]", "ip_64.v:78.24-78.40"],
+    ["observability", "arp_response_valid", "ip_64.v:75.24-75.42"],
+    ["controllability", "drop_packet_reg", "ip_64.v:259.5-259.20"],
+    ["observability", "outgoing_ip_hdr_ready", "ip_64.v:154.6-154.27"],
+    ["controllability", "outgoing_ip_hdr_valid_reg", "ip_64.v:153.5-153.30"],
+    ["controllability", "s_ip_hdr_ready", "ip_64.v:84.24-84.38"]
+   ],
+   "ip_arb_mux": [
+    ["observability", "current_s_tvalid", "ip_arb_mux.v:182.23-182.39"],
+    ["observability", "s_ip_payload_axis_tvalid [0]", "ip_arb_mux.v:78.42-78.66"],
+    ["controllability", "store_axis_int_to_temp", "ip_arb_mux.v:324.5-324.27"],
+    ["observability", "store_axis_int_to_temp", "ip_arb_mux.v:324.5-324.27"],
+    ["controllability", "temp_m_ip_payload_axis_tvalid_next", "ip_arb_mux.v:316.64-316.98"],
+    ["controllability", "temp_m_ip_payload_axis_tvalid_reg", "ip_arb_mux.v:316.22-316.62"]
+   ],
+   "ip_complete_64": [
+    ["observability", "arp_rx_eth_payload_axis_tready", "ip_complete_64.v:189.6-189.36"],
+    ["controllability", "arp_rx_eth_payload_axis_tvalid", "ip_complete_64.v:188.6-188.36"],
+    ["observability", "ip_rx_eth_payload_axis_tready", "ip_complete_64.v:165.6-165.35"],
+    ["controllability", "ip_rx_eth_payload_axis_tvalid", "ip_complete_64.v:164.6-164.35"],
+    ["observability", "s_eth_hdr_valid", "ip_complete_64.v:47.24-47.39"],
+    ["controllability", "s_select_arp_reg", "ip_complete_64.v:213.5-213.28"]
+   ],
+   "ip_eth_rx_64": [
+    ["controllability", "hdr_ptr_next [0]", "ip_eth_rx_64.v:142.31-142.43"],
+    ["controllability", "hdr_ptr_reg [0]", "ip_eth_rx_64.v:142.11-142.22"],
+    ["controllability", "hdr_sum_next [19]", "ip_eth_rx_64.v:148.33-148.45"],
+    ["observability", "s_eth_payload_axis_tkeep [4]", "ip_eth_rx_64.v:48.24-48.48"],
+    ["observability", "s_eth_payload_axis_tlast", "ip_eth_rx_64.v:51.24-51.48"],
+    ["observability", "save_eth_payload_axis_tlast_reg", "ip_eth_rx_64.v:183.5-183.36"]
+   ],
+   "ip_eth_tx_64": [
+    ["controllability", "hdr_ptr_next [0]", "ip_eth_tx_64.v:131.31-131.43"],
+    ["controllability", "hdr_ptr_reg [0]", "ip_eth_tx_64.v:131.11-131.22"],
+    ["controllability", "hdr_sum_temp [17]", "ip_eth_tx_64.v:137.12-137.24"],
+    ["observability", "s_ip_payload_axis_tkeep [4]", "ip_eth_tx_64.v:58.24-58.47"],
+    ["observability", "s_ip_payload_axis_tlast", "ip_eth_tx_64.v:61.24-61.47"],
+    ["observability", "s_ip_payload_axis_tuser", "ip_eth_tx_64.v:62.24-62.47"]
+   ],
+   "priority_encoder": [
+    ["observability", "input_padded [1]", "priority_encoder.v:51.14-51.26"],
+    ["observability", "input_unencoded [1]", "priority_encoder.v:41.37-41.52"],
+    ["controllability", "output_unencoded [0]", "priority_encoder.v:44.37-44.53"],
+    ["controllability", "output_valid", "priority_encoder.v:42.37-42.49"],
+    ["controllability", "stage_valid[0]", "priority_encoder.v:53.16-53.27"]
+   ],
+   "udp_checksum_gen_64": [
+    ["observability", "checksum_temp1_next [0]", "udp_checksum_gen_64.v:164.40-164.59"],
+    ["observability", "checksum_temp1_reg [0]", "udp_checksum_gen_64.v:164.12-164.38"],
+    ["observability", "checksum_temp2_next [0]", "udp_checksum_gen_64.v:165.40-165.59"],
+    ["controllability", "hdr_valid_reg", "udp_checksum_gen_64.v:184.5-184.22"],
+    ["controllability", "header_fifo_wr_ptr_next [3]", "udp_checksum_gen_64.v:264.91-264.114"],
+    ["controllability", "header_fifo_wr_ptr_reg [3]", "udp_checksum_gen_64.v:264.32-264.89"]
+   ],
+   "udp_complete_64": [
+    ["observability", "ip_rx_ip_payload_axis_tvalid", "udp_complete_64.v:224.6-224.34"],
+    ["controllability", "s_select_udp_reg", "udp_complete_64.v:292.5-292.28"],
+    ["observability", "udp_rx_ip_hdr_ready", "udp_complete_64.v:246.6-246.25"],
+    ["controllability", "udp_rx_ip_hdr_valid", "udp_complete_64.v:245.6-245.25"],
+    ["observability", "udp_rx_ip_payload_axis_tready", "udp_complete_64.v:268.6-268.35"],
+    ["controllability", "udp_rx_ip_payload_axis_tvalid", "udp_complete_64.v:265.6-265.35"]
+   ],
+   "udp_ip_rx_64": [
+    ["controllability", "error_payload_early_termination", "udp_ip_rx_64.v:104.24-104.55"],
+    ["controllability", "error_payload_early_termination_next", "udp_ip_rx_64.v:190.49-190.85"],
+    ["controllability", "error_payload_early_termination_reg", "udp_ip_rx_64.v:190.5-190.40"],
+    ["observability", "store_last_word", "udp_ip_rx_64.v:156.5-156.20"],
+    ["observability", "word_count_next [0]", "udp_ip_rx_64.v:158.36-158.51"],
+    ["observability", "word_count_reg [0]", "udp_ip_rx_64.v:158.12-158.26"]
+   ],
+   "udp_ip_tx_64": [
+    ["controllability", "error_payload_early_termination", "udp_ip_tx_64.v:102.24-102.55"],
+    ["controllability", "error_payload_early_termination_next", "udp_ip_tx_64.v:186.49-186.85"],
+    ["controllability", "error_payload_early_termination_reg", "udp_ip_tx_64.v:186.5-186.40"],
+    ["observability", "last_word_data_reg [0]", "udp_ip_tx_64.v:156.12-156.30"],
+    ["observability", "last_word_keep_reg [0]", "udp_ip_tx_64.v:157.11-157.29"],
+    ["observability", "store_last_word", "udp_ip_tx_64.v:152.5-152.20"]
+   ]
+  },
+  "unused": {
+   "arbiter": [
+    ["unused", "masked_request_index", "arbiter.v:84.26-84.46"],
+    ["unused", "masked_request_mask [1:0]", "arbiter.v:85.18-85.37"],
+    ["unused", "masked_request_valid", "arbiter.v:83.6-83.26"]
+   ],
+   "arp": [
+    ["unused", "incoming_arp_hlen [7:0]", "arp.v:120.13-120.30"],
+    ["unused", "incoming_arp_plen [7:0]", "arp.v:121.13-121.30"],
+    ["unused", "incoming_eth_dest_mac [47:0]", "arp.v:115.13-115.34"]
+   ],
+   "arp_cache": [
+    ["unconnected", "i [31:0]", "arp_cache.v:136.9-136.10"],
+    ["unused", "memrd_ip_addr_mem_DATA [31:0]", ""],
+    ["unused", "query_request_hash [31:9]", "arp_cache.v:93.13-93.31"],
+    ["unused", "write_request_hash [31:9]", "arp_cache.v:94.13-94.31"]
+   ],
+   "arp_eth_rx": [
+    ["unused", "busy", "arp_eth_rx.v:84.35-84.39"],
+    ["unused", "busy_reg", "arp_eth_rx.v:155.5-155.20"],
+    ["unused", "error_header_early_termination", "arp_eth_rx.v:85.35-85.65"],
+    ["unused", "error_header_early_termination_reg", "arp_eth_rx.v:156.5-156.46"],
+    ["unused", "error_invalid_header", "arp_eth_rx.v:86.35-86.55"],
+    ["unused", "error_invalid_header_reg", "arp_eth_rx.v:157.5-157.36"],
+    ["unused", "m_arp_hlen [7:0]", "arp_eth_rx.v:73.35-73.45"],
+    ["unused", "m_arp_plen [7:0]", "arp_eth_rx.v:74.35-74.45"],
+    ["unused", "m_eth_dest_mac [47:0]", "arp_eth_rx.v:68.35-68.49"]
+   ],
+   "arp_eth_tx": [
+    ["unused", "busy", "arp_eth_tx.v:82.35-82.39"],
+    ["unused", "busy_reg", "arp_eth_tx.v:147.5-147.20"]
+   ],
+   "axis_fifo": [
+    ["unused", "bad_frame_reg", "axis_fifo.v:213.5-213.25"],
+    ["unused", "full_wr", "axis_fifo.v:203.6-203.13"],
+    ["unused", "good_frame_reg", "axis_fifo.v:214.5-214.26"],
+    ["unused", "m_axis_tdest [7:0]", "axis_fifo.v:118.35-118.47"],
+    ["unused", "m_axis_tdest_out [7:0]", "axis_fifo.v:248.24-248.40"],
+    ["unused", "m_axis_tdest_pipe [7:0]", "axis_fifo.v:238.24-238.41"],
+    ["unused", "m_axis_tid [7:0]", "axis_fifo.v:117.35-117.45"],
+    ["unused", "m_axis_tid_out [7:0]", "axis_fifo.v:247.24-247.38"],
+    ["unused", "m_axis_tid_pipe [7:0]", "axis_fifo.v:237.24-237.39"],
+    ["unused", "overflow_reg", "axis_fifo.v:212.5-212.24"],
+    ["unused", "pause_ack", "axis_fifo.v:125.35-125.44"],
+    ["unconnected", "pause_req", "axis_fifo.v:124.35-124.44"],
+    ["unused", "s_axis_tdest [7:0]", "axis_fifo.v:106.35-106.47"],
+    ["unused", "s_axis_tid [7:0]", "axis_fifo.v:105.35-105.45"],
+    ["unused", "status_bad_frame", "axis_fifo.v:133.35-133.51"],
+    ["unused", "status_depth [11:0]", "axis_fifo.v:130.35-130.47"],
+    ["unused", "status_depth_commit [11:0]", "axis_fifo.v:131.35-131.54"],
+    ["unused", "status_good_frame", "axis_fifo.v:134.35-134.52"],
+    ["unused", "status_overflow", "axis_fifo.v:132.35-132.50"]
+   ],
+   "eth_arb_mux": [
+    ["unused", "current_s_tready", "eth_arb_mux.v:131.23-131.39"],
+    ["unused", "m_eth_payload_axis_tdest [7:0]", "eth_arb_mux.v:86.42-86.66"],
+    ["unused", "m_eth_payload_axis_tid [7:0]", "eth_arb_mux.v:85.42-85.64"]
+   ],
+   "ip_64": [
+    ["unused", "local_ip [31:0]", "ip_64.v:143.24-143.32"]
+   ],
+   "ip_arb_mux": [
+    ["unused", "current_s_tready", "ip_arb_mux.v:183.23-183.39"],
+    ["unused", "m_eth_dest_mac [47:0]", "ip_arb_mux.v:90.42-90.56"],
+    ["unused", "m_eth_src_mac [47:0]", "ip_arb_mux.v:91.42-91.55"],
+    ["unused", "m_eth_type [15:0]", "ip_arb_mux.v:92.42-92.52"],
+    ["unused", "m_ip_flags [2:0]", "ip_arb_mux.v:99.42-99.52"],
+    ["unused", "m_ip_fragment_offset [12:0]", "ip_arb_mux.v:100.42-100.62"],
+    ["unused", "m_ip_header_checksum [15:0]", "ip_arb_mux.v:103.42-103.62"],
+    ["unused", "m_ip_identification [15:0]", "ip_arb_mux.v:98.42-98.61"],
+    ["unused", "m_ip_ihl [3:0]", "ip_arb_mux.v:94.42-94.50"],
+    ["unused", "m_ip_payload_axis_tdest [7:0]", "ip_arb_mux.v:112.42-112.65"],
+    ["unused", "m_ip_payload_axis_tid [7:0]", "ip_arb_mux.v:111.42-111.63"],
+    ["unused", "m_ip_version [3:0]", "ip_arb_mux.v:93.42-93.54"]
+   ],
+   "lfsr": [
+    ["unused", "data_out [31:0]", "lfsr.v:54.34-54.42"],
+    ["unused", "state_out [31:9]", "lfsr.v:55.34-55.43"]
+   ],
+   "udp_64": [
+    ["unused", "m_ip_eth_dest_mac [47:0]", "udp_64.v:77.24-77.41"],
+    ["unused", "m_ip_eth_src_mac [47:0]", "udp_64.v:78.24-78.40"],
+    ["unused", "m_ip_eth_type [15:0]", "udp_64.v:79.24-79.37"],
+    ["unused", "m_ip_flags [2:0]", "udp_64.v:86.24-86.34"],
+    ["unused", "m_ip_fragment_offset [12:0]", "udp_64.v:87.24-87.44"],
+    ["unused", "m_ip_header_checksum [15:0]", "udp_64.v:90.24-90.44"],
+    ["unused", "m_ip_identification [15:0]", "udp_64.v:85.24-85.43"],
+    ["unused", "m_ip_ihl [3:0]", "udp_64.v:81.24-81.32"],
+    ["unused", "m_ip_version [3:0]", "udp_64.v:80.24-80.36"],
+    ["unused", "s_udp_checksum [15:0]", "udp_64.v:122.24-122.38"],
+    ["unused", "s_udp_length [15:0]", "udp_64.v:121.24-121.36"]
+   ],
+   "udp_checksum_gen_64": [
+    ["unused", "busy", "udp_checksum_gen_64.v:106.24-106.28"],
+    ["unused", "m_ip_length [15:0]", "udp_checksum_gen_64.v:83.24-83.35"],
+    ["unused", "m_ip_protocol [7:0]", "udp_checksum_gen_64.v:88.24-88.37"]
+   ]
+  }
+ }
+}

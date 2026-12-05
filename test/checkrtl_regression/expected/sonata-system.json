@@ -1,0 +1,428 @@
+{
+ "core": "sonata-system",
+ "status": "ok",
+ "top": "hyperram",
+ "violations": 281,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"cdc": 14, "cdcbus": 28, "dftscore": 6, "dftx": 6, "oneclock": 4, "rstenable": 6, "rststyle": 6, "stuck": 16, "testability": 113, "undriven": 3, "unused": 60, "xctrl": 19},
+ "findings": {
+  "cdc": {
+   "hbmc_tl_port": [
+    ["logic", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["logic", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["logic", "rdata_valid_q", "hbmc_tl_port.sv:305.9-305.22"],
+    ["logic", "rdata_valid_q", "hbmc_tl_port.sv:305.9-305.22"],
+    ["logic", "ufifo_rd_bursting", "hbmc_tl_port.sv:291.9-291.26"],
+    ["logic", "ufifo_rd_bursting", "hbmc_tl_port.sv:291.9-291.26"]
+   ],
+   "hyperram_rdbuf": [
+    ["logic", "valid [31:0]", "hyperram_rdbuf.sv:82.35-82.40"],
+    ["logic", "woffset [11:0]", "hyperram_rdbuf.sv:156.34-156.41"]
+   ],
+   "prim_fifo_async": [
+    ["logic", "fifo_rptr_gray_q [4:0]", "prim_fifo_async.sv:44.25-44.41"],
+    ["logic", "fifo_rptr_q [4:0]", "prim_fifo_async.sv:40.25-40.36"]
+   ],
+   "prim_fifo_sync": [
+    ["logic", "gen_normal_fifo.storage [65:0]", ""]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["logic", "rptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
+    ["logic", "rptr_wrap_cnt_q [2:0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
+    ["logic", "wptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:37.24-37.39"]
+   ]
+  },
+  "cdcbus": {
+   "hbmc_ctrl": [
+    ["recombined", "cmd_ready", "hbmc_ctrl.v:70.29-70.38"],
+    ["recombined", "mem_addr [31:0]", "hbmc_ctrl.v:301.41-301.49"],
+    ["recombined", "state [3:0]", "hbmc_ctrl.v:804.25-804.39"],
+    ["recombined", "word_count [15:0]", "hbmc_ctrl.v:299.41-299.51"],
+    ["recombined", "wr_not_rd", "hbmc_ctrl.v:302.41-302.50"],
+    ["recombined", "wrap_not_incr", "hbmc_ctrl.v:303.41-303.54"]
+   ],
+   "hbmc_tl_port": [
+    ["recombined", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["recombined", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["recombined", "rdata_valid_q", "hbmc_tl_port.sv:305.9-305.22"],
+    ["recombined", "rdata_valid_q", "hbmc_tl_port.sv:305.9-305.22"],
+    ["recombined", "ufifo_rd_bursting", "hbmc_tl_port.sv:291.9-291.26"],
+    ["recombined", "ufifo_rd_bursting", "hbmc_tl_port.sv:291.9-291.26"]
+   ],
+   "hbmc_tl_top": [
+    ["recombined", "ufifo_wr_seq [5:0]", "hbmc_tl_top.sv:514.24-514.36"]
+   ],
+   "hyperram_rdbuf": [
+    ["recombined", "valid [31:0]", "hyperram_rdbuf.sv:82.35-82.40"],
+    ["recombined", "woffset [11:0]", "hyperram_rdbuf.sv:156.34-156.41"]
+   ],
+   "prim_fifo_async": [
+    ["recombined", "fifo_rptr_gray_q [2:0]", "prim_fifo_async.sv:44.25-44.41"],
+    ["recombined", "fifo_rptr_gray_q [3:0]", "prim_fifo_async.sv:44.25-44.41"],
+    ["recombined", "fifo_rptr_gray_q [4:0]", "prim_fifo_async.sv:44.25-44.41"],
+    ["recombined", "fifo_rptr_q [2:0]", "prim_fifo_async.sv:40.25-40.36"],
+    ["recombined", "fifo_rptr_q [3:0]", "prim_fifo_async.sv:40.25-40.36"],
+    ["recombined", "fifo_rptr_q [4:0]", "prim_fifo_async.sv:40.25-40.36"],
+    ["recombined", "fifo_rptr_sync_q [1:0]", "prim_fifo_async.sv:42.67-42.83"],
+    ["recombined", "fifo_rptr_sync_q [2:0]", "prim_fifo_async.sv:42.67-42.83"],
+    ["recombined", "fifo_rptr_sync_q [3:0]", "prim_fifo_async.sv:42.67-42.83"]
+   ],
+   "prim_fifo_sync": [
+    ["recombined", "gen_normal_fifo.storage [65:0]", ""]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["recombined", "rptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
+    ["recombined", "rptr_wrap_cnt_q [2:0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
+    ["recombined", "wptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:37.24-37.39"]
+   ]
+  },
+  "dftscore": {
+   "hbmc_iobuf": [
+    ["module", "iserdes_o [0]", "hbmc_iobuf.v:47.29-47.38"]
+   ],
+   "hbmc_tl_port": [
+    ["module", "rdata_q [0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["module", "rdata_q [0]", "hbmc_tl_port.sv:306.30-306.37"]
+   ],
+   "hyperram": [
+    ["design", "clk_i", "hyperram.sv:17.21-17.26"]
+   ],
+   "hyperram_rdbuf": [
+    ["module", "woffset [9]", "hyperram_rdbuf.sv:156.34-156.41"]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["module", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39"]
+   ]
+  },
+  "dftx": {
+   "hbmc_iobuf": [
+    ["blackbox", "iserdes_o [0]", "hbmc_iobuf.v:47.29-47.38"]
+   ],
+   "hbmc_tl_port": [
+    ["blackbox", "rdata_q [0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["blackbox", "rdata_q [0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["undriven", "rdata_q [1]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["undriven", "rdata_q [1]", "hbmc_tl_port.sv:306.30-306.37"]
+   ],
+   "hyperram_rdbuf": [
+    ["blackbox", "woffset [9]", "hyperram_rdbuf.sv:156.34-156.41"]
+   ]
+  },
+  "oneclock": {
+   "hbmc_tl_top": [
+    ["module", "tag_rdata_valid_q", "hbmc_tl_top.sv:588.9-588.26"]
+   ],
+   "prim_fifo_async": [
+    ["module", "fifo_rptr_gray_q [0]", "prim_fifo_async.sv:44.25-44.41"],
+    ["module", "fifo_rptr_gray_q [0]", "prim_fifo_async.sv:44.25-44.41"],
+    ["module", "fifo_rptr_gray_q [0]", "prim_fifo_async.sv:44.25-44.41"]
+   ]
+  },
+  "rstenable": {
+   "hbmc_tl_port": [
+    ["follower", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["follower", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["follower", "wr_notify_addr_o [19:2]", "hbmc_tl_port.sv:48.39-48.55"],
+    ["follower", "wr_notify_data_o [31:0]", "hbmc_tl_port.sv:47.39-47.55"],
+    ["follower", "wr_notify_mask_o [3:0]", "hbmc_tl_port.sv:46.39-46.55"]
+   ],
+   "hbmc_ufifo": [
+    ["follower", "fifo_wdata_first_half [15:0]", "hbmc_ufifo.sv:32.25-32.46"]
+   ]
+  },
+  "rststyle": {
+   "hyperram_rdbuf": [
+    ["polarity", "gen_buf_state[3].seq [0]", ""],
+    ["sync_and_async", "gen_buf_state[3].seq [0]", ""]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["polarity", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
+    ["polarity", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
+    ["sync_and_async", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
+    ["sync_and_async", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39"]
+   ]
+  },
+  "stuck": {
+   "hbmc_ctrl": [
+    ["constant", "burst_cnt [15:0]", "hbmc_ctrl.v:297.41-297.50"],
+    ["constant", "ck_ena", "hbmc_ctrl.v:283.41-283.47"],
+    ["constant", "cr1_reg [15:0]", "hbmc_ctrl.v:277.21-277.28"],
+    ["constant", "cs_n", "hbmc_ctrl.v:281.41-281.45"],
+    ["constant", "dq_sdr_i [15:0]", "hbmc_ctrl.v:286.41-286.49"],
+    ["constant", "dq_t [7:0]", "hbmc_ctrl.v:287.41-287.45"],
+    ["constant", "dru_iserdes_rst", "hbmc_ctrl.v:288.41-288.56"],
+    ["constant", "fifo_rd", "hbmc_ctrl.v:293.41-293.48"],
+    ["constant", "hram_id_reg [15:0]", "hbmc_ctrl.v:292.41-292.52"],
+    ["constant", "latency_tc [7:0]", "hbmc_ctrl.v:289.41-289.51"],
+    ["constant", "mem_access", "hbmc_ctrl.v:294.41-294.51"],
+    ["constant", "rd_state [3:0]", "hbmc_ctrl.v:613.25-613.33"],
+    ["constant", "rwds_sdr_i [1:0]", "hbmc_ctrl.v:284.41-284.51"],
+    ["constant", "rwds_t", "hbmc_ctrl.v:285.41-285.47"],
+    ["constant", "rwr_tc_run", "hbmc_ctrl.v:282.41-282.51"],
+    ["constant", "wr_state [2:0]", "hbmc_ctrl.v:517.25-517.33"]
+   ]
+  },
+  "testability": {
+   "hbmc_ctrl": [
+    ["observability", "hb_recov_data_vld", "hbmc_ctrl.v:312.21-312.38"],
+    ["observability", "mem_access", "hbmc_ctrl.v:294.41-294.51"],
+    ["controllability", "rd_done", "hbmc_ctrl.v:614.25-614.32"],
+    ["observability", "state [0]", "hbmc_ctrl.v:804.25-804.39"],
+    ["controllability", "state [1]", "hbmc_ctrl.v:804.25-804.39"],
+    ["controllability", "wr_done", "hbmc_ctrl.v:518.25-518.32"]
+   ],
+   "hbmc_dfifo": [
+    ["observability", "fifo_rd_ena", "hbmc_dfifo.sv:22.45-22.56"],
+    ["observability", "fifo_rdata [0]", "hbmc_dfifo.sv:28.37-28.47"],
+    ["observability", "fifo_rdata_half_sel", "hbmc_dfifo.sv:30.9-30.28"],
+    ["controllability", "fifo_rready", "hbmc_dfifo.sv:29.35-29.46"]
+   ],
+   "hbmc_dru": [
+    ["observability", "data_2 [0]", "hbmc_dru.v:183.21-183.27"],
+    ["observability", "data_mux_2 [0]", "hbmc_dru.v:160.21-160.31"],
+    ["observability", "data_oversampled [2]", "hbmc_dru.v:114.29-114.45"],
+    ["controllability", "data_valid", "hbmc_dru.v:310.21-310.31"],
+    ["controllability", "rwds_error", "hbmc_dru.v:118.29-118.39"],
+    ["controllability", "temp_valid [1]", "hbmc_dru.v:309.21-309.31"]
+   ],
+   "hbmc_tl_port": [
+    ["controllability", "rdbuf_hit", "hbmc_tl_port.sv:89.9-89.18"],
+    ["controllability", "rdbuf_re", "hbmc_tl_port.sv:90.9-90.17"],
+    ["controllability", "rdbuf_re", "hbmc_tl_port.sv:90.9-90.17"],
+    ["controllability", "rdbuf_set", "hbmc_tl_port.sv:158.8-158.17"],
+    ["controllability", "rdbuf_set", "hbmc_tl_port.sv:158.8-158.17"],
+    ["observability", "tl_req_fifo_depth [1]", "hbmc_tl_port.sv:234.31-234.48"],
+    ["observability", "tl_req_fifo_depth [1]", "hbmc_tl_port.sv:234.31-234.48"],
+    ["observability", "tl_req_fifo_le1", "hbmc_tl_port.sv:84.9-84.24"],
+    ["observability", "tl_req_fifo_le1", "hbmc_tl_port.sv:84.9-84.24"],
+    ["observability", "ufifo_rd_last", "hbmc_tl_port.sv:74.39-74.52"],
+    ["observability", "ufifo_rd_last", "hbmc_tl_port.sv:74.39-74.52"],
+    ["controllability", "wr_notify_o", "hbmc_tl_port.sv:45.39-45.50"]
+   ],
+   "hbmc_tl_top": [
+    ["observability", "cmd_rdata [0]", "hbmc_tl_top.sv:416.32-416.41"],
+    ["observability", "cmd_seq_dst [0]", "hbmc_tl_top.sv:414.32-414.43"],
+    ["controllability", "tag_rdata_valid_d", "hbmc_tl_top.sv:588.28-588.45"],
+    ["controllability", "tag_rdata_valid_q", "hbmc_tl_top.sv:588.9-588.26"],
+    ["observability", "ufifo_all_rd_ena [0]", "hbmc_tl_top.sv:251.24-251.40"],
+    ["controllability", "ufifo_rd_ena", "hbmc_tl_top.sv:148.30-148.42"]
+   ],
+   "hbmc_ufifo": [
+    ["observability", "fifo_wdata_half_sel", "hbmc_ufifo.sv:35.9-35.28"],
+    ["observability", "fifo_wr_ena", "hbmc_ufifo.sv:17.41-17.52"],
+    ["controllability", "fifo_wvalid", "hbmc_ufifo.sv:34.22-34.33"]
+   ],
+   "hyperram_rdbuf": [
+    ["controllability", "ur_buf [1]", "hyperram_rdbuf.sv:142.24-142.30"],
+    ["controllability", "ur_valid_all [2]", "hyperram_rdbuf.sv:141.20-141.32"],
+    ["controllability", "valid_all [2]", "hyperram_rdbuf.sv:89.21-89.30"],
+    ["observability", "woffset [0]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["observability", "write_i", "hyperram_rdbuf.sv:55.31-55.38"],
+    ["observability", "wseq_i [0]", "hyperram_rdbuf.sv:56.31-56.37"]
+   ],
+   "hyperram_wrbuf": [
+    ["controllability", "burst_max", "hyperram_wrbuf.sv:151.6-151.15"],
+    ["observability", "contig_above", "hyperram_wrbuf.sv:107.6-107.18"],
+    ["observability", "exp_addr [0]", "hyperram_wrbuf.sv:96.19-96.27"],
+    ["observability", "next_addr [2]", "hyperram_wrbuf.sv:104.18-104.27"],
+    ["controllability", "next_len [3]", "hyperram_wrbuf.sv:123.28-123.36"],
+    ["controllability", "wr_timer [4]", "hyperram_wrbuf.sv:92.20-92.28"]
+   ],
+   "prim_arbiter_fixed": [
+    ["observability", "data_i [0]", "prim_arbiter_fixed.sv:32.28-32.34"],
+    ["observability", "data_i[0] [0]", "prim_arbiter_fixed.sv:32.28-32.34"],
+    ["controllability", "gen_normal_case.gnt_tree [1]", ""],
+    ["controllability", "gen_normal_case.req_tree [0]", ""],
+    ["controllability", "gnt_o [0]", "prim_arbiter_fixed.sv:33.28-33.33"],
+    ["observability", "ready_i", "prim_arbiter_fixed.sv:38.28-38.35"]
+   ],
+   "prim_fifo_async": [
+    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57"],
+    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57"],
+    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57"],
+    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65"],
+    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65"],
+    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65"],
+    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49"],
+    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49"],
+    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49"],
+    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44"],
+    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44"],
+    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44"],
+    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45"],
+    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45"],
+    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45"],
+    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34"],
+    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34"],
+    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34"]
+   ],
+   "prim_fifo_sync": [
+    ["controllability", "gen_normal_fifo.empty", ""],
+    ["controllability", "gen_normal_fifo.empty", ""],
+    ["controllability", "gen_normal_fifo.empty", ""],
+    ["observability", "gen_normal_fifo.fifo_empty", ""],
+    ["observability", "gen_normal_fifo.fifo_empty", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
+    ["observability", "gen_normal_fifo.fifo_rptr [0]", ""],
+    ["observability", "gen_normal_fifo.fifo_wptr [0]", ""],
+    ["observability", "gen_normal_fifo.fifo_wptr [0]", ""],
+    ["controllability", "rdata_o [0]", "prim_fifo_sync.sv:29.27-29.34"],
+    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35"],
+    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35"],
+    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35"],
+    ["observability", "wdata_i", "prim_fifo_sync.sv:25.27-25.34"],
+    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34"],
+    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34"],
+    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34"]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["controllability", "full_o", "prim_fifo_sync_cnt.sv:27.16-27.22"],
+    ["observability", "incr_rptr_i", "prim_fifo_sync_cnt.sv:23.9-23.20"],
+    ["observability", "incr_rptr_i", "prim_fifo_sync_cnt.sv:23.9-23.20"],
+    ["controllability", "rptr_o", "prim_fifo_sync_cnt.sv:26.27-26.33"],
+    ["controllability", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
+    ["controllability", "rptr_wrap_set", "prim_fifo_sync_cnt.sv:50.24-50.37"],
+    ["observability", "rptr_wrap_set_cnt [1]", "prim_fifo_sync_cnt.sv:38.41-38.58"],
+    ["observability", "rptr_wrap_set_cnt [2]", "prim_fifo_sync_cnt.sv:38.41-38.58"],
+    ["controllability", "wptr_o", "prim_fifo_sync_cnt.sv:25.27-25.33"],
+    ["controllability", "wptr_wrap_set", "prim_fifo_sync_cnt.sv:50.9-50.22"],
+    ["observability", "wptr_wrap_set_cnt [1]", "prim_fifo_sync_cnt.sv:37.41-37.58"],
+    ["observability", "wptr_wrap_set_cnt [2]", "prim_fifo_sync_cnt.sv:37.41-37.58"]
+   ],
+   "prim_generic_ram_1p": [
+    ["observability", "wdata_i", "prim_generic_ram_1p.sv:22.28-22.35"],
+    ["observability", "wmask", "prim_generic_ram_1p.sv:49.25-49.30"],
+    ["observability", "wmask_i", "prim_generic_ram_1p.sv:23.28-23.35"]
+   ],
+   "tlul_fifo_sync": [
+    ["observability", "tl_d_i [17]", "tlul_fifo_sync.sv:22.29-22.35"]
+   ]
+  },
+  "undriven": {
+   "hbmc_tl_top": [
+    ["undriven", "wr_notify_data_in [31:0]", "hbmc_tl_top.sv:274.44-274.61"],
+    ["undriven", "wr_notify_mask_in [3:0]", "hbmc_tl_top.sv:272.45-272.62"]
+   ],
+   "hyperram_rdbuf": [
+    ["undriven", "rdata_o [31:1]", "hyperram_rdbuf.sv:52.31-52.38"]
+   ]
+  },
+  "unused": {
+   "hbmc_ctrl": [
+    ["unused", "dfifo_data [15:0]", "hbmc_ctrl.v:80.29-80.39"],
+    ["unused", "dfifo_strb [1:0]", "hbmc_ctrl.v:81.29-81.39"],
+    ["unused", "rwds_imm", "hbmc_ctrl.v:385.13-385.21"]
+   ],
+   "hbmc_dfifo": [
+    ["unused", "fifo_rd_empty", "hbmc_dfifo.sv:23.45-23.58"]
+   ],
+   "hbmc_iobuf": [
+    ["unused", "idelay_clk", "hbmc_iobuf.v:42.29-42.39"],
+    ["unconnected", "idelay_o", "hbmc_iobuf.v:54.21-54.29"]
+   ],
+   "hbmc_tl_port": [
+    ["unused", "dfifo_wr_din_o [31:0]", "hbmc_tl_port.sv:67.39-67.53"],
+    ["unused", "dfifo_wr_strb_o [3:0]", "hbmc_tl_port.sv:66.39-66.54"],
+    ["unused", "tag_cmd_mem_addr [19:2]", "hbmc_tl_port.sv:60.39-60.55"],
+    ["unused", "tag_cmd_mem_addr [2]", "hbmc_tl_port.sv:60.39-60.55"],
+    ["unused", "tag_cmd_wcap", "hbmc_tl_port.sv:62.39-62.51"],
+    ["unused", "tag_rdata_rready", "hbmc_tl_port.sv:77.39-77.55"],
+    ["unused", "tl_i [24:1]", "hbmc_tl_port.sv:35.39-35.43"],
+    ["unused", "tl_i [24:2]", "hbmc_tl_port.sv:35.39-35.43"],
+    ["unused", "tl_i [62:61]", "hbmc_tl_port.sv:35.39-35.43"],
+    ["unused", "tl_i [62:61]", "hbmc_tl_port.sv:35.39-35.43"],
+    ["unused", "tl_i [92:81]", "hbmc_tl_port.sv:35.39-35.43"],
+    ["unused", "tl_i [92:81]", "hbmc_tl_port.sv:35.39-35.43"],
+    ["unused", "wr_notify_addr_o [19:2]", "hbmc_tl_port.sv:48.39-48.55"],
+    ["unused", "wr_notify_data_o [31:0]", "hbmc_tl_port.sv:47.39-47.55"],
+    ["unused", "wr_notify_mask_o [3:0]", "hbmc_tl_port.sv:46.39-46.55"],
+    ["unused", "wr_notify_o", "hbmc_tl_port.sv:45.39-45.50"]
+   ],
+   "hbmc_tl_top": [
+    ["unused", "clk_idelay_ref", "hbmc_tl_top.sv:72.10-72.24"],
+    ["unused", "dfifo_all_wr_din [63:32]", "hbmc_tl_top.sv:253.43-253.59"],
+    ["unused", "dfifo_all_wr_ena [1]", "hbmc_tl_top.sv:255.43-255.59"],
+    ["unused", "dfifo_all_wr_strb [7:4]", "hbmc_tl_top.sv:254.43-254.60"],
+    ["unused", "idelayctrl_rdy_sync", "hbmc_tl_top.sv:125.9-125.28"],
+    ["unused", "tag_all_cmd_mem_addr [0]", "hbmc_tl_top.sv:259.46-259.66"],
+    ["unused", "tag_all_cmd_mem_addr [35:18]", "hbmc_tl_top.sv:259.46-259.66"],
+    ["unused", "tag_all_cmd_req [1]", "hbmc_tl_top.sv:258.24-258.39"],
+    ["unused", "tag_all_cmd_wcap [1]", "hbmc_tl_top.sv:264.24-264.40"],
+    ["unused", "tag_all_cmd_wr_not_rd [1]", "hbmc_tl_top.sv:260.24-260.45"],
+    ["unused", "tag_all_rdata_rready [1]", "hbmc_tl_top.sv:261.24-261.44"],
+    ["unused", "tag_rdata_fifo_rvalid", "hbmc_tl_top.sv:589.9-589.30"],
+    ["unconnected", "ufifo_rd_free [9:0]", "hbmc_tl_top.sv:146.30-146.43"],
+    ["unused", "wr_notify_addr_out [35:18]", "hbmc_tl_top.sv:269.46-269.64"],
+    ["unused", "wr_notify_data_out [63:32]", "hbmc_tl_top.sv:273.44-273.62"],
+    ["unused", "wr_notify_mask_out [7:4]", "hbmc_tl_top.sv:271.45-271.63"],
+    ["unused", "wr_notify_out [1]", "hbmc_tl_top.sv:267.24-267.37"]
+   ],
+   "hbmc_ufifo": [
+    ["unused", "fifo_wr_full", "hbmc_ufifo.sv:18.41-18.53"]
+   ],
+   "hyperram_rdbuf": [
+    ["unused", "udata [31:1]", "hyperram_rdbuf.sv:147.16-147.21"],
+    ["unused", "ur_offset [2:1]", "hyperram_rdbuf.sv:137.21-137.30"],
+    ["unused", "wdata_i [31:1]", "hyperram_rdbuf.sv:57.31-57.38"]
+   ],
+   "prim_arbiter_fixed": [
+    ["unused", "clk_i", "prim_arbiter_fixed.sv:28.9-28.14"],
+    ["unused", "rst_ni", "prim_arbiter_fixed.sv:29.9-29.15"]
+   ],
+   "prim_fifo_async": [
+    ["unused", "rdepth_o [2:0]", "prim_fifo_async.sv:30.29-30.37"],
+    ["unused", "rdepth_o [3:0]", "prim_fifo_async.sv:30.29-30.37"],
+    ["unused", "rdepth_o [4:0]", "prim_fifo_async.sv:30.29-30.37"],
+    ["unused", "wdepth_o [2:0]", "prim_fifo_async.sv:22.29-22.37"],
+    ["unused", "wdepth_o [3:0]", "prim_fifo_async.sv:22.29-22.37"],
+    ["unused", "wdepth_o [4:0]", "prim_fifo_async.sv:22.29-22.37"]
+   ],
+   "prim_fifo_sync": [
+    ["unused", "depth_o", "prim_fifo_sync.sv:32.27-32.34"],
+    ["unused", "depth_o", "prim_fifo_sync.sv:32.27-32.34"],
+    ["unused", "depth_o [2:0]", "prim_fifo_sync.sv:32.27-32.34"],
+    ["unused", "err_o", "prim_fifo_sync.sv:33.27-33.32"],
+    ["unused", "err_o", "prim_fifo_sync.sv:33.27-33.32"],
+    ["unused", "err_o", "prim_fifo_sync.sv:33.27-33.32"],
+    ["unused", "err_o", "prim_fifo_sync.sv:33.27-33.32"]
+   ],
+   "tlul_fifo_sync": [
+    ["unused", "spare_req_o", "tlul_fifo_sync.sv:24.29-24.40"],
+    ["unused", "spare_rsp_o", "tlul_fifo_sync.sv:26.29-26.40"]
+   ]
+  },
+  "xctrl": {
+   "hyperram_rdbuf": [
+    ["unreset_control", "base_addr [59:0]", "hyperram_rdbuf.sv:85.32-85.41"],
+    ["unreset_control", "woffset [0]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [10]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [11]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [1]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [2]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [3]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [4]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [5]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [6]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [7]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [8]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_control", "woffset [9]", "hyperram_rdbuf.sv:156.34-156.41"]
+   ],
+   "hyperram_wrbuf": [
+    ["unreset_control", "base_addr_stored [17:0]", "hyperram_wrbuf.sv:93.19-93.35"],
+    ["unreset_control", "burst_len_m1 [2:0]", "hyperram_wrbuf.sv:94.31-94.43"],
+    ["unreset_control", "exp_addr [17:0]", "hyperram_wrbuf.sv:96.19-96.27"],
+    ["unreset_control", "strb_stored [0]", "hyperram_wrbuf.sv:99.17-99.28"],
+    ["unreset_control", "strb_stored [3:1]", "hyperram_wrbuf.sv:99.17-99.28"],
+    ["unreset_control", "wr_timer [4:0]", "hyperram_wrbuf.sv:92.20-92.28"]
+   ]
+  }
+ }
+}

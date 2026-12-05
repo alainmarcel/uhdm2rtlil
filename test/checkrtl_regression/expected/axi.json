@@ -1,0 +1,91 @@
+{
+ "core": "axi",
+ "status": "ok",
+ "top": "axi_xp_bound",
+ "violations": 42,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dftscore": 6, "testability": 18, "undriven": 2, "unused": 16},
+ "findings": {
+  "dftscore": {
+   "axi_id_remap": [
+    ["module", "state_q [0]", "axi_id_remap.sv:203.61-203.68"]
+   ],
+   "axi_id_remap_table": [
+    ["module", "table_q [0]", "axi_id_remap.sv:566.40-566.47"]
+   ],
+   "axi_xbar": [
+    ["module", "clk_i", "axi_xbar.sv:68.73-68.78"]
+   ],
+   "axi_xbar_unmuxed": [
+    ["module", "clk_i", "axi_xbar_unmuxed.sv:56.73-56.78"]
+   ],
+   "axi_xp_bound": [
+    ["design", "clk_i", "axi_xp_bound.sv:42.15-42.20"]
+   ],
+   "cc_lzc": [
+    ["module", "in_i [0]", "cc_lzc.sv:28.31-28.35"]
+   ]
+  },
+  "testability": {
+   "axi_id_remap": [
+    ["observability", "ar_id_d [0]", "axi_id_remap.sv:204.9-204.16"],
+    ["observability", "ar_id_q [0]", "axi_id_remap.sv:204.18-204.25"],
+    ["controllability", "ar_prio_d", "axi_id_remap.sv:206.9-206.18"],
+    ["observability", "aw_id_d [0]", "axi_id_remap.sv:205.9-205.16"],
+    ["controllability", "state_d [0]", "axi_id_remap.sv:203.52-203.59"],
+    ["controllability", "state_q [0]", "axi_id_remap.sv:203.61-203.68"]
+   ],
+   "axi_id_remap_table": [
+    ["controllability", "exists_full_o", "axi_id_remap.sv:543.19-543.32"],
+    ["observability", "exists_inp_id_i [0]", "axi_id_remap.sv:536.19-536.34"],
+    ["controllability", "free_o [0]", "axi_id_remap.sv:520.19-520.25"],
+    ["controllability", "match [0]", "axi_id_remap.sv:589.11-589.16"],
+    ["observability", "pop_oup_id_i [0]", "axi_id_remap.sv:549.19-549.31"],
+    ["observability", "push_oup_id_i [0]", "axi_id_remap.sv:533.19-533.32"]
+   ],
+   "cc_lzc": [
+    ["controllability", "cnt_o [1]", "cc_lzc.sv:30.31-30.36"],
+    ["controllability", "empty_o", "cc_lzc.sv:32.31-32.38"],
+    ["observability", "gen_lzc.in_tmp [3]", ""],
+    ["observability", "gen_lzc.index_nodes [4]", ""],
+    ["controllability", "gen_lzc.sel_nodes [0]", ""],
+    ["observability", "in_i [3]", "cc_lzc.sv:28.31-28.35"]
+   ]
+  },
+  "undriven": {
+   "axi_xbar": [
+    ["undriven", "mst_ports_req_o [443:0]", "axi_xbar.sv:76.73-76.88"]
+   ],
+   "axi_xbar_unmuxed": [
+    ["undriven", "slv_ports_resp_o [171:0]", "axi_xbar_unmuxed.sv:62.73-62.89"]
+   ]
+  },
+  "unused": {
+   "axi_id_remap": [
+    ["unused", "mst_resp_i [72:71]", "axi_id_remap.sv:86.21-86.31"],
+    ["unused", "mst_resp_i [81:80]", "axi_id_remap.sv:86.21-86.31"]
+   ],
+   "axi_xbar": [
+    ["unused", "mst_ports_resp_i [175:0]", "axi_xbar.sv:78.73-78.89"],
+    ["unused", "mst_reqs [879:0]", "axi_xbar.sv:92.55-92.63"]
+   ],
+   "axi_xbar_unmuxed": [
+    ["unused", "addr_map_i [319:0]", "axi_xbar_unmuxed.sv:70.73-70.83"],
+    ["unused", "clk_i", "axi_xbar_unmuxed.sv:56.73-56.78"],
+    ["unused", "default_mst_port_i [3:0]", "axi_xbar_unmuxed.sv:76.73-76.91"],
+    ["unused", "en_default_mst_port_i [-1:0]", "axi_xbar_unmuxed.sv:72.73-72.94"],
+    ["unconnected", "mst_ports_req_o [879:0]", "axi_xbar_unmuxed.sv:64.73-64.88"],
+    ["unused", "mst_ports_resp_i [343:0]", "axi_xbar_unmuxed.sv:66.73-66.89"],
+    ["unused", "rst_ni", "axi_xbar_unmuxed.sv:58.73-58.79"],
+    ["unused", "slv_ports_req_i [439:0]", "axi_xbar_unmuxed.sv:60.73-60.88"],
+    ["unconnected", "slv_reqs [439:0]", "axi_xbar_unmuxed.sv:87.50-87.58"],
+    ["unconnected", "slv_resps [171:0]", "axi_xbar_unmuxed.sv:88.50-88.59"]
+   ],
+   "cc_lzc": [
+    ["unconnected", "gen_lzc.index_nodes [7:6]", ""],
+    ["unconnected", "gen_lzc.sel_nodes [3]", ""]
+   ]
+  }
+ }
+}

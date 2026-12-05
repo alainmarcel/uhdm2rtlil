@@ -1,0 +1,304 @@
+{
+ "core": "verilog-pcie",
+ "status": "ok",
+ "top": "pcie_us_if",
+ "violations": 233,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dftlatch": 3, "dftscore": 6, "dftx": 45, "latch": 3, "testability": 60, "unused": 116},
+ "findings": {
+  "dftlatch": {
+   "pcie_tlp_fifo": [
+    ["data", "genblk2.cur_seg", ""],
+    ["data", "genblk2.out_valid", ""],
+    ["data", "genblk2.seg_valid", ""]
+   ]
+  },
+  "dftscore": {
+   "pcie_tlp_fifo_raw": [
+    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29"],
+    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29"],
+    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29"]
+   ],
+   "pcie_us_if": [
+    ["design", "genblk2.cfg_interrupt_msix_int_reg", ""]
+   ],
+   "pcie_us_if_cq": [
+    ["module", "cq_data_int_reg [0]", "pcie_us_if_cq.v:171.26-171.45"]
+   ],
+   "pcie_us_if_rq": [
+    ["module", "frame_reg", "pcie_us_if_rq.v:227.5-227.21"]
+   ]
+  },
+  "dftx": {
+   "pcie_tlp_fifo_raw": [
+    ["memory", "out_tlp_bar_id_reg [0]", "pcie_tlp_fifo_raw.v:204.31-204.53"],
+    ["memory", "out_tlp_bar_id_reg [0]", "pcie_tlp_fifo_raw.v:204.31-204.53"],
+    ["memory", "out_tlp_bar_id_reg [0]", "pcie_tlp_fifo_raw.v:204.31-204.53"],
+    ["memory", "out_tlp_bar_id_reg [3]", "pcie_tlp_fifo_raw.v:204.31-204.53"],
+    ["memory", "out_tlp_data_reg [0]", "pcie_tlp_fifo_raw.v:200.26-200.46"],
+    ["memory", "out_tlp_data_reg [0]", "pcie_tlp_fifo_raw.v:200.26-200.46"],
+    ["memory", "out_tlp_data_reg [0]", "pcie_tlp_fifo_raw.v:200.26-200.46"],
+    ["memory", "out_tlp_data_reg [128]", "pcie_tlp_fifo_raw.v:200.26-200.46"],
+    ["memory", "out_tlp_eop_reg", "pcie_tlp_fifo_raw.v:209.29-209.48"],
+    ["memory", "out_tlp_eop_reg", "pcie_tlp_fifo_raw.v:209.29-209.48"],
+    ["memory", "out_tlp_eop_reg [0]", "pcie_tlp_fifo_raw.v:209.29-209.48"],
+    ["memory", "out_tlp_eop_reg [1]", "pcie_tlp_fifo_raw.v:209.29-209.48"],
+    ["memory", "out_tlp_error_reg [0]", "pcie_tlp_fifo_raw.v:206.31-206.52"],
+    ["memory", "out_tlp_error_reg [0]", "pcie_tlp_fifo_raw.v:206.31-206.52"],
+    ["memory", "out_tlp_error_reg [0]", "pcie_tlp_fifo_raw.v:206.31-206.52"],
+    ["memory", "out_tlp_error_reg [4]", "pcie_tlp_fifo_raw.v:206.31-206.52"],
+    ["memory", "out_tlp_func_num_reg [0]", "pcie_tlp_fifo_raw.v:205.31-205.55"],
+    ["memory", "out_tlp_func_num_reg [0]", "pcie_tlp_fifo_raw.v:205.31-205.55"],
+    ["memory", "out_tlp_func_num_reg [0]", "pcie_tlp_fifo_raw.v:205.31-205.55"],
+    ["memory", "out_tlp_func_num_reg [8]", "pcie_tlp_fifo_raw.v:205.31-205.55"],
+    ["memory", "out_tlp_hdr_reg [0]", "pcie_tlp_fifo_raw.v:202.43-202.62"],
+    ["memory", "out_tlp_hdr_reg [0]", "pcie_tlp_fifo_raw.v:202.43-202.62"],
+    ["memory", "out_tlp_hdr_reg [0]", "pcie_tlp_fifo_raw.v:202.43-202.62"],
+    ["memory", "out_tlp_hdr_reg [128]", "pcie_tlp_fifo_raw.v:202.43-202.62"],
+    ["memory", "out_tlp_seq_reg", "pcie_tlp_fifo_raw.v:203.43-203.62"],
+    ["memory", "out_tlp_seq_reg [0]", "pcie_tlp_fifo_raw.v:203.43-203.62"],
+    ["memory", "out_tlp_seq_reg [0]", "pcie_tlp_fifo_raw.v:203.43-203.62"],
+    ["memory", "out_tlp_seq_reg [1]", "pcie_tlp_fifo_raw.v:203.43-203.62"],
+    ["memory", "out_tlp_sop_reg", "pcie_tlp_fifo_raw.v:208.29-208.48"],
+    ["memory", "out_tlp_sop_reg", "pcie_tlp_fifo_raw.v:208.29-208.48"],
+    ["memory", "out_tlp_sop_reg [0]", "pcie_tlp_fifo_raw.v:208.29-208.48"],
+    ["memory", "out_tlp_sop_reg [1]", "pcie_tlp_fifo_raw.v:208.29-208.48"],
+    ["memory", "out_tlp_strb_reg [0]", "pcie_tlp_fifo_raw.v:201.26-201.46"],
+    ["memory", "out_tlp_strb_reg [0]", "pcie_tlp_fifo_raw.v:201.26-201.46"],
+    ["memory", "out_tlp_strb_reg [0]", "pcie_tlp_fifo_raw.v:201.26-201.46"],
+    ["memory", "out_tlp_strb_reg [4]", "pcie_tlp_fifo_raw.v:201.26-201.46"]
+   ],
+   "pcie_us_if_rq": [
+    ["assigned_x", "frame_reg", "pcie_us_if_rq.v:227.5-227.21"],
+    ["assigned_x", "frame_reg", "pcie_us_if_rq.v:227.5-227.21"],
+    ["assigned_x", "frame_reg", "pcie_us_if_rq.v:227.5-227.21"],
+    ["assigned_x", "m_axis_rq_tdata_reg [0]", "pcie_us_if_rq.v:269.32-269.55"],
+    ["assigned_x", "m_axis_rq_tdata_reg [128]", "pcie_us_if_rq.v:269.32-269.55"],
+    ["assigned_x", "m_axis_rq_tkeep_reg [4]", "pcie_us_if_rq.v:270.32-270.55"],
+    ["assigned_x", "m_axis_rq_tuser_reg [24]", "pcie_us_if_rq.v:273.35-273.58"],
+    ["assigned_x", "out_shift_tlp_data_reg [0]", "pcie_us_if_rq.v:262.13-262.39"],
+    ["assigned_x", "out_shift_tlp_strb_reg [0]", "pcie_us_if_rq.v:263.11-263.37"]
+   ]
+  },
+  "latch": {
+   "pcie_tlp_fifo": [
+    ["inferred", "genblk2.cur_seg", ""],
+    ["inferred", "genblk2.out_valid", ""],
+    ["inferred", "genblk2.seg_valid", ""]
+   ]
+  },
+  "testability": {
+   "pcie_tlp_fifo": [
+    ["observability", "fifo_ctrl_tlp_sop [0]", "pcie_tlp_fifo.v:140.30-140.47"],
+    ["observability", "fifo_ctrl_tlp_strb [0]", "pcie_tlp_fifo.v:138.27-138.45"],
+    ["controllability", "genblk2.out_sel_data_seg_next[0] [1]", "pcie_tlp_fifo.v:249.76-249.97"],
+    ["controllability", "genblk2.out_sel_data_seg_next[1] [1]", "pcie_tlp_fifo.v:249.76-249.97"],
+    ["controllability", "genblk2.out_sel_seg_next[0] [1]", "pcie_tlp_fifo.v:250.71-250.87"],
+    ["observability", "memrd_out_sel_data_seg_reg_DATA [0]", ""]
+   ],
+   "pcie_tlp_fifo_raw": [
+    ["observability", "in_tlp_valid", "pcie_tlp_fifo_raw.v:71.56-71.68"],
+    ["observability", "in_tlp_valid", "pcie_tlp_fifo_raw.v:71.56-71.68"],
+    ["observability", "memrd_seg_mem_eop_DATA_1", ""],
+    ["observability", "out_ctrl_read_seg_count [0]", "pcie_tlp_fifo_raw.v:102.56-102.79"],
+    ["observability", "out_read_en", "pcie_tlp_fifo_raw.v:91.56-91.67"],
+    ["observability", "out_read_en", "pcie_tlp_fifo_raw.v:91.56-91.67"],
+    ["observability", "out_read_seg_count [0]", "pcie_tlp_fifo_raw.v:92.56-92.74"],
+    ["controllability", "out_seg_offset [0]", "pcie_tlp_fifo_raw.v:89.56-89.70"],
+    ["controllability", "out_seg_offset [0]", "pcie_tlp_fifo_raw.v:89.56-89.70"],
+    ["controllability", "out_seg_offset_next [0]", "pcie_tlp_fifo_raw.v:210.49-210.68"],
+    ["controllability", "out_seg_offset_next [0]", "pcie_tlp_fifo_raw.v:210.49-210.68"],
+    ["controllability", "out_seg_offset_reg [0]", "pcie_tlp_fifo_raw.v:210.25-210.47"],
+    ["controllability", "out_seg_offset_reg [0]", "pcie_tlp_fifo_raw.v:210.25-210.47"],
+    ["controllability", "rd_ptr_ctrl_reg [7]", "pcie_tlp_fifo_raw.v:142.19-142.38"],
+    ["controllability", "rd_ptr_reg [7]", "pcie_tlp_fifo_raw.v:141.19-141.33"],
+    ["controllability", "seg_mem_wr_sel [0]", "pcie_tlp_fifo_raw.v:170.43-170.57"],
+    ["observability", "wr_ptr_next [6]", "pcie_tlp_fifo_raw.v:139.35-139.46"],
+    ["observability", "wr_ptr_next [6]", "pcie_tlp_fifo_raw.v:139.35-139.46"]
+   ],
+   "pcie_us_cfg": [
+    ["controllability", "cfg_mgmt_addr [0]", "pcie_us_cfg.v:59.34-59.47"],
+    ["controllability", "cfg_mgmt_addr_reg [0]", "pcie_us_cfg.v:77.11-77.36"],
+    ["observability", "cfg_mgmt_read_data [8]", "pcie_us_cfg.v:65.34-65.52"],
+    ["controllability", "cfg_mgmt_write", "pcie_us_cfg.v:61.34-61.48"],
+    ["observability", "func_cnt_next [0]", "pcie_us_cfg.v:87.32-87.45"],
+    ["observability", "func_cnt_reg [0]", "pcie_us_cfg.v:87.11-87.30"]
+   ],
+   "pcie_us_if": [
+    ["observability", "cfg_interrupt_msix_fail", "pcie_us_if.v:195.58-195.81"],
+    ["controllability", "cfg_interrupt_msix_int", "pcie_us_if.v:191.58-191.80"],
+    ["observability", "cfg_interrupt_msix_sent", "pcie_us_if.v:194.58-194.81"],
+    ["controllability", "genblk2.tx_msix_wr_req_tlp_ready_reg", ""],
+    ["controllability", "tx_msix_wr_req_tlp_ready", "pcie_us_if.v:281.58-281.82"],
+    ["observability", "tx_msix_wr_req_tlp_valid", "pcie_us_if.v:278.58-278.82"]
+   ],
+   "pcie_us_if_cc": [
+    ["controllability", "m_axis_cc_tuser [0]", "pcie_us_if_cc.v:65.52-65.67"],
+    ["controllability", "m_axis_cc_tuser_next [0]", "pcie_us_if_cc.v:171.60-171.80"],
+    ["controllability", "m_axis_cc_tuser_reg [0]", "pcie_us_if_cc.v:171.35-171.58"],
+    ["observability", "tlp_split1_next", "pcie_us_if_cc.v:139.28-139.43"],
+    ["observability", "tlp_split2_next", "pcie_us_if_cc.v:140.28-140.43"],
+    ["observability", "tlp_split2_reg", "pcie_us_if_cc.v:140.5-140.26"]
+   ],
+   "pcie_us_if_cq": [
+    ["observability", "cq_strb_eop_full [0]", "pcie_us_if_cq.v:183.29-183.45"],
+    ["observability", "cq_strb_eop_int_next [0]", "pcie_us_if_cq.v:175.51-175.71"],
+    ["observability", "cq_strb_eop_int_reg [0]", "pcie_us_if_cq.v:175.26-175.49"],
+    ["controllability", "rx_req_tlp_strb_next [0]", "pcie_us_if_cq.v:148.51-148.71"],
+    ["controllability", "rx_req_tlp_strb_reg [0]", "pcie_us_if_cq.v:148.26-148.49"],
+    ["controllability", "rx_req_tlp_valid_reg", "pcie_us_if_cq.v:152.29-152.53"]
+   ],
+   "pcie_us_if_rc": [
+    ["observability", "rc_strb_eop_full [4]", "pcie_us_if_rc.v:186.29-186.45"],
+    ["observability", "rc_strb_eop_int_next [4]", "pcie_us_if_rc.v:179.51-179.71"],
+    ["controllability", "rc_strb_full [0]", "pcie_us_if_rc.v:184.29-184.41"],
+    ["controllability", "rc_strb_int_next [0]", "pcie_us_if_rc.v:177.47-177.63"],
+    ["controllability", "rc_strb_int_reg [0]", "pcie_us_if_rc.v:177.26-177.45"],
+    ["observability", "s_axis_rc_tuser [35]", "pcie_us_if_rc.v:65.52-65.67"]
+   ],
+   "pcie_us_if_rq": [
+    ["controllability", "m_axis_rq_tuser [8]", "pcie_us_if_rq.v:71.58-71.73"],
+    ["controllability", "m_axis_rq_tuser_next [8]", "pcie_us_if_rq.v:273.60-273.80"],
+    ["controllability", "m_axis_rq_tuser_reg [8]", "pcie_us_if_rq.v:273.35-273.58"],
+    ["observability", "tlp_split1_next", "pcie_us_if_rq.v:230.28-230.43"],
+    ["observability", "tlp_split2_next", "pcie_us_if_rq.v:231.28-231.43"],
+    ["observability", "tlp_split2_reg", "pcie_us_if_rq.v:231.5-231.26"]
+   ]
+  },
+  "unused": {
+   "pcie_tlp_fifo": [
+    ["unused", "fifo_ctrl_seg_count", "pcie_tlp_fifo.v:143.28-143.47"],
+    ["unused", "fifo_ctrl_seg_count [1:0]", "pcie_tlp_fifo.v:143.28-143.47"],
+    ["unused", "fifo_ctrl_seg_offset [-1:0]", "pcie_tlp_fifo.v:142.26-142.46"],
+    ["unused", "fifo_ctrl_tlp_eop", "pcie_tlp_fifo.v:141.30-141.47"],
+    ["unused", "fifo_ctrl_tlp_sop", "pcie_tlp_fifo.v:140.30-140.47"],
+    ["unused", "fifo_ctrl_tlp_strb [7:0]", "pcie_tlp_fifo.v:138.27-138.45"],
+    ["unused", "fifo_ctrl_tlp_valid", "pcie_tlp_fifo.v:139.30-139.49"],
+    ["unused", "fifo_seg_count", "pcie_tlp_fifo.v:134.28-134.42"],
+    ["unused", "fifo_seg_count [1:0]", "pcie_tlp_fifo.v:134.28-134.42"],
+    ["unused", "fifo_seg_offset", "pcie_tlp_fifo.v:133.26-133.41"],
+    ["unused", "fifo_seg_offset [-1:0]", "pcie_tlp_fifo.v:133.26-133.41"],
+    ["unused", "fifo_tlp_eop [1:0]", "pcie_tlp_fifo.v:132.30-132.42"],
+    ["unused", "fifo_tlp_error [3:0]", "pcie_tlp_fifo.v:129.32-129.46"],
+    ["unused", "fifo_tlp_seq", "pcie_tlp_fifo.v:126.44-126.56"],
+    ["unused", "fifo_tlp_sop [1:0]", "pcie_tlp_fifo.v:131.30-131.42"],
+    ["unused", "fifo_tlp_strb [7:0]", "pcie_tlp_fifo.v:124.27-124.40"],
+    ["unused", "fifo_tlp_valid [1:0]", "pcie_tlp_fifo.v:130.30-130.44"],
+    ["unconnected", "genblk2.i [31:0]", ""],
+    ["unconnected", "genblk2.seg_count [1:0]", ""],
+    ["unused", "half_full", "pcie_tlp_fifo.v:90.56-90.65"],
+    ["unused", "half_full", "pcie_tlp_fifo.v:90.56-90.65"],
+    ["unused", "out_tlp_bar_id [2:0]", "pcie_tlp_fifo.v:79.56-79.70"],
+    ["unused", "out_tlp_error [3:0]", "pcie_tlp_fifo.v:81.56-81.69"],
+    ["unused", "out_tlp_func_num [7:0]", "pcie_tlp_fifo.v:80.56-80.72"],
+    ["unused", "out_tlp_seq", "pcie_tlp_fifo.v:78.56-78.67"],
+    ["unused", "out_tlp_seq", "pcie_tlp_fifo.v:78.56-78.67"],
+    ["unused", "watermark", "pcie_tlp_fifo.v:91.56-91.65"],
+    ["unused", "watermark", "pcie_tlp_fifo.v:91.56-91.65"]
+   ],
+   "pcie_tlp_fifo_raw": [
+    ["unused", "count_ctrl_reg [6:0]", "pcie_tlp_fifo_raw.v:198.19-198.37"],
+    ["unused", "count_ctrl_reg [6:0]", "pcie_tlp_fifo_raw.v:198.19-198.37"],
+    ["unused", "count_reg [6:0]", "pcie_tlp_fifo_raw.v:194.19-194.32"],
+    ["unused", "count_reg [6:0]", "pcie_tlp_fifo_raw.v:194.19-194.32"],
+    ["unused", "half_full", "pcie_tlp_fifo_raw.v:107.56-107.65"],
+    ["unused", "out_ctrl_read_en", "pcie_tlp_fifo_raw.v:101.56-101.72"],
+    ["unused", "out_ctrl_read_en", "pcie_tlp_fifo_raw.v:101.56-101.72"],
+    ["unused", "out_ctrl_read_seg_count", "pcie_tlp_fifo_raw.v:102.56-102.79"],
+    ["unused", "out_ctrl_read_seg_count", "pcie_tlp_fifo_raw.v:102.56-102.79"],
+    ["unused", "out_ctrl_seg_count", "pcie_tlp_fifo_raw.v:100.56-100.74"],
+    ["unused", "out_ctrl_seg_count", "pcie_tlp_fifo_raw.v:100.56-100.74"],
+    ["unused", "out_ctrl_seg_count [1:0]", "pcie_tlp_fifo_raw.v:100.56-100.74"],
+    ["unused", "out_ctrl_seg_offset [-1:0]", "pcie_tlp_fifo_raw.v:99.56-99.75"],
+    ["unused", "out_ctrl_seg_offset [-1:0]", "pcie_tlp_fifo_raw.v:99.56-99.75"],
+    ["unused", "out_ctrl_tlp_eop", "pcie_tlp_fifo_raw.v:98.56-98.72"],
+    ["unused", "out_ctrl_tlp_eop", "pcie_tlp_fifo_raw.v:98.56-98.72"],
+    ["unused", "out_ctrl_tlp_hdr [127:0]", "pcie_tlp_fifo_raw.v:95.56-95.72"],
+    ["unused", "out_ctrl_tlp_hdr [127:0]", "pcie_tlp_fifo_raw.v:95.56-95.72"],
+    ["unused", "out_ctrl_tlp_hdr [255:0]", "pcie_tlp_fifo_raw.v:95.56-95.72"],
+    ["unused", "out_ctrl_tlp_sop", "pcie_tlp_fifo_raw.v:97.56-97.72"],
+    ["unused", "out_ctrl_tlp_sop", "pcie_tlp_fifo_raw.v:97.56-97.72"],
+    ["unused", "out_ctrl_tlp_strb [7:0]", "pcie_tlp_fifo_raw.v:94.56-94.73"],
+    ["unused", "out_ctrl_tlp_strb [7:0]", "pcie_tlp_fifo_raw.v:94.56-94.73"],
+    ["unused", "out_ctrl_tlp_valid", "pcie_tlp_fifo_raw.v:96.56-96.74"],
+    ["unused", "out_ctrl_tlp_valid", "pcie_tlp_fifo_raw.v:96.56-96.74"],
+    ["unused", "out_read_seg_count", "pcie_tlp_fifo_raw.v:92.56-92.74"],
+    ["unused", "out_read_seg_count", "pcie_tlp_fifo_raw.v:92.56-92.74"],
+    ["unused", "out_seg_count", "pcie_tlp_fifo_raw.v:90.56-90.69"],
+    ["unused", "out_seg_count", "pcie_tlp_fifo_raw.v:90.56-90.69"],
+    ["unused", "out_seg_count [1:0]", "pcie_tlp_fifo_raw.v:90.56-90.69"],
+    ["unused", "out_seg_offset", "pcie_tlp_fifo_raw.v:89.56-89.70"],
+    ["unused", "out_tlp_bar_id [2:0]", "pcie_tlp_fifo_raw.v:83.56-83.70"],
+    ["unused", "out_tlp_eop [1:0]", "pcie_tlp_fifo_raw.v:88.56-88.67"],
+    ["unused", "out_tlp_error [3:0]", "pcie_tlp_fifo_raw.v:85.56-85.69"],
+    ["unused", "out_tlp_func_num [7:0]", "pcie_tlp_fifo_raw.v:84.56-84.72"],
+    ["unused", "out_tlp_sop [1:0]", "pcie_tlp_fifo_raw.v:87.56-87.67"],
+    ["unused", "out_tlp_strb [7:0]", "pcie_tlp_fifo_raw.v:80.56-80.68"],
+    ["unused", "out_tlp_valid [1:0]", "pcie_tlp_fifo_raw.v:86.56-86.69"],
+    ["unconnected", "seg_ctrl_mem_rd_eop", "pcie_tlp_fifo_raw.v:187.32-187.51"],
+    ["unconnected", "seg_ctrl_mem_rd_eop", "pcie_tlp_fifo_raw.v:187.32-187.51"],
+    ["unconnected", "seg_ctrl_mem_rd_hdr [127:0]", "pcie_tlp_fifo_raw.v:185.44-185.63"],
+    ["unconnected", "seg_ctrl_mem_rd_hdr [127:0]", "pcie_tlp_fifo_raw.v:185.44-185.63"],
+    ["unconnected", "seg_ctrl_mem_rd_sop", "pcie_tlp_fifo_raw.v:186.32-186.51"],
+    ["unconnected", "seg_ctrl_mem_rd_sop", "pcie_tlp_fifo_raw.v:186.32-186.51"],
+    ["unconnected", "seg_ctrl_mem_rd_strb [7:0]", "pcie_tlp_fifo_raw.v:184.27-184.47"],
+    ["unconnected", "seg_ctrl_mem_rd_strb [7:0]", "pcie_tlp_fifo_raw.v:184.27-184.47"],
+    ["unused", "watermark", "pcie_tlp_fifo_raw.v:108.56-108.65"]
+   ],
+   "pcie_us_cfg": [
+    ["unused", "cfg_mgmt_read_data_reg [11:9]", "pcie_us_cfg.v:83.12-83.42"],
+    ["unused", "cfg_mgmt_read_data_reg [31:15]", "pcie_us_cfg.v:83.12-83.42"],
+    ["unused", "cfg_mgmt_read_data_reg [4:0]", "pcie_us_cfg.v:83.12-83.42"]
+   ],
+   "pcie_us_if": [
+    ["unused", "cfg_interrupt_msi_data [31:0]", "pcie_us_if.v:177.58-177.80"],
+    ["unused", "cfg_interrupt_msi_enable [3:0]", "pcie_us_if.v:173.58-173.82"],
+    ["unused", "cfg_interrupt_msi_fail", "pcie_us_if.v:184.58-184.80"],
+    ["unused", "cfg_interrupt_msi_mask_update", "pcie_us_if.v:176.58-176.87"],
+    ["unused", "cfg_interrupt_msi_mmenable [11:0]", "pcie_us_if.v:175.58-175.84"],
+    ["unused", "cfg_interrupt_msi_sent", "pcie_us_if.v:183.58-183.80"],
+    ["unused", "cfg_interrupt_msi_vf_enable [7:0]", "pcie_us_if.v:174.58-174.85"],
+    ["unused", "cfg_interrupt_msix_enable [3:1]", "pcie_us_if.v:185.58-185.83"],
+    ["unused", "cfg_interrupt_msix_mask [3:1]", "pcie_us_if.v:186.58-186.81"],
+    ["unused", "cfg_interrupt_msix_vec_pending_status", "pcie_us_if.v:193.58-193.95"],
+    ["unused", "cfg_interrupt_msix_vf_enable [251:0]", "pcie_us_if.v:187.58-187.86"],
+    ["unused", "cfg_interrupt_msix_vf_mask [251:0]", "pcie_us_if.v:188.58-188.84"],
+    ["unused", "cfg_max_read_req [2:0]", "pcie_us_if.v:157.58-157.74"],
+    ["unused", "msi_irq [31:0]", "pcie_us_if.v:305.58-305.65"],
+    ["unused", "tx_msix_wr_req_tlp_eop", "pcie_us_if.v:280.58-280.80"],
+    ["unused", "tx_msix_wr_req_tlp_hdr [127:88]", "pcie_us_if.v:277.58-277.80"],
+    ["unused", "tx_msix_wr_req_tlp_hdr [1:0]", "pcie_us_if.v:277.58-277.80"],
+    ["unused", "tx_msix_wr_req_tlp_hdr [79:64]", "pcie_us_if.v:277.58-277.80"],
+    ["unused", "tx_msix_wr_req_tlp_sop", "pcie_us_if.v:279.58-279.80"],
+    ["unused", "tx_msix_wr_req_tlp_strb", "pcie_us_if.v:276.58-276.81"]
+   ],
+   "pcie_us_if_cc": [
+    ["unconnected", "cur_seg [31:0]", "pcie_us_if_cc.v:255.14-255.21"],
+    ["unused", "fifo_seg_count", "pcie_us_if_cc.v:186.28-186.42"],
+    ["unconnected", "i [31:0]", "pcie_us_if_cc.v:535.9-535.10"]
+   ],
+   "pcie_us_if_cq": [
+    ["unused", "s_axis_cq_tuser [84:8]", "pcie_us_if_cq.v:65.57-65.72"],
+    ["unconnected", "tlp_input_frame_next", "pcie_us_if_cq.v:159.33-159.53"],
+    ["unconnected", "valid", "pcie_us_if_cq.v:244.5-244.10"]
+   ],
+   "pcie_us_if_rc": [
+    ["unused", "s_axis_rc_tkeep [7:0]", "pcie_us_if_rc.v:61.52-61.67"],
+    ["unused", "s_axis_rc_tlast", "pcie_us_if_rc.v:64.52-64.67"],
+    ["unused", "s_axis_rc_tuser [31:0]", "pcie_us_if_rc.v:65.52-65.67"],
+    ["unused", "s_axis_rc_tuser [74:42]", "pcie_us_if_rc.v:65.52-65.67"],
+    ["unconnected", "tlp_input_frame_next", "pcie_us_if_rc.v:165.33-165.53"]
+   ],
+   "pcie_us_if_rq": [
+    ["unconnected", "cur_seg [31:0]", "pcie_us_if_rq.v:450.30-450.37"],
+    ["unused", "fifo_seg_count[0]", "pcie_us_if_rq.v:305.28-305.42"],
+    ["unused", "s_axis_rq_seq_num_1 [3:0]", "pcie_us_if_rq.v:78.58-78.77"],
+    ["unused", "s_axis_rq_seq_num_valid_1", "pcie_us_if_rq.v:79.58-79.83"],
+    ["unused", "tx_fc_npd_av [11:0]", "pcie_us_if_rq.v:121.58-121.70"],
+    ["unused", "tx_rd_req_tlp_eop", "pcie_us_if_rq.v:88.58-88.75"],
+    ["unused", "tx_rd_req_tlp_sop", "pcie_us_if_rq.v:87.58-87.75"]
+   ]
+  }
+ }
+}

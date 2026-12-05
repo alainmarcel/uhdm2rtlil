@@ -1,0 +1,685 @@
+{
+ "core": "ibex-tracing",
+ "status": "ok",
+ "top": "ibex_top_tracing",
+ "violations": 494,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"combloop": 1, "depth": 22, "dftclk": 1, "dftscan": 159, "dftscore": 6, "dftx": 8, "initonly": 1, "stuck": 5, "testability": 132, "undriven": 1, "unused": 53, "xctrl": 85, "xsource": 20},
+ "findings": {
+  "combloop": {
+   "ibex_tracer": [
+    ["combloop", "$eq$ibex_tracer.sv:869$_Y", "ibex_tracer.sv:869.11-869.22"]
+   ]
+  },
+  "depth": {
+   "ibex_compressed_decoder": [
+    ["path", "cm_state_q [0]", "ibex_compressed_decoder.sv:195.27-195.37"]
+   ],
+   "ibex_controller": [
+    ["path", "ctrl_fsm_cs [0]", "ibex_controller.sv:117.14-117.25"]
+   ],
+   "ibex_core": [
+    ["path", "rvfi_ext_stage_debug_req[0]", "ibex_core.sv:1317.20-1317.44"]
+   ],
+   "ibex_counter": [
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"]
+   ],
+   "ibex_cs_registers": [
+    ["path", "mcountinhibit_q [0]", "ibex_cs_registers.sv:261.64-261.79"]
+   ],
+   "ibex_csr": [
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"]
+   ],
+   "ibex_fetch_fifo": [
+    ["path", "err_q [1]", "ibex_fetch_fifo.sv:45.40-45.45"]
+   ],
+   "ibex_id_stage": [
+    ["path", "branch_jump_set_done_q", "ibex_id_stage.sv:213.16-213.38"]
+   ],
+   "ibex_if_stage": [
+    ["path", "instr_gets_expanded_id_o [0]", "ibex_if_stage.sv:75.39-75.63"]
+   ],
+   "ibex_load_store_unit": [
+    ["path", "ls_fsm_cs [1]", "ibex_load_store_unit.sv:109.12-109.21"]
+   ],
+   "ibex_multdiv_fast": [
+    ["path", "md_state_q [0]", "ibex_multdiv_fast.sv:93.12-93.22"]
+   ],
+   "ibex_prefetch_buffer": [
+    ["path", "fetch_addr_q [0]", "ibex_prefetch_buffer.sv:53.38-53.50"]
+   ],
+   "ibex_register_file_ff": [
+    ["path", "g_rf_flops[10].rf_reg_q [0]", ""]
+   ],
+   "ibex_top_tracing": [
+    ["path", "instr_addr_o [2]", "ibex_top_tracing.sv:60.72-60.84"]
+   ]
+  },
+  "dftclk": {
+   "ibex_core": [
+    ["gated", "rvfi_intr_q", "ibex_core.sv:1266.16-1266.27"]
+   ]
+  },
+  "dftscan": {
+   "ibex_compressed_decoder": [
+    ["clock", "cm_rlist_q [4:0]", "ibex_compressed_decoder.sv:193.27-193.37"],
+    ["clock", "cm_sp_offset_q [4:0]", "ibex_compressed_decoder.sv:194.31-194.45"],
+    ["clock", "cm_state_q [2:0]", "ibex_compressed_decoder.sv:195.27-195.37"]
+   ],
+   "ibex_controller": [
+    ["clock", "ctrl_fsm_cs [3:0]", "ibex_controller.sv:117.14-117.25"],
+    ["clock", "debug_cause_q [2:0]", "ibex_controller.sv:121.30-121.43"],
+    ["clock", "debug_mode_q", "ibex_controller.sv:120.9-120.21"],
+    ["clock", "do_single_step_q", "ibex_controller.sv:145.9-145.25"],
+    ["clock", "enter_debug_mode_prio_q", "ibex_controller.sv:147.9-147.32"],
+    ["clock", "exc_req_q", "ibex_controller.sv:124.9-124.18"],
+    ["clock", "illegal_insn_q", "ibex_controller.sv:125.9-125.23"],
+    ["clock", "load_err_q", "ibex_controller.sv:122.9-122.19"],
+    ["clock", "nmi_mode_q", "ibex_controller.sv:119.9-119.19"],
+    ["clock", "store_err_q", "ibex_controller.sv:123.9-123.20"]
+   ],
+   "ibex_core": [
+    ["clock", "captured_debug_req", "ibex_core.sv:1308.20-1308.38"],
+    ["clock", "captured_mip [17:0]", "ibex_core.sv:1305.20-1305.32"],
+    ["clock", "captured_nmi", "ibex_core.sv:1306.20-1306.32"],
+    ["clock", "captured_nmi_int", "ibex_core.sv:1307.20-1307.36"],
+    ["clock", "captured_valid", "ibex_core.sv:1309.20-1309.34"],
+    ["clock", "rvfi_ext_stage_debug_mode[0]", "ibex_core.sv:1318.20-1318.45"],
+    ["clock", "rvfi_ext_stage_debug_req[0]", "ibex_core.sv:1317.20-1317.44"],
+    ["clock", "rvfi_ext_stage_debug_req[1]", "ibex_core.sv:1317.20-1317.44"],
+    ["clock", "rvfi_ext_stage_expanded_insn[0] [15:0]", "ibex_core.sv:1325.20-1325.48"],
+    ["clock", "rvfi_ext_stage_expanded_insn_last[0]", "ibex_core.sv:1326.20-1326.53"],
+    ["clock", "rvfi_ext_stage_expanded_insn_valid[0]", "ibex_core.sv:1324.20-1324.54"],
+    ["clock", "rvfi_ext_stage_ic_scr_key_valid[0]", "ibex_core.sv:1322.20-1322.51"],
+    ["clock", "rvfi_ext_stage_irq_valid[0]", "ibex_core.sv:1323.20-1323.44"],
+    ["clock", "rvfi_ext_stage_irq_valid[1]", "ibex_core.sv:1323.20-1323.44"],
+    ["clock", "rvfi_ext_stage_mcycle[0] [63:0]", "ibex_core.sv:1319.20-1319.41"],
+    ["clock", "rvfi_ext_stage_mhpmcounters [319:0]", "ibex_core.sv:1320.20-1320.47"],
+    ["clock", "rvfi_ext_stage_mhpmcountersh [319:0]", "ibex_core.sv:1321.20-1321.48"],
+    ["clock", "rvfi_ext_stage_nmi[0]", "ibex_core.sv:1315.20-1315.38"],
+    ["clock", "rvfi_ext_stage_nmi[1]", "ibex_core.sv:1315.20-1315.38"],
+    ["clock", "rvfi_ext_stage_nmi_int[0]", "ibex_core.sv:1316.20-1316.42"],
+    ["clock", "rvfi_ext_stage_nmi_int[1]", "ibex_core.sv:1316.20-1316.42"],
+    ["clock", "rvfi_ext_stage_post_mip[0] [17:0]", "ibex_core.sv:1314.20-1314.43"],
+    ["clock", "rvfi_ext_stage_pre_mip[0] [17:0]", "ibex_core.sv:1313.20-1313.42"],
+    ["clock", "rvfi_ext_stage_pre_mip[1] [17:0]", "ibex_core.sv:1313.20-1313.42"],
+    ["clock", "rvfi_intr_q", "ibex_core.sv:1266.16-1266.27"],
+    ["clock", "rvfi_irq_valid", "ibex_core.sv:1296.16-1296.30"],
+    ["clock", "rvfi_mem_addr_q [31:0]", "ibex_core.sv:1293.16-1293.31"],
+    ["clock", "rvfi_mem_rdata_q [31:0]", "ibex_core.sv:1289.16-1289.32"],
+    ["clock", "rvfi_mem_wdata_q [31:0]", "ibex_core.sv:1291.16-1291.32"],
+    ["clock", "rvfi_rd_addr_q [4:0]", "ibex_core.sv:1281.16-1281.30"],
+    ["clock", "rvfi_rd_wdata_q [31:0]", "ibex_core.sv:1285.16-1285.31"],
+    ["clock", "rvfi_rs1_addr_q [4:0]", "ibex_core.sv:1271.16-1271.31"],
+    ["clock", "rvfi_rs1_data_q [31:0]", "ibex_core.sv:1276.16-1276.31"],
+    ["clock", "rvfi_rs2_addr_q [4:0]", "ibex_core.sv:1273.16-1273.31"],
+    ["clock", "rvfi_rs2_data_q [31:0]", "ibex_core.sv:1278.16-1278.31"],
+    ["clock", "rvfi_set_trap_pc_q", "ibex_core.sv:1268.16-1268.34"],
+    ["clock", "rvfi_stage_halt[0]", "ibex_core.sv:1244.16-1244.31"],
+    ["clock", "rvfi_stage_insn[0] [31:0]", "ibex_core.sv:1242.16-1242.31"],
+    ["clock", "rvfi_stage_intr[0]", "ibex_core.sv:1245.16-1245.31"],
+    ["clock", "rvfi_stage_ixl[0] [1:0]", "ibex_core.sv:1247.16-1247.30"],
+    ["clock", "rvfi_stage_mem_addr[0] [31:0]", "ibex_core.sv:1258.16-1258.35"],
+    ["clock", "rvfi_stage_mem_rdata[0] [31:0]", "ibex_core.sv:1261.16-1261.36"],
+    ["clock", "rvfi_stage_mem_rmask[0] [3:0]", "ibex_core.sv:1259.16-1259.36"],
+    ["clock", "rvfi_stage_mem_wdata[0] [31:0]", "ibex_core.sv:1262.16-1262.36"],
+    ["clock", "rvfi_stage_mem_wmask[0] [3:0]", "ibex_core.sv:1260.16-1260.36"],
+    ["clock", "rvfi_stage_mode[0] [1:0]", "ibex_core.sv:1246.16-1246.31"],
+    ["clock", "rvfi_stage_order[0] [63:0]", "ibex_core.sv:1241.16-1241.32"],
+    ["clock", "rvfi_stage_pc_rdata[0] [31:0]", "ibex_core.sv:1256.16-1256.35"],
+    ["clock", "rvfi_stage_pc_wdata[0] [31:0]", "ibex_core.sv:1257.16-1257.35"],
+    ["clock", "rvfi_stage_rd_addr[0] [4:0]", "ibex_core.sv:1254.16-1254.34"],
+    ["clock", "rvfi_stage_rd_wdata[0] [31:0]", "ibex_core.sv:1255.16-1255.35"],
+    ["clock", "rvfi_stage_rs1_addr[0] [4:0]", "ibex_core.sv:1248.16-1248.35"],
+    ["clock", "rvfi_stage_rs1_rdata[0] [31:0]", "ibex_core.sv:1251.16-1251.36"],
+    ["clock", "rvfi_stage_rs2_addr[0] [4:0]", "ibex_core.sv:1249.16-1249.35"],
+    ["clock", "rvfi_stage_rs2_rdata[0] [31:0]", "ibex_core.sv:1252.16-1252.36"],
+    ["clock", "rvfi_stage_rs3_addr[0] [4:0]", "ibex_core.sv:1250.16-1250.35"],
+    ["clock", "rvfi_stage_rs3_rdata[0] [31:0]", "ibex_core.sv:1253.16-1253.36"],
+    ["clock", "rvfi_stage_trap[0]", "ibex_core.sv:1243.16-1243.31"],
+    ["clock", "rvfi_stage_valid[0]", "ibex_core.sv:1240.16-1240.32"]
+   ],
+   "ibex_counter": [
+    ["clock", "counter_q [63:0]", "ibex_counter.sv:62.28-62.37"],
+    ["clock", "counter_q [63:0]", "ibex_counter.sv:62.28-62.37"]
+   ],
+   "ibex_cs_registers": [
+    ["clock", "mcountinhibit_q [2:0]", "ibex_cs_registers.sv:261.64-261.79"],
+    ["clock", "priv_lvl_q [1:0]", "ibex_cs_registers.sv:219.16-219.26"]
+   ],
+   "ibex_csr": [
+    ["clock", "rdata_q [17:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [2:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [2:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [5:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [6:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [7:0]", "ibex_csr.sv:26.21-26.28"]
+   ],
+   "ibex_fetch_fifo": [
+    ["clock", "err_q [2:0]", "ibex_fetch_fifo.sv:45.40-45.45"],
+    ["clock", "instr_addr_q [30:0]", "ibex_fetch_fifo.sv:60.43-60.55"],
+    ["clock", "rdata_q [95:0]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["clock", "valid_q [2:0]", "ibex_fetch_fifo.sv:46.40-46.47"]
+   ],
+   "ibex_id_stage": [
+    ["clock", "branch_jump_set_done_q", "ibex_id_stage.sv:213.16-213.38"],
+    ["clock", "g_branch_set_flop.branch_set_raw_q", ""],
+    ["clock", "id_fsm_q", "ibex_id_stage.sv:768.12-768.20"],
+    ["clock", "imd_val_q[0] [33:0]", "ibex_id_stage.sv:272.16-272.25"],
+    ["clock", "imd_val_q[1] [33:0]", "ibex_id_stage.sv:272.16-272.25"]
+   ],
+   "ibex_if_stage": [
+    ["clock", "illegal_c_insn_id_o", "ibex_if_stage.sv:84.39-84.58"],
+    ["clock", "instr_expanded_id_o [15:0]", "ibex_if_stage.sv:78.39-78.58"],
+    ["clock", "instr_fetch_err_o", "ibex_if_stage.sv:82.39-82.56"],
+    ["clock", "instr_fetch_err_plus2_o", "ibex_if_stage.sv:83.39-83.62"],
+    ["clock", "instr_gets_expanded_id_o [1:0]", "ibex_if_stage.sv:75.39-75.63"],
+    ["clock", "instr_is_compressed_id_o", "ibex_if_stage.sv:73.39-73.63"],
+    ["clock", "instr_new_id_q", "ibex_if_stage.sv:130.38-130.52"],
+    ["clock", "instr_rdata_alu_id_o [31:0]", "ibex_if_stage.sv:68.39-68.59"],
+    ["clock", "instr_rdata_c_id_o [15:0]", "ibex_if_stage.sv:70.39-70.57"],
+    ["clock", "instr_rdata_id_o [31:0]", "ibex_if_stage.sv:67.39-67.55"],
+    ["clock", "instr_valid_id_q", "ibex_if_stage.sv:129.40-129.56"],
+    ["clock", "pc_id_o [31:0]", "ibex_if_stage.sv:88.39-88.46"]
+   ],
+   "ibex_load_store_unit": [
+    ["clock", "addr_last_q [31:0]", "ibex_load_store_unit.sv:75.17-75.28"],
+    ["clock", "data_sign_ext_q", "ibex_load_store_unit.sv:83.17-83.32"],
+    ["clock", "data_type_q [1:0]", "ibex_load_store_unit.sv:82.17-82.28"],
+    ["clock", "data_we_q", "ibex_load_store_unit.sv:84.17-84.26"],
+    ["clock", "handle_misaligned_q", "ibex_load_store_unit.sv:98.17-98.36"],
+    ["clock", "ls_fsm_cs [2:0]", "ibex_load_store_unit.sv:109.12-109.21"],
+    ["clock", "lsu_err_q", "ibex_load_store_unit.sv:101.17-101.26"],
+    ["clock", "pmp_err_q", "ibex_load_store_unit.sv:100.17-100.26"],
+    ["clock", "rdata_offset_q [1:0]", "ibex_load_store_unit.sv:81.17-81.31"],
+    ["clock", "rdata_q [23:0]", "ibex_load_store_unit.sv:80.17-80.24"]
+   ],
+   "ibex_multdiv_fast": [
+    ["clock", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"],
+    ["clock", "div_counter_q [4:0]", "ibex_multdiv_fast.sv:78.16-78.29"],
+    ["clock", "gen_mult_fast.mult_state_q [1:0]", ""],
+    ["clock", "md_state_q [2:0]", "ibex_multdiv_fast.sv:93.12-93.22"],
+    ["clock", "op_numerator_q [31:0]", "ibex_multdiv_fast.sv:69.16-69.30"],
+    ["clock", "op_quotient_q [31:0]", "ibex_multdiv_fast.sv:70.16-70.29"]
+   ],
+   "ibex_prefetch_buffer": [
+    ["clock", "branch_discard_q [1:0]", "ibex_prefetch_buffer.sv:48.60-48.76"],
+    ["clock", "discard_req_q", "ibex_prefetch_buffer.sv:46.39-46.52"],
+    ["clock", "fetch_addr_q [31:0]", "ibex_prefetch_buffer.sv:53.38-53.50"],
+    ["clock", "rdata_outstanding_q [1:0]", "ibex_prefetch_buffer.sv:47.66-47.85"],
+    ["clock", "stored_addr_q [31:0]", "ibex_prefetch_buffer.sv:51.39-51.52"],
+    ["clock", "valid_req_q", "ibex_prefetch_buffer.sv:45.37-45.48"]
+   ],
+   "ibex_register_file_ff": [
+    ["clock", "g_rf_flops[10].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[11].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[12].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[13].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[14].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[15].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[16].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[17].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[18].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[19].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[1].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[20].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[21].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[22].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[23].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[24].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[25].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[26].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[27].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[28].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[29].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[2].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[30].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[31].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[3].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[4].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[5].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[6].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[7].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[8].rf_reg_q [31:0]", ""],
+    ["clock", "g_rf_flops[9].rf_reg_q [31:0]", ""]
+   ]
+  },
+  "dftscore": {
+   "ibex_controller": [
+    ["module", "ctrl_fsm_cs [0]", "ibex_controller.sv:117.14-117.25"]
+   ],
+   "ibex_cs_registers": [
+    ["module", "mcountinhibit_q [0]", "ibex_cs_registers.sv:261.64-261.79"]
+   ],
+   "ibex_fetch_fifo": [
+    ["module", "valid_q [0]", "ibex_fetch_fifo.sv:46.40-46.47"]
+   ],
+   "ibex_multdiv_fast": [
+    ["module", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"]
+   ],
+   "ibex_register_file_ff": [
+    ["module", "g_rf_flops[31].rf_reg_q [0]", ""]
+   ],
+   "ibex_top_tracing": [
+    ["design", "clk_i", "ibex_top_tracing.sv:41.72-41.77"]
+   ]
+  },
+  "dftx": {
+   "ibex_core": [
+    ["assigned_x", "rvfi_ext_stage_mhpmcounters [0]", "ibex_core.sv:1320.20-1320.47"],
+    ["assigned_x", "rvfi_ext_stage_mhpmcountersh [0]", "ibex_core.sv:1321.20-1321.48"],
+    ["assigned_x", "rvfi_rd_wdata_q [0]", "ibex_core.sv:1285.16-1285.31"]
+   ],
+   "ibex_cs_registers": [
+    ["assigned_x", "mcountinhibit_q [0]", "ibex_cs_registers.sv:261.64-261.79"],
+    ["assigned_x", "mcountinhibit_q [0]", "ibex_cs_registers.sv:261.64-261.79"],
+    ["assigned_x", "mcountinhibit_q [0]", "ibex_cs_registers.sv:261.64-261.79"],
+    ["assigned_x", "mcountinhibit_q [0]", "ibex_cs_registers.sv:261.64-261.79"]
+   ],
+   "ibex_tracer": [
+    ["undriven", "file_handle [0]", "ibex_tracer.sv:86.16-86.27"]
+   ]
+  },
+  "initonly": {
+   "ibex_tracer": [
+    ["initonly", "trace_log_enable", "ibex_tracer.sv:101.9-101.25"]
+   ]
+  },
+  "stuck": {
+   "ibex_core": [
+    ["constant", "rvfi_ext_stage_mhpmcounters [319:0]", "ibex_core.sv:1320.20-1320.47"],
+    ["constant", "rvfi_ext_stage_mhpmcountersh [319:0]", "ibex_core.sv:1321.20-1321.48"],
+    ["constant", "rvfi_stage_halt[0]", "ibex_core.sv:1244.16-1244.31"],
+    ["constant", "rvfi_stage_ixl[0] [1:0]", "ibex_core.sv:1247.16-1247.30"]
+   ],
+   "ibex_tracer": [
+    ["constant", "file_handle [31:1]", "ibex_tracer.sv:86.16-86.27"]
+   ]
+  },
+  "testability": {
+   "ibex_alu": [
+    ["controllability", "adder_op_a_shift3", "ibex_alu.sv:50.16-50.33"],
+    ["observability", "bwlogic_and_result [0]", "ibex_alu.sv:365.16-365.34"],
+    ["observability", "bwlogic_or_result [0]", "ibex_alu.sv:364.16-364.33"],
+    ["observability", "instr_first_cycle_i", "ibex_alu.sv:16.29-16.48"],
+    ["controllability", "is_equal", "ibex_alu.sv:115.9-115.17"],
+    ["controllability", "is_equal_result_o", "ibex_alu.sv:32.29-32.46"]
+   ],
+   "ibex_compressed_decoder": [
+    ["observability", "cm_state_d [0]", "ibex_compressed_decoder.sv:195.15-195.25"],
+    ["controllability", "cm_state_d [2]", "ibex_compressed_decoder.sv:195.15-195.25"],
+    ["controllability", "cm_state_q [2]", "ibex_compressed_decoder.sv:195.27-195.37"],
+    ["observability", "flush_expanded_i", "ibex_compressed_decoder.sv:28.32-28.48"],
+    ["controllability", "gets_expanded_o [1]", "ibex_compressed_decoder.sv:27.32-27.47"],
+    ["observability", "id_in_ready_i", "ibex_compressed_decoder.sv:23.32-23.45"]
+   ],
+   "ibex_controller": [
+    ["controllability", "csr_restore_dret_id_o", "ibex_controller.sv:98.33-98.54"],
+    ["controllability", "exc_cause_o [6]", "ibex_controller.sv:59.33-59.44"],
+    ["observability", "irqs_i [0]", "ibex_controller.sv:78.33-78.39"],
+    ["observability", "lsu_addr_last_i [0]", "ibex_controller.sv:62.33-62.48"],
+    ["observability", "mfip_id [0]", "ibex_controller.sv:160.15-160.22"],
+    ["controllability", "pc_mux_o [2]", "ibex_controller.sv:54.33-54.41"]
+   ],
+   "ibex_core": [
+    ["observability", "captured_debug_req", "ibex_core.sv:1308.20-1308.38"],
+    ["observability", "captured_mip [0]", "ibex_core.sv:1305.20-1305.32"],
+    ["observability", "captured_nmi", "ibex_core.sv:1306.20-1306.32"],
+    ["controllability", "rvfi_ext_mhpmcounters [1]", "ibex_core.sv:159.40-159.61"],
+    ["controllability", "rvfi_ext_mhpmcounters[0] [1]", "ibex_core.sv:159.40-159.61"],
+    ["controllability", "rvfi_ext_mhpmcounters[1] [1]", "ibex_core.sv:159.40-159.61"]
+   ],
+   "ibex_counter": [
+    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36"],
+    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36"],
+    ["observability", "counter_upd [0]", "ibex_counter.sv:24.28-24.39"],
+    ["observability", "counter_val_i [0]", "ibex_counter.sv:18.23-18.36"],
+    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35"],
+    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35"],
+    ["controllability", "we", "ibex_counter.sv:26.28-26.30"],
+    ["controllability", "we", "ibex_counter.sv:26.28-26.30"]
+   ],
+   "ibex_cs_registers": [
+    ["controllability", "g_mcountinhibit_reduced.unused_mhphcounter_we [0]", ""],
+    ["controllability", "g_mcountinhibit_reduced.unused_mhphcounterh_we [0]", ""],
+    ["observability", "instr_ret_spec_i", "ibex_cs_registers.sv:119.32-119.48"],
+    ["controllability", "mcounteren_we", "ibex_cs_registers.sv:267.47-267.60"],
+    ["observability", "mcounteren_writable_i [0]", "ibex_cs_registers.sv:101.32-101.53"],
+    ["observability", "minstret_next [32]", "ibex_cs_registers.sv:282.16-282.29"]
+   ],
+   "ibex_csr": [
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"]
+   ],
+   "ibex_decoder": [
+    ["controllability", "alu_multicycle_o", "ibex_decoder.sv:72.32-72.48"],
+    ["observability", "branch_taken_i", "ibex_decoder.sv:34.32-34.46"],
+    ["observability", "instr_alu [25]", "ibex_decoder.sv:109.16-109.25"],
+    ["observability", "instr_rdata_alu_i [25]", "ibex_decoder.sv:40.32-40.49"],
+    ["controllability", "use_rs3_d", "ibex_decoder.sv:117.16-117.25"],
+    ["controllability", "use_rs3_q", "ibex_decoder.sv:118.16-118.25"]
+   ],
+   "ibex_ex_block": [
+    ["observability", "alu_imd_val_d [0]", "ibex_ex_block.sv:66.16-66.29"],
+    ["observability", "alu_imd_val_d[0] [0]", "ibex_ex_block.sv:66.16-66.29"],
+    ["observability", "alu_imd_val_d[1] [0]", "ibex_ex_block.sv:66.16-66.29"],
+    ["controllability", "imd_val_d_o [32]", "ibex_ex_block.sv:44.33-44.44"],
+    ["controllability", "imd_val_d_o[0] [32]", "ibex_ex_block.sv:44.33-44.44"],
+    ["controllability", "multdiv_sel", "ibex_ex_block.sv:64.16-64.27"]
+   ],
+   "ibex_fetch_fifo": [
+    ["controllability", "busy_o [1]", "ibex_fetch_fifo.sv:24.31-24.37"],
+    ["observability", "entry_en [2]", "ibex_fetch_fifo.sv:49.29-49.37"],
+    ["observability", "err_q [2]", "ibex_fetch_fifo.sv:45.40-45.45"],
+    ["observability", "rdata_q [80]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["controllability", "valid_d [2]", "ibex_fetch_fifo.sv:46.29-46.36"],
+    ["controllability", "valid_q [2]", "ibex_fetch_fifo.sv:46.40-46.47"]
+   ],
+   "ibex_id_stage": [
+    ["observability", "branch_decision_i", "ibex_id_stage.sv:52.37-52.54"],
+    ["observability", "data_ind_timing_i", "ibex_id_stage.sv:111.37-111.54"],
+    ["controllability", "jump_set", "ibex_id_stage.sv:218.16-218.24"],
+    ["controllability", "minstret_write", "ibex_id_stage.sv:1083.9-1083.23"],
+    ["controllability", "no_flush_csr_addr", "ibex_id_stage.sv:295.16-295.33"],
+    ["observability", "no_flush_csr_addr", "ibex_id_stage.sv:295.16-295.33"]
+   ],
+   "ibex_if_stage": [
+    ["observability", "csr_mtvec_i [8]", "ibex_if_stage.sv:118.39-118.50"],
+    ["controllability", "csr_mtvec_init_o", "ibex_if_stage.sv:119.39-119.55"],
+    ["observability", "exc_cause [0]", "ibex_if_stage.sv:100.39-100.48"],
+    ["controllability", "flush_expanded", "ibex_if_stage.sv:417.9-417.23"],
+    ["controllability", "if_id_pipe_reg_we", "ibex_if_stage.sv:166.22-166.39"],
+    ["observability", "pmp_err_if_plus2_i", "ibex_if_stage.sv:90.39-90.57"]
+   ],
+   "ibex_load_store_unit": [
+    ["observability", "data_sign_ext_q", "ibex_load_store_unit.sv:83.17-83.32"],
+    ["controllability", "ls_fsm_cs [2]", "ibex_load_store_unit.sv:109.12-109.21"],
+    ["controllability", "ls_fsm_ns [2]", "ibex_load_store_unit.sv:109.23-109.32"],
+    ["observability", "lsu_sign_ext_i", "ibex_load_store_unit.sv:41.24-41.38"],
+    ["controllability", "rdata_update", "ibex_load_store_unit.sv:79.17-79.29"],
+    ["observability", "rdata_update", "ibex_load_store_unit.sv:79.17-79.29"]
+   ],
+   "ibex_multdiv_fast": [
+    ["observability", "div_by_zero_d", "ibex_multdiv_fast.sv:82.16-82.29"],
+    ["observability", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"],
+    ["controllability", "div_counter_d [4]", "ibex_multdiv_fast.sv:78.31-78.44"],
+    ["controllability", "div_counter_q [4]", "ibex_multdiv_fast.sv:78.16-78.29"],
+    ["controllability", "div_hold", "ibex_multdiv_fast.sv:81.16-81.24"],
+    ["observability", "op_quotient_d [0]", "ibex_multdiv_fast.sv:73.16-73.29"]
+   ],
+   "ibex_prefetch_buffer": [
+    ["controllability", "branch_discard_q [1]", "ibex_prefetch_buffer.sv:48.60-48.76"],
+    ["controllability", "branch_discard_s [1]", "ibex_prefetch_buffer.sv:48.42-48.58"],
+    ["observability", "discard_req_d", "ibex_prefetch_buffer.sv:46.24-46.37"],
+    ["observability", "discard_req_q", "ibex_prefetch_buffer.sv:46.39-46.52"],
+    ["observability", "fifo_busy [1]", "ibex_prefetch_buffer.sv:61.24-61.33"],
+    ["controllability", "rdata_outstanding_q [1]", "ibex_prefetch_buffer.sv:47.66-47.85"]
+   ],
+   "ibex_register_file_ff": [
+    ["controllability", "rdata_a_o [0]", "ibex_register_file_ff.sv:29.32-29.41"],
+    ["controllability", "unused_strobe", "ibex_register_file_ff.sv:54.9-54.22"],
+    ["observability", "waddr_a_i [0]", "ibex_register_file_ff.sv:37.32-37.41"],
+    ["observability", "wdata_a_i [0]", "ibex_register_file_ff.sv:38.32-38.41"],
+    ["controllability", "we_a_dec [0]", "ibex_register_file_ff.sv:46.25-46.33"],
+    ["observability", "we_a_i", "ibex_register_file_ff.sv:39.32-39.38"]
+   ],
+   "ibex_top": [
+    ["controllability", "clock_en", "ibex_top.sv:207.32-207.40"],
+    ["observability", "core_busy_d [0]", "ibex_top.sv:206.32-206.43"],
+    ["observability", "core_busy_q [0]", "ibex_top.sv:206.45-206.56"],
+    ["controllability", "core_sleep_o", "ibex_top.sv:167.71-167.83"],
+    ["controllability", "gen_norams.unused_ram_cfg", ""],
+    ["observability", "irq_pending", "ibex_top.sv:208.32-208.43"]
+   ],
+   "ibex_tracer": [
+    ["controllability", "file_handle [1]", "ibex_tracer.sv:86.16-86.27"],
+    ["observability", "file_handle [1]", "ibex_tracer.sv:86.16-86.27"],
+    ["controllability", "insn_is_compressed", "ibex_tracer.sv:91.16-91.34"],
+    ["observability", "rvfi_valid", "ibex_tracer.sv:46.22-46.32"],
+    ["observability", "trace_log_enable", "ibex_tracer.sv:101.9-101.25"]
+   ],
+   "ibex_wb_stage": [
+    ["observability", "instr_is_compressed_id_i", "ibex_wb_stage.sv:28.36-28.60"],
+    ["observability", "lsu_resp_err_i", "ibex_wb_stage.sv:59.36-59.50"],
+    ["observability", "lsu_resp_valid_i", "ibex_wb_stage.sv:58.36-58.52"],
+    ["controllability", "perf_instr_ret_compressed_wb_o", "ibex_wb_stage.sv:37.36-37.66"],
+    ["controllability", "perf_instr_ret_wb_o", "ibex_wb_stage.sv:36.36-36.55"],
+    ["controllability", "rf_we_wb_o", "ibex_wb_stage.sv:54.36-54.46"]
+   ],
+   "prim_clock_gating": [
+    ["controllability", "clk_o", "prim_clock_gating.sv:17.16-17.21"],
+    ["observability", "en_i", "prim_clock_gating.sv:15.16-15.20"],
+    ["controllability", "en_latch", "prim_clock_gating.sv:20.9-20.17"],
+    ["observability", "en_latch", "prim_clock_gating.sv:20.9-20.17"],
+    ["observability", "test_en_i", "prim_clock_gating.sv:16.16-16.25"]
+   ]
+  },
+  "undriven": {
+   "ibex_tracer": [
+    ["undriven", "file_name", "ibex_tracer.sv:87.16-87.25"]
+   ]
+  },
+  "unused": {
+   "ibex_alu": [
+    ["unused", "bfp_len [4:0]", "ibex_alu.sv:259.16-259.23"]
+   ],
+   "ibex_controller": [
+    ["unused", "branch_not_set_i", "ibex_controller.sv:72.33-72.49"]
+   ],
+   "ibex_core": [
+    ["unused", "instr_done_wb", "ibex_core.sv:374.16-374.29"],
+    ["unused", "rvfi_trap_wb", "ibex_core.sv:1295.16-1295.28"],
+    ["unused", "rvfi_wb_done", "ibex_core.sv:1299.16-1299.28"]
+   ],
+   "ibex_counter": [
+    ["unused", "counter_val_upd_o [63:0]", "ibex_counter.sv:20.23-20.40"]
+   ],
+   "ibex_cs_registers": [
+    ["unused", "csr_pmp_addr_o [135:0]", "ibex_cs_registers.sv:74.34-74.48"],
+    ["unused", "csr_pmp_cfg_o [23:0]", "ibex_cs_registers.sv:73.34-73.47"],
+    ["unused", "csr_pmp_mseccfg_o [2:0]", "ibex_cs_registers.sv:75.34-75.51"],
+    ["unused", "pmp_mseccfg [2:0]", "ibex_cs_registers.sv:256.32-256.43"],
+    ["unused", "priv_mode_lsu_o [1:0]", "ibex_cs_registers.sv:44.32-44.47"]
+   ],
+   "ibex_csr": [
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"]
+   ],
+   "ibex_id_stage": [
+    ["unused", "expecting_load_resp_o", "ibex_id_stage.sv:140.37-140.58"],
+    ["unused", "expecting_store_resp_o", "ibex_id_stage.sv:141.37-141.59"],
+    ["unused", "rf_rd_a_wb_match_o", "ibex_id_stage.sv:170.37-170.55"],
+    ["unused", "rf_rd_b_wb_match_o", "ibex_id_stage.sv:171.37-171.55"]
+   ],
+   "ibex_top": [
+    ["unused", "rvfi_ext_debug_mode", "ibex_top.sv:149.71-149.90"],
+    ["unused", "rvfi_ext_debug_req", "ibex_top.sv:148.71-148.89"],
+    ["unused", "rvfi_ext_expanded_insn_last", "ibex_top.sv:158.71-158.98"],
+    ["unused", "rvfi_ext_ic_scr_key_valid", "ibex_top.sv:154.71-154.96"],
+    ["unused", "rvfi_ext_irq_valid", "ibex_top.sv:155.71-155.89"],
+    ["unused", "rvfi_ext_mcycle [63:0]", "ibex_top.sv:151.71-151.86"],
+    ["unused", "rvfi_ext_mhpmcounters [319:0]", "ibex_top.sv:152.71-152.92"],
+    ["unused", "rvfi_ext_mhpmcountersh [319:0]", "ibex_top.sv:153.71-153.93"],
+    ["unused", "rvfi_ext_nmi", "ibex_top.sv:146.71-146.83"],
+    ["unused", "rvfi_ext_nmi_int", "ibex_top.sv:147.71-147.87"],
+    ["unused", "rvfi_ext_post_mip [31:0]", "ibex_top.sv:145.71-145.88"],
+    ["unused", "rvfi_ext_pre_mip [31:0]", "ibex_top.sv:144.71-144.87"],
+    ["unused", "rvfi_ext_rf_wr_suppress", "ibex_top.sv:150.71-150.94"]
+   ],
+   "ibex_tracer": [
+    ["unconnected", "fh", ""],
+    ["unconnected", "file_name_base", ""],
+    ["unused", "hart_id_i [31:0]", "ibex_tracer.sv:41.22-41.31"],
+    ["unused", "rvfi_ext_expanded_insn [15:0]", "ibex_tracer.sv:70.22-70.44"],
+    ["unused", "rvfi_ext_expanded_insn_valid", "ibex_tracer.sv:69.22-69.50"],
+    ["unused", "rvfi_mem_addr [31:0]", "ibex_tracer.sv:64.22-64.35"],
+    ["unused", "rvfi_mem_rdata [31:0]", "ibex_tracer.sv:67.22-67.36"],
+    ["unused", "rvfi_mem_rmask [3:0]", "ibex_tracer.sv:65.22-65.36"],
+    ["unused", "rvfi_mem_wdata [31:0]", "ibex_tracer.sv:68.22-68.36"],
+    ["unused", "rvfi_mem_wmask [3:0]", "ibex_tracer.sv:66.22-66.36"],
+    ["unused", "rvfi_pc_wdata [31:0]", "ibex_tracer.sv:63.22-63.35"],
+    ["unused", "rvfi_rd_addr [4:0]", "ibex_tracer.sv:60.22-60.34"],
+    ["unused", "rvfi_rd_wdata [31:0]", "ibex_tracer.sv:61.22-61.35"],
+    ["unused", "rvfi_rs1_addr [4:0]", "ibex_tracer.sv:54.22-54.35"],
+    ["unused", "rvfi_rs1_rdata [31:0]", "ibex_tracer.sv:57.22-57.36"],
+    ["unused", "rvfi_rs2_rdata [31:0]", "ibex_tracer.sv:58.22-58.36"],
+    ["unused", "rvfi_rs3_addr [4:0]", "ibex_tracer.sv:56.22-56.35"],
+    ["unused", "rvfi_rs3_rdata [31:0]", "ibex_tracer.sv:59.22-59.36"]
+   ],
+   "ibex_wb_stage": [
+    ["unused", "instr_done_wb_o", "ibex_wb_stage.sv:61.36-61.51"]
+   ]
+  },
+  "xctrl": {
+   "ibex_compressed_decoder": [
+    ["unreset_control", "cm_rlist_q [0]", "ibex_compressed_decoder.sv:193.27-193.37"],
+    ["unreset_control", "cm_rlist_q [1]", "ibex_compressed_decoder.sv:193.27-193.37"],
+    ["unreset_control", "cm_rlist_q [2]", "ibex_compressed_decoder.sv:193.27-193.37"],
+    ["unreset_control", "cm_rlist_q [3]", "ibex_compressed_decoder.sv:193.27-193.37"],
+    ["unreset_control", "cm_rlist_q [4]", "ibex_compressed_decoder.sv:193.27-193.37"],
+    ["unreset_control", "cm_sp_offset_q [0]", "ibex_compressed_decoder.sv:194.31-194.45"],
+    ["unreset_control", "cm_sp_offset_q [1]", "ibex_compressed_decoder.sv:194.31-194.45"],
+    ["unreset_control", "cm_sp_offset_q [2]", "ibex_compressed_decoder.sv:194.31-194.45"],
+    ["unreset_control", "cm_sp_offset_q [3]", "ibex_compressed_decoder.sv:194.31-194.45"]
+   ],
+   "ibex_fetch_fifo": [
+    ["unreset_control", "err_q [0]", "ibex_fetch_fifo.sv:45.40-45.45"],
+    ["unreset_control", "err_q [1]", "ibex_fetch_fifo.sv:45.40-45.45"],
+    ["unreset_control", "err_q [2]", "ibex_fetch_fifo.sv:45.40-45.45"],
+    ["unreset_control", "instr_addr_q [0]", "ibex_fetch_fifo.sv:60.43-60.55"],
+    ["unreset_control", "instr_addr_q [30:1]", "ibex_fetch_fifo.sv:60.43-60.55"],
+    ["unreset_control", "rdata_q [17:16]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [1:0]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [32]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [33]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [34]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [35]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [36]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [37]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [38]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [39]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [40]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [41]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [42]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [43]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [44]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [45]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [46]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [47]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [48]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [49]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [50]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [51]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [52]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [53]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [54]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [55]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [56]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [57]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [58]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [59]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [60]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [61]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [62]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [63]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [64]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [65]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [66]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [67]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [68]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [69]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [70]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [71]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [72]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [73]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [74]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [75]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [76]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [77]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [78]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [79]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [80]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [81]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [82]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [83]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [84]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [85]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [86]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [87]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [88]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [89]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [90]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [91]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [92]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [93]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [94]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_control", "rdata_q [95]", "ibex_fetch_fifo.sv:44.40-44.47"]
+   ],
+   "ibex_prefetch_buffer": [
+    ["unreset_control", "fetch_addr_q [0]", "ibex_prefetch_buffer.sv:53.38-53.50"],
+    ["unreset_control", "fetch_addr_q [1]", "ibex_prefetch_buffer.sv:53.38-53.50"],
+    ["unreset_control", "fetch_addr_q [31:2]", "ibex_prefetch_buffer.sv:53.38-53.50"]
+   ],
+   "ibex_tracer": [
+    ["unreset_control", "file_handle [0]", "ibex_tracer.sv:86.16-86.27"],
+    ["unreset_control", "file_handle [31:1]", "ibex_tracer.sv:86.16-86.27"]
+   ]
+  },
+  "xsource": {
+   "ibex_core": [
+    ["assign", "rvfi_ext_mhpmcounters[0] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[1] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[2] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[3] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[4] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[5] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[6] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[7] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[8] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcounters[9] [0]", "ibex_core.sv:159.40-159.61"],
+    ["assign", "rvfi_ext_mhpmcountersh[0] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[1] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[2] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[3] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[4] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[5] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[6] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[7] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[8] [0]", "ibex_core.sv:160.40-160.62"],
+    ["assign", "rvfi_ext_mhpmcountersh[9] [0]", "ibex_core.sv:160.40-160.62"]
+   ]
+  }
+ }
+}

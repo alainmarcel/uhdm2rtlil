@@ -1,0 +1,225 @@
+# checkrtl on the top module of every core the repository sweeps
+# (test/checkrtl_regression.py, the cores of test/checkrtl_regression/cores.json):
+# Ibex, rp32, CVA6, Caliptra, Pavona, OpenTitan, VeeR, BlackParrot, BOOM,
+# Rocket Chip, OpenPiton, ... one top per core.
+#
+# For each core: fetch (and generate) the sources, Surelog, read_uhdm,
+# hierarchy, `checkrtl -rule all`.  The run prints one line per core
+# (status, violations, time and peak memory of the elaboration and of the
+# check) and compares the violations of each core with the recorded ones,
+# test/checkrtl_regression/expected/<core>.json (the first 1000 of each
+# rule: --max-violations 1000).  Any difference fails the run: a violation
+# that appeared or went away, a count, a core that stops being checked.
+# Each one is printed in the log and in the summary.
+#
+# A hosted runner has 16 GB: only the cores whose recorded peak memory is
+# under 10 GB run here (the others, Caliptra, Pavona, the two XiangShan
+# builds, ..., are run from a workstation).  They are split over seven nights of about
+# equal recorded run time, so one night runs a share and a week covers them
+# all: `python3 test/checkrtl_regression.py --plan` prints the rotation.
+#
+# - every night: that night's share
+# - on demand: named cores, one night's share, or all seven shares
+#   (`night: all`, one job per share)
+# - on a pull request that touches the script, the list of cores or this
+#   file: three small cores, as a test of the workflow itself
+# - from another workflow (workflow_call), with the same two inputs
+name: checkrtl regression
+
+on:
+  schedule:
+    - cron: "41 0 * * *"   # every day, 00:41 UTC, before the core sweeps
+  pull_request:
+    paths:
+      - 'test/checkrtl_regression.py'
+      - 'test/checkrtl_regression/**'
+      - '.github/workflows/checkrtl-regression.yml'
+  workflow_dispatch:
+    inputs:
+      cores:
+        description: "Cores to run, separated by spaces (empty: by night)"
+        required: false
+        default: ""
+      night:
+        description: "1 (Monday) to 7 (Sunday), all, or auto (today's)"
+        required: false
+        default: "auto"
+  workflow_call:
+    inputs:
+      cores:
+        description: "Cores to run, separated by spaces (empty: by night)"
+        required: false
+        type: string
+        default: ""
+      night:
+        description: "1 (Monday) to 7 (Sunday), all, or auto (today's)"
+        required: false
+        type: string
+        default: "auto"
+
+concurrency:
+  group: checkrtl-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      shares: ${{ steps.plan.outputs.shares }}
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    # One job per share: "cores" (the named ones), one night, or the seven.
+    - name: Plan
+      id: plan
+      env:
+        CORES: ${{ inputs.cores }}
+        NIGHT: ${{ inputs.night || 'auto' }}
+      run: |
+        if [ "${{ github.event_name }}" = pull_request ] || [ -n "$CORES" ]; then
+          shares='["cores"]'
+        elif [ "$NIGHT" = all ]; then
+          shares='[1,2,3,4,5,6,7]'
+        elif [ "$NIGHT" = auto ]; then
+          shares="[$(date -u +%u)]"
+        else
+          shares="[$NIGHT]"
+        fi
+        echo "shares=$shares" >> "$GITHUB_OUTPUT"
+        { echo "## Nightly rotation"; echo; python3 test/checkrtl_regression.py --plan; echo; } >> "$GITHUB_STEP_SUMMARY"
+
+    # The build is skipped when this commit was already packaged.
+    - name: Cache packaged runtime
+      id: cache-runtime
+      uses: actions/cache@v4
+      with:
+        path: checkrtl-runtime.tar.gz
+        key: checkrtl-regression-runtime-${{ github.sha }}
+
+    - name: Install dependencies
+      if: steps.cache-runtime.outputs.cache-hit != 'true'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential cmake git python3 python3-pip pkg-config \
+          libssl-dev zlib1g-dev libtcmalloc-minimal4 uuid-dev tcl-dev \
+          libffi-dev libreadline-dev bison flex libfl-dev libunwind-dev \
+          libgoogle-perftools-dev ccache help2man
+
+    - name: Setup GCC-13
+      if: steps.cache-runtime.outputs.cache-hit != 'true'
+      run: |
+        sudo apt install -y g++-13
+        sudo ln -sf /usr/bin/g++-13 /usr/bin/g++
+        sudo ln -sf /usr/bin/gcc-13 /usr/bin/gcc
+        sudo ln -sf /usr/bin/gcov-13 /usr/bin/gcov
+
+    - name: Setup ccache
+      if: steps.cache-runtime.outputs.cache-hit != 'true'
+      uses: hendrikmuhs/ccache-action@v1.2
+      with:
+        # Shares the warm cache with ci.yml / regression-sharded.
+        key: uhdm2rtlil-build-${{ runner.os }}
+        restore-keys: |
+          uhdm2rtlil-build-
+        max-size: 2G
+
+    - name: Build project
+      if: steps.cache-runtime.outputs.cache-hit != 'true'
+      run: |
+        pip3 install orderedmultidict
+        echo "CC=ccache gcc" >> $GITHUB_ENV
+        echo "CXX=ccache g++" >> $GITHUB_ENV
+        ccache --set-config=max_size=2G
+        ccache --set-config=compression=true
+        rm -rf build/CMakeCache.txt build/CMakeFiles/
+        make -j4 CC="ccache gcc" CXX="ccache g++" CPU_CORES=4
+
+    - name: Package runtime
+      if: steps.cache-runtime.outputs.cache-hit != 'true'
+      run: |
+        tar -czhf checkrtl-runtime.tar.gz \
+          out/current \
+          build/uhdm2rtlil.so \
+          build/checkrtl.so \
+          build/third_party/Surelog/bin/surelog
+
+    - name: Upload runtime
+      uses: actions/upload-artifact@v4
+      with:
+        name: checkrtl-regression-runtime
+        path: checkrtl-runtime.tar.gz
+        retention-days: 1
+
+  cores:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        share: ${{ fromJSON(needs.build.outputs.shares) }}
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    # Two cores (earlgrey-surelog, black-parrot-unicore) read their sources
+    # from the tests of the Surelog submodule.
+    - name: Checkout the Surelog sources
+      run: git submodule update --init --depth 1 third_party/Surelog
+
+    - name: Install runtime dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential g++-13 python3 python3-pip time \
+          libtcmalloc-minimal4 tcl libreadline8t64 libunwind8 \
+          libgoogle-perftools4t64 zlib1g-dev help2man || \
+        sudo apt-get install -y build-essential g++-13 python3 time \
+          libtcmalloc-minimal4 tcl zlib1g-dev
+
+    - name: Download runtime
+      uses: actions/download-artifact@v4
+      with:
+        name: checkrtl-regression-runtime
+
+    - name: Unpack runtime
+      run: |
+        tar -xzf checkrtl-runtime.tar.gz
+        ./out/current/bin/yosys -m build/checkrtl.so -p "help checkrtl" > /dev/null
+
+    # --mem-limit-mb: a core that needs more than the runner has fails alone,
+    # instead of taking the runner (and the other cores of the night) down.
+    - name: Run checkrtl on the cores
+      shell: bash
+      env:
+        CORES: ${{ github.event_name == 'pull_request' && 'ibex scr1 serv' || inputs.cores }}
+      run: |
+        if [ "${{ matrix.share }}" = cores ]; then
+          which="$CORES"
+        else
+          which="--night ${{ matrix.share }}"
+        fi
+        python3 test/checkrtl_regression.py $which \
+          --max-violations 1000 \
+          --mem-limit-mb 15000 --timeout 5400 --fetch-timeout 7200 \
+          --out build/checkrtl_regression --md "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: checkrtl-regression-${{ matrix.share }}
+        path: |
+          build/checkrtl_regression/results.json
+          build/checkrtl_regression/results.md
+          build/checkrtl_regression/*/diff.txt
+          build/checkrtl_regression/*/checkrtl.report
+          build/checkrtl_regression/*/yosys.log
+          build/checkrtl_regression/*/surelog.log
+          build/checkrtl_regression/*/fetch.log
+        if-no-files-found: ignore
+        retention-days: 14

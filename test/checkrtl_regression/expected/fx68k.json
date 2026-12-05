@@ -1,0 +1,581 @@
+{
+ "core": "fx68k",
+ "status": "ok",
+ "top": "fx68k",
+ "violations": 450,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dftscore": 6, "dftx": 21, "rstenable": 20, "testability": 95, "unused": 32, "xctrl": 256, "xsource": 20},
+ "findings": {
+  "dftscore": {
+   "busArbiter": [
+    ["module", "BGn", "fx68k.sv:2184.16-2184.19"]
+   ],
+   "busControl": [
+    ["module", "bcPend", "fx68k.sv:2288.6-2288.12"]
+   ],
+   "excUnit": [
+    ["module", "alub [0]", "fx68k.sv:1651.13-1651.17"]
+   ],
+   "fx68k": [
+    ["design", "ftu [0]", "fx68k.sv:306.13-306.16"]
+   ],
+   "fx68kAlu": [
+    ["module", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21"]
+   ],
+   "rowDecoder": [
+    ["module", "ird [0]", "fx68kAlu.sv:624.33-624.36"]
+   ]
+  },
+  "dftx": {
+   "excUnit": [
+    ["memory", "aob [0]", "fx68k.sv:1206.20-1206.23"],
+    ["memory", "aob [16]", "fx68k.sv:1206.20-1206.23"],
+    ["assigned_x", "preAbd [0]", "fx68k.sv:1397.29-1397.35"],
+    ["assigned_x", "preAbh [0]", "fx68k.sv:1397.13-1397.19"],
+    ["assigned_x", "preAbl [0]", "fx68k.sv:1397.21-1397.27"],
+    ["assigned_x", "preDbd [0]", "fx68k.sv:1398.29-1398.35"],
+    ["assigned_x", "preDbh [0]", "fx68k.sv:1398.13-1398.19"],
+    ["assigned_x", "preDbl [0]", "fx68k.sv:1398.21-1398.27"]
+   ],
+   "fx68k": [
+    ["memory", "inExcept01", "fx68k.sv:601.6-601.16"],
+    ["assigned_x", "microAddr [0]", "fx68k.sv:248.26-248.35"],
+    ["assigned_x", "microAddr [0]", "fx68k.sv:248.26-248.35"],
+    ["assigned_x", "microAddr [6]", "fx68k.sv:248.26-248.35"],
+    ["assigned_x", "nanoAddr [2]", "fx68k.sv:249.26-249.34"],
+    ["memory", "updIll", "fx68k.sv:415.6-415.12"]
+   ],
+   "fx68kAlu": [
+    ["assigned_x", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21"],
+    ["assigned_x", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21"],
+    ["assigned_x", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21"],
+    ["assigned_x", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21"],
+    ["assigned_x", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21"],
+    ["assigned_x", "ccrMask [0]", "fx68kAlu.sv:90.12-90.19"],
+    ["assigned_x", "oper [0]", "fx68kAlu.sv:91.12-91.16"]
+   ]
+  },
+  "rstenable": {
+   "busArbiter": [
+    ["follower", "BGn", "fx68k.sv:2184.16-2184.19"]
+   ],
+   "busControl": [
+    ["follower", "dataOe", "fx68k.sv:2286.6-2286.12"],
+    ["follower", "rAS", "fx68k.sv:2280.6-2280.9"],
+    ["follower", "rLDS", "fx68k.sv:2280.11-2280.15"],
+    ["follower", "rRWn", "fx68k.sv:2280.23-2280.27"],
+    ["follower", "rUDS", "fx68k.sv:2280.17-2280.21"]
+   ],
+   "fx68k": [
+    ["follower", "A0Err", "fx68k.sv:339.6-339.11"],
+    ["follower", "BerrA", "fx68k.sv:341.6-341.11"],
+    ["follower", "E", "fx68k.sv:147.15-147.16"],
+    ["follower", "Err6591", "fx68k.sv:345.25-345.32"],
+    ["follower", "eCntr [3:0]", "fx68k.sv:469.12-469.17"],
+    ["follower", "excRst", "fx68k.sv:340.6-340.12"],
+    ["follower", "ftu [15:0]", "fx68k.sv:306.13-306.16"],
+    ["follower", "iBusErr", "fx68k.sv:345.16-345.23"],
+    ["follower", "iStop", "fx68k.sv:338.6-338.11"],
+    ["follower", "inl [2:0]", "fx68k.sv:414.12-414.15"],
+    ["follower", "microLatch [16:0]", "fx68k.sv:245.25-245.35"],
+    ["follower", "nanoLatch [67:0]", "fx68k.sv:243.25-243.34"],
+    ["follower", "rVma", "fx68k.sv:470.6-470.10"],
+    ["follower", "updIll", "fx68k.sv:415.6-415.12"]
+   ]
+  },
+  "testability": {
+   "aluCorf": [
+    ["observability", "bAdd", "fx68kAlu.sv:457.46-457.50"],
+    ["observability", "hCarry", "fx68kAlu.sv:457.69-457.75"],
+    ["controllability", "hNib [4]", "fx68kAlu.sv:461.12-461.16"],
+    ["observability", "htemp [5]", "fx68kAlu.sv:460.12-460.17"],
+    ["controllability", "htemp [8]", "fx68kAlu.sv:460.12-460.17"],
+    ["controllability", "ov", "fx68kAlu.sv:458.50-458.52"]
+   ],
+   "aluGetOp": [
+    ["controllability", "aluOp [4]", "fx68kAlu.sv:528.21-528.26"],
+    ["observability", "col [0]", "fx68kAlu.sv:527.48-527.51"],
+    ["observability", "isCorf", "fx68kAlu.sv:527.59-527.65"],
+    ["observability", "row [1]", "fx68kAlu.sv:527.31-527.34"]
+   ],
+   "aluShifter": [
+    ["observability", "data [15]", "fx68kAlu.sv:492.33-492.37"],
+    ["observability", "isByte", "fx68kAlu.sv:493.8-493.14"],
+    ["observability", "isLong", "fx68kAlu.sv:493.22-493.28"]
+   ],
+   "busArbiter": [
+    ["controllability", "BGn", "fx68k.sv:2184.16-2184.19"],
+    ["observability", "bgBlock", "fx68k.sv:2182.29-2182.36"],
+    ["observability", "dmaPhase [0]", "fx68k.sv:2186.72-2186.80"],
+    ["controllability", "dmaPhase [3]", "fx68k.sv:2186.72-2186.80"],
+    ["observability", "next [0]", "fx68k.sv:2186.82-2186.86"],
+    ["controllability", "next [3]", "fx68k.sv:2186.82-2186.86"]
+   ],
+   "busControl": [
+    ["controllability", "busPhase [3]", "fx68k.sv:2305.67-2305.75"],
+    ["controllability", "eRWn", "fx68k.sv:2278.41-2278.45"],
+    ["observability", "iStop", "fx68k.sv:2266.30-2266.35"],
+    ["controllability", "isRcmReset", "fx68k.sv:2297.7-2297.17"],
+    ["observability", "isRcmReset", "fx68k.sv:2297.7-2297.17"],
+    ["observability", "rDtack", "fx68k.sv:2277.9-2277.15"]
+   ],
+   "ccrTable": [
+    ["controllability", "ccrMask [2]", "fx68kAlu.sv:760.32-760.39"],
+    ["controllability", "ccrMask1 [0]", "fx68kAlu.sv:778.25-778.33"],
+    ["observability", "ccrMask1 [0]", "fx68kAlu.sv:778.25-778.33"],
+    ["observability", "finish", "fx68kAlu.sv:759.43-759.49"],
+    ["observability", "row [0]", "fx68kAlu.sv:759.32-759.35"]
+   ],
+   "dataIo": [
+    ["observability", "Irdecod [32]", "fx68k.sv:1706.39-1706.46"],
+    ["observability", "aob0", "fx68k.sv:1708.8-1708.12"],
+    ["controllability", "byteMux", "fx68k.sv:1728.6-1728.13"],
+    ["observability", "isByte_T4", "fx68k.sv:1728.15-1728.24"],
+    ["controllability", "xToDbin", "fx68k.sv:1726.6-1726.13"],
+    ["controllability", "xToIrc", "fx68k.sv:1726.15-1726.21"]
+   ],
+   "excUnit": [
+    ["observability", "abh2Pch", "fx68k.sv:1553.24-1553.31"],
+    ["controllability", "ablIdle", "fx68k.sv:1326.17-1326.24"],
+    ["observability", "auInpMux [24]", "fx68k.sv:1477.15-1477.23"],
+    ["observability", "auResult [24]", "fx68k.sv:1504.14-1504.22"],
+    ["controllability", "dbdIdle", "fx68k.sv:1327.26-1327.33"],
+    ["controllability", "prenEmpty", "fx68k.sv:1161.9-1161.18"]
+   ],
+   "fx68k": [
+    ["observability", "Abl [0]", "fx68k.sv:310.14-310.17"],
+    ["controllability", "Iac", "fx68k.sv:343.7-343.10"],
+    ["observability", "Irc [0]", "fx68k.sv:307.13-307.16"],
+    ["controllability", "Tpend", "fx68k.sv:298.6-298.11"],
+    ["controllability", "tState [3]", "fx68k.sv:177.46-177.52"],
+    ["observability", "tvn [0]", "fx68k.sv:327.13-327.16"]
+   ],
+   "fx68kAlu": [
+    ["observability", "bcdC", "fx68kAlu.sv:170.7-170.11"],
+    ["observability", "bcdCarry", "fx68kAlu.sv:115.6-115.14"],
+    ["observability", "bcdV", "fx68kAlu.sv:170.13-170.17"],
+    ["controllability", "ccrCore [2]", "fx68kAlu.sv:67.12-67.19"],
+    ["controllability", "ccrTemp [2]", "fx68kAlu.sv:70.14-70.21"],
+    ["controllability", "ze", "fx68kAlu.sv:39.9-39.11"]
+   ],
+   "irdDecode": [
+    ["controllability", "Irdecod [5]", "fx68k.sv:939.21-939.28"],
+    ["controllability", "eaImmOrAbs", "fx68k.sv:1002.7-1002.17"],
+    ["observability", "isDynShift", "fx68k.sv:948.7-948.17"],
+    ["observability", "xIsScc", "fx68k.sv:1033.7-1033.13"],
+    ["controllability", "xStaticMem", "fx68k.sv:1034.7-1034.17"],
+    ["observability", "xStaticMem", "fx68k.sv:1034.7-1034.17"]
+   ],
+   "microToNanoAddr": [
+    ["observability", "baseAddr [2]", "fx68k.sv:2497.25-2497.33"],
+    ["controllability", "orgAddr [8]", "fx68k.sv:2495.27-2495.34"],
+    ["controllability", "orgBase [8]", "fx68k.sv:2498.26-2498.33"],
+    ["observability", "uAddr [2]", "fx68k.sv:2494.26-2494.31"]
+   ],
+   "nDecoder3": [
+    ["controllability", "Nanod [83]", "fx68k.sv:658.78-658.83"],
+    ["observability", "abhSpecial", "fx68k.sv:871.7-871.17"],
+    ["observability", "ablSpecial", "fx68k.sv:870.7-870.17"],
+    ["observability", "nanoLatch [25]", "fx68k.sv:661.25-661.34"],
+    ["controllability", "pcRelAbh", "fx68k.sv:885.7-885.15"],
+    ["controllability", "pcRelAbl", "fx68k.sv:884.7-884.15"]
+   ],
+   "onehotEncoder4": [
+    ["observability", "bin [0]", "fx68k.sv:1889.36-1889.39"],
+    ["controllability", "bitMap [15]", "fx68k.sv:1889.59-1889.65"]
+   ],
+   "pla_lined": [
+    ["observability", "a1Misc [0]", "uaddrPla.sv:63.19-63.25"],
+    ["controllability", "arA1[6] [6]", "uaddrPla.sv:58.19-58.23"],
+    ["controllability", "arIll [1]", "uaddrPla.sv:57.17-57.22"],
+    ["observability", "illMisc", "uaddrPla.sv:62.10-62.17"],
+    ["observability", "opcode [0]", "uaddrPla.sv:45.17-45.23"],
+    ["controllability", "palIll", "uaddrPla.sv:48.11-48.17"]
+   ],
+   "pren": [
+    ["controllability", "hbit [3]", "fx68k.sv:1916.20-1916.24"],
+    ["observability", "mask [0]", "fx68k.sv:1916.14-1916.18"]
+   ],
+   "rowDecoder": [
+    ["observability", "eaAdir", "fx68kAlu.sv:631.7-631.13"],
+    ["observability", "eaRdir", "fx68kAlu.sv:629.7-629.13"],
+    ["observability", "ird [3]", "fx68kAlu.sv:624.33-624.36"],
+    ["controllability", "isArX", "fx68kAlu.sv:625.56-625.61"],
+    ["controllability", "noCcrEn", "fx68kAlu.sv:625.34-625.41"],
+    ["controllability", "row [0]", "fx68kAlu.sv:625.22-625.25"]
+   ],
+   "sequencer": [
+    ["controllability", "A0Sel", "fx68k.sv:1956.7-1956.12"],
+    ["controllability", "grp1Nma [0]", "fx68k.sv:1953.26-1953.33"],
+    ["observability", "isIllegal", "fx68k.sv:1943.24-1943.33"],
+    ["observability", "isPriv", "fx68k.sv:1943.35-1943.41"],
+    ["observability", "psw [13]", "fx68k.sv:1944.15-1944.18"],
+    ["controllability", "tvn [2]", "fx68k.sv:1949.21-1949.24"]
+   ],
+   "uaddrDecode": [
+    ["controllability", "eaCol [3]", "fx68k.sv:1811.14-1811.19"],
+    ["controllability", "isPriv", "fx68k.sv:1807.15-1807.21"],
+    ["controllability", "movEa [3]", "fx68k.sv:1811.21-1811.26"]
+   ]
+  },
+  "unused": {
+   "aluGetOp": [
+    ["unused", "row [0]", "fx68kAlu.sv:527.31-527.34"]
+   ],
+   "busArbiter": [
+    ["unused", "Clks [2]", "fx68k.sv:2181.33-2181.37"]
+   ],
+   "dataIo": [
+    ["unused", "Clks [3:1]", "fx68k.sv:1704.29-1704.33"],
+    ["unused", "Irdecod [31:0]", "fx68k.sv:1706.39-1706.46"],
+    ["unused", "Irdecod [41:33]", "fx68k.sv:1706.39-1706.46"],
+    ["unused", "Nanod [100]", "fx68k.sv:1706.16-1706.21"],
+    ["unused", "Nanod [104:102]", "fx68k.sv:1706.16-1706.21"],
+    ["unused", "Nanod [73:0]", "fx68k.sv:1706.16-1706.21"],
+    ["unused", "Nanod [97:76]", "fx68k.sv:1706.16-1706.21"],
+    ["unused", "enT2", "fx68k.sv:1705.14-1705.18"]
+   ],
+   "excUnit": [
+    ["unused", "SSP [31:0]", "fx68k.sv:1195.14-1195.17"],
+    ["unused", "memrd_regs68H_DATA [15:0]", ""],
+    ["unused", "memrd_regs68L_DATA [15:0]", ""],
+    ["unconnected", "rmIdle", "fx68k.sv:1616.7-1616.13"]
+   ],
+   "fx68k": [
+    ["unused", "alue [15:2]", "fx68k.sv:309.14-309.18"]
+   ],
+   "fx68kAlu": [
+    ["unused", "ftu [15:5]", "fx68kAlu.sv:36.15-36.18"]
+   ],
+   "irdDecode": [
+    ["unused", "lineOnehot [10]", "fx68k.sv:942.15-942.25"],
+    ["unused", "lineOnehot [15]", "fx68k.sv:942.15-942.25"]
+   ],
+   "nDecoder3": [
+    ["unused", "Clks [3:0]", "fx68k.sv:658.32-658.36"],
+    ["unused", "Irdecod [39:0]", "fx68k.sv:658.54-658.61"],
+    ["unused", "enT2", "fx68k.sv:659.8-659.12"],
+    ["unused", "microLatch [16:0]", "fx68k.sv:660.25-660.35"],
+    ["unused", "nanoLatch [23]", "fx68k.sv:661.25-661.34"],
+    ["unused", "nanoLatch [2]", "fx68k.sv:661.25-661.34"]
+   ],
+   "rowDecoder": [
+    ["unused", "ird [2:0]", "fx68kAlu.sv:624.33-624.36"]
+   ],
+   "sequencer": [
+    ["unused", "Clks [2:0]", "fx68k.sv:1940.32-1940.36"],
+    ["unused", "Ird [15:12]", "fx68k.sv:1947.15-1947.18"],
+    ["unused", "Ird [5:0]", "fx68k.sv:1947.15-1947.18"],
+    ["unused", "Ird [7]", "fx68k.sv:1947.15-1947.18"],
+    ["unused", "microLatch [16:15]", "fx68k.sv:1941.25-1941.35"],
+    ["unused", "psw [12:4]", "fx68k.sv:1944.15-1944.18"],
+    ["unused", "psw [15:14]", "fx68k.sv:1944.15-1944.18"]
+   ]
+  },
+  "xctrl": {
+   "busControl": [
+    ["unreset_control", "addrOeDelay", "fx68k.sv:2291.6-2291.17"],
+    ["unreset_control", "rAS", "fx68k.sv:2280.6-2280.9"]
+   ],
+   "dataIo": [
+    ["unreset_control", "byteCycle", "fx68k.sv:1771.8-1771.17"],
+    ["unreset_control", "byteMux", "fx68k.sv:1728.6-1728.13"],
+    ["unreset_control", "dbinNoHigh", "fx68k.sv:1727.17-1727.27"],
+    ["unreset_control", "dbinNoLow", "fx68k.sv:1727.6-1727.15"],
+    ["unreset_control", "isByte_T4", "fx68k.sv:1728.15-1728.24"],
+    ["unreset_control", "xToDbin", "fx68k.sv:1726.6-1726.13"],
+    ["unreset_control", "xToIrc", "fx68k.sv:1726.15-1726.21"]
+   ],
+   "excUnit": [
+    ["unreset_control", "Abd [3:0]", "fx68k.sv:1213.13-1213.16"],
+    ["unreset_control", "Abh [0]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [10]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [11]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [12]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [13]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [14]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [15]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [1]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [2]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [3]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [4]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [5]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [6]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [7]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [8]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abh [9]", "fx68k.sv:1212.13-1212.16"],
+    ["unreset_control", "Abl [0]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [10]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [11]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [12]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [13]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [14]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [15]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [1]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [2]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [3]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [4]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [5]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [6]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [7]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [8]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Abl [9]", "fx68k.sv:1212.18-1212.21"],
+    ["unreset_control", "Dbh [0]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [10]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [11]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [12]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [13]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [14]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [15]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [1]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [2]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [3]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [4]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [5]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [6]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [7]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [8]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbh [9]", "fx68k.sv:1211.18-1211.21"],
+    ["unreset_control", "Dbl [0]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [10]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [11]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [12]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [13]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [14]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [15]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [1]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [2]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [3]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [4]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [5]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [6]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [7]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [8]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "Dbl [9]", "fx68k.sv:1211.13-1211.16"],
+    ["unreset_control", "abdIsByte", "fx68k.sv:1222.8-1222.17"],
+    ["unreset_control", "byteNotSpAlign", "fx68k.sv:1232.8-1232.22"],
+    ["unreset_control", "movemRx [3:0]", "fx68k.sv:1231.14-1231.21"],
+    ["unreset_control", "preAbd [0]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [10]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [11]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [12]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [13]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [14]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [15]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [1]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [2]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [3]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [4]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [5]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [6]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [7]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [8]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbd [9]", "fx68k.sv:1397.29-1397.35"],
+    ["unreset_control", "preAbh [0]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [10]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [11]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [12]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [13]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [14]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [15]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [1]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [2]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [3]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [4]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [5]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [6]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [7]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [8]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbh [9]", "fx68k.sv:1397.13-1397.19"],
+    ["unreset_control", "preAbl [0]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [10]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [11]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [12]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [13]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [14]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [15]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [1]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [2]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [3]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [4]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [5]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [6]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [7]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [8]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preAbl [9]", "fx68k.sv:1397.21-1397.27"],
+    ["unreset_control", "preDbd [0]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [10]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [11]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [12]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [13]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [14]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [15]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [1]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [2]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [3]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [4]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [5]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [6]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [7]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [8]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbd [9]", "fx68k.sv:1398.29-1398.35"],
+    ["unreset_control", "preDbh [0]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [10]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [11]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [12]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [13]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [14]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [15]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [1]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [2]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [3]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [4]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [5]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [6]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [7]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [8]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbh [9]", "fx68k.sv:1398.13-1398.19"],
+    ["unreset_control", "preDbl [0]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [10]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [11]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [12]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [13]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [14]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [15]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [1]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [2]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [3]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [4]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [5]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [6]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [7]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [8]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "preDbl [9]", "fx68k.sv:1398.21-1398.27"],
+    ["unreset_control", "prenLatch [15:0]", "fx68k.sv:1618.15-1618.24"],
+    ["unreset_control", "rxIsAreg", "fx68k.sv:1242.8-1242.16"],
+    ["unreset_control", "ryIsAreg", "fx68k.sv:1242.18-1242.26"]
+   ],
+   "fx68k": [
+    ["unreset_control", "A0Err", "fx68k.sv:339.6-339.11"],
+    ["unreset_control", "BeiDelay", "fx68k.sv:210.37-210.45"],
+    ["unreset_control", "BerrA", "fx68k.sv:341.6-341.11"],
+    ["unreset_control", "Err6591", "fx68k.sv:345.25-345.32"],
+    ["unreset_control", "Ir [15:0]", "fx68k.sv:307.18-307.20"],
+    ["unreset_control", "Ird [0]", "fx68k.sv:307.22-307.25"],
+    ["unreset_control", "Ird [11:8]", "fx68k.sv:307.22-307.25"],
+    ["unreset_control", "Ird [15:12]", "fx68k.sv:307.22-307.25"],
+    ["unreset_control", "Ird [5:1]", "fx68k.sv:307.22-307.25"],
+    ["unreset_control", "Ird [6]", "fx68k.sv:307.22-307.25"],
+    ["unreset_control", "Ird [7]", "fx68k.sv:307.22-307.25"],
+    ["unreset_control", "Vpai", "fx68k.sv:210.6-210.10"],
+    ["unreset_control", "eCntr [3:0]", "fx68k.sv:469.12-469.17"],
+    ["unreset_control", "iBusErr", "fx68k.sv:345.16-345.23"],
+    ["unreset_control", "iIpl [2:0]", "fx68k.sv:209.18-209.22"],
+    ["unreset_control", "inl [2:0]", "fx68k.sv:414.12-414.15"],
+    ["unreset_control", "microLatch [0]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [10]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [11]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [12]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [13]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [14]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [16:15]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [3:1]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [6:4]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [7]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [8]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "microLatch [9]", "fx68k.sv:245.25-245.35"],
+    ["unreset_control", "nanoLatch [4:3]", "fx68k.sv:243.25-243.34"],
+    ["unreset_control", "nanoLatch [67]", "fx68k.sv:243.25-243.34"],
+    ["unreset_control", "rIpl [2:0]", "fx68k.sv:209.12-209.16"],
+    ["unreset_control", "rVma", "fx68k.sv:470.6-470.10"],
+    ["unreset_control", "updIll", "fx68k.sv:415.6-415.12"]
+   ],
+   "fx68kAlu": [
+    ["unreset_control", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21"],
+    ["unreset_control", "aluLatch [3:1]", "fx68kAlu.sv:65.13-65.21"],
+    ["unreset_control", "aluLatch [4]", "fx68kAlu.sv:65.13-65.21"],
+    ["unreset_control", "aluLatch [7:5]", "fx68kAlu.sv:65.13-65.21"],
+    ["unreset_control", "alue [0]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [10]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [11]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [12]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [13]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [14]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [15]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [1]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [2]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [3]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [4]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [5]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [6]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [7]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [8]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "alue [9]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_control", "bcdCarry", "fx68kAlu.sv:115.6-115.14"],
+    ["unreset_control", "bcdLatch [6:0]", "fx68kAlu.sv:114.12-114.20"],
+    ["unreset_control", "bcdLatch [7]", "fx68kAlu.sv:114.12-114.20"],
+    ["unreset_control", "bcdOverf", "fx68kAlu.sv:115.16-115.24"],
+    ["unreset_control", "ccrCore [0]", "fx68kAlu.sv:67.12-67.19"],
+    ["unreset_control", "ccrMask [0]", "fx68kAlu.sv:90.12-90.19"],
+    ["unreset_control", "ccrMask [1]", "fx68kAlu.sv:90.12-90.19"],
+    ["unreset_control", "ccrMask [3]", "fx68kAlu.sv:90.12-90.19"],
+    ["unreset_control", "ccrMask [4]", "fx68kAlu.sv:90.12-90.19"],
+    ["unreset_control", "coreH", "fx68kAlu.sv:71.6-71.11"],
+    ["unreset_control", "isArX", "fx68kAlu.sv:86.6-86.11"],
+    ["unreset_control", "isByte", "fx68kAlu.sv:88.6-88.12"],
+    ["unreset_control", "isLong", "fx68kAlu.sv:117.6-117.12"],
+    ["unreset_control", "noCcrEn", "fx68kAlu.sv:87.6-87.13"],
+    ["unreset_control", "oper [4:0]", "fx68kAlu.sv:91.12-91.16"],
+    ["unreset_control", "pswCcr [1:0]", "fx68kAlu.sv:66.12-66.18"],
+    ["unreset_control", "pswCcr [3]", "fx68kAlu.sv:66.12-66.18"],
+    ["unreset_control", "pswCcr [4]", "fx68kAlu.sv:66.12-66.18"],
+    ["unreset_control", "rIrd8", "fx68kAlu.sv:118.6-118.11"],
+    ["unreset_control", "row [0]", "fx68kAlu.sv:85.13-85.16"],
+    ["unreset_control", "row [10:9]", "fx68kAlu.sv:85.13-85.16"],
+    ["unreset_control", "row [11]", "fx68kAlu.sv:85.13-85.16"],
+    ["unreset_control", "row [15:12]", "fx68kAlu.sv:85.13-85.16"],
+    ["unreset_control", "row [1]", "fx68kAlu.sv:85.13-85.16"],
+    ["unreset_control", "row [6:2]", "fx68kAlu.sv:85.13-85.16"],
+    ["unreset_control", "row [7]", "fx68kAlu.sv:85.13-85.16"],
+    ["unreset_control", "row [8]", "fx68kAlu.sv:85.13-85.16"]
+   ]
+  },
+  "xsource": {
+   "aluGetOp": [
+    ["assign", "aluOp [4:0]", "fx68kAlu.sv:528.21-528.26"]
+   ],
+   "ccrTable": [
+    ["assign", "ccrMask [4:0]", "fx68kAlu.sv:760.32-760.39"]
+   ],
+   "excUnit": [
+    ["assign", "abdMux [15:0]", "fx68k.sv:1220.15-1220.21"],
+    ["assign", "abhMux [15:0]", "fx68k.sv:1219.15-1219.21"],
+    ["assign", "ablMux [15:0]", "fx68k.sv:1219.23-1219.29"],
+    ["assign", "dbdMux [15:0]", "fx68k.sv:1220.23-1220.29"],
+    ["assign", "dbhMux [15:0]", "fx68k.sv:1218.23-1218.29"],
+    ["assign", "dblMux [15:0]", "fx68k.sv:1218.15-1218.21"],
+    ["assign", "dobInput [15:0]", "fx68k.sv:1667.15-1667.23"]
+   ],
+   "fx68kAlu": [
+    ["assign", "addCin", "fx68kAlu.sv:120.28-120.34"],
+    ["assign", "dOperand [15:0]", "fx68kAlu.sv:93.25-93.33"],
+    ["assign", "result [15:0]", "fx68kAlu.sv:69.15-69.21"],
+    ["assign", "shftCin", "fx68kAlu.sv:120.8-120.15"],
+    ["assign", "shftRight", "fx68kAlu.sv:120.17-120.26"]
+   ],
+   "microToNanoAddr": [
+    ["assign", "orgBase [8:2]", "fx68k.sv:2498.26-2498.33"]
+   ],
+   "pla_lined": [
+    ["assign", "a1Misc [9:0]", "uaddrPla.sv:63.19-63.25"],
+    ["assign", "arA1[0] [9:0]", "uaddrPla.sv:58.19-58.23"],
+    ["assign", "arA23[0] [9:0]", "uaddrPla.sv:59.19-59.24"],
+    ["assign", "scA3 [9:0]", "uaddrPla.sv:60.19-60.23"]
+   ],
+   "sequencer": [
+    ["assign", "c0c1 [1:0]", "fx68k.sv:1954.14-1954.18"]
+   ]
+  }
+ }
+}

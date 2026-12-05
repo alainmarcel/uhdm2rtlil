@@ -1,0 +1,103 @@
+{
+ "core": "apb",
+ "status": "ok",
+ "top": "apb_cdc_bound",
+ "violations": 54,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dftscore": 6, "oneclock": 1, "rststyle": 4, "testability": 42, "unused": 1},
+ "findings": {
+  "dftscore": {
+   "apb_cdc_bound": [
+    ["design", "src_pclk_i", "apb_cdc_bound.sv:21.15-21.25"]
+   ],
+   "cc_cdc_fifo_gray_dst_ptr": [
+    ["module", "rptr_q [0]", "cc_cdc_fifo_gray.sv:375.24-375.30"]
+   ],
+   "cc_cdc_fifo_gray_src_data": [
+    ["module", "data_q [0]", "cc_cdc_fifo_gray.sv:289.36-289.42"],
+    ["module", "data_q [0]", "cc_cdc_fifo_gray.sv:289.36-289.42"]
+   ],
+   "cc_spill_register_flushable": [
+    ["module", "gen_spill_reg.b_full_q", ""],
+    ["module", "gen_spill_reg.b_full_q", ""]
+   ]
+  },
+  "oneclock": {
+   "apb_cdc": [
+    ["module", "src_state_q", "apb_cdc.sv:72.32-72.43"]
+   ]
+  },
+  "rststyle": {
+   "cc_spill_register_flushable": [
+    ["polarity", "gen_spill_reg.b_full_q", ""],
+    ["polarity", "gen_spill_reg.b_full_q", ""],
+    ["sync_and_async", "gen_spill_reg.b_full_q", ""],
+    ["sync_and_async", "gen_spill_reg.b_full_q", ""]
+   ]
+  },
+  "testability": {
+   "apb_cdc": [
+    ["controllability", "dst_req_ready", "apb_cdc.sv:75.31-75.44"],
+    ["observability", "dst_resp_i [0]", "apb_cdc.sv:54.34-54.44"],
+    ["observability", "dst_resp_ready", "apb_cdc.sv:75.62-75.76"],
+    ["controllability", "dst_resp_valid", "apb_cdc.sv:75.46-75.60"],
+    ["observability", "src_req_ready", "apb_cdc.sv:74.31-74.44"],
+    ["controllability", "src_resp_o [33]", "apb_cdc.sv:49.34-49.44"]
+   ],
+   "cc_cdc_fifo_gray_dst_data": [
+    ["observability", "dst_ridx_i", "cc_cdc_fifo_gray.sv:424.31-424.41"],
+    ["observability", "dst_ridx_i", "cc_cdc_fifo_gray.sv:424.31-424.41"]
+   ],
+   "cc_cdc_fifo_gray_dst_ptr": [
+    ["observability", "dst_ready_i", "cc_cdc_fifo_gray.sv:365.16-365.27"],
+    ["controllability", "dst_valid_o", "cc_cdc_fifo_gray.sv:366.16-366.27"],
+    ["observability", "rptr_d [0]", "cc_cdc_fifo_gray.sv:375.32-375.38"],
+    ["observability", "wptr_bin [0]", "cc_cdc_fifo_gray.sv:375.67-375.75"]
+   ],
+   "cc_cdc_fifo_gray_src": [
+    ["controllability", "src_write", "cc_cdc_fifo_gray.sv:191.9-191.18"],
+    ["controllability", "src_write", "cc_cdc_fifo_gray.sv:191.9-191.18"]
+   ],
+   "cc_cdc_fifo_gray_src_data": [
+    ["controllability", "async_data_o [0]", "cc_cdc_fifo_gray.sv:286.35-286.47"],
+    ["controllability", "async_data_o [0]", "cc_cdc_fifo_gray.sv:286.35-286.47"],
+    ["controllability", "data_d [0]", "cc_cdc_fifo_gray.sv:289.28-289.34"],
+    ["controllability", "data_d [0]", "cc_cdc_fifo_gray.sv:289.28-289.34"],
+    ["observability", "data_d [0]", "cc_cdc_fifo_gray.sv:289.28-289.34"],
+    ["observability", "data_d [0]", "cc_cdc_fifo_gray.sv:289.28-289.34"],
+    ["controllability", "data_q [0]", "cc_cdc_fifo_gray.sv:289.36-289.42"],
+    ["controllability", "data_q [0]", "cc_cdc_fifo_gray.sv:289.36-289.42"],
+    ["observability", "src_data_i [0]", "cc_cdc_fifo_gray.sv:283.17-283.27"],
+    ["observability", "src_data_i [0]", "cc_cdc_fifo_gray.sv:283.17-283.27"],
+    ["observability", "src_widx_i", "cc_cdc_fifo_gray.sv:284.31-284.41"],
+    ["observability", "src_widx_i", "cc_cdc_fifo_gray.sv:284.31-284.41"]
+   ],
+   "cc_cdc_fifo_gray_src_ptr": [
+    ["observability", "rptr_bin [0]", "cc_cdc_fifo_gray.sv:321.67-321.75"],
+    ["controllability", "src_ready_o", "cc_cdc_fifo_gray.sv:312.16-312.27"],
+    ["observability", "src_valid_i", "cc_cdc_fifo_gray.sv:311.16-311.27"],
+    ["observability", "wptr_d [0]", "cc_cdc_fifo_gray.sv:321.32-321.38"]
+   ],
+   "cc_spill_register_flushable": [
+    ["observability", "data_i [0]", "cc_spill_register_flushable.sv:31.17-31.23"],
+    ["observability", "data_i [0]", "cc_spill_register_flushable.sv:31.17-31.23"],
+    ["controllability", "gen_spill_reg.b_data_q [0]", ""],
+    ["controllability", "gen_spill_reg.b_data_q [0]", ""],
+    ["observability", "gen_spill_reg.b_data_q [0]", ""],
+    ["observability", "gen_spill_reg.b_data_q [0]", ""],
+    ["controllability", "gen_spill_reg.b_full_q", ""],
+    ["controllability", "gen_spill_reg.b_full_q", ""],
+    ["observability", "ready_i", "cc_spill_register_flushable.sv:33.17-33.24"],
+    ["observability", "ready_i", "cc_spill_register_flushable.sv:33.17-33.24"],
+    ["controllability", "ready_o", "cc_spill_register_flushable.sv:30.17-30.24"],
+    ["controllability", "ready_o", "cc_spill_register_flushable.sv:30.17-30.24"]
+   ]
+  },
+  "unused": {
+   "cc_binary_to_gray": [
+    ["unused", "a_ext [0]", "cc_binary_to_gray.sv:21.21-21.26"]
+   ]
+  }
+ }
+}

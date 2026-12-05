@@ -1,0 +1,1420 @@
+{
+ "core": "opentitan-rv-core-ibex",
+ "status": "ok",
+ "top": "rv_core_ibex",
+ "violations": 1069,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"cdc": 1, "dead": 2, "depth": 86, "dftclk": 1, "dftrst": 1, "dftscan": 394, "dftscore": 6, "dftx": 9, "portwidth": 1, "rdc": 12, "rststyle": 10, "testability": 440, "undriven": 2, "unused": 102, "xsource": 2},
+ "findings": {
+  "cdc": {
+   "prim_flop": [
+    ["logic", "q_o", "prim_flop.sv:14.28-14.31"]
+   ]
+  },
+  "dead": {
+   "tlul_fifo_sync": [
+    ["instance", "buf_reqfifo_intg_out [1:0]", "tlul_fifo_sync.sv:77.61-77.81"],
+    ["instance", "buf_rspfifo_intg_out [1:0]", "tlul_fifo_sync.sv:156.61-156.81"]
+   ]
+  },
+  "depth": {
+   "ibex_cheriot_ex": [
+    ["path", "cheriot_wb_err_info_q [0]", "ibex_cheriot_ex.sv:167.23-167.44"],
+    ["path", "cheriot_wb_err_info_q [0]", "ibex_cheriot_ex.sv:167.23-167.44"]
+   ],
+   "ibex_compressed_decoder": [
+    ["path", "cm_state_q [0]", "ibex_compressed_decoder.sv:196.27-196.37"],
+    ["path", "cm_state_q [0]", "ibex_compressed_decoder.sv:196.27-196.37"]
+   ],
+   "ibex_controller": [
+    ["path", "ctrl_fsm_cs [0]", "ibex_controller.sv:137.14-137.25"],
+    ["path", "ctrl_fsm_cs [0]", "ibex_controller.sv:137.14-137.25"]
+   ],
+   "ibex_counter": [
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"],
+    ["path", "counter_q [0]", "ibex_counter.sv:62.28-62.37"]
+   ],
+   "ibex_cs_registers": [
+    ["path", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"],
+    ["path", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"]
+   ],
+   "ibex_csr": [
+    ["path", "rdata_q", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"],
+    ["path", "rdata_q [0]", "ibex_csr.sv:26.21-26.28"]
+   ],
+   "ibex_dummy_instr": [
+    ["path", "dummy_cnt_q [0]", "ibex_dummy_instr.sv:53.42-53.53"],
+    ["path", "dummy_cnt_q [0]", "ibex_dummy_instr.sv:53.42-53.53"]
+   ],
+   "ibex_icache": [
+    ["path", "fill_data_q[0] [32]", "ibex_icache.sv:162.43-162.54"],
+    ["path", "skid_valid_q", "ibex_icache.sv:176.57-176.69"],
+    ["path", "skid_valid_q", "ibex_icache.sv:176.57-176.69"]
+   ],
+   "ibex_id_stage": [
+    ["path", "branch_jump_set_done_q", "ibex_id_stage.sv:247.16-247.38"],
+    ["path", "branch_jump_set_done_q", "ibex_id_stage.sv:247.16-247.38"]
+   ],
+   "ibex_if_stage": [
+    ["path", "g_secure_pc.prev_instr_seq_q", ""],
+    ["path", "g_secure_pc.prev_instr_seq_q", ""]
+   ],
+   "ibex_load_store_unit": [
+    ["path", "pmp_err_q", "ibex_load_store_unit.sv:112.17-112.26"],
+    ["path", "pmp_err_q", "ibex_load_store_unit.sv:112.17-112.26"]
+   ],
+   "ibex_lockstep": [
+    ["path", "core_outputs_q [834]", "ibex_lockstep.sv:382.42-382.56"],
+    ["path", "shadow_outputs_q [400]", "ibex_lockstep.sv:384.60-384.76"]
+   ],
+   "ibex_multdiv_fast": [
+    ["path", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"],
+    ["path", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"]
+   ],
+   "ibex_wb_stage": [
+    ["path", "g_writeback_stage.cheriot_rf_wcap_q [34]", ""],
+    ["path", "g_writeback_stage.cheriot_rf_wcap_q [34]", ""]
+   ],
+   "prim_alert_sender": [
+    ["path", "state_q [0]", "prim_alert_sender.sv:141.20-141.27"],
+    ["path", "state_q [0]", "prim_alert_sender.sv:141.20-141.27"]
+   ],
+   "prim_fifo_sync": [
+    ["path", "gen_normal_fifo.storage [0]", ""]
+   ],
+   "prim_flop": [
+    ["path", "q_o [0]", "prim_flop.sv:14.28-14.31"],
+    ["path", "q_o [0]", "prim_flop.sv:14.28-14.31"],
+    ["path", "q_o [0]", "prim_flop.sv:14.28-14.31"],
+    ["path", "q_o [0]", "prim_flop.sv:14.28-14.31"],
+    ["path", "q_o [0]", "prim_flop.sv:14.28-14.31"]
+   ],
+   "prim_lfsr": [
+    ["path", "lfsr_q [0]", "prim_lfsr.sv:246.30-246.36"],
+    ["path", "lfsr_q [0]", "prim_lfsr.sv:246.30-246.36"]
+   ],
+   "prim_prince": [
+    ["path", "data_state_middle_q [0]", "prim_prince.sv:151.46-151.65"]
+   ],
+   "prim_ram_1p": [
+    ["path", "rdata_o [0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["path", "rdata_o [0]", "prim_ram_1p.sv:25.28-25.35"]
+   ],
+   "prim_ram_1p_scr": [
+    ["path", "intg_error_w_q", "prim_ram_1p_scr.sv:191.25-191.39"],
+    ["path", "intg_error_w_q", "prim_ram_1p_scr.sv:191.25-191.39"]
+   ],
+   "prim_subreg": [
+    ["path", "q", "prim_subreg.sv:29.25-29.26"],
+    ["path", "q", "prim_subreg.sv:29.25-29.26"],
+    ["path", "q", "prim_subreg.sv:29.25-29.26"]
+   ],
+   "rv_core_ibex": [
+    ["path", "corei_tl_h_o [8]", "rv_core_ibex.sv:87.33-87.45"],
+    ["path", "gen_tlul_lockstep.gen_tl_i_single_cycle_delay.tl_i_main_core_q [8]", ""]
+   ],
+   "rv_core_ibex_cfg_reg_top": [
+    ["path", "err_q", "rv_core_ibex_cfg_reg_top.sv:71.9-71.14"]
+   ],
+   "tlul_adapter_host": [
+    ["path", "g_multiple_reqs.source_q", ""],
+    ["path", "g_multiple_reqs.source_q [0]", ""],
+    ["path", "g_multiple_reqs.source_q [0]", ""]
+   ],
+   "tlul_err_resp": [
+    ["path", "err_opcode [0]", "tlul_err_resp.sv:22.38-22.48"]
+   ]
+  },
+  "dftclk": {
+   "ibex_cs_registers": [
+    ["gated", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"]
+   ]
+  },
+  "dftrst": {
+   "ibex_cs_registers": [
+    ["gated", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"]
+   ]
+  },
+  "dftscan": {
+   "ibex_cheriot_ex": [
+    ["clock", "cheriot_wb_err_info_q [15:0]", "ibex_cheriot_ex.sv:167.23-167.44"],
+    ["clock_and_reset", "cheriot_wb_err_info_q [15:0]", "ibex_cheriot_ex.sv:167.23-167.44"],
+    ["clock", "cheriot_wb_err_q", "ibex_cheriot_ex.sv:159.23-159.39"],
+    ["clock_and_reset", "cheriot_wb_err_q", "ibex_cheriot_ex.sv:159.23-159.39"]
+   ],
+   "ibex_compressed_decoder": [
+    ["clock", "cm_rlist_q [4:0]", "ibex_compressed_decoder.sv:194.27-194.37"],
+    ["clock_and_reset", "cm_rlist_q [4:0]", "ibex_compressed_decoder.sv:194.27-194.37"],
+    ["clock", "cm_sp_offset_q [4:0]", "ibex_compressed_decoder.sv:195.31-195.45"],
+    ["clock_and_reset", "cm_sp_offset_q [4:0]", "ibex_compressed_decoder.sv:195.31-195.45"],
+    ["clock", "cm_state_q [2:0]", "ibex_compressed_decoder.sv:196.27-196.37"],
+    ["clock_and_reset", "cm_state_q [2:0]", "ibex_compressed_decoder.sv:196.27-196.37"]
+   ],
+   "ibex_controller": [
+    ["clock", "cheriot_asr_err_q", "ibex_controller.sv:149.9-149.26"],
+    ["clock_and_reset", "cheriot_asr_err_q", "ibex_controller.sv:149.9-149.26"],
+    ["clock", "cheriot_ex_err_q", "ibex_controller.sv:147.9-147.25"],
+    ["clock_and_reset", "cheriot_ex_err_q", "ibex_controller.sv:147.9-147.25"],
+    ["clock", "cheriot_wb_err_q", "ibex_controller.sv:148.9-148.25"],
+    ["clock_and_reset", "cheriot_wb_err_q", "ibex_controller.sv:148.9-148.25"],
+    ["clock", "ctrl_fsm_cs [3:0]", "ibex_controller.sv:137.14-137.25"],
+    ["clock_and_reset", "ctrl_fsm_cs [3:0]", "ibex_controller.sv:137.14-137.25"],
+    ["clock", "debug_cause_q [2:0]", "ibex_controller.sv:141.30-141.43"],
+    ["clock_and_reset", "debug_cause_q [2:0]", "ibex_controller.sv:141.30-141.43"],
+    ["clock", "debug_mode_q", "ibex_controller.sv:140.9-140.21"],
+    ["clock_and_reset", "debug_mode_q", "ibex_controller.sv:140.9-140.21"],
+    ["clock", "do_single_step_q", "ibex_controller.sv:172.9-172.25"],
+    ["clock_and_reset", "do_single_step_q", "ibex_controller.sv:172.9-172.25"],
+    ["clock", "enter_debug_mode_prio_q", "ibex_controller.sv:174.9-174.32"],
+    ["clock_and_reset", "enter_debug_mode_prio_q", "ibex_controller.sv:174.9-174.32"],
+    ["clock", "exc_req_q", "ibex_controller.sv:145.9-145.18"],
+    ["clock_and_reset", "exc_req_q", "ibex_controller.sv:145.9-145.18"],
+    ["clock", "g_intg_irq_int.mem_resp_intg_err_addr_q [31:0]", ""],
+    ["clock_and_reset", "g_intg_irq_int.mem_resp_intg_err_addr_q [31:0]", ""],
+    ["clock", "g_intg_irq_int.mem_resp_intg_err_irq_pending_q", ""],
+    ["clock_and_reset", "g_intg_irq_int.mem_resp_intg_err_irq_pending_q", ""],
+    ["clock", "illegal_insn_q", "ibex_controller.sv:146.9-146.23"],
+    ["clock_and_reset", "illegal_insn_q", "ibex_controller.sv:146.9-146.23"],
+    ["clock", "load_err_q", "ibex_controller.sv:142.9-142.19"],
+    ["clock_and_reset", "load_err_q", "ibex_controller.sv:142.9-142.19"],
+    ["clock", "lsu_err_is_cheriot_q", "ibex_controller.sv:144.9-144.29"],
+    ["clock_and_reset", "lsu_err_is_cheriot_q", "ibex_controller.sv:144.9-144.29"],
+    ["clock", "nmi_mode_q", "ibex_controller.sv:139.9-139.19"],
+    ["clock_and_reset", "nmi_mode_q", "ibex_controller.sv:139.9-139.19"],
+    ["clock", "store_err_q", "ibex_controller.sv:143.9-143.20"],
+    ["clock_and_reset", "store_err_q", "ibex_controller.sv:143.9-143.20"]
+   ],
+   "ibex_counter": [
+    ["clock", "counter_q [31:0]", "ibex_counter.sv:62.28-62.37"],
+    ["clock", "counter_q [31:0]", "ibex_counter.sv:62.28-62.37"],
+    ["clock_and_reset", "counter_q [31:0]", "ibex_counter.sv:62.28-62.37"],
+    ["clock_and_reset", "counter_q [31:0]", "ibex_counter.sv:62.28-62.37"],
+    ["clock", "counter_q [63:0]", "ibex_counter.sv:62.28-62.37"],
+    ["clock", "counter_q [63:0]", "ibex_counter.sv:62.28-62.37"],
+    ["clock_and_reset", "counter_q [63:0]", "ibex_counter.sv:62.28-62.37"],
+    ["clock_and_reset", "counter_q [63:0]", "ibex_counter.sv:62.28-62.37"]
+   ],
+   "ibex_cs_registers": [
+    ["clock", "depc_cap [34:0]", "ibex_cs_registers.sv:276.17-276.25"],
+    ["clock_and_reset", "depc_cap [34:0]", "ibex_cs_registers.sv:276.17-276.25"],
+    ["clock", "dscratch0_cap [34:0]", "ibex_cs_registers.sv:280.17-280.30"],
+    ["clock_and_reset", "dscratch0_cap [34:0]", "ibex_cs_registers.sv:280.17-280.30"],
+    ["clock", "dscratch1_cap [34:0]", "ibex_cs_registers.sv:280.32-280.45"],
+    ["clock_and_reset", "dscratch1_cap [34:0]", "ibex_cs_registers.sv:280.32-280.45"],
+    ["clock", "gen_scr.cheriot_fatal_err_q", ""],
+    ["clock_and_reset", "gen_scr.cheriot_fatal_err_q", ""],
+    ["clock", "gen_scr.mscratchc_cap [34:0]", ""],
+    ["clock_and_reset", "gen_scr.mscratchc_cap [34:0]", ""],
+    ["clock", "gen_scr.mscratchc_data [31:0]", ""],
+    ["clock_and_reset", "gen_scr.mscratchc_data [31:0]", ""],
+    ["clock", "gen_scr.mstack_epc_cap_q [34:0]", ""],
+    ["clock_and_reset", "gen_scr.mstack_epc_cap_q [34:0]", ""],
+    ["clock", "gen_scr.mtdc_cap [34:0]", ""],
+    ["clock_and_reset", "gen_scr.mtdc_cap [34:0]", ""],
+    ["clock", "gen_scr.mtdc_data [31:0]", ""],
+    ["clock_and_reset", "gen_scr.mtdc_data [31:0]", ""],
+    ["clock", "mcountinhibit_q [12:0]", "ibex_cs_registers.sv:304.64-304.79"],
+    ["clock_and_reset", "mcountinhibit_q [12:0]", "ibex_cs_registers.sv:304.64-304.79"],
+    ["clock", "mepc_cap [34:0]", "ibex_cs_registers.sv:263.17-263.25"],
+    ["clock_and_reset", "mepc_cap [34:0]", "ibex_cs_registers.sv:263.17-263.25"],
+    ["clock", "mtvec_cap [34:0]", "ibex_cs_registers.sv:268.17-268.26"],
+    ["clock_and_reset", "mtvec_cap [34:0]", "ibex_cs_registers.sv:268.17-268.26"],
+    ["clock", "pcc_cap_q [111:0]", "ibex_cs_registers.sv:286.17-286.26"],
+    ["clock_and_reset", "pcc_cap_q [111:0]", "ibex_cs_registers.sv:286.17-286.26"],
+    ["clock", "priv_lvl_q [1:0]", "ibex_cs_registers.sv:252.17-252.27"],
+    ["clock_and_reset", "priv_lvl_q [1:0]", "ibex_cs_registers.sv:252.17-252.27"]
+   ],
+   "ibex_csr": [
+    ["clock", "rdata_q", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [12:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [12:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [17:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [17:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [1:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [1:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [2:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [2:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [2:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [2:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [5:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [5:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [5:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [5:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [6:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [6:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock", "rdata_q [7:0]", "ibex_csr.sv:26.21-26.28"],
+    ["clock_and_reset", "rdata_q [7:0]", "ibex_csr.sv:26.21-26.28"]
+   ],
+   "ibex_decoder": [
+    ["clock", "use_rs3_q", "ibex_decoder.sv:141.16-141.25"],
+    ["clock_and_reset", "use_rs3_q", "ibex_decoder.sv:141.16-141.25"]
+   ],
+   "ibex_dummy_instr": [
+    ["clock", "dummy_cnt_q [4:0]", "ibex_dummy_instr.sv:53.42-53.53"],
+    ["clock_and_reset", "dummy_cnt_q [4:0]", "ibex_dummy_instr.sv:53.42-53.53"],
+    ["clock", "dummy_instr_seed_q [31:0]", "ibex_dummy_instr.sv:61.29-61.47"],
+    ["clock_and_reset", "dummy_instr_seed_q [31:0]", "ibex_dummy_instr.sv:61.29-61.47"]
+   ],
+   "ibex_icache": [
+    ["clock", "fill_addr_q[0] [31:0]", "ibex_icache.sv:159.43-159.54"],
+    ["clock_and_reset", "fill_addr_q[0] [31:0]", "ibex_icache.sv:159.43-159.54"],
+    ["clock", "fill_addr_q[1] [31:0]", "ibex_icache.sv:159.43-159.54"],
+    ["clock_and_reset", "fill_addr_q[1] [31:0]", "ibex_icache.sv:159.43-159.54"],
+    ["clock", "fill_addr_q[2] [31:0]", "ibex_icache.sv:159.43-159.54"],
+    ["clock_and_reset", "fill_addr_q[2] [31:0]", "ibex_icache.sv:159.43-159.54"],
+    ["clock", "fill_addr_q[3] [31:0]", "ibex_icache.sv:159.43-159.54"],
+    ["clock_and_reset", "fill_addr_q[3] [31:0]", "ibex_icache.sv:159.43-159.54"],
+    ["clock", "fill_busy_q [3:0]", "ibex_icache.sv:132.56-132.67"],
+    ["clock_and_reset", "fill_busy_q [3:0]", "ibex_icache.sv:132.56-132.67"],
+    ["clock", "fill_cache_q [3:0]", "ibex_icache.sv:136.57-136.69"],
+    ["clock_and_reset", "fill_cache_q [3:0]", "ibex_icache.sv:136.57-136.69"],
+    ["clock", "fill_data_q[0] [63:0]", "ibex_icache.sv:162.43-162.54"],
+    ["clock_and_reset", "fill_data_q[0] [63:0]", "ibex_icache.sv:162.43-162.54"],
+    ["clock", "fill_data_q[1] [63:0]", "ibex_icache.sv:162.43-162.54"],
+    ["clock_and_reset", "fill_data_q[1] [63:0]", "ibex_icache.sv:162.43-162.54"],
+    ["clock", "fill_data_q[2] [63:0]", "ibex_icache.sv:162.43-162.54"],
+    ["clock_and_reset", "fill_data_q[2] [63:0]", "ibex_icache.sv:162.43-162.54"],
+    ["clock", "fill_data_q[3] [63:0]", "ibex_icache.sv:162.43-162.54"],
+    ["clock_and_reset", "fill_data_q[3] [63:0]", "ibex_icache.sv:162.43-162.54"],
+    ["clock", "fill_err_q [7:0]", "ibex_icache.sv:158.55-158.65"],
+    ["clock_and_reset", "fill_err_q [7:0]", "ibex_icache.sv:158.55-158.65"],
+    ["clock", "fill_ext_cnt_q [7:0]", "ibex_icache.sv:138.59-138.73"],
+    ["clock_and_reset", "fill_ext_cnt_q [7:0]", "ibex_icache.sv:138.59-138.73"],
+    ["clock", "fill_ext_done_q [3:0]", "ibex_icache.sv:140.60-140.75"],
+    ["clock_and_reset", "fill_ext_done_q [3:0]", "ibex_icache.sv:140.60-140.75"],
+    ["clock", "fill_ext_hold_q [3:0]", "ibex_icache.sv:139.60-139.75"],
+    ["clock_and_reset", "fill_ext_hold_q [3:0]", "ibex_icache.sv:139.60-139.75"],
+    ["clock", "fill_hit_q [3:0]", "ibex_icache.sv:137.69-137.79"],
+    ["clock_and_reset", "fill_hit_q [3:0]", "ibex_icache.sv:137.69-137.79"],
+    ["clock", "fill_in_ic1 [3:0]", "ibex_icache.sv:134.43-134.54"],
+    ["clock_and_reset", "fill_in_ic1 [3:0]", "ibex_icache.sv:134.43-134.54"],
+    ["clock", "fill_older_q [15:0]", "ibex_icache.sv:130.57-130.69"],
+    ["clock_and_reset", "fill_older_q [15:0]", "ibex_icache.sv:130.57-130.69"],
+    ["clock", "fill_out_cnt_q [7:0]", "ibex_icache.sv:145.59-145.73"],
+    ["clock_and_reset", "fill_out_cnt_q [7:0]", "ibex_icache.sv:145.59-145.73"],
+    ["clock", "fill_ram_done_q [3:0]", "ibex_icache.sv:143.60-143.75"],
+    ["clock_and_reset", "fill_ram_done_q [3:0]", "ibex_icache.sv:143.60-143.75"],
+    ["clock", "fill_rvd_cnt_q [7:0]", "ibex_icache.sv:141.59-141.73"],
+    ["clock_and_reset", "fill_rvd_cnt_q [7:0]", "ibex_icache.sv:141.59-141.73"],
+    ["clock", "fill_stale_q [3:0]", "ibex_icache.sv:135.57-135.69"],
+    ["clock_and_reset", "fill_stale_q [3:0]", "ibex_icache.sv:135.57-135.69"],
+    ["clock", "fill_way_q[0] [1:0]", "ibex_icache.sv:160.43-160.53"],
+    ["clock_and_reset", "fill_way_q[0] [1:0]", "ibex_icache.sv:160.43-160.53"],
+    ["clock", "fill_way_q[1] [1:0]", "ibex_icache.sv:160.43-160.53"],
+    ["clock_and_reset", "fill_way_q[1] [1:0]", "ibex_icache.sv:160.43-160.53"],
+    ["clock", "fill_way_q[2] [1:0]", "ibex_icache.sv:160.43-160.53"],
+    ["clock_and_reset", "fill_way_q[2] [1:0]", "ibex_icache.sv:160.43-160.53"],
+    ["clock", "fill_way_q[3] [1:0]", "ibex_icache.sv:160.43-160.53"],
+    ["clock_and_reset", "fill_way_q[3] [1:0]", "ibex_icache.sv:160.43-160.53"],
+    ["clock", "gen_data_ecc_checking.ecc_correction_index_q [7:0]", ""],
+    ["clock_and_reset", "gen_data_ecc_checking.ecc_correction_index_q [7:0]", ""],
+    ["clock", "gen_data_ecc_checking.ecc_correction_ways_q [1:0]", ""],
+    ["clock_and_reset", "gen_data_ecc_checking.ecc_correction_ways_q [1:0]", ""],
+    ["clock", "gen_data_ecc_checking.ecc_correction_write_q", ""],
+    ["clock_and_reset", "gen_data_ecc_checking.ecc_correction_write_q", ""],
+    ["clock", "gen_data_ecc_checking.lookup_index_ic1 [7:0]", ""],
+    ["clock_and_reset", "gen_data_ecc_checking.lookup_index_ic1 [7:0]", ""],
+    ["clock", "gen_tweak_infection.data_tweak_ic1 [28:0]", ""],
+    ["clock_and_reset", "gen_tweak_infection.data_tweak_ic1 [28:0]", ""],
+    ["clock", "gen_tweak_infection.tag_index_ic1 [7:0]", ""],
+    ["clock_and_reset", "gen_tweak_infection.tag_index_ic1 [7:0]", ""],
+    ["clock", "inval_index_q [7:0]", "ibex_icache.sv:203.41-203.54"],
+    ["clock_and_reset", "inval_index_q [7:0]", "ibex_icache.sv:203.41-203.54"],
+    ["clock", "inval_state_q [1:0]", "ibex_icache.sv:200.26-200.39"],
+    ["clock_and_reset", "inval_state_q [1:0]", "ibex_icache.sv:200.26-200.39"],
+    ["clock", "lookup_addr_ic1 [20:0]", "ibex_icache.sv:114.43-114.58"],
+    ["clock_and_reset", "lookup_addr_ic1 [20:0]", "ibex_icache.sv:114.43-114.58"],
+    ["clock", "lookup_valid_ic1", "ibex_icache.sv:113.43-113.59"],
+    ["clock_and_reset", "lookup_valid_ic1", "ibex_icache.sv:113.43-113.59"],
+    ["clock", "output_addr_q [30:0]", "ibex_icache.sv:183.58-183.71"],
+    ["clock_and_reset", "output_addr_q [30:0]", "ibex_icache.sv:183.58-183.71"],
+    ["clock", "prefetch_addr_q [31:0]", "ibex_icache.sv:78.60-78.75"],
+    ["clock_and_reset", "prefetch_addr_q [31:0]", "ibex_icache.sv:78.60-78.75"],
+    ["clock", "round_robin_way_q [1:0]", "ibex_icache.sv:119.64-119.81"],
+    ["clock_and_reset", "round_robin_way_q [1:0]", "ibex_icache.sv:119.64-119.81"],
+    ["clock", "skid_data_q [15:0]", "ibex_icache.sv:177.56-177.67"],
+    ["clock_and_reset", "skid_data_q [15:0]", "ibex_icache.sv:177.56-177.67"],
+    ["clock", "skid_err_q", "ibex_icache.sv:178.43-178.53"],
+    ["clock_and_reset", "skid_err_q", "ibex_icache.sv:178.43-178.53"],
+    ["clock", "skid_valid_q", "ibex_icache.sv:176.57-176.69"],
+    ["clock_and_reset", "skid_valid_q", "ibex_icache.sv:176.57-176.69"]
+   ],
+   "ibex_id_stage": [
+    ["clock", "branch_jump_set_done_q", "ibex_id_stage.sv:247.16-247.38"],
+    ["clock_and_reset", "branch_jump_set_done_q", "ibex_id_stage.sv:247.16-247.38"],
+    ["clock", "g_branch_set_flop.branch_set_raw_q", ""],
+    ["clock_and_reset", "g_branch_set_flop.branch_set_raw_q", ""],
+    ["clock", "g_sec_branch_taken.branch_taken_q", ""],
+    ["clock_and_reset", "g_sec_branch_taken.branch_taken_q", ""],
+    ["clock", "id_fsm_q", "ibex_id_stage.sv:862.12-862.20"],
+    ["clock_and_reset", "id_fsm_q", "ibex_id_stage.sv:862.12-862.20"],
+    ["clock", "imd_val_q[0] [33:0]", "ibex_id_stage.sv:310.16-310.25"],
+    ["clock_and_reset", "imd_val_q[0] [33:0]", "ibex_id_stage.sv:310.16-310.25"],
+    ["clock", "imd_val_q[1] [33:0]", "ibex_id_stage.sv:310.16-310.25"],
+    ["clock_and_reset", "imd_val_q[1] [33:0]", "ibex_id_stage.sv:310.16-310.25"]
+   ],
+   "ibex_if_stage": [
+    ["clock", "dummy_instr_id_o", "ibex_if_stage.sv:92.39-92.55"],
+    ["clock_and_reset", "dummy_instr_id_o", "ibex_if_stage.sv:92.39-92.55"],
+    ["clock", "g_secure_pc.prev_instr_seq_q", ""],
+    ["clock_and_reset", "g_secure_pc.prev_instr_seq_q", ""],
+    ["clock", "illegal_c_insn_id_o", "ibex_if_stage.sv:88.39-88.58"],
+    ["clock_and_reset", "illegal_c_insn_id_o", "ibex_if_stage.sv:88.39-88.58"],
+    ["clock", "instr_expanded_id_o [15:0]", "ibex_if_stage.sv:82.39-82.58"],
+    ["clock_and_reset", "instr_expanded_id_o [15:0]", "ibex_if_stage.sv:82.39-82.58"],
+    ["clock", "instr_fetch_cheriot_acc_vio_o", "ibex_if_stage.sv:90.39-90.68"],
+    ["clock_and_reset", "instr_fetch_cheriot_acc_vio_o", "ibex_if_stage.sv:90.39-90.68"],
+    ["clock", "instr_fetch_cheriot_bound_vio_o", "ibex_if_stage.sv:91.39-91.70"],
+    ["clock_and_reset", "instr_fetch_cheriot_bound_vio_o", "ibex_if_stage.sv:91.39-91.70"],
+    ["clock", "instr_fetch_err_o", "ibex_if_stage.sv:86.39-86.56"],
+    ["clock_and_reset", "instr_fetch_err_o", "ibex_if_stage.sv:86.39-86.56"],
+    ["clock", "instr_fetch_err_plus2_o", "ibex_if_stage.sv:87.39-87.62"],
+    ["clock_and_reset", "instr_fetch_err_plus2_o", "ibex_if_stage.sv:87.39-87.62"],
+    ["clock", "instr_gets_expanded_id_o [1:0]", "ibex_if_stage.sv:79.39-79.63"],
+    ["clock_and_reset", "instr_gets_expanded_id_o [1:0]", "ibex_if_stage.sv:79.39-79.63"],
+    ["clock", "instr_is_compressed_id_o", "ibex_if_stage.sv:77.39-77.63"],
+    ["clock_and_reset", "instr_is_compressed_id_o", "ibex_if_stage.sv:77.39-77.63"],
+    ["clock", "instr_new_id_q", "ibex_if_stage.sv:137.38-137.52"],
+    ["clock_and_reset", "instr_new_id_q", "ibex_if_stage.sv:137.38-137.52"],
+    ["clock", "instr_rdata_alu_id_o [31:0]", "ibex_if_stage.sv:72.39-72.59"],
+    ["clock_and_reset", "instr_rdata_alu_id_o [31:0]", "ibex_if_stage.sv:72.39-72.59"],
+    ["clock", "instr_rdata_c_id_o [15:0]", "ibex_if_stage.sv:74.39-74.57"],
+    ["clock_and_reset", "instr_rdata_c_id_o [15:0]", "ibex_if_stage.sv:74.39-74.57"],
+    ["clock", "instr_rdata_id_o [31:0]", "ibex_if_stage.sv:71.39-71.55"],
+    ["clock_and_reset", "instr_rdata_id_o [31:0]", "ibex_if_stage.sv:71.39-71.55"],
+    ["clock", "instr_valid_id_q", "ibex_if_stage.sv:136.40-136.56"],
+    ["clock_and_reset", "instr_valid_id_q", "ibex_if_stage.sv:136.40-136.56"],
+    ["clock", "pc_id_o [31:0]", "ibex_if_stage.sv:94.39-94.46"],
+    ["clock_and_reset", "pc_id_o [31:0]", "ibex_if_stage.sv:94.39-94.46"]
+   ],
+   "ibex_load_store_unit": [
+    ["clock", "addr_last_q [31:0]", "ibex_load_store_unit.sv:86.17-86.28"],
+    ["clock_and_reset", "addr_last_q [31:0]", "ibex_load_store_unit.sv:86.17-86.28"],
+    ["clock", "cap_lsw_data_q [31:0]", "ibex_load_store_unit.sv:127.17-127.31"],
+    ["clock_and_reset", "cap_lsw_data_q [31:0]", "ibex_load_store_unit.sv:127.17-127.31"],
+    ["clock", "cap_lsw_err_q", "ibex_load_store_unit.sv:126.17-126.30"],
+    ["clock_and_reset", "cap_lsw_err_q", "ibex_load_store_unit.sv:126.17-126.30"],
+    ["clock", "cap_lsw_tag_q", "ibex_load_store_unit.sv:128.17-128.30"],
+    ["clock_and_reset", "cap_lsw_tag_q", "ibex_load_store_unit.sv:128.17-128.30"],
+    ["clock", "cap_rx_fsm_q [2:0]", "ibex_load_store_unit.sv:124.17-124.29"],
+    ["clock_and_reset", "cap_rx_fsm_q [2:0]", "ibex_load_store_unit.sv:124.17-124.29"],
+    ["clock", "cheriot_err_q", "ibex_load_store_unit.sv:117.32-117.45"],
+    ["clock_and_reset", "cheriot_err_q", "ibex_load_store_unit.sv:117.32-117.45"],
+    ["clock", "data_sign_ext_q", "ibex_load_store_unit.sv:94.17-94.32"],
+    ["clock_and_reset", "data_sign_ext_q", "ibex_load_store_unit.sv:94.17-94.32"],
+    ["clock", "data_type_q [1:0]", "ibex_load_store_unit.sv:93.17-93.28"],
+    ["clock_and_reset", "data_type_q [1:0]", "ibex_load_store_unit.sv:93.17-93.28"],
+    ["clock", "data_we_q", "ibex_load_store_unit.sv:95.17-95.26"],
+    ["clock_and_reset", "data_we_q", "ibex_load_store_unit.sv:95.17-95.26"],
+    ["clock", "handle_misaligned_q", "ibex_load_store_unit.sv:110.17-110.36"],
+    ["clock_and_reset", "handle_misaligned_q", "ibex_load_store_unit.sv:110.17-110.36"],
+    ["clock", "ls_fsm_cs [3:0]", "ibex_load_store_unit.sv:122.17-122.26"],
+    ["clock_and_reset", "ls_fsm_cs [3:0]", "ibex_load_store_unit.sv:122.17-122.26"],
+    ["clock", "lsu_err_q", "ibex_load_store_unit.sv:113.17-113.26"],
+    ["clock_and_reset", "lsu_err_q", "ibex_load_store_unit.sv:113.17-113.26"],
+    ["clock", "pmp_err_q", "ibex_load_store_unit.sv:112.17-112.26"],
+    ["clock_and_reset", "pmp_err_q", "ibex_load_store_unit.sv:112.17-112.26"],
+    ["clock", "rdata_offset_q [1:0]", "ibex_load_store_unit.sv:92.17-92.31"],
+    ["clock_and_reset", "rdata_offset_q [1:0]", "ibex_load_store_unit.sv:92.17-92.31"],
+    ["clock", "rdata_q [23:0]", "ibex_load_store_unit.sv:91.17-91.24"],
+    ["clock_and_reset", "rdata_q [23:0]", "ibex_load_store_unit.sv:91.17-91.24"],
+    ["clock", "resp_is_cap_q", "ibex_load_store_unit.sv:116.17-116.30"],
+    ["clock_and_reset", "resp_is_cap_q", "ibex_load_store_unit.sv:116.17-116.30"],
+    ["clock", "resp_lc_clrperm_q [2:0]", "ibex_load_store_unit.sv:118.17-118.34"],
+    ["clock_and_reset", "resp_lc_clrperm_q [2:0]", "ibex_load_store_unit.sv:118.17-118.34"]
+   ],
+   "ibex_lockstep": [
+    ["clock", "core_outputs_q [867:0]", "ibex_lockstep.sv:382.42-382.56"],
+    ["clock", "enable_cmp_d [3:0]", "ibex_lockstep.sv:148.31-148.43"],
+    ["clock", "gen_single_cycle_delay.shadow_data_rdata_q [155:0]", "ibex_lockstep.sv:309.43-309.62"],
+    ["clock", "gen_single_cycle_delay.shadow_tag_rdata_q [55:0]", "ibex_lockstep.sv:308.43-308.61"],
+    ["clock", "shadow_inputs_q [251:0]", "ibex_lockstep.sv:269.41-269.56"],
+    ["clock", "shadow_outputs_q [433:0]", "ibex_lockstep.sv:384.60-384.76"]
+   ],
+   "ibex_multdiv_fast": [
+    ["clock", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"],
+    ["clock_and_reset", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"],
+    ["clock", "div_counter_q [4:0]", "ibex_multdiv_fast.sv:78.16-78.29"],
+    ["clock_and_reset", "div_counter_q [4:0]", "ibex_multdiv_fast.sv:78.16-78.29"],
+    ["clock", "gen_mult_single_cycle.mult_state_q", ""],
+    ["clock_and_reset", "gen_mult_single_cycle.mult_state_q", ""],
+    ["clock", "md_state_q [2:0]", "ibex_multdiv_fast.sv:93.12-93.22"],
+    ["clock_and_reset", "md_state_q [2:0]", "ibex_multdiv_fast.sv:93.12-93.22"],
+    ["clock", "op_numerator_q [31:0]", "ibex_multdiv_fast.sv:69.16-69.30"],
+    ["clock_and_reset", "op_numerator_q [31:0]", "ibex_multdiv_fast.sv:69.16-69.30"],
+    ["clock", "op_quotient_q [31:0]", "ibex_multdiv_fast.sv:70.16-70.29"],
+    ["clock_and_reset", "op_quotient_q [31:0]", "ibex_multdiv_fast.sv:70.16-70.29"]
+   ],
+   "ibex_register_file_ff": [
+    ["clock", "g_cheriot_rf.g_dummy_r0.rf_data_r0_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_dummy_r0.rf_data_r0_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_dummy_r0.rf_shared_r0_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_dummy_r0.rf_shared_r0_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[10].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[10].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[11].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[11].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[12].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[12].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[13].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[13].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[14].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[14].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[15].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[15].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[1].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[1].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[2].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[2].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[3].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[3].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[4].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[4].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[5].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[5].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[6].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[6].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[7].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[7].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[8].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[8].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_data_flops[9].rf_reg_q [31:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_data_flops[9].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[10].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[10].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[11].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[11].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[12].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[12].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[13].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[13].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[14].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[14].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[15].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[15].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[1].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[1].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[2].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[2].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[3].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[3].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[4].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[4].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[5].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[5].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[6].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[6].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[7].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[7].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[8].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[8].rf_reg_q [6:0]", ""],
+    ["clock", "g_cheriot_rf.g_rf_shared_flops[9].rf_reg_q [34:0]", ""],
+    ["clock_and_reset", "g_cheriot_rf.g_rf_shared_flops[9].rf_reg_q [6:0]", ""]
+   ],
+   "ibex_trvk": [
+    ["clock", "ptr_storage_q [31:0]", "ibex_trvk.sv:111.16-111.29"],
+    ["clock", "ptr_storage_valid_q", "ibex_trvk.sv:112.16-112.35"],
+    ["clock", "revbm_outstanding_q", "ibex_trvk.sv:144.9-144.28"]
+   ],
+   "ibex_wb_stage": [
+    ["clock", "g_writeback_stage.cheriot_rf_wcap_q [34:0]", ""],
+    ["clock_and_reset", "g_writeback_stage.cheriot_rf_wcap_q [34:0]", ""],
+    ["clock", "g_writeback_stage.cheriot_rf_wdata_q [31:0]", ""],
+    ["clock_and_reset", "g_writeback_stage.cheriot_rf_wdata_q [31:0]", ""],
+    ["clock", "g_writeback_stage.cheriot_rf_we_q", ""],
+    ["clock_and_reset", "g_writeback_stage.cheriot_rf_we_q", ""],
+    ["clock", "g_writeback_stage.g_dummy_instr_wb.dummy_instr_wb_q", ""],
+    ["clock_and_reset", "g_writeback_stage.g_dummy_instr_wb.dummy_instr_wb_q", ""],
+    ["clock", "g_writeback_stage.rf_waddr_wb_q [4:0]", ""],
+    ["clock_and_reset", "g_writeback_stage.rf_waddr_wb_q [4:0]", ""],
+    ["clock", "g_writeback_stage.rf_wdata_wb_q [31:0]", ""],
+    ["clock_and_reset", "g_writeback_stage.rf_wdata_wb_q [31:0]", ""],
+    ["clock", "g_writeback_stage.rf_we_wb_q", ""],
+    ["clock_and_reset", "g_writeback_stage.rf_we_wb_q", ""],
+    ["clock", "g_writeback_stage.wb_cheriot_load_q", ""],
+    ["clock_and_reset", "g_writeback_stage.wb_cheriot_load_q", ""],
+    ["clock", "g_writeback_stage.wb_cheriot_store_q", ""],
+    ["clock_and_reset", "g_writeback_stage.wb_cheriot_store_q", ""],
+    ["clock", "g_writeback_stage.wb_compressed_q", ""],
+    ["clock_and_reset", "g_writeback_stage.wb_compressed_q", ""],
+    ["clock", "g_writeback_stage.wb_count_q", ""],
+    ["clock_and_reset", "g_writeback_stage.wb_count_q", ""],
+    ["clock", "g_writeback_stage.wb_instr_type_q [1:0]", ""],
+    ["clock_and_reset", "g_writeback_stage.wb_instr_type_q [1:0]", ""],
+    ["clock", "g_writeback_stage.wb_is_cheriot_q", ""],
+    ["clock_and_reset", "g_writeback_stage.wb_is_cheriot_q", ""],
+    ["clock", "g_writeback_stage.wb_pc_q [31:0]", ""],
+    ["clock_and_reset", "g_writeback_stage.wb_pc_q [31:0]", ""],
+    ["clock", "g_writeback_stage.wb_valid_q", ""],
+    ["clock_and_reset", "g_writeback_stage.wb_valid_q", ""]
+   ],
+   "prim_fifo_sync": [
+    ["clock", "gen_normal_fifo.storage [1:0]", ""],
+    ["clock", "gen_normal_fifo.storage [81:0]", ""],
+    ["clock", "gen_normal_fifo.under_rst", ""],
+    ["clock", "gen_normal_fifo.under_rst", ""]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["clock", "rptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:40.24-40.39"],
+    ["clock", "wptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:39.24-39.39"]
+   ],
+   "prim_flop": [
+    ["clock", "q_o [3:0]", "prim_flop.sv:14.28-14.31"]
+   ],
+   "prim_lfsr": [
+    ["clock", "lfsr_q [31:0]", "prim_lfsr.sv:246.30-246.36"],
+    ["clock_and_reset", "lfsr_q [31:0]", "prim_lfsr.sv:246.30-246.36"]
+   ]
+  },
+  "dftscore": {
+   "ibex_cheriot_ex": [
+    ["module", "cheriot_wb_err_info_q [0]", "ibex_cheriot_ex.sv:167.23-167.44"]
+   ],
+   "ibex_controller": [
+    ["module", "ctrl_fsm_cs [0]", "ibex_controller.sv:137.14-137.25"]
+   ],
+   "ibex_register_file_ff": [
+    ["module", "g_cheriot_rf.g_dummy_r0.rf_shared_r0_q [0]", ""],
+    ["module", "g_cheriot_rf.g_dummy_r0.rf_shared_r0_q [0]", ""]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["module", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:40.24-40.39"]
+   ],
+   "rv_core_ibex": [
+    ["design", "rnd_data_q [0]", "rv_core_ibex.sv:1084.16-1084.26"]
+   ]
+  },
+  "dftx": {
+   "ibex_cs_registers": [
+    ["assigned_x", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"],
+    ["assigned_x", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"],
+    ["assigned_x", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"],
+    ["assigned_x", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"]
+   ],
+   "ibex_trvk": [
+    ["blackbox", "revbm_outstanding_q", "ibex_trvk.sv:144.9-144.28"],
+    ["blackbox", "revbm_outstanding_q", "ibex_trvk.sv:144.9-144.28"],
+    ["undriven", "revbm_outstanding_q", "ibex_trvk.sv:144.9-144.28"]
+   ],
+   "rv_core_ibex": [
+    ["blackbox", "gen_tlul_lockstep.gen_tl_d_single_cycle_delay.tl_d_main_core_q [108]", ""],
+    ["blackbox", "gen_tlul_lockstep.gen_tl_i_single_cycle_delay.tl_i_main_core_q [8]", ""]
+   ]
+  },
+  "portwidth": {
+   "ibex_core": [
+    ["input", "$cheriot_regcap_to_vec$func$ibex_core.sv:1253$_result [34:0]", ""]
+   ]
+  },
+  "rdc": {
+   "prim_alert_sender": [
+    ["logic", "alert_set_q", "prim_alert_sender.sv:153.22-153.33"],
+    ["logic", "alert_set_q", "prim_alert_sender.sv:153.22-153.33"],
+    ["logic", "state_q [2:0]", "prim_alert_sender.sv:141.20-141.27"],
+    ["logic", "state_q [2:0]", "prim_alert_sender.sv:141.20-141.27"]
+   ],
+   "prim_flop": [
+    ["logic", "q_o [1:0]", "prim_flop.sv:14.28-14.31"],
+    ["logic", "q_o [1:0]", "prim_flop.sv:14.28-14.31"],
+    ["logic", "q_o [3:0]", "prim_flop.sv:14.28-14.31"]
+   ],
+   "prim_subreg": [
+    ["logic", "q", "prim_subreg.sv:29.25-29.26"],
+    ["logic", "q", "prim_subreg.sv:29.25-29.26"],
+    ["logic", "q", "prim_subreg.sv:29.25-29.26"]
+   ],
+   "tlul_adapter_host": [
+    ["logic", "g_multiple_reqs.source_q", ""],
+    ["logic", "g_multiple_reqs.source_q [2:0]", ""]
+   ]
+  },
+  "rststyle": {
+   "ibex_trvk": [
+    ["polarity", "revbm_outstanding_q", "ibex_trvk.sv:144.9-144.28"],
+    ["sync_and_async", "revbm_outstanding_q", "ibex_trvk.sv:144.9-144.28"]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["polarity", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:40.24-40.39"],
+    ["sync_and_async", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:40.24-40.39"]
+   ],
+   "tlul_adapter_reg": [
+    ["polarity", "outstanding_q", "tlul_adapter_reg.sv:137.9-137.22"],
+    ["sync_and_async", "outstanding_q", "tlul_adapter_reg.sv:137.9-137.22"]
+   ],
+   "tlul_err_resp": [
+    ["polarity", "err_rsp_pending", "tlul_err_resp.sv:25.38-25.53"],
+    ["polarity", "err_rsp_pending", "tlul_err_resp.sv:25.38-25.53"],
+    ["sync_and_async", "err_rsp_pending", "tlul_err_resp.sv:25.38-25.53"],
+    ["sync_and_async", "err_rsp_pending", "tlul_err_resp.sv:25.38-25.53"]
+   ]
+  },
+  "testability": {
+   "ibex_alu": [
+    ["controllability", "g_alu_rvb.bitcnt_bit_mask [0]", ""],
+    ["observability", "g_alu_rvb.gen_alu_rvb_otearlgrey_full.sel [0]", ""],
+    ["observability", "g_alu_rvb.gen_alu_rvb_otearlgrey_full.vld_b [0]", ""],
+    ["controllability", "is_equal", "ibex_alu.sv:115.9-115.17"],
+    ["controllability", "is_equal_result_o", "ibex_alu.sv:32.29-32.46"],
+    ["observability", "shift_amt [5]", "ibex_alu.sv:247.15-247.24"]
+   ],
+   "ibex_cheriot_ex": [
+    ["controllability", "csr_clr_mie_o", "ibex_cheriot_ex.sv:107.34-107.47"],
+    ["observability", "csr_mstatus_mie_i", "ibex_cheriot_ex.sv:99.34-99.51"],
+    ["controllability", "csr_set_mie_o", "ibex_cheriot_ex.sv:106.34-106.47"],
+    ["controllability", "unused_dbg_cs1_vec", "ibex_cheriot_ex.sv:1002.9-1002.27"],
+    ["observability", "ztop_rcap_i [0]", "ibex_cheriot_ex.sv:116.34-116.45"],
+    ["observability", "ztop_rdata_i [0]", "ibex_cheriot_ex.sv:115.34-115.46"]
+   ],
+   "ibex_compressed_decoder": [
+    ["observability", "cm_state_d [0]", "ibex_compressed_decoder.sv:196.15-196.25"],
+    ["controllability", "cm_state_d [2]", "ibex_compressed_decoder.sv:196.15-196.25"],
+    ["controllability", "cm_state_q [2]", "ibex_compressed_decoder.sv:196.27-196.37"],
+    ["observability", "flush_expanded_i", "ibex_compressed_decoder.sv:31.32-31.48"],
+    ["controllability", "gets_expanded_o [1]", "ibex_compressed_decoder.sv:30.32-30.47"],
+    ["observability", "id_in_ready_i", "ibex_compressed_decoder.sv:25.32-25.45"]
+   ],
+   "ibex_controller": [
+    ["observability", "cheriot_ex_err_d", "ibex_controller.sv:147.27-147.43"],
+    ["observability", "cheriot_ex_err_info_i [0]", "ibex_controller.sv:131.33-131.54"],
+    ["observability", "cheriot_wb_err_info_i [12]", "ibex_controller.sv:132.33-132.54"],
+    ["controllability", "csr_mepcc_clrtag_o", "ibex_controller.sv:110.33-110.51"],
+    ["controllability", "csr_restore_dret_id_o", "ibex_controller.sv:108.33-108.54"],
+    ["controllability", "pc_mux_o [2]", "ibex_controller.sv:62.33-62.41"]
+   ],
+   "ibex_core": [
+    ["controllability", "cheriot_enable_mubi_err", "ibex_core.sv:234.16-234.39"],
+    ["controllability", "cheriot_enable_mubi_err", "ibex_core.sv:234.16-234.39"],
+    ["observability", "cheriot_enable_mubi_err", "ibex_core.sv:234.16-234.39"],
+    ["observability", "fetch_enable_i [0]", "ibex_core.sv:185.40-185.54"],
+    ["observability", "gen_regfile_ecc.gen_cheriot_cap_ecc.rf_cap_ecc_err_a [0]", ""],
+    ["observability", "gen_regfile_ecc.gen_cheriot_cap_ecc.rf_cap_ecc_err_b [0]", ""],
+    ["observability", "gen_regfile_ecc.rf_ecc_err_a [0]", ""],
+    ["controllability", "instr_exec", "ibex_core.sv:360.16-360.26"],
+    ["controllability", "instr_exec", "ibex_core.sv:360.16-360.26"],
+    ["controllability", "instr_req_gated", "ibex_core.sv:359.16-359.31"],
+    ["controllability", "instr_req_gated", "ibex_core.sv:359.16-359.31"],
+    ["observability", "instr_req_int", "ibex_core.sv:358.16-358.29"]
+   ],
+   "ibex_counter": [
+    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36"],
+    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36"],
+    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36"],
+    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36"],
+    ["controllability", "counter_load [32]", "ibex_counter.sv:25.28-25.40"],
+    ["controllability", "counter_load [32]", "ibex_counter.sv:25.28-25.40"],
+    ["observability", "counter_upd [0]", "ibex_counter.sv:24.28-24.39"],
+    ["observability", "counter_upd [0]", "ibex_counter.sv:24.28-24.39"],
+    ["observability", "counter_val_i [0]", "ibex_counter.sv:18.23-18.36"],
+    ["observability", "counter_val_i [0]", "ibex_counter.sv:18.23-18.36"],
+    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35"],
+    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35"],
+    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35"],
+    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35"],
+    ["controllability", "g_counter_narrow.unused_counter_load [0]", ""],
+    ["controllability", "g_counter_narrow.unused_counter_load [0]", ""],
+    ["controllability", "we", "ibex_counter.sv:26.28-26.30"],
+    ["controllability", "we", "ibex_counter.sv:26.28-26.30"],
+    ["controllability", "we", "ibex_counter.sv:26.28-26.30"],
+    ["controllability", "we", "ibex_counter.sv:26.28-26.30"]
+   ],
+   "ibex_cs_registers": [
+    ["observability", "cdbg_ctrl_q [1]", "ibex_cs_registers.sv:284.17-284.28"],
+    ["observability", "cheriot_csr_wcap_i [0]", "ibex_cs_registers.sv:66.32-66.50"],
+    ["controllability", "csr_shadow_err_o", "ibex_cs_registers.sv:120.32-120.48"],
+    ["controllability", "gen_trigger_regs.trigger_match [0]", ""],
+    ["observability", "mcounteren_writable_i [0]", "ibex_cs_registers.sv:122.32-122.53"],
+    ["controllability", "pmp_csr_err", "ibex_cs_registers.sv:298.32-298.43"]
+   ],
+   "ibex_csr": [
+    ["observability", "wr_data_i", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"]
+   ],
+   "ibex_decoder": [
+    ["controllability", "bt_a_mux_sel_o [0]", "ibex_decoder.sv:52.33-52.47"],
+    ["controllability", "cheriot_cap_field_sel_o [2]", "ibex_decoder.sv:115.34-115.57"],
+    ["controllability", "cheriot_operator_o [14]", "ibex_decoder.sv:113.34-113.52"],
+    ["observability", "instr_alu [20]", "ibex_decoder.sv:132.16-132.25"],
+    ["observability", "instr_first_cycle_i", "ibex_decoder.sv:42.32-42.51"],
+    ["observability", "instr_rdata_alu_i [20]", "ibex_decoder.sv:44.32-44.49"]
+   ],
+   "ibex_dummy_instr": [
+    ["observability", "dummy_cnt_d [4]", "ibex_dummy_instr.sv:53.29-53.40"],
+    ["observability", "dummy_cnt_incr [4]", "ibex_dummy_instr.sv:52.29-52.43"],
+    ["observability", "fetch_valid_i", "ibex_dummy_instr.sv:27.23-27.36"],
+    ["controllability", "insert_dummy_instr", "ibex_dummy_instr.sv:57.29-57.47"],
+    ["controllability", "insert_dummy_instr_o", "ibex_dummy_instr.sv:29.23-29.43"],
+    ["controllability", "lfsr_en", "ibex_dummy_instr.sv:55.29-55.36"]
+   ],
+   "ibex_ex_block": [
+    ["observability", "alu_imd_val_d [0]", "ibex_ex_block.sv:66.16-66.29"],
+    ["observability", "alu_imd_val_d[0] [0]", "ibex_ex_block.sv:66.16-66.29"],
+    ["observability", "alu_imd_val_d[1] [0]", "ibex_ex_block.sv:66.16-66.29"],
+    ["controllability", "imd_val_d_o [32]", "ibex_ex_block.sv:44.33-44.44"],
+    ["controllability", "imd_val_d_o[0] [32]", "ibex_ex_block.sv:44.33-44.44"],
+    ["controllability", "multdiv_sel", "ibex_ex_block.sv:64.16-64.27"]
+   ],
+   "ibex_icache": [
+    ["observability", "data_tweak_lw_ic1 [0]", "ibex_icache.sv:105.43-105.60"],
+    ["controllability", "fill_data_hit [3]", "ibex_icache.sv:149.43-149.56"],
+    ["controllability", "fill_hit_ic1 [3]", "ibex_icache.sv:137.43-137.55"],
+    ["controllability", "fill_ram_arb [3]", "ibex_icache.sv:152.57-152.69"],
+    ["observability", "gen_tweak_infection.data_tweak_ic1 [0]", ""],
+    ["observability", "ic_data_rdata_i [78]", "ibex_icache.sv:60.42-60.57"]
+   ],
+   "ibex_id_stage": [
+    ["controllability", "csr_op_en_o", "ibex_id_stage.sv:105.37-105.48"],
+    ["controllability", "csr_pipe_flush", "ibex_id_stage.sv:334.16-334.30"],
+    ["observability", "ex_valid_all", "ibex_id_stage.sv:301.16-301.28"],
+    ["observability", "jump_set_dec", "ibex_id_stage.sv:251.16-251.28"],
+    ["controllability", "minstret_write", "ibex_id_stage.sv:1213.9-1213.23"],
+    ["observability", "no_flush_csr_addr", "ibex_id_stage.sv:333.16-333.33"]
+   ],
+   "ibex_if_stage": [
+    ["controllability", "allow_all", "ibex_if_stage.sv:440.16-440.25"],
+    ["observability", "allow_all", "ibex_if_stage.sv:440.16-440.25"],
+    ["controllability", "g_secure_pc.prev_instr_seq_d", ""],
+    ["controllability", "g_secure_pc.prev_instr_seq_q", ""],
+    ["observability", "pcc_cap_i [22]", "ibex_if_stage.sv:133.39-133.48"],
+    ["observability", "unused_pcc_cap [22]", "ibex_if_stage.sv:196.22-196.36"]
+   ],
+   "ibex_load_store_unit": [
+    ["observability", "cap_lsw_tag_q", "ibex_load_store_unit.sv:128.17-128.30"],
+    ["observability", "data_tag_i", "ibex_load_store_unit.sv:40.35-40.45"],
+    ["controllability", "ls_fsm_cs [3]", "ibex_load_store_unit.sv:122.17-122.26"],
+    ["controllability", "ls_fsm_ns [3]", "ibex_load_store_unit.sv:122.28-122.37"],
+    ["observability", "lsu_lc_clrperm_i [2]", "ibex_load_store_unit.sv:49.24-49.40"],
+    ["controllability", "lsu_rcap_o [32]", "ibex_load_store_unit.sv:52.24-52.34"]
+   ],
+   "ibex_lockstep": [
+    ["controllability", "alert_major_internal_o", "ibex_lockstep.sv:118.40-118.62"],
+    ["controllability", "outputs_mismatch", "ibex_lockstep.sv:729.9-729.25"],
+    ["observability", "outputs_mismatch", "ibex_lockstep.sv:729.9-729.25"],
+    ["observability", "shadow_alert_major_internal", "ibex_lockstep.sv:440.29-440.56"]
+   ],
+   "ibex_multdiv_fast": [
+    ["observability", "div_by_zero_d", "ibex_multdiv_fast.sv:82.16-82.29"],
+    ["observability", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"],
+    ["controllability", "div_counter_d [4]", "ibex_multdiv_fast.sv:78.31-78.44"],
+    ["controllability", "div_counter_q [4]", "ibex_multdiv_fast.sv:78.16-78.29"],
+    ["controllability", "div_hold", "ibex_multdiv_fast.sv:81.16-81.24"],
+    ["observability", "op_quotient_d [0]", "ibex_multdiv_fast.sv:73.16-73.29"]
+   ],
+   "ibex_pmp": [
+    ["observability", "csr_pmp_cfg_i [95]", "ibex_pmp.sv:19.34-19.47"],
+    ["observability", "csr_pmp_cfg_i[15] [5]", "ibex_pmp.sv:19.34-19.47"],
+    ["observability", "debug_mode_i", "ibex_pmp.sv:23.34-23.46"],
+    ["controllability", "region_addr_mask[0] [31]", "ibex_pmp.sv:35.52-35.68"],
+    ["controllability", "region_addr_mask[10] [31]", "ibex_pmp.sv:35.52-35.68"],
+    ["controllability", "region_addr_mask[11] [31]", "ibex_pmp.sv:35.52-35.68"]
+   ],
+   "ibex_register_file_ff": [
+    ["observability", "dummy_instr_wb_i", "ibex_register_file_ff.sv:54.32-54.48"],
+    ["observability", "dummy_instr_wb_i", "ibex_register_file_ff.sv:54.32-54.48"],
+    ["controllability", "g_cheriot_rf.g_dummy_r0.we_data_r0", ""],
+    ["controllability", "g_cheriot_rf.g_dummy_r0.we_data_r0", ""],
+    ["controllability", "g_cheriot_rf.g_dummy_r0.we_shared_r0", ""],
+    ["controllability", "g_cheriot_rf.we_a_dec [0]", ""],
+    ["observability", "g_cheriot_rf.wshared_data [0]", ""],
+    ["observability", "g_cheriot_rf.wshared_data [32]", ""],
+    ["controllability", "rcap_a_o [32]", "ibex_register_file_ff.sv:61.32-61.40"],
+    ["controllability", "rcap_b_o [32]", "ibex_register_file_ff.sv:66.32-66.40"],
+    ["observability", "wcap_a_i [0]", "ibex_register_file_ff.sv:71.32-71.40"],
+    ["observability", "wcap_a_i [32]", "ibex_register_file_ff.sv:71.32-71.40"]
+   ],
+   "ibex_top": [
+    ["controllability", "alert_major_internal_o", "ibex_top.sv:189.71-189.93"],
+    ["controllability", "clock_en", "ibex_top.sv:238.32-238.40"],
+    ["observability", "core_alert_major_internal", "ibex_top.sv:287.32-287.57"],
+    ["observability", "core_busy_q [0]", "ibex_top.sv:237.45-237.56"],
+    ["controllability", "core_sleep_o", "ibex_top.sv:191.71-191.83"],
+    ["observability", "icache_data_alert [0]", "ibex_top.sv:679.27-679.44"]
+   ],
+   "ibex_trvk": [
+    ["observability", "is_sealing_cap", "ibex_trvk.sv:126.17-126.31"],
+    ["controllability", "revbm_out_of_range", "ibex_trvk.sv:139.16-139.34"],
+    ["observability", "revbm_outstanding_q", "ibex_trvk.sv:144.9-144.28"],
+    ["controllability", "revbm_req_o", "ibex_trvk.sv:56.23-56.34"],
+    ["controllability", "revbm_req_required", "ibex_trvk.sv:142.9-142.27"],
+    ["observability", "revbm_rsp_ready", "ibex_trvk.sv:143.9-143.24"]
+   ],
+   "ibex_wb_stage": [
+    ["observability", "cheriot_rf_we_i", "ibex_wb_stage.sv:49.36-49.51"],
+    ["observability", "instr_type_wb_i [0]", "ibex_wb_stage.sv:27.36-27.51"],
+    ["controllability", "perf_instr_ret_compressed_wb_o", "ibex_wb_stage.sv:41.36-41.66"],
+    ["controllability", "perf_instr_ret_wb_o", "ibex_wb_stage.sv:40.36-40.55"],
+    ["controllability", "rf_wcap_wb [0]", "ibex_wb_stage.sv:82.16-82.26"],
+    ["observability", "rf_we_id_i", "ibex_wb_stage.sv:47.36-47.46"]
+   ],
+   "prim_alert_sender": [
+    ["controllability", "alert_ack_o", "prim_alert_sender.sv:61.21-61.32"],
+    ["controllability", "alert_clr", "prim_alert_sender.sv:153.35-153.44"],
+    ["controllability", "alert_req_trigger", "prim_alert_sender.sv:156.9-156.26"],
+    ["controllability", "alert_set_d", "prim_alert_sender.sv:153.9-153.20"],
+    ["observability", "alert_test_i", "prim_alert_sender.sv:58.21-58.33"],
+    ["controllability", "alert_trigger", "prim_alert_sender.sv:178.9-178.22"],
+    ["controllability", "alert_trigger", "prim_alert_sender.sv:178.9-178.22"],
+    ["observability", "ping_clr", "prim_alert_sender.sv:155.33-155.41"],
+    ["observability", "ping_event", "prim_alert_sender.sv:74.22-74.32"],
+    ["observability", "ping_set_d", "prim_alert_sender.sv:155.9-155.19"],
+    ["observability", "ping_set_q", "prim_alert_sender.sv:155.21-155.31"],
+    ["observability", "ping_trigger", "prim_alert_sender.sv:156.48-156.60"]
+   ],
+   "prim_and2": [
+    ["observability", "in0_i [0]", "prim_and2.sv:10.28-10.33"],
+    ["observability", "in0_i [0]", "prim_and2.sv:10.28-10.33"],
+    ["observability", "in1_i [0]", "prim_and2.sv:11.28-11.33"],
+    ["observability", "in1_i [0]", "prim_and2.sv:11.28-11.33"],
+    ["controllability", "out_o [0]", "prim_and2.sv:12.28-12.33"],
+    ["controllability", "out_o [0]", "prim_and2.sv:12.28-12.33"]
+   ],
+   "prim_arbiter_fixed": [
+    ["observability", "data_i [0]", "prim_arbiter_fixed.sv:32.28-32.34"],
+    ["observability", "data_i[0] [0]", "prim_arbiter_fixed.sv:32.28-32.34"],
+    ["controllability", "gen_normal_case.gnt_tree [1]", ""],
+    ["controllability", "gen_normal_case.req_tree [0]", ""],
+    ["controllability", "gnt_o [0]", "prim_arbiter_fixed.sv:33.28-33.33"],
+    ["observability", "ready_i", "prim_arbiter_fixed.sv:38.28-38.35"]
+   ],
+   "prim_clock_gating": [
+    ["controllability", "clk_o", "prim_clock_gating.sv:17.16-17.21"],
+    ["observability", "en_i", "prim_clock_gating.sv:15.16-15.20"],
+    ["controllability", "en_latch", "prim_clock_gating.sv:20.9-20.17"],
+    ["observability", "en_latch", "prim_clock_gating.sv:20.9-20.17"],
+    ["observability", "test_en_i", "prim_clock_gating.sv:16.16-16.25"]
+   ],
+   "prim_clock_mux2": [
+    ["observability", "clk0_i", "prim_clock_mux2.sv:10.16-10.22"],
+    ["observability", "clk1_i", "prim_clock_mux2.sv:11.16-11.22"],
+    ["controllability", "clk_o", "prim_clock_mux2.sv:13.16-13.21"],
+    ["observability", "sel_i", "prim_clock_mux2.sv:12.16-12.21"]
+   ],
+   "prim_count": [
+    ["controllability", "err_d", "prim_count.sv:145.9-145.14"],
+    ["controllability", "err_o", "prim_count.sv:60.16-60.21"],
+    ["controllability", "err_q", "prim_count.sv:145.16-145.21"],
+    ["observability", "gen_cnts[1].ext_cnt [22]", ""],
+    ["observability", "gen_cnts[1].oflow", ""],
+    ["observability", "sum [22]", "prim_count.sv:141.19-141.22"]
+   ],
+   "prim_diff_decode": [
+    ["controllability", "event_o", "prim_diff_decode.sv:41.16-41.23"],
+    ["controllability", "fall_o", "prim_diff_decode.sv:39.16-39.22"],
+    ["observability", "gen_async.diff_n_edge", ""],
+    ["observability", "gen_async.skew_cnt_d", ""],
+    ["observability", "gen_async.skew_cnt_q", ""],
+    ["controllability", "gen_async.state_d [1]", ""],
+    ["controllability", "gen_async.state_q [1]", ""],
+    ["observability", "gen_no_async.diff_pq", ""],
+    ["observability", "level_q", "prim_diff_decode.sv:46.18-46.25"],
+    ["controllability", "rise_o", "prim_diff_decode.sv:38.16-38.22"],
+    ["controllability", "sigint_o", "prim_diff_decode.sv:43.16-43.24"]
+   ],
+   "prim_edn_req": [
+    ["controllability", "fips_d", "prim_edn_req.sv:138.9-138.15"],
+    ["controllability", "fips_o", "prim_edn_req.sv:43.31-43.37"],
+    ["observability", "req_i", "prim_edn_req.sv:40.31-40.36"],
+    ["observability", "word_fips", "prim_edn_req.sv:57.9-57.18"],
+    ["controllability", "word_req", "prim_edn_req.sv:53.9-53.17"]
+   ],
+   "prim_esc_receiver": [
+    ["observability", "esc_level", "prim_esc_receiver.sv:66.9-66.18"],
+    ["observability", "esc_req", "prim_esc_receiver.sv:134.9-134.16"],
+    ["controllability", "ping_en", "prim_esc_receiver.sv:100.9-100.16"],
+    ["observability", "sigint_detected", "prim_esc_receiver.sv:66.34-66.49"],
+    ["controllability", "state_d [1]", "prim_esc_receiver.sv:156.11-156.18"],
+    ["controllability", "timeout_cnt_set", "prim_esc_receiver.sv:101.9-101.24"]
+   ],
+   "prim_fifo_sync": [
+    ["controllability", "gen_normal_fifo.empty", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
+    ["observability", "gen_normal_fifo.fifo_rptr", ""],
+    ["observability", "gen_normal_fifo.fifo_rptr", ""],
+    ["observability", "gen_normal_fifo.fifo_wptr", ""],
+    ["observability", "gen_normal_fifo.fifo_wptr", ""],
+    ["controllability", "rdata_o", "prim_fifo_sync.sv:35.27-35.34"],
+    ["observability", "rready_i", "prim_fifo_sync.sv:34.27-34.35"],
+    ["observability", "wdata_i", "prim_fifo_sync.sv:31.27-31.34"]
+   ],
+   "prim_fifo_sync_cnt": [
+    ["observability", "incr_rptr_i", "prim_fifo_sync_cnt.sv:25.9-25.20"],
+    ["controllability", "rptr_wrap_cnt_q [1]", "prim_fifo_sync_cnt.sv:40.24-40.39"],
+    ["controllability", "rptr_wrap_set", "prim_fifo_sync_cnt.sv:52.24-52.37"],
+    ["observability", "rptr_wrap_set_cnt [1]", "prim_fifo_sync_cnt.sv:40.41-40.58"],
+    ["controllability", "wptr_wrap_set", "prim_fifo_sync_cnt.sv:52.9-52.22"],
+    ["observability", "wptr_wrap_set_cnt [1]", "prim_fifo_sync_cnt.sv:39.41-39.58"]
+   ],
+   "prim_lfsr": [
+    ["observability", "entropy_i [2]", "prim_lfsr.sv:71.33-71.42"],
+    ["controllability", "lockup", "prim_lfsr.sv:245.9-245.15"],
+    ["observability", "lockup", "prim_lfsr.sv:245.9-245.15"],
+    ["observability", "next_lfsr_state [2]", "prim_lfsr.sv:247.22-247.37"]
+   ],
+   "prim_onehot_check": [
+    ["controllability", "err_o", "prim_onehot_check.sv:44.34-44.39"],
+    ["controllability", "err_tree [0]", "prim_onehot_check.sv:61.32-61.40"],
+    ["observability", "err_tree [1]", "prim_onehot_check.sv:61.32-61.40"],
+    ["controllability", "oh0_err", "prim_onehot_check.sv:107.31-107.38"],
+    ["observability", "oh0_err", "prim_onehot_check.sv:107.31-107.38"]
+   ],
+   "prim_packer_fifo": [
+    ["controllability", "gen_unpack_mode.ptr_d", ""],
+    ["controllability", "gen_unpack_mode.ptr_q", ""],
+    ["controllability", "gen_unpack_mode.pull_data", ""],
+    ["observability", "rready_i", "prim_packer_fifo.sv:63.29-63.37"],
+    ["observability", "wdata_i [0]", "prim_packer_fifo.sv:58.29-58.36"],
+    ["observability", "wvalid_i", "prim_packer_fifo.sv:57.29-57.37"]
+   ],
+   "prim_prince": [
+    ["observability", "data_state_lo [76]", "prim_prince.sv:109.42-109.55"],
+    ["observability", "gen_fwd_pass[1].data_state_round [12]", ""],
+    ["observability", "gen_fwd_pass[1].data_state_xor [12]", ""]
+   ],
+   "prim_ram_1p": [
+    ["observability", "memrd_mem_DATA_2 [0]", ""],
+    ["observability", "memrd_mem_DATA_2 [0]", ""],
+    ["controllability", "wdata [0]", "prim_ram_1p.sv:62.21-62.26"],
+    ["controllability", "wdata [0]", "prim_ram_1p.sv:62.21-62.26"],
+    ["observability", "wdata_i [0]", "prim_ram_1p.sv:23.28-23.35"],
+    ["observability", "wdata_i [0]", "prim_ram_1p.sv:23.28-23.35"],
+    ["observability", "wmask_i [0]", "prim_ram_1p.sv:24.28-24.35"],
+    ["observability", "wmask_i [0]", "prim_ram_1p.sv:24.28-24.35"]
+   ],
+   "prim_ram_1p_adv": [
+    ["controllability", "alert_o", "prim_ram_1p_adv.sv:60.44-60.51"],
+    ["controllability", "alert_o", "prim_ram_1p_adv.sv:60.44-60.51"],
+    ["observability", "inst_rdata [0]", "prim_ram_1p_adv.sv:115.38-115.48"],
+    ["observability", "inst_rdata [0]", "prim_ram_1p_adv.sv:115.38-115.48"],
+    ["observability", "inst_req_q", "prim_ram_1p_adv.sv:113.38-113.48"],
+    ["observability", "inst_req_q", "prim_ram_1p_adv.sv:113.38-113.48"],
+    ["controllability", "rdata_d [0]", "prim_ram_1p_adv.sv:106.39-106.46"],
+    ["controllability", "rdata_d [0]", "prim_ram_1p_adv.sv:106.39-106.46"],
+    ["controllability", "rdata_o [0]", "prim_ram_1p_adv.sv:51.39-51.46"],
+    ["controllability", "rdata_o [0]", "prim_ram_1p_adv.sv:51.39-51.46"],
+    ["observability", "req_buf_b_d [0]", "prim_ram_1p_adv.sv:97.28-97.39"],
+    ["observability", "req_buf_b_d [0]", "prim_ram_1p_adv.sv:97.28-97.39"]
+   ],
+   "prim_ram_1p_scr": [
+    ["controllability", "addr_match [0]", "prim_ram_1p_scr.sv:175.11-175.21"],
+    ["controllability", "addr_match [0]", "prim_ram_1p_scr.sv:175.11-175.21"],
+    ["controllability", "alert_o", "prim_ram_1p_scr.sv:99.44-99.51"],
+    ["controllability", "alert_o", "prim_ram_1p_scr.sv:99.44-99.51"],
+    ["controllability", "macro_write", "prim_ram_1p_scr.sv:200.9-200.20"],
+    ["controllability", "macro_write", "prim_ram_1p_scr.sv:200.9-200.20"],
+    ["observability", "ram_alert", "prim_ram_1p_scr.sv:481.9-481.18"],
+    ["observability", "ram_alert", "prim_ram_1p_scr.sv:481.9-481.18"],
+    ["observability", "rvalid_q [0]", "prim_ram_1p_scr.sv:451.11-451.19"],
+    ["observability", "rvalid_q [0]", "prim_ram_1p_scr.sv:451.11-451.19"],
+    ["observability", "waddr_scr_q [0]", "prim_ram_1p_scr.sv:174.25-174.36"],
+    ["observability", "waddr_scr_q [0]", "prim_ram_1p_scr.sv:174.25-174.36"]
+   ],
+   "prim_subreg": [
+    ["observability", "wr_data", "prim_subreg.sv:39.18-39.25"],
+    ["observability", "wr_data", "prim_subreg.sv:39.18-39.25"],
+    ["observability", "wr_data", "prim_subreg.sv:39.18-39.25"],
+    ["observability", "wr_data", "prim_subreg.sv:39.18-39.25"],
+    ["observability", "wr_data [0]", "prim_subreg.sv:39.18-39.25"],
+    ["observability", "wr_data [0]", "prim_subreg.sv:39.18-39.25"],
+    ["observability", "wr_data [0]", "prim_subreg.sv:39.18-39.25"],
+    ["observability", "wr_data [0]", "prim_subreg.sv:39.18-39.25"],
+    ["observability", "wr_en", "prim_subreg.sv:38.18-38.23"],
+    ["observability", "wr_en", "prim_subreg.sv:38.18-38.23"],
+    ["observability", "wr_en", "prim_subreg.sv:38.18-38.23"],
+    ["observability", "wr_en", "prim_subreg.sv:38.18-38.23"],
+    ["observability", "wr_en", "prim_subreg.sv:38.18-38.23"],
+    ["observability", "wr_en", "prim_subreg.sv:38.18-38.23"],
+    ["observability", "wr_en", "prim_subreg.sv:38.18-38.23"],
+    ["observability", "wr_en", "prim_subreg.sv:38.18-38.23"]
+   ],
+   "prim_subreg_arb": [
+    ["observability", "d", "prim_subreg_arb.sv:21.18-21.19"],
+    ["observability", "d", "prim_subreg_arb.sv:21.18-21.19"],
+    ["observability", "d", "prim_subreg_arb.sv:21.18-21.19"],
+    ["observability", "d", "prim_subreg_arb.sv:21.18-21.19"],
+    ["observability", "d [0]", "prim_subreg_arb.sv:21.18-21.19"],
+    ["observability", "d [0]", "prim_subreg_arb.sv:21.18-21.19"],
+    ["observability", "d [0]", "prim_subreg_arb.sv:21.18-21.19"],
+    ["observability", "de", "prim_subreg_arb.sv:20.18-20.20"],
+    ["observability", "de", "prim_subreg_arb.sv:20.18-20.20"],
+    ["observability", "de", "prim_subreg_arb.sv:20.18-20.20"],
+    ["observability", "q", "prim_subreg_arb.sv:24.18-24.19"],
+    ["observability", "q", "prim_subreg_arb.sv:24.18-24.19"],
+    ["observability", "q", "prim_subreg_arb.sv:24.18-24.19"],
+    ["observability", "q [0]", "prim_subreg_arb.sv:24.18-24.19"],
+    ["observability", "wd", "prim_subreg_arb.sv:17.18-17.20"],
+    ["observability", "wd", "prim_subreg_arb.sv:17.18-17.20"],
+    ["observability", "wd", "prim_subreg_arb.sv:17.18-17.20"],
+    ["observability", "wd", "prim_subreg_arb.sv:17.18-17.20"],
+    ["observability", "wd [0]", "prim_subreg_arb.sv:17.18-17.20"],
+    ["observability", "wd [0]", "prim_subreg_arb.sv:17.18-17.20"],
+    ["observability", "wd [0]", "prim_subreg_arb.sv:17.18-17.20"],
+    ["controllability", "wr_data", "prim_subreg_arb.sv:28.25-28.32"],
+    ["controllability", "wr_data", "prim_subreg_arb.sv:28.25-28.32"],
+    ["controllability", "wr_data", "prim_subreg_arb.sv:28.25-28.32"],
+    ["controllability", "wr_data [0]", "prim_subreg_arb.sv:28.25-28.32"],
+    ["controllability", "wr_en", "prim_subreg_arb.sv:27.25-27.30"],
+    ["controllability", "wr_en", "prim_subreg_arb.sv:27.25-27.30"],
+    ["controllability", "wr_en", "prim_subreg_arb.sv:27.25-27.30"],
+    ["controllability", "wr_en", "prim_subreg_arb.sv:27.25-27.30"],
+    ["controllability", "wr_en", "prim_subreg_arb.sv:27.25-27.30"],
+    ["controllability", "wr_en", "prim_subreg_arb.sv:27.25-27.30"],
+    ["controllability", "wr_en", "prim_subreg_arb.sv:27.25-27.30"]
+   ],
+   "prim_subst_perm": [
+    ["observability", "data_i [0]", "prim_subst_perm.sv:17.32-17.38"],
+    ["observability", "data_state [0]", "prim_subst_perm.sv:32.38-32.48"]
+   ],
+   "prim_sync_reqack": [
+    ["observability", "dst_ack_i", "prim_sync_reqack.sv:50.16-50.25"],
+    ["controllability", "dst_req_o", "prim_sync_reqack.sv:49.16-49.25"],
+    ["controllability", "gen_nrz_hs_protocol.dst_handshake", ""],
+    ["observability", "gen_nrz_hs_protocol.dst_handshake", ""],
+    ["controllability", "gen_nrz_hs_protocol.src_handshake", ""],
+    ["observability", "gen_nrz_hs_protocol.src_handshake", ""]
+   ],
+   "rv_core_ibex": [
+    ["controllability", "crash_dump_o [224]", "rv_core_ibex.sv:118.27-118.39"],
+    ["observability", "gen_tlul_lockstep.dbus_region_cfg_shadow_changed [0]", ""],
+    ["observability", "gen_tlul_lockstep.ibus_region_cfg_shadow_changed [0]", ""],
+    ["observability", "gen_tlul_lockstep.reg2hw_shadow [50]", ""],
+    ["controllability", "prev_valid", "rv_core_ibex.sv:687.9-687.19"],
+    ["controllability", "unused_reg2hw", "rv_core_ibex.sv:1158.9-1158.22"]
+   ],
+   "rv_core_ibex_addr_trans": [
+    ["observability", "addr_i [0]", "rv_core_ibex_addr_trans.sv:18.31-18.37"],
+    ["controllability", "all_matches [0]", "rv_core_ibex_addr_trans.sv:49.26-49.37"],
+    ["controllability", "input_masks [31]", "rv_core_ibex_addr_trans.sv:28.41-28.52"],
+    ["observability", "region_cfg_i [61]", "rv_core_ibex_addr_trans.sv:17.39-17.51"],
+    ["controllability", "region_ctrls [63]", "rv_core_ibex_addr_trans.sv:27.18-27.30"],
+    ["observability", "sel_region [0]", "rv_core_ibex_addr_trans.sv:57.18-57.28"]
+   ],
+   "rv_core_ibex_cfg_reg_top": [
+    ["controllability", "dbus_addr_en_0_gated_we", "rv_core_ibex_cfg_reg_top.sv:790.9-790.32"],
+    ["controllability", "dbus_addr_en_1_gated_we", "rv_core_ibex_cfg_reg_top.sv:834.9-834.32"],
+    ["controllability", "dbus_addr_matching_0_gated_we", "rv_core_ibex_cfg_reg_top.sv:878.9-878.38"],
+    ["observability", "fpga_info_qs [0]", "rv_core_ibex_cfg_reg_top.sv:262.16-262.28"],
+    ["observability", "mcounteren_writable_qs [0]", "rv_core_ibex_cfg_reg_top.sv:267.15-267.37"],
+    ["observability", "reg_be [2]", "rv_core_ibex_cfg_reg_top.sv:38.19-38.25"]
+   ],
+   "rv_core_ibex_cheriot_switch": [
+    ["observability", "ena_i [0]", "rv_core_ibex_cheriot_switch.sv:20.18-20.23"],
+    ["controllability", "ena_o [1]", "rv_core_ibex_cheriot_switch.sv:23.18-23.23"],
+    ["controllability", "error_o", "rv_core_ibex_cheriot_switch.sv:25.16-25.23"],
+    ["observability", "lock_access_i", "rv_core_ibex_cheriot_switch.sv:22.18-22.31"],
+    ["observability", "lock_i [0]", "rv_core_ibex_cheriot_switch.sv:21.18-21.24"],
+    ["controllability", "switch_state_d [1]", "rv_core_ibex_cheriot_switch.sv:55.18-55.32"]
+   ],
+   "tlul_adapter_host": [
+    ["observability", "be_i [0]", "tlul_adapter_host.sv:41.38-41.42"],
+    ["observability", "be_i [0]", "tlul_adapter_host.sv:41.38-41.42"],
+    ["controllability", "err_o", "tlul_adapter_host.sv:48.38-48.43"],
+    ["controllability", "err_o", "tlul_adapter_host.sv:48.38-48.43"],
+    ["observability", "intg_err", "tlul_adapter_host.sv:123.9-123.17"],
+    ["observability", "intg_err", "tlul_adapter_host.sv:123.9-123.17"],
+    ["controllability", "intg_err_o", "tlul_adapter_host.sv:49.38-49.48"],
+    ["controllability", "intg_err_o", "tlul_adapter_host.sv:49.38-49.48"],
+    ["controllability", "intg_err_q", "tlul_adapter_host.sv:131.9-131.19"],
+    ["controllability", "intg_err_q", "tlul_adapter_host.sv:131.9-131.19"],
+    ["observability", "intg_err_q", "tlul_adapter_host.sv:131.9-131.19"],
+    ["observability", "intg_err_q", "tlul_adapter_host.sv:131.9-131.19"]
+   ],
+   "tlul_adapter_reg": [
+    ["observability", "addr_align_err", "tlul_adapter_reg.sv:143.9-143.23"],
+    ["observability", "en_ifetch_i [0]", "tlul_adapter_reg.sv:115.19-115.30"],
+    ["observability", "rdata_i [0]", "tlul_adapter_reg.sv:127.28-127.35"],
+    ["controllability", "re_o", "tlul_adapter_reg.sv:119.28-119.32"],
+    ["controllability", "rspop_q [1]", "tlul_adapter_reg.sv:148.19-148.26"],
+    ["controllability", "tl_o_pre [63]", "tlul_adapter_reg.sv:229.22-229.30"]
+   ],
+   "tlul_cmd_intg_chk": [
+    ["observability", "data_err", "tlul_cmd_intg_chk.sv:20.9-20.17"],
+    ["observability", "err [0]", "tlul_cmd_intg_chk.sv:19.15-19.18"],
+    ["controllability", "err_o", "tlul_cmd_intg_chk.sv:16.16-16.21"],
+    ["observability", "tl_i [108]", "tlul_cmd_intg_chk.sv:13.19-13.23"]
+   ],
+   "tlul_data_integ_dec": [
+    ["observability", "data_err [0]", "tlul_data_integ_dec.sv:17.15-17.23"],
+    ["controllability", "data_err_o", "tlul_data_integ_dec.sv:14.49-14.59"]
+   ],
+   "tlul_err": [
+    ["controllability", "a_config_allowed", "tlul_err.sv:23.25-23.41"],
+    ["controllability", "err_o", "tlul_err.sv:14.16-14.21"],
+    ["controllability", "instr_wr_err", "tlul_err.sv:31.9-31.21"],
+    ["observability", "mask [0]", "tlul_err.sv:52.18-52.22"],
+    ["observability", "op_full", "tlul_err.sv:25.9-25.16"],
+    ["observability", "tl_i [56]", "tlul_err.sv:12.18-12.22"]
+   ],
+   "tlul_err_resp": [
+    ["observability", "err_instr_type [0]", "tlul_err_resp.sv:26.38-26.52"],
+    ["observability", "err_opcode [0]", "tlul_err_resp.sv:22.38-22.48"],
+    ["observability", "err_opcode [0]", "tlul_err_resp.sv:22.38-22.48"],
+    ["controllability", "err_rsp_pending", "tlul_err_resp.sv:25.38-25.53"],
+    ["controllability", "err_rsp_pending", "tlul_err_resp.sv:25.38-25.53"],
+    ["observability", "tl_h_i [105]", "tlul_err_resp.sv:16.29-16.35"],
+    ["observability", "tl_h_i [15]", "tlul_err_resp.sv:16.29-16.35"],
+    ["controllability", "tl_h_o_int [16]", "tlul_err_resp.sv:27.38-27.48"],
+    ["controllability", "tl_h_o_int [62]", "tlul_err_resp.sv:27.38-27.48"]
+   ],
+   "tlul_fifo_sync": [
+    ["observability", "tl_d_i [16]", "tlul_fifo_sync.sv:23.29-23.35"]
+   ],
+   "tlul_lc_gate": [
+    ["observability", "a_ack", "tlul_lc_gate.sv:155.9-155.14"],
+    ["controllability", "block_cmd", "tlul_lc_gate.sv:170.9-170.18"],
+    ["observability", "d_ack", "tlul_lc_gate.sv:156.9-156.14"],
+    ["controllability", "flush_ack_o", "tlul_lc_gate.sv:42.16-42.27"],
+    ["observability", "flush_req_i", "tlul_lc_gate.sv:41.9-41.20"],
+    ["controllability", "resp_pending_o", "tlul_lc_gate.sv:45.16-45.30"]
+   ],
+   "tlul_rsp_intg_chk": [
+    ["controllability", "err_o", "tlul_rsp_intg_chk.sv:18.16-18.21"],
+    ["observability", "rsp_err [0]", "tlul_rsp_intg_chk.sv:21.15-21.22"],
+    ["observability", "tl_i [65]", "tlul_rsp_intg_chk.sv:15.19-15.23"]
+   ],
+   "tlul_socket_1n": [
+    ["controllability", "accept_t_req", "tlul_socket_1n.sv:110.28-110.40"],
+    ["observability", "accept_t_req", "tlul_socket_1n.sv:110.28-110.40"],
+    ["observability", "accept_t_rsp", "tlul_socket_1n.sv:110.42-110.54"],
+    ["observability", "num_req_outstanding [0]", "tlul_socket_1n.sv:107.28-107.47"],
+    ["controllability", "tl_t_i [0]", "tlul_socket_1n.sv:81.24-81.30"],
+    ["controllability", "tl_u_o[0] [1]", "tlul_socket_1n.sv:139.24-139.30"]
+   ]
+  },
+  "undriven": {
+   "ibex_trvk": [
+    ["undriven", "align_fork_valid", "ibex_trvk.sv:102.9-102.25"],
+    ["undriven", "revbm_rsp_ready", "ibex_trvk.sv:143.9-143.24"]
+   ]
+  },
+  "unused": {
+   "ibex_alu": [
+    ["unused", "butterfly_result [31:0]", "ibex_alu.sv:407.16-407.32"],
+    ["unused", "g_alu_rvb.bitcnt_partial_lsb_d [31:0]", ""],
+    ["unused", "g_alu_rvb.bitcnt_partial_msb_d [31:0]", ""],
+    ["unused", "invbutterfly_result [31:0]", "ibex_alu.sv:408.16-408.35"]
+   ],
+   "ibex_controller": [
+    ["unused", "branch_not_set_i", "ibex_controller.sv:82.33-82.49"],
+    ["unused", "id_exception_o", "ibex_controller.sv:76.33-76.47"]
+   ],
+   "ibex_core": [
+    ["unused", "rf_wdata_wb_ecc_o [31:0]", "ibex_core.sv:97.41-97.58"]
+   ],
+   "ibex_counter": [
+    ["unused", "counter_val_upd_o [63:0]", "ibex_counter.sv:20.23-20.40"],
+    ["unused", "counter_val_upd_o [63:0]", "ibex_counter.sv:20.23-20.40"]
+   ],
+   "ibex_csr": [
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"],
+    ["unused", "rd_error_o", "ibex_csr.sv:23.28-23.38"]
+   ],
+   "ibex_if_stage": [
+    ["unused", "instr_new_id_o", "ibex_if_stage.sv:70.39-70.53"]
+   ],
+   "ibex_trvk": [
+    ["unused", "align_fork_ready", "ibex_trvk.sv:103.9-103.25"]
+   ],
+   "prim_alert_sender": [
+    ["unused", "alert_state_o", "prim_alert_sender.sv:63.21-63.34"],
+    ["unused", "alert_state_o", "prim_alert_sender.sv:63.21-63.34"]
+   ],
+   "prim_arbiter_fixed": [
+    ["unused", "clk_i", "prim_arbiter_fixed.sv:28.9-28.14"],
+    ["unused", "rst_ni", "prim_arbiter_fixed.sv:29.9-29.15"]
+   ],
+   "prim_count": [
+    ["unused", "cnt_after_commit_o [21:0]", "prim_count.sv:59.28-59.46"]
+   ],
+   "prim_diff_decode": [
+    ["unused", "event_o", "prim_diff_decode.sv:41.16-41.23"]
+   ],
+   "prim_edn_req": [
+    ["unused", "err_o", "prim_edn_req.sv:44.31-44.36"]
+   ],
+   "prim_fifo_sync": [
+    ["unused", "clk_i", "prim_fifo_sync.sv:24.27-24.32"],
+    ["unused", "clk_i", "prim_fifo_sync.sv:24.27-24.32"],
+    ["unused", "clk_i", "prim_fifo_sync.sv:24.27-24.32"],
+    ["unused", "depth_o", "prim_fifo_sync.sv:38.27-38.34"],
+    ["unused", "depth_o", "prim_fifo_sync.sv:38.27-38.34"],
+    ["unused", "depth_o", "prim_fifo_sync.sv:38.27-38.34"],
+    ["unused", "depth_o [1:0]", "prim_fifo_sync.sv:38.27-38.34"],
+    ["unused", "depth_o [1:0]", "prim_fifo_sync.sv:38.27-38.34"],
+    ["unused", "err_o", "prim_fifo_sync.sv:39.27-39.32"],
+    ["unused", "err_o", "prim_fifo_sync.sv:39.27-39.32"],
+    ["unused", "err_o", "prim_fifo_sync.sv:39.27-39.32"],
+    ["unused", "err_o", "prim_fifo_sync.sv:39.27-39.32"],
+    ["unused", "err_o", "prim_fifo_sync.sv:39.27-39.32"],
+    ["unused", "full_o", "prim_fifo_sync.sv:37.27-37.33"],
+    ["unused", "full_o", "prim_fifo_sync.sv:37.27-37.33"],
+    ["unused", "full_o", "prim_fifo_sync.sv:37.27-37.33"],
+    ["unused", "rready_i", "prim_fifo_sync.sv:34.27-34.35"],
+    ["unused", "rst_ni", "prim_fifo_sync.sv:25.27-25.33"],
+    ["unused", "rst_ni", "prim_fifo_sync.sv:25.27-25.33"],
+    ["unused", "rst_ni", "prim_fifo_sync.sv:25.27-25.33"],
+    ["unused", "rvalid_o", "prim_fifo_sync.sv:33.27-33.35"],
+    ["unused", "wready_o", "prim_fifo_sync.sv:30.27-30.35"],
+    ["unused", "wvalid_i", "prim_fifo_sync.sv:29.27-29.35"]
+   ],
+   "prim_onehot_check": [
+    ["unused", "clk_i", "prim_onehot_check.sv:37.34-37.39"],
+    ["unused", "rst_ni", "prim_onehot_check.sv:38.34-38.40"]
+   ],
+   "prim_packer_fifo": [
+    ["unused", "depth_o", "prim_packer_fifo.sv:64.29-64.36"]
+   ],
+   "prim_prince": [
+    ["unused", "valid_o", "prim_prince.sv:46.32-46.39"]
+   ],
+   "prim_ram_1p": [
+    ["unused", "memrd_mem_DATA [27:0]", ""],
+    ["unused", "memrd_mem_DATA [77:0]", ""],
+    ["unused", "memrd_mem_DATA_1 [27:0]", ""],
+    ["unused", "memrd_mem_DATA_1 [77:0]", ""]
+   ],
+   "prim_ram_1p_adv": [
+    ["unused", "rvalid_o", "prim_ram_1p_adv.sv:52.39-52.47"],
+    ["unused", "rvalid_o", "prim_ram_1p_adv.sv:52.39-52.47"]
+   ],
+   "prim_ram_1p_scr": [
+    ["unused", "raddr_o [7:0]", "prim_ram_1p_scr.sv:87.44-87.51"],
+    ["unused", "raddr_o [7:0]", "prim_ram_1p_scr.sv:87.44-87.51"],
+    ["unused", "rerror_o [1:0]", "prim_ram_1p_scr.sv:86.44-86.52"],
+    ["unused", "rerror_o [1:0]", "prim_ram_1p_scr.sv:86.44-86.52"],
+    ["unused", "wr_collision_o", "prim_ram_1p_scr.sv:95.44-95.58"],
+    ["unused", "wr_collision_o", "prim_ram_1p_scr.sv:95.44-95.58"],
+    ["unused", "write_pending_o", "prim_ram_1p_scr.sv:96.44-96.59"],
+    ["unused", "write_pending_o", "prim_ram_1p_scr.sv:96.44-96.59"]
+   ],
+   "prim_subreg": [
+    ["unused", "ds", "prim_subreg.sv:34.25-34.27"],
+    ["unused", "ds", "prim_subreg.sv:34.25-34.27"],
+    ["unused", "ds", "prim_subreg.sv:34.25-34.27"],
+    ["unused", "ds", "prim_subreg.sv:34.25-34.27"],
+    ["unused", "ds [31:0]", "prim_subreg.sv:34.25-34.27"],
+    ["unused", "ds [3:0]", "prim_subreg.sv:34.25-34.27"],
+    ["unused", "ds [3:0]", "prim_subreg.sv:34.25-34.27"],
+    ["unused", "ds [3:0]", "prim_subreg.sv:34.25-34.27"],
+    ["unused", "qe", "prim_subreg.sv:28.25-28.27"],
+    ["unused", "qe", "prim_subreg.sv:28.25-28.27"],
+    ["unused", "qe", "prim_subreg.sv:28.25-28.27"],
+    ["unused", "qe", "prim_subreg.sv:28.25-28.27"],
+    ["unused", "qe", "prim_subreg.sv:28.25-28.27"],
+    ["unused", "qe", "prim_subreg.sv:28.25-28.27"]
+   ],
+   "prim_subreg_ext": [
+    ["unused", "d [3:0]", "prim_subreg_ext.sv:14.18-14.19"],
+    ["unused", "ds", "prim_subreg_ext.sv:20.25-20.27"],
+    ["unused", "ds [31:0]", "prim_subreg_ext.sv:20.25-20.27"],
+    ["unused", "ds [3:0]", "prim_subreg_ext.sv:20.25-20.27"],
+    ["unused", "qe", "prim_subreg_ext.sv:17.25-17.27"],
+    ["unused", "qre", "prim_subreg_ext.sv:18.25-18.28"],
+    ["unused", "qre", "prim_subreg_ext.sv:18.25-18.28"],
+    ["unused", "qs [3:0]", "prim_subreg_ext.sv:21.25-21.27"],
+    ["unused", "re", "prim_subreg_ext.sv:10.18-10.20"],
+    ["unused", "re", "prim_subreg_ext.sv:10.18-10.20"],
+    ["unused", "we", "prim_subreg_ext.sv:11.18-11.20"]
+   ],
+   "prim_sync_reqack_data": [
+    ["unused", "data_i [0]", "prim_sync_reqack_data.sv:43.28-43.34"],
+    ["unused", "data_o [0]", "prim_sync_reqack_data.sv:44.28-44.34"]
+   ],
+   "tlul_adapter_reg": [
+    ["unused", "intg_error_o", "tlul_adapter_reg.sv:116.19-116.31"]
+   ],
+   "tlul_data_integ_enc": [
+    ["unused", "data_intg_o [31:0]", "tlul_data_integ_enc.sv:14.49-14.60"]
+   ],
+   "tlul_err": [
+    ["unused", "clk_i", "tlul_err.sv:9.9-9.14"],
+    ["unused", "rst_ni", "tlul_err.sv:10.9-10.15"],
+    ["unused", "tl_i [104:102]", "tlul_err.sv:12.18-12.22"],
+    ["unused", "tl_i [14:0]", "tlul_err.sv:12.18-12.22"],
+    ["unused", "tl_i [55:19]", "tlul_err.sv:12.18-12.22"],
+    ["unused", "tl_i [99:62]", "tlul_err.sv:12.18-12.22"]
+   ],
+   "tlul_fifo_sync": [
+    ["unused", "spare_rsp_o", "tlul_fifo_sync.sv:27.29-27.40"]
+   ],
+   "tlul_lc_gate": [
+    ["unconnected", "gen_lc_gating_muxes[0].lc_tx_test_false_strict", ""]
+   ]
+  },
+  "xsource": {
+   "ibex_cheriot_ex": [
+    ["cell", "setbounds_maska [31:0]", "ibex_cheriot_ex.sv:166.23-166.38"],
+    ["cell", "setbounds_rlen [31:0]", "ibex_cheriot_ex.sv:166.40-166.54"]
+   ]
+  }
+ }
+}

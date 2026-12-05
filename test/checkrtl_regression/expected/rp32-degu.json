@@ -1,0 +1,550 @@
+{
+ "core": "rp32-degu",
+ "status": "ok",
+ "top": "r5p_degu_soc_top",
+ "violations": 395,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"depth": 8, "dftscore": 6, "dftx": 46, "rststyle": 1, "stuck": 7, "testability": 99, "undriven": 1, "unused": 198, "xctrl": 3, "xsource": 26},
+ "findings": {
+  "depth": {
+   "r5p_degu": [
+    ["path", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"]
+   ],
+   "r5p_degu_soc_top": [
+    ["path", "tcb_ifm.dly[1].req_tmp [0]", ""]
+   ],
+   "r5p_lsu": [
+    ["path", "dly_fn3 [0]", "r5p_lsu.sv:86.14-86.21"]
+   ],
+   "r5p_soc_memory": [
+    ["path", "sub.rsp [3]", "tcb_lite_if.sv:65.11-65.14"],
+    ["path", "sub.rsp [3]", "tcb_lite_if.sv:65.11-65.14"]
+   ],
+   "r5p_wbu": [
+    ["path", "tmp [0]", "r5p_wbu.sv:43.18-43.21"]
+   ],
+   "tcb_lite_lib_demultiplexer": [
+    ["path", "rsp_sel", "tcb_lite_lib_demultiplexer.sv:55.21-55.28"]
+   ],
+   "tcb_lite_lib_register_request": [
+    ["path", "man.req [24]", "tcb_lite_if.sv:64.11-64.14"]
+   ]
+  },
+  "dftscore": {
+   "r5p_degu": [
+    ["module", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"]
+   ],
+   "r5p_degu_soc_top": [
+    ["design", "tcb_lsm.dly[1].req_tmp [0]", ""],
+    ["module", "tcb_lsm.dly[1].req_tmp [0]", ""]
+   ],
+   "r5p_lsu": [
+    ["module", "dly_fn3 [0]", "r5p_lsu.sv:86.14-86.21"]
+   ],
+   "r5p_wbu": [
+    ["module", "tmp [0]", "r5p_wbu.sv:43.18-43.21"]
+   ],
+   "tcb_dev_uart_ser": [
+    ["module", "shf_dat [0]", "tcb_dev_uart_ser.sv:53.23-53.30"]
+   ]
+  },
+  "dftx": {
+   "r5p_degu": [
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["assigned_x", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"],
+    ["memory", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"]
+   ],
+   "r5p_degu_soc_top": [
+    ["assigned_x", "tcb_lsd[1].dly[1].req_tmp [0]", ""],
+    ["undriven", "tcb_lsd[1].dly[1].req_tmp [32]", ""],
+    ["assigned_x", "tcb_lsm.dly[1].req_tmp [0]", ""],
+    ["assigned_x", "tcb_lsm.dly[1].req_tmp [0]", ""],
+    ["assigned_x", "tcb_lsm.dly[1].req_tmp [0]", ""],
+    ["assigned_x", "tcb_lsm.dly[1].req_tmp [0]", ""],
+    ["assigned_x", "tcb_lsm.dly[1].req_tmp [0]", ""],
+    ["assigned_x", "tcb_lsm.dly[1].req_tmp [0]", ""],
+    ["memory", "tcb_lsm.dly[1].req_tmp [0]", ""],
+    ["memory", "tcb_lsm.dly[1].req_tmp [0]", ""]
+   ],
+   "r5p_lsu": [
+    ["assigned_x", "dly_fn3 [0]", "r5p_lsu.sv:86.14-86.21"]
+   ],
+   "r5p_wbu": [
+    ["assigned_x", "tmp [0]", "r5p_wbu.sv:43.18-43.21"]
+   ],
+   "tcb_dev_uart": [
+    ["assigned_x", "rx_cfg_irq [0]", "tcb_dev_uart.sv:70.38-70.48"],
+    ["assigned_x", "tx_cfg_irq [0]", "tcb_dev_uart.sv:70.26-70.36"]
+   ]
+  },
+  "rststyle": {
+   "tcb_dev_uart_ser": [
+    ["sync_and_async", "shf_cnt [0]", "tcb_dev_uart_ser.sv:48.21-48.28"]
+   ]
+  },
+  "stuck": {
+   "tcb_dev_uart": [
+    ["constant", "rx_cfg_bdr [8:0]", "tcb_dev_uart.sv:65.38-65.48"],
+    ["hold", "rx_cfg_irq [0]", "tcb_dev_uart.sv:70.38-70.48"],
+    ["constant", "rx_cfg_irq [5:1]", "tcb_dev_uart.sv:70.38-70.48"],
+    ["constant", "rx_cfg_smp [8:0]", "tcb_dev_uart.sv:66.38-66.48"],
+    ["constant", "tx_cfg_bdr [8:0]", "tcb_dev_uart.sv:65.26-65.36"],
+    ["hold", "tx_cfg_irq [0]", "tcb_dev_uart.sv:70.26-70.36"],
+    ["constant", "tx_cfg_irq [5:1]", "tcb_dev_uart.sv:70.26-70.36"]
+   ]
+  },
+  "testability": {
+   "r5p_alu": [
+    ["controllability", "add_inv", "r5p_alu.sv:60.27-60.34"],
+    ["controllability", "add_op2 [32]", "r5p_alu.sv:65.27-65.34"],
+    ["observability", "log_op1 [0]", "r5p_alu.sv:72.27-72.34"],
+    ["observability", "log_op2 [0]", "r5p_alu.sv:73.27-73.34"],
+    ["controllability", "shf_ext [32]", "r5p_alu.sv:80.27-80.34"],
+    ["observability", "shf_tmp [0]", "r5p_alu.sv:79.27-79.34"]
+   ],
+   "r5p_degu": [
+    ["observability", "alu_sum [32]", "r5p_degu.sv:93.18-93.25"],
+    ["controllability", "gen_d16.idu_tmp [274]", ""],
+    ["controllability", "idu_dec [274]", "r5p_degu.sv:84.18-84.25"],
+    ["controllability", "ifu_pc [14]", "r5p_degu.sv:77.18-77.24"],
+    ["observability", "ifu_tkn", "r5p_degu.sv:76.18-76.25"],
+    ["observability", "tcb_ifu.rsp [5]", "tcb_lite_if.sv:65.11-65.14"]
+   ],
+   "r5p_degu_soc_top": [
+    ["controllability", "tcb_ifm.dly[1].trn_tmp", ""],
+    ["controllability", "tcb_ifm.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["controllability", "tcb_ifm.trn", "tcb_lite_if.sv:72.11-72.14"]
+   ],
+   "r5p_gpr_2r1w": [
+    ["observability", "a_rd [0]", "r5p_gpr_2r1w.sv:40.29-40.33"],
+    ["observability", "d_rd [0]", "r5p_gpr_2r1w.sv:44.29-44.33"],
+    ["observability", "en0", "r5p_gpr_2r1w.sv:32.29-32.32"]
+   ],
+   "r5p_lsu": [
+    ["observability", "dec [237]", "r5p_lsu.sv:37.29-37.32"],
+    ["controllability", "rdt [16]", "r5p_lsu.sv:43.29-43.32"],
+    ["observability", "tcb.rsp [19]", ""],
+    ["observability", "tcb.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["controllability", "tcb.vld", "tcb_lite_if.sv:60.11-60.14"]
+   ],
+   "r5p_soc_memory": [
+    ["observability", "memrd_mem_DATA [0]", ""],
+    ["observability", "memrd_mem_DATA [0]", ""],
+    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14"],
+    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+   ],
+   "r5p_wbu": [
+    ["observability", "alu [0]", "r5p_wbu.sv:30.27-30.30"],
+    ["observability", "lui [0]", "r5p_wbu.sv:33.27-33.30"],
+    ["observability", "pcs [0]", "r5p_wbu.sv:32.27-32.30"]
+   ],
+   "tcb_dev_gpio": [
+    ["controllability", "irq", "tcb_dev_gpio.sv:52.33-52.36"],
+    ["controllability", "irq_clr [0]", "tcb_dev_gpio.sv:84.26-84.33"],
+    ["observability", "irq_clr [0]", "tcb_dev_gpio.sv:84.26-84.33"],
+    ["controllability", "irq_dly [0]", "tcb_dev_gpio.sv:81.26-81.33"],
+    ["observability", "irq_ena [0]", "tcb_dev_gpio.sv:75.26-75.33"],
+    ["observability", "irq_pol [0]", "tcb_dev_gpio.sv:77.26-77.33"]
+   ],
+   "tcb_dev_gpio_cdc": [
+    ["observability", "gpio_e [0]", "tcb_dev_gpio_cdc__generic.sv:30.28-30.34"],
+    ["observability", "gpio_i [0]", "tcb_dev_gpio_cdc__generic.sv:29.28-29.34"],
+    ["controllability", "gpio_r [0]", "tcb_dev_gpio_cdc__generic.sv:31.28-31.34"],
+    ["controllability", "gpio_t [0]", "tcb_dev_gpio_cdc__generic.sv:49.21-49.27"],
+    ["controllability", "gpio_t[0] [0]", "tcb_dev_gpio_cdc__generic.sv:49.21-49.27"]
+   ],
+   "tcb_dev_uart": [
+    ["observability", "rx_bus_dat [0]", "tcb_dev_uart.sv:74.38-74.48"],
+    ["controllability", "rx_bus_rdy", "tcb_dev_uart.sv:75.38-75.48"],
+    ["controllability", "sys_rdt [8]", "tcb_dev_uart.sv:54.32-54.39"],
+    ["observability", "sys_wad [0]", "tcb_dev_uart.sv:49.32-49.39"],
+    ["observability", "sys_wen", "tcb_dev_uart.sv:48.32-48.39"],
+    ["controllability", "tx_bus_vld", "tcb_dev_uart.sv:73.26-73.36"]
+   ],
+   "tcb_dev_uart_des": [
+    ["observability", "bdr_cnt [0]", "tcb_dev_uart_des.sv:45.21-45.28"],
+    ["controllability", "bdr_cnt [8]", "tcb_dev_uart_des.sv:45.21-45.28"],
+    ["controllability", "bdr_end", "tcb_dev_uart_des.sv:46.21-46.28"],
+    ["observability", "cfg_bdr [0]", "tcb_dev_uart_des.sv:28.28-28.35"],
+    ["observability", "cfg_smp [0]", "tcb_dev_uart_des.sv:29.28-29.35"],
+    ["controllability", "str_vld", "tcb_dev_uart_des.sv:31.28-31.35"]
+   ],
+   "tcb_dev_uart_fifo": [
+    ["observability", "sti_adr [0]", "tcb_dev_uart_fifo.sv:52.21-52.28"],
+    ["controllability", "sti_adr [4]", "tcb_dev_uart_fifo.sv:52.21-52.28"],
+    ["observability", "sti_dat [0]", "tcb_dev_uart_fifo.sv:30.28-30.35"],
+    ["controllability", "sti_rdy", "tcb_dev_uart_fifo.sv:31.28-31.35"],
+    ["observability", "sti_vld", "tcb_dev_uart_fifo.sv:29.28-29.35"],
+    ["controllability", "sto_vld", "tcb_dev_uart_fifo.sv:33.28-33.35"]
+   ],
+   "tcb_dev_uart_ser": [
+    ["controllability", "bdr_end", "tcb_dev_uart_ser.sv:45.21-45.28"],
+    ["observability", "shf_cnt [2]", "tcb_dev_uart_ser.sv:48.21-48.28"],
+    ["observability", "shf_dat [3]", "tcb_dev_uart_ser.sv:53.23-53.30"],
+    ["controllability", "shf_end", "tcb_dev_uart_ser.sv:49.21-49.28"],
+    ["observability", "str_dat [1]", "tcb_dev_uart_ser.sv:31.28-31.35"],
+    ["controllability", "str_trn", "tcb_dev_uart_ser.sv:41.21-41.28"]
+   ],
+   "tcb_lite_dev_gpio": [
+    ["observability", "sub.req [73]", "tcb_lite_if.sv:64.11-64.14"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+   ],
+   "tcb_lite_dev_uart": [
+    ["observability", "sub.req [73]", "tcb_lite_if.sv:64.11-64.14"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+   ],
+   "tcb_lite_lib_decoder": [
+    ["observability", "adr [17]", "tcb_lite_lib_decoder.sv:48.21-48.24"],
+    ["controllability", "err", "tcb_lite_lib_decoder.sv:34.28-34.31"],
+    ["controllability", "err", "tcb_lite_lib_decoder.sv:34.28-34.31"],
+    ["controllability", "mch [0]", "tcb_lite_lib_decoder.sv:58.21-58.24"],
+    ["observability", "mch [0]", "tcb_lite_lib_decoder.sv:58.21-58.24"],
+    ["observability", "mon.req [55]", "tcb_lite_if.sv:64.11-64.14"],
+    ["controllability", "sel", "tcb_lite_lib_decoder.sv:33.28-33.31"]
+   ],
+   "tcb_lite_lib_demultiplexer": [
+    ["observability", "err[0]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36"],
+    ["observability", "err[0]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36"],
+    ["observability", "err[1]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36"],
+    ["observability", "err[1]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36"],
+    ["observability", "man[0].rdy", "tcb_lite_if.sv:61.11-61.14"],
+    ["controllability", "man[0].vld", "tcb_lite_if.sv:60.11-60.14"],
+    ["controllability", "man[0].vld", "tcb_lite_if.sv:60.11-60.14"],
+    ["controllability", "man[1].vld", "tcb_lite_if.sv:60.11-60.14"],
+    ["controllability", "man[1].vld", "tcb_lite_if.sv:60.11-60.14"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+   ],
+   "tcb_lite_lib_logsize2byteena": [
+    ["controllability", "man.req [35]", "tcb_lite_if.sv:64.11-64.14"],
+    ["observability", "req_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.33-67.40"],
+    ["observability", "req_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.33-67.40"],
+    ["observability", "rsp_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.42-67.49"],
+    ["observability", "rsp_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.42-67.49"],
+    ["observability", "sub.req_dly [114]", ""],
+    ["observability", "sub.req_dly [114]", ""]
+   ],
+   "tcb_lite_lib_register_request": [
+    ["observability", "man.rdy", "tcb_lite_if.sv:61.11-61.14"],
+    ["controllability", "sub.rdy", "tcb_lite_if.sv:61.11-61.14"],
+    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+   ]
+  },
+  "undriven": {
+   "r5p_lsu": [
+    ["undriven", "tcb.req [35:32]", ""]
+   ]
+  },
+  "unused": {
+   "r5p_alu": [
+    ["unused", "clk", "r5p_alu.sv:42.27-42.30"],
+    ["unused", "dec [112:81]", "r5p_alu.sv:45.27-45.30"],
+    ["unused", "dec [16:0]", "r5p_alu.sv:45.27-45.30"],
+    ["unused", "dec [231:209]", "r5p_alu.sv:45.27-45.30"],
+    ["unused", "dec [233]", "r5p_alu.sv:45.27-45.30"],
+    ["unused", "dec [305:242]", "r5p_alu.sv:45.27-45.30"],
+    ["unused", "rst", "r5p_alu.sv:43.27-43.30"]
+   ],
+   "r5p_degu": [
+    ["unused", "csr_epc [31:0]", "r5p_degu.sv:107.18-107.25"],
+    ["unused", "csr_tvec [31:0]", "r5p_degu.sv:106.18-106.26"],
+    ["unused", "lsu_mal", "r5p_degu.sv:113.18-113.25"],
+    ["unused", "lsu_rdy", "r5p_degu.sv:114.18-114.25"],
+    ["unused", "tcb_ifu.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "tcb_ifu.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "tcb_ifu.req_dly [151:0]", ""],
+    ["unused", "tcb_ifu.rsp [2:0]", "tcb_lite_if.sv:65.11-65.14"],
+    ["unused", "tcb_ifu.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "tcb_ifu.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "tcb_ifu.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"]
+   ],
+   "r5p_gpr_2r1w": [
+    ["unused", "e_rs1", "r5p_gpr_2r1w.sv:34.29-34.34"],
+    ["unused", "e_rs2", "r5p_gpr_2r1w.sv:35.29-35.34"],
+    ["unused", "rst", "r5p_gpr_2r1w.sv:30.29-30.32"]
+   ],
+   "r5p_lsu": [
+    ["unused", "dec [233:0]", "r5p_lsu.sv:37.29-37.32"],
+    ["unused", "dec [305:242]", "r5p_lsu.sv:37.29-37.32"],
+    ["unused", "mal", "r5p_lsu.sv:44.29-44.32"],
+    ["unused", "rdy", "r5p_lsu.sv:45.29-45.32"],
+    ["unused", "tcb.clk", ""],
+    ["unused", "tcb.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "tcb.rdy", "tcb_lite_if.sv:61.11-61.14"],
+    ["unused", "tcb.req_dly [151:0]", ""],
+    ["unused", "tcb.rsp [2:0]", ""],
+    ["unused", "tcb.rst", ""],
+    ["unused", "tcb.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "tcb.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"]
+   ],
+   "r5p_soc_memory": [
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.req [39:36]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [39:36]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [72:52]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [72:52]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [75]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [75]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req_dly [151:0]", ""],
+    ["unused", "sub.req_dly [151:0]", ""],
+    ["unused", "sub.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "sub.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "sub.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "sub.vld", "tcb_lite_if.sv:60.11-60.14"],
+    ["unused", "sub.vld", "tcb_lite_if.sv:60.11-60.14"]
+   ],
+   "r5p_wbu": [
+    ["unused", "csr [31:0]", "r5p_wbu.sv:34.27-34.30"],
+    ["unused", "dec [210:0]", "r5p_wbu.sv:28.27-28.30"],
+    ["unused", "dec [221:212]", "r5p_wbu.sv:28.27-28.30"],
+    ["unused", "dec [236:227]", "r5p_wbu.sv:28.27-28.30"],
+    ["unused", "dec [305:242]", "r5p_wbu.sv:28.27-28.30"],
+    ["unused", "mul [31:0]", "r5p_wbu.sv:35.27-35.30"]
+   ],
+   "tcb_dev_gpio": [
+    ["unused", "sys_ren", "tcb_dev_gpio.sv:48.33-48.40"]
+   ],
+   "tcb_dev_gpio_cdc": [
+    ["unused", "gpio_t [63:32]", "tcb_dev_gpio_cdc__generic.sv:49.21-49.27"]
+   ],
+   "tcb_dev_uart": [
+    ["unused", "rx_bus_vld", "tcb_dev_uart.sv:73.38-73.48"],
+    ["unused", "rx_str_rdy", "tcb_dev_uart.sv:80.38-80.48"],
+    ["unused", "sys_wdt [31:8]", "tcb_dev_uart.sv:50.32-50.39"],
+    ["unused", "tx_bus_rdy", "tcb_dev_uart.sv:75.26-75.36"]
+   ],
+   "tcb_lite_dev_gpio": [
+    ["unused", "irq", "tcb_lite_dev_gpio.sv:46.18-46.21"],
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.req [39:32]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [72:42]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [75]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req_dly [75:0]", ""],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.trn_dly", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "sub.vld", "tcb_lite_if.sv:60.11-60.14"]
+   ],
+   "tcb_lite_dev_uart": [
+    ["unused", "irq_rx", "tcb_lite_dev_uart.sv:43.18-43.24"],
+    ["unused", "irq_tx", "tcb_lite_dev_uart.sv:42.18-42.24"],
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.req [39:32]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [72:44]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [75]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req_dly [75:0]", ""],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.trn_dly", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "sub.vld", "tcb_lite_if.sv:60.11-60.14"]
+   ],
+   "tcb_lite_lib_decoder": [
+    ["unused", "err", "tcb_lite_lib_decoder.sv:34.28-34.31"],
+    ["unused", "err", "tcb_lite_lib_decoder.sv:34.28-34.31"],
+    ["unused", "mon.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "mon.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "mon.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "mon.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "mon.rdy", "tcb_lite_if.sv:61.11-61.14"],
+    ["unused", "mon.rdy", "tcb_lite_if.sv:61.11-61.14"],
+    ["unused", "mon.req [37:0]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "mon.req [37:0]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "mon.req [75:70]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "mon.req [75:70]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "mon.req_dly [151:0]", ""],
+    ["unused", "mon.req_dly [75:0]", ""],
+    ["unused", "mon.rsp [34:0]", "tcb_lite_if.sv:65.11-65.14"],
+    ["unused", "mon.rsp [34:0]", "tcb_lite_if.sv:65.11-65.14"],
+    ["unused", "mon.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "mon.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "mon.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "mon.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "mon.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "mon.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "mon.trn_dly", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "mon.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "mon.vld", "tcb_lite_if.sv:60.11-60.14"],
+    ["unused", "mon.vld", "tcb_lite_if.sv:60.11-60.14"]
+   ],
+   "tcb_lite_lib_demultiplexer": [
+    ["unused", "man[0].clk", ""],
+    ["unused", "man[0].clk", ""],
+    ["unused", "man[0].idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "man[0].idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "man[0].req_dly [151:0]", ""],
+    ["unused", "man[0].req_dly [75:0]", ""],
+    ["unused", "man[0].rst", ""],
+    ["unused", "man[0].rst", ""],
+    ["unused", "man[0].stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "man[0].stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "man[0].trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "man[0].trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "man[0].trn_dly", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "man[0].trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "man[1].clk", ""],
+    ["unused", "man[1].clk", ""],
+    ["unused", "man[1].idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "man[1].idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "man[1].req_dly [151:0]", ""],
+    ["unused", "man[1].req_dly [75:0]", ""],
+    ["unused", "man[1].rst", ""],
+    ["unused", "man[1].rst", ""],
+    ["unused", "man[1].stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "man[1].stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "man[1].trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "man[1].trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "man[1].trn_dly", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "man[1].trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "sub.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.req_dly [151:0]", ""],
+    ["unused", "sub.req_dly [75:0]", ""],
+    ["unused", "sub.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "sub.trn_dly", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "sub.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"]
+   ],
+   "tcb_lite_lib_logsize2byteena": [
+    ["unused", "man.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "man.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "man.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "man.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "man.req_dly [151:0]", ""],
+    ["unused", "man.req_dly [151:0]", ""],
+    ["unused", "man.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "man.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "man.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "man.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "man.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "man.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "man.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "man.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "req_ndn", "tcb_lite_lib_logsize2byteena.sv:66.33-66.40"],
+    ["unused", "rsp_ndn", "tcb_lite_lib_logsize2byteena.sv:66.42-66.49"],
+    ["unused", "rsp_siz [1:0]", "tcb_lite_lib_logsize2byteena.sv:68.42-68.49"],
+    ["unused", "rsp_siz [1:0]", "tcb_lite_lib_logsize2byteena.sv:68.42-68.49"],
+    ["unused", "sub.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "sub.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.req [35:32]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req [35:32]", "tcb_lite_if.sv:64.11-64.14"],
+    ["unused", "sub.req_dly [113:40]", ""],
+    ["unused", "sub.req_dly [113:73]", ""],
+    ["unused", "sub.req_dly [147:116]", ""],
+    ["unused", "sub.req_dly [151:116]", ""],
+    ["unused", "sub.req_dly [151:149]", ""],
+    ["unused", "sub.req_dly [35:0]", ""],
+    ["unused", "sub.req_dly [35:0]", ""],
+    ["unused", "sub.req_dly [71:40]", ""],
+    ["unused", "sub.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "sub.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "sub.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "sub.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "sub.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"]
+   ],
+   "tcb_lite_lib_register_request": [
+    ["unused", "man.clk", "tcb_lite_if.sv:26.18-26.21"],
+    ["unused", "man.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "man.req_dly [75:0]", ""],
+    ["unused", "man.rst", "tcb_lite_if.sv:27.18-27.21"],
+    ["unused", "man.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "man.trn", "tcb_lite_if.sv:72.11-72.14"],
+    ["unused", "man.trn_dly", "tcb_lite_if.sv:91.11-91.18"],
+    ["unused", "sub.idl", "tcb_lite_if.sv:74.11-74.14"],
+    ["unused", "sub.req_dly [151:0]", ""],
+    ["unused", "sub.stl", "tcb_lite_if.sv:73.11-73.14"],
+    ["unused", "sub.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"]
+   ]
+  },
+  "xctrl": {
+   "r5p_degu_soc_top": [
+    ["unreset_control", "tcb_ifu.dly[1].req_tmp [39:38]", ""],
+    ["unreset_control", "tcb_ifu.dly[1].req_tmp [72]", ""],
+    ["unreset_control", "tcb_lsd[0].dly[1].req_tmp [39:38]", ""]
+   ]
+  },
+  "xsource": {
+   "r5p_alu": [
+    ["assign", "add_inv", "r5p_alu.sv:60.27-60.34"],
+    ["assign", "add_op1 [31:0]", "r5p_alu.sv:64.27-64.34"],
+    ["assign", "add_uns", "r5p_alu.sv:61.27-61.34"],
+    ["assign", "log_op1 [31:0]", "r5p_alu.sv:72.27-72.34"],
+    ["assign", "log_op2 [31:0]", "r5p_alu.sv:73.27-73.34"],
+    ["assign", "log_val [31:0]", "r5p_alu.sv:74.27-74.34"],
+    ["assign", "mux_op2 [31:0]", "r5p_alu.sv:57.27-57.34"],
+    ["assign", "shf_tmp [31:0]", "r5p_alu.sv:79.27-79.34"],
+    ["assign", "val [31:0]", "r5p_alu.sv:84.20-84.23"]
+   ],
+   "r5p_degu": [
+    ["assign", "gen_d16.idu_tmp [236:0]", ""],
+    ["assign", "gen_d16.idu_tmp [273:242]", ""],
+    ["cell", "gen_d16.idu_tmp [305:237]", ""],
+    ["assign", "ifu_tkn", "r5p_degu.sv:76.18-76.25"],
+    ["constant", "tcb_ifu.req [35:0]", "tcb_lite_if.sv:64.11-64.14"]
+   ],
+   "r5p_lsu": [
+    ["assign", "rdt [31:0]", "r5p_lsu.sv:43.29-43.32"],
+    ["assign", "tcb.req [74:73]", ""]
+   ],
+   "r5p_wbu": [
+    ["assign", "dat [31:0]", "r5p_wbu.sv:39.27-39.30"],
+    ["assign", "tmp [31:0]", "r5p_wbu.sv:43.18-43.21"]
+   ],
+   "tcb_dev_gpio": [
+    ["cell", "sys_rdt [31:0]", "tcb_dev_gpio.sv:50.33-50.40"]
+   ],
+   "tcb_dev_uart": [
+    ["assign", "rx_cfg_irq [0]", "tcb_dev_uart.sv:70.38-70.48"],
+    ["assign", "sys_rdt [31:0]", "tcb_dev_uart.sv:54.32-54.39"],
+    ["assign", "tx_cfg_irq [0]", "tcb_dev_uart.sv:70.26-70.36"]
+   ],
+   "tcb_lite_lib_demultiplexer": [
+    ["cell", "man[0].req [74:0]", ""],
+    ["cell", "man[0].req [75:0]", ""],
+    ["cell", "man[1].req [74:0]", ""],
+    ["cell", "man[1].req [75:0]", ""]
+   ]
+  }
+ }
+}

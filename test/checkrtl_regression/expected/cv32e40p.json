@@ -1,0 +1,596 @@
+{
+ "core": "cv32e40p",
+ "status": "ok",
+ "top": "cv32e40p_top",
+ "violations": 425,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"depth": 4, "dftclk": 1, "dftscan": 136, "dftscore": 6, "rststyle": 2, "stuck": 2, "testability": 127, "undriven": 3, "unused": 144},
+ "findings": {
+  "depth": {
+   "cv32e40p_fifo": [
+    ["path", "mem_q [0]", "cv32e40p_fifo.sv:49.51-49.56"]
+   ],
+   "cv32e40p_obi_interface": [
+    ["path", "gen_no_trans_stable.obi_addr_q [2]", ""]
+   ],
+   "cv32e40p_prefetch_controller": [
+    ["path", "trans_addr_q [2]", "cv32e40p_prefetch_controller.sv:93.16-93.28"]
+   ],
+   "cv32e40p_top": [
+    ["path", "instr_addr_o [2]", "cv32e40p_top.sv:53.25-53.37"]
+   ]
+  },
+  "dftclk": {
+   "cv32e40p_cs_registers": [
+    ["gated", "dcsr_q [0]", "cv32e40p_cs_registers.sv:208.10-208.16"]
+   ]
+  },
+  "dftscan": {
+   "cv32e40p_aligner": [
+    ["clock", "aligner_ready_q", "cv32e40p_aligner.sv:59.9-59.24"],
+    ["clock", "hwlp_addr_q [31:0]", "cv32e40p_aligner.sv:55.16-55.27"],
+    ["clock", "hwlp_update_pc_q", "cv32e40p_aligner.sv:59.26-59.42"],
+    ["clock", "pc_q [31:0]", "cv32e40p_aligner.sv:56.16-56.20"],
+    ["clock", "r_instr_h [15:0]", "cv32e40p_aligner.sv:54.16-54.25"],
+    ["clock", "state [2:0]", "cv32e40p_aligner.sv:52.7-52.12"]
+   ],
+   "cv32e40p_alu_div": [
+    ["clock", "AReg_DP [31:0]", "cv32e40p_alu_div.sv:54.23-54.30"],
+    ["clock", "BReg_DP [31:0]", "cv32e40p_alu_div.sv:55.23-55.30"],
+    ["clock", "Cnt_DP [5:0]", "cv32e40p_alu_div.sv:67.27-67.33"],
+    ["clock", "CompInv_SP", "cv32e40p_alu_div.sv:58.21-58.31"],
+    ["clock", "RemSel_SP", "cv32e40p_alu_div.sv:57.20-57.29"],
+    ["clock", "ResInv_SP", "cv32e40p_alu_div.sv:59.20-59.29"],
+    ["clock", "ResReg_DP [31:0]", "cv32e40p_alu_div.sv:52.23-52.32"],
+    ["clock", "State_SP [1:0]", "cv32e40p_alu_div.sv:77.17-77.25"]
+   ],
+   "cv32e40p_controller": [
+    ["clock", "ctrl_fsm_cs [4:0]", "cv32e40p_controller.sv:207.16-207.27"],
+    ["clock", "data_err_q", "cv32e40p_controller.sv:214.9-214.19"],
+    ["clock", "debug_force_wakeup_q", "cv32e40p_controller.sv:221.9-221.29"],
+    ["clock", "debug_fsm_cs [2:0]", "cv32e40p_controller.sv:210.17-210.29"],
+    ["clock", "debug_mode_q", "cv32e40p_controller.sv:216.9-216.21"],
+    ["clock", "debug_req_entry_q", "cv32e40p_controller.sv:220.9-220.26"],
+    ["clock", "illegal_insn_q", "cv32e40p_controller.sv:219.9-219.23"],
+    ["clock", "jump_done_q", "cv32e40p_controller.sv:212.20-212.31"]
+   ],
+   "cv32e40p_cs_registers": [
+    ["clock", "dcsr_q [31:0]", "cv32e40p_cs_registers.sv:208.10-208.16"],
+    ["clock", "depc_q [31:0]", "cv32e40p_cs_registers.sv:209.16-209.22"],
+    ["clock", "dscratch0_q [31:0]", "cv32e40p_cs_registers.sv:210.16-210.27"],
+    ["clock", "dscratch1_q [31:0]", "cv32e40p_cs_registers.sv:211.16-211.27"],
+    ["clock", "gen_trigger_regs.tmatch_control_exec_q", ""],
+    ["clock", "gen_trigger_regs.tmatch_value_q [31:0]", ""],
+    ["clock", "mcause_q [5:0]", "cv32e40p_cs_registers.sv:218.15-218.23"],
+    ["clock", "mcountinhibit_q [0]", "cv32e40p_cs_registers.sv:242.16-242.31"],
+    ["clock", "mcountinhibit_q [3:2]", "cv32e40p_cs_registers.sv:242.16-242.31"],
+    ["clock", "mepc_q [31:0]", "cv32e40p_cs_registers.sv:201.16-201.22"],
+    ["clock", "mhpmcounter_q [255:128]", "cv32e40p_cs_registers.sv:239.56-239.69"],
+    ["clock", "mhpmcounter_q [63:0]", "cv32e40p_cs_registers.sv:239.56-239.69"],
+    ["clock", "mhpmevent_q [111:96]", "cv32e40p_cs_registers.sv:240.22-240.33"],
+    ["clock", "mie_q [31:0]", "cv32e40p_cs_registers.sv:226.16-226.21"],
+    ["clock", "mscratch_q [31:0]", "cv32e40p_cs_registers.sv:212.16-212.26"],
+    ["clock", "mstatus_q [6:0]", "cv32e40p_cs_registers.sv:215.12-215.21"],
+    ["clock", "mtvec_mode_q [1:0]", "cv32e40p_cs_registers.sv:222.29-222.41"],
+    ["clock", "mtvec_q [23:0]", "cv32e40p_cs_registers.sv:220.25-220.32"]
+   ],
+   "cv32e40p_ex_stage": [
+    ["clock", "regfile_waddr_lsu [5:0]", "cv32e40p_ex_stage.sv:172.32-172.49"],
+    ["clock", "regfile_we_lsu", "cv32e40p_ex_stage.sv:171.32-171.46"]
+   ],
+   "cv32e40p_fifo": [
+    ["clock", "mem_q [63:0]", "cv32e40p_fifo.sv:49.51-49.56"],
+    ["clock", "read_pointer_q", "cv32e40p_fifo.sv:44.44-44.58"],
+    ["clock", "status_cnt_q [1:0]", "cv32e40p_fifo.sv:47.21-47.33"],
+    ["clock", "write_pointer_q", "cv32e40p_fifo.sv:44.77-44.92"]
+   ],
+   "cv32e40p_id_stage": [
+    ["clock", "alu_clpx_shift_ex_o [1:0]", "cv32e40p_id_stage.sv:119.31-119.50"],
+    ["clock", "alu_en_ex_o", "cv32e40p_id_stage.sv:115.31-115.42"],
+    ["clock", "alu_is_clpx_ex_o", "cv32e40p_id_stage.sv:117.31-117.47"],
+    ["clock", "alu_is_subrot_ex_o", "cv32e40p_id_stage.sv:118.31-118.49"],
+    ["clock", "alu_operand_a_ex_o [31:0]", "cv32e40p_id_stage.sv:100.25-100.43"],
+    ["clock", "alu_operand_b_ex_o [31:0]", "cv32e40p_id_stage.sv:101.25-101.43"],
+    ["clock", "alu_operand_c_ex_o [31:0]", "cv32e40p_id_stage.sv:102.25-102.43"],
+    ["clock", "alu_operator_ex_o [6:0]", "cv32e40p_id_stage.sv:116.31-116.48"],
+    ["clock", "alu_vec_mode_ex_o [1:0]", "cv32e40p_id_stage.sv:106.25-106.42"],
+    ["clock", "apu_en_ex_o", "cv32e40p_id_stage.sv:140.47-140.58"],
+    ["clock", "apu_flags_ex_o [14:0]", "cv32e40p_id_stage.sv:144.47-144.61"],
+    ["clock", "apu_lat_ex_o [1:0]", "cv32e40p_id_stage.sv:142.47-142.59"],
+    ["clock", "apu_op_ex_o [5:0]", "cv32e40p_id_stage.sv:141.47-141.58"],
+    ["clock", "apu_operands_ex_o [95:0]", "cv32e40p_id_stage.sv:143.47-143.64"],
+    ["clock", "apu_waddr_ex_o [5:0]", "cv32e40p_id_stage.sv:145.47-145.61"],
+    ["clock", "atop_ex_o [5:0]", "cv32e40p_id_stage.sv:196.24-196.33"],
+    ["clock", "bmask_a_ex_o [4:0]", "cv32e40p_id_stage.sv:103.25-103.37"],
+    ["clock", "bmask_b_ex_o [4:0]", "cv32e40p_id_stage.sv:104.25-104.37"],
+    ["clock", "branch_in_ex_o", "cv32e40p_id_stage.sv:70.25-70.39"],
+    ["clock", "csr_access_ex_o", "cv32e40p_id_stage.sv:161.31-161.46"],
+    ["clock", "csr_op_ex_o [1:0]", "cv32e40p_id_stage.sv:162.31-162.42"],
+    ["clock", "data_load_event_ex_o", "cv32e40p_id_stage.sv:187.24-187.44"],
+    ["clock", "data_misaligned_ex_o", "cv32e40p_id_stage.sv:189.18-189.38"],
+    ["clock", "data_reg_offset_ex_o [1:0]", "cv32e40p_id_stage.sv:186.24-186.44"],
+    ["clock", "data_req_ex_o", "cv32e40p_id_stage.sv:182.24-182.37"],
+    ["clock", "data_sign_ext_ex_o [1:0]", "cv32e40p_id_stage.sv:185.24-185.42"],
+    ["clock", "data_type_ex_o [1:0]", "cv32e40p_id_stage.sv:184.24-184.38"],
+    ["clock", "data_we_ex_o", "cv32e40p_id_stage.sv:183.24-183.36"],
+    ["clock", "id_valid_q", "cv32e40p_id_stage.sv:482.9-482.19"],
+    ["clock", "imm_vec_ext_ex_o [1:0]", "cv32e40p_id_stage.sv:105.25-105.41"],
+    ["clock", "mhpmevent_branch_o", "cv32e40p_id_stage.sv:245.18-245.36"],
+    ["clock", "mhpmevent_branch_taken_o", "cv32e40p_id_stage.sv:246.18-246.42"],
+    ["clock", "mhpmevent_compressed_o", "cv32e40p_id_stage.sv:247.18-247.40"],
+    ["clock", "mhpmevent_imiss_o", "cv32e40p_id_stage.sv:249.18-249.35"],
+    ["clock", "mhpmevent_jr_stall_o", "cv32e40p_id_stage.sv:248.18-248.38"],
+    ["clock", "mhpmevent_jump_o", "cv32e40p_id_stage.sv:244.18-244.34"],
+    ["clock", "mhpmevent_ld_stall_o", "cv32e40p_id_stage.sv:250.18-250.38"],
+    ["clock", "mhpmevent_load_o", "cv32e40p_id_stage.sv:242.18-242.34"],
+    ["clock", "mhpmevent_minstret_o", "cv32e40p_id_stage.sv:241.18-241.38"],
+    ["clock", "mhpmevent_pipe_stall_o", "cv32e40p_id_stage.sv:251.18-251.40"],
+    ["clock", "mhpmevent_store_o", "cv32e40p_id_stage.sv:243.18-243.35"],
+    ["clock", "mult_clpx_img_ex_o", "cv32e40p_id_stage.sv:137.25-137.43"],
+    ["clock", "mult_clpx_shift_ex_o [1:0]", "cv32e40p_id_stage.sv:136.25-136.45"],
+    ["clock", "mult_dot_op_a_ex_o [31:0]", "cv32e40p_id_stage.sv:131.25-131.43"],
+    ["clock", "mult_dot_op_b_ex_o [31:0]", "cv32e40p_id_stage.sv:132.25-132.43"],
+    ["clock", "mult_dot_op_c_ex_o [31:0]", "cv32e40p_id_stage.sv:133.25-133.43"],
+    ["clock", "mult_dot_signed_ex_o [1:0]", "cv32e40p_id_stage.sv:134.25-134.45"],
+    ["clock", "mult_en_ex_o", "cv32e40p_id_stage.sv:126.32-126.44"],
+    ["clock", "mult_imm_ex_o [4:0]", "cv32e40p_id_stage.sv:129.32-129.45"],
+    ["clock", "mult_is_clpx_ex_o", "cv32e40p_id_stage.sv:135.25-135.42"],
+    ["clock", "mult_operand_a_ex_o [31:0]", "cv32e40p_id_stage.sv:123.32-123.51"],
+    ["clock", "mult_operand_b_ex_o [31:0]", "cv32e40p_id_stage.sv:124.32-124.51"],
+    ["clock", "mult_operand_c_ex_o [31:0]", "cv32e40p_id_stage.sv:125.32-125.51"],
+    ["clock", "mult_operator_ex_o [2:0]", "cv32e40p_id_stage.sv:122.32-122.50"],
+    ["clock", "mult_sel_subword_ex_o", "cv32e40p_id_stage.sv:127.32-127.53"],
+    ["clock", "mult_signed_mode_ex_o [1:0]", "cv32e40p_id_stage.sv:128.32-128.53"],
+    ["clock", "pc_ex_o [31:0]", "cv32e40p_id_stage.sv:98.25-98.32"],
+    ["clock", "prepost_useincr_ex_o", "cv32e40p_id_stage.sv:191.18-191.38"],
+    ["clock", "regfile_alu_waddr_ex_o [5:0]", "cv32e40p_id_stage.sv:111.24-111.46"],
+    ["clock", "regfile_alu_we_ex_o", "cv32e40p_id_stage.sv:112.24-112.43"],
+    ["clock", "regfile_waddr_ex_o [5:0]", "cv32e40p_id_stage.sv:108.24-108.42"],
+    ["clock", "regfile_we_ex_o", "cv32e40p_id_stage.sv:109.24-109.39"]
+   ],
+   "cv32e40p_if_stage": [
+    ["clock", "illegal_c_insn_id_o", "cv32e40p_if_stage.sv:65.18-65.37"],
+    ["clock", "instr_rdata_id_o [31:0]", "cv32e40p_if_stage.sv:63.25-63.41"],
+    ["clock", "instr_valid_id_o", "cv32e40p_if_stage.sv:62.18-62.34"],
+    ["clock", "is_compressed_id_o", "cv32e40p_if_stage.sv:64.18-64.36"],
+    ["clock", "is_fetch_failed_o", "cv32e40p_if_stage.sv:68.18-68.35"],
+    ["clock", "pc_id_o [31:0]", "cv32e40p_if_stage.sv:67.25-67.32"]
+   ],
+   "cv32e40p_int_controller": [
+    ["clock", "irq_q [31:0]", "cv32e40p_int_controller.sv:52.16-52.21"],
+    ["clock", "irq_sec_q", "cv32e40p_int_controller.sv:53.16-53.25"]
+   ],
+   "cv32e40p_load_store_unit": [
+    ["clock", "cnt_q [1:0]", "cv32e40p_load_store_unit.sv:92.15-92.20"],
+    ["clock", "data_load_event_q", "cv32e40p_load_store_unit.sv:106.9-106.26"],
+    ["clock", "data_sign_ext_q [1:0]", "cv32e40p_load_store_unit.sv:104.15-104.30"],
+    ["clock", "data_type_q [1:0]", "cv32e40p_load_store_unit.sv:102.15-102.26"],
+    ["clock", "data_we_q", "cv32e40p_load_store_unit.sv:105.9-105.18"],
+    ["clock", "rdata_offset_q [1:0]", "cv32e40p_load_store_unit.sv:103.15-103.29"],
+    ["clock", "rdata_q [31:0]", "cv32e40p_load_store_unit.sv:116.16-116.23"]
+   ],
+   "cv32e40p_mult": [
+    ["clock", "mulh_CS [2:0]", "cv32e40p_mult.sv:95.16-95.23"],
+    ["clock", "mulh_carry_q", "cv32e40p_mult.sv:90.16-90.28"]
+   ],
+   "cv32e40p_obi_interface": [
+    ["clock", "gen_no_trans_stable.obi_addr_q [31:0]", ""],
+    ["clock", "gen_no_trans_stable.obi_atop_q [5:0]", ""],
+    ["clock", "gen_no_trans_stable.obi_be_q [3:0]", ""],
+    ["clock", "gen_no_trans_stable.obi_wdata_q [31:0]", ""],
+    ["clock", "gen_no_trans_stable.obi_we_q", ""],
+    ["clock", "state_q", "cv32e40p_obi_interface.sv:75.7-75.14"]
+   ],
+   "cv32e40p_prefetch_controller": [
+    ["clock", "cnt_q [1:0]", "cv32e40p_prefetch_controller.sv:84.29-84.34"],
+    ["clock", "flush_cnt_q [1:0]", "cv32e40p_prefetch_controller.sv:89.34-89.45"],
+    ["clock", "state_q", "cv32e40p_prefetch_controller.sv:82.20-82.27"],
+    ["clock", "trans_addr_q [31:0]", "cv32e40p_prefetch_controller.sv:93.16-93.28"]
+   ],
+   "cv32e40p_register_file": [
+    ["clock", "mem [1023:0]", "cv32e40p_register_file_ff.sv:72.45-72.48"]
+   ]
+  },
+  "dftscore": {
+   "cv32e40p_alu_div": [
+    ["module", "AReg_DP [0]", "cv32e40p_alu_div.sv:54.23-54.30"]
+   ],
+   "cv32e40p_controller": [
+    ["module", "debug_fsm_cs [0]", "cv32e40p_controller.sv:210.17-210.29"]
+   ],
+   "cv32e40p_cs_registers": [
+    ["module", "dcsr_q [0]", "cv32e40p_cs_registers.sv:208.10-208.16"]
+   ],
+   "cv32e40p_mult": [
+    ["module", "mulh_CS [0]", "cv32e40p_mult.sv:95.16-95.23"]
+   ],
+   "cv32e40p_prefetch_controller": [
+    ["module", "cnt_q [0]", "cv32e40p_prefetch_controller.sv:84.29-84.34"]
+   ],
+   "cv32e40p_top": [
+    ["design", "clk_i", "cv32e40p_top.sv:36.17-36.22"]
+   ]
+  },
+  "rststyle": {
+   "cv32e40p_controller": [
+    ["polarity", "debug_req_q", "cv32e40p_controller.sv:240.9-240.20"],
+    ["sync_and_async", "debug_req_q", "cv32e40p_controller.sv:240.9-240.20"]
+   ]
+  },
+  "stuck": {
+   "cv32e40p_cs_registers": [
+    ["constant", "mstatus_q [6:0]", "cv32e40p_cs_registers.sv:215.12-215.21"]
+   ],
+   "cv32e40p_register_file": [
+    ["constant", "mem [31:0]", "cv32e40p_register_file_ff.sv:72.45-72.48"]
+   ]
+  },
+  "testability": {
+   "cv32e40p_aligner": [
+    ["controllability", "aligner_ready_o", "cv32e40p_aligner.sv:28.18-28.33"],
+    ["observability", "hwlp_addr_i [0]", "cv32e40p_aligner.sv:39.24-39.35"],
+    ["observability", "hwlp_addr_q [0]", "cv32e40p_aligner.sv:55.16-55.27"],
+    ["observability", "hwlp_update_pc_q", "cv32e40p_aligner.sv:59.26-59.42"],
+    ["controllability", "next_state [2]", "cv32e40p_aligner.sv:52.14-52.24"],
+    ["controllability", "state [2]", "cv32e40p_aligner.sv:52.7-52.12"]
+   ],
+   "cv32e40p_alu": [
+    ["controllability", "is_equal [0]", "cv32e40p_alu.sv:326.16-326.24"],
+    ["controllability", "is_equal_clip", "cv32e40p_alu.sv:334.16-334.29"],
+    ["observability", "shuffle_r0_in [24]", "cv32e40p_alu.sv:488.31-488.44"],
+    ["observability", "shuffle_r1_in [24]", "cv32e40p_alu.sv:488.16-488.29"],
+    ["observability", "shuffle_reg0_sel [0]", "cv32e40p_alu.sv:484.20-484.36"],
+    ["controllability", "shuffle_reg1_sel [1]", "cv32e40p_alu.sv:483.20-483.36"]
+   ],
+   "cv32e40p_alu_div": [
+    ["observability", "OpBIsZero_SI", "cv32e40p_alu_div.sv:36.36-36.48"],
+    ["observability", "OpBShift_DI [0]", "cv32e40p_alu_div.sv:35.36-35.47"],
+    ["observability", "OutRdy_SI", "cv32e40p_alu_div.sv:43.36-43.45"],
+    ["controllability", "ResReg_DN [0]", "cv32e40p_alu_div.sv:52.34-52.43"],
+    ["controllability", "ResReg_DP [0]", "cv32e40p_alu_div.sv:52.23-52.32"],
+    ["controllability", "ResReg_DP_rev [31]", "cv32e40p_alu_div.sv:53.23-53.36"]
+   ],
+   "cv32e40p_clock_gate": [
+    ["controllability", "clk_en", "cv32e40p_sim_clock_gate.sv:22.9-22.15"],
+    ["observability", "clk_en", "cv32e40p_sim_clock_gate.sv:22.9-22.15"],
+    ["controllability", "clk_o", "cv32e40p_sim_clock_gate.sv:19.18-19.23"],
+    ["observability", "en_i", "cv32e40p_sim_clock_gate.sv:17.18-17.22"],
+    ["observability", "scan_cg_en_i", "cv32e40p_sim_clock_gate.sv:18.18-18.30"]
+   ],
+   "cv32e40p_compressed_decoder": [
+    ["controllability", "illegal_instr_o", "cv32e40p_compressed_decoder.sv:34.25-34.40"],
+    ["observability", "instr_i [2]", "cv32e40p_compressed_decoder.sv:31.25-31.32"],
+    ["controllability", "instr_o [0]", "cv32e40p_compressed_decoder.sv:32.25-32.32"],
+    ["controllability", "is_compressed_o", "cv32e40p_compressed_decoder.sv:33.25-33.40"]
+   ],
+   "cv32e40p_controller": [
+    ["controllability", "hwlp_dec_cnt_o [0]", "cv32e40p_controller.sv:89.29-89.43"],
+    ["controllability", "hwlp_mask_o", "cv32e40p_controller.sv:66.23-66.34"],
+    ["controllability", "pc_mux_o [3]", "cv32e40p_controller.sv:76.23-76.31"],
+    ["observability", "regfile_alu_waddr_id_i [0]", "cv32e40p_controller.sv:163.23-163.45"],
+    ["observability", "regfile_waddr_ex_i [0]", "cv32e40p_controller.sv:167.23-167.41"],
+    ["observability", "regfile_we_id_i", "cv32e40p_controller.sv:162.23-162.38"]
+   ],
+   "cv32e40p_core": [
+    ["controllability", "csr_addr [0]", "cv32e40p_core.sv:252.23-252.31"],
+    ["controllability", "csr_addr_int [0]", "cv32e40p_core.sv:253.23-253.35"],
+    ["observability", "exc_cause [0]", "cv32e40p_core.sv:143.16-143.25"],
+    ["controllability", "m_exc_vec_pc_mux_id [0]", "cv32e40p_core.sv:141.16-141.35"],
+    ["observability", "mtvec_mode [0]", "cv32e40p_core.sv:248.23-248.33"],
+    ["observability", "utvec_mode [0]", "cv32e40p_core.sv:249.23-249.33"]
+   ],
+   "cv32e40p_cs_registers": [
+    ["observability", "csr_cause_i [0]", "cv32e40p_cs_registers.sv:116.36-116.47"],
+    ["controllability", "dcsr_n [0]", "cv32e40p_cs_registers.sv:208.18-208.24"],
+    ["observability", "debug_mode_i", "cv32e40p_cs_registers.sv:88.25-88.37"],
+    ["observability", "hpm_events [11]", "cv32e40p_cs_registers.sv:243.30-243.40"],
+    ["controllability", "priv_lvl_n [0]", "cv32e40p_cs_registers.sv:232.13-232.23"],
+    ["controllability", "trigger_match_o", "cv32e40p_cs_registers.sv:95.25-95.40"]
+   ],
+   "cv32e40p_decoder": [
+    ["observability", "current_priv_lvl_i [0]", "cv32e40p_decoder.sv:132.23-132.41"],
+    ["observability", "debug_mode_i", "cv32e40p_decoder.sv:152.23-152.35"],
+    ["controllability", "dret_insn_o", "cv32e40p_decoder.sv:54.23-54.34"],
+    ["controllability", "imm_b_mux_sel_o [2]", "cv32e40p_decoder.sv:94.23-94.38"],
+    ["observability", "instr_rdata_i [7]", "cv32e40p_decoder.sv:80.23-80.36"],
+    ["controllability", "uret_insn_o", "cv32e40p_decoder.sv:53.23-53.34"]
+   ],
+   "cv32e40p_ex_stage": [
+    ["observability", "lsu_en_i", "cv32e40p_ex_stage.sv:125.24-125.32"],
+    ["observability", "lsu_err_i", "cv32e40p_ex_stage.sv:160.17-160.26"],
+    ["observability", "regfile_waddr_i [0]", "cv32e40p_ex_stage.sv:135.23-135.38"],
+    ["controllability", "regfile_we_lsu", "cv32e40p_ex_stage.sv:171.32-171.46"],
+    ["controllability", "regfile_we_wb_o", "cv32e40p_ex_stage.sv:143.25-143.40"],
+    ["controllability", "wb_contention_lsu", "cv32e40p_ex_stage.sv:175.32-175.49"]
+   ],
+   "cv32e40p_ff_one": [
+    ["controllability", "first_one_o [4]", "cv32e40p_ff_one.sv:30.36-30.47"],
+    ["observability", "in_i [28]", "cv32e40p_ff_one.sv:28.27-28.31"],
+    ["observability", "index_nodes [145]", "cv32e40p_ff_one.sv:38.45-38.56"],
+    ["controllability", "no_ones_o", "cv32e40p_ff_one.sv:31.36-31.45"],
+    ["controllability", "sel_nodes [0]", "cv32e40p_ff_one.sv:37.45-37.54"],
+    ["observability", "sel_nodes [14]", "cv32e40p_ff_one.sv:37.45-37.54"]
+   ],
+   "cv32e40p_fifo": [
+    ["controllability", "cnt_o [1]", "cv32e40p_fifo.sv:30.33-30.38"],
+    ["controllability", "full_o", "cv32e40p_fifo.sv:28.18-28.24"],
+    ["observability", "pop_i", "cv32e40p_fifo.sv:36.17-36.22"],
+    ["controllability", "read_pointer_q", "cv32e40p_fifo.sv:44.44-44.58"],
+    ["observability", "write_pointer_n", "cv32e40p_fifo.sv:44.60-44.75"],
+    ["observability", "write_pointer_q", "cv32e40p_fifo.sv:44.77-44.92"]
+   ],
+   "cv32e40p_id_stage": [
+    ["observability", "imm_b_mux_sel [0]", "cv32e40p_id_stage.sv:362.15-362.28"],
+    ["observability", "imm_clip_type [1]", "cv32e40p_id_stage.sv:322.16-322.29"],
+    ["observability", "imm_shuffle_type [0]", "cv32e40p_id_stage.sv:321.16-321.32"],
+    ["controllability", "mhpmevent_branch_o", "cv32e40p_id_stage.sv:245.18-245.36"],
+    ["controllability", "mhpmevent_branch_taken_o", "cv32e40p_id_stage.sv:246.18-246.42"],
+    ["controllability", "mhpmevent_load_o", "cv32e40p_id_stage.sv:242.18-242.34"]
+   ],
+   "cv32e40p_if_stage": [
+    ["controllability", "csr_mtvec_init_o", "cv32e40p_if_stage.sv:83.24-83.40"],
+    ["observability", "dm_exception_addr_i [2]", "cv32e40p_if_stage.sv:44.24-44.43"],
+    ["controllability", "fetch_ready", "cv32e40p_if_stage.sv:112.16-112.27"],
+    ["controllability", "is_fetch_failed_o", "cv32e40p_if_stage.sv:68.18-68.35"],
+    ["observability", "m_exc_vec_pc_mux_i [0]", "cv32e40p_if_stage.sv:81.24-81.42"],
+    ["observability", "u_exc_vec_pc_mux_i [0]", "cv32e40p_if_stage.sv:82.24-82.42"]
+   ],
+   "cv32e40p_int_controller": [
+    ["observability", "irq_i [0]", "cv32e40p_int_controller.sv:33.24-33.29"],
+    ["controllability", "irq_id_ctrl_o [4]", "cv32e40p_int_controller.sv:39.24-39.37"],
+    ["observability", "irq_local_qual [0]", "cv32e40p_int_controller.sv:51.16-51.30"],
+    ["controllability", "irq_local_qual [3]", "cv32e40p_int_controller.sv:51.16-51.30"],
+    ["controllability", "irq_wu_ctrl_o", "cv32e40p_int_controller.sv:40.24-40.37"],
+    ["observability", "mie_bypass_i [0]", "cv32e40p_int_controller.sv:43.29-43.41"]
+   ],
+   "cv32e40p_load_store_unit": [
+    ["controllability", "count_up", "cv32e40p_load_store_unit.sv:94.17-94.25"],
+    ["controllability", "data_misaligned_o", "cv32e40p_load_store_unit.sv:60.18-60.35"],
+    ["observability", "data_sign_ext_ex_i [0]", "cv32e40p_load_store_unit.sv:51.24-51.42"],
+    ["observability", "data_sign_ext_q [0]", "cv32e40p_load_store_unit.sv:104.15-104.30"],
+    ["controllability", "load_err_o", "cv32e40p_load_store_unit.sv:114.9-114.19"],
+    ["observability", "trans_ready", "cv32e40p_load_store_unit.sv:79.9-79.20"]
+   ],
+   "cv32e40p_mult": [
+    ["observability", "clpx_shift_i [0]", "cv32e40p_mult.sv:52.24-52.36"],
+    ["observability", "dot_short_op_b_ext [0]", "cv32e40p_mult.sv:254.16-254.34"],
+    ["observability", "enable_i", "cv32e40p_mult.sv:32.24-32.32"],
+    ["controllability", "int_op_b_msu [0]", "cv32e40p_mult.sv:214.16-214.28"],
+    ["controllability", "short_round [0]", "cv32e40p_mult.sv:76.16-76.27"],
+    ["controllability", "short_round_tmp [0]", "cv32e40p_mult.sv:76.29-76.44"]
+   ],
+   "cv32e40p_obi_interface": [
+    ["controllability", "next_state", "cv32e40p_obi_interface.sv:75.16-75.26"],
+    ["observability", "obi_gnt_i", "cv32e40p_obi_interface.sv:60.25-60.34"],
+    ["controllability", "obi_req_o", "cv32e40p_obi_interface.sv:59.25-59.34"],
+    ["controllability", "state_q", "cv32e40p_obi_interface.sv:75.7-75.14"],
+    ["observability", "trans_addr_i [0]", "cv32e40p_obi_interface.sv:47.24-47.36"],
+    ["observability", "trans_atop_i [0]", "cv32e40p_obi_interface.sv:51.25-51.37"]
+   ],
+   "cv32e40p_popcnt": [
+    ["controllability", "cnt_l3 [3]", "cv32e40p_popcnt.sv:32.21-32.27"],
+    ["controllability", "cnt_l4 [4]", "cv32e40p_popcnt.sv:33.21-33.27"],
+    ["controllability", "result_o [5]", "cv32e40p_popcnt.sv:27.25-27.33"]
+   ],
+   "cv32e40p_prefetch_buffer": [
+    ["observability", "fifo_rdata [0]", "cv32e40p_prefetch_buffer.sv:72.29-72.39"]
+   ],
+   "cv32e40p_prefetch_controller": [
+    ["observability", "fifo_cnt_i [0]", "cv32e40p_prefetch_controller.sv:76.37-76.47"],
+    ["controllability", "fifo_push_o", "cv32e40p_prefetch_controller.sv:72.18-72.29"],
+    ["observability", "hwlp_target_i [0]", "cv32e40p_prefetch_controller.sv:57.24-57.37"],
+    ["controllability", "trans_addr_o [0]", "cv32e40p_prefetch_controller.sv:62.38-62.50"],
+    ["controllability", "trans_addr_q [0]", "cv32e40p_prefetch_controller.sv:93.16-93.28"],
+    ["observability", "trans_ready_i", "cv32e40p_prefetch_controller.sv:61.38-61.51"]
+   ],
+   "cv32e40p_register_file": [
+    ["controllability", "rdata_a_o [0]", "cv32e40p_register_file_ff.sv:44.35-44.44"],
+    ["observability", "waddr_a [0]", "cv32e40p_register_file_ff.sv:78.45-78.52"],
+    ["observability", "waddr_a_i [0]", "cv32e40p_register_file_ff.sv:55.34-55.43"],
+    ["observability", "waddr_b [0]", "cv32e40p_register_file_ff.sv:79.45-79.52"],
+    ["controllability", "we_a_dec [0]", "cv32e40p_register_file_ff.sv:82.45-82.53"],
+    ["controllability", "we_b_dec [0]", "cv32e40p_register_file_ff.sv:83.45-83.53"]
+   ],
+   "cv32e40p_sleep_unit": [
+    ["observability", "apu_busy_i", "cv32e40p_sleep_unit.sv:76.17-76.27"],
+    ["observability", "ctrl_busy_i", "cv32e40p_sleep_unit.sv:74.17-74.28"],
+    ["controllability", "fetch_enable_d", "cv32e40p_sleep_unit.sv:91.9-91.23"],
+    ["observability", "fetch_enable_i", "cv32e40p_sleep_unit.sv:69.18-69.32"],
+    ["controllability", "fetch_enable_o", "cv32e40p_sleep_unit.sv:70.18-70.32"],
+    ["controllability", "fetch_enable_q", "cv32e40p_sleep_unit.sv:90.9-90.23"]
+   ]
+  },
+  "undriven": {
+   "cv32e40p_cs_registers": [
+    ["undriven", "fflags_q [4:0]", "cv32e40p_cs_registers.sv:197.23-197.31"],
+    ["undriven", "frm_q [2:0]", "cv32e40p_cs_registers.sv:196.20-196.25"],
+    ["undriven", "mstatus_fs_q [1:0]", "cv32e40p_cs_registers.sv:217.8-217.20"]
+   ]
+  },
+  "unused": {
+   "cv32e40p_alu": [
+    ["unused", "adder_result_expanded [0]", "cv32e40p_alu.sv:99.16-99.37"],
+    ["unused", "adder_result_expanded [18]", "cv32e40p_alu.sv:99.16-99.37"],
+    ["unused", "adder_result_expanded [27]", "cv32e40p_alu.sv:99.16-99.37"],
+    ["unused", "adder_result_expanded [9]", "cv32e40p_alu.sv:99.16-99.37"],
+    ["unused", "shift_amt_int [15:11]", "cv32e40p_alu.sv:204.16-204.29"],
+    ["unused", "shift_amt_int [23:20]", "cv32e40p_alu.sv:204.16-204.29"],
+    ["unused", "shift_amt_int [31:27]", "cv32e40p_alu.sv:204.16-204.29"],
+    ["unused", "shift_amt_int [7:5]", "cv32e40p_alu.sv:204.16-204.29"]
+   ],
+   "cv32e40p_controller": [
+    ["unused", "hwlp_counter_i [63:0]", "cv32e40p_controller.sv:86.29-86.43"],
+    ["unused", "hwlp_end_4_id_q", "cv32e40p_controller.sv:238.26-238.41"],
+    ["unused", "hwlp_end_addr_i [63:0]", "cv32e40p_controller.sv:85.29-85.44"],
+    ["unused", "id_valid_i", "cv32e40p_controller.sv:196.23-196.33"],
+    ["unused", "pc_id_i [31:0]", "cv32e40p_controller.sv:81.29-81.36"]
+   ],
+   "cv32e40p_core": [
+    ["unused", "apu_flags_ex [14:0]", "cv32e40p_core.sv:209.45-209.57"],
+    ["unused", "apu_flags_o [14:0]", "cv32e40p_core.sv:81.47-81.58"],
+    ["unused", "apu_op_o [5:0]", "cv32e40p_core.sv:80.47-80.55"],
+    ["unused", "apu_operands_o [95:0]", "cv32e40p_core.sv:79.47-79.61"],
+    ["unused", "apu_ready_wb", "cv32e40p_core.sv:285.23-285.35"],
+    ["unused", "apu_req_o", "cv32e40p_core.sv:76.47-76.56"],
+    ["unused", "data_atop_o [5:0]", "cv32e40p_core.sv:122.15-122.26"],
+    ["unused", "data_err_ack", "cv32e40p_core.sv:354.35-354.47"],
+    ["unused", "id_valid", "cv32e40p_core.sv:278.23-278.31"],
+    ["unused", "irq_sec_i", "cv32e40p_core.sv:123.15-123.24"],
+    ["unused", "pmp_addr [511:0]", "cv32e40p_core.sv:347.35-347.43"],
+    ["unused", "pmp_cfg [127:0]", "cv32e40p_core.sv:348.35-348.42"],
+    ["unused", "sec_lvl_o", "cv32e40p_core.sv:124.15-124.24"],
+    ["unused", "wb_valid", "cv32e40p_core.sv:280.23-280.31"]
+   ],
+   "cv32e40p_cs_registers": [
+    ["unused", "apu_dep_i", "cv32e40p_cs_registers.sv:138.17-138.26"],
+    ["unused", "apu_typeconflict_i", "cv32e40p_cs_registers.sv:136.17-136.35"],
+    ["unused", "csr_irq_sec_i", "cv32e40p_cs_registers.sv:80.25-80.38"],
+    ["unused", "csr_restore_uret_i", "cv32e40p_cs_registers.sv:112.17-112.35"],
+    ["unused", "fflags_i [4:0]", "cv32e40p_cs_registers.sv:69.32-69.40"],
+    ["unused", "fflags_we_i", "cv32e40p_cs_registers.sv:70.32-70.43"],
+    ["unused", "fregs_we_i", "cv32e40p_cs_registers.sv:71.32-71.42"],
+    ["unused", "is_irq", "cv32e40p_cs_registers.sv:231.16-231.22"],
+    ["unused", "mcounteren_we", "cv32e40p_cs_registers.sv:1346.9-1346.22"],
+    ["unused", "mhpmcounter_increment [127:64]", "cv32e40p_cs_registers.sv:244.39-244.60"],
+    ["unused", "mhpmcounter_increment [2047:256]", "cv32e40p_cs_registers.sv:244.39-244.60"],
+    ["unused", "mhpmcounter_write_increment [1]", "cv32e40p_cs_registers.sv:247.16-247.43"],
+    ["unused", "mhpmcounter_write_increment [31:4]", "cv32e40p_cs_registers.sv:247.16-247.43"],
+    ["unused", "mhpmcounter_write_upper [1]", "cv32e40p_cs_registers.sv:246.16-246.39"],
+    ["unused", "mhpmcounter_write_upper [31:4]", "cv32e40p_cs_registers.sv:246.16-246.39"],
+    ["unused", "mtvec_addr_i [7:0]", "cv32e40p_cs_registers.sv:58.24-58.36"],
+    ["unused", "pmp_addr_o [511:0]", "cv32e40p_cs_registers.sv:98.44-98.54"],
+    ["unused", "pmp_cfg_o [127:0]", "cv32e40p_cs_registers.sv:99.44-99.53"],
+    ["unused", "pmp_reg_q [767:0]", "cv32e40p_cs_registers.sv:233.9-233.18"],
+    ["unused", "sec_lvl_o", "cv32e40p_cs_registers.sv:81.25-81.34"],
+    ["unused", "ucause_q [5:0]", "cv32e40p_cs_registers.sv:219.15-219.23"]
+   ],
+   "cv32e40p_decoder": [
+    ["unused", "frm_i [2:0]", "cv32e40p_decoder.sv:110.27-110.32"],
+    ["unused", "hwlp_we_o [2:0]", "cv32e40p_decoder.sv:147.23-147.32"]
+   ],
+   "cv32e40p_ex_stage": [
+    ["unused", "apu_flags_i [4:0]", "cv32e40p_ex_stage.sv:97.46-97.57"],
+    ["unconnected", "apu_flags_q [4:0]", "cv32e40p_ex_stage.sv:194.32-194.43"],
+    ["unused", "apu_gnt", "cv32e40p_ex_stage.sv:190.32-190.39"],
+    ["unused", "apu_gnt_i", "cv32e40p_ex_stage.sv:117.44-117.53"],
+    ["unused", "apu_lat_i [1:0]", "cv32e40p_ex_stage.sv:94.46-94.55"],
+    ["unused", "apu_op_i [5:0]", "cv32e40p_ex_stage.sv:93.46-93.54"],
+    ["unused", "apu_operands_i [95:0]", "cv32e40p_ex_stage.sv:95.46-95.60"],
+    ["unused", "apu_read_regs_i [17:0]", "cv32e40p_ex_stage.sv:99.29-99.44"],
+    ["unused", "apu_read_regs_valid_i [2:0]", "cv32e40p_ex_stage.sv:100.29-100.50"],
+    ["unused", "apu_ready_wb_o", "cv32e40p_ex_stage.sv:112.18-112.32"],
+    ["unused", "apu_req", "cv32e40p_ex_stage.sv:189.32-189.39"],
+    ["unused", "apu_result_i [31:0]", "cv32e40p_ex_stage.sv:123.44-123.56"],
+    ["unconnected", "apu_result_q [31:0]", "cv32e40p_ex_stage.sv:193.32-193.44"],
+    ["unused", "apu_rvalid_i", "cv32e40p_ex_stage.sv:122.44-122.56"],
+    ["unconnected", "apu_rvalid_q", "cv32e40p_ex_stage.sv:192.32-192.44"],
+    ["unused", "apu_waddr_i [5:0]", "cv32e40p_ex_stage.sv:96.46-96.57"],
+    ["unused", "apu_write_regs_i [11:0]", "cv32e40p_ex_stage.sv:103.29-103.45"],
+    ["unused", "apu_write_regs_valid_i [1:0]", "cv32e40p_ex_stage.sv:104.29-104.51"],
+    ["unused", "ctrl_transfer_insn_in_dec_i [1:0]", "cv32e40p_ex_stage.sv:85.23-85.50"],
+    ["unused", "data_misaligned_i", "cv32e40p_ex_stage.sv:83.17-83.34"],
+    ["unused", "data_req_i", "cv32e40p_ex_stage.sv:80.17-80.27"],
+    ["unused", "data_rvalid_i", "cv32e40p_ex_stage.sv:81.17-81.30"],
+    ["unused", "is_decoding_i", "cv32e40p_ex_stage.sv:158.17-158.30"],
+    ["unused", "mulh_active", "cv32e40p_ex_stage.sv:178.32-178.43"]
+   ],
+   "cv32e40p_ff_one": [
+    ["unconnected", "index_nodes [159:155]", "cv32e40p_ff_one.sv:38.45-38.56"],
+    ["unused", "sel_nodes [31]", "cv32e40p_ff_one.sv:37.45-37.54"]
+   ],
+   "cv32e40p_fifo": [
+    ["unused", "testmode_i", "cv32e40p_fifo.sv:26.17-26.27"]
+   ],
+   "cv32e40p_id_stage": [
+    ["unused", "alu_vec", "cv32e40p_id_stage.sv:459.16-459.23"],
+    ["unused", "apu_read_regs [17:0]", "cv32e40p_id_stage.sv:387.20-387.33"],
+    ["unused", "apu_read_regs_valid [2:0]", "cv32e40p_id_stage.sv:388.15-388.34"],
+    ["unused", "apu_write_regs [11:0]", "cv32e40p_id_stage.sv:389.20-389.34"],
+    ["unused", "apu_write_regs_valid [1:0]", "cv32e40p_id_stage.sv:390.15-390.35"],
+    ["unconnected", "ctrl_transfer_insn_in_dec [1:0]", "cv32e40p_id_stage.sv:294.16-294.41"],
+    ["unused", "data_err_ack_o", "cv32e40p_id_stage.sv:194.18-194.32"],
+    ["unused", "fp_rnd_mode [2:0]", "cv32e40p_id_stage.sv:393.15-393.26"],
+    ["unused", "fpu_dst_fmt [2:0]", "cv32e40p_id_stage.sv:376.48-376.59"],
+    ["unused", "fpu_int_fmt [1:0]", "cv32e40p_id_stage.sv:377.49-377.60"],
+    ["unused", "fpu_src_fmt [2:0]", "cv32e40p_id_stage.sv:375.48-375.59"],
+    ["unused", "hwlp_cnt [31:0]", "cv32e40p_id_stage.sv:419.29-419.37"],
+    ["unused", "hwlp_cnt_mux_sel", "cv32e40p_id_stage.sv:415.29-415.45"],
+    ["unused", "hwlp_dec_cnt [1:0]", "cv32e40p_id_stage.sv:420.29-420.41"],
+    ["unused", "hwlp_end [31:0]", "cv32e40p_id_stage.sv:418.29-418.37"],
+    ["unused", "hwlp_mask", "cv32e40p_id_stage.sv:300.16-300.25"],
+    ["unused", "hwlp_regid", "cv32e40p_id_stage.sv:411.27-411.37"],
+    ["unused", "hwlp_start [31:0]", "cv32e40p_id_stage.sv:417.29-417.39"],
+    ["unused", "hwlp_start_mux_sel [1:0]", "cv32e40p_id_stage.sv:414.29-414.47"],
+    ["unused", "hwlp_target_mux_sel [1:0]", "cv32e40p_id_stage.sv:413.29-413.48"],
+    ["unused", "hwlp_valid", "cv32e40p_id_stage.sv:421.29-421.39"],
+    ["unused", "hwlp_we [2:0]", "cv32e40p_id_stage.sv:412.15-412.22"],
+    ["unused", "hwlp_we_masked [2:0]", "cv32e40p_id_stage.sv:412.24-412.38"],
+    ["unused", "imm_clip_type [0]", "cv32e40p_id_stage.sv:322.16-322.29"],
+    ["unused", "imm_iz_type [31:0]", "cv32e40p_id_stage.sv:308.16-308.27"]
+   ],
+   "cv32e40p_if_stage": [
+    ["unused", "boot_addr_i [1:0]", "cv32e40p_if_stage.sv:43.24-43.35"],
+    ["unused", "dm_exception_addr_i [1:0]", "cv32e40p_if_stage.sv:44.24-44.43"],
+    ["unused", "dm_halt_addr_i [1:0]", "cv32e40p_if_stage.sv:47.24-47.38"]
+   ],
+   "cv32e40p_int_controller": [
+    ["unused", "current_priv_lvl_i [1:0]", "cv32e40p_int_controller.sv:47.29-47.47"],
+    ["unused", "u_ie_i", "cv32e40p_int_controller.sv:46.29-46.35"]
+   ],
+   "cv32e40p_load_store_unit": [
+    ["unused", "data_atop_o [5:0]", "cv32e40p_load_store_unit.sv:63.24-63.35"],
+    ["unused", "load_err_o", "cv32e40p_load_store_unit.sv:114.9-114.19"],
+    ["unused", "resp_err", "cv32e40p_load_store_unit.sv:89.9-89.17"],
+    ["unused", "store_err_o", "cv32e40p_load_store_unit.sv:114.21-114.32"]
+   ],
+   "cv32e40p_mult": [
+    ["unused", "dot_short_mul [33:32]", "cv32e40p_mult.sv:252.21-252.34"],
+    ["unused", "dot_short_mul [67:66]", "cv32e40p_mult.sv:252.21-252.34"],
+    ["unused", "dot_short_result [32]", "cv32e40p_mult.sv:243.16-243.32"],
+    ["unused", "short_result [33:32]", "cv32e40p_mult.sv:77.16-77.28"],
+    ["unused", "short_round_tmp [0]", "cv32e40p_mult.sv:76.29-76.44"]
+   ],
+   "cv32e40p_obi_interface": [
+    ["unused", "clk", "cv32e40p_obi_interface.sv:41.17-41.20"],
+    ["unused", "next_state", "cv32e40p_obi_interface.sv:75.16-75.26"],
+    ["unused", "obi_err_i", "cv32e40p_obi_interface.sv:68.25-68.34"],
+    ["unused", "obi_err_i", "cv32e40p_obi_interface.sv:68.25-68.34"],
+    ["unused", "resp_err_o", "cv32e40p_obi_interface.sv:56.18-56.28"],
+    ["unused", "resp_err_o", "cv32e40p_obi_interface.sv:56.18-56.28"],
+    ["unused", "rst_n", "cv32e40p_obi_interface.sv:42.17-42.22"],
+    ["unused", "state_q", "cv32e40p_obi_interface.sv:75.7-75.14"]
+   ],
+   "cv32e40p_prefetch_buffer": [
+    ["unused", "instr_err_pmp_i", "cv32e40p_prefetch_buffer.sv:52.25-52.40"],
+    ["unused", "resp_err", "cv32e40p_prefetch_buffer.sv:80.29-80.37"],
+    ["unused", "trans_addr [1:0]", "cv32e40p_prefetch_buffer.sv:66.29-66.39"]
+   ],
+   "cv32e40p_prefetch_controller": [
+    ["unused", "branch_addr_i [1:0]", "cv32e40p_prefetch_controller.sv:52.25-52.38"],
+    ["unused", "hwlp_flush_after_resp", "cv32e40p_prefetch_controller.sv:104.9-104.30"],
+    ["unused", "hwlp_wait_resp_flush", "cv32e40p_prefetch_controller.sv:103.9-103.29"]
+   ],
+   "cv32e40p_register_file": [
+    ["unused", "scan_cg_en_i", "cv32e40p_register_file_ff.sv:40.17-40.29"],
+    ["unused", "we_a_dec [0]", "cv32e40p_register_file_ff.sv:82.45-82.53"],
+    ["unused", "we_b_dec [0]", "cv32e40p_register_file_ff.sv:83.45-83.53"]
+   ],
+   "cv32e40p_sleep_unit": [
+    ["unused", "debug_p_elw_no_sleep_i", "cv32e40p_sleep_unit.sv:82.17-82.39"],
+    ["unused", "p_elw_finish_i", "cv32e40p_sleep_unit.sv:81.17-81.31"],
+    ["unused", "p_elw_start_i", "cv32e40p_sleep_unit.sv:80.17-80.30"],
+    ["unused", "pulp_clock_en_i", "cv32e40p_sleep_unit.sv:79.17-79.32"]
+   ],
+   "cv32e40p_top": [
+    ["unused", "apu_busy", "cv32e40p_top.sv:85.38-85.46"],
+    ["unconnected", "apu_clk", "cv32e40p_top.sv:97.21-97.28"],
+    ["unconnected", "apu_clk_en", "cv32e40p_top.sv:97.9-97.19"],
+    ["unused", "apu_flags [14:0]", "cv32e40p_top.sv:89.38-89.47"],
+    ["unused", "apu_op [5:0]", "cv32e40p_top.sv:88.38-88.44"],
+    ["unused", "apu_operands [95:0]", "cv32e40p_top.sv:87.38-87.50"],
+    ["unused", "apu_req", "cv32e40p_top.sv:86.38-86.45"]
+   ]
+  }
+ }
+}

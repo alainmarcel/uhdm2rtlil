@@ -1,0 +1,449 @@
+{
+ "core": "hazard3",
+ "status": "ok",
+ "top": "hazard3_cpu_1port",
+ "violations": 324,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"cdc": 130, "depth": 3, "dftscore": 6, "dftx": 4, "oneclock": 1, "rstsync": 1, "stuck": 21, "testability": 71, "unused": 86, "xsource": 1},
+ "findings": {
+  "cdc": {
+   "hazard3_core": [
+    ["logic", "d_rs1_predecoded [4:0]", "hazard3_core.v:505.21-505.37"],
+    ["logic", "d_rs2_predecoded [4:0]", "hazard3_core.v:506.21-506.37"],
+    ["logic", "has_muldiv.x_muldiv_posted", ""],
+    ["logic", "mw_local_exclusive_reserved", "hazard3_core.v:618.5-618.32"],
+    ["logic", "mw_rd [4:0]", "hazard3_core.v:372.22-372.27"],
+    ["logic", "mw_result [31:0]", "hazard3_core.v:373.22-373.31"],
+    ["logic", "prev_instr_was_32_bit", "hazard3_core.v:1081.5-1081.26"],
+    ["logic", "unblock_out", "hazard3_core.v:26.29-26.40"],
+    ["logic", "x_amo_phase [2:0]", "hazard3_core.v:438.11-438.22"],
+    ["logic", "x_rs1_select_regs_xm_mw [2:0]", "hazard3_core.v:528.11-528.34"],
+    ["logic", "x_rs2_select_regs_xm_mw [2:0]", "hazard3_core.v:529.11-529.34"],
+    ["logic", "xm_addr_align [1:0]", "hazard3_core.v:400.22-400.35"],
+    ["logic", "xm_delay_irq_entry_on_ls_stagex", "hazard3_core.v:407.22-407.53"],
+    ["logic", "xm_except [3:0]", "hazard3_core.v:402.22-402.31"],
+    ["logic", "xm_except_to_d_mode", "hazard3_core.v:403.22-403.41"],
+    ["logic", "xm_memop [4:0]", "hazard3_core.v:401.22-401.30"],
+    ["logic", "xm_no_pc_increment", "hazard3_core.v:404.22-404.40"],
+    ["logic", "xm_rd [4:0]", "hazard3_core.v:398.22-398.27"],
+    ["logic", "xm_result [10:8]", "hazard3_core.v:399.22-399.31"],
+    ["logic", "xm_result [11]", "hazard3_core.v:399.22-399.31"],
+    ["logic", "xm_result [2:0]", "hazard3_core.v:399.22-399.31"],
+    ["logic", "xm_result [31:12]", "hazard3_core.v:399.22-399.31"],
+    ["logic", "xm_result [3]", "hazard3_core.v:399.22-399.31"],
+    ["logic", "xm_result [6:4]", "hazard3_core.v:399.22-399.31"],
+    ["logic", "xm_result [7]", "hazard3_core.v:399.22-399.31"],
+    ["logic", "xm_rs1 [4:0]", "hazard3_core.v:396.22-396.28"],
+    ["logic", "xm_rs2 [4:0]", "hazard3_core.v:397.22-397.28"],
+    ["logic", "xm_sleep_block", "hazard3_core.v:406.22-406.36"],
+    ["logic", "xm_sleep_wfi", "hazard3_core.v:405.22-405.34"]
+   ],
+   "hazard3_cpu_1port": [
+    ["logic", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21"],
+    ["logic", "bus_active_dph_i", "hazard3_cpu_1port.v:235.5-235.21"],
+    ["logic", "bus_active_dph_s", "hazard3_cpu_1port.v:226.5-226.21"],
+    ["logic", "bus_gnt_ids_prev [2:0]", "hazard3_cpu_1port.v:199.11-199.27"],
+    ["logic", "bus_hold_aph", "hazard3_cpu_1port.v:198.11-198.23"]
+   ],
+   "hazard3_csr": [
+    ["logic", "mcause_code [2:0]", "hazard3_csr.v:355.12-355.23"],
+    ["logic", "mcause_code [3]", "hazard3_csr.v:355.12-355.23"],
+    ["logic", "mcause_irq", "hazard3_csr.v:354.12-354.22"],
+    ["logic", "mcounteren_cy", "hazard3_csr.v:635.5-635.18"],
+    ["logic", "mcounteren_ir", "hazard3_csr.v:637.5-637.18"],
+    ["logic", "mcounteren_tm", "hazard3_csr.v:636.5-636.18"],
+    ["logic", "mcountinhibit_cy", "hazard3_csr.v:578.5-578.21"],
+    ["logic", "mcountinhibit_ir", "hazard3_csr.v:579.5-579.21"],
+    ["logic", "mcycle [31:0]", "hazard3_csr.v:582.16-582.22"],
+    ["logic", "mcycleh [31:0]", "hazard3_csr.v:581.16-581.23"],
+    ["logic", "mepc [10:8]", "hazard3_csr.v:301.16-301.20"],
+    ["logic", "mepc [11]", "hazard3_csr.v:301.16-301.20"],
+    ["logic", "mepc [2:0]", "hazard3_csr.v:301.16-301.20"],
+    ["logic", "mepc [31:12]", "hazard3_csr.v:301.16-301.20"],
+    ["logic", "mepc [3]", "hazard3_csr.v:301.16-301.20"],
+    ["logic", "mepc [6:4]", "hazard3_csr.v:301.16-301.20"],
+    ["logic", "mepc [7]", "hazard3_csr.v:301.16-301.20"],
+    ["logic", "mie [10:8]", "hazard3_csr.v:321.16-321.19"],
+    ["logic", "mie [11]", "hazard3_csr.v:321.16-321.19"],
+    ["logic", "mie [31:12]", "hazard3_csr.v:321.16-321.19"],
+    ["logic", "mie [6:0]", "hazard3_csr.v:321.16-321.19"],
+    ["logic", "mie [7]", "hazard3_csr.v:321.16-321.19"],
+    ["logic", "minstret [31:0]", "hazard3_csr.v:584.16-584.24"],
+    ["logic", "minstreth [31:0]", "hazard3_csr.v:583.16-583.25"],
+    ["logic", "mscratch [10:8]", "hazard3_csr.v:267.16-267.24"],
+    ["logic", "mscratch [11]", "hazard3_csr.v:267.16-267.24"],
+    ["logic", "mscratch [2:0]", "hazard3_csr.v:267.16-267.24"],
+    ["logic", "mscratch [31:12]", "hazard3_csr.v:267.16-267.24"],
+    ["logic", "mscratch [3]", "hazard3_csr.v:267.16-267.24"],
+    ["logic", "mscratch [6:4]", "hazard3_csr.v:267.16-267.24"],
+    ["logic", "mscratch [7]", "hazard3_csr.v:267.16-267.24"],
+    ["logic", "msleep_deepsleep", "hazard3_csr.v:489.5-489.21"],
+    ["logic", "msleep_powerdown", "hazard3_csr.v:488.5-488.21"],
+    ["logic", "msleep_sleeponblock", "hazard3_csr.v:487.5-487.24"],
+    ["logic", "mstatus_mie", "hazard3_csr.v:189.5-189.16"],
+    ["logic", "mstatus_mpie", "hazard3_csr.v:188.5-188.17"],
+    ["logic", "mstatus_mprv", "hazard3_csr.v:191.5-191.17"],
+    ["logic", "mstatus_tw", "hazard3_csr.v:192.5-192.15"],
+    ["logic", "mtvec_reg [10:8]", "hazard3_csr.v:283.17-283.26"],
+    ["logic", "mtvec_reg [11]", "hazard3_csr.v:283.17-283.26"],
+    ["logic", "mtvec_reg [2:0]", "hazard3_csr.v:283.17-283.26"],
+    ["logic", "mtvec_reg [31:12]", "hazard3_csr.v:283.17-283.26"],
+    ["logic", "mtvec_reg [3]", "hazard3_csr.v:283.17-283.26"],
+    ["logic", "mtvec_reg [6:4]", "hazard3_csr.v:283.17-283.26"],
+    ["logic", "mtvec_reg [7]", "hazard3_csr.v:283.17-283.26"],
+    ["logic", "tcontrol_mpte", "hazard3_csr.v:708.5-708.18"],
+    ["logic", "tcontrol_mte", "hazard3_csr.v:707.5-707.17"]
+   ],
+   "hazard3_decode": [
+    ["logic", "cir_lock_prev", "hazard3_decode.v:167.5-167.18"],
+    ["logic", "pc [31:0]", "hazard3_decode.v:179.19-179.21"]
+   ],
+   "hazard3_frontend": [
+    ["logic", "btb_prev_start_of_overhanging", "hazard3_frontend.v:306.18-306.47"],
+    ["logic", "buf_contents [59:0]", "hazard3_frontend.v:589.21-589.33"],
+    ["logic", "buf_level [1:0]", "hazard3_frontend.v:590.21-590.30"],
+    ["logic", "cir [31:0]", "hazard3_frontend.v:50.27-50.30"],
+    ["logic", "cir_invalid_16bit", "hazard3_frontend.v:60.27-60.44"],
+    ["logic", "cir_is_32bit", "hazard3_frontend.v:59.27-59.39"],
+    ["logic", "cir_is_uop", "hazard3_frontend.v:61.27-61.37"],
+    ["logic", "cir_uop_atomic", "hazard3_frontend.v:64.27-64.41"],
+    ["logic", "cir_uop_no_pc_update", "hazard3_frontend.v:63.27-63.47"],
+    ["logic", "cir_uop_nonfinal", "hazard3_frontend.v:62.27-62.43"],
+    ["logic", "cir_vld [1:0]", "hazard3_frontend.v:52.27-52.34"],
+    ["logic", "ctr_flush_pending [1:0]", "hazard3_frontend.v:409.12-409.29"],
+    ["logic", "fetch_addr [31:0]", "hazard3_frontend.v:304.18-304.28"],
+    ["logic", "fetch_priv", "hazard3_frontend.v:305.18-305.28"],
+    ["logic", "fifo_break_any[0] [1:0]", "hazard3_frontend.v:151.22-151.36"],
+    ["logic", "fifo_break_any[1] [1:0]", "hazard3_frontend.v:151.22-151.36"],
+    ["logic", "fifo_break_d_mode[0] [1:0]", "hazard3_frontend.v:152.22-152.39"],
+    ["logic", "fifo_break_d_mode[1] [1:0]", "hazard3_frontend.v:152.22-152.39"],
+    ["logic", "fifo_err[0]", "hazard3_frontend.v:150.22-150.30"],
+    ["logic", "fifo_err[1]", "hazard3_frontend.v:150.22-150.30"],
+    ["logic", "fifo_mem[0] [31:0]", "hazard3_frontend.v:149.22-149.30"],
+    ["logic", "fifo_mem[1] [31:0]", "hazard3_frontend.v:149.22-149.30"],
+    ["logic", "fifo_predbranch[0] [1:0]", "hazard3_frontend.v:153.22-153.37"],
+    ["logic", "fifo_predbranch[1] [1:0]", "hazard3_frontend.v:153.22-153.37"],
+    ["logic", "fifo_valid_hw[0] [1:0]", "hazard3_frontend.v:154.22-154.35"],
+    ["logic", "fifo_valid_hw[1] [1:0]", "hazard3_frontend.v:154.22-154.35"],
+    ["logic", "mem_addr_hold", "hazard3_frontend.v:308.18-308.31"],
+    ["logic", "mem_aph_hwvld [1:0]", "hazard3_frontend.v:307.18-307.31"],
+    ["logic", "mem_data_hwvld [1:0]", "hazard3_frontend.v:127.11-127.25"],
+    ["logic", "mem_data_predbranch [1:0]", "hazard3_frontend.v:143.11-143.30"],
+    ["logic", "pending_fetches [1:0]", "hazard3_frontend.v:408.12-408.27"]
+   ],
+   "hazard3_muldiv_seq": [
+    ["logic", "accum [63:0]", "hazard3_muldiv_seq.v:59.19-59.24"],
+    ["logic", "ctr [5:0]", "hazard3_muldiv_seq.v:126.17-126.20"],
+    ["logic", "op_a_neg_r", "hazard3_muldiv_seq.v:61.19-61.29"],
+    ["logic", "op_b_neg_r", "hazard3_muldiv_seq.v:62.19-62.29"],
+    ["logic", "op_b_r [31:0]", "hazard3_muldiv_seq.v:60.19-60.25"],
+    ["logic", "op_r [2:0]", "hazard3_muldiv_seq.v:58.19-58.23"],
+    ["logic", "sign_postadj_carry", "hazard3_muldiv_seq.v:128.5-128.23"],
+    ["logic", "sign_postadj_done", "hazard3_muldiv_seq.v:127.5-127.22"],
+    ["logic", "sign_preadj_done", "hazard3_muldiv_seq.v:125.5-125.21"]
+   ],
+   "hazard3_power_ctrl": [
+    ["logic", "block_wakeup_req", "hazard3_power_ctrl.v:56.19-56.35"],
+    ["logic", "clk_en", "hazard3_power_ctrl.v:28.27-28.33"],
+    ["logic", "pwrup_req", "hazard3_power_ctrl.v:20.27-20.36"],
+    ["logic", "stall_release", "hazard3_power_ctrl.v:43.27-43.40"],
+    ["logic", "state [1:0]", "hazard3_power_ctrl.v:55.19-55.24"]
+   ],
+   "hazard3_regfile_1w2r": [
+    ["single_flop", "rdata1 [31:0]", "hazard3_regfile_1w2r.v:18.26-18.32"],
+    ["single_flop", "rdata2 [31:0]", "hazard3_regfile_1w2r.v:21.26-21.32"]
+   ]
+  },
+  "depth": {
+   "hazard3_core": [
+    ["path", "x_rs2_select_regs_xm_mw [0]", "hazard3_core.v:529.11-529.34"]
+   ],
+   "hazard3_frontend": [
+    ["path", "fifo_valid_hw[0] [0]", "hazard3_frontend.v:154.22-154.35"]
+   ],
+   "hazard3_regfile_1w2r": [
+    ["path", "rdata1 [0]", "hazard3_regfile_1w2r.v:18.26-18.32"]
+   ]
+  },
+  "dftscore": {
+   "hazard3_core": [
+    ["module", "mw_rd [0]", "hazard3_core.v:372.22-372.27"]
+   ],
+   "hazard3_cpu_1port": [
+    ["design", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21"],
+    ["module", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21"]
+   ],
+   "hazard3_onehot_encode": [
+    ["module", "req [0]", "hazard3_onehot_encode.v:15.26-15.29"]
+   ],
+   "hazard3_onehot_priority": [
+    ["module", "req [0]", "hazard3_onehot_priority.v:16.26-16.29"]
+   ],
+   "hazard3_power_ctrl": [
+    ["module", "block_wakeup_req", "hazard3_power_ctrl.v:56.19-56.35"]
+   ]
+  },
+  "dftx": {
+   "hazard3_core": [
+    ["assigned_x", "mw_result [0]", "hazard3_core.v:373.22-373.31"],
+    ["assigned_x", "xm_addr_align [0]", "hazard3_core.v:400.22-400.35"],
+    ["memory", "xm_addr_align [0]", "hazard3_core.v:400.22-400.35"]
+   ],
+   "hazard3_cpu_1port": [
+    ["assigned_x", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21"]
+   ]
+  },
+  "oneclock": {
+   "hazard3_csr": [
+    ["module", "irq_software_r", "hazard3_csr.v:1411.5-1411.19"]
+   ]
+  },
+  "rstsync": {
+   "hazard3_cpu_1port": [
+    ["shared", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21"]
+   ]
+  },
+  "stuck": {
+   "hazard3_core": [
+    ["constant", "xm_no_pc_increment", "hazard3_core.v:404.22-404.40"]
+   ],
+   "hazard3_csr": [
+    ["constant", "dbg_req_halt_on_reset_sticky", "hazard3_csr.v:1291.5-1291.33"],
+    ["constant", "dbg_req_halt_prev", "hazard3_csr.v:1290.5-1290.22"],
+    ["constant", "dbg_req_resume_prev", "hazard3_csr.v:1289.5-1289.24"],
+    ["constant", "debug_mode", "hazard3_csr.v:23.28-23.38"],
+    ["constant", "have_just_reset", "hazard3_csr.v:1287.5-1287.20"],
+    ["constant", "m_mode", "hazard3_csr.v:171.6-171.12"],
+    ["constant", "msleep_deepsleep", "hazard3_csr.v:489.5-489.21"],
+    ["constant", "msleep_powerdown", "hazard3_csr.v:488.5-488.21"],
+    ["constant", "msleep_sleeponblock", "hazard3_csr.v:487.5-487.24"],
+    ["constant", "mstatus_mpp", "hazard3_csr.v:190.5-190.16"],
+    ["constant", "mstatus_tw", "hazard3_csr.v:192.5-192.15"],
+    ["constant", "pending_dbg_resume_prev", "hazard3_csr.v:1292.5-1292.28"],
+    ["constant", "step_halt_req", "hazard3_csr.v:1288.5-1288.18"]
+   ],
+   "hazard3_frontend": [
+    ["constant", "cir_is_uop", "hazard3_frontend.v:61.27-61.37"],
+    ["constant", "cir_uop_atomic", "hazard3_frontend.v:64.27-64.41"],
+    ["constant", "cir_uop_no_pc_update", "hazard3_frontend.v:63.27-63.47"],
+    ["constant", "cir_uop_nonfinal", "hazard3_frontend.v:62.27-62.43"],
+    ["constant", "fetch_priv", "hazard3_frontend.v:305.18-305.28"],
+    ["constant", "fifo_valid_hw[2] [1:0]", "hazard3_frontend.v:154.22-154.35"],
+    ["constant", "mem_aph_hwvld [1]", "hazard3_frontend.v:307.18-307.31"]
+   ]
+  },
+  "testability": {
+   "hazard3_alu": [
+    ["controllability", "cmp_is_unsigned", "hazard3_alu.v:44.6-44.21"],
+    ["controllability", "ctz_clz [5]", "hazard3_alu.v:89.19-89.26"],
+    ["observability", "op_a_rev [0]", "hazard3_alu.v:78.18-78.26"],
+    ["observability", "op_a_shifted [0]", "hazard3_alu.v:33.19-33.31"],
+    ["observability", "shift_dout [0]", "hazard3_alu.v:56.19-56.29"],
+    ["controllability", "xperm8 [0]", "hazard3_alu.v:135.18-135.24"]
+   ],
+   "hazard3_branchcmp": [
+    ["observability", "cir [13]", "hazard3_branchcmp.v:21.28-21.31"],
+    ["controllability", "cmp", "hazard3_branchcmp.v:24.28-24.31"],
+    ["observability", "cmp_is_unsigned", "hazard3_branchcmp.v:40.6-40.21"],
+    ["observability", "diff [31]", "hazard3_branchcmp.v:29.19-29.23"]
+   ],
+   "hazard3_core": [
+    ["observability", "bus_dph_exokay_d", "hazard3_core.v:51.29-51.45"],
+    ["observability", "has_muldiv.x_muldiv_op_rdy", ""],
+    ["observability", "m_sleep_stall_release", "hazard3_core.v:487.6-487.27"],
+    ["controllability", "mw_local_exclusive_reserved", "hazard3_core.v:618.5-618.32"],
+    ["controllability", "x_stall_on_exclusive_overlap", "hazard3_core.v:424.6-424.34"],
+    ["controllability", "xm_no_pc_increment", "hazard3_core.v:404.22-404.40"]
+   ],
+   "hazard3_cpu_1port": [
+    ["controllability", "bus_active_dph_s", "hazard3_cpu_1port.v:226.5-226.21"],
+    ["observability", "bus_gnt_ids_prev [0]", "hazard3_cpu_1port.v:199.11-199.27"],
+    ["observability", "core_aph_req_i", "hazard3_cpu_1port.v:97.19-97.33"],
+    ["controllability", "dbg_sbus_err", "hazard3_cpu_1port.v:79.28-79.40"],
+    ["controllability", "dbg_sbus_rdy", "hazard3_cpu_1port.v:78.28-78.40"],
+    ["observability", "dbg_sbus_vld", "hazard3_cpu_1port.v:77.28-77.40"]
+   ],
+   "hazard3_csr": [
+    ["controllability", "dbg_data0_wen", "hazard3_csr.v:34.28-34.41"],
+    ["observability", "delay_irq_entry", "hazard3_csr.v:87.29-87.44"],
+    ["observability", "loadstore_dphase_pending", "hazard3_csr.v:83.29-83.53"],
+    ["controllability", "mepc [0]", "hazard3_csr.v:301.16-301.20"],
+    ["observability", "standard_irq_num [1]", "hazard3_csr.v:1447.12-1447.28"],
+    ["controllability", "vector_sel [2]", "hazard3_csr.v:1460.12-1460.22"]
+   ],
+   "hazard3_decode": [
+    ["controllability", "d_sleep_wfi", "hazard3_decode.v:70.30-70.41"],
+    ["observability", "fd_cir_invalid_16bit", "hazard3_decode.v:21.30-21.50"],
+    ["observability", "fd_cir_is_uop", "hazard3_decode.v:22.30-22.43"],
+    ["observability", "fd_cir_uop_no_pc_update", "hazard3_decode.v:24.30-24.53"],
+    ["controllability", "raw_except [0]", "hazard3_decode.v:339.22-339.32"],
+    ["controllability", "raw_sleep_wfi", "hazard3_decode.v:340.22-340.35"]
+   ],
+   "hazard3_frontend": [
+    ["controllability", "cir_is_uop", "hazard3_frontend.v:61.27-61.37"],
+    ["controllability", "cir_uop_atomic", "hazard3_frontend.v:64.27-64.41"],
+    ["controllability", "cir_uop_no_pc_update", "hazard3_frontend.v:63.27-63.47"],
+    ["observability", "fifo_break_any[1] [1]", "hazard3_frontend.v:151.22-151.36"],
+    ["observability", "fifo_break_d_mode[1] [1]", "hazard3_frontend.v:152.22-152.39"],
+    ["observability", "fifo_mem[1] [0]", "hazard3_frontend.v:149.22-149.30"]
+   ],
+   "hazard3_instr_decompress": [
+    ["observability", "imm_c_lb [20]", "hazard3_instr_decompress.v:87.13-87.21"],
+    ["observability", "imm_c_lh [21]", "hazard3_instr_decompress.v:94.13-94.21"],
+    ["observability", "instr_in [16]", "hazard3_instr_decompress.v:16.21-16.29"],
+    ["controllability", "zcmp_pop_lw_instr [28]", "hazard3_instr_decompress.v:160.13-160.30"],
+    ["controllability", "zcmp_pop_stack_adj_instr [27]", "hazard3_instr_decompress.v:169.13-169.37"],
+    ["controllability", "zcmp_stack_lw_offset [8]", "hazard3_instr_decompress.v:147.13-147.33"]
+   ],
+   "hazard3_muldiv_seq": [
+    ["controllability", "accum_incr_h", "hazard3_muldiv_seq.v:86.6-86.18"],
+    ["controllability", "neg_l_borrow", "hazard3_muldiv_seq.v:96.18-96.30"],
+    ["observability", "neg_l_borrow", "hazard3_muldiv_seq.v:96.18-96.30"],
+    ["observability", "op [0]", "hazard3_muldiv_seq.v:27.28-27.30"],
+    ["observability", "op_r [0]", "hazard3_muldiv_seq.v:58.19-58.23"],
+    ["controllability", "sign_postadj_carry", "hazard3_muldiv_seq.v:128.5-128.23"]
+   ],
+   "hazard3_onehot_encode": [
+    ["controllability", "gnt [0]", "hazard3_onehot_encode.v:16.26-16.29"],
+    ["observability", "req [31]", "hazard3_onehot_encode.v:15.26-15.29"]
+   ],
+   "hazard3_onehot_priority": [
+    ["controllability", "gnt [31]", "hazard3_onehot_priority.v:17.26-17.29"],
+    ["observability", "req [29]", "hazard3_onehot_priority.v:16.26-16.29"]
+   ],
+   "hazard3_power_ctrl": [
+    ["observability", "allow_sleep_on_block", "hazard3_power_ctrl.v:33.27-33.47"],
+    ["controllability", "block_wakeup_req", "hazard3_power_ctrl.v:56.19-56.35"],
+    ["observability", "block_wakeup_req_pulse", "hazard3_power_ctrl.v:42.27-42.49"],
+    ["observability", "pwrup_ack", "hazard3_power_ctrl.v:21.27-21.36"],
+    ["controllability", "stall_release", "hazard3_power_ctrl.v:43.27-43.40"],
+    ["controllability", "state [0]", "hazard3_power_ctrl.v:55.19-55.24"]
+   ],
+   "hazard3_regfile_1w2r": [
+    ["observability", "waddr [0]", "hazard3_regfile_1w2r.v:23.26-23.31"],
+    ["observability", "waddr_masked [0]", "hazard3_regfile_1w2r.v:33.12-33.24"],
+    ["observability", "wdata [0]", "hazard3_regfile_1w2r.v:24.26-24.31"]
+   ],
+   "hazard3_shift_barrel": [
+    ["observability", "arith", "hazard3_shift_barrel.v:21.27-21.32"],
+    ["observability", "din [1]", "hazard3_shift_barrel.v:17.27-17.30"],
+    ["controllability", "dout [0]", "hazard3_shift_barrel.v:22.27-22.31"],
+    ["controllability", "sext", "hazard3_shift_barrel.v:27.5-27.9"],
+    ["observability", "shamt [0]", "hazard3_shift_barrel.v:18.27-18.32"],
+    ["controllability", "shift_accum [0]", "hazard3_shift_barrel.v:26.18-26.29"]
+   ]
+  },
+  "unused": {
+   "hazard3_alu": [
+    ["unused", "cmp", "hazard3_alu.v:19.28-19.31"],
+    ["unused", "funct7_32b [0]", "hazard3_alu.v:14.28-14.38"],
+    ["unused", "funct7_32b [6:4]", "hazard3_alu.v:14.28-14.38"]
+   ],
+   "hazard3_branchcmp": [
+    ["unused", "cir [12:0]", "hazard3_branchcmp.v:21.28-21.31"],
+    ["unused", "cir [31:15]", "hazard3_branchcmp.v:21.28-21.31"],
+    ["unused", "diff [30:0]", "hazard3_branchcmp.v:29.19-29.23"]
+   ],
+   "hazard3_core": [
+    ["unused", "d_no_pc_increment", "hazard3_core.v:279.22-279.39"],
+    ["unused", "f_pmp_i_addr [31:0]", "hazard3_core.v:154.22-154.34"],
+    ["unused", "f_pmp_i_m_mode", "hazard3_core.v:155.22-155.36"],
+    ["unused", "f_trigger_addr [31:0]", "hazard3_core.v:158.22-158.36"],
+    ["unused", "f_trigger_m_mode", "hazard3_core.v:159.22-159.38"],
+    ["unused", "fd_cir_raw [31:0]", "hazard3_core.v:126.22-126.32"],
+    ["unused", "m_trig_event_exception", "hazard3_core.v:1016.19-1016.41"],
+    ["unused", "m_trig_event_interrupt", "hazard3_core.v:1015.19-1015.41"],
+    ["unused", "m_trig_event_trap_cause [3:0]", "hazard3_core.v:1017.19-1017.42"],
+    ["unused", "x_alu_cmp", "hazard3_core.v:385.22-385.31"],
+    ["unused", "x_pmp_cfg_addr [11:0]", "hazard3_core.v:958.19-958.33"],
+    ["unused", "x_pmp_cfg_wdata [31:0]", "hazard3_core.v:960.19-960.34"],
+    ["unused", "x_pmp_cfg_wen", "hazard3_core.v:959.19-959.32"],
+    ["unused", "x_trig_cfg_addr [11:0]", "hazard3_core.v:1009.19-1009.34"],
+    ["unused", "x_trig_cfg_wdata [31:0]", "hazard3_core.v:1011.19-1011.35"],
+    ["unused", "x_trig_cfg_wen", "hazard3_core.v:1010.19-1010.33"],
+    ["unused", "x_trig_m_en", "hazard3_core.v:1013.19-1013.30"]
+   ],
+   "hazard3_csr": [
+    ["unused", "dbg_data0_rdata [31:0]", "hazard3_csr.v:32.28-32.43"],
+    ["unused", "dbg_req_halt", "hazard3_csr.v:25.28-25.40"],
+    ["unused", "dbg_req_resume", "hazard3_csr.v:27.28-27.42"],
+    ["unused", "exit_debug_mode", "hazard3_csr.v:160.6-160.21"],
+    ["unused", "irq_ctrl_rdata [31:0]", "hazard3_csr.v:432.17-432.31"],
+    ["unused", "match_drw", "hazard3_csr.v:734.6-734.15"],
+    ["unused", "match_uro", "hazard3_csr.v:738.6-738.15"],
+    ["unused", "match_urw", "hazard3_csr.v:737.6-737.15"],
+    ["unused", "pmp_cfg_addr [11:0]", "hazard3_csr.v:111.29-111.41"],
+    ["unused", "pmp_cfg_rdata [31:0]", "hazard3_csr.v:114.29-114.42"],
+    ["unused", "pmp_cfg_wdata [31:0]", "hazard3_csr.v:113.29-113.42"],
+    ["unused", "ren_m_mode", "hazard3_csr.v:173.6-173.16"],
+    ["unused", "step_event", "hazard3_csr.v:1300.6-1300.16"],
+    ["unused", "trig_cfg_addr [11:0]", "hazard3_csr.v:117.29-117.42"],
+    ["unused", "trig_cfg_rdata [31:0]", "hazard3_csr.v:120.29-120.43"],
+    ["unused", "trig_cfg_wdata [31:0]", "hazard3_csr.v:119.29-119.43"],
+    ["unused", "trig_event_exception", "hazard3_csr.v:125.29-125.49"],
+    ["unused", "trig_event_interrupt", "hazard3_csr.v:124.29-124.49"],
+    ["unused", "trig_event_trap_cause [3:0]", "hazard3_csr.v:126.29-126.50"],
+    ["unused", "trig_m_en", "hazard3_csr.v:121.29-121.38"]
+   ],
+   "hazard3_decode": [
+    ["unused", "d_lspair_reg_sel", "hazard3_decode.v:272.6-272.22"],
+    ["unused", "d_no_pc_increment", "hazard3_decode.v:73.30-73.47"],
+    ["unused", "fd_cir_uop_atomic", "hazard3_decode.v:25.30-25.47"]
+   ],
+   "hazard3_frontend": [
+    ["unused", "btb_clear", "hazard3_frontend.v:46.27-46.36"],
+    ["unused", "btb_match_now", "hazard3_frontend.v:324.6-324.19"],
+    ["unused", "btb_set", "hazard3_frontend.v:42.27-42.34"],
+    ["unused", "btb_set_src_addr [31:0]", "hazard3_frontend.v:43.27-43.43"],
+    ["unused", "btb_set_src_size", "hazard3_frontend.v:44.27-44.43"],
+    ["unused", "btb_set_target_addr [31:0]", "hazard3_frontend.v:45.27-45.46"],
+    ["unused", "btb_src_addr [0]", "hazard3_frontend.v:249.19-249.31"],
+    ["unused", "btb_valid", "hazard3_frontend.v:252.19-252.28"],
+    ["unused", "cir_raw [31:0]", "hazard3_frontend.v:51.27-51.34"],
+    ["unused", "dbg_instr_data_vld", "hazard3_frontend.v:100.27-100.45"],
+    ["unused", "delay_first_fetch", "hazard3_frontend.v:83.27-83.44"],
+    ["unused", "have_decompress.cir_uop_nonfinal_next", ""],
+    ["unused", "have_decompress.decomp_uop_atomic", ""],
+    ["unused", "have_decompress.decomp_uop_no_pc_update", ""],
+    ["unused", "jump_priv", "hazard3_frontend.v:35.27-35.36"],
+    ["unused", "jump_target [0]", "hazard3_frontend.v:34.27-34.38"],
+    ["unused", "pmp_i_addr [31:0]", "hazard3_frontend.v:104.27-104.37"],
+    ["unused", "pmp_i_kill", "hazard3_frontend.v:106.27-106.37"],
+    ["unused", "pmp_i_m_mode", "hazard3_frontend.v:105.27-105.39"],
+    ["unused", "pmp_trigger_check_dph_addr [31:0]", "hazard3_frontend.v:497.19-497.45"],
+    ["unused", "pmp_trigger_check_dph_m_mode", "hazard3_frontend.v:498.19-498.47"],
+    ["unused", "trigger_addr [31:0]", "hazard3_frontend.v:109.27-109.39"],
+    ["unused", "trigger_break_any [1:0]", "hazard3_frontend.v:111.27-111.44"],
+    ["unused", "trigger_break_d_mode [1:0]", "hazard3_frontend.v:112.27-112.47"],
+    ["unused", "trigger_m_mode", "hazard3_frontend.v:110.27-110.41"]
+   ],
+   "hazard3_instr_decompress": [
+    ["unused", "clk", "hazard3_instr_decompress.v:13.21-13.24"],
+    ["unused", "instr_out_uop_atomic", "hazard3_instr_decompress.v:29.21-29.41"],
+    ["unused", "rst_n", "hazard3_instr_decompress.v:14.21-14.26"],
+    ["unused", "uop_atomic", "hazard3_instr_decompress.v:122.6-122.16"],
+    ["unused", "uop_ctr_nxt [3:0]", "hazard3_instr_decompress.v:124.12-124.23"],
+    ["unused", "zcmp_pop_lw_instr [31:0]", "hazard3_instr_decompress.v:160.13-160.30"],
+    ["unused", "zcmp_pop_stack_adj_instr [31:0]", "hazard3_instr_decompress.v:169.13-169.37"],
+    ["unused", "zcmp_push_stack_adj_instr [31:0]", "hazard3_instr_decompress.v:164.13-164.38"],
+    ["unused", "zcmp_push_sw_instr [31:0]", "hazard3_instr_decompress.v:156.13-156.31"],
+    ["unused", "zcmp_rlist_invalid", "hazard3_instr_decompress.v:137.12-137.30"],
+    ["unused", "zcmp_sa01_invalid", "hazard3_instr_decompress.v:177.12-177.29"],
+    ["unused", "zcmp_sa01_r1s [4:0]", "hazard3_instr_decompress.v:174.12-174.25"],
+    ["unused", "zcmp_sa01_r2s [4:0]", "hazard3_instr_decompress.v:175.12-175.25"]
+   ],
+   "hazard3_regfile_1w2r": [
+    ["unused", "rst_n", "hazard3_regfile_1w2r.v:15.13-15.18"]
+   ],
+   "hazard3_shift_barrel": [
+    ["unused", "rotate", "hazard3_shift_barrel.v:20.27-20.33"]
+   ]
+  },
+  "xsource": {
+   "hazard3_decode": [
+    ["assign", "d_addr_offs [31:0]", "hazard3_decode.v:67.30-67.41"]
+   ]
+  }
+ }
+}

@@ -1,0 +1,436 @@
+{
+ "core": "zipcpu",
+ "status": "ok",
+ "top": "zipsystem",
+ "violations": 287,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dftscore": 6, "dftx": 5, "rstenable": 13, "rststyle": 3, "stuck": 10, "testability": 155, "unused": 29, "xctrl": 66},
+ "findings": {
+  "dftscore": {
+   "zipcounter": [
+    ["module", "o_int", "zipcounter.v:73.16-73.21"]
+   ],
+   "zipdma_ctrl": [
+    ["module", "int_sel [0]", "zipdma_ctrl.v:94.12-94.19"]
+   ],
+   "zipdma_fsm": [
+    ["module", "o_dma_err", "zipdma_fsm.v:59.17-59.26"]
+   ],
+   "zipdma_rxgears": [
+    ["module", "m_last", "zipdma_rxgears.v:83.18-83.24"]
+   ],
+   "zipdma_s2mm": [
+    ["module", "o_wr_data [0]", "zipdma_s2mm.v:80.23-80.32"]
+   ],
+   "zipsystem": [
+    ["design", "r_mmus_ack", "zipsystem.v:1613.6-1613.16"]
+   ]
+  },
+  "dftx": {
+   "dcache": [
+    ["memory", "last_tag [0]", "dcache.v:190.20-190.28"],
+    ["memory", "o_data [0]", "dcache.v:133.31-133.37"],
+    ["memory", "o_data [0]", "dcache.v:133.31-133.37"]
+   ],
+   "pfcache": [
+    ["memory", "needload", "pfcache.v:159.26-159.34"]
+   ],
+   "zipcore": [
+    ["memory", "r_op_Bv [0]", "zipcore.v:266.22-266.29"]
+   ]
+  },
+  "rstenable": {
+   "dcache": [
+    ["follower", "last_tag_valid", "dcache.v:191.8-191.22"],
+    ["follower", "r_cachable", "dcache.v:209.6-209.16"]
+   ],
+   "div": [
+    ["follower", "zero_divisor", "div.v:128.8-128.20"]
+   ],
+   "wbwatchdog": [
+    ["follower", "r_value [13:0]", "wbwatchdog.v:63.17-63.24"]
+   ],
+   "zipdma_ctrl": [
+    ["follower", "r_busy", "zipdma_ctrl.v:93.39-93.45"]
+   ],
+   "zipdma_mm2s": [
+    ["follower", "pre_shift [1:0]", "zipdma_mm2s.v:126.18-126.27"],
+    ["follower", "r_addr [31:0]", "zipdma_mm2s.v:132.26-132.32"],
+    ["follower", "r_inc", "zipdma_mm2s.v:129.8-129.13"],
+    ["follower", "r_size [1:0]", "zipdma_mm2s.v:130.13-130.19"],
+    ["follower", "r_transferlen [10:0]", "zipdma_mm2s.v:131.19-131.32"],
+    ["follower", "rdack_len [10:0]", "zipdma_mm2s.v:124.30-124.39"],
+    ["follower", "rdack_size [2:0]", "zipdma_mm2s.v:108.41-108.51"],
+    ["follower", "rdack_subaddr [1:0]", "zipdma_mm2s.v:113.27-113.40"]
+   ]
+  },
+  "rststyle": {
+   "pfcache": [
+    ["polarity", "bus_abort", "pfcache.v:160.5-160.14"]
+   ],
+   "zipdma_mm2s": [
+    ["polarity", "m_bytes [0]", "zipdma_mm2s.v:122.16-122.23"]
+   ],
+   "zipdma_s2mm": [
+    ["polarity", "o_busy", "zipdma_s2mm.v:60.16-60.22"]
+   ]
+  },
+  "stuck": {
+   "icontrol": [
+    ["constant", "o_wb_data [30:7]", "icontrol.v:91.23-91.32"],
+    ["constant", "o_wb_data [30:8]", "icontrol.v:91.23-91.32"]
+   ],
+   "idecode": [
+    ["constant", "GEN_EARLY_BRANCH_LOGIC.r_branch_pc [1:0]", ""],
+    ["constant", "o_FP", "idecode.v:75.33-75.37"],
+    ["constant", "o_pc [0]", "idecode.v:67.25-67.29"],
+    ["constant", "o_sim", "idecode.v:82.15-82.20"],
+    ["constant", "o_sim_immv [22:0]", "idecode.v:83.21-83.31"]
+   ],
+   "zipcore": [
+    ["constant", "op_valid_fpu", "zipcore.v:259.21-259.33"],
+    ["constant", "pf_pc [1:0]", "zipcore.v:195.17-195.22"],
+    ["constant", "wr_index [2]", "zipcore.v:349.12-349.20"]
+   ]
+  },
+  "testability": {
+   "busdelay": [
+    ["observability", "SKIDBUFFER.r_addr [0]", ""],
+    ["observability", "SKIDBUFFER.r_data [0]", ""],
+    ["observability", "SKIDBUFFER.r_sel [0]", ""],
+    ["controllability", "SKIDBUFFER.r_stb", ""],
+    ["controllability", "o_wb_ack", "busdelay.v:84.16-84.24"],
+    ["controllability", "o_wb_stall", "busdelay.v:83.17-83.27"]
+   ],
+   "cpuops": [
+    ["controllability", "o_f [0]", "cpuops.v:53.21-53.24"],
+    ["observability", "w_asr_result [0]", "cpuops.v:78.29-78.41"],
+    ["controllability", "w_lsl_result [0]", "cpuops.v:78.43-78.55"],
+    ["observability", "w_lsl_result [0]", "cpuops.v:78.43-78.55"],
+    ["observability", "w_lsr_result [0]", "cpuops.v:78.15-78.27"],
+    ["controllability", "z", "cpuops.v:75.7-75.8"]
+   ],
+   "dcache": [
+    ["controllability", "OPT_PIPE_FIFO.rdaddr [4]", ""],
+    ["observability", "end_of_line", "dcache.v:164.26-164.37"],
+    ["controllability", "last_tag_valid", "dcache.v:191.8-191.22"],
+    ["observability", "npending [0]", "dcache.v:168.13-168.21"],
+    ["controllability", "r_dvalid", "dcache.v:209.28-209.36"],
+    ["observability", "wr_addr [0]", "dcache.v:176.17-176.24"]
+   ],
+   "div": [
+    ["observability", "i_denominator [31]", "div.v:107.38-107.51"],
+    ["observability", "i_numerator [27]", "div.v:107.25-107.36"],
+    ["controllability", "last_bit", "div.v:126.36-126.44"],
+    ["controllability", "o_flags [2]", "div.v:111.21-111.28"],
+    ["controllability", "o_quotient [17]", "div.v:110.25-110.35"],
+    ["observability", "r_dividend [26]", "div.v:122.19-122.29"]
+   ],
+   "icontrol": [
+    ["observability", "disable_ints", "icontrol.v:104.32-104.44"],
+    ["observability", "disable_ints", "icontrol.v:104.32-104.44"],
+    ["observability", "i_wb_data [0]", "icontrol.v:88.23-88.32"],
+    ["observability", "i_wb_data [0]", "icontrol.v:88.23-88.32"],
+    ["observability", "i_wb_we", "icontrol.v:87.36-87.43"],
+    ["observability", "i_wb_we", "icontrol.v:87.36-87.43"],
+    ["controllability", "o_interrupt", "icontrol.v:93.16-93.27"],
+    ["controllability", "o_interrupt", "icontrol.v:93.16-93.27"],
+    ["controllability", "o_wb_data [31]", "icontrol.v:91.23-91.32"],
+    ["controllability", "o_wb_data [31]", "icontrol.v:91.23-91.32"],
+    ["controllability", "r_int_enable [0]", "icontrol.v:100.20-100.32"],
+    ["controllability", "r_int_enable [0]", "icontrol.v:100.20-100.32"]
+   ],
+   "idecode": [
+    ["controllability", "GEN_EARLY_BRANCH_LOGIC.r_branch_pc [0]", ""],
+    ["observability", "GEN_OPIPE.r_insn_is_pipeable", ""],
+    ["observability", "insn_is_pipeable", "idecode.v:123.8-123.24"],
+    ["controllability", "o_FP", "idecode.v:75.33-75.37"],
+    ["observability", "r_nxt_half [2]", "idecode.v:115.13-115.23"],
+    ["controllability", "w_ljmp", "idecode.v:111.8-111.14"]
+   ],
+   "iscachable": [
+    ["observability", "i_addr [28]", "iscachable.v:52.23-52.29"]
+   ],
+   "mpyop": [
+    ["controllability", "MPN2.MPY3CK.mpypipe [1]", ""],
+    ["observability", "MPN2.MPY3CK.r_mpy_a_input [0]", ""],
+    ["observability", "MPN2.MPY3CK.r_mpy_b_input [0]", ""],
+    ["observability", "MPN2.MPY3CK.u_mpy_a_input [0]", ""],
+    ["controllability", "o_busy", "mpyop.v:71.16-71.22"],
+    ["controllability", "o_valid", "mpyop.v:70.16-70.23"]
+   ],
+   "pfcache": [
+    ["observability", "i_wb_err", "pfcache.v:108.38-108.46"],
+    ["observability", "last_ack", "pfcache.v:159.16-159.24"],
+    ["controllability", "last_addr", "pfcache.v:159.36-159.45"],
+    ["observability", "last_addr", "pfcache.v:159.36-159.45"],
+    ["controllability", "r_v", "pfcache.v:136.9-136.12"],
+    ["controllability", "r_v_from_last", "pfcache.v:142.21-142.34"]
+   ],
+   "sfifo": [
+    ["observability", "i_rd", "sfifo.v:46.15-46.19"],
+    ["controllability", "o_full", "sfifo.v:42.17-42.23"],
+    ["controllability", "rd_addr [8]", "sfifo.v:69.26-69.33"],
+    ["observability", "rd_addr [8]", "sfifo.v:69.26-69.33"],
+    ["observability", "w_rd", "sfifo.v:72.7-72.11"],
+    ["controllability", "wr_addr [8]", "sfifo.v:69.17-69.24"]
+   ],
+   "wbarbiter": [
+    ["observability", "ALT.last_owner", ""],
+    ["observability", "i_a_adr [0]", "wbarbiter.v:81.25-81.32"],
+    ["observability", "i_a_cyc", "wbarbiter.v:80.16-80.23"],
+    ["controllability", "o_a_ack", "wbarbiter.v:84.28-84.35"],
+    ["controllability", "o_a_err", "wbarbiter.v:84.37-84.44"],
+    ["controllability", "o_a_stall", "wbarbiter.v:84.17-84.26"]
+   ],
+   "wbdblpriarb": [
+    ["observability", "i_b_adr [0]", "wbdblpriarb.v:109.25-109.32"],
+    ["observability", "i_b_cyc_a", "wbdblpriarb.v:107.16-107.25"],
+    ["observability", "i_b_cyc_b", "wbdblpriarb.v:107.27-107.36"],
+    ["controllability", "o_b_ack", "wbdblpriarb.v:112.28-112.35"],
+    ["controllability", "o_b_err", "wbdblpriarb.v:112.37-112.44"],
+    ["controllability", "o_b_stall", "wbdblpriarb.v:112.17-112.26"]
+   ],
+   "wbpriarbiter": [
+    ["observability", "i_b_adr [0]", "wbpriarbiter.v:82.25-82.32"],
+    ["observability", "i_b_dat [0]", "wbpriarbiter.v:83.25-83.32"],
+    ["observability", "i_b_sel [0]", "wbpriarbiter.v:84.27-84.34"],
+    ["controllability", "o_b_ack", "wbpriarbiter.v:85.28-85.35"],
+    ["controllability", "o_b_err", "wbpriarbiter.v:85.37-85.44"],
+    ["controllability", "o_b_stall", "wbpriarbiter.v:85.17-85.26"]
+   ],
+   "wbwatchdog": [
+    ["observability", "i_reset", "wbwatchdog.v:55.22-55.29"],
+    ["observability", "i_timeout [0]", "wbwatchdog.v:57.25-57.34"],
+    ["controllability", "o_int", "wbwatchdog.v:59.15-59.20"],
+    ["observability", "r_value [0]", "wbwatchdog.v:63.17-63.24"]
+   ],
+   "zipcore": [
+    ["controllability", "GEN_IHALT_PHASE.r_ihalt_phase", ""],
+    ["observability", "GEN_PENDING_INTERRUPT.r_user_stepped", ""],
+    ["controllability", "bvsrc [2]", "zipcore.v:899.12-899.17"],
+    ["observability", "op_Fl [3]", "zipcore.v:274.13-274.18"],
+    ["controllability", "op_valid_fpu", "zipcore.v:259.21-259.33"],
+    ["observability", "stepped", "zipcore.v:174.4-174.11"]
+   ],
+   "zipcounter": [
+    ["observability", "i_event", "zipcounter.v:64.32-64.39"],
+    ["observability", "i_wb_data [0]", "zipcounter.v:67.25-67.34"],
+    ["observability", "i_wb_we", "zipcounter.v:66.36-66.43"],
+    ["controllability", "o_int", "zipcounter.v:73.16-73.21"],
+    ["controllability", "o_wb_ack", "zipcounter.v:70.16-70.24"],
+    ["controllability", "o_wb_data [21]", "zipcounter.v:71.25-71.34"]
+   ],
+   "zipdma_ctrl": [
+    ["observability", "i_data [10]", "zipdma_ctrl.v:59.31-59.37"],
+    ["observability", "i_dma_int [0]", "zipdma_ctrl.v:86.21-86.30"],
+    ["controllability", "o_dma_abort", "zipdma_ctrl.v:71.17-71.28"],
+    ["controllability", "o_dma_request", "zipdma_ctrl.v:70.17-70.30"],
+    ["controllability", "o_length [0]", "zipdma_ctrl.v:75.32-75.40"],
+    ["observability", "r_zero_len", "zipdma_ctrl.v:93.27-93.37"]
+   ],
+   "zipdma_fsm": [
+    ["controllability", "fsm_state [0]", "zipdma_fsm.v:100.14-100.23"],
+    ["observability", "fsm_state [0]", "zipdma_fsm.v:100.14-100.23"],
+    ["observability", "i_mm2s_inc", "zipdma_fsm.v:73.17-73.27"],
+    ["observability", "i_s2mm_inc", "zipdma_fsm.v:83.17-83.27"],
+    ["controllability", "o_dma_err", "zipdma_fsm.v:59.17-59.26"],
+    ["controllability", "o_s2mm_request", "zipdma_fsm.v:80.17-80.31"]
+   ],
+   "zipdma_mm2s": [
+    ["controllability", "fill [3]", "zipdma_mm2s.v:118.18-118.22"],
+    ["controllability", "next_addr [32]", "zipdma_mm2s.v:111.24-111.33"],
+    ["observability", "nxtstb_size [0]", "zipdma_mm2s.v:108.16-108.27"],
+    ["observability", "r_addr [0]", "zipdma_mm2s.v:132.26-132.32"],
+    ["observability", "r_transferlen [0]", "zipdma_mm2s.v:131.19-131.32"],
+    ["controllability", "r_wrap", "zipdma_mm2s.v:110.9-110.15"]
+   ],
+   "zipdma_rxgears": [
+    ["controllability", "M_DATA [0]", "zipdma_rxgears.v:70.24-70.30"],
+    ["controllability", "M_LAST", "zipdma_rxgears.v:73.17-73.23"],
+    ["observability", "S_DATA [0]", "zipdma_rxgears.v:61.23-61.29"],
+    ["controllability", "m_last", "zipdma_rxgears.v:83.18-83.24"],
+    ["observability", "shift [0]", "zipdma_rxgears.v:86.19-86.24"],
+    ["observability", "sreg [0]", "zipdma_rxgears.v:81.18-81.22"]
+   ],
+   "zipdma_s2mm": [
+    ["controllability", "addr_overflow", "zipdma_s2mm.v:114.9-114.22"],
+    ["observability", "i_inc", "zipdma_s2mm.v:61.16-61.21"],
+    ["observability", "i_size [0]", "zipdma_s2mm.v:62.21-62.27"],
+    ["controllability", "next_addr [32]", "zipdma_s2mm.v:104.24-104.33"],
+    ["observability", "r_inc", "zipdma_s2mm.v:101.9-101.14"],
+    ["controllability", "wb_pipeline_full", "zipdma_s2mm.v:113.9-113.25"]
+   ],
+   "zipdma_txgears": [
+    ["controllability", "M_LAST", "zipdma_txgears.v:73.17-73.23"],
+    ["observability", "S_LAST", "zipdma_txgears.v:64.16-64.22"],
+    ["observability", "fill [0]", "zipdma_txgears.v:87.25-87.29"],
+    ["controllability", "m_last", "zipdma_txgears.v:85.17-85.23"],
+    ["controllability", "r_last", "zipdma_txgears.v:85.25-85.31"],
+    ["observability", "r_last", "zipdma_txgears.v:85.25-85.31"]
+   ],
+   "zipjiffies": [
+    ["observability", "i_wb_data [0]", "zipjiffies.v:80.25-80.34"],
+    ["observability", "i_wb_we", "zipjiffies.v:79.36-79.43"],
+    ["controllability", "int_now", "zipjiffies.v:95.28-95.35"],
+    ["controllability", "o_wb_data [27]", "zipjiffies.v:85.26-85.35"],
+    ["controllability", "r_counter [27]", "zipjiffies.v:93.18-93.27"],
+    ["observability", "till_wb [0]", "zipjiffies.v:97.24-97.31"]
+   ],
+   "zipsystem": [
+    ["observability", "ACCOUNTING_COUNTERS.uic_data [0]", ""],
+    ["observability", "ACCOUNTING_COUNTERS.uoc_data [0]", ""],
+    ["observability", "ACCOUNTING_COUNTERS.upc_data [0]", ""],
+    ["controllability", "cmd_clear_cache", "zipsystem.v:455.39-455.54"],
+    ["controllability", "cmd_halt", "zipsystem.v:455.19-455.27"],
+    ["controllability", "cpu_halt", "zipsystem.v:461.20-461.28"]
+   ],
+   "ziptimer": [
+    ["controllability", "GEN_RELOAD.r_auto_reload", ""],
+    ["controllability", "GEN_RELOAD.r_interval_count [0]", ""],
+    ["observability", "GEN_RELOAD.r_interval_count [0]", ""],
+    ["observability", "i_wb_data [0]", "ziptimer.v:83.23-83.32"],
+    ["observability", "interval_count [0]", "ziptimer.v:103.18-103.32"],
+    ["controllability", "o_int", "ziptimer.v:90.15-90.20"],
+    ["controllability", "o_int", "ziptimer.v:90.15-90.20"],
+    ["controllability", "o_wb_data [30]", "ziptimer.v:88.24-88.33"],
+    ["observability", "r_running", "ziptimer.v:96.8-96.17"],
+    ["controllability", "r_value [30]", "ziptimer.v:98.17-98.24"],
+    ["observability", "r_zero", "ziptimer.v:97.8-97.22"],
+    ["observability", "r_zero", "ziptimer.v:97.8-97.22"]
+   ]
+  },
+  "unused": {
+   "idecode": [
+    ["unused", "w_mpy", "idecode.v:103.54-103.59"]
+   ],
+   "zipcore": [
+    ["unused", "GEN_DEBUG_PORT.dbg_wb_addr [27:0]", ""],
+    ["unused", "alu_sim", "zipcore.v:289.8-289.15"],
+    ["unused", "alu_sim_immv [22:0]", "zipcore.v:290.14-290.26"],
+    ["unused", "cpu_sim", "zipcore.v:1933.8-1933.15"],
+    ["unused", "dcd_FP", "zipcore.v:227.30-227.36"],
+    ["unused", "op_sim", "zipcore.v:287.8-287.14"],
+    ["unused", "op_sim_immv [22:0]", "zipcore.v:288.14-288.25"]
+   ],
+   "zipcounter": [
+    ["unused", "o_wb_stall", "zipcounter.v:69.17-69.27"]
+   ],
+   "zipjiffies": [
+    ["unused", "till_when [30:0]", "zipjiffies.v:97.34-97.43"]
+   ],
+   "zipsystem": [
+    ["unused", "ACCOUNTING_COUNTERS.mic_ack", ""],
+    ["unused", "ACCOUNTING_COUNTERS.mic_stall", ""],
+    ["unused", "ACCOUNTING_COUNTERS.moc_ack", ""],
+    ["unused", "ACCOUNTING_COUNTERS.moc_stall", ""],
+    ["unused", "ACCOUNTING_COUNTERS.mpc_ack", ""],
+    ["unused", "ACCOUNTING_COUNTERS.mpc_stall", ""],
+    ["unused", "ACCOUNTING_COUNTERS.mtc_ack", ""],
+    ["unused", "ACCOUNTING_COUNTERS.mtc_stall", ""],
+    ["unused", "ACCOUNTING_COUNTERS.uic_ack", ""],
+    ["unused", "ACCOUNTING_COUNTERS.uic_stall", ""],
+    ["unused", "ACCOUNTING_COUNTERS.uoc_ack", ""],
+    ["unused", "ACCOUNTING_COUNTERS.uoc_stall", ""],
+    ["unused", "ACCOUNTING_COUNTERS.upc_ack", ""],
+    ["unused", "ACCOUNTING_COUNTERS.upc_stall", ""],
+    ["unused", "ACCOUNTING_COUNTERS.utc_ack", ""],
+    ["unused", "ACCOUNTING_COUNTERS.utc_stall", ""],
+    ["unused", "dbg_cmd_data [1]", "zipsystem.v:450.23-450.35"],
+    ["unused", "dbg_cmd_data [31:6]", "zipsystem.v:450.23-450.35"],
+    ["unused", "dbg_cmd_strb [3:1]", "zipsystem.v:451.25-451.37"]
+   ]
+  },
+  "xctrl": {
+   "dcache": [
+    ["unreset_control", "c_waddr [2:0]", "dcache.v:188.17-188.24"],
+    ["unreset_control", "cached_iword [31:0]", "dcache.v:177.23-177.35"],
+    ["unreset_control", "cached_rword [31:0]", "dcache.v:177.37-177.49"],
+    ["unreset_control", "in_cache", "dcache.v:215.21-215.29"],
+    ["unreset_control", "last_tag [26:5]", "dcache.v:190.20-190.28"],
+    ["unreset_control", "last_tag [4:0]", "dcache.v:190.20-190.28"],
+    ["unreset_control", "o_wb_we", "dcache.v:139.15-139.22"],
+    ["unreset_control", "r_itag [26:0]", "dcache.v:216.20-216.26"],
+    ["unreset_control", "r_iv", "dcache.v:215.15-215.19"],
+    ["unreset_control", "wr_addr [0]", "dcache.v:176.17-176.24"],
+    ["unreset_control", "wr_addr [1]", "dcache.v:176.17-176.24"],
+    ["unreset_control", "wr_addr [2]", "dcache.v:176.17-176.24"],
+    ["unreset_control", "wr_addr [3]", "dcache.v:176.17-176.24"],
+    ["unreset_control", "wr_addr [4]", "dcache.v:176.17-176.24"],
+    ["unreset_control", "wr_addr [5]", "dcache.v:176.17-176.24"],
+    ["unreset_control", "wr_addr [6]", "dcache.v:176.17-176.24"]
+   ],
+   "div": [
+    ["unreset_control", "r_dividend [31]", "div.v:122.19-122.29"],
+    ["unreset_control", "r_dividend [32]", "div.v:122.19-122.29"],
+    ["unreset_control", "r_dividend [62:33]", "div.v:122.19-122.29"],
+    ["unreset_control", "zero_divisor", "div.v:128.8-128.20"]
+   ],
+   "idecode": [
+    ["unreset_control", "o_op [0]", "idecode.v:74.20-74.24"],
+    ["unreset_control", "r_nxt_half [0]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [10:9]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [11]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [14:12]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [1]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [2]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [5:3]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [6]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [7]", "idecode.v:115.13-115.23"],
+    ["unreset_control", "r_nxt_half [8]", "idecode.v:115.13-115.23"]
+   ],
+   "mpyop": [
+    ["unreset_control", "MPN2.MPY3CK.r_mpy_a_input [31:0]", ""],
+    ["unreset_control", "MPN2.MPY3CK.r_mpy_b_input [31:0]", ""]
+   ],
+   "pfcache": [
+    ["unreset_control", "isrc", "pfcache.v:157.8-157.12"],
+    ["unreset_control", "last_tag_lookup [29:3]", "pfcache.v:147.31-147.46"],
+    ["unreset_control", "pc_tag_lookup [29:3]", "pfcache.v:147.16-147.29"]
+   ],
+   "zipcore": [
+    ["unreset_control", "SET_OP_PC.r_op_pc [31:1]", ""],
+    ["unreset_control", "alu_reg [0]", "zipcore.v:302.12-302.19"],
+    ["unreset_control", "alu_reg [1]", "zipcore.v:302.12-302.19"],
+    ["unreset_control", "alu_reg [3:2]", "zipcore.v:302.12-302.19"],
+    ["unreset_control", "alu_reg [4]", "zipcore.v:302.12-302.19"],
+    ["unreset_control", "dbg_val [10]", "zipcore.v:330.13-330.20"],
+    ["unreset_control", "dbg_val [11]", "zipcore.v:330.13-330.20"],
+    ["unreset_control", "dbg_val [5]", "zipcore.v:330.13-330.20"],
+    ["unreset_control", "dbg_val [7]", "zipcore.v:330.13-330.20"],
+    ["unreset_control", "dbg_val [8]", "zipcore.v:330.13-330.20"],
+    ["unreset_control", "flags [3:0]", "zipcore.v:170.12-170.17"],
+    ["unreset_control", "iflags [3:0]", "zipcore.v:170.19-170.25"],
+    ["unreset_control", "op_wF", "zipcore.v:272.7-272.12"]
+   ],
+   "zipdma_ctrl": [
+    ["unreset_control", "r_busy", "zipdma_ctrl.v:93.39-93.45"]
+   ],
+   "zipdma_mm2s": [
+    ["unreset_control", "r_addr [1:0]", "zipdma_mm2s.v:132.26-132.32"],
+    ["unreset_control", "r_inc", "zipdma_mm2s.v:129.8-129.13"],
+    ["unreset_control", "r_size [1:0]", "zipdma_mm2s.v:130.13-130.19"],
+    ["unreset_control", "r_transferlen [10:0]", "zipdma_mm2s.v:131.19-131.32"],
+    ["unreset_control", "rdack_len [10:0]", "zipdma_mm2s.v:124.30-124.39"],
+    ["unreset_control", "rdack_size [0]", "zipdma_mm2s.v:108.41-108.51"],
+    ["unreset_control", "rdack_size [1]", "zipdma_mm2s.v:108.41-108.51"],
+    ["unreset_control", "rdack_size [2]", "zipdma_mm2s.v:108.41-108.51"],
+    ["unreset_control", "rdack_subaddr [0]", "zipdma_mm2s.v:113.27-113.40"]
+   ],
+   "zipdma_s2mm": [
+    ["unreset_control", "r_inc", "zipdma_s2mm.v:101.9-101.14"],
+    ["unreset_control", "r_size [1:0]", "zipdma_s2mm.v:102.14-102.20"]
+   ],
+   "zipjiffies": [
+    ["unreset_control", "int_when [31:0]", "zipjiffies.v:96.18-96.26"],
+    ["unreset_control", "till_wb [31:0]", "zipjiffies.v:97.24-97.31"],
+    ["unreset_control", "till_when [31]", "zipjiffies.v:97.34-97.43"]
+   ],
+   "zipsystem": [
+    ["unreset_control", "ack_idx [2:0]", "zipsystem.v:537.25-537.32"],
+    ["unreset_control", "dbg_pre_addr [1:0]", "zipsystem.v:1770.13-1770.25"]
+   ]
+  }
+ }
+}

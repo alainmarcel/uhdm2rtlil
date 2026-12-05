@@ -1,0 +1,696 @@
+{
+ "core": "snitch",
+ "status": "ok",
+ "top": "snitch_cc",
+ "violations": 509,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"casepragma": 1, "cdc": 49, "combloop": 4, "dftscore": 6, "dftx": 6, "multidriven": 9, "portwidth": 11, "rststyle": 28, "rstsync": 1, "stuck": 1, "testability": 178, "undriven": 9, "unused": 204, "xsource": 2},
+ "findings": {
+  "casepragma": {
+   "snitch": [
+    ["overlap", "acc_register_rd", "snitch.sv:490.10-490.25"]
+   ]
+  },
+  "cdc": {
+   "cc_fifo": [
+    ["logic", "mem_q", "cc_fifo.sv:53.37-53.42"],
+    ["logic", "mem_q", "cc_fifo.sv:53.37-53.42"],
+    ["logic", "mem_q [11:0]", "cc_fifo.sv:53.37-53.42"],
+    ["logic", "mem_q [15:0]", "cc_fifo.sv:53.37-53.42"],
+    ["logic", "mem_q [511:0]", "cc_fifo.sv:53.37-53.42"],
+    ["logic", "mem_q [7:0]", "cc_fifo.sv:53.37-53.42"],
+    ["logic", "mem_q [9:0]", "cc_fifo.sv:53.37-53.42"],
+    ["logic", "read_pointer_q", "cc_fifo.sv:48.42-48.56"],
+    ["logic", "read_pointer_q", "cc_fifo.sv:48.42-48.56"],
+    ["logic", "read_pointer_q", "cc_fifo.sv:48.42-48.56"],
+    ["logic", "read_pointer_q [1:0]", "cc_fifo.sv:48.42-48.56"],
+    ["logic", "read_pointer_q [1:0]", "cc_fifo.sv:48.42-48.56"],
+    ["logic", "read_pointer_q [2:0]", "cc_fifo.sv:48.42-48.56"],
+    ["logic", "status_cnt_q", "cc_fifo.sv:51.42-51.54"],
+    ["logic", "status_cnt_q", "cc_fifo.sv:51.42-51.54"],
+    ["logic", "status_cnt_q", "cc_fifo.sv:51.42-51.54"],
+    ["logic", "status_cnt_q [2:0]", "cc_fifo.sv:51.42-51.54"],
+    ["logic", "status_cnt_q [2:0]", "cc_fifo.sv:51.42-51.54"],
+    ["logic", "status_cnt_q [3:0]", "cc_fifo.sv:51.42-51.54"],
+    ["logic", "status_cnt_q [4:0]", "cc_fifo.sv:51.42-51.54"],
+    ["logic", "write_pointer_q", "cc_fifo.sv:48.75-48.90"],
+    ["logic", "write_pointer_q", "cc_fifo.sv:48.75-48.90"],
+    ["logic", "write_pointer_q", "cc_fifo.sv:48.75-48.90"],
+    ["logic", "write_pointer_q [1:0]", "cc_fifo.sv:48.75-48.90"],
+    ["logic", "write_pointer_q [1:0]", "cc_fifo.sv:48.75-48.90"],
+    ["logic", "write_pointer_q [2:0]", "cc_fifo.sv:48.75-48.90"],
+    ["logic", "write_pointer_q [3:0]", "cc_fifo.sv:48.75-48.90"]
+   ],
+   "cc_rr_arb_tree": [
+    ["logic", "gen_arbiter.gen_int_rr.gen_lock.lock_q", ""],
+    ["logic", "gen_arbiter.gen_int_rr.gen_lock.lock_q", ""],
+    ["logic", "gen_arbiter.gen_int_rr.gen_lock.lock_q", ""],
+    ["logic", "gen_arbiter.gen_int_rr.gen_lock.req_q [1]", ""],
+    ["logic", "gen_arbiter.gen_int_rr.gen_lock.req_q [2]", ""],
+    ["logic", "gen_arbiter.rr_q", ""],
+    ["logic", "gen_arbiter.rr_q [1:0]", ""],
+    ["logic", "gen_arbiter.rr_q [1:0]", ""]
+   ],
+   "cc_spill_register_flushable": [
+    ["logic", "gen_spill_reg.b_data_q", ""],
+    ["logic", "gen_spill_reg.b_full_q", ""]
+   ],
+   "cc_stream_fork": [
+    ["logic", "gen_oup_state[0].oup_state_q", ""],
+    ["logic", "gen_oup_state[1].oup_state_q", ""],
+    ["logic", "inp_state_q", "cc_stream_fork.sv:38.26-38.37"]
+   ],
+   "cc_stream_to_mem": [
+    ["logic", "cnt_q [3:0]", "cc_stream_to_mem.sv:63.16-63.21"]
+   ],
+   "snitch": [
+    ["logic", "dpc_q [31:0]", "snitch.sv:398.23-398.28"],
+    ["logic", "ie_q", "snitch.sv:377.21-377.25"],
+    ["logic", "mpp_q [1:0]", "snitch.sv:376.33-376.38"],
+    ["logic", "pc_q [31:0]", "snitch.sv:228.22-228.26"],
+    ["logic", "pie_q", "snitch.sv:378.22-378.27"],
+    ["logic", "priv_lvl_q [1:0]", "snitch.sv:389.38-389.48"],
+    ["logic", "sb_q [31:1]", "snitch.sv:256.50-256.54"]
+   ],
+   "snitch_regfile": [
+    ["logic", "mem [1023:32]", "snitch_regfile_ff.sv:29.43-29.46"]
+   ]
+  },
+  "combloop": {
+   "cc_stream_fifo": [
+    ["combloop", "push", "cc_stream_fifo.sv:42.11-42.15"]
+   ],
+   "cvxif_demux": [
+    ["combloop", "accept [0]", "cvxif_demux.sv:91.24-91.30"]
+   ],
+   "snitch": [
+    ["combloop", "trace_o [1548]", "snitch.sv:120.33-120.40"]
+   ],
+   "snitch_cc": [
+    ["combloop", "collective_mask [0]", "snitch_cc.sv:870.10-870.25"]
+   ]
+  },
+  "dftscore": {
+   "cc_fifo": [
+    ["module", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["module", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["module", "mem_q [0]", "cc_fifo.sv:53.37-53.42"]
+   ],
+   "cc_spill_register_flushable": [
+    ["module", "gen_spill_reg.b_full_q", ""]
+   ],
+   "snitch": [
+    ["module", "xif_offload_counter_q [0]", "snitch.sv:500.26-500.47"]
+   ],
+   "snitch_cc": [
+    ["design", "clk_i", "snitch_cc.sv:129.45-129.50"]
+   ]
+  },
+  "dftx": {
+   "snitch": [
+    ["undriven", "sb_q [1]", "snitch.sv:256.50-256.54"],
+    ["undriven", "sb_q [1]", "snitch.sv:256.50-256.54"],
+    ["undriven", "sb_q [1]", "snitch.sv:256.50-256.54"],
+    ["undriven", "sb_q [1]", "snitch.sv:256.50-256.54"],
+    ["undriven", "xif_offload_counter_q [0]", "snitch.sv:500.26-500.47"]
+   ],
+   "snitch_l0_tlb": [
+    ["undriven", "miss_q", "snitch_l0_tlb.sv:74.17-74.23"]
+   ]
+  },
+  "multidriven": {
+   "cc_id_queue": [
+    ["multidriven", "$auto$expression.cpp:20963:import_hier_path$ [0]", ""],
+    ["multidriven", "$auto$expression.cpp:20963:import_hier_path$ [1]", ""],
+    ["multidriven", "$auto$expression.cpp:20963:import_hier_path$ [1]", ""],
+    ["multidriven", "$auto$expression.cpp:20963:import_hier_path$ [1]", ""],
+    ["multidriven", "$auto$expression.cpp:20963:import_hier_path$ [1]", ""],
+    ["multidriven", "$auto$expression.cpp:20963:import_hier_path$ [2]", ""]
+   ],
+   "snitch": [
+    ["multidriven", "ls_paddr [1:0]", "snitch.sv:317.10-317.18"],
+    ["multidriven", "trace_o [1713:1712]", "snitch.sv:120.33-120.40"]
+   ],
+   "snitch_cc": [
+    ["multidriven", "hive_req_o", "snitch_cc.sv:136.45-136.55"]
+   ]
+  },
+  "portwidth": {
+   "cc_id_queue": [
+    ["output", "match_in_idx", "cc_id_queue.sv:136.37-136.49"],
+    ["output", "match_out_idx", "cc_id_queue.sv:137.37-137.50"]
+   ],
+   "snitch_cc": [
+    ["input", "hive_rsp_i", "snitch_cc.sv:137.45-137.55"],
+    ["input", "hive_rsp_i", "snitch_cc.sv:137.45-137.55"],
+    ["output", "ssr_tcdm_req_0 [13:0]", "snitch_cc.sv:292.43-292.57"],
+    ["input", "ssr_tcdm_rsp [3:0]", "snitch_cc.sv:291.43-291.55"],
+    ["output", "x_commit", "snitch_cc.sv:237.18-237.26"],
+    ["output", "x_issue_req", "snitch_cc.sv:230.18-230.29"],
+    ["input", "x_issue_resp", "snitch_cc.sv:231.18-231.30"],
+    ["output", "x_register", "snitch_cc.sv:234.18-234.28"],
+    ["input", "x_result_q", "snitch_cc.sv:244.14-244.24"]
+   ]
+  },
+  "rststyle": {
+   "cc_fifo": [
+    ["polarity", "mem_q", "cc_fifo.sv:53.37-53.42"],
+    ["polarity", "mem_q", "cc_fifo.sv:53.37-53.42"],
+    ["sync_and_async", "mem_q", "cc_fifo.sv:53.37-53.42"],
+    ["sync_and_async", "mem_q", "cc_fifo.sv:53.37-53.42"],
+    ["polarity", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["polarity", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["polarity", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["polarity", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["polarity", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["sync_and_async", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["sync_and_async", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["sync_and_async", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["sync_and_async", "mem_q [0]", "cc_fifo.sv:53.37-53.42"],
+    ["sync_and_async", "mem_q [0]", "cc_fifo.sv:53.37-53.42"]
+   ],
+   "cc_rr_arb_tree": [
+    ["polarity", "gen_arbiter.gen_int_rr.gen_lock.req_q [0]", ""],
+    ["polarity", "gen_arbiter.gen_int_rr.gen_lock.req_q [0]", ""],
+    ["polarity", "gen_arbiter.gen_int_rr.gen_lock.req_q [0]", ""],
+    ["polarity", "gen_arbiter.gen_int_rr.gen_lock.req_q [0]", ""],
+    ["sync_and_async", "gen_arbiter.gen_int_rr.gen_lock.req_q [0]", ""],
+    ["sync_and_async", "gen_arbiter.gen_int_rr.gen_lock.req_q [0]", ""],
+    ["sync_and_async", "gen_arbiter.gen_int_rr.gen_lock.req_q [0]", ""],
+    ["sync_and_async", "gen_arbiter.gen_int_rr.gen_lock.req_q [0]", ""]
+   ],
+   "cc_spill_register_flushable": [
+    ["polarity", "gen_spill_reg.b_full_q", ""],
+    ["sync_and_async", "gen_spill_reg.b_full_q", ""]
+   ],
+   "cc_stream_fork": [
+    ["polarity", "inp_state_q", "cc_stream_fork.sv:38.26-38.37"],
+    ["sync_and_async", "inp_state_q", "cc_stream_fork.sv:38.26-38.37"]
+   ],
+   "cc_stream_to_mem": [
+    ["polarity", "cnt_q [0]", "cc_stream_to_mem.sv:63.16-63.21"],
+    ["sync_and_async", "cnt_q [0]", "cc_stream_to_mem.sv:63.16-63.21"]
+   ]
+  },
+  "rstsync": {
+   "snitch_tracer": [
+    ["shared", "cycle [0]", "snitch_tracer.sv:28.16-28.21"]
+   ]
+  },
+  "stuck": {
+   "snitch_regfile": [
+    ["constant", "mem [31:0]", "snitch_regfile_ff.sv:29.43-29.46"]
+   ]
+  },
+  "testability": {
+   "cc_addr_decode_dync": [
+    ["observability", "addr_i [0]", "cc_addr_decode_dync.sv:80.31-80.37"],
+    ["observability", "addr_map_i [0]", "cc_addr_decode_dync.sv:82.31-82.41"],
+    ["observability", "config_ongoing_i", "cc_addr_decode_dync.sv:101.31-101.47"],
+    ["controllability", "dec_error_o", "cc_addr_decode_dync.sv:88.31-88.42"],
+    ["controllability", "dec_valid_o", "cc_addr_decode_dync.sv:86.31-86.42"],
+    ["controllability", "matched_rules", "cc_addr_decode_dync.sv:104.23-104.36"]
+   ],
+   "cc_fifo": [
+    ["observability", "clr_i", "cc_fifo.sv:26.19-26.24"],
+    ["observability", "clr_i", "cc_fifo.sv:26.19-26.24"],
+    ["observability", "clr_i", "cc_fifo.sv:26.19-26.24"],
+    ["observability", "flush_i", "cc_fifo.sv:28.19-28.26"],
+    ["observability", "flush_i", "cc_fifo.sv:28.19-28.26"],
+    ["observability", "flush_i", "cc_fifo.sv:28.19-28.26"],
+    ["controllability", "full_o", "cc_fifo.sv:31.19-31.25"],
+    ["observability", "pop_i", "cc_fifo.sv:39.19-39.24"],
+    ["observability", "pop_i", "cc_fifo.sv:39.19-39.24"],
+    ["observability", "pop_i", "cc_fifo.sv:39.19-39.24"],
+    ["controllability", "read_pointer_n", "cc_fifo.sv:48.26-48.40"],
+    ["controllability", "read_pointer_n", "cc_fifo.sv:48.26-48.40"],
+    ["controllability", "read_pointer_n", "cc_fifo.sv:48.26-48.40"],
+    ["observability", "read_pointer_n [0]", "cc_fifo.sv:48.26-48.40"],
+    ["controllability", "read_pointer_n [1]", "cc_fifo.sv:48.26-48.40"],
+    ["controllability", "read_pointer_n [1]", "cc_fifo.sv:48.26-48.40"],
+    ["controllability", "read_pointer_n [2]", "cc_fifo.sv:48.26-48.40"],
+    ["controllability", "read_pointer_n [3]", "cc_fifo.sv:48.26-48.40"],
+    ["controllability", "read_pointer_q", "cc_fifo.sv:48.42-48.56"],
+    ["controllability", "read_pointer_q", "cc_fifo.sv:48.42-48.56"],
+    ["controllability", "read_pointer_q", "cc_fifo.sv:48.42-48.56"],
+    ["controllability", "read_pointer_q [1]", "cc_fifo.sv:48.42-48.56"],
+    ["controllability", "read_pointer_q [1]", "cc_fifo.sv:48.42-48.56"],
+    ["controllability", "read_pointer_q [2]", "cc_fifo.sv:48.42-48.56"],
+    ["controllability", "read_pointer_q [3]", "cc_fifo.sv:48.42-48.56"],
+    ["observability", "status_cnt_n", "cc_fifo.sv:51.28-51.40"],
+    ["observability", "status_cnt_n", "cc_fifo.sv:51.28-51.40"],
+    ["observability", "status_cnt_n", "cc_fifo.sv:51.28-51.40"],
+    ["observability", "write_pointer_n [0]", "cc_fifo.sv:48.58-48.73"],
+    ["observability", "write_pointer_n [0]", "cc_fifo.sv:48.58-48.73"],
+    ["observability", "write_pointer_n [0]", "cc_fifo.sv:48.58-48.73"],
+    ["observability", "write_pointer_n [0]", "cc_fifo.sv:48.58-48.73"],
+    ["controllability", "write_pointer_q", "cc_fifo.sv:48.75-48.90"],
+    ["controllability", "write_pointer_q", "cc_fifo.sv:48.75-48.90"],
+    ["controllability", "write_pointer_q", "cc_fifo.sv:48.75-48.90"],
+    ["observability", "write_pointer_q [0]", "cc_fifo.sv:48.75-48.90"],
+    ["observability", "write_pointer_q [0]", "cc_fifo.sv:48.75-48.90"],
+    ["observability", "write_pointer_q [0]", "cc_fifo.sv:48.75-48.90"],
+    ["observability", "write_pointer_q [0]", "cc_fifo.sv:48.75-48.90"],
+    ["controllability", "write_pointer_q [1]", "cc_fifo.sv:48.75-48.90"],
+    ["controllability", "write_pointer_q [2]", "cc_fifo.sv:48.75-48.90"],
+    ["controllability", "write_pointer_q [3]", "cc_fifo.sv:48.75-48.90"]
+   ],
+   "cc_id_queue": [
+    ["observability", "head_tail_q [0]", "cc_id_queue.sv:115.53-115.64"],
+    ["controllability", "inp_gnt_o", "cc_id_queue.sv:68.21-68.30"],
+    ["controllability", "match_in_id", "cc_id_queue.sv:133.37-133.48"],
+    ["observability", "match_out_idx", "cc_id_queue.sv:137.37-137.50"],
+    ["controllability", "oup_ht_popped", "cc_id_queue.sv:143.37-143.50"],
+    ["observability", "oup_pop_i", "cc_id_queue.sv:77.21-77.30"]
+   ],
+   "cc_lzc": [
+    ["controllability", "cnt_o [1]", "cc_lzc.sv:30.31-30.36"],
+    ["controllability", "cnt_o [1]", "cc_lzc.sv:30.31-30.36"],
+    ["controllability", "empty_o", "cc_lzc.sv:32.31-32.38"],
+    ["controllability", "empty_o", "cc_lzc.sv:32.31-32.38"],
+    ["controllability", "empty_o", "cc_lzc.sv:32.31-32.38"],
+    ["observability", "gen_lzc.in_tmp [1]", ""],
+    ["observability", "gen_lzc.in_tmp [2]", ""],
+    ["observability", "gen_lzc.in_tmp [3]", ""],
+    ["observability", "gen_lzc.index_nodes [4]", ""],
+    ["controllability", "gen_lzc.sel_nodes [0]", ""],
+    ["controllability", "gen_lzc.sel_nodes [0]", ""],
+    ["controllability", "gen_lzc.sel_nodes [0]", ""],
+    ["observability", "gen_lzc.sel_nodes [2]", ""],
+    ["observability", "in_i [1]", "cc_lzc.sv:28.31-28.35"],
+    ["observability", "in_i [2]", "cc_lzc.sv:28.31-28.35"],
+    ["observability", "in_i [3]", "cc_lzc.sv:28.31-28.35"]
+   ],
+   "cc_rr_arb_tree": [
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.lower_idx", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.lower_idx", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.lower_idx [0]", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.lower_idx [0]", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.next_idx [0]", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.upper_empty", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.upper_empty", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.upper_empty", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.upper_idx", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.upper_idx", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.upper_idx [0]", ""],
+    ["observability", "gen_arbiter.gen_int_rr.gen_fair_arb.upper_idx [0]", ""],
+    ["controllability", "gen_arbiter.gen_int_rr.gen_lock.lock_q", ""],
+    ["controllability", "gen_arbiter.gen_int_rr.gen_lock.lock_q", ""],
+    ["controllability", "gen_arbiter.gen_int_rr.gen_lock.req_tmp [0]", ""],
+    ["controllability", "gen_arbiter.gen_int_rr.gen_lock.req_tmp [0]", ""],
+    ["controllability", "gen_arbiter.gen_int_rr.gen_lock.req_tmp [0]", ""],
+    ["controllability", "gen_arbiter.req_nodes [0]", ""],
+    ["controllability", "gen_arbiter.rr_q", ""],
+    ["controllability", "gen_arbiter.rr_q", ""],
+    ["controllability", "gen_arbiter.rr_q [0]", ""],
+    ["controllability", "gnt_o [0]", "cc_rr_arb_tree.sv:100.31-100.36"],
+    ["controllability", "gnt_o [2]", "cc_rr_arb_tree.sv:100.31-100.36"],
+    ["controllability", "req_o", "cc_rr_arb_tree.sv:104.31-104.36"]
+   ],
+   "cc_spill_register_flushable": [
+    ["observability", "data_i", "cc_spill_register_flushable.sv:31.17-31.23"],
+    ["controllability", "gen_spill_reg.b_data_q", ""],
+    ["observability", "gen_spill_reg.b_data_q", ""],
+    ["controllability", "gen_spill_reg.b_full_q", ""],
+    ["observability", "ready_i", "cc_spill_register_flushable.sv:33.17-33.24"],
+    ["controllability", "ready_o", "cc_spill_register_flushable.sv:30.17-30.24"]
+   ],
+   "cc_stream_demux": [
+    ["observability", "oup_sel_i [0]", "cc_stream_demux.sv:24.32-24.41"],
+    ["controllability", "oup_valid_o [0]", "cc_stream_demux.sv:26.32-26.43"]
+   ],
+   "cc_stream_fifo": [
+    ["controllability", "pop", "cc_stream_fifo.sv:42.17-42.20"],
+    ["controllability", "pop", "cc_stream_fifo.sv:42.17-42.20"],
+    ["controllability", "pop", "cc_stream_fifo.sv:42.17-42.20"],
+    ["controllability", "push", "cc_stream_fifo.sv:42.11-42.15"],
+    ["controllability", "push", "cc_stream_fifo.sv:42.11-42.15"],
+    ["controllability", "push", "cc_stream_fifo.sv:42.11-42.15"],
+    ["observability", "ready_i", "cc_stream_fifo.sv:39.35-39.42"],
+    ["observability", "ready_i", "cc_stream_fifo.sv:39.35-39.42"],
+    ["observability", "ready_i", "cc_stream_fifo.sv:39.35-39.42"],
+    ["observability", "valid_i", "cc_stream_fifo.sv:34.35-34.42"],
+    ["observability", "valid_i", "cc_stream_fifo.sv:34.35-34.42"],
+    ["observability", "valid_i", "cc_stream_fifo.sv:34.35-34.42"]
+   ],
+   "cc_stream_fork": [
+    ["observability", "clr_i", "cc_stream_fork.sv:27.31-27.36"],
+    ["controllability", "gen_oup_state[0].oup_state_q", ""],
+    ["controllability", "gen_oup_state[1].oup_state_q", ""],
+    ["observability", "oup_ready [0]", "cc_stream_fork.sv:36.24-36.33"],
+    ["observability", "ready_i [0]", "cc_stream_fork.sv:31.31-31.38"],
+    ["controllability", "ready_o", "cc_stream_fork.sv:29.31-29.38"]
+   ],
+   "cc_stream_to_mem": [
+    ["observability", "cnt_d [0]", "cc_stream_to_mem.sv:63.9-63.14"],
+    ["controllability", "cnt_d [3]", "cc_stream_to_mem.sv:63.9-63.14"],
+    ["observability", "cnt_q [0]", "cc_stream_to_mem.sv:63.16-63.21"],
+    ["controllability", "cnt_q [3]", "cc_stream_to_mem.sv:63.16-63.21"],
+    ["controllability", "mem_req_valid_o", "cc_stream_to_mem.sv:52.21-52.36"],
+    ["observability", "req_ready", "cc_stream_to_mem.sv:65.9-65.18"]
+   ],
+   "cvxif_demux": [
+    ["controllability", "accept [0]", "cvxif_demux.sv:91.24-91.30"],
+    ["controllability", "any_accept", "cvxif_demux.sv:101.9-101.19"],
+    ["observability", "copro_issue_ready_i [0]", "cvxif_demux.sv:70.40-70.59"],
+    ["controllability", "cpu_issue_resp_o", "cvxif_demux.sv:49.25-49.41"]
+   ],
+   "lsu": [
+    ["controllability", "data_req_o [1]", "lsu.sv:83.32-83.42"],
+    ["observability", "data_rsp_i [0]", "lsu.sv:84.32-84.42"],
+    ["controllability", "gen_caq.caq_alters_mem", ""],
+    ["observability", "laq_full", "lsu.sv:191.9-191.17"],
+    ["observability", "laq_out [2]", "lsu.sv:189.17-189.24"],
+    ["controllability", "laq_push", "lsu.sv:192.9-192.17"]
+   ],
+   "reqrsp_demux": [
+    ["controllability", "gen_ordered.fifo_data [0]", ""],
+    ["controllability", "gen_ordered.fifo_data [0]", ""],
+    ["observability", "gen_ordered.fifo_full", ""],
+    ["observability", "gen_ordered.fifo_full", ""],
+    ["observability", "gen_ordered.fwd [0]", ""],
+    ["observability", "gen_ordered.fwd [0]", ""],
+    ["controllability", "gen_ordered.push_id_fifo", ""],
+    ["controllability", "gen_ordered.push_id_fifo", ""],
+    ["controllability", "mst_req_o [1]", "reqrsp_demux.sv:56.31-56.40"],
+    ["controllability", "mst_req_o [1]", "reqrsp_demux.sv:56.31-56.40"],
+    ["observability", "select_i", "reqrsp_demux.sv:58.31-58.39"],
+    ["observability", "select_i", "reqrsp_demux.sv:58.31-58.39"]
+   ],
+   "reqrsp_demux_mapped": [
+    ["observability", "addr_select", "reqrsp_demux_mapped.sv:55.12-55.23"],
+    ["observability", "ext_select_i", "reqrsp_demux_mapped.sv:46.33-46.45"],
+    ["observability", "ext_select_override_i", "reqrsp_demux_mapped.sv:48.33-48.54"]
+   ],
+   "reqrsp_mux": [
+    ["observability", "full", "reqrsp_mux.sv:46.9-46.13"],
+    ["observability", "idx_rsp [0]", "reqrsp_mux.sv:45.29-45.36"],
+    ["controllability", "req_ready_masked [0]", "reqrsp_mux.sv:44.41-44.57"],
+    ["observability", "req_ready_q [0]", "reqrsp_mux.sv:49.36-49.47"],
+    ["controllability", "req_valid_masked [0]", "reqrsp_mux.sv:44.23-44.39"],
+    ["controllability", "slv_rsp_o [1]", "reqrsp_mux.sv:35.31-35.40"]
+   ],
+   "snitch": [
+    ["observability", "csr_rvalue [0]", "snitch.sv:357.16-357.26"],
+    ["observability", "iimm [2]", "snitch.sv:232.16-232.20"],
+    ["observability", "jimm [0]", "snitch.sv:232.28-232.32"],
+    ["controllability", "next_pc [2]", "snitch.sv:346.13-346.20"],
+    ["controllability", "wfi_d", "snitch.sv:229.9-229.14"],
+    ["controllability", "wfi_q", "snitch.sv:229.16-229.21"]
+   ],
+   "snitch_cc": [
+    ["observability", "collective_mask [0]", "snitch_cc.sv:870.10-870.25"],
+    ["controllability", "is_collective", "snitch_cc.sv:871.10-871.23"]
+   ],
+   "snitch_l0_tlb": [
+    ["observability", "pte [4]", "snitch_l0_tlb.sv:67.12-67.15"],
+    ["observability", "ready_i", "snitch_l0_tlb.sv:41.16-41.23"],
+    ["controllability", "refill_d", "snitch_l0_tlb.sv:75.9-75.17"],
+    ["observability", "refill_d", "snitch_l0_tlb.sv:75.9-75.17"],
+    ["controllability", "tag_valid_d", "snitch_l0_tlb.sv:62.38-62.49"],
+    ["controllability", "tag_valid_q", "snitch_l0_tlb.sv:62.51-62.62"]
+   ],
+   "snitch_regfile": [
+    ["controllability", "rdata_o [0]", "snitch_regfile_ff.sv:20.51-20.58"],
+    ["observability", "waddr_i [0]", "snitch_regfile_ff.sv:22.51-22.58"],
+    ["observability", "wdata_i [0]", "snitch_regfile_ff.sv:23.51-23.58"],
+    ["controllability", "we_dec [0]", "snitch_regfile_ff.sv:30.42-30.48"],
+    ["observability", "we_i", "snitch_regfile_ff.sv:24.51-24.55"]
+   ],
+   "tcdm_mux": [
+    ["observability", "gen_mux.fifo_out_select", ""],
+    ["controllability", "slv_rsp_o [1]", "tcdm_mux.sv:21.35-21.44"]
+   ]
+  },
+  "undriven": {
+   "cc_id_queue": [
+    ["undriven", "exists_match [1:0]", "cc_id_queue.sv:130.43-130.55"],
+    ["undriven", "head_tail_free [0]", "cc_id_queue.sv:126.36-126.50"],
+    ["undriven", "head_tail_q [7:0]", "cc_id_queue.sv:115.53-115.64"],
+    ["undriven", "idx_matches_in_id [1:0]", "cc_id_queue.sv:127.37-127.54"],
+    ["undriven", "idx_matches_out_id [1:0]", "cc_id_queue.sv:128.37-128.55"],
+    ["undriven", "linked_data_free [1:0]", "cc_id_queue.sv:131.37-131.53"],
+    ["undriven", "linked_data_q [5:0]", "cc_id_queue.sv:117.53-117.66"]
+   ],
+   "snitch_l0_tlb": [
+    ["undriven", "hit", "snitch_l0_tlb.sv:73.38-73.41"],
+    ["undriven", "is_4mega_exp", "snitch_l0_tlb.sv:59.38-59.50"]
+   ]
+  },
+  "unused": {
+   "cc_addr_decode_napot": [
+    ["unused", "addr_map_i [35:5]", "cc_addr_decode_napot.sv:51.31-51.41"],
+    ["unused", "dec_error_o", "cc_addr_decode_napot.sv:57.31-57.42"],
+    ["unused", "dec_valid_o", "cc_addr_decode_napot.sv:55.31-55.42"]
+   ],
+   "cc_fifo": [
+    ["unused", "usage_o", "cc_fifo.sv:33.36-33.43"],
+    ["unused", "usage_o", "cc_fifo.sv:33.36-33.43"],
+    ["unused", "usage_o [2:0]", "cc_fifo.sv:33.36-33.43"],
+    ["unused", "usage_o [3:0]", "cc_fifo.sv:33.36-33.43"]
+   ],
+   "cc_id_queue": [
+    ["unused", "clk_i", "cc_id_queue.sv:61.21-61.26"],
+    ["unused", "clr_i", "cc_id_queue.sv:63.21-63.26"],
+    ["unused", "exists_data_i", "cc_id_queue.sv:70.37-70.50"],
+    ["unused", "exists_mask_i", "cc_id_queue.sv:71.37-71.50"],
+    ["unused", "full_o", "cc_id_queue.sv:83.21-83.27"],
+    ["unused", "rst_ni", "cc_id_queue.sv:62.21-62.27"]
+   ],
+   "cc_isochronous_spill_register": [
+    ["unused", "dst_clk_i", "cc_isochronous_spill_register.sv:58.17-58.26"],
+    ["unused", "dst_clk_i", "cc_isochronous_spill_register.sv:58.17-58.26"],
+    ["unused", "dst_clk_i", "cc_isochronous_spill_register.sv:58.17-58.26"],
+    ["unused", "dst_data_o", "cc_isochronous_spill_register.sv:66.17-66.27"],
+    ["unused", "dst_ready_i", "cc_isochronous_spill_register.sv:64.17-64.28"],
+    ["unused", "dst_rst_ni", "cc_isochronous_spill_register.sv:60.17-60.27"],
+    ["unused", "dst_rst_ni", "cc_isochronous_spill_register.sv:60.17-60.27"],
+    ["unused", "dst_rst_ni", "cc_isochronous_spill_register.sv:60.17-60.27"],
+    ["unused", "src_clk_i", "cc_isochronous_spill_register.sv:48.17-48.26"],
+    ["unused", "src_clk_i", "cc_isochronous_spill_register.sv:48.17-48.26"],
+    ["unused", "src_clk_i", "cc_isochronous_spill_register.sv:48.17-48.26"],
+    ["unused", "src_data_i", "cc_isochronous_spill_register.sv:56.17-56.27"],
+    ["unused", "src_ready_o", "cc_isochronous_spill_register.sv:54.17-54.28"],
+    ["unused", "src_rst_ni", "cc_isochronous_spill_register.sv:50.17-50.27"],
+    ["unused", "src_rst_ni", "cc_isochronous_spill_register.sv:50.17-50.27"],
+    ["unused", "src_rst_ni", "cc_isochronous_spill_register.sv:50.17-50.27"]
+   ],
+   "cc_lzc": [
+    ["unused", "empty_o", "cc_lzc.sv:32.31-32.38"],
+    ["unconnected", "gen_lzc.index_nodes [1]", ""],
+    ["unconnected", "gen_lzc.index_nodes [7:6]", ""],
+    ["unconnected", "gen_lzc.index_nodes [7:6]", ""],
+    ["unconnected", "gen_lzc.sel_nodes [1]", ""],
+    ["unconnected", "gen_lzc.sel_nodes [3]", ""],
+    ["unconnected", "gen_lzc.sel_nodes [3]", ""],
+    ["unused", "in_i [-1]", "cc_lzc.sv:28.31-28.35"]
+   ],
+   "cc_onehot_to_bin": [
+    ["unused", "gen_jl[0].gen_il[0].tmp_i [1]", ""],
+    ["unused", "gen_jl[0].gen_il[1].tmp_i [1]", ""],
+    ["unused", "gen_jl[0].gen_il[2].tmp_i [1]", ""],
+    ["unused", "gen_jl[1].gen_il[0].tmp_i [0]", ""],
+    ["unused", "gen_jl[1].gen_il[1].tmp_i [0]", ""],
+    ["unused", "gen_jl[1].gen_il[2].tmp_i [0]", ""]
+   ],
+   "cc_rr_arb_tree": [
+    ["unconnected", "gen_arbiter.gen_int_rr.gen_fair_arb.lower_empty", ""],
+    ["unconnected", "gen_arbiter.gen_int_rr.gen_fair_arb.lower_empty", ""],
+    ["unconnected", "gen_arbiter.gen_int_rr.gen_fair_arb.lower_empty", ""],
+    ["unconnected", "gen_arbiter.gen_int_rr.gen_fair_arb.lower_empty", ""],
+    ["unused", "gen_arbiter.gen_int_rr.gen_lock.req_tmp [1:0]", ""],
+    ["unused", "gen_arbiter.gen_int_rr.gen_lock.req_tmp [1:0]", ""],
+    ["unused", "gen_arbiter.gen_int_rr.gen_lock.req_tmp [2:0]", ""],
+    ["unused", "gen_arbiter.gen_int_rr.gen_lock.req_tmp [3:0]", ""],
+    ["unconnected", "gen_arbiter.gen_levels[1].gen_level[1].sel", ""],
+    ["unused", "gen_arbiter.index_nodes", ""],
+    ["unused", "gen_arbiter.index_nodes [1:0]", ""],
+    ["unused", "gen_arbiter.index_nodes [3]", ""],
+    ["unused", "gen_arbiter.index_nodes [3]", ""],
+    ["unused", "gen_arbiter.index_nodes [5]", ""],
+    ["unused", "gen_arbiter.index_nodes [5]", ""],
+    ["unused", "idx_o", "cc_rr_arb_tree.sv:110.31-110.36"],
+    ["unused", "idx_o [1:0]", "cc_rr_arb_tree.sv:110.31-110.36"],
+    ["unused", "rr_i", "cc_rr_arb_tree.sv:96.31-96.35"],
+    ["unused", "rr_i", "cc_rr_arb_tree.sv:96.31-96.35"],
+    ["unused", "rr_i [1:0]", "cc_rr_arb_tree.sv:96.31-96.35"],
+    ["unused", "rr_i [1:0]", "cc_rr_arb_tree.sv:96.31-96.35"]
+   ],
+   "cc_spill_register_flushable": [
+    ["unused", "clk_i", "cc_spill_register_flushable.sv:23.17-23.22"],
+    ["unused", "clk_i", "cc_spill_register_flushable.sv:23.17-23.22"],
+    ["unused", "clk_i", "cc_spill_register_flushable.sv:23.17-23.22"],
+    ["unused", "clk_i", "cc_spill_register_flushable.sv:23.17-23.22"],
+    ["unused", "clk_i", "cc_spill_register_flushable.sv:23.17-23.22"],
+    ["unused", "clr_i", "cc_spill_register_flushable.sv:25.17-25.22"],
+    ["unused", "clr_i", "cc_spill_register_flushable.sv:25.17-25.22"],
+    ["unused", "clr_i", "cc_spill_register_flushable.sv:25.17-25.22"],
+    ["unused", "clr_i", "cc_spill_register_flushable.sv:25.17-25.22"],
+    ["unused", "clr_i", "cc_spill_register_flushable.sv:25.17-25.22"],
+    ["unused", "flush_i", "cc_spill_register_flushable.sv:28.17-28.24"],
+    ["unused", "flush_i", "cc_spill_register_flushable.sv:28.17-28.24"],
+    ["unused", "flush_i", "cc_spill_register_flushable.sv:28.17-28.24"],
+    ["unused", "flush_i", "cc_spill_register_flushable.sv:28.17-28.24"],
+    ["unused", "flush_i", "cc_spill_register_flushable.sv:28.17-28.24"],
+    ["unused", "rst_ni", "cc_spill_register_flushable.sv:24.17-24.23"],
+    ["unused", "rst_ni", "cc_spill_register_flushable.sv:24.17-24.23"],
+    ["unused", "rst_ni", "cc_spill_register_flushable.sv:24.17-24.23"],
+    ["unused", "rst_ni", "cc_spill_register_flushable.sv:24.17-24.23"],
+    ["unused", "rst_ni", "cc_spill_register_flushable.sv:24.17-24.23"]
+   ],
+   "cc_stream_fifo": [
+    ["unused", "ready_o", "cc_stream_fifo.sv:35.35-35.42"],
+    ["unused", "usage_o", "cc_stream_fifo.sv:31.35-31.42"],
+    ["unused", "usage_o [2:0]", "cc_stream_fifo.sv:31.35-31.42"],
+    ["unused", "usage_o [4:0]", "cc_stream_fifo.sv:31.35-31.42"],
+    ["unused", "valid_o", "cc_stream_fifo.sv:38.35-38.42"]
+   ],
+   "cc_stream_to_mem": [
+    ["unused", "buf_ready", "cc_stream_to_mem.sv:64.9-64.18"],
+    ["unused", "mem_req_o [2:0]", "cc_stream_to_mem.sv:50.21-50.30"],
+    ["unused", "req_i [2:0]", "cc_stream_to_mem.sv:38.21-38.26"]
+   ],
+   "cvxif_demux": [
+    ["unused", "copro_commit_o [1]", "cvxif_demux.sv:76.40-76.54"],
+    ["unused", "copro_commit_valid_o [1]", "cvxif_demux.sv:77.40-77.60"],
+    ["unused", "copro_issue_req_o [1]", "cvxif_demux.sv:67.40-67.57"],
+    ["unused", "copro_issue_resp_i [1:0]", "cvxif_demux.sv:69.40-69.58"],
+    ["unused", "copro_issue_valid_o [1]", "cvxif_demux.sv:68.40-68.59"],
+    ["unused", "copro_register_o [1]", "cvxif_demux.sv:72.40-72.56"],
+    ["unused", "copro_register_valid_o [1]", "cvxif_demux.sv:73.40-73.62"],
+    ["unused", "copro_result_ready_o [1]", "cvxif_demux.sv:81.40-81.60"]
+   ],
+   "lsu": [
+    ["unused", "caq_pvalid_o", "lsu.sv:77.32-77.44"],
+    ["unused", "caq_qwrite_i", "lsu.sv:69.32-69.44"],
+    ["unused", "data_rsp_i [2]", "lsu.sv:84.32-84.42"],
+    ["unused", "gen_caq.caq_out_gnt", ""],
+    ["unused", "gen_caq.caq_out_valid", ""],
+    ["unused", "lsu_perror_o", "lsu.sv:63.32-63.44"],
+    ["unused", "lsu_qrepd_i", "lsu.sv:56.32-56.43"]
+   ],
+   "lsu_to_tcdm": [
+    ["unused", "req [2:0]", "lsu_to_tcdm.sv:33.18-33.21"]
+   ],
+   "lsu_width_converter": [
+    ["unused", "lsu_req_i [68:7]", "lsu_width_converter.sv:24.20-24.29"]
+   ],
+   "reqrsp_demux": [
+    ["unused", "gen_ordered.fifo_empty", ""],
+    ["unused", "gen_ordered.fifo_empty", ""],
+    ["unused", "gen_unordered.mst_p_ready [0]", ""],
+    ["unused", "gen_unordered.mst_p_ready [2]", ""],
+    ["unused", "gen_unordered.mst_q_valid [2:0]", ""],
+    ["unused", "mst_req_o [230:78]", "reqrsp_demux.sv:56.31-56.40"],
+    ["unused", "mst_req_o [76:0]", "reqrsp_demux.sv:56.31-56.40"]
+   ],
+   "reqrsp_mux": [
+    ["unused", "idx_o [1:0]", "reqrsp_mux.sv:41.31-41.36"],
+    ["unused", "rsp_route_i [1:0]", "reqrsp_mux.sv:39.31-39.42"]
+   ],
+   "snitch": [
+    ["unused", "acc_rsp_i [4]", "snitch.sv:129.33-129.42"],
+    ["unused", "f2i_wready_o", "snitch.sv:147.33-147.45"],
+    ["unused", "fpu_fmt_mode_o [1:0]", "snitch.sv:153.33-153.47"],
+    ["unused", "fpu_rnd_mode_o [2:0]", "snitch.sv:152.33-152.47"],
+    ["unused", "i2f_rdata_o [31:0]", "snitch.sv:142.33-142.44"],
+    ["unused", "i2f_rvalid_o", "snitch.sv:143.33-143.45"],
+    ["unused", "inst_rsp_i [1]", "snitch.sv:127.33-127.43"],
+    ["unused", "lsu_qdata [1]", "snitch.sv:3809.10-3809.19"],
+    ["unused", "ptw_req_o [113:0]", "snitch.sv:150.33-150.42"],
+    ["unused", "ptw_rsp_i [42:41]", "snitch.sv:151.33-151.42"],
+    ["unused", "ptw_rsp_i [86:85]", "snitch.sv:151.33-151.42"],
+    ["unused", "shift_right_result_ext [32]", "snitch.sv:3670.31-3670.53"],
+    ["unused", "trans_active_exp [13:0]", "snitch.sv:299.23-299.39"],
+    ["unused", "x_issue_resp_i [2:0]", "snitch.sv:131.33-131.47"],
+    ["unused", "x_result_i [73:38]", "snitch.sv:139.33-139.43"]
+   ],
+   "snitch_cc": [
+    ["unused", "axi_dma_res_i [1:0]", "snitch_cc.sv:159.45-159.58"],
+    ["unused", "cop_commit [1]", "snitch_cc.sv:256.33-256.43"],
+    ["unused", "cop_commit_valid [1]", "snitch_cc.sv:257.33-257.49"],
+    ["unused", "cop_issue_req [1]", "snitch_cc.sv:249.33-249.46"],
+    ["unused", "cop_issue_valid [1]", "snitch_cc.sv:250.33-250.48"],
+    ["unused", "cop_register [1]", "snitch_cc.sv:253.33-253.45"],
+    ["unused", "cop_register_valid [1]", "snitch_cc.sv:254.33-254.51"],
+    ["unused", "cop_result_ready [1]", "snitch_cc.sv:260.33-260.49"],
+    ["unused", "dca_demux_req [55:0]", "snitch_cc.sv:271.36-271.49"],
+    ["unused", "en_copift", "snitch_cc.sv:211.16-211.25"],
+    ["unused", "f2i_wready", "snitch_cc.sv:210.16-210.26"],
+    ["unused", "fpss_events [4:0]", "snitch_cc.sv:223.29-223.40"],
+    ["unused", "fpss_fpu_fmt_mode [1:0]", "snitch_cc.sv:215.60-215.77"],
+    ["unused", "fpss_fpu_rnd_mode [2:0]", "snitch_cc.sv:214.60-214.77"],
+    ["unused", "fpss_lsu_rsp [4:0]", "snitch_cc.sv:264.13-264.25"],
+    ["unused", "fpu_fmt_mode [1:0]", "snitch_cc.sv:215.26-215.38"],
+    ["unused", "fpu_rnd_mode [2:0]", "snitch_cc.sv:214.26-214.38"],
+    ["unused", "i2f_rdata [31:0]", "snitch_cc.sv:205.16-205.25"],
+    ["unused", "i2f_rvalid", "snitch_cc.sv:206.16-206.26"],
+    ["unused", "rst_fp_ss_ni", "snitch_cc.sv:133.45-133.57"],
+    ["unused", "rst_int_ss_ni", "snitch_cc.sv:132.45-132.58"],
+    ["unused", "snitch_acc_req_demuxed [230:78]", "snitch_cc.sv:201.39-201.61"],
+    ["unused", "snitch_acc_req_demuxed [76:0]", "snitch_cc.sv:201.39-201.61"],
+    ["unused", "spatz_flsu_rsp [4:0]", "snitch_cc.sv:303.13-303.27"],
+    ["unused", "spatz_fpu_fmt_mode [1:0]", "snitch_cc.sv:215.40-215.58"],
+    ["unused", "spatz_fpu_rnd_mode [2:0]", "snitch_cc.sv:214.40-214.58"],
+    ["unused", "spatz_tcdm_req [111:0]", "snitch_cc.sv:311.42-311.56"],
+    ["unconnected", "spatz_tcdm_req_chan [103:0]", "snitch_cc.sv:306.42-306.61"],
+    ["unconnected", "spatz_tcdm_req_ready [7:0]", "snitch_cc.sv:308.42-308.62"],
+    ["unconnected", "spatz_tcdm_req_valid [7:0]", "snitch_cc.sv:307.42-307.62"],
+    ["unconnected", "spatz_tcdm_rsp [31:0]", "snitch_cc.sv:312.42-312.56"],
+    ["unconnected", "spatz_tcdm_rsp_chan [15:0]", "snitch_cc.sv:309.42-309.61"],
+    ["unconnected", "spatz_tcdm_rsp_valid [7:0]", "snitch_cc.sv:310.42-310.62"],
+    ["unused", "ssr_rdata [5:0]", "snitch_cc.sv:276.21-276.30"],
+    ["unused", "ssr_rready [2:0]", "snitch_cc.sv:278.21-278.31"],
+    ["unused", "ssr_streamctl_done", "snitch_cc.sv:285.21-285.39"],
+    ["unused", "ssr_streamctl_valid", "snitch_cc.sv:286.21-286.40"],
+    ["unconnected", "ssr_tcdm_req_extra [41:0]", "snitch_cc.sv:294.43-294.61"],
+    ["unused", "ssr_wready", "snitch_cc.sv:283.21-283.31"]
+   ],
+   "snitch_l0_tlb": [
+    ["unused", "evict_d [1:0]", "snitch_l0_tlb.sv:63.35-63.42"]
+   ],
+   "snitch_ssr_subsystem": [
+    ["unused", "acc_req_i [76:0]", "snitch_ssr_subsystem.sv:34.21-34.30"],
+    ["unused", "clk_i", "snitch_ssr_subsystem.sv:31.21-31.26"],
+    ["unused", "rst_ni", "snitch_ssr_subsystem.sv:32.21-32.27"],
+    ["unused", "ssr_pready", "snitch_ssr_subsystem.sv:68.21-68.31"],
+    ["unused", "ssr_qvalid", "snitch_ssr_subsystem.sv:67.9-67.19"],
+    ["unused", "ssr_raddr_i [14:0]", "snitch_ssr_subsystem.sv:37.28-37.39"],
+    ["unused", "ssr_rdata_o [5:0]", "snitch_ssr_subsystem.sv:38.28-38.39"],
+    ["unused", "ssr_rdone_i [2:0]", "snitch_ssr_subsystem.sv:41.28-41.39"],
+    ["unused", "ssr_rready_o [2:0]", "snitch_ssr_subsystem.sv:40.28-40.40"],
+    ["unused", "ssr_rvalid_i [2:0]", "snitch_ssr_subsystem.sv:39.28-39.40"],
+    ["unused", "ssr_streamctl_done_o", "snitch_ssr_subsystem.sv:47.28-47.48"],
+    ["unused", "ssr_streamctl_ready_i", "snitch_ssr_subsystem.sv:49.28-49.49"],
+    ["unused", "ssr_streamctl_valid_o", "snitch_ssr_subsystem.sv:48.28-48.49"],
+    ["unused", "ssr_waddr_i [4:0]", "snitch_ssr_subsystem.sv:42.28-42.39"],
+    ["unused", "ssr_wdata_i [1:0]", "snitch_ssr_subsystem.sv:43.28-43.39"],
+    ["unused", "ssr_wdone_i", "snitch_ssr_subsystem.sv:46.28-46.39"],
+    ["unused", "ssr_wready_o", "snitch_ssr_subsystem.sv:45.28-45.40"],
+    ["unused", "ssr_wvalid_i", "snitch_ssr_subsystem.sv:44.28-44.40"],
+    ["unused", "tcdm_req_o [27:14]", "snitch_ssr_subsystem.sv:51.35-51.45"],
+    ["unused", "tcdm_rsp_i [7:0]", "snitch_ssr_subsystem.sv:52.35-52.45"]
+   ],
+   "snitch_tracer": [
+    ["unused", "dca_trace_i [961:0]", "snitch_tracer.sv:23.33-23.44"],
+    ["unused", "f [31:1]", "snitch_tracer.sv:26.7-26.8"],
+    ["unconnected", "fn", "snitch_tracer.sv:27.10-27.12"],
+    ["unused", "fpss_trace_i [2049:0]", "snitch_tracer.sv:21.34-21.46"],
+    ["unused", "fpu_sequencer_trace_i [321:0]", "snitch_tracer.sv:22.43-22.64"],
+    ["unused", "hart_id_i [31:0]", "snitch_tracer.sv:19.31-19.40"],
+    ["unconnected", "trace_entry", "snitch_tracer.sv:44.22-44.33"],
+    ["unused", "trace_port_i [1611:512]", "snitch_tracer.sv:20.36-20.48"],
+    ["unused", "trace_port_i [1743:1676]", "snitch_tracer.sv:20.36-20.48"],
+    ["unused", "trace_port_i [255:0]", "snitch_tracer.sv:20.36-20.48"],
+    ["unused", "trace_port_i [447:320]", "snitch_tracer.sv:20.36-20.48"]
+   ]
+  },
+  "xsource": {
+   "snitch": [
+    ["assign", "gpr_wdata [31:2]", "snitch.sv:254.44-254.53"],
+    ["assign", "i2f_wdata [31:2]", "snitch.sv:266.16-266.25"]
+   ]
+  }
+ }
+}

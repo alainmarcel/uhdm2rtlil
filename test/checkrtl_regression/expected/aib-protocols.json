@@ -1,0 +1,371 @@
+{
+ "core": "aib-protocols",
+ "status": "ok",
+ "top": "lpif",
+ "violations": 284,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dead": 2, "dftscore": 6, "rststyle": 9, "testability": 57, "unused": 210},
+ "findings": {
+  "dead": {
+   "ll_auto_sync": [
+    ["instance", "rx_delayed_online", "ll_auto_sync.sv:178.25-178.42"],
+    ["instance", "tx_online_delay_y", "ll_auto_sync.sv:85.25-85.42"]
+   ]
+  },
+  "dftscore": {
+   "level_delay": [
+    ["module", "count_eq_dlyval_reg", "level_delay.sv:52.17-52.36"]
+   ],
+   "lpif": [
+    ["design", "lclk", "lpif.sv:45.53-45.57"]
+   ],
+   "lpif_lsm": [
+    ["module", "pl_wake_ack", "lpif_lsm.sv:47.23-47.34"]
+   ],
+   "marker_gen": [
+    ["module", "user_marker [0]", "marker_gen.sv:27.22-27.33"]
+   ],
+   "strobe_gen": [
+    ["module", "count_reg [0]", "strobe_gen.sv:33.14-33.23"]
+   ],
+   "syncfifo_reg": [
+    ["module", "memory[0] [0]", "syncfifo_reg.sv:274.26-274.32"]
+   ]
+  },
+  "rststyle": {
+   "level_delay": [
+    ["sync_and_async", "count_eq_dlyval_reg", "level_delay.sv:52.17-52.36"]
+   ],
+   "ll_auto_sync": [
+    ["sync_and_async", "delay_z_2nd_marker", "ll_auto_sync.sv:106.25-106.43"]
+   ],
+   "lpif_lsm": [
+    ["polarity", "pl_wake_ack", "lpif_lsm.sv:47.23-47.34"],
+    ["sync_and_async", "pl_wake_ack", "lpif_lsm.sv:47.23-47.34"]
+   ],
+   "lpif_prot_neg": [
+    ["sync_and_async", "pl_inband_pres", "lpif_prot_neg.sv:61.54-61.68"],
+    ["polarity", "pl_protocol [0]", "lpif_prot_neg.sv:57.54-57.65"]
+   ],
+   "strobe_gen": [
+    ["sync_and_async", "count_reg [0]", "strobe_gen.sv:33.14-33.23"]
+   ],
+   "syncfifo_reg": [
+    ["polarity", "empty_reg", "syncfifo_reg.sv:215.5-215.14"],
+    ["sync_and_async", "empty_reg", "syncfifo_reg.sv:215.5-215.14"]
+   ]
+  },
+  "testability": {
+   "level_delay": [
+    ["controllability", "count_eq_dlyval_reg", "level_delay.sv:52.17-52.36"],
+    ["observability", "count_reg [0]", "level_delay.sv:51.17-51.26"],
+    ["controllability", "count_reg [15]", "level_delay.sv:51.17-51.26"],
+    ["observability", "delay_value [0]", "level_delay.sv:41.34-41.45"],
+    ["controllability", "delayed_en", "level_delay.sv:39.4-39.14"],
+    ["observability", "enable", "level_delay.sv:41.26-41.32"]
+   ],
+   "ll_auto_sync": [
+    ["observability", "delay_z_1st_strobe", "ll_auto_sync.sv:107.25-107.43"],
+    ["controllability", "delay_z_2nd_marker", "ll_auto_sync.sv:106.25-106.43"],
+    ["observability", "rx_online_holdoff", "ll_auto_sync.sv:47.49-47.66"],
+    ["controllability", "rxon_holdoff_hold_reg", "ll_auto_sync.sv:177.25-177.46"],
+    ["observability", "tx_online_delay_z", "ll_auto_sync.sv:65.25-65.42"],
+    ["controllability", "tx_online_delay_z_w_strobe", "ll_auto_sync.sv:56.9-56.35"]
+   ],
+   "lpif_ctl": [
+    ["observability", "align_done", "lpif_ctl.sv:122.41-122.51"],
+    ["controllability", "ctl_phy_err", "lpif_ctl.sv:148.41-148.52"],
+    ["controllability", "ctl_state_ascii [49]", "lpif_ctl.sv:952.25-952.40"],
+    ["observability", "one_channel", "lpif_ctl.sv:197.41-197.52"],
+    ["observability", "phy_err", "lpif_ctl.sv:191.41-191.48"],
+    ["controllability", "protid_ascii [29]", "lpif_ctl.sv:897.25-897.37"]
+   ],
+   "lpif_lpbk": [
+    ["observability", "data_in_f [0]", "lpif_lpbk.sv:36.53-36.62"],
+    ["observability", "dout [0]", "lpif_lpbk.sv:38.53-38.57"],
+    ["observability", "lpbk_en", "lpif_lpbk.sv:35.53-35.60"]
+   ],
+   "lpif_lsm": [
+    ["controllability", "d_lsm_state [16]", "lpif_lsm.sv:517.34-517.45"],
+    ["observability", "d_sb_ustrm_l2_req", "lpif_lsm.sv:269.24-269.41"],
+    ["observability", "d_state_req_sleep_l2", "lpif_lsm.sv:230.24-230.44"],
+    ["controllability", "lsm_cg_req", "lpif_lsm.sv:71.23-71.33"],
+    ["controllability", "lsm_cg_req_del", "lpif_lsm.sv:951.9-951.23"],
+    ["observability", "sb_ustrm_l2_req", "lpif_lsm.sv:295.24-295.39"]
+   ],
+   "lpif_pipeline": [
+    ["controllability", "lp_prime_trans_valid", "lpif_pipeline.sv:65.53-65.73"],
+    ["controllability", "lp_prime_valid", "lpif_pipeline.sv:66.53-66.67"],
+    ["observability", "lp_valid", "lpif_pipeline.sv:45.53-45.61"]
+   ],
+   "lpif_prot_neg": [
+    ["observability", "ctrl_dstrm_data [0]", "lpif_prot_neg.sv:54.54-54.69"],
+    ["observability", "device_prot [0]", "lpif_prot_neg.sv:272.15-272.26"],
+    ["observability", "host_prot [0]", "lpif_prot_neg.sv:271.15-271.24"],
+    ["controllability", "in_negotiation", "lpif_prot_neg.sv:82.15-82.29"],
+    ["controllability", "negotiation_link_up", "lpif_prot_neg.sv:48.54-48.73"],
+    ["controllability", "txrx_dstrm_data [2]", "lpif_prot_neg.sv:55.54-55.69"]
+   ],
+   "lpif_txrx": [
+    ["observability", "local_rate_f", "lpif_txrx.sv:1924.23-1924.35"],
+    ["observability", "local_rate_h", "lpif_txrx.sv:1925.23-1925.35"],
+    ["controllability", "lpif_tx_stb_intv [0]", "lpif_txrx.sv:110.41-110.57"],
+    ["controllability", "remote_rate_ascii [1]", "lpif_txrx.sv:1913.25-1913.42"],
+    ["observability", "tx_mrk_userbit [1]", "lpif_txrx.sv:122.41-122.55"],
+    ["controllability", "tx_mrk_userbit_vld", "lpif_txrx.sv:113.41-113.59"]
+   ],
+   "marker_gen": [
+    ["observability", "local_rate [0]", "marker_gen.sv:24.22-24.32"],
+    ["observability", "remote_rate [0]", "marker_gen.sv:25.22-25.33"],
+    ["observability", "state_reg [0]", "marker_gen.sv:34.13-34.22"],
+    ["controllability", "user_marker [2]", "marker_gen.sv:27.22-27.33"]
+   ],
+   "strobe_gen": [
+    ["controllability", "count_reg [15]", "strobe_gen.sv:33.14-33.23"],
+    ["observability", "interval [15]", "strobe_gen.sv:24.22-24.30"],
+    ["observability", "marker_dly_reg", "strobe_gen.sv:32.14-32.28"],
+    ["observability", "user_marker", "strobe_gen.sv:25.22-25.33"],
+    ["controllability", "user_strobe", "strobe_gen.sv:28.22-28.33"]
+   ],
+   "syncfifo_reg": [
+    ["controllability", "full", "syncfifo_reg.sv:47.11-47.15"],
+    ["controllability", "full_reg", "syncfifo_reg.sv:214.5-214.13"],
+    ["controllability", "overflow_pulse", "syncfifo_reg.sv:47.38-47.52"],
+    ["observability", "rst_core_n", "syncfifo_reg.sv:49.24-49.34"],
+    ["observability", "write_addr_nxt", "syncfifo_reg.sv:95.33-95.47"],
+    ["observability", "write_addr_reg", "syncfifo_reg.sv:94.33-94.47"]
+   ]
+  },
+  "unused": {
+   "lpif": [
+    ["unused", "lp_prime_cfg [7:0]", "lpif.sv:173.25-173.37"],
+    ["unused", "lp_prime_cfg_vld", "lpif.sv:174.25-174.41"],
+    ["unused", "lp_prime_clk_ack", "lpif.sv:175.25-175.41"],
+    ["unused", "lp_prime_device_present", "lpif.sv:179.25-179.48"],
+    ["unused", "lp_prime_pri [1:0]", "lpif.sv:185.25-185.37"],
+    ["unused", "rx_upstream_debug_status [31:0]", "lpif.sv:233.25-233.49"],
+    ["unused", "tx_downstream_debug_status [31:0]", "lpif.sv:234.25-234.51"],
+    ["unused", "tx_phy0 [319:80]", "lpif.sv:246.53-246.60"],
+    ["unused", "tx_phy1 [319:80]", "lpif.sv:246.62-246.69"],
+    ["unused", "tx_phy10 [319:0]", "lpif.sv:248.71-248.79"],
+    ["unused", "tx_phy11 [319:0]", "lpif.sv:248.81-248.89"],
+    ["unused", "tx_phy12 [319:0]", "lpif.sv:249.53-249.61"],
+    ["unused", "tx_phy13 [319:0]", "lpif.sv:249.63-249.71"],
+    ["unused", "tx_phy14 [319:0]", "lpif.sv:249.73-249.81"],
+    ["unused", "tx_phy15 [319:0]", "lpif.sv:249.83-249.91"],
+    ["unused", "tx_phy2 [319:80]", "lpif.sv:246.71-246.78"],
+    ["unused", "tx_phy3 [319:80]", "lpif.sv:246.80-246.87"],
+    ["unused", "tx_phy4 [319:0]", "lpif.sv:247.53-247.60"],
+    ["unused", "tx_phy5 [319:0]", "lpif.sv:247.62-247.69"],
+    ["unused", "tx_phy6 [319:0]", "lpif.sv:247.71-247.78"],
+    ["unused", "tx_phy7 [319:0]", "lpif.sv:247.80-247.87"],
+    ["unused", "tx_phy8 [319:0]", "lpif.sv:248.53-248.60"],
+    ["unused", "tx_phy9 [319:0]", "lpif.sv:248.62-248.69"]
+   ],
+   "lpif_ctl": [
+    ["unused", "aib_bits_per_lane [15:0]", "lpif_configs.svh:108.13-108.30"],
+    ["unused", "aib_generation [15:0]", "lpif_configs.svh:106.13-106.27"],
+    ["unused", "aib_version [15:0]", "lpif_configs.svh:105.13-105.24"],
+    ["unused", "arb_mux_stream_id [7:0]", "lpif_configs.svh:112.13-112.30"],
+    ["unused", "dual_mode_select", "lpif_ctl.sv:116.41-116.57"],
+    ["unused", "fs_mac_rdy", "lpif_ctl.sv:107.41-107.51"],
+    ["unused", "io_stream_id [7:0]", "lpif_configs.svh:111.13-111.25"],
+    ["unused", "lp_fifo_overflow_pulse", "lpif_ctl.sv:235.66-235.88"],
+    ["unused", "lp_fifo_underflow_pulse", "lpif_ctl.sv:235.41-235.64"],
+    ["unused", "lp_flushed_all", "lpif_ctl.sv:89.41-89.55"],
+    ["unused", "lp_force_detect", "lpif_ctl.sv:101.41-101.56"],
+    ["unused", "lp_irdy", "lpif_ctl.sv:45.41-45.48"],
+    ["unused", "lp_rcvd_crc_err", "lpif_ctl.sv:90.41-90.56"],
+    ["unused", "lp_stallack", "lpif_ctl.sv:55.41-55.52"],
+    ["unused", "lpif_clock_rate [15:0]", "lpif_configs.svh:103.13-103.28"],
+    ["unused", "lpif_data_width [15:0]", "lpif_configs.svh:104.13-104.28"],
+    ["unused", "m_gen2_mode", "lpif_ctl.sv:117.41-117.52"],
+    ["unused", "m_rxfifo_align_done [3:0]", "lpif_ctl.sv:113.41-113.60"],
+    ["unused", "mem_cache_stream_id [7:0]", "lpif_configs.svh:110.13-110.32"],
+    ["unused", "ms_rx_transfer_en [3:0]", "lpif_ctl.sv:111.41-111.58"],
+    ["unused", "pl_stream_arb_mux_stream_id", "lpif_ctl.sv:924.15-924.42"],
+    ["unused", "pl_stream_io_stream_id", "lpif_ctl.sv:923.15-923.37"],
+    ["unused", "pl_stream_mem_cache_stream_id", "lpif_ctl.sv:922.15-922.44"],
+    ["unused", "power_on_reset [3:0]", "lpif_ctl.sv:119.41-119.55"],
+    ["unused", "sl_rx_transfer_en [3:0]", "lpif_ctl.sv:109.41-109.58"],
+    ["unused", "ustrm_state [3:0]", "lpif_ctl.sv:65.41-65.52"],
+    ["unused", "wa_error_cnt [3:0]", "lpif_ctl.sv:115.41-115.53"],
+    ["unused", "x16_f1", "lpif_configs.svh:89.13-89.19"],
+    ["unused", "x16_f2", "lpif_configs.svh:78.13-78.19"],
+    ["unused", "x16_h1", "lpif_configs.svh:88.13-88.19"],
+    ["unused", "x16_h2", "lpif_configs.svh:77.13-77.19"],
+    ["unused", "x16_q2", "lpif_configs.svh:76.13-76.19"],
+    ["unused", "x1_f1", "lpif_configs.svh:101.13-101.18"],
+    ["unused", "x1_h1", "lpif_configs.svh:100.13-100.18"],
+    ["unused", "x2_f1", "lpif_configs.svh:98.13-98.18"],
+    ["unused", "x2_h1", "lpif_configs.svh:97.13-97.18"],
+    ["unused", "x4_f1", "lpif_configs.svh:95.13-95.18"],
+    ["unused", "x4_f2", "lpif_configs.svh:86.13-86.18"],
+    ["unused", "x4_h1", "lpif_configs.svh:94.13-94.18"],
+    ["unused", "x4_h2", "lpif_configs.svh:85.13-85.18"],
+    ["unused", "x4_q2", "lpif_configs.svh:84.13-84.18"],
+    ["unused", "x8_f1", "lpif_configs.svh:92.13-92.18"],
+    ["unused", "x8_f2", "lpif_configs.svh:82.13-82.18"],
+    ["unused", "x8_h1", "lpif_configs.svh:91.13-91.18"],
+    ["unused", "x8_h2", "lpif_configs.svh:81.13-81.18"],
+    ["unused", "x8_q2", "lpif_configs.svh:80.13-80.18"]
+   ],
+   "lpif_pipeline": [
+    ["unused", "lclk", "lpif_pipeline.sv:42.53-42.57"],
+    ["unused", "lp_cfg [7:0]", "lpif_pipeline.sv:49.53-49.59"],
+    ["unused", "lp_cfg_vld", "lpif_pipeline.sv:51.53-51.63"],
+    ["unused", "lp_clk_ack", "lpif_pipeline.sv:52.53-52.63"],
+    ["unused", "lp_delay_data_pipeline[0] [17:7]", "lpif_pipeline.sv:227.35-227.57"],
+    ["unused", "lp_delay_data_pipeline[0] [23:22]", "lpif_pipeline.sv:227.35-227.57"],
+    ["unused", "lp_device_present", "lpif_pipeline.sv:53.53-53.70"],
+    ["unused", "lp_pri [1:0]", "lpif_pipeline.sv:47.53-47.59"],
+    ["unused", "lp_prime_cfg [7:0]", "lpif_pipeline.sv:70.53-70.65"],
+    ["unused", "lp_prime_cfg_vld", "lpif_pipeline.sv:72.53-72.69"],
+    ["unused", "lp_prime_clk_ack", "lpif_pipeline.sv:73.53-73.69"],
+    ["unused", "lp_prime_device_present", "lpif_pipeline.sv:74.53-74.76"],
+    ["unused", "lp_prime_pri [1:0]", "lpif_pipeline.sv:68.53-68.65"],
+    ["unused", "pl_clk_req", "lpif_pipeline.sv:101.53-101.63"],
+    ["unused", "pl_delay_data_pipeline[0] [19]", "lpif_pipeline.sv:286.35-286.57"],
+    ["unused", "pl_prime_clk_req", "lpif_pipeline.sv:137.53-137.69"],
+    ["unused", "reset", "lpif_pipeline.sv:43.53-43.58"]
+   ],
+   "lpif_prot_neg": [
+    ["unused", "aib_bits_per_lane [15:0]", "lpif_configs.svh:108.13-108.30"],
+    ["unused", "aib_generation [15:0]", "lpif_configs.svh:106.13-106.27"],
+    ["unused", "aib_lanes [15:0]", "lpif_configs.svh:107.13-107.22"],
+    ["unused", "aib_version [15:0]", "lpif_configs.svh:105.13-105.24"],
+    ["unused", "arb_mux_stream_id [7:0]", "lpif_configs.svh:112.13-112.30"],
+    ["unused", "io_stream_id [7:0]", "lpif_configs.svh:111.13-111.25"],
+    ["unused", "lpif_clock_rate [15:0]", "lpif_configs.svh:103.13-103.28"],
+    ["unused", "lpif_data_width [15:0]", "lpif_configs.svh:104.13-104.28"],
+    ["unused", "mem_cache_stream_id [7:0]", "lpif_configs.svh:110.13-110.32"],
+    ["unused", "x16_f1", "lpif_configs.svh:89.13-89.19"],
+    ["unused", "x16_f2", "lpif_configs.svh:78.13-78.19"],
+    ["unused", "x16_h1", "lpif_configs.svh:88.13-88.19"],
+    ["unused", "x16_h2", "lpif_configs.svh:77.13-77.19"],
+    ["unused", "x16_q2", "lpif_configs.svh:76.13-76.19"],
+    ["unused", "x1_f1", "lpif_configs.svh:101.13-101.18"],
+    ["unused", "x1_h1", "lpif_configs.svh:100.13-100.18"],
+    ["unused", "x2_f1", "lpif_configs.svh:98.13-98.18"],
+    ["unused", "x2_h1", "lpif_configs.svh:97.13-97.18"],
+    ["unused", "x4_f1", "lpif_configs.svh:95.13-95.18"],
+    ["unused", "x4_f2", "lpif_configs.svh:86.13-86.18"],
+    ["unused", "x4_h1", "lpif_configs.svh:94.13-94.18"],
+    ["unused", "x4_h2", "lpif_configs.svh:85.13-85.18"],
+    ["unused", "x4_q2", "lpif_configs.svh:84.13-84.18"],
+    ["unused", "x8_f1", "lpif_configs.svh:92.13-92.18"],
+    ["unused", "x8_f2", "lpif_configs.svh:82.13-82.18"],
+    ["unused", "x8_h1", "lpif_configs.svh:91.13-91.18"],
+    ["unused", "x8_h2", "lpif_configs.svh:81.13-81.18"],
+    ["unused", "x8_q2", "lpif_configs.svh:80.13-80.18"]
+   ],
+   "lpif_txrx": [
+    ["unused", "aib_bits_per_lane [15:0]", "lpif_configs.svh:108.13-108.30"],
+    ["unused", "aib_generation [15:0]", "lpif_configs.svh:106.13-106.27"],
+    ["unused", "aib_lanes [15:0]", "lpif_configs.svh:107.13-107.22"],
+    ["unused", "aib_version [15:0]", "lpif_configs.svh:105.13-105.24"],
+    ["unused", "arb_mux_stream_id [7:0]", "lpif_configs.svh:112.13-112.30"],
+    ["unused", "dstrm_crc_tmp [63:16]", "lpif_txrx.sv:480.41-480.54"],
+    ["unused", "dstrm_crc_valid_tmp [3:1]", "lpif_txrx.sv:478.41-478.60"],
+    ["unused", "dstrm_data_tmp [1023:256]", "lpif_txrx.sv:481.41-481.55"],
+    ["unused", "dstrm_dvalid_tmp [3:1]", "lpif_txrx.sv:479.41-479.57"],
+    ["unused", "dstrm_protid_tmp [7:2]", "lpif_txrx.sv:476.41-476.57"],
+    ["unused", "dstrm_state_tmp [15:4]", "lpif_txrx.sv:475.41-475.56"],
+    ["unused", "dstrm_valid_tmp [3:1]", "lpif_txrx.sv:477.41-477.56"],
+    ["unused", "fifo_empty [3:0]", "lpif_txrx.sv:53.41-53.51"],
+    ["unused", "fifo_full [3:0]", "lpif_txrx.sv:51.41-51.50"],
+    ["unused", "fifo_pempty [3:0]", "lpif_txrx.sv:54.41-54.52"],
+    ["unused", "fifo_pfull [3:0]", "lpif_txrx.sv:52.41-52.51"],
+    ["unused", "io_stream_id [7:0]", "lpif_configs.svh:111.13-111.25"],
+    ["unused", "ll_tx_phy0 [319:80]", "lpif_txrx.sv:130.41-130.51"],
+    ["unused", "ll_tx_phy1 [319:80]", "lpif_txrx.sv:131.41-131.51"],
+    ["unused", "ll_tx_phy10 [319:0]", "lpif_txrx.sv:140.41-140.52"],
+    ["unused", "ll_tx_phy11 [319:0]", "lpif_txrx.sv:141.41-141.52"],
+    ["unused", "ll_tx_phy12 [319:0]", "lpif_txrx.sv:142.41-142.52"],
+    ["unused", "ll_tx_phy13 [319:0]", "lpif_txrx.sv:143.41-143.52"],
+    ["unused", "ll_tx_phy14 [319:0]", "lpif_txrx.sv:144.41-144.52"],
+    ["unused", "ll_tx_phy15 [319:0]", "lpif_txrx.sv:145.41-145.52"],
+    ["unused", "ll_tx_phy2 [319:80]", "lpif_txrx.sv:132.41-132.51"],
+    ["unused", "ll_tx_phy3 [319:80]", "lpif_txrx.sv:133.41-133.51"],
+    ["unused", "ll_tx_phy4 [319:0]", "lpif_txrx.sv:134.41-134.51"],
+    ["unused", "ll_tx_phy5 [319:0]", "lpif_txrx.sv:135.41-135.51"],
+    ["unused", "ll_tx_phy6 [319:0]", "lpif_txrx.sv:136.41-136.51"],
+    ["unused", "ll_tx_phy7 [319:0]", "lpif_txrx.sv:137.41-137.51"],
+    ["unused", "ll_tx_phy8 [319:0]", "lpif_txrx.sv:138.41-138.51"],
+    ["unused", "ll_tx_phy9 [319:0]", "lpif_txrx.sv:139.41-139.51"],
+    ["unused", "lpif_clock_rate [15:0]", "lpif_configs.svh:103.13-103.28"],
+    ["unused", "lpif_data_width [15:0]", "lpif_configs.svh:104.13-104.28"],
+    ["unused", "mem_cache_stream_id [7:0]", "lpif_configs.svh:110.13-110.32"],
+    ["unused", "rx_phy0 [319:80]", "lpif_txrx.sv:60.41-60.48"],
+    ["unused", "rx_phy1 [319:80]", "lpif_txrx.sv:61.41-61.48"],
+    ["unused", "rx_phy10 [319:0]", "lpif_txrx.sv:70.41-70.49"],
+    ["unused", "rx_phy11 [319:0]", "lpif_txrx.sv:71.41-71.49"],
+    ["unused", "rx_phy12 [319:0]", "lpif_txrx.sv:72.41-72.49"],
+    ["unused", "rx_phy13 [319:0]", "lpif_txrx.sv:73.41-73.49"],
+    ["unused", "rx_phy14 [319:0]", "lpif_txrx.sv:74.41-74.49"],
+    ["unused", "rx_phy15 [319:0]", "lpif_txrx.sv:75.41-75.49"],
+    ["unused", "rx_phy2 [319:80]", "lpif_txrx.sv:62.41-62.48"],
+    ["unused", "rx_phy3 [319:80]", "lpif_txrx.sv:63.41-63.48"],
+    ["unused", "rx_phy4 [319:0]", "lpif_txrx.sv:64.41-64.48"],
+    ["unused", "rx_phy5 [319:0]", "lpif_txrx.sv:65.41-65.48"],
+    ["unused", "rx_phy6 [319:0]", "lpif_txrx.sv:66.41-66.48"],
+    ["unused", "rx_phy7 [319:0]", "lpif_txrx.sv:67.41-67.48"],
+    ["unused", "rx_phy8 [319:0]", "lpif_txrx.sv:68.41-68.48"],
+    ["unused", "rx_phy9 [319:0]", "lpif_txrx.sv:69.41-69.48"],
+    ["unused", "rx_upstream_debug_status [31:0]", "lpif_txrx.sv:115.41-115.65"],
+    ["unused", "tx_downstream_debug_status [31:0]", "lpif_txrx.sv:116.41-116.67"],
+    ["unused", "tx_phy0 [319:80]", "lpif_txrx.sv:85.41-85.48"],
+    ["unused", "tx_phy1 [319:80]", "lpif_txrx.sv:86.41-86.48"],
+    ["unused", "tx_phy10 [319:0]", "lpif_txrx.sv:95.41-95.49"],
+    ["unused", "tx_phy11 [319:0]", "lpif_txrx.sv:96.41-96.49"],
+    ["unused", "tx_phy12 [319:0]", "lpif_txrx.sv:97.41-97.49"],
+    ["unused", "tx_phy13 [319:0]", "lpif_txrx.sv:98.41-98.49"],
+    ["unused", "tx_phy14 [319:0]", "lpif_txrx.sv:99.41-99.49"],
+    ["unused", "tx_phy15 [319:0]", "lpif_txrx.sv:100.41-100.49"],
+    ["unused", "tx_phy2 [319:80]", "lpif_txrx.sv:87.41-87.48"],
+    ["unused", "tx_phy3 [319:80]", "lpif_txrx.sv:88.41-88.48"],
+    ["unused", "tx_phy4 [319:0]", "lpif_txrx.sv:89.41-89.48"],
+    ["unused", "tx_phy5 [319:0]", "lpif_txrx.sv:90.41-90.48"],
+    ["unused", "tx_phy6 [319:0]", "lpif_txrx.sv:91.41-91.48"],
+    ["unused", "tx_phy7 [319:0]", "lpif_txrx.sv:92.41-92.48"],
+    ["unused", "tx_phy8 [319:0]", "lpif_txrx.sv:93.41-93.48"],
+    ["unused", "tx_phy9 [319:0]", "lpif_txrx.sv:94.41-94.48"],
+    ["unused", "ustrm_crc_tmp [63:16]", "lpif_txrx.sv:339.41-339.54"],
+    ["unused", "ustrm_crc_valid_tmp [3:1]", "lpif_txrx.sv:337.41-337.60"],
+    ["unused", "ustrm_data_tmp [1023:256]", "lpif_txrx.sv:340.41-340.55"],
+    ["unused", "ustrm_dvalid_tmp [3:1]", "lpif_txrx.sv:338.41-338.57"],
+    ["unused", "ustrm_protid_tmp [7:2]", "lpif_txrx.sv:335.41-335.57"],
+    ["unused", "ustrm_state_tmp [15:4]", "lpif_txrx.sv:334.41-334.56"],
+    ["unused", "ustrm_valid_tmp [3:1]", "lpif_txrx.sv:336.41-336.56"]
+   ],
+   "lpif_txrx_x16_asym2_full_master_concat": [
+    ["unused", "m_gen2_mode", "lpif_txrx_x16_asym2_full_master_concat.sv:42.30-42.41"],
+    ["unused", "rx_phy_postflop_0 [1]", "lpif_txrx_x16_asym2_full_master_concat.sv:445.50-445.67"],
+    ["unused", "rx_phy_postflop_0 [77]", "lpif_txrx_x16_asym2_full_master_concat.sv:445.50-445.67"],
+    ["unused", "rx_phy_postflop_1 [1]", "lpif_txrx_x16_asym2_full_master_concat.sv:446.50-446.67"],
+    ["unused", "rx_phy_postflop_1 [77]", "lpif_txrx_x16_asym2_full_master_concat.sv:446.50-446.67"],
+    ["unused", "rx_phy_postflop_2 [1]", "lpif_txrx_x16_asym2_full_master_concat.sv:447.50-447.67"],
+    ["unused", "rx_phy_postflop_2 [77]", "lpif_txrx_x16_asym2_full_master_concat.sv:447.50-447.67"],
+    ["unused", "rx_phy_postflop_3 [1]", "lpif_txrx_x16_asym2_full_master_concat.sv:448.50-448.67"],
+    ["unused", "rx_phy_postflop_3 [79:48]", "lpif_txrx_x16_asym2_full_master_concat.sv:448.50-448.67"],
+    ["unused", "rx_upstream_push_ovrd", "lpif_txrx_x16_asym2_full_master_concat.sv:25.30-25.51"],
+    ["unused", "tx_downstream_pop_ovrd", "lpif_txrx_x16_asym2_full_master_concat.sv:22.30-22.52"],
+    ["unused", "tx_online", "lpif_txrx_x16_asym2_full_master_concat.sv:43.30-43.39"]
+   ],
+   "lpif_txrx_x16_asym2_full_master_name": [
+    ["unused", "m_gen2_mode", "lpif_txrx_x16_asym2_full_master_name.sv:43.30-43.41"],
+    ["unused", "user_downstream_vld", ""]
+   ],
+   "lpif_txrx_x16_asym2_full_master_top": [
+    ["unused", "init_downstream_credit [7:0]", "lpif_txrx_x16_asym2_full_master_top.sv:26.30-26.52"],
+    ["unused", "rx_upstream_push_ovrd", "lpif_txrx_x16_asym2_full_master_top.sv:80.50-80.71"],
+    ["unused", "tx_downstream_pop_ovrd", "lpif_txrx_x16_asym2_full_master_top.sv:76.50-76.72"]
+   ],
+   "syncfifo_reg": [
+    ["unused", "overflow_pulse", "syncfifo_reg.sv:47.38-47.52"],
+    ["unused", "underflow_pulse", "syncfifo_reg.sv:47.62-47.77"]
+   ]
+  }
+ }
+}

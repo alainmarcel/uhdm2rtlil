@@ -1,0 +1,1190 @@
+{
+ "core": "vta",
+ "status": "ok",
+ "top": "Core",
+ "violations": 929,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dftscore": 6, "dftx": 3, "rstenable": 12, "testability": 255, "unused": 214, "xctrl": 439},
+ "findings": {
+  "dftscore": {
+   "Compute": [
+    ["module", "io_out_wr_0_bits_idx_REG", "VTA.DefaultDe10Config.sv:18980.8-18980.32"]
+   ],
+   "Core": [
+    ["design", "finish", "VTA.DefaultDe10Config.sv:21935.8-21935.14"]
+   ],
+   "EventCounters": [
+    ["module", "acc_wr_count [0]", "VTA.DefaultDe10Config.sv:21106.14-21106.26"]
+   ],
+   "FetchDecode": [
+    ["module", "io_inst [0]", "VTA.DefaultDe10Config.sv:1769.18-1769.25"]
+   ],
+   "Load": [
+    ["module", "state [0]", "VTA.DefaultDe10Config.sv:7649.13-7649.18"]
+   ],
+   "Store": [
+    ["module", "state [0]", "VTA.DefaultDe10Config.sv:20918.13-20918.18"]
+   ]
+  },
+  "dftx": {
+   "Compute": [
+    ["memory", "io_out_wr_0_bits_idx_REG", "VTA.DefaultDe10Config.sv:18980.8-18980.32"]
+   ],
+   "Load": [
+    ["memory", "state [0]", "VTA.DefaultDe10Config.sv:7649.13-7649.18"]
+   ],
+   "Store": [
+    ["memory", "state [0]", "VTA.DefaultDe10Config.sv:20918.13-20918.18"]
+   ]
+  },
+  "rstenable": {
+   "Fetch64Bit": [
+    ["follower", "state [2:0]", "VTA.DefaultDe10Config.sv:1858.13-1858.18"]
+   ],
+   "GenVMECmdWide": [
+    ["follower", "currentRowIdx [19:0]", "VTA.DefaultDe10Config.sv:8464.14-8464.27"],
+    ["follower", "rdLineAddr [31:0]", "VTA.DefaultDe10Config.sv:8442.14-8442.24"],
+    ["follower", "rdLineElemBeginAddr [31:0]", "VTA.DefaultDe10Config.sv:8407.14-8407.33"]
+   ],
+   "OneCycleQueue": [
+    ["follower", "maybe_full", "VTA.DefaultDe10Config.sv:1216.8-1216.18"],
+    ["follower", "value_1 [2:0]", "VTA.DefaultDe10Config.sv:1215.13-1215.20"]
+   ],
+   "OneCycleQueue_1": [
+    ["follower", "maybe_full", "VTA.DefaultDe10Config.sv:17645.8-17645.18"],
+    ["follower", "value_1 [8:0]", "VTA.DefaultDe10Config.sv:17644.13-17644.20"]
+   ],
+   "TensorAlu": [
+    ["follower", "inflight [3:0]", "VTA.DefaultDe10Config.sv:16934.13-16934.21"]
+   ],
+   "TensorAluIndexGenerator": [
+    ["follower", "stutter", "VTA.DefaultDe10Config.sv:15920.8-15920.15"]
+   ],
+   "TensorGemm": [
+    ["follower", "inflight [3:0]", "VTA.DefaultDe10Config.sv:14715.13-14715.21"],
+    ["follower", "state [1:0]", "VTA.DefaultDe10Config.sv:14714.13-14714.18"]
+   ]
+  },
+  "testability": {
+   "Alu": [
+    ["observability", "_m_T_1 [0]", "VTA.DefaultDe10Config.sv:16113.14-16113.20"],
+    ["observability", "fop_0 [0]", "VTA.DefaultDe10Config.sv:16115.15-16115.20"],
+    ["observability", "m [0]", "VTA.DefaultDe10Config.sv:16114.14-16114.15"]
+   ],
+   "AluReg": [
+    ["observability", "io_a_bits [0]", "VTA.DefaultDe10Config.sv:16132.17-16132.26"],
+    ["observability", "io_a_valid", "VTA.DefaultDe10Config.sv:16131.17-16131.27"],
+    ["observability", "io_b_bits [0]", "VTA.DefaultDe10Config.sv:16134.17-16134.26"]
+   ],
+   "AluVector": [
+    ["observability", "_io_acc_y_data_valid_T [0]", "VTA.DefaultDe10Config.sv:16437.15-16437.37"],
+    ["observability", "f_0_io_y_valid", "VTA.DefaultDe10Config.sv:16298.9-16298.23"],
+    ["observability", "f_10_io_y_valid", "VTA.DefaultDe10Config.sv:16378.9-16378.24"],
+    ["controllability", "io_acc_y_data_valid", "VTA.DefaultDe10Config.sv:16257.17-16257.36"],
+    ["controllability", "io_out_data_valid", "VTA.DefaultDe10Config.sv:16274.17-16274.34"]
+   ],
+   "Compute": [
+    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:18966.14-18966.20"],
+    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:18967.14-18967.20"],
+    ["controllability", "_inst_q_io_deq_ready_T_1", "VTA.DefaultDe10Config.sv:18968.9-18968.33"],
+    ["controllability", "io_finish", "VTA.DefaultDe10Config.sv:18402.18-18402.27"],
+    ["observability", "loadUop_io_done", "VTA.DefaultDe10Config.sv:18430.9-18430.24"],
+    ["observability", "tensorAcc_io_done", "VTA.DefaultDe10Config.sv:18451.9-18451.26"]
+   ],
+   "ComputeDecode": [
+    ["controllability", "_io_isLoadAcc_T_1", "VTA.DefaultDe10Config.sv:18060.9-18060.26"],
+    ["observability", "_io_isLoadAcc_T_1", "VTA.DefaultDe10Config.sv:18060.9-18060.26"],
+    ["controllability", "_io_isLoadAcc_T_2", "VTA.DefaultDe10Config.sv:18061.9-18061.26"],
+    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:18058.15-18058.24"],
+    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:18046.18-18046.25"],
+    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:18053.18-18053.27"]
+   ],
+   "EventCounters": [
+    ["observability", "_acc_wr_count_T_1 [0]", "VTA.DefaultDe10Config.sv:21107.15-21107.32"],
+    ["observability", "_cycle_cnt_T_1 [0]", "VTA.DefaultDe10Config.sv:21105.15-21105.29"],
+    ["controllability", "_cycle_cnt_T_1 [15]", "VTA.DefaultDe10Config.sv:21105.15-21105.29"],
+    ["controllability", "cycle_cnt [15]", "VTA.DefaultDe10Config.sv:21104.14-21104.23"],
+    ["observability", "io_acc_wr_event", "VTA.DefaultDe10Config.sv:21098.17-21098.32"],
+    ["controllability", "io_ecnt_0_bits [15]", "VTA.DefaultDe10Config.sv:21095.17-21095.31"]
+   ],
+   "Fetch64Bit": [
+    ["observability", "_GEN_15 [2]", "VTA.DefaultDe10Config.sv:1878.14-1878.21"],
+    ["controllability", "_GEN_24 [31]", "VTA.DefaultDe10Config.sv:1887.15-1887.22"],
+    ["controllability", "_GEN_36 [31]", "VTA.DefaultDe10Config.sv:1897.15-1897.22"],
+    ["controllability", "_GEN_37 [30]", "VTA.DefaultDe10Config.sv:1898.15-1898.22"],
+    ["observability", "_ilen_T_4 [3]", "VTA.DefaultDe10Config.sv:1873.15-1873.24"],
+    ["observability", "xrem [4]", "VTA.DefaultDe10Config.sv:1855.14-1855.18"]
+   ],
+   "FetchDecode": [
+    ["observability", "_csignals_T [3]", "VTA.DefaultDe10Config.sv:1774.16-1774.27"],
+    ["controllability", "_csignals_T_1", "VTA.DefaultDe10Config.sv:1775.9-1775.22"],
+    ["observability", "_csignals_T_14 [3]", "VTA.DefaultDe10Config.sv:1783.16-1783.30"],
+    ["controllability", "_csignals_T_15", "VTA.DefaultDe10Config.sv:1784.9-1784.23"],
+    ["observability", "io_inst [108]", "VTA.DefaultDe10Config.sv:1769.18-1769.25"],
+    ["controllability", "io_isCompute", "VTA.DefaultDe10Config.sv:1771.18-1771.30"]
+   ],
+   "GenVMECmd": [
+    ["observability", "_GEN_20 [0]", "VTA.DefaultDe10Config.sv:2447.15-2447.22"],
+    ["observability", "_GEN_23 [0]", "VTA.DefaultDe10Config.sv:2450.15-2450.22"],
+    ["observability", "_GEN_43 [4]", "VTA.DefaultDe10Config.sv:2439.15-2439.22"],
+    ["controllability", "blocksReadNb [16]", "VTA.DefaultDe10Config.sv:2396.14-2396.26"],
+    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:2421.14-2421.27"],
+    ["controllability", "stride", "VTA.DefaultDe10Config.sv:2411.9-2411.15"]
+   ],
+   "GenVMECmdWide": [
+    ["observability", "_GEN_34 [2]", "VTA.DefaultDe10Config.sv:8439.15-8439.22"],
+    ["controllability", "_io_vmeCmd_bits_tag_T_1 [0]", "VTA.DefaultDe10Config.sv:8494.15-8494.38"],
+    ["observability", "_nextLineBeginElemAddr_T [2]", "VTA.DefaultDe10Config.sv:8438.15-8438.39"],
+    ["controllability", "io_vmeCmd_bits_tag [0]", "VTA.DefaultDe10Config.sv:8381.17-8381.35"],
+    ["observability", "io_xstride [0]", "VTA.DefaultDe10Config.sv:8386.17-8386.27"],
+    ["controllability", "rdCmdLastPluseTensNb [0]", "VTA.DefaultDe10Config.sv:8459.14-8459.34"]
+   ],
+   "GenVMECmdWideTL": [
+    ["controllability", "cmdGen_io_updateState", "VTA.DefaultDe10Config.sv:8690.9-8690.30"],
+    ["observability", "io_vmeCmd_ready", "VTA.DefaultDe10Config.sv:8678.18-8678.33"]
+   ],
+   "GenVMECmd_1": [
+    ["observability", "_GEN_36 [0]", "VTA.DefaultDe10Config.sv:3487.15-3487.22"],
+    ["observability", "_T_8 [0]", "VTA.DefaultDe10Config.sv:3476.15-3476.19"],
+    ["observability", "_rdCmdStartIdx_T_3 [0]", "VTA.DefaultDe10Config.sv:3501.15-3501.33"],
+    ["controllability", "blocksReadNb [20]", "VTA.DefaultDe10Config.sv:3464.14-3464.26"],
+    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:3489.14-3489.27"],
+    ["controllability", "stride", "VTA.DefaultDe10Config.sv:3479.9-3479.15"]
+   ],
+   "GenVMECmd_2": [
+    ["observability", "_GEN_36 [0]", "VTA.DefaultDe10Config.sv:9503.15-9503.22"],
+    ["observability", "_T_8 [0]", "VTA.DefaultDe10Config.sv:9492.15-9492.19"],
+    ["observability", "_rdCmdStartIdx_T_3 [0]", "VTA.DefaultDe10Config.sv:9517.15-9517.33"],
+    ["controllability", "blocksReadNb [18]", "VTA.DefaultDe10Config.sv:9480.14-9480.26"],
+    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:9505.14-9505.27"],
+    ["controllability", "stride", "VTA.DefaultDe10Config.sv:9495.9-9495.15"]
+   ],
+   "Load": [
+    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:7653.14-7653.20"],
+    ["observability", "_GEN_0 [1]", "VTA.DefaultDe10Config.sv:7653.14-7653.20"],
+    ["controllability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:7654.14-7654.20"],
+    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:7654.14-7654.20"],
+    ["controllability", "io_o_post", "VTA.DefaultDe10Config.sv:7020.18-7020.27"],
+    ["observability", "tensorLoad_0_io_done", "VTA.DefaultDe10Config.sv:7346.9-7346.29"]
+   ],
+   "LoadDecode": [
+    ["controllability", "_io_isInput_T_1", "VTA.DefaultDe10Config.sv:2341.9-2341.24"],
+    ["observability", "_io_isInput_T_1", "VTA.DefaultDe10Config.sv:2341.9-2341.24"],
+    ["controllability", "_io_isInput_T_2", "VTA.DefaultDe10Config.sv:2342.9-2342.24"],
+    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:2339.15-2339.24"],
+    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:2332.18-2332.25"],
+    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:2337.18-2337.27"]
+   ],
+   "MAC": [
+    ["observability", "io_a [0]", "VTA.DefaultDe10Config.sv:11118.17-11118.21"],
+    ["observability", "io_b [0]", "VTA.DefaultDe10Config.sv:11119.17-11119.21"],
+    ["observability", "rA [0]", "VTA.DefaultDe10Config.sv:11126.13-11126.15"]
+   ],
+   "MatrixVectorMultiplicationBypass": [
+    ["observability", "io_acc_i_data_bits_0_0 [8]", "VTA.DefaultDe10Config.sv:11946.17-11946.39"],
+    ["observability", "io_acc_i_data_bits_0_1 [8]", "VTA.DefaultDe10Config.sv:11947.17-11947.39"],
+    ["observability", "io_acc_i_data_bits_0_10 [8]", "VTA.DefaultDe10Config.sv:11956.17-11956.40"],
+    ["controllability", "io_acc_o_data_bits_0_0 [0]", "VTA.DefaultDe10Config.sv:11963.17-11963.39"],
+    ["controllability", "io_acc_o_data_bits_0_1 [0]", "VTA.DefaultDe10Config.sv:11964.17-11964.39"],
+    ["controllability", "io_acc_o_data_bits_0_10 [0]", "VTA.DefaultDe10Config.sv:11973.17-11973.40"]
+   ],
+   "OneCycleQueue": [
+    ["observability", "_GEN_4 [0]", "VTA.DefaultDe10Config.sv:1228.14-1228.20"],
+    ["observability", "_value_T_1 [0]", "VTA.DefaultDe10Config.sv:1223.14-1223.24"],
+    ["controllability", "ram0_io_rd_addr [2]", "VTA.DefaultDe10Config.sv:1212.15-1212.30"],
+    ["controllability", "value_1 [2]", "VTA.DefaultDe10Config.sv:1215.13-1215.20"],
+    ["controllability", "wrap", "VTA.DefaultDe10Config.sv:1222.9-1222.13"],
+    ["observability", "wrap", "VTA.DefaultDe10Config.sv:1222.9-1222.13"]
+   ],
+   "OneCycleQueue_1": [
+    ["observability", "_GEN_4 [0]", "VTA.DefaultDe10Config.sv:17657.14-17657.20"],
+    ["observability", "_value_T_1 [0]", "VTA.DefaultDe10Config.sv:17652.14-17652.24"],
+    ["controllability", "ram0_io_wr_addr [8]", "VTA.DefaultDe10Config.sv:17638.15-17638.30"],
+    ["controllability", "value [8]", "VTA.DefaultDe10Config.sv:17643.13-17643.18"],
+    ["controllability", "wrap", "VTA.DefaultDe10Config.sv:17651.9-17651.13"],
+    ["observability", "wrap", "VTA.DefaultDe10Config.sv:17651.9-17651.13"]
+   ],
+   "Pipe": [
+    ["observability", "io_deq_b", "VTA.DefaultDe10Config.sv:10863.8-10863.16"],
+    ["observability", "io_deq_outPipe_bits", "VTA.DefaultDe10Config.sv:10865.8-10865.27"],
+    ["controllability", "io_deq_outPipe_valid", "VTA.DefaultDe10Config.sv:10864.8-10864.28"],
+    ["controllability", "io_deq_outPipe_valid_1", "VTA.DefaultDe10Config.sv:10866.8-10866.30"],
+    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:10851.11-10851.23"],
+    ["observability", "io_enq_bits", "VTA.DefaultDe10Config.sv:10850.11-10850.22"]
+   ],
+   "Pipe_1": [
+    ["controllability", "io_deq_v", "VTA.DefaultDe10Config.sv:10964.8-10964.16"],
+    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:10957.17-10957.29"],
+    ["observability", "io_enq_bits [0]", "VTA.DefaultDe10Config.sv:10956.17-10956.28"],
+    ["observability", "io_enq_valid", "VTA.DefaultDe10Config.sv:10955.17-10955.29"],
+    ["observability", "reset", "VTA.DefaultDe10Config.sv:10954.17-10954.22"]
+   ],
+   "Pipe_2": [
+    ["observability", "io_deq_b [0]", "VTA.DefaultDe10Config.sv:11041.14-11041.22"],
+    ["controllability", "io_deq_outPipe_valid", "VTA.DefaultDe10Config.sv:11042.8-11042.28"],
+    ["controllability", "io_deq_v", "VTA.DefaultDe10Config.sv:11040.8-11040.16"],
+    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:11031.17-11031.29"],
+    ["observability", "io_enq_bits [0]", "VTA.DefaultDe10Config.sv:11030.17-11030.28"],
+    ["observability", "io_enq_valid", "VTA.DefaultDe10Config.sv:11029.17-11029.29"]
+   ],
+   "Queue_5": [
+    ["observability", "_value_T_3 [0]", "VTA.DefaultDe10Config.sv:1386.14-1386.24"],
+    ["controllability", "deq_ptr_value [1]", "VTA.DefaultDe10Config.sv:1376.13-1376.26"],
+    ["controllability", "ram_io_deq_bits_MPORT_addr [1]", "VTA.DefaultDe10Config.sv:1369.14-1369.40"],
+    ["observability", "wrap", "VTA.DefaultDe10Config.sv:1383.9-1383.13"],
+    ["controllability", "wrap_1", "VTA.DefaultDe10Config.sv:1385.9-1385.15"],
+    ["observability", "wrap_1", "VTA.DefaultDe10Config.sv:1385.9-1385.15"]
+   ],
+   "Queue_6": [
+    ["observability", "_value_T_1 [8]", "VTA.DefaultDe10Config.sv:2244.14-2244.24"],
+    ["observability", "_value_T_3 [0]", "VTA.DefaultDe10Config.sv:2245.14-2245.24"],
+    ["controllability", "deq_ptr_value [8]", "VTA.DefaultDe10Config.sv:2237.13-2237.26"],
+    ["controllability", "enq_ptr_value [8]", "VTA.DefaultDe10Config.sv:2236.13-2236.26"],
+    ["observability", "io_deq_ready", "VTA.DefaultDe10Config.sv:2216.18-2216.30"],
+    ["controllability", "ram_MPORT_addr [8]", "VTA.DefaultDe10Config.sv:2233.14-2233.28"]
+   ],
+   "ReadVMEData": [
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:2616.9-2616.13"],
+    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:2617.9-2617.13"],
+    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:2618.9-2618.13"],
+    ["observability", "io_vmeData_bits_tag [12]", "VTA.DefaultDe10Config.sv:2598.17-2598.36"],
+    ["observability", "rdDataIdx [11]", "VTA.DefaultDe10Config.sv:2609.15-2609.24"],
+    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:2608.14-2608.30"]
+   ],
+   "ReadVMEDataWide": [
+    ["controllability", "_GEN_10 [1]", "VTA.DefaultDe10Config.sv:8802.15-8802.22"],
+    ["controllability", "_GEN_11 [1]", "VTA.DefaultDe10Config.sv:8804.15-8804.22"],
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:8785.9-8785.13"],
+    ["observability", "io_vmeData_bits_tag [15]", "VTA.DefaultDe10Config.sv:8756.17-8756.36"],
+    ["observability", "rdDataElemIdx [11]", "VTA.DefaultDe10Config.sv:8771.15-8771.28"],
+    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:8770.14-8770.30"]
+   ],
+   "ReadVMEData_1": [
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:3684.9-3684.13"],
+    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:3685.9-3685.13"],
+    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:3686.9-3686.13"],
+    ["observability", "io_vmeData_bits_tag [15]", "VTA.DefaultDe10Config.sv:3666.17-3666.36"],
+    ["observability", "rdDataIdx [10]", "VTA.DefaultDe10Config.sv:3677.15-3677.24"],
+    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:3676.14-3676.30"]
+   ],
+   "ReadVMEData_2": [
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:9700.9-9700.13"],
+    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:9701.9-9701.13"],
+    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:9702.9-9702.13"],
+    ["observability", "io_vmeData_bits_tag [14]", "VTA.DefaultDe10Config.sv:9682.17-9682.36"],
+    ["observability", "rdDataIdx [11]", "VTA.DefaultDe10Config.sv:9693.15-9693.24"],
+    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:9692.14-9692.30"]
+   ],
+   "Semaphore": [
+    ["controllability", "_cnt_T_1 [7]", "VTA.DefaultDe10Config.sv:2152.14-2152.22"],
+    ["observability", "_cnt_T_1 [7]", "VTA.DefaultDe10Config.sv:2152.14-2152.22"],
+    ["controllability", "_cnt_T_3 [0]", "VTA.DefaultDe10Config.sv:2153.14-2153.22"],
+    ["observability", "_cnt_T_3 [7]", "VTA.DefaultDe10Config.sv:2153.14-2153.22"],
+    ["controllability", "cnt [7]", "VTA.DefaultDe10Config.sv:2151.13-2151.16"],
+    ["observability", "io_spost", "VTA.DefaultDe10Config.sv:2144.11-2144.19"]
+   ],
+   "Store": [
+    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:20921.14-20921.20"],
+    ["observability", "_GEN_0 [1]", "VTA.DefaultDe10Config.sv:20921.14-20921.20"],
+    ["controllability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:20922.14-20922.20"],
+    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:20922.14-20922.20"],
+    ["controllability", "state [1]", "VTA.DefaultDe10Config.sv:20918.13-20918.18"],
+    ["observability", "tensorStore_io_done", "VTA.DefaultDe10Config.sv:20889.9-20889.28"]
+   ],
+   "StoreDecode": [
+    ["controllability", "_io_isStore_T_1", "VTA.DefaultDe10Config.sv:20206.9-20206.24"],
+    ["observability", "_io_isStore_T_1", "VTA.DefaultDe10Config.sv:20206.9-20206.24"],
+    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:20204.15-20204.24"],
+    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:20198.18-20198.25"],
+    ["controllability", "io_isStore", "VTA.DefaultDe10Config.sv:20201.18-20201.28"],
+    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:20202.18-20202.27"]
+   ],
+   "SyncQueue2PortMemImpl": [
+    ["observability", "_count_T_1 [0]", "VTA.DefaultDe10Config.sv:1525.14-1525.24"],
+    ["controllability", "_count_T_1 [3]", "VTA.DefaultDe10Config.sv:1525.14-1525.24"],
+    ["observability", "_count_T_3 [0]", "VTA.DefaultDe10Config.sv:1527.14-1527.24"],
+    ["controllability", "countNext [3]", "VTA.DefaultDe10Config.sv:1523.13-1523.22"],
+    ["controllability", "io_enq_ready", "VTA.DefaultDe10Config.sv:1491.18-1491.30"],
+    ["observability", "memoryQueue_io_count [0]", "VTA.DefaultDe10Config.sv:1510.14-1510.34"]
+   ],
+   "SyncQueue2PortMemImpl_1": [
+    ["controllability", "_count_T_1 [9]", "VTA.DefaultDe10Config.sv:17811.14-17811.24"],
+    ["observability", "_count_T_1 [9]", "VTA.DefaultDe10Config.sv:17811.14-17811.24"],
+    ["observability", "_count_T_3 [9]", "VTA.DefaultDe10Config.sv:17813.14-17813.24"],
+    ["controllability", "io_enq_ready", "VTA.DefaultDe10Config.sv:17778.18-17778.30"],
+    ["controllability", "memoryQueueHasValues", "VTA.DefaultDe10Config.sv:17805.9-17805.29"],
+    ["observability", "memoryQueue_io_count [0]", "VTA.DefaultDe10Config.sv:17796.14-17796.34"]
+   ],
+   "TensorAlu": [
+    ["observability", "_src_offset_T [11]", "VTA.DefaultDe10Config.sv:16956.15-16956.28"],
+    ["controllability", "bypass_dst", "VTA.DefaultDe10Config.sv:16990.9-16990.19"],
+    ["controllability", "bypass_src", "VTA.DefaultDe10Config.sv:16992.9-16992.19"],
+    ["controllability", "io_acc_rd_0_idx_bits_REG [21]", "VTA.DefaultDe10Config.sv:16968.14-16968.38"],
+    ["observability", "io_uop_data_bits_u2 [0]", "VTA.DefaultDe10Config.sv:16748.17-16748.36"],
+    ["observability", "src_idx_r2 [0]", "VTA.DefaultDe10Config.sv:16962.14-16962.24"]
+   ],
+   "TensorAluIndexGenerator": [
+    ["observability", "_GEN_20", "VTA.DefaultDe10Config.sv:15954.9-15954.16"],
+    ["controllability", "_GEN_28", "VTA.DefaultDe10Config.sv:15955.9-15955.16"],
+    ["controllability", "_GEN_36", "VTA.DefaultDe10Config.sv:15956.9-15956.16"],
+    ["observability", "_uop_idx_T_1 [11]", "VTA.DefaultDe10Config.sv:15938.15-15938.27"],
+    ["observability", "io_dec_uop_begin [11]", "VTA.DefaultDe10Config.sv:15901.17-15901.33"],
+    ["controllability", "io_last", "VTA.DefaultDe10Config.sv:15892.17-15892.24"]
+   ],
+   "TensorGemm": [
+    ["controllability", "_T_10", "VTA.DefaultDe10Config.sv:14745.9-14745.14"],
+    ["observability", "_inflight_T_3 [3]", "VTA.DefaultDe10Config.sv:14752.14-14752.27"],
+    ["controllability", "io_done", "VTA.DefaultDe10Config.sv:13940.17-13940.24"],
+    ["controllability", "mvc_0_io_bypass_cond", "VTA.DefaultDe10Config.sv:14702.9-14702.29"],
+    ["observability", "wrpipe2_io_deq_bits [0]", "VTA.DefaultDe10Config.sv:14708.15-14708.34"],
+    ["observability", "wrpipe2_io_deq_valid", "VTA.DefaultDe10Config.sv:14707.9-14707.29"]
+   ],
+   "TensorGemmIndexGenerator": [
+    ["controllability", "_GEN_19", "VTA.DefaultDe10Config.sv:10688.9-10688.16"],
+    ["observability", "_GEN_19", "VTA.DefaultDe10Config.sv:10688.9-10688.16"],
+    ["controllability", "_GEN_29", "VTA.DefaultDe10Config.sv:10689.9-10689.16"],
+    ["observability", "_uop_idx_T_1 [11]", "VTA.DefaultDe10Config.sv:10676.15-10676.27"],
+    ["observability", "io_dec_uop_begin [11]", "VTA.DefaultDe10Config.sv:10643.17-10643.33"],
+    ["controllability", "io_last", "VTA.DefaultDe10Config.sv:10633.17-10633.24"]
+   ],
+   "TensorLoadNarrowVME": [
+    ["observability", "_T_3", "VTA.DefaultDe10Config.sv:3019.9-3019.13"],
+    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:3022.9-3022.13"],
+    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:3022.9-3022.13"],
+    ["controllability", "_blocksInFlight_T_1 [11]", "VTA.DefaultDe10Config.sv:3021.15-3021.34"],
+    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:3023.15-3023.34"],
+    ["controllability", "blocksInFlight [11]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"]
+   ],
+   "TensorLoadNarrowVME_1": [
+    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:4724.9-4724.13"],
+    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:4724.9-4724.13"],
+    ["controllability", "_blocksInFlight_T_1 [14]", "VTA.DefaultDe10Config.sv:4723.15-4723.34"],
+    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:4725.15-4725.34"],
+    ["controllability", "blocksInFlight [14]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["observability", "readData_io_col [0]", "VTA.DefaultDe10Config.sv:4379.14-4379.29"]
+   ],
+   "TensorLoadNarrowVME_2": [
+    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:10005.9-10005.13"],
+    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:10005.9-10005.13"],
+    ["controllability", "_blocksInFlight_T_1 [13]", "VTA.DefaultDe10Config.sv:10004.15-10004.34"],
+    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:10006.15-10006.34"],
+    ["controllability", "blocksInFlight [13]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["observability", "readData_io_col [0]", "VTA.DefaultDe10Config.sv:9900.14-9900.29"]
+   ],
+   "TensorLoadWideVME": [
+    ["observability", "_GEN_26 [0]", "VTA.DefaultDe10Config.sv:9024.15-9024.22"],
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:9023.9-9023.13"],
+    ["observability", "_clInFlight_T_1 [0]", "VTA.DefaultDe10Config.sv:9025.15-9025.30"],
+    ["observability", "_clInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:9027.15-9027.30"],
+    ["controllability", "io_done", "VTA.DefaultDe10Config.sv:8927.18-8927.25"],
+    ["controllability", "localDone", "VTA.DefaultDe10Config.sv:9017.9-9017.18"]
+   ],
+   "TensorStoreNarrowVME": [
+    ["controllability", "_GEN_12 [8]", "VTA.DefaultDe10Config.sv:20355.15-20355.22"],
+    ["controllability", "_GEN_20 [8]", "VTA.DefaultDe10Config.sv:20366.15-20366.22"],
+    ["observability", "_GEN_69 [0]", "VTA.DefaultDe10Config.sv:20416.15-20416.22"],
+    ["observability", "_GEN_95 [0]", "VTA.DefaultDe10Config.sv:20409.15-20409.22"],
+    ["observability", "_raddr_cur_T_3 [0]", "VTA.DefaultDe10Config.sv:20410.15-20410.29"],
+    ["controllability", "xfer_bytes [8]", "VTA.DefaultDe10Config.sv:20302.14-20302.24"]
+   ],
+   "TwoPortMem": [
+    ["observability", "io_rd_addr [0]", "VTA.DefaultDe10Config.sv:1100.18-1100.28"],
+    ["observability", "io_rd_en", "VTA.DefaultDe10Config.sv:1099.18-1099.26"],
+    ["observability", "io_wr_addr [0]", "VTA.DefaultDe10Config.sv:1097.18-1097.28"]
+   ],
+   "TwoPortMem_1": [
+    ["observability", "io_rd_addr [0]", "VTA.DefaultDe10Config.sv:17529.18-17529.28"],
+    ["observability", "io_rd_en", "VTA.DefaultDe10Config.sv:17528.18-17528.26"],
+    ["observability", "io_wr_addr [0]", "VTA.DefaultDe10Config.sv:17526.18-17526.28"]
+   ],
+   "ZeroPadding": [
+    ["observability", "_GEN_12 [1]", "VTA.DefaultDe10Config.sv:2771.14-2771.21"],
+    ["controllability", "_GEN_16", "VTA.DefaultDe10Config.sv:2783.9-2783.16"],
+    ["controllability", "_T_51", "VTA.DefaultDe10Config.sv:2779.9-2779.14"],
+    ["controllability", "_T_53", "VTA.DefaultDe10Config.sv:2780.9-2780.14"],
+    ["observability", "_zpColIdx_T_7 [23]", "VTA.DefaultDe10Config.sv:2801.15-2801.28"],
+    ["observability", "_zpColIdx_T_9 [23]", "VTA.DefaultDe10Config.sv:2802.15-2802.28"]
+   ],
+   "ZeroPadding_1": [
+    ["observability", "_GEN_12 [1]", "VTA.DefaultDe10Config.sv:3843.14-3843.21"],
+    ["controllability", "_GEN_16", "VTA.DefaultDe10Config.sv:3855.9-3855.16"],
+    ["controllability", "_T_51", "VTA.DefaultDe10Config.sv:3851.9-3851.14"],
+    ["controllability", "_T_53", "VTA.DefaultDe10Config.sv:3852.9-3852.14"],
+    ["observability", "_zpColIdx_T_7 [23]", "VTA.DefaultDe10Config.sv:3873.15-3873.28"],
+    ["observability", "_zpColIdx_T_9 [23]", "VTA.DefaultDe10Config.sv:3874.15-3874.28"]
+   ]
+  },
+  "unused": {
+   "Alu": [
+    ["unused", "_io_y_T_9 [62:32]", "VTA.DefaultDe10Config.sv:16125.15-16125.24"],
+    ["unused", "ub [31:5]", "VTA.DefaultDe10Config.sv:16112.15-16112.17"]
+   ],
+   "Fetch64Bit": [
+    ["unused", "_GEN_40 [32:4]", "VTA.DefaultDe10Config.sv:1900.15-1900.22"],
+    ["unused", "_GEN_41 [32:4]", "VTA.DefaultDe10Config.sv:1901.15-1901.22"],
+    ["unused", "_GEN_42 [32]", "VTA.DefaultDe10Config.sv:1902.15-1902.22"]
+   ],
+   "GenVMECmd": [
+    ["unused", "_GEN_0 [31:8]", "VTA.DefaultDe10Config.sv:2389.15-2389.21"],
+    ["unused", "_GEN_10 [16:5]", "VTA.DefaultDe10Config.sv:2405.15-2405.22"],
+    ["unused", "_GEN_14 [15:11]", "VTA.DefaultDe10Config.sv:2436.15-2436.22"],
+    ["unused", "_GEN_22 [35:32]", "VTA.DefaultDe10Config.sv:2449.15-2449.22"],
+    ["unused", "_GEN_23 [35:32]", "VTA.DefaultDe10Config.sv:2450.15-2450.22"],
+    ["unused", "_io_vmeCmd_bits_len_T_1 [4]", "VTA.DefaultDe10Config.sv:2458.14-2458.37"],
+    ["unused", "io_inst [119:116]", "VTA.DefaultDe10Config.sv:2355.18-2355.25"],
+    ["unused", "io_inst [63:58]", "VTA.DefaultDe10Config.sv:2355.18-2355.25"],
+    ["unused", "io_inst [9:0]", "VTA.DefaultDe10Config.sv:2355.18-2355.25"]
+   ],
+   "GenVMECmdWide": [
+    ["unused", "_GEN_0 [31:4]", "VTA.DefaultDe10Config.sv:8408.15-8408.21"],
+    ["unused", "_GEN_1 [17:4]", "VTA.DefaultDe10Config.sv:8412.15-8412.21"],
+    ["unused", "_GEN_18 [14:5]", "VTA.DefaultDe10Config.sv:8427.15-8427.22"],
+    ["unused", "_GEN_2 [31:8]", "VTA.DefaultDe10Config.sv:8420.15-8420.21"],
+    ["unused", "_GEN_22 [15:11]", "VTA.DefaultDe10Config.sv:8479.15-8479.22"],
+    ["unused", "_GEN_3 [1:0]", "VTA.DefaultDe10Config.sv:8449.15-8449.21"],
+    ["unused", "_GEN_3 [31:4]", "VTA.DefaultDe10Config.sv:8449.15-8449.21"],
+    ["unused", "_GEN_4 [31:8]", "VTA.DefaultDe10Config.sv:8491.15-8491.21"],
+    ["unused", "_dramInitialAddr_T [33:32]", "VTA.DefaultDe10Config.sv:8434.15-8434.33"],
+    ["unused", "_io_vmeCmd_bits_len_T_1 [4]", "VTA.DefaultDe10Config.sv:8490.14-8490.37"],
+    ["unused", "io_dram_offset [31:30]", "VTA.DefaultDe10Config.sv:8387.17-8387.31"],
+    ["unused", "rdLastPulseBytes [1:0]", "VTA.DefaultDe10Config.sv:8450.14-8450.30"],
+    ["unused", "rdLen1stMaxTransBytes [2:0]", "VTA.DefaultDe10Config.sv:8422.14-8422.35"]
+   ],
+   "GenVMECmdWideTL": [
+    ["unused", "io_inst [119:116]", "VTA.DefaultDe10Config.sv:8676.18-8676.25"],
+    ["unused", "io_inst [63:58]", "VTA.DefaultDe10Config.sv:8676.18-8676.25"],
+    ["unused", "io_inst [9:0]", "VTA.DefaultDe10Config.sv:8676.18-8676.25"]
+   ],
+   "GenVMECmd_1": [
+    ["unused", "_GEN_0 [31:8]", "VTA.DefaultDe10Config.sv:3457.15-3457.21"],
+    ["unused", "_GEN_10 [20:5]", "VTA.DefaultDe10Config.sv:3473.15-3473.22"],
+    ["unused", "_GEN_14 [15:10]", "VTA.DefaultDe10Config.sv:3504.15-3504.22"],
+    ["unused", "_GEN_22 [39:32]", "VTA.DefaultDe10Config.sv:3517.15-3517.22"],
+    ["unused", "_GEN_23 [39:32]", "VTA.DefaultDe10Config.sv:3518.15-3518.22"],
+    ["unused", "_io_vmeCmd_bits_len_T_1 [4]", "VTA.DefaultDe10Config.sv:3526.14-3526.37"],
+    ["unused", "io_inst [119:116]", "VTA.DefaultDe10Config.sv:3423.18-3423.25"],
+    ["unused", "io_inst [63:58]", "VTA.DefaultDe10Config.sv:3423.18-3423.25"],
+    ["unused", "io_inst [9:0]", "VTA.DefaultDe10Config.sv:3423.18-3423.25"]
+   ],
+   "GenVMECmd_2": [
+    ["unused", "_GEN_0 [31:8]", "VTA.DefaultDe10Config.sv:9473.15-9473.21"],
+    ["unused", "_GEN_10 [18:5]", "VTA.DefaultDe10Config.sv:9489.15-9489.22"],
+    ["unused", "_GEN_14 [15:11]", "VTA.DefaultDe10Config.sv:9520.15-9520.22"],
+    ["unused", "_GEN_22 [37:32]", "VTA.DefaultDe10Config.sv:9533.15-9533.22"],
+    ["unused", "_GEN_23 [37:32]", "VTA.DefaultDe10Config.sv:9534.15-9534.22"],
+    ["unused", "_io_vmeCmd_bits_len_T_1 [4]", "VTA.DefaultDe10Config.sv:9542.14-9542.37"],
+    ["unused", "io_inst [119:116]", "VTA.DefaultDe10Config.sv:9439.18-9439.25"],
+    ["unused", "io_inst [63:58]", "VTA.DefaultDe10Config.sv:9439.18-9439.25"],
+    ["unused", "io_inst [9:0]", "VTA.DefaultDe10Config.sv:9439.18-9439.25"]
+   ],
+   "MatrixVectorMultiplicationBypass": [
+    ["unused", "_io_out_data_bits_0_0_T [31:8]", "VTA.DefaultDe10Config.sv:12579.15-12579.38"],
+    ["unused", "_io_out_data_bits_0_10_T [31:8]", "VTA.DefaultDe10Config.sv:12619.15-12619.39"],
+    ["unused", "_io_out_data_bits_0_11_T [31:8]", "VTA.DefaultDe10Config.sv:12623.15-12623.39"],
+    ["unused", "_io_out_data_bits_0_12_T [31:8]", "VTA.DefaultDe10Config.sv:12627.15-12627.39"],
+    ["unused", "_io_out_data_bits_0_13_T [31:8]", "VTA.DefaultDe10Config.sv:12631.15-12631.39"],
+    ["unused", "_io_out_data_bits_0_14_T [31:8]", "VTA.DefaultDe10Config.sv:12635.15-12635.39"],
+    ["unused", "_io_out_data_bits_0_15_T [31:8]", "VTA.DefaultDe10Config.sv:12639.15-12639.39"],
+    ["unused", "_io_out_data_bits_0_1_T [31:8]", "VTA.DefaultDe10Config.sv:12583.15-12583.38"],
+    ["unused", "_io_out_data_bits_0_2_T [31:8]", "VTA.DefaultDe10Config.sv:12587.15-12587.38"],
+    ["unused", "_io_out_data_bits_0_3_T [31:8]", "VTA.DefaultDe10Config.sv:12591.15-12591.38"],
+    ["unused", "_io_out_data_bits_0_4_T [31:8]", "VTA.DefaultDe10Config.sv:12595.15-12595.38"],
+    ["unused", "_io_out_data_bits_0_5_T [31:8]", "VTA.DefaultDe10Config.sv:12599.15-12599.38"],
+    ["unused", "_io_out_data_bits_0_6_T [31:8]", "VTA.DefaultDe10Config.sv:12603.15-12603.38"],
+    ["unused", "_io_out_data_bits_0_7_T [31:8]", "VTA.DefaultDe10Config.sv:12607.15-12607.38"],
+    ["unused", "_io_out_data_bits_0_8_T [31:8]", "VTA.DefaultDe10Config.sv:12611.15-12611.38"],
+    ["unused", "_io_out_data_bits_0_9_T [31:8]", "VTA.DefaultDe10Config.sv:12615.15-12615.38"]
+   ],
+   "Queue_5": [
+    ["unused", "ram_io_deq_bits_MPORT_en", "VTA.DefaultDe10Config.sv:1368.9-1368.33"]
+   ],
+   "Queue_6": [
+    ["unused", "ram_io_deq_bits_MPORT_en", "VTA.DefaultDe10Config.sv:2229.9-2229.33"]
+   ],
+   "ReadVMEData": [
+    ["unused", "_GEN_12 [19:16]", "VTA.DefaultDe10Config.sv:2624.15-2624.22"],
+    ["unused", "_GEN_5 [19:11]", "VTA.DefaultDe10Config.sv:2622.15-2622.21"],
+    ["unused", "rdDataDestIdx [15:11]", "VTA.DefaultDe10Config.sv:2625.15-2625.28"]
+   ],
+   "ReadVMEDataWide": [
+    ["unused", "_GEN_1 [10:2]", "VTA.DefaultDe10Config.sv:8791.15-8791.21"],
+    ["unused", "_GEN_4 [16:11]", "VTA.DefaultDe10Config.sv:8788.15-8788.21"],
+    ["unused", "_GEN_9 [16:11]", "VTA.DefaultDe10Config.sv:8807.15-8807.21"],
+    ["unused", "_srcIdx_0_T_1 [1]", "VTA.DefaultDe10Config.sv:8813.14-8813.27"],
+    ["unused", "_srcIdx_1_T_1 [1]", "VTA.DefaultDe10Config.sv:8823.14-8823.27"],
+    ["unused", "_srcOffset_0_T_1 [2]", "VTA.DefaultDe10Config.sv:8811.14-8811.30"]
+   ],
+   "ReadVMEData_1": [
+    ["unused", "rdDataDestIdx [15:10]", "VTA.DefaultDe10Config.sv:3691.15-3691.28"]
+   ],
+   "ReadVMEData_2": [
+    ["unused", "_GEN_12 [17:16]", "VTA.DefaultDe10Config.sv:9710.15-9710.22"],
+    ["unused", "_GEN_5 [17:11]", "VTA.DefaultDe10Config.sv:9708.15-9708.21"],
+    ["unused", "rdDataDestIdx [15:11]", "VTA.DefaultDe10Config.sv:9711.15-9711.28"]
+   ],
+   "TensorAlu": [
+    ["unused", "io_out_rd_0_data_valid", "VTA.DefaultDe10Config.sv:16788.17-16788.39"]
+   ],
+   "TensorGemm": [
+    ["unused", "io_out_rd_0_data_valid", "VTA.DefaultDe10Config.sv:14279.17-14279.39"]
+   ],
+   "TensorLoadAcc": [
+    ["unused", "tensorLoad_io_vme_rd_data_ready", "VTA.DefaultDe10Config.sv:10482.9-10482.40"]
+   ],
+   "TensorLoadInp": [
+    ["unused", "tensorLoad_io_vme_rd_data_ready", "VTA.DefaultDe10Config.sv:3325.9-3325.40"]
+   ],
+   "TensorLoadNarrowVME": [
+    ["unused", "readData_io_vmeData_ready", "VTA.DefaultDe10Config.sv:2973.9-2973.34"],
+    ["unused", "tensorFile_0_MPORT_2_en", "VTA.DefaultDe10Config.sv:2987.9-2987.32"],
+    ["unused", "tensorFile_0_MPORT_2_en_pipe_0", "VTA.DefaultDe10Config.sv:2994.8-2994.38"],
+    ["unused", "tensorFile_1_MPORT_3_en", "VTA.DefaultDe10Config.sv:2997.9-2997.32"],
+    ["unused", "tensorFile_1_MPORT_3_en_pipe_0", "VTA.DefaultDe10Config.sv:3004.8-3004.38"]
+   ],
+   "TensorLoadNarrowVME_1": [
+    ["unused", "readData_io_vmeData_ready", "VTA.DefaultDe10Config.sv:4375.9-4375.34"],
+    ["unused", "tensorFile_0_MPORT_32_en", "VTA.DefaultDe10Config.sv:4389.9-4389.33"],
+    ["unused", "tensorFile_0_MPORT_32_en_pipe_0", "VTA.DefaultDe10Config.sv:4396.8-4396.39"],
+    ["unused", "tensorFile_10_MPORT_42_en", "VTA.DefaultDe10Config.sv:4489.9-4489.34"],
+    ["unused", "tensorFile_10_MPORT_42_en_pipe_0", "VTA.DefaultDe10Config.sv:4496.8-4496.40"],
+    ["unused", "tensorFile_11_MPORT_43_en", "VTA.DefaultDe10Config.sv:4499.9-4499.34"],
+    ["unused", "tensorFile_11_MPORT_43_en_pipe_0", "VTA.DefaultDe10Config.sv:4506.8-4506.40"],
+    ["unused", "tensorFile_12_MPORT_44_en", "VTA.DefaultDe10Config.sv:4509.9-4509.34"],
+    ["unused", "tensorFile_12_MPORT_44_en_pipe_0", "VTA.DefaultDe10Config.sv:4516.8-4516.40"],
+    ["unused", "tensorFile_13_MPORT_45_en", "VTA.DefaultDe10Config.sv:4519.9-4519.34"],
+    ["unused", "tensorFile_13_MPORT_45_en_pipe_0", "VTA.DefaultDe10Config.sv:4526.8-4526.40"],
+    ["unused", "tensorFile_14_MPORT_46_en", "VTA.DefaultDe10Config.sv:4529.9-4529.34"],
+    ["unused", "tensorFile_14_MPORT_46_en_pipe_0", "VTA.DefaultDe10Config.sv:4536.8-4536.40"],
+    ["unused", "tensorFile_15_MPORT_47_en", "VTA.DefaultDe10Config.sv:4539.9-4539.34"],
+    ["unused", "tensorFile_15_MPORT_47_en_pipe_0", "VTA.DefaultDe10Config.sv:4546.8-4546.40"],
+    ["unused", "tensorFile_16_MPORT_48_en", "VTA.DefaultDe10Config.sv:4549.9-4549.34"],
+    ["unused", "tensorFile_16_MPORT_48_en_pipe_0", "VTA.DefaultDe10Config.sv:4556.8-4556.40"],
+    ["unused", "tensorFile_17_MPORT_49_en", "VTA.DefaultDe10Config.sv:4559.9-4559.34"],
+    ["unused", "tensorFile_17_MPORT_49_en_pipe_0", "VTA.DefaultDe10Config.sv:4566.8-4566.40"],
+    ["unused", "tensorFile_18_MPORT_50_en", "VTA.DefaultDe10Config.sv:4569.9-4569.34"],
+    ["unused", "tensorFile_18_MPORT_50_en_pipe_0", "VTA.DefaultDe10Config.sv:4576.8-4576.40"],
+    ["unused", "tensorFile_19_MPORT_51_en", "VTA.DefaultDe10Config.sv:4579.9-4579.34"],
+    ["unused", "tensorFile_19_MPORT_51_en_pipe_0", "VTA.DefaultDe10Config.sv:4586.8-4586.40"],
+    ["unused", "tensorFile_1_MPORT_33_en", "VTA.DefaultDe10Config.sv:4399.9-4399.33"],
+    ["unused", "tensorFile_1_MPORT_33_en_pipe_0", "VTA.DefaultDe10Config.sv:4406.8-4406.39"],
+    ["unused", "tensorFile_20_MPORT_52_en", "VTA.DefaultDe10Config.sv:4589.9-4589.34"],
+    ["unused", "tensorFile_20_MPORT_52_en_pipe_0", "VTA.DefaultDe10Config.sv:4596.8-4596.40"],
+    ["unused", "tensorFile_21_MPORT_53_en", "VTA.DefaultDe10Config.sv:4599.9-4599.34"],
+    ["unused", "tensorFile_21_MPORT_53_en_pipe_0", "VTA.DefaultDe10Config.sv:4606.8-4606.40"],
+    ["unused", "tensorFile_22_MPORT_54_en", "VTA.DefaultDe10Config.sv:4609.9-4609.34"],
+    ["unused", "tensorFile_22_MPORT_54_en_pipe_0", "VTA.DefaultDe10Config.sv:4616.8-4616.40"],
+    ["unused", "tensorFile_23_MPORT_55_en", "VTA.DefaultDe10Config.sv:4619.9-4619.34"],
+    ["unused", "tensorFile_23_MPORT_55_en_pipe_0", "VTA.DefaultDe10Config.sv:4626.8-4626.40"],
+    ["unused", "tensorFile_24_MPORT_56_en", "VTA.DefaultDe10Config.sv:4629.9-4629.34"],
+    ["unused", "tensorFile_24_MPORT_56_en_pipe_0", "VTA.DefaultDe10Config.sv:4636.8-4636.40"],
+    ["unused", "tensorFile_25_MPORT_57_en", "VTA.DefaultDe10Config.sv:4639.9-4639.34"],
+    ["unused", "tensorFile_25_MPORT_57_en_pipe_0", "VTA.DefaultDe10Config.sv:4646.8-4646.40"],
+    ["unused", "tensorFile_26_MPORT_58_en", "VTA.DefaultDe10Config.sv:4649.9-4649.34"],
+    ["unused", "tensorFile_26_MPORT_58_en_pipe_0", "VTA.DefaultDe10Config.sv:4656.8-4656.40"],
+    ["unused", "tensorFile_27_MPORT_59_en", "VTA.DefaultDe10Config.sv:4659.9-4659.34"],
+    ["unused", "tensorFile_27_MPORT_59_en_pipe_0", "VTA.DefaultDe10Config.sv:4666.8-4666.40"],
+    ["unused", "tensorFile_28_MPORT_60_en", "VTA.DefaultDe10Config.sv:4669.9-4669.34"],
+    ["unused", "tensorFile_28_MPORT_60_en_pipe_0", "VTA.DefaultDe10Config.sv:4676.8-4676.40"],
+    ["unused", "tensorFile_29_MPORT_61_en", "VTA.DefaultDe10Config.sv:4679.9-4679.34"],
+    ["unused", "tensorFile_29_MPORT_61_en_pipe_0", "VTA.DefaultDe10Config.sv:4686.8-4686.40"],
+    ["unused", "tensorFile_2_MPORT_34_en", "VTA.DefaultDe10Config.sv:4409.9-4409.33"],
+    ["unused", "tensorFile_2_MPORT_34_en_pipe_0", "VTA.DefaultDe10Config.sv:4416.8-4416.39"],
+    ["unused", "tensorFile_30_MPORT_62_en", "VTA.DefaultDe10Config.sv:4689.9-4689.34"],
+    ["unused", "tensorFile_30_MPORT_62_en_pipe_0", "VTA.DefaultDe10Config.sv:4696.8-4696.40"],
+    ["unused", "tensorFile_31_MPORT_63_en", "VTA.DefaultDe10Config.sv:4699.9-4699.34"],
+    ["unused", "tensorFile_31_MPORT_63_en_pipe_0", "VTA.DefaultDe10Config.sv:4706.8-4706.40"],
+    ["unused", "tensorFile_3_MPORT_35_en", "VTA.DefaultDe10Config.sv:4419.9-4419.33"],
+    ["unused", "tensorFile_3_MPORT_35_en_pipe_0", "VTA.DefaultDe10Config.sv:4426.8-4426.39"],
+    ["unused", "tensorFile_4_MPORT_36_en", "VTA.DefaultDe10Config.sv:4429.9-4429.33"],
+    ["unused", "tensorFile_4_MPORT_36_en_pipe_0", "VTA.DefaultDe10Config.sv:4436.8-4436.39"],
+    ["unused", "tensorFile_5_MPORT_37_en", "VTA.DefaultDe10Config.sv:4439.9-4439.33"],
+    ["unused", "tensorFile_5_MPORT_37_en_pipe_0", "VTA.DefaultDe10Config.sv:4446.8-4446.39"],
+    ["unused", "tensorFile_6_MPORT_38_en", "VTA.DefaultDe10Config.sv:4449.9-4449.33"],
+    ["unused", "tensorFile_6_MPORT_38_en_pipe_0", "VTA.DefaultDe10Config.sv:4456.8-4456.39"],
+    ["unused", "tensorFile_7_MPORT_39_en", "VTA.DefaultDe10Config.sv:4459.9-4459.33"],
+    ["unused", "tensorFile_7_MPORT_39_en_pipe_0", "VTA.DefaultDe10Config.sv:4466.8-4466.39"],
+    ["unused", "tensorFile_8_MPORT_40_en", "VTA.DefaultDe10Config.sv:4469.9-4469.33"],
+    ["unused", "tensorFile_8_MPORT_40_en_pipe_0", "VTA.DefaultDe10Config.sv:4476.8-4476.39"],
+    ["unused", "tensorFile_9_MPORT_41_en", "VTA.DefaultDe10Config.sv:4479.9-4479.33"],
+    ["unused", "tensorFile_9_MPORT_41_en_pipe_0", "VTA.DefaultDe10Config.sv:4486.8-4486.39"]
+   ],
+   "TensorLoadNarrowVME_2": [
+    ["unused", "readData_io_vmeData_ready", "VTA.DefaultDe10Config.sv:9896.9-9896.34"],
+    ["unused", "tensorFile_0_MPORT_8_en", "VTA.DefaultDe10Config.sv:9910.9-9910.32"],
+    ["unused", "tensorFile_0_MPORT_8_en_pipe_0", "VTA.DefaultDe10Config.sv:9917.8-9917.38"],
+    ["unused", "tensorFile_1_MPORT_9_en", "VTA.DefaultDe10Config.sv:9920.9-9920.32"],
+    ["unused", "tensorFile_1_MPORT_9_en_pipe_0", "VTA.DefaultDe10Config.sv:9927.8-9927.38"],
+    ["unused", "tensorFile_2_MPORT_10_en", "VTA.DefaultDe10Config.sv:9930.9-9930.33"],
+    ["unused", "tensorFile_2_MPORT_10_en_pipe_0", "VTA.DefaultDe10Config.sv:9937.8-9937.39"],
+    ["unused", "tensorFile_3_MPORT_11_en", "VTA.DefaultDe10Config.sv:9940.9-9940.33"],
+    ["unused", "tensorFile_3_MPORT_11_en_pipe_0", "VTA.DefaultDe10Config.sv:9947.8-9947.39"],
+    ["unused", "tensorFile_4_MPORT_12_en", "VTA.DefaultDe10Config.sv:9950.9-9950.33"],
+    ["unused", "tensorFile_4_MPORT_12_en_pipe_0", "VTA.DefaultDe10Config.sv:9957.8-9957.39"],
+    ["unused", "tensorFile_5_MPORT_13_en", "VTA.DefaultDe10Config.sv:9960.9-9960.33"],
+    ["unused", "tensorFile_5_MPORT_13_en_pipe_0", "VTA.DefaultDe10Config.sv:9967.8-9967.39"],
+    ["unused", "tensorFile_6_MPORT_14_en", "VTA.DefaultDe10Config.sv:9970.9-9970.33"],
+    ["unused", "tensorFile_6_MPORT_14_en_pipe_0", "VTA.DefaultDe10Config.sv:9977.8-9977.39"],
+    ["unused", "tensorFile_7_MPORT_15_en", "VTA.DefaultDe10Config.sv:9980.9-9980.33"],
+    ["unused", "tensorFile_7_MPORT_15_en_pipe_0", "VTA.DefaultDe10Config.sv:9987.8-9987.39"]
+   ],
+   "TensorLoadUop": [
+    ["unused", "tensorLoad_io_vme_rd_data_ready", "VTA.DefaultDe10Config.sv:9297.9-9297.40"]
+   ],
+   "TensorLoadWgt": [
+    ["unused", "tensorLoad_io_vme_rd_data_ready", "VTA.DefaultDe10Config.sv:6203.9-6203.40"]
+   ],
+   "TensorLoadWideVME": [
+    ["unused", "readData_io_vmeData_ready", "VTA.DefaultDe10Config.sv:8975.9-8975.34"],
+    ["unused", "tensorFile_0_rdataVec_MPORT_en", "VTA.DefaultDe10Config.sv:8995.9-8995.39"],
+    ["unused", "tensorFile_0_rdataVec_MPORT_en_pipe_0", "VTA.DefaultDe10Config.sv:9002.8-9002.45"],
+    ["unused", "tensorFile_1_rdataVec_MPORT_1_en", "VTA.DefaultDe10Config.sv:9005.9-9005.41"],
+    ["unused", "tensorFile_1_rdataVec_MPORT_1_en_pipe_0", "VTA.DefaultDe10Config.sv:9012.8-9012.47"],
+    ["unused", "widx_0 [10]", "VTA.DefaultDe10Config.sv:9043.15-9043.21"],
+    ["unused", "widx_1 [10]", "VTA.DefaultDe10Config.sv:9045.15-9045.21"]
+   ],
+   "TensorStoreNarrowVME": [
+    ["unused", "_GEN_15 [31:8]", "VTA.DefaultDe10Config.sv:20319.15-20319.22"],
+    ["unused", "_GEN_2 [35:8]", "VTA.DefaultDe10Config.sv:20311.15-20311.21"],
+    ["unused", "_GEN_45 [16:4]", "VTA.DefaultDe10Config.sv:20384.15-20384.22"],
+    ["unused", "_GEN_46 [16]", "VTA.DefaultDe10Config.sv:20385.15-20385.22"],
+    ["unused", "_GEN_5 [31:8]", "VTA.DefaultDe10Config.sv:20315.15-20315.21"],
+    ["unused", "_GEN_68 [15:11]", "VTA.DefaultDe10Config.sv:20415.15-20415.22"],
+    ["unused", "_GEN_69 [15:11]", "VTA.DefaultDe10Config.sv:20416.15-20416.22"],
+    ["unused", "_GEN_78 [35:32]", "VTA.DefaultDe10Config.sv:20424.15-20424.22"],
+    ["unused", "_GEN_79 [35:32]", "VTA.DefaultDe10Config.sv:20425.15-20425.22"],
+    ["unused", "_T_5", "VTA.DefaultDe10Config.sv:20329.9-20329.13"],
+    ["unused", "io_inst [127:112]", "VTA.DefaultDe10Config.sv:20217.18-20217.25"],
+    ["unused", "io_inst [63:58]", "VTA.DefaultDe10Config.sv:20217.18-20217.25"],
+    ["unused", "io_inst [9:0]", "VTA.DefaultDe10Config.sv:20217.18-20217.25"],
+    ["unused", "tensorFile_0_0_MPORT_1_en", "VTA.DefaultDe10Config.sv:20269.9-20269.34"],
+    ["unused", "tensorFile_0_0_MPORT_1_en_pipe_0", "VTA.DefaultDe10Config.sv:20276.8-20276.40"],
+    ["unused", "tensorFile_0_1_MPORT_1_en", "VTA.DefaultDe10Config.sv:20279.9-20279.34"],
+    ["unused", "tensorFile_0_1_MPORT_1_en_pipe_0", "VTA.DefaultDe10Config.sv:20286.8-20286.40"]
+   ],
+   "TwoPortMem": [
+    ["unused", "io_rd_addr [15:3]", "VTA.DefaultDe10Config.sv:1100.18-1100.28"],
+    ["unused", "io_wr_addr [15:3]", "VTA.DefaultDe10Config.sv:1097.18-1097.28"],
+    ["unused", "mem_io_rd_data_MPORT_en", "VTA.DefaultDe10Config.sv:1111.9-1111.32"],
+    ["unused", "mem_io_rd_data_MPORT_en_pipe_0", "VTA.DefaultDe10Config.sv:1118.8-1118.38"]
+   ],
+   "TwoPortMem_1": [
+    ["unused", "io_rd_addr [15:9]", "VTA.DefaultDe10Config.sv:17529.18-17529.28"],
+    ["unused", "io_wr_addr [15:9]", "VTA.DefaultDe10Config.sv:17526.18-17526.28"],
+    ["unused", "mem_io_rd_data_MPORT_en", "VTA.DefaultDe10Config.sv:17540.9-17540.32"],
+    ["unused", "mem_io_rd_data_MPORT_en_pipe_0", "VTA.DefaultDe10Config.sv:17547.8-17547.38"]
+   ],
+   "ZeroPadding": [
+    ["unused", "_zpDestIdx_T_1 [23:11]", "VTA.DefaultDe10Config.sv:2791.15-2791.29"],
+    ["unused", "io_inst [111:96]", "VTA.DefaultDe10Config.sv:2707.18-2707.25"],
+    ["unused", "io_inst [63:26]", "VTA.DefaultDe10Config.sv:2707.18-2707.25"],
+    ["unused", "io_inst [9:0]", "VTA.DefaultDe10Config.sv:2707.18-2707.25"],
+    ["unused", "zpDestIdx [15:11]", "VTA.DefaultDe10Config.sv:2804.15-2804.24"]
+   ],
+   "ZeroPadding_1": [
+    ["unused", "_zpDestIdx_T_1 [23:10]", "VTA.DefaultDe10Config.sv:3863.15-3863.29"],
+    ["unused", "io_inst [111:96]", "VTA.DefaultDe10Config.sv:3779.18-3779.25"],
+    ["unused", "io_inst [63:26]", "VTA.DefaultDe10Config.sv:3779.18-3779.25"],
+    ["unused", "io_inst [9:0]", "VTA.DefaultDe10Config.sv:3779.18-3779.25"],
+    ["unused", "zpDestIdx [15:10]", "VTA.DefaultDe10Config.sv:3876.15-3876.24"]
+   ]
+  },
+  "xctrl": {
+   "Compute": [
+    ["unreset_control", "tensorAlu_io_start_REG", "VTA.DefaultDe10Config.sv:18977.8-18977.30"],
+    ["unreset_control", "tensorGemm_io_start_REG", "VTA.DefaultDe10Config.sv:18974.8-18974.31"]
+   ],
+   "EventCounters": [
+    ["unreset_control", "acc_wr_count [0]", "VTA.DefaultDe10Config.sv:21106.14-21106.26"],
+    ["unreset_control", "acc_wr_count [31:1]", "VTA.DefaultDe10Config.sv:21106.14-21106.26"]
+   ],
+   "Fetch64Bit": [
+    ["unreset_control", "ilen [3:0]", "VTA.DefaultDe10Config.sv:1854.13-1854.17"],
+    ["unreset_control", "raddr [0]", "VTA.DefaultDe10Config.sv:1852.14-1852.19"],
+    ["unreset_control", "raddr [31:1]", "VTA.DefaultDe10Config.sv:1852.14-1852.19"],
+    ["unreset_control", "state [2:0]", "VTA.DefaultDe10Config.sv:1858.13-1858.18"],
+    ["unreset_control", "xrem [31:0]", "VTA.DefaultDe10Config.sv:1855.14-1855.18"]
+   ],
+   "GenVMECmd": [
+    ["unreset_control", "commandsDone", "VTA.DefaultDe10Config.sv:2394.8-2394.20"],
+    ["unreset_control", "currentRowIdx [19:0]", "VTA.DefaultDe10Config.sv:2421.14-2421.27"],
+    ["unreset_control", "newReadRow", "VTA.DefaultDe10Config.sv:2398.8-2398.18"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [0]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [10]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [1]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [2]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [3]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [4]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [5]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [6]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [7]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [8]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [9]", "VTA.DefaultDe10Config.sv:2451.14-2451.35"],
+    ["unreset_control", "rdCmdExtAddr [31:0]", "VTA.DefaultDe10Config.sv:2384.14-2384.26"],
+    ["unreset_control", "rdCmdExtAddrRowBegin [31:0]", "VTA.DefaultDe10Config.sv:2397.14-2397.34"],
+    ["unreset_control", "rdCmdStartIdx [0]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [1]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [2]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [3]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [4]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [5]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [6]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [7]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [8]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "rdCmdStartIdx [9]", "VTA.DefaultDe10Config.sv:2393.14-2393.27"],
+    ["unreset_control", "srcRowIdx [15:0]", "VTA.DefaultDe10Config.sv:2399.14-2399.23"]
+   ],
+   "GenVMECmdWide": [
+    ["unreset_control", "clReadIdx [0]", "VTA.DefaultDe10Config.sv:8405.14-8405.23"],
+    ["unreset_control", "clReadIdx [14:1]", "VTA.DefaultDe10Config.sv:8405.14-8405.23"],
+    ["unreset_control", "commandsDone", "VTA.DefaultDe10Config.sv:8453.8-8453.20"],
+    ["unreset_control", "currentRowIdx [0]", "VTA.DefaultDe10Config.sv:8464.14-8464.27"],
+    ["unreset_control", "currentRowIdx [19:1]", "VTA.DefaultDe10Config.sv:8464.14-8464.27"],
+    ["unreset_control", "rdCmdDestElemIdxNext [0]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [1]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [2]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [3]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [4]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [5]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [6]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [7]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [8]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdDestElemIdxNext [9]", "VTA.DefaultDe10Config.sv:8481.14-8481.34"],
+    ["unreset_control", "rdCmdStartIdx [0]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [1]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [2]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [3]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [4]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [5]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [6]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [7]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [8]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdCmdStartIdx [9]", "VTA.DefaultDe10Config.sv:8452.14-8452.27"],
+    ["unreset_control", "rdLineAddr [0]", "VTA.DefaultDe10Config.sv:8442.14-8442.24"],
+    ["unreset_control", "rdLineAddr [31:1]", "VTA.DefaultDe10Config.sv:8442.14-8442.24"],
+    ["unreset_control", "rdLineElemBeginAddr [31:0]", "VTA.DefaultDe10Config.sv:8407.14-8407.33"]
+   ],
+   "GenVMECmd_1": [
+    ["unreset_control", "commandsDone", "VTA.DefaultDe10Config.sv:3462.8-3462.20"],
+    ["unreset_control", "currentRowIdx [19:0]", "VTA.DefaultDe10Config.sv:3489.14-3489.27"],
+    ["unreset_control", "newReadRow", "VTA.DefaultDe10Config.sv:3466.8-3466.18"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [0]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [10]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [11]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [12]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [13]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [1]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [2]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [3]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [4]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [5]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [6]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [7]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [8]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [9]", "VTA.DefaultDe10Config.sv:3519.14-3519.35"],
+    ["unreset_control", "rdCmdExtAddr [31:0]", "VTA.DefaultDe10Config.sv:3452.14-3452.26"],
+    ["unreset_control", "rdCmdExtAddrRowBegin [31:0]", "VTA.DefaultDe10Config.sv:3465.14-3465.34"],
+    ["unreset_control", "rdCmdStartIdx [0]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "rdCmdStartIdx [1]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "rdCmdStartIdx [2]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "rdCmdStartIdx [3]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "rdCmdStartIdx [4]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "rdCmdStartIdx [5]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "rdCmdStartIdx [6]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "rdCmdStartIdx [7]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "rdCmdStartIdx [8]", "VTA.DefaultDe10Config.sv:3461.13-3461.26"],
+    ["unreset_control", "srcRowIdx [15:0]", "VTA.DefaultDe10Config.sv:3467.14-3467.23"]
+   ],
+   "GenVMECmd_2": [
+    ["unreset_control", "commandsDone", "VTA.DefaultDe10Config.sv:9478.8-9478.20"],
+    ["unreset_control", "currentRowIdx [19:0]", "VTA.DefaultDe10Config.sv:9505.14-9505.27"],
+    ["unreset_control", "newReadRow", "VTA.DefaultDe10Config.sv:9482.8-9482.18"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [0]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [10]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [11]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [12]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [1]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [2]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [3]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [4]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [5]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [6]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [7]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [8]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdDestBlockIdxNext [9]", "VTA.DefaultDe10Config.sv:9535.14-9535.35"],
+    ["unreset_control", "rdCmdExtAddr [31:0]", "VTA.DefaultDe10Config.sv:9468.14-9468.26"],
+    ["unreset_control", "rdCmdExtAddrRowBegin [31:0]", "VTA.DefaultDe10Config.sv:9481.14-9481.34"],
+    ["unreset_control", "rdCmdStartIdx [0]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [1]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [2]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [3]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [4]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [5]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [6]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [7]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [8]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "rdCmdStartIdx [9]", "VTA.DefaultDe10Config.sv:9477.14-9477.27"],
+    ["unreset_control", "srcRowIdx [15:0]", "VTA.DefaultDe10Config.sv:9483.14-9483.23"]
+   ],
+   "MatrixVectorMultiplicationBypass": [
+    ["unreset_control", "last_acc_write_0_1 [0]", "VTA.DefaultDe10Config.sv:12561.14-12561.32"],
+    ["unreset_control", "last_acc_write_0_1 [31:1]", "VTA.DefaultDe10Config.sv:12561.14-12561.32"],
+    ["unreset_control", "last_acc_write_0_10 [0]", "VTA.DefaultDe10Config.sv:12570.14-12570.33"],
+    ["unreset_control", "last_acc_write_0_10 [31:1]", "VTA.DefaultDe10Config.sv:12570.14-12570.33"],
+    ["unreset_control", "last_acc_write_0_11 [0]", "VTA.DefaultDe10Config.sv:12571.14-12571.33"],
+    ["unreset_control", "last_acc_write_0_11 [31:1]", "VTA.DefaultDe10Config.sv:12571.14-12571.33"],
+    ["unreset_control", "last_acc_write_0_12 [0]", "VTA.DefaultDe10Config.sv:12572.14-12572.33"],
+    ["unreset_control", "last_acc_write_0_12 [31:1]", "VTA.DefaultDe10Config.sv:12572.14-12572.33"],
+    ["unreset_control", "last_acc_write_0_13 [0]", "VTA.DefaultDe10Config.sv:12573.14-12573.33"],
+    ["unreset_control", "last_acc_write_0_13 [31:1]", "VTA.DefaultDe10Config.sv:12573.14-12573.33"],
+    ["unreset_control", "last_acc_write_0_14 [0]", "VTA.DefaultDe10Config.sv:12574.14-12574.33"],
+    ["unreset_control", "last_acc_write_0_14 [31:1]", "VTA.DefaultDe10Config.sv:12574.14-12574.33"],
+    ["unreset_control", "last_acc_write_0_15 [0]", "VTA.DefaultDe10Config.sv:12575.14-12575.33"],
+    ["unreset_control", "last_acc_write_0_15 [31:1]", "VTA.DefaultDe10Config.sv:12575.14-12575.33"],
+    ["unreset_control", "last_acc_write_0_2 [0]", "VTA.DefaultDe10Config.sv:12562.14-12562.32"],
+    ["unreset_control", "last_acc_write_0_2 [31:1]", "VTA.DefaultDe10Config.sv:12562.14-12562.32"],
+    ["unreset_control", "last_acc_write_0_3 [0]", "VTA.DefaultDe10Config.sv:12563.14-12563.32"],
+    ["unreset_control", "last_acc_write_0_3 [31:1]", "VTA.DefaultDe10Config.sv:12563.14-12563.32"],
+    ["unreset_control", "last_acc_write_0_4 [0]", "VTA.DefaultDe10Config.sv:12564.14-12564.32"],
+    ["unreset_control", "last_acc_write_0_4 [31:1]", "VTA.DefaultDe10Config.sv:12564.14-12564.32"],
+    ["unreset_control", "last_acc_write_0_5 [0]", "VTA.DefaultDe10Config.sv:12565.14-12565.32"],
+    ["unreset_control", "last_acc_write_0_5 [31:1]", "VTA.DefaultDe10Config.sv:12565.14-12565.32"],
+    ["unreset_control", "last_acc_write_0_6 [0]", "VTA.DefaultDe10Config.sv:12566.14-12566.32"],
+    ["unreset_control", "last_acc_write_0_6 [31:1]", "VTA.DefaultDe10Config.sv:12566.14-12566.32"],
+    ["unreset_control", "last_acc_write_0_7 [0]", "VTA.DefaultDe10Config.sv:12567.14-12567.32"],
+    ["unreset_control", "last_acc_write_0_7 [31:1]", "VTA.DefaultDe10Config.sv:12567.14-12567.32"],
+    ["unreset_control", "last_acc_write_0_8 [0]", "VTA.DefaultDe10Config.sv:12568.14-12568.32"],
+    ["unreset_control", "last_acc_write_0_8 [31:1]", "VTA.DefaultDe10Config.sv:12568.14-12568.32"],
+    ["unreset_control", "last_acc_write_0_9 [0]", "VTA.DefaultDe10Config.sv:12569.14-12569.32"],
+    ["unreset_control", "last_acc_write_0_9 [31:1]", "VTA.DefaultDe10Config.sv:12569.14-12569.32"]
+   ],
+   "OneCycleQueue": [
+    ["unreset_control", "firstRead", "VTA.DefaultDe10Config.sv:1226.8-1226.17"],
+    ["unreset_control", "maybe_full", "VTA.DefaultDe10Config.sv:1216.8-1216.18"],
+    ["unreset_control", "value_1 [2:0]", "VTA.DefaultDe10Config.sv:1215.13-1215.20"]
+   ],
+   "OneCycleQueue_1": [
+    ["unreset_control", "firstRead", "VTA.DefaultDe10Config.sv:17655.8-17655.17"],
+    ["unreset_control", "maybe_full", "VTA.DefaultDe10Config.sv:17645.8-17645.18"],
+    ["unreset_control", "value_1 [8:0]", "VTA.DefaultDe10Config.sv:17644.13-17644.20"]
+   ],
+   "Pipe": [
+    ["unreset_control", "io_deq_outPipe_valid", "VTA.DefaultDe10Config.sv:10864.8-10864.28"]
+   ],
+   "Queue_5": [
+    ["unreset_control", "deq_ptr_value [0]", "VTA.DefaultDe10Config.sv:1376.13-1376.26"],
+    ["unreset_control", "deq_ptr_value [1]", "VTA.DefaultDe10Config.sv:1376.13-1376.26"],
+    ["unreset_control", "enq_ptr_value [1:0]", "VTA.DefaultDe10Config.sv:1375.13-1375.26"],
+    ["unreset_control", "maybe_full", "VTA.DefaultDe10Config.sv:1377.8-1377.18"]
+   ],
+   "Queue_6": [
+    ["unreset_control", "deq_ptr_value [0]", "VTA.DefaultDe10Config.sv:2237.13-2237.26"],
+    ["unreset_control", "deq_ptr_value [8:1]", "VTA.DefaultDe10Config.sv:2237.13-2237.26"],
+    ["unreset_control", "enq_ptr_value [8:0]", "VTA.DefaultDe10Config.sv:2236.13-2236.26"],
+    ["unreset_control", "maybe_full", "VTA.DefaultDe10Config.sv:2238.8-2238.18"]
+   ],
+   "ReadVMEData": [
+    ["unreset_control", "rdDataDestColNext", "VTA.DefaultDe10Config.sv:2611.8-2611.25"],
+    ["unreset_control", "rdDataDestIdxNext [0]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [10]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [11]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [12]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [13]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [14]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [1]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [2]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [3]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [4]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [5]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [6]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [7]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [8]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "rdDataDestIdxNext [9]", "VTA.DefaultDe10Config.sv:2612.14-2612.31"],
+    ["unreset_control", "vmeTagDecodeLast [20:0]", "VTA.DefaultDe10Config.sv:2608.14-2608.30"],
+    ["unreset_control", "vmeTagDecodeLastValidNext", "VTA.DefaultDe10Config.sv:2613.8-2613.33"]
+   ],
+   "ReadVMEDataWide": [
+    ["unreset_control", "rdDataElemDestIdxNext [0]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [1]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [2]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [3]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [4]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [5]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [6]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [7]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [8]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "rdDataElemDestIdxNext [9]", "VTA.DefaultDe10Config.sv:8782.14-8782.35"],
+    ["unreset_control", "vmeTagDecodeLast [20:0]", "VTA.DefaultDe10Config.sv:8770.14-8770.30"],
+    ["unreset_control", "vmeTagDecodeLastValidNext", "VTA.DefaultDe10Config.sv:8784.8-8784.33"]
+   ],
+   "ReadVMEData_1": [
+    ["unreset_control", "rdDataDestColNext [0]", "VTA.DefaultDe10Config.sv:3679.13-3679.30"],
+    ["unreset_control", "rdDataDestColNext [1]", "VTA.DefaultDe10Config.sv:3679.13-3679.30"],
+    ["unreset_control", "rdDataDestColNext [2]", "VTA.DefaultDe10Config.sv:3679.13-3679.30"],
+    ["unreset_control", "rdDataDestColNext [3]", "VTA.DefaultDe10Config.sv:3679.13-3679.30"],
+    ["unreset_control", "rdDataDestColNext [4]", "VTA.DefaultDe10Config.sv:3679.13-3679.30"],
+    ["unreset_control", "rdDataDestIdxNext [0]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [10]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [11]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [12]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [13]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [14]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [1]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [2]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [3]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [4]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [5]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [6]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [7]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [8]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "rdDataDestIdxNext [9]", "VTA.DefaultDe10Config.sv:3680.14-3680.31"],
+    ["unreset_control", "vmeTagDecodeLast [20:0]", "VTA.DefaultDe10Config.sv:3676.14-3676.30"],
+    ["unreset_control", "vmeTagDecodeLastValidNext", "VTA.DefaultDe10Config.sv:3681.8-3681.33"]
+   ],
+   "ReadVMEData_2": [
+    ["unreset_control", "rdDataDestColNext [0]", "VTA.DefaultDe10Config.sv:9695.13-9695.30"],
+    ["unreset_control", "rdDataDestColNext [1]", "VTA.DefaultDe10Config.sv:9695.13-9695.30"],
+    ["unreset_control", "rdDataDestColNext [2]", "VTA.DefaultDe10Config.sv:9695.13-9695.30"],
+    ["unreset_control", "rdDataDestIdxNext [0]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [10]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [11]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [12]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [13]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [14]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [1]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [2]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [3]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [4]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [5]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [6]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [7]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [8]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "rdDataDestIdxNext [9]", "VTA.DefaultDe10Config.sv:9696.14-9696.31"],
+    ["unreset_control", "vmeTagDecodeLast [20:0]", "VTA.DefaultDe10Config.sv:9692.14-9692.30"],
+    ["unreset_control", "vmeTagDecodeLastValidNext", "VTA.DefaultDe10Config.sv:9697.8-9697.33"]
+   ],
+   "TensorAlu": [
+    ["unreset_control", "dst_idx_r1 [0]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [10]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [1]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [2]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [3]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [4]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [5]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [6]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [7]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [8]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "dst_idx_r1 [9]", "VTA.DefaultDe10Config.sv:16953.14-16953.24"],
+    ["unreset_control", "inflight [0]", "VTA.DefaultDe10Config.sv:16934.13-16934.21"],
+    ["unreset_control", "inflight [1]", "VTA.DefaultDe10Config.sv:16934.13-16934.21"],
+    ["unreset_control", "inflight [2]", "VTA.DefaultDe10Config.sv:16934.13-16934.21"],
+    ["unreset_control", "inflight [3]", "VTA.DefaultDe10Config.sv:16934.13-16934.21"],
+    ["unreset_control", "src_idx_r1 [0]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [10]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [1]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [2]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [3]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [4]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [5]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [6]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [7]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [8]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_idx_r1 [9]", "VTA.DefaultDe10Config.sv:16954.14-16954.24"],
+    ["unreset_control", "src_valid_r1", "VTA.DefaultDe10Config.sv:16949.8-16949.20"],
+    ["unreset_control", "valid_r1", "VTA.DefaultDe10Config.sv:16939.8-16939.16"],
+    ["unreset_control", "valid_r4", "VTA.DefaultDe10Config.sv:16943.8-16943.16"]
+   ],
+   "TensorAluIndexGenerator": [
+    ["unreset_control", "cnt_i [0]", "VTA.DefaultDe10Config.sv:15930.14-15930.19"],
+    ["unreset_control", "cnt_i [13:1]", "VTA.DefaultDe10Config.sv:15930.14-15930.19"],
+    ["unreset_control", "cnt_o [13:0]", "VTA.DefaultDe10Config.sv:15933.14-15933.19"],
+    ["unreset_control", "dst_o [0]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [10]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [1]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [2]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [3]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [4]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [5]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [6]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [7]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [8]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "dst_o [9]", "VTA.DefaultDe10Config.sv:15934.14-15934.19"],
+    ["unreset_control", "src_o [0]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [10]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [1]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [2]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [3]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [4]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [5]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [6]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [7]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [8]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "src_o [9]", "VTA.DefaultDe10Config.sv:15935.14-15935.19"],
+    ["unreset_control", "stutter", "VTA.DefaultDe10Config.sv:15920.8-15920.15"],
+    ["unreset_control", "uop_idx [13:0]", "VTA.DefaultDe10Config.sv:15936.14-15936.21"]
+   ],
+   "TensorGemm": [
+    ["unreset_control", "inflight [0]", "VTA.DefaultDe10Config.sv:14715.13-14715.21"],
+    ["unreset_control", "inflight [1]", "VTA.DefaultDe10Config.sv:14715.13-14715.21"],
+    ["unreset_control", "inflight [2]", "VTA.DefaultDe10Config.sv:14715.13-14715.21"],
+    ["unreset_control", "inflight [3]", "VTA.DefaultDe10Config.sv:14715.13-14715.21"],
+    ["unreset_control", "state [1:0]", "VTA.DefaultDe10Config.sv:14714.13-14714.18"]
+   ],
+   "TensorGemmIndexGenerator": [
+    ["unreset_control", "acc_o [0]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [10]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [1]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [2]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [3]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [4]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [5]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [6]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [7]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [8]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "acc_o [9]", "VTA.DefaultDe10Config.sv:10671.14-10671.19"],
+    ["unreset_control", "cnt_i [13:0]", "VTA.DefaultDe10Config.sv:10666.14-10666.19"],
+    ["unreset_control", "cnt_o [13:0]", "VTA.DefaultDe10Config.sv:10670.14-10670.19"],
+    ["unreset_control", "inp_o [0]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [10]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [1]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [2]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [3]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [4]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [5]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [6]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [7]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [8]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "inp_o [9]", "VTA.DefaultDe10Config.sv:10672.14-10672.19"],
+    ["unreset_control", "uop_idx [13:0]", "VTA.DefaultDe10Config.sv:10674.14-10674.21"],
+    ["unreset_control", "wgt_o [0]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [1]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [2]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [3]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [4]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [5]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [6]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [7]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [8]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"],
+    ["unreset_control", "wgt_o [9]", "VTA.DefaultDe10Config.sv:10673.13-10673.18"]
+   ],
+   "TensorLoadNarrowVME": [
+    ["unreset_control", "blocksInFlight [0]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [10]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [11]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [1]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [2]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [3]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [4]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [5]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [6]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [7]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [8]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "blocksInFlight [9]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"],
+    ["unreset_control", "state", "VTA.DefaultDe10Config.sv:3006.8-3006.13"],
+    ["unreset_control", "vmeDataReadyPipe", "VTA.DefaultDe10Config.sv:3015.8-3015.24"],
+    ["unreset_control", "vmeDataValidPipe", "VTA.DefaultDe10Config.sv:3014.8-3014.24"]
+   ],
+   "TensorLoadNarrowVME_1": [
+    ["unreset_control", "blocksInFlight [0]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [10]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [11]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [12]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [13]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [14]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [1]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [2]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [3]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [4]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [5]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [6]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [7]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [8]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "blocksInFlight [9]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
+    ["unreset_control", "state", "VTA.DefaultDe10Config.sv:4708.8-4708.13"],
+    ["unreset_control", "vmeDataReadyPipe", "VTA.DefaultDe10Config.sv:4717.8-4717.24"],
+    ["unreset_control", "vmeDataValidPipe", "VTA.DefaultDe10Config.sv:4716.8-4716.24"]
+   ],
+   "TensorLoadNarrowVME_2": [
+    ["unreset_control", "blocksInFlight [0]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [10]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [11]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [12]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [13]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [1]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [2]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [3]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [4]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [5]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [6]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [7]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [8]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "blocksInFlight [9]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
+    ["unreset_control", "state", "VTA.DefaultDe10Config.sv:9989.8-9989.13"],
+    ["unreset_control", "vmeDataReadyPipe", "VTA.DefaultDe10Config.sv:9998.8-9998.24"],
+    ["unreset_control", "vmeDataValidPipe", "VTA.DefaultDe10Config.sv:9997.8-9997.24"]
+   ],
+   "TensorLoadWideVME": [
+    ["unreset_control", "clInFlight [0]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [10]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [1]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [2]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [3]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [4]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [5]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [6]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [7]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [8]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "clInFlight [9]", "VTA.DefaultDe10Config.sv:9015.14-9015.24"],
+    ["unreset_control", "state", "VTA.DefaultDe10Config.sv:9014.8-9014.13"]
+   ],
+   "TensorStoreNarrowVME": [
+    ["unreset_control", "raddr_cur [0]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [1]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [2]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [3]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [4]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [5]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [6]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [7]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [8]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_cur [9]", "VTA.DefaultDe10Config.sv:20406.14-20406.23"],
+    ["unreset_control", "raddr_nxt [0]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [10]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [1]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [2]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [3]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [4]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [5]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [6]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [7]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [8]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "raddr_nxt [9]", "VTA.DefaultDe10Config.sv:20407.14-20407.23"],
+    ["unreset_control", "set [7:0]", "VTA.DefaultDe10Config.sv:20301.13-20301.16"],
+    ["unreset_control", "state [2:0]", "VTA.DefaultDe10Config.sv:20323.13-20323.18"],
+    ["unreset_control", "tag [7:0]", "VTA.DefaultDe10Config.sv:20300.13-20300.16"],
+    ["unreset_control", "waddr_cur [0]", "VTA.DefaultDe10Config.sv:20293.14-20293.23"],
+    ["unreset_control", "waddr_cur [31:1]", "VTA.DefaultDe10Config.sv:20293.14-20293.23"],
+    ["unreset_control", "waddr_nxt [31:0]", "VTA.DefaultDe10Config.sv:20294.14-20294.23"],
+    ["unreset_control", "xcnt [0]", "VTA.DefaultDe10Config.sv:20295.13-20295.17"],
+    ["unreset_control", "xcnt [1]", "VTA.DefaultDe10Config.sv:20295.13-20295.17"],
+    ["unreset_control", "xcnt [2]", "VTA.DefaultDe10Config.sv:20295.13-20295.17"],
+    ["unreset_control", "xcnt [3]", "VTA.DefaultDe10Config.sv:20295.13-20295.17"],
+    ["unreset_control", "xfer_bytes [31:8]", "VTA.DefaultDe10Config.sv:20302.14-20302.24"],
+    ["unreset_control", "xfer_bytes [7:0]", "VTA.DefaultDe10Config.sv:20302.14-20302.24"],
+    ["unreset_control", "xlen [3:0]", "VTA.DefaultDe10Config.sv:20296.13-20296.17"],
+    ["unreset_control", "xrem [15:0]", "VTA.DefaultDe10Config.sv:20297.14-20297.18"],
+    ["unreset_control", "ycnt [15:0]", "VTA.DefaultDe10Config.sv:20299.14-20299.18"]
+   ],
+   "ZeroPadding": [
+    ["unreset_control", "zpColIdx [0]", "VTA.DefaultDe10Config.sv:2727.14-2727.22"],
+    ["unreset_control", "zpColIdx [23:1]", "VTA.DefaultDe10Config.sv:2727.14-2727.22"],
+    ["unreset_control", "zpRowIdx [23:0]", "VTA.DefaultDe10Config.sv:2728.14-2728.22"]
+   ],
+   "ZeroPadding_1": [
+    ["unreset_control", "zpColIdx [0]", "VTA.DefaultDe10Config.sv:3799.14-3799.22"],
+    ["unreset_control", "zpColIdx [23:1]", "VTA.DefaultDe10Config.sv:3799.14-3799.22"],
+    ["unreset_control", "zpRowIdx [23:0]", "VTA.DefaultDe10Config.sv:3800.14-3800.22"]
+   ]
+  }
+ }
+}

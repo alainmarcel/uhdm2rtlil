@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ext_flow.py <family> [module ...] [--filter RE] [--jobs N] [--cycles N]
-                        [--no-cosim] [--survey] [--out rows.json]
+                        [--no-cosim] [--survey] [--uhdm-only] [--out rows.json]
 
 Generic per-module equivalence sweep for an EXTERNAL IP repository described
 by test/ext_ip/<family>.json (no vendored copy: the repo is fetched at a pinned
@@ -71,6 +71,8 @@ def text_dump_wanted():
     CI (GitHub Actions always sets CI) and on locally; UHDM_TEXT_DUMP=1 / 0
     overrides either way.
     """
+    if UHDM_ONLY:
+        return False
     v = os.environ.get("UHDM_TEXT_DUMP")
     if v is not None:
         return v not in ("", "0")
@@ -104,6 +106,10 @@ SLANG_FLAGS = ""
 # A family's manifest may raise the floor ("read_timeout", seconds): earlgrey's
 # chip top reads 12 MB of source in ~15 min, right at the 900 s floor.
 READ_TIMEOUT = 0
+# --uhdm-only: stop a row once Surelog has written the UHDM database.
+UHDM_ONLY = False
+# It also leaves out the interface-port and flat-port wrappers, which exist
+# for read_slang and the port-by-port testbench, and the text dump.
 
 
 def _sl_timeout(src_bytes):
@@ -780,7 +786,10 @@ def run_module(fam, cl, m, seq, tmo, want, incs, defines, cycles, do_cosim, surv
     # caller still has to read the UHDM built for its own top.  Sharing the
     # directory left hdmi's packet_picker reading the retry's elaboration and
     # failing with "Module `packet_picker_flat' not found".
-    w = work_root / (f"{m}__bound" if force_bind else m)
+    # --uhdm-only keeps a directory of its own too: it leaves out the
+    # co-simulation wrappers, so its srcs.txt is not the sweep's, and sharing
+    # the directory would make each of the two rebuild the other's UHDM.
+    w = work_root / (f"{m}__bound" if force_bind else f"{m}__uhdm" if UHDM_ONLY else m)
     w.mkdir(parents=True, exist_ok=True)
     top = m
     files = cl.closure(m)
@@ -824,7 +833,7 @@ def run_module(fam, cl, m, seq, tmo, want, incs, defines, cycles, do_cosim, surv
         # without it the port-by-port testbench cannot connect the array
         # ("mismatch between port which is an array, and expression which is
         # not") and the row stays "skip (sim build)".
-        flat = _flat_wrapper(w, top, files)
+        flat = None if UHDM_ONLY else _flat_wrapper(w, top, files)
         if flat:
             files = files + [flat[0]]
             top = flat[1]
@@ -833,9 +842,10 @@ def run_module(fam, cl, m, seq, tmo, want, incs, defines, cycles, do_cosim, surv
         # elaborate the bare module once to get the interface widths).
         # An interface port at the top comes first: no other wrapper can bind
         # a module read_slang will not accept as a top level at all.
-        ifcw = _iface_port_wrapper(w, fam, m, files, def_flags, inc_flags,
-                                   sum(os.path.getsize(f) for f in files
-                                       if os.path.exists(f)))
+        ifcw = None if UHDM_ONLY else \
+            _iface_port_wrapper(w, fam, m, files, def_flags, inc_flags,
+                                sum(os.path.getsize(f) for f in files
+                                    if os.path.exists(f)))
         cfgw = None if ifcw else _config_wrapper(w, fam, m, files)
         for pick in (ifcw, cfgw):
             if pick:
@@ -853,7 +863,7 @@ def run_module(fam, cl, m, seq, tmo, want, incs, defines, cycles, do_cosim, surv
         # 'PMPCFG_ARRAY_REGW', mismatch between port which is an array" -- cvw's
         # mmu, rvvisynth).  Flattening an array port on the RTL side of the
         # testbench is the fix, and it belongs in netlist_cosim.py.
-        flat = None if (ifcw or cfgw) else _flat_wrapper(w, m, files)
+        flat = None if (ifcw or cfgw or UHDM_ONLY) else _flat_wrapper(w, m, files)
         if flat:
             files = files + [flat[0]]
             top = flat[1]
@@ -911,6 +921,12 @@ def run_module(fam, cl, m, seq, tmo, want, incs, defines, cycles, do_cosim, surv
             pass
         return {"module": m, "formal": "elab-fail", "formal_raw": "elabfail",
                 "check": "— (no elaboration)", "cosim": "—", "slang_cosim": "—", "note": err}
+    # --uhdm-only: the caller wants the elaborated design and the name of its
+    # top, nothing else (test/checkrtl_regression.py runs its own checks on it).
+    if UHDM_ONLY:
+        return {"module": m, "top": top, "uhdm": str(uhdm), "formal": "read",
+                "formal_raw": "read", "check": "—", "cosim": "—", "slang_cosim": "—",
+                "uhdm_cached": not stale}
     # A module that is not elaboratable at its defaults gets ONE retry with the
     # manifest's parameter values bound (see _value_bind_possible): the sweep
     # is meant to compare two readers, and a row that says "read_slang cannot
@@ -1222,6 +1238,9 @@ def main():
     ap.add_argument("--no-cosim", action="store_true")
     ap.add_argument("--survey", action="store_true")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--uhdm-only", action="store_true",
+                    help="only build each module's UHDM database (closure, wrappers, Surelog); "
+                         "the row carries the name of the top to give to hierarchy")
     ap.add_argument("--list", action="store_true", help="print the module list and exit")
     ap.add_argument("--closure", action="store_true",
                     help="print each module's source closure (files, bytes) and exit -- "
@@ -1242,7 +1261,8 @@ def main():
         DUMP_LIMIT = int(float(man["dump_limit_mb"]) * (1 << 20))
     UNIT_IMPORTS = list(man.get("unit_imports", []))
     SLANG_FLAGS = " ".join(man.get("slang_flags", []))
-    global READ_TIMEOUT
+    global READ_TIMEOUT, UHDM_ONLY
+    UHDM_ONLY = args.uhdm_only
     READ_TIMEOUT = int(man.get("read_timeout", 0))
     MAX_CLOSURE_BYTES = int(float(man.get("max_closure_mb", 0)) * (1 << 20))
     # "exclude_srcs" applies to always_srcs too, not just the roots: a family

@@ -1,0 +1,844 @@
+{
+ "core": "scr1",
+ "status": "ok",
+ "top": "scr1_top_ahb",
+ "violations": 581,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"cdc": 2, "clkedge": 2, "depth": 18, "dftclk": 1, "dftrst": 2, "dftscan": 158, "dftscore": 6, "dftx": 4, "oneclock": 1, "rststyle": 7, "rstsync": 1, "testability": 171, "unused": 25, "xctrl": 179, "xsource": 4},
+ "findings": {
+  "cdc": {
+   "scr1_tapc": [
+    ["logic", "tdo_out_ff", "scr1_tapc.sv:116.45-116.55"]
+   ],
+   "scr1_timer": [
+    ["logic", "rtc_sync [0]", "scr1_timer.sv:65.53-65.61"]
+   ]
+  },
+  "clkedge": {
+   "scr1_tapc": [
+    ["both_edges", "tdo_out_ff", "scr1_tapc.sv:116.45-116.55"]
+   ],
+   "scr1_tapc_synchronizer": [
+    ["both_edges", "tck_divpos", "scr1_tapc_synchronizer.sv:52.17-52.27"]
+   ]
+  },
+  "depth": {
+   "scr1_dm": [
+    ["path", "abs_data0_ff [0]", "scr1_dm.sv:348.43-348.55"]
+   ],
+   "scr1_dmem_ahb": [
+    ["path", "req_fifo_r [0]", "scr1_dmem_ahb.sv:208.45-208.55"]
+   ],
+   "scr1_dmem_router": [
+    ["path", "fsm", "scr1_dmem_router.sv:78.33-78.36"]
+   ],
+   "scr1_dp_memory": [
+    ["path", "qa [0]", "scr1_dp_memory.sv:20.45-20.47"]
+   ],
+   "scr1_imem_ahb": [
+    ["path", "req_fifo_r [0]", "scr1_imem_ahb.sv:68.45-68.55"]
+   ],
+   "scr1_imem_router": [
+    ["path", "fsm", "scr1_imem_router.sv:54.33-54.36"]
+   ],
+   "scr1_ipic": [
+    ["path", "ipic_ipr_ff [0]", "scr1_ipic.sv:186.41-186.52"]
+   ],
+   "scr1_pipe_csr": [
+    ["path", "csr_mepc_ff [0]", "scr1_pipe_csr.sv:178.45-178.56"]
+   ],
+   "scr1_pipe_exu": [
+    ["path", "wfi_halted_ff", "scr1_pipe_exu.sv:243.37-243.50"]
+   ],
+   "scr1_pipe_hdu": [
+    ["path", "hart_runctrl [0]", "scr1_pipe_hdu.sv:167.53-167.65"]
+   ],
+   "scr1_pipe_ialu": [
+    ["path", "div_dvdnd_lo_ff [0]", "scr1_pipe_ialu.sv:168.37-168.52"]
+   ],
+   "scr1_pipe_ifu": [
+    ["path", "imem_addr_ff [0]", "scr1_pipe_ifu.sv:220.29-220.41"]
+   ],
+   "scr1_pipe_lsu": [
+    ["path", "lsu_cmd_ff [0]", "scr1_pipe_lsu.sv:83.29-83.39"]
+   ],
+   "scr1_pipe_mprf": [
+    ["path", "mprf_int [0]", "scr1_pipe_mprf.sv:63.44-63.52"]
+   ],
+   "scr1_pipe_tdu": [
+    ["path", "csr_icount_skip_ff", "scr1_pipe_tdu.sv:146.49-146.67"]
+   ],
+   "scr1_tcm": [
+    ["path", "imem_resp [0]", "scr1_tcm.sv:24.45-24.54"]
+   ],
+   "scr1_timer": [
+    ["path", "mtime_reg [0]", "scr1_timer.sv:48.53-48.62"]
+   ],
+   "scr1_top_ahb": [
+    ["path", "imem_htrans [0]", "scr1_top_ahb.sv:62.53-62.64"]
+   ]
+  },
+  "dftclk": {
+   "scr1_pipe_tdu": [
+    ["gated", "csr_icount_action_ff", "scr1_pipe_tdu.sv:138.49-138.69"]
+   ]
+  },
+  "dftrst": {
+   "scr1_dmem_ahb": [
+    ["gated", "fsm", "scr1_dmem_ahb.sv:202.45-202.48"]
+   ],
+   "scr1_tapc_synchronizer": [
+    ["gated", "dmi_ch_capture_sync [0]", "scr1_tapc_synchronizer.sv:60.17-60.36"]
+   ]
+  },
+  "dftscan": {
+   "scr1_clk_ctrl": [
+    ["reset", "clkctl2pipe_clk_en_o", "scr1_clk_ctrl.sv:20.21-20.41"]
+   ],
+   "scr1_data_sync_cell": [
+    ["reset", "data_dff [1:0]", "scr1_reset_cells.sv:110.27-110.35"]
+   ],
+   "scr1_dm": [
+    ["reset", "clk_en_dm_ff", "scr1_dm.sv:238.51-238.63"],
+    ["reset", "dhi_fsm_ff [2:0]", "scr1_dm.sv:387.51-387.61"],
+    ["reset", "dmcontrol_ackhavereset_ff", "scr1_dm.sv:245.51-245.76"],
+    ["reset", "dmcontrol_dmactive_ff", "scr1_dm.sv:249.51-249.72"],
+    ["reset", "dmcontrol_haltreq_ff", "scr1_dm.sv:241.51-241.71"],
+    ["reset", "dmcontrol_ndmreset_ff", "scr1_dm.sv:247.51-247.72"],
+    ["reset", "dmcontrol_resumereq_ff", "scr1_dm.sv:243.51-243.73"],
+    ["reset", "dmstatus_allany_halted_ff", "scr1_dm.sv:261.51-261.76"],
+    ["reset", "dmstatus_allany_havereset_ff", "scr1_dm.sv:257.51-257.79"],
+    ["reset", "dmstatus_allany_resumeack_ff", "scr1_dm.sv:259.51-259.79"],
+    ["reset", "hart_cmd_ff [1:0]", "scr1_dm.sv:416.51-416.62"],
+    ["reset", "hart_cmd_req_ff", "scr1_dm.sv:413.51-413.66"],
+    ["reset", "havereset_skip_pwrup_ff", "scr1_dm.sv:253.51-253.74"]
+   ],
+   "scr1_dmem_ahb": [
+    ["reset", "fsm", "scr1_dmem_ahb.sv:202.45-202.48"],
+    ["reset", "req_fifo_full", "scr1_dmem_ahb.sv:217.45-217.58"]
+   ],
+   "scr1_dmem_router": [
+    ["reset", "fsm", "scr1_dmem_router.sv:78.33-78.36"],
+    ["reset", "port_sel_r [1:0]", "scr1_dmem_router.sv:80.33-80.43"]
+   ],
+   "scr1_dmi": [
+    ["reset", "dm_rdata_ff [31:0]", "scr1_dmi.sv:89.53-89.64"],
+    ["reset", "tap_dr_ff [40:0]", "scr1_dmi.sv:82.53-82.62"]
+   ],
+   "scr1_imem_ahb": [
+    ["reset", "fsm", "scr1_imem_ahb.sv:63.45-63.48"],
+    ["reset", "req_fifo_full", "scr1_imem_ahb.sv:77.45-77.58"]
+   ],
+   "scr1_imem_router": [
+    ["reset", "fsm", "scr1_imem_router.sv:54.33-54.36"],
+    ["reset", "port_sel_r", "scr1_imem_router.sv:56.33-56.43"]
+   ],
+   "scr1_ipic": [
+    ["reset", "ipic_cisv_ff [4:0]", "scr1_ipic.sv:165.41-165.53"],
+    ["reset", "ipic_idxr_ff [3:0]", "scr1_ipic.sv:182.41-182.53"],
+    ["reset", "ipic_ier_ff [15:0]", "scr1_ipic.sv:199.41-199.52"],
+    ["reset", "ipic_iinvr_ff [15:0]", "scr1_ipic.sv:207.41-207.54"],
+    ["reset", "ipic_imr_ff [15:0]", "scr1_ipic.sv:203.41-203.52"],
+    ["reset", "ipic_ipr_ff [15:0]", "scr1_ipic.sv:186.41-186.52"],
+    ["reset", "ipic_isvr_ff [15:0]", "scr1_ipic.sv:194.41-194.53"],
+    ["reset", "irq_lines [15:0]", "scr1_ipic.sv:152.41-152.50"],
+    ["reset", "irq_lines_dly [15:0]", "scr1_ipic.sv:156.41-156.54"],
+    ["reset", "irq_lines_sync [15:0]", "scr1_ipic.sv:154.41-154.55"]
+   ],
+   "scr1_pipe_csr": [
+    ["clock_and_reset", "csr_mcause_ec_ff [3:0]", "scr1_pipe_csr.sv:186.53-186.69"],
+    ["clock_and_reset", "csr_mcause_i_ff", "scr1_pipe_csr.sv:184.53-184.68"],
+    ["clock_and_reset", "csr_mcounten_cy_ff", "scr1_pipe_csr.sv:239.53-239.71"],
+    ["clock_and_reset", "csr_mcounten_ir_ff", "scr1_pipe_csr.sv:240.53-240.71"],
+    ["reset", "csr_mcycle_hi_ff [55:0]", "scr1_pipe_csr.sv:227.53-227.69"],
+    ["reset", "csr_mcycle_lo_ff [7:0]", "scr1_pipe_csr.sv:223.53-223.69"],
+    ["clock_and_reset", "csr_mepc_ff [30:0]", "scr1_pipe_csr.sv:178.45-178.56"],
+    ["clock_and_reset", "csr_mie_meie_ff", "scr1_pipe_csr.sv:157.53-157.68"],
+    ["clock_and_reset", "csr_mie_msie_ff", "scr1_pipe_csr.sv:158.53-158.68"],
+    ["clock_and_reset", "csr_mie_mtie_ff", "scr1_pipe_csr.sv:156.53-156.68"],
+    ["clock_and_reset", "csr_minstret_hi_ff [55:0]", "scr1_pipe_csr.sv:214.53-214.71"],
+    ["clock_and_reset", "csr_minstret_lo_ff [7:0]", "scr1_pipe_csr.sv:210.53-210.71"],
+    ["clock_and_reset", "csr_mscratch_ff [31:0]", "scr1_pipe_csr.sv:174.45-174.60"],
+    ["clock_and_reset", "csr_mstatus_mie_ff", "scr1_pipe_csr.sv:148.53-148.71"],
+    ["clock_and_reset", "csr_mstatus_mpie_ff", "scr1_pipe_csr.sv:150.53-150.72"],
+    ["clock_and_reset", "csr_mtval_ff [31:0]", "scr1_pipe_csr.sv:192.45-192.57"],
+    ["clock_and_reset", "csr_mtvec_base [25:0]", "scr1_pipe_csr.sv:162.45-162.59"],
+    ["clock_and_reset", "csr_mtvec_mode_ff", "scr1_pipe_csr.sv:165.53-165.70"]
+   ],
+   "scr1_pipe_exu": [
+    ["clock_and_reset", "csr_access_ff", "scr1_pipe_exu.sv:287.37-287.50"],
+    ["clock_and_reset", "exu_exc_req_ff", "scr1_pipe_exu.sv:223.37-223.51"],
+    ["clock_and_reset", "init_pc_v [3:0]", "scr1_pipe_exu.sv:248.37-248.46"],
+    ["clock_and_reset", "pc_curr_ff [31:0]", "scr1_pipe_exu.sv:261.29-261.39"],
+    ["reset", "wfi_halted_ff", "scr1_pipe_exu.sv:243.37-243.50"],
+    ["reset", "wfi_run_start_ff", "scr1_pipe_exu.sv:238.37-238.53"]
+   ],
+   "scr1_pipe_hdu": [
+    ["reset", "csr_dcsr_cause [2:0]", "scr1_pipe_hdu.sv:235.53-235.67"],
+    ["reset", "csr_dcsr_ebreakm", "scr1_pipe_hdu.sv:231.53-231.69"],
+    ["reset", "csr_dcsr_step", "scr1_pipe_hdu.sv:233.53-233.66"],
+    ["reset", "csr_dcsr_stepie", "scr1_pipe_hdu.sv:232.53-232.68"],
+    ["reset", "csr_dpc_ff [31:0]", "scr1_pipe_hdu.sv:240.45-240.55"],
+    ["reset", "dbg_state [1:0]", "scr1_pipe_hdu.sv:142.53-142.62"],
+    ["reset", "dfsm_event", "scr1_pipe_hdu.sv:154.53-154.63"],
+    ["reset", "dfsm_trans", "scr1_pipe_hdu.sv:150.53-150.63"],
+    ["reset", "dfsm_update", "scr1_pipe_hdu.sv:152.53-152.64"],
+    ["reset", "halt_req_timeout_cnt [5:0]", "scr1_pipe_hdu.sv:170.53-170.73"],
+    ["reset", "hart_haltstatus [3:0]", "scr1_pipe_hdu.sv:178.53-178.68"],
+    ["reset", "hart_runctrl [5:0]", "scr1_pipe_hdu.sv:167.53-167.65"],
+    ["reset", "pbuf_addr_ff [2:0]", "scr1_pipe_hdu.sv:210.53-210.65"],
+    ["reset", "pbuf_fsm_curr [1:0]", "scr1_pipe_hdu.sv:203.53-203.66"],
+    ["reset", "pbuf_instr_wait_latching", "scr1_pipe_hdu.sv:215.53-215.77"]
+   ],
+   "scr1_pipe_ialu": [
+    ["clock", "div_dvdnd_lo_ff [31:0]", "scr1_pipe_ialu.sv:168.37-168.52"],
+    ["clock_and_reset", "mdu_fsm_ff [1:0]", "scr1_pipe_ialu.sv:126.45-126.55"],
+    ["clock", "mdu_iter_cnt [31:0]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["clock", "mdu_res_c_ff", "scr1_pipe_ialu.sv:184.45-184.57"],
+    ["clock", "mdu_res_hi_ff [31:0]", "scr1_pipe_ialu.sv:186.37-186.50"],
+    ["clock", "mdu_res_lo_ff [31:0]", "scr1_pipe_ialu.sv:188.37-188.50"]
+   ],
+   "scr1_pipe_ifu": [
+    ["clock_and_reset", "ifu_fsm_curr", "scr1_pipe_ifu.sv:199.37-199.49"],
+    ["clock_and_reset", "imem_addr_ff [29:0]", "scr1_pipe_ifu.sv:220.29-220.41"],
+    ["clock_and_reset", "imem_pnd_txns_cnt [2:0]", "scr1_pipe_ifu.sv:225.37-225.54"],
+    ["clock_and_reset", "imem_resp_discard_cnt [2:0]", "scr1_pipe_ifu.sv:232.37-232.58"],
+    ["clock_and_reset", "instr_hi_rvi_lo_ff", "scr1_pipe_ifu.sv:148.37-148.55"],
+    ["clock_and_reset", "new_pc_unaligned_ff", "scr1_pipe_ifu.sv:137.37-137.56"],
+    ["clock_and_reset", "q_data [63:0]", "scr1_pipe_ifu.sv:173.22-173.28"],
+    ["clock_and_reset", "q_err [3:0]", "scr1_pipe_ifu.sv:178.37-178.42"],
+    ["clock_and_reset", "q_rptr [2:0]", "scr1_pipe_ifu.sv:161.37-161.43"],
+    ["clock_and_reset", "q_wptr [2:0]", "scr1_pipe_ifu.sv:164.37-164.43"]
+   ],
+   "scr1_pipe_lsu": [
+    ["clock_and_reset", "lsu_cmd_ff [3:0]", "scr1_pipe_lsu.sv:83.29-83.39"],
+    ["clock_and_reset", "lsu_fsm_curr", "scr1_pipe_lsu.sv:77.29-77.41"]
+   ],
+   "scr1_pipe_mprf": [
+    ["clock_and_reset", "mprf_int [991:0]", "scr1_pipe_mprf.sv:63.44-63.52"]
+   ],
+   "scr1_pipe_tdu": [
+    ["clock_and_reset", "csr_icount_action_ff", "scr1_pipe_tdu.sv:138.49-138.69"],
+    ["clock_and_reset", "csr_icount_count_ff [13:0]", "scr1_pipe_tdu.sv:143.49-143.68"],
+    ["clock_and_reset", "csr_icount_dmode_ff", "scr1_pipe_tdu.sv:134.49-134.68"],
+    ["clock_and_reset", "csr_icount_hit_ff", "scr1_pipe_tdu.sv:140.49-140.66"],
+    ["clock_and_reset", "csr_icount_m_ff", "scr1_pipe_tdu.sv:136.49-136.64"],
+    ["clock_and_reset", "csr_icount_skip_ff", "scr1_pipe_tdu.sv:146.49-146.67"],
+    ["clock_and_reset", "csr_mcontrol_action_ff [1:0]", "scr1_pipe_tdu.sv:120.49-120.71"],
+    ["clock_and_reset", "csr_mcontrol_dmode_ff [1:0]", "scr1_pipe_tdu.sv:110.49-110.70"],
+    ["clock_and_reset", "csr_mcontrol_exec_ff [1:0]", "scr1_pipe_tdu.sv:114.49-114.69"],
+    ["clock_and_reset", "csr_mcontrol_hit_ff [1:0]", "scr1_pipe_tdu.sv:122.49-122.68"],
+    ["clock_and_reset", "csr_mcontrol_load_ff [1:0]", "scr1_pipe_tdu.sv:116.49-116.69"],
+    ["clock_and_reset", "csr_mcontrol_m_ff [1:0]", "scr1_pipe_tdu.sv:112.49-112.66"],
+    ["clock_and_reset", "csr_mcontrol_store_ff [1:0]", "scr1_pipe_tdu.sv:118.49-118.70"],
+    ["clock", "csr_tdata2_ff [63:0]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["clock_and_reset", "csr_tselect_ff [1:0]", "scr1_pipe_tdu.sv:103.49-103.63"]
+   ],
+   "scr1_reset_buf_cell": [
+    ["reset", "reset_n_ff", "scr1_reset_cells.sv:19.13-19.23"],
+    ["reset", "reset_n_status_ff", "scr1_reset_cells.sv:20.13-20.30"]
+   ],
+   "scr1_reset_qlfy_adapter_cell_sync": [
+    ["reset", "reset_n_front_ff", "scr1_reset_cells.sv:166.7-166.23"]
+   ],
+   "scr1_reset_sync_cell": [
+    ["reset", "rst_n_dff [1:0]", "scr1_reset_cells.sv:60.29-60.38"]
+   ],
+   "scr1_scu": [
+    ["reset", "scu_control_ff [3:0]", "scr1_scu.sv:110.45-110.59"],
+    ["reset", "scu_mode_ff [3:0]", "scr1_scu.sv:114.45-114.56"],
+    ["reset", "scu_status_ff_dly [3:0]", "scr1_scu.sv:119.45-119.62"],
+    ["reset", "scu_sticky_sts_ff [3:0]", "scr1_scu.sv:123.45-123.62"],
+    ["reset", "tapc_shadow_ff [7:0]", "scr1_scu.sv:98.45-98.59"],
+    ["reset", "tapc_shift_ff [7:0]", "scr1_scu.sv:94.45-94.58"]
+   ],
+   "scr1_tapc": [
+    ["reset", "tap_fsm_dr_capture_ff", "scr1_tapc.sv:76.45-76.66"],
+    ["reset", "tap_fsm_dr_shift_ff", "scr1_tapc.sv:78.45-78.64"],
+    ["reset", "tap_fsm_dr_update_ff", "scr1_tapc.sv:80.45-80.65"],
+    ["reset", "tap_fsm_ff [3:0]", "scr1_tapc.sv:64.45-64.55"],
+    ["reset", "tap_fsm_ir_shift_ff", "scr1_tapc.sv:74.45-74.64"],
+    ["reset", "tap_ir_ff [4:0]", "scr1_tapc.sv:88.45-88.54"],
+    ["reset", "tap_ir_shift_ff [4:0]", "scr1_tapc.sv:86.45-86.60"],
+    ["reset", "tdo_en_ff", "scr1_tapc.sv:112.45-112.54"],
+    ["reset", "tdo_out_ff", "scr1_tapc.sv:116.45-116.55"],
+    ["reset", "trst_n_int", "scr1_tapc.sv:59.45-59.55"]
+   ],
+   "scr1_tapc_shift_reg": [
+    ["reset", "shift_reg", "scr1_tapc_shift_reg.sv:31.26-31.35"],
+    ["reset", "shift_reg [31:0]", "scr1_tapc_shift_reg.sv:31.26-31.35"]
+   ],
+   "scr1_tapc_synchronizer": [
+    ["reset", "dmi_ch_capture_sync [0]", "scr1_tapc_synchronizer.sv:60.17-60.36"],
+    ["reset", "dmi_ch_capture_sync [2:1]", "scr1_tapc_synchronizer.sv:60.17-60.36"],
+    ["reset", "dmi_ch_shift_sync [0]", "scr1_tapc_synchronizer.sv:61.17-61.34"],
+    ["reset", "dmi_ch_shift_sync [2:1]", "scr1_tapc_synchronizer.sv:61.17-61.34"],
+    ["reset", "dmi_ch_tdi_sync [2:0]", "scr1_tapc_synchronizer.sv:62.17-62.32"],
+    ["reset", "tapcsync2core_ch_capture_o", "scr1_tapc_synchronizer.sv:33.53-33.79"],
+    ["reset", "tapcsync2core_ch_id_o [1:0]", "scr1_tapc_synchronizer.sv:30.53-30.74"],
+    ["reset", "tapcsync2core_ch_shift_o", "scr1_tapc_synchronizer.sv:36.53-36.77"],
+    ["reset", "tapcsync2core_ch_tdi_o", "scr1_tapc_synchronizer.sv:42.53-42.75"],
+    ["reset", "tapcsync2core_ch_update_o", "scr1_tapc_synchronizer.sv:39.53-39.78"],
+    ["reset", "tapcsync2dmi_ch_sel_o", "scr1_tapc_synchronizer.sv:27.53-27.74"],
+    ["reset", "tapcsync2scu_ch_sel_o", "scr1_tapc_synchronizer.sv:25.53-25.74"],
+    ["reset", "tck_divneg", "scr1_tapc_synchronizer.sv:53.17-53.27"],
+    ["reset", "tck_divneg_sync [3:0]", "scr1_tapc_synchronizer.sv:59.17-59.32"],
+    ["reset", "tck_divpos", "scr1_tapc_synchronizer.sv:52.17-52.27"],
+    ["reset", "tck_divpos_sync [3:0]", "scr1_tapc_synchronizer.sv:58.17-58.32"]
+   ],
+   "scr1_tcm": [
+    ["reset", "dmem_resp [1:0]", "scr1_tcm.sv:34.45-34.54"],
+    ["reset", "imem_resp [1:0]", "scr1_tcm.sv:24.45-24.54"]
+   ],
+   "scr1_timer": [
+    ["reset", "dmem_rdata [31:0]", "scr1_timer.sv:22.38-22.48"],
+    ["reset", "dmem_resp [1:0]", "scr1_timer.sv:23.53-23.62"],
+    ["reset", "mtime_reg [63:0]", "scr1_timer.sv:48.53-48.62"],
+    ["reset", "mtimecmp_reg [63:0]", "scr1_timer.sv:50.53-50.65"],
+    ["reset", "rtc_sync [3:0]", "scr1_timer.sv:65.53-65.61"],
+    ["reset", "timeclk_cnt [9:0]", "scr1_timer.sv:67.53-67.64"],
+    ["reset", "timer_clksrc_rtc", "scr1_timer.sv:53.53-53.69"],
+    ["reset", "timer_div [9:0]", "scr1_timer.sv:54.53-54.62"],
+    ["reset", "timer_en", "scr1_timer.sv:52.53-52.61"],
+    ["reset", "timer_irq", "scr1_timer.sv:27.53-27.62"]
+   ]
+  },
+  "dftscore": {
+   "scr1_dmi": [
+    ["module", "dm_rdata_ff [0]", "scr1_dmi.sv:89.53-89.64"]
+   ],
+   "scr1_ipic": [
+    ["module", "ipic_iinvr_ff [0]", "scr1_ipic.sv:207.41-207.54"]
+   ],
+   "scr1_pipe_ialu": [
+    ["module", "mdu_res_c_ff", "scr1_pipe_ialu.sv:184.45-184.57"]
+   ],
+   "scr1_pipe_tdu": [
+    ["module", "csr_icount_action_ff", "scr1_pipe_tdu.sv:138.49-138.69"]
+   ],
+   "scr1_tapc": [
+    ["module", "tdo_out_ff", "scr1_tapc.sv:116.45-116.55"]
+   ],
+   "scr1_top_ahb": [
+    ["design", "pwrup_rst_n", "scr1_top_ahb.sv:19.53-19.64"]
+   ]
+  },
+  "dftx": {
+   "scr1_pipe_hdu": [
+    ["assigned_x", "csr_dpc_ff [0]", "scr1_pipe_hdu.sv:240.45-240.55"],
+    ["assigned_x", "csr_dpc_ff [0]", "scr1_pipe_hdu.sv:240.45-240.55"],
+    ["assigned_x", "csr_dpc_ff [0]", "scr1_pipe_hdu.sv:240.45-240.55"],
+    ["assigned_x", "csr_dpc_ff [0]", "scr1_pipe_hdu.sv:240.45-240.55"]
+   ]
+  },
+  "oneclock": {
+   "scr1_timer": [
+    ["module", "rtc_sync [0]", "scr1_timer.sv:65.53-65.61"]
+   ]
+  },
+  "rststyle": {
+   "scr1_pipe_ifu": [
+    ["polarity", "instr_hi_rvi_lo_ff", "scr1_pipe_ifu.sv:148.37-148.55"],
+    ["sync_and_async", "instr_hi_rvi_lo_ff", "scr1_pipe_ifu.sv:148.37-148.55"]
+   ],
+   "scr1_scu": [
+    ["polarity", "scu_sticky_sts_ff [0]", "scr1_scu.sv:123.45-123.62"],
+    ["sync_and_async", "scu_sticky_sts_ff [0]", "scr1_scu.sv:123.45-123.62"]
+   ],
+   "scr1_tapc": [
+    ["sync_and_async", "tdo_out_ff", "scr1_tapc.sv:116.45-116.55"]
+   ],
+   "scr1_tapc_shift_reg": [
+    ["sync_and_async", "shift_reg", "scr1_tapc_shift_reg.sv:31.26-31.35"],
+    ["sync_and_async", "shift_reg [0]", "scr1_tapc_shift_reg.sv:31.26-31.35"]
+   ]
+  },
+  "rstsync": {
+   "scr1_timer": [
+    ["unsynchronized", "rtc_sync [0]", "scr1_timer.sv:65.53-65.61"]
+   ]
+  },
+  "testability": {
+   "scr1_cg": [
+    ["observability", "clk_en", "scr1_cg.sv:11.21-11.27"],
+    ["controllability", "clk_out", "scr1_cg.sv:13.21-13.28"],
+    ["controllability", "latch_en", "scr1_cg.sv:20.7-20.15"],
+    ["observability", "latch_en", "scr1_cg.sv:20.7-20.15"],
+    ["observability", "test_mode", "scr1_cg.sv:12.21-12.30"]
+   ],
+   "scr1_clk_ctrl": [
+    ["controllability", "clkctl2pipe_clk_en_o", "scr1_clk_ctrl.sv:20.21-20.41"],
+    ["observability", "pipe2clkctl_sleep_req_i", "scr1_clk_ctrl.sv:15.21-15.44"],
+    ["observability", "pipe2clkctl_wake_req_i", "scr1_clk_ctrl.sv:16.21-16.43"]
+   ],
+   "scr1_core_top": [
+    ["observability", "core2dm_rdc_qlfy", "scr1_core_top.sv:102.49-102.65"],
+    ["controllability", "dm_cmd_resp_qlfy", "scr1_core_top.sv:153.49-153.65"],
+    ["controllability", "dm_dreg_req_qlfy", "scr1_core_top.sv:167.49-167.65"],
+    ["controllability", "dm_hart_event_qlfy", "scr1_core_top.sv:156.49-156.67"],
+    ["observability", "tapc_dmi_ch_tdo", "scr1_core_top.sv:115.49-115.64"],
+    ["observability", "tapc_scu_ch_tdo", "scr1_core_top.sv:134.49-134.64"]
+   ],
+   "scr1_dm": [
+    ["controllability", "abs_cmd_csr_ro_access_vd", "scr1_dm.sv:305.51-305.75"],
+    ["observability", "abs_cmd_size_ff [0]", "scr1_dm.sv:291.51-291.66"],
+    ["observability", "abs_cmd_size_next [0]", "scr1_dm.sv:292.51-292.68"],
+    ["observability", "dmi_req_any", "scr1_dm.sv:216.51-216.62"],
+    ["controllability", "hart_pbuf_ebreak_ff", "scr1_dm.sv:407.51-407.70"],
+    ["controllability", "hart_pbuf_ebreak_next", "scr1_dm.sv:408.51-408.72"]
+   ],
+   "scr1_dmem_ahb": [
+    ["observability", "dmem_wdata [0]", "scr1_dmem_ahb.sv:20.45-20.55"],
+    ["observability", "hrdata [24]", "scr1_dmem_ahb.sv:34.45-34.51"],
+    ["controllability", "hsize [2]", "scr1_dmem_ahb.sv:27.45-27.50"],
+    ["controllability", "htrans [0]", "scr1_dmem_ahb.sv:28.45-28.51"],
+    ["controllability", "req_fifo_new [66]", "scr1_dmem_ahb.sv:207.45-207.57"],
+    ["observability", "resp_fifo [24]", "scr1_dmem_ahb.sv:220.45-220.54"]
+   ],
+   "scr1_dmem_router": [
+    ["controllability", "port0_req", "scr1_dmem_router.sv:32.45-32.54"],
+    ["controllability", "port1_req", "scr1_dmem_router.sv:42.45-42.54"],
+    ["observability", "port1_req_ack", "scr1_dmem_router.sv:41.45-41.58"],
+    ["observability", "port2_rdata [0]", "scr1_dmem_router.sv:57.30-57.41"],
+    ["controllability", "port2_req", "scr1_dmem_router.sv:52.45-52.54"],
+    ["observability", "port2_req_ack", "scr1_dmem_router.sv:51.45-51.58"]
+   ],
+   "scr1_dmi": [
+    ["observability", "dm2dmi_rdata_i [0]", "scr1_dmi.sv:38.53-38.67"],
+    ["observability", "dm2dmi_resp_i", "scr1_dmi.sv:37.53-37.66"],
+    ["observability", "dm_rdata_upd", "scr1_dmi.sv:88.53-88.65"],
+    ["controllability", "dmi2dm_addr_o [0]", "scr1_dmi.sv:41.53-41.66"],
+    ["controllability", "tap_dr_ff [34]", "scr1_dmi.sv:82.53-82.62"],
+    ["controllability", "tap_dr_next [34]", "scr1_dmi.sv:85.53-85.64"]
+   ],
+   "scr1_dp_memory": [
+    ["observability", "datab [0]", "scr1_dp_memory.sv:26.45-26.50"],
+    ["observability", "memrd_ram_block_DATA [0]", ""],
+    ["observability", "webb [0]", "scr1_dp_memory.sv:24.45-24.49"]
+   ],
+   "scr1_imem_ahb": [
+    ["controllability", "htrans [0]", "scr1_imem_ahb.sv:25.45-25.51"],
+    ["controllability", "imem_resp [0]", "scr1_imem_ahb.sv:19.45-19.54"],
+    ["observability", "req_fifo_empty", "scr1_imem_ahb.sv:76.45-76.59"],
+    ["controllability", "req_fifo_up", "scr1_imem_ahb.sv:66.45-66.56"],
+    ["observability", "req_fifo_up", "scr1_imem_ahb.sv:66.45-66.56"],
+    ["observability", "req_fifo_wr", "scr1_imem_ahb.sv:65.45-65.56"]
+   ],
+   "scr1_imem_router": [
+    ["observability", "port1_rdata [0]", "scr1_imem_router.sv:39.30-39.41"],
+    ["controllability", "port1_req", "scr1_imem_router.sv:36.45-36.54"],
+    ["observability", "port1_req_ack", "scr1_imem_router.sv:35.45-35.58"],
+    ["observability", "port1_resp [0]", "scr1_imem_router.sv:40.45-40.55"],
+    ["controllability", "port_sel", "scr1_imem_router.sv:55.33-55.41"],
+    ["controllability", "port_sel_r", "scr1_imem_router.sv:56.33-56.43"]
+   ],
+   "scr1_ipic": [
+    ["observability", "csr2ipic_wdata_i [4]", "scr1_ipic.sv:53.45-53.61"],
+    ["controllability", "ipic_cisv_ff [4]", "scr1_ipic.sv:165.41-165.53"],
+    ["controllability", "ipic_cisv_next [4]", "scr1_ipic.sv:166.41-166.55"],
+    ["observability", "ipic_ipr_clr_cond [4]", "scr1_ipic.sv:188.41-188.58"],
+    ["controllability", "ipic_ipr_upd", "scr1_ipic.sv:185.41-185.53"],
+    ["observability", "ipic_isvr_eoi [4]", "scr1_ipic.sv:236.41-236.54"]
+   ],
+   "scr1_pipe_csr": [
+    ["observability", "csr_mcause_ec_new [0]", "scr1_pipe_csr.sv:188.53-188.70"],
+    ["controllability", "csr_mcounten_upd", "scr1_pipe_csr.sv:237.53-237.69"],
+    ["observability", "csr_mcycle_hi_next [24]", "scr1_pipe_csr.sv:228.53-228.71"],
+    ["controllability", "csr_minstret_hi_inc", "scr1_pipe_csr.sv:212.53-212.72"],
+    ["observability", "csr_minstret_hi_next [24]", "scr1_pipe_csr.sv:215.53-215.73"],
+    ["controllability", "csr_minstret_upd [1]", "scr1_pipe_csr.sv:206.53-206.69"]
+   ],
+   "scr1_pipe_exu": [
+    ["controllability", "exu2csr_mret_update_o", "scr1_pipe_exu.sv:95.49-95.70"],
+    ["controllability", "exu2pipe_brkpt_o", "scr1_pipe_exu.sv:116.49-116.65"],
+    ["observability", "exu_queue [52]", "scr1_pipe_exu.sv:186.37-186.46"],
+    ["observability", "idu2exu_cmd_i [52]", "scr1_pipe_exu.sv:66.49-66.62"],
+    ["controllability", "init_pc_v [0]", "scr1_pipe_exu.sv:248.37-248.46"],
+    ["observability", "tdu2lsu_dbrkpt_match_i [0]", "scr1_pipe_exu.sv:146.49-146.71"]
+   ],
+   "scr1_pipe_hdu": [
+    ["observability", "ifu2hdu_pbuf_instr_rdy_i", "scr1_pipe_hdu.sv:113.57-113.81"],
+    ["controllability", "pbuf_addr_end", "scr1_pipe_hdu.sv:212.53-212.66"],
+    ["controllability", "pbuf_addr_next [2]", "scr1_pipe_hdu.sv:211.53-211.67"],
+    ["controllability", "pbuf_exc_inj_req", "scr1_pipe_hdu.sv:198.53-198.69"],
+    ["observability", "pbuf_exc_inj_req", "scr1_pipe_hdu.sv:198.53-198.69"],
+    ["observability", "pbuf_fsm_idle", "scr1_pipe_hdu.sv:205.53-205.66"]
+   ],
+   "scr1_pipe_ialu": [
+    ["observability", "div_dvdnd_lo_ff [31]", "scr1_pipe_ialu.sv:168.37-168.52"],
+    ["observability", "div_dvdnd_lo_upd", "scr1_pipe_ialu.sv:167.45-167.61"],
+    ["controllability", "main_ops_non_zero", "scr1_pipe_ialu.sv:106.45-106.62"],
+    ["controllability", "main_sum_flags [3]", "scr1_pipe_ialu.sv:102.45-102.59"],
+    ["controllability", "mdu_fsm_corr", "scr1_pipe_ialu.sv:132.45-132.57"],
+    ["observability", "mdu_res_lo_next [0]", "scr1_pipe_ialu.sv:189.37-189.52"]
+   ],
+   "scr1_pipe_idu": [
+    ["observability", "funct12 [0]", "scr1_pipe_idu.sv:67.37-67.44"],
+    ["observability", "funct3 [0]", "scr1_pipe_idu.sv:65.37-65.43"],
+    ["observability", "funct7 [0]", "scr1_pipe_idu.sv:66.37-66.43"],
+    ["controllability", "idu2exu_cmd_o [2]", "scr1_pipe_idu.sv:39.45-39.58"],
+    ["controllability", "idu2exu_use_rs2_o", "scr1_pipe_idu.sv:41.45-41.62"],
+    ["controllability", "rvc_illegal", "scr1_pipe_idu.sv:70.37-70.48"]
+   ],
+   "scr1_pipe_ifu": [
+    ["observability", "q_data [32]", "scr1_pipe_ifu.sv:173.22-173.28"],
+    ["observability", "q_data[2] [0]", "scr1_pipe_ifu.sv:173.22-173.28"],
+    ["controllability", "q_rptr [2]", "scr1_pipe_ifu.sv:161.37-161.43"],
+    ["controllability", "q_rptr_next [2]", "scr1_pipe_ifu.sv:162.37-162.48"],
+    ["controllability", "q_wr_size [1]", "scr1_pipe_ifu.sv:156.37-156.46"],
+    ["observability", "rst_n", "scr1_pipe_ifu.sv:36.53-36.58"]
+   ],
+   "scr1_pipe_lsu": [
+    ["observability", "dmem2lsu_req_ack_i", "scr1_pipe_lsu.sv:58.49-58.67"],
+    ["controllability", "dmem_addr_mslgn_l", "scr1_pipe_lsu.sv:103.29-103.46"],
+    ["controllability", "dmem_addr_mslgn_s", "scr1_pipe_lsu.sv:104.29-104.46"],
+    ["observability", "dmem_wdth_word", "scr1_pipe_lsu.sv:90.29-90.43"],
+    ["observability", "exu2lsu_cmd_i [0]", "scr1_pipe_lsu.sv:37.49-37.62"],
+    ["controllability", "lsu_cmd_upd", "scr1_pipe_lsu.sv:82.29-82.40"]
+   ],
+   "scr1_pipe_mprf": [
+    ["controllability", "mprf2exu_rs1_data_o [0]", "scr1_pipe_mprf.sv:18.41-18.60"],
+    ["controllability", "mprf2exu_rs2_data_o [0]", "scr1_pipe_mprf.sv:20.41-20.60"],
+    ["controllability", "mprf_int [0]", "scr1_pipe_mprf.sv:63.44-63.52"],
+    ["observability", "rs1_addr_vd", "scr1_pipe_mprf.sv:32.30-32.41"],
+    ["observability", "rs2_addr_vd", "scr1_pipe_mprf.sv:33.30-33.41"],
+    ["observability", "rst_n", "scr1_pipe_mprf.sv:12.49-12.54"]
+   ],
+   "scr1_pipe_tdu": [
+    ["observability", "csr2tdu_wdata_i [2]", "scr1_pipe_tdu.sv:48.61-48.76"],
+    ["observability", "csr_icount_skip_dsbl", "scr1_pipe_tdu.sv:151.49-151.69"],
+    ["observability", "csr_icount_skip_next", "scr1_pipe_tdu.sv:147.49-147.69"],
+    ["controllability", "csr_mcontrol_exec_hit [0]", "scr1_pipe_tdu.sv:125.49-125.70"],
+    ["controllability", "csr_mcontrol_ldst_hit [0]", "scr1_pipe_tdu.sv:126.49-126.70"],
+    ["controllability", "tdu2lsu_dbrkpt_match_o [0]", "scr1_pipe_tdu.sv:64.61-64.83"]
+   ],
+   "scr1_pipe_top": [
+    ["observability", "brkpt", "scr1_pipe_top.sv:116.45-116.50"],
+    ["controllability", "brkpt_qlfy", "scr1_pipe_top.sv:264.45-264.55"],
+    ["observability", "csr2hdu_req", "scr1_pipe_top.sv:228.45-228.56"],
+    ["controllability", "csr2hdu_req_qlfy", "scr1_pipe_top.sv:236.45-236.61"],
+    ["observability", "csr2tdu_req", "scr1_pipe_top.sv:195.45-195.56"],
+    ["controllability", "csr2tdu_req_qlfy", "scr1_pipe_top.sv:204.45-204.61"]
+   ],
+   "scr1_reset_and2_cell": [
+    ["observability", "rst_n_in [0]", "scr1_reset_cells.sv:198.29-198.37"],
+    ["controllability", "rst_n_out", "scr1_reset_cells.sv:201.29-201.38"],
+    ["observability", "test_mode", "scr1_reset_cells.sv:200.29-200.38"],
+    ["observability", "test_rst_n", "scr1_reset_cells.sv:199.29-199.39"]
+   ],
+   "scr1_reset_buf_cell": [
+    ["observability", "reset_n_ff", "scr1_reset_cells.sv:19.13-19.23"],
+    ["observability", "test_mode", "scr1_reset_cells.sv:12.29-12.38"],
+    ["observability", "test_rst_n", "scr1_reset_cells.sv:13.29-13.39"]
+   ],
+   "scr1_reset_sync_cell": [
+    ["observability", "rst_n_dff [0]", "scr1_reset_cells.sv:60.29-60.38"],
+    ["observability", "rst_n_in", "scr1_reset_cells.sv:56.29-56.37"],
+    ["observability", "test_mode", "scr1_reset_cells.sv:55.29-55.38"]
+   ],
+   "scr1_scu": [
+    ["observability", "scu_csr_rdata [2]", "scr1_scu.sv:104.45-104.58"],
+    ["controllability", "scu_csr_wdata [0]", "scr1_scu.sv:103.45-103.58"],
+    ["controllability", "scu_sticky_sts_ff [3]", "scr1_scu.sv:123.45-123.62"],
+    ["controllability", "scu_sticky_sts_wr_req", "scr1_scu.sv:124.45-124.66"],
+    ["observability", "tapc_shadow_ff [7]", "scr1_scu.sv:98.45-98.59"],
+    ["observability", "tapcsync2scu_ch_tdi_i", "scr1_scu.sv:49.25-49.46"]
+   ],
+   "scr1_tapc": [
+    ["controllability", "dr_bld_id_sel", "scr1_tapc.sv:103.45-103.58"],
+    ["observability", "dr_bypass_tdo", "scr1_tapc.sv:96.45-96.58"],
+    ["observability", "tap_fsm_ir_shft", "scr1_tapc.sv:71.45-71.60"],
+    ["controllability", "tapc2tapcsync_ch_id_o [0]", "scr1_tapc.sv:47.53-47.74"],
+    ["controllability", "tapc2tapcsync_scu_ch_sel_o", "scr1_tapc.sv:45.53-45.79"],
+    ["observability", "tapcsync2tapc_ch_tdo_i", "scr1_tapc.sv:52.53-52.75"]
+   ],
+   "scr1_tapc_shift_reg": [
+    ["observability", "din_parallel", "scr1_tapc_shift_reg.sv:22.37-22.49"],
+    ["observability", "din_parallel [0]", "scr1_tapc_shift_reg.sv:22.37-22.49"],
+    ["observability", "din_serial", "scr1_tapc_shift_reg.sv:21.37-21.47"],
+    ["observability", "din_serial", "scr1_tapc_shift_reg.sv:21.37-21.47"],
+    ["controllability", "dout_parallel", "scr1_tapc_shift_reg.sv:25.37-25.50"],
+    ["controllability", "dout_parallel [0]", "scr1_tapc_shift_reg.sv:25.37-25.50"],
+    ["controllability", "dout_serial", "scr1_tapc_shift_reg.sv:24.37-24.48"],
+    ["controllability", "dout_serial", "scr1_tapc_shift_reg.sv:24.37-24.48"],
+    ["observability", "fsm_dr_shift", "scr1_tapc_shift_reg.sv:19.37-19.49"],
+    ["observability", "fsm_dr_shift", "scr1_tapc_shift_reg.sv:19.37-19.49"],
+    ["controllability", "shift_reg", "scr1_tapc_shift_reg.sv:31.26-31.35"],
+    ["controllability", "shift_reg [0]", "scr1_tapc_shift_reg.sv:31.26-31.35"]
+   ],
+   "scr1_tapc_synchronizer": [
+    ["controllability", "tapcsync2core_ch_capture_o", "scr1_tapc_synchronizer.sv:33.53-33.79"],
+    ["controllability", "tapcsync2core_ch_shift_o", "scr1_tapc_synchronizer.sv:36.53-36.77"],
+    ["controllability", "tapcsync2core_ch_tdi_o", "scr1_tapc_synchronizer.sv:42.53-42.75"],
+    ["observability", "tck_divneg_sync [3]", "scr1_tapc_synchronizer.sv:59.17-59.32"],
+    ["observability", "tck_divpos_sync [3]", "scr1_tapc_synchronizer.sv:58.17-58.32"],
+    ["observability", "tck_fall_reset", "scr1_tapc_synchronizer.sv:57.17-57.31"]
+   ],
+   "scr1_tcm": [
+    ["observability", "dmem_addr [0]", "scr1_tcm.sv:31.30-31.39"],
+    ["observability", "dmem_cmd", "scr1_tcm.sv:29.45-29.53"],
+    ["controllability", "dmem_rd", "scr1_tcm.sv:43.37-43.44"],
+    ["observability", "dmem_rdata_shift_reg [0]", "scr1_tcm.sv:48.37-48.57"],
+    ["controllability", "dmem_resp [1]", "scr1_tcm.sv:34.45-34.54"],
+    ["controllability", "imem_resp [1]", "scr1_tcm.sv:24.45-24.54"]
+   ],
+   "scr1_timer": [
+    ["observability", "dmem_wdata [0]", "scr1_timer.sv:20.38-20.48"],
+    ["observability", "mtimecmp_new [0]", "scr1_timer.sv:51.53-51.65"],
+    ["controllability", "mtimecmphi_up", "scr1_timer.sv:61.53-61.66"],
+    ["controllability", "mtimecmplo_up", "scr1_timer.sv:60.53-60.66"],
+    ["controllability", "mtimehi_up", "scr1_timer.sv:59.53-59.63"],
+    ["observability", "rtc_sync [0]", "scr1_timer.sv:65.53-65.61"]
+   ]
+  },
+  "unused": {
+   "scr1_core_top": [
+    ["unused", "core_rdc_qlfy_o", "scr1_core_top.sv:29.53-29.68"],
+    ["unconnected", "core_rst_n_status_sync", "scr1_core_top.sv:99.49-99.71"],
+    ["unused", "core_rst_status", "scr1_core_top.sv:100.49-100.64"],
+    ["unconnected", "cpu_rst_n_sync", "scr1_core_top.sv:105.49-105.63"],
+    ["unconnected", "rst_n_sync", "scr1_core_top.sv:104.49-104.59"],
+    ["unused", "sys_rst_status", "scr1_core_top.sv:138.49-138.63"]
+   ],
+   "scr1_dm": [
+    ["unconnected", "abstractcs_ro_en", "scr1_dm.sv:328.51-328.67"]
+   ],
+   "scr1_imem_router": [
+    ["unused", "imem_cmd", "scr1_imem_router.sv:21.45-21.53"],
+    ["unused", "port0_cmd", "scr1_imem_router.sv:29.45-29.54"],
+    ["unused", "port1_cmd", "scr1_imem_router.sv:37.45-37.54"]
+   ],
+   "scr1_ipic": [
+    ["unused", "csr2ipic_wdata_i [31:16]", "scr1_ipic.sv:53.45-53.61"]
+   ],
+   "scr1_pipe_csr": [
+    ["unused", "exu2csr_pc_curr_i [0]", "scr1_pipe_csr.sv:123.49-123.66"],
+    ["unused", "exu2csr_pc_next_i [0]", "scr1_pipe_csr.sv:124.49-124.66"]
+   ],
+   "scr1_pipe_exu": [
+    ["unconnected", "exu_queue_en", "scr1_pipe_exu.sv:192.37-192.49"]
+   ],
+   "scr1_pipe_hdu": [
+    ["unconnected", "csr_dscratch0_wr", "scr1_pipe_hdu.sv:247.53-247.69"]
+   ],
+   "scr1_pipe_ifu": [
+    ["unused", "exu2ifu_pc_new_i [0]", "scr1_pipe_ifu.sv:50.45-50.61"],
+    ["unconnected", "new_pc_req_ff", "scr1_pipe_ifu.sv:236.37-236.50"]
+   ],
+   "scr1_tapc_shift_reg": [
+    ["unused", "dout_parallel", "scr1_tapc_shift_reg.sv:25.37-25.50"],
+    ["unused", "dout_parallel [31:0]", "scr1_tapc_shift_reg.sv:25.37-25.50"]
+   ],
+   "scr1_tcm": [
+    ["unused", "dmem_addr [31:16]", "scr1_tcm.sv:31.30-31.39"],
+    ["unused", "imem_addr [1:0]", "scr1_tcm.sv:22.30-22.39"],
+    ["unused", "imem_addr [31:16]", "scr1_tcm.sv:22.30-22.39"]
+   ],
+   "scr1_timer": [
+    ["unused", "dmem_addr [31:5]", "scr1_timer.sv:19.38-19.47"]
+   ],
+   "scr1_top_ahb": [
+    ["unused", "ahb_imem_cmd", "scr1_top_ahb.sv:121.53-121.65"],
+    ["unused", "tcm_imem_cmd", "scr1_top_ahb.sv:140.53-140.65"]
+   ]
+  },
+  "xctrl": {
+   "scr1_dm": [
+    ["unreset_control", "abs_autoexec_ff", "scr1_dm.sv:335.51-335.66"],
+    ["unreset_control", "abs_cmd_postexec_ff", "scr1_dm.sv:287.51-287.70"],
+    ["unreset_control", "abs_cmd_regno_ff [0]", "scr1_dm.sv:290.51-290.67"],
+    ["unreset_control", "abs_cmd_regno_ff [11:5]", "scr1_dm.sv:290.51-290.67"],
+    ["unreset_control", "abs_cmd_regno_ff [1]", "scr1_dm.sv:290.51-290.67"],
+    ["unreset_control", "abs_cmd_regno_ff [2]", "scr1_dm.sv:290.51-290.67"],
+    ["unreset_control", "abs_cmd_regno_ff [4:3]", "scr1_dm.sv:290.51-290.67"],
+    ["unreset_control", "abs_cmd_size_ff [1:0]", "scr1_dm.sv:291.51-291.66"],
+    ["unreset_control", "abs_cmd_wr_ff", "scr1_dm.sv:285.51-285.64"],
+    ["unreset_control", "abs_command_ff [11:0]", "scr1_dm.sv:331.43-331.57"],
+    ["unreset_control", "abs_command_ff [31:12]", "scr1_dm.sv:331.43-331.57"],
+    ["unreset_control", "abs_err_acc_busy_ff", "scr1_dm.sv:362.51-362.70"],
+    ["unreset_control", "abs_err_exc_ff", "scr1_dm.sv:358.51-358.65"],
+    ["unreset_control", "abs_exec_instr_ff [31:0]", "scr1_dm.sv:381.43-381.60"],
+    ["unreset_control", "abs_fsm_ff [3:0]", "scr1_dm.sv:313.51-313.61"],
+    ["unreset_control", "abs_progbuf0_ff [31:0]", "scr1_dm.sv:339.43-339.58"],
+    ["unreset_control", "abs_progbuf1_ff [31:0]", "scr1_dm.sv:340.43-340.58"],
+    ["unreset_control", "abs_progbuf2_ff [31:0]", "scr1_dm.sv:341.43-341.58"],
+    ["unreset_control", "abs_progbuf3_ff [31:0]", "scr1_dm.sv:342.43-342.58"],
+    ["unreset_control", "abs_progbuf4_ff [31:0]", "scr1_dm.sv:343.43-343.58"],
+    ["unreset_control", "abs_progbuf5_ff [31:0]", "scr1_dm.sv:344.43-344.58"],
+    ["unreset_control", "abstractcs_cmderr_ff [2:0]", "scr1_dm.sv:365.51-365.71"]
+   ],
+   "scr1_dmem_ahb": [
+    ["unreset_control", "req_fifo_r [0]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [10]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [11]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [12]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [13]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [14]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [15]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [16]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [17]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [18]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [19]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [1]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [20]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [21]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [22]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [23]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [24]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [25]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [26]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [27]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [28]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [29]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [2]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [30]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [31]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [32]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [33]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [3]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [4]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [5]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [64]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [65]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [66]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [6]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [7]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [8]", "scr1_dmem_ahb.sv:208.45-208.55"],
+    ["unreset_control", "req_fifo_r [9]", "scr1_dmem_ahb.sv:208.45-208.55"]
+   ],
+   "scr1_pipe_ialu": [
+    ["unreset_control", "div_dvdnd_lo_ff [30:0]", "scr1_pipe_ialu.sv:168.37-168.52"],
+    ["unreset_control", "div_dvdnd_lo_ff [31]", "scr1_pipe_ialu.sv:168.37-168.52"],
+    ["unreset_control", "mdu_iter_cnt [0]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [10]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [11]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [12]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [13]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [14]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [15]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [16]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [17]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [18]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [19]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [1]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [20]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [21]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [22]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [23]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [24]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [25]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [26]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [27]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [28]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [29]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [2]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [30]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [31]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [3]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [4]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [5]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [6]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [7]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [8]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_iter_cnt [9]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_control", "mdu_res_c_ff", "scr1_pipe_ialu.sv:184.45-184.57"],
+    ["unreset_control", "mdu_res_hi_ff [31:0]", "scr1_pipe_ialu.sv:186.37-186.50"],
+    ["unreset_control", "mdu_res_lo_ff [0]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [10]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [11]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [12]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [13]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [14]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [15]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [16]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [17]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [18]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [19]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [1]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [20]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [21]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [22]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [23]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [24]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [25]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [26]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [27]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [28]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [29]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [2]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [30]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [3]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [4]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [5]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [6]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [7]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [8]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_control", "mdu_res_lo_ff [9]", "scr1_pipe_ialu.sv:188.37-188.50"]
+   ],
+   "scr1_pipe_tdu": [
+    ["unreset_control", "csr_tdata2_ff [10]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [11]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [12]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [13]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [14]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [15]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [16]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [17]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [18]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [19]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [1:0]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [20]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [21]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [22]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [23]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [24]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [25]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [26]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [27]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [28]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [29]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [2]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [30]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [31]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [33:32]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [34]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [37:35]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [38]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [39]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [40]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [41]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [42]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [43]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [49:44]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [50]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [51]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [52]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [53]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [54]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [55]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [56]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [57]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [58]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [59]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [5:3]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [60]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [61]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [62]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [63]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [6]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [7]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [8]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_control", "csr_tdata2_ff [9]", "scr1_pipe_tdu.sv:157.49-157.62"]
+   ]
+  },
+  "xsource": {
+   "scr1_pipe_hdu": [
+    ["assign", "csr_dcsr_sel", "scr1_pipe_hdu.sv:227.53-227.65"],
+    ["assign", "csr_dpc_sel", "scr1_pipe_hdu.sv:238.53-238.64"],
+    ["assign", "csr_dscratch0_sel", "scr1_pipe_hdu.sv:246.53-246.70"],
+    ["assign", "csr_wr_data [31:0]", "scr1_pipe_hdu.sv:223.45-223.56"]
+   ]
+  }
+ }
+}

@@ -1,0 +1,370 @@
+{
+ "core": "serv",
+ "status": "ok",
+ "top": "servant",
+ "violations": 261,
+ "waived": 0,
+ "max_violations": 1000,
+ "rules": {"dftscore": 6, "dftx": 3, "testability": 102, "unused": 30, "xctrl": 119, "xsource": 1},
+ "findings": {
+  "dftscore": {
+   "serv_csr": [
+    ["module", "mcause31", "serv_csr.v:57.10-57.18"]
+   ],
+   "serv_ctrl": [
+    ["module", "o_ibus_adr [0]", "serv_ctrl.v:38.22-38.32"]
+   ],
+   "serv_rf_ram": [
+    ["module", "regzero", "serv_rf_ram.v:38.8-38.15"]
+   ],
+   "serv_state": [
+    ["module", "ibus_cyc", "serv_state.v:74.14-74.22"]
+   ],
+   "servant": [
+    ["design", "wb_clk", "servant.v:4.14-4.20"]
+   ],
+   "servant_timer": [
+    ["module", "mtime [0]", "servant_timer.v:16.22-16.27"]
+   ]
+  },
+  "dftx": {
+   "serv_csr": [
+    ["assigned_x", "mcause31", "serv_csr.v:57.10-57.18"]
+   ],
+   "serv_rf_ram": [
+    ["assigned_x", "rdata [0]", "serv_rf_ram.v:20.25-20.30"],
+    ["memory", "rdata [0]", "serv_rf_ram.v:20.25-20.30"]
+   ]
+  },
+  "testability": {
+   "serv_alu": [
+    ["observability", "cmp_r", "serv_alu.v:34.16-34.21"],
+    ["observability", "i_bool_op [1]", "serv_alu.v:21.21-21.30"],
+    ["observability", "i_rd_sel [1]", "serv_alu.v:24.21-24.29"],
+    ["controllability", "op_b_sx", "serv_alu.v:41.9-41.16"],
+    ["controllability", "result_slt", "serv_alu.v:32.16-32.26"],
+    ["controllability", "rs1_sx", "serv_alu.v:40.9-40.15"]
+   ],
+   "serv_bufreg": [
+    ["controllability", "c", "serv_bufreg.v:38.16-38.17"],
+    ["controllability", "c_r", "serv_bufreg.v:40.20-40.23"],
+    ["observability", "clr_lsb", "serv_bufreg.v:42.21-42.28"],
+    ["observability", "i_clr_lsb", "serv_bufreg.v:24.22-24.31"],
+    ["observability", "i_sh_signed", "serv_bufreg.v:28.22-28.33"],
+    ["controllability", "o_q", "serv_bufreg.v:32.22-32.25"]
+   ],
+   "serv_bufreg2": [
+    ["controllability", "byte_valid", "serv_bufreg2.v:47.9-47.19"],
+    ["observability", "byte_valid", "serv_bufreg2.v:47.9-47.19"],
+    ["controllability", "cnt_en", "serv_bufreg2.v:58.11-58.17"],
+    ["observability", "i_bytecnt [0]", "serv_bufreg2.v:20.23-20.32"],
+    ["observability", "i_cnt7", "serv_bufreg2.v:16.21-16.27"],
+    ["controllability", "shift_en", "serv_bufreg2.v:56.11-56.19"]
+   ],
+   "serv_csr": [
+    ["observability", "i_ebreak", "serv_csr.v:32.20-32.28"],
+    ["observability", "i_mem_cmd", "serv_csr.v:33.20-33.29"],
+    ["observability", "mcause3_0 [3]", "serv_csr.v:58.15-58.24"],
+    ["controllability", "o_new_irq", "serv_csr.v:29.20-29.29"],
+    ["controllability", "timer_irq", "serv_csr.v:90.10-90.19"],
+    ["controllability", "timer_irq_r", "serv_csr.v:64.10-64.21"]
+   ],
+   "serv_ctrl": [
+    ["observability", "i_csr_pc", "serv_ctrl.v:34.21-34.29"],
+    ["observability", "i_jump", "serv_ctrl.v:25.21-25.27"],
+    ["observability", "i_pc_rel", "serv_ctrl.v:28.21-28.29"],
+    ["controllability", "pc_plus_offset_cy", "serv_ctrl.v:45.15-45.32"],
+    ["controllability", "pc_plus_offset_cy_r", "serv_ctrl.v:46.14-46.33"],
+    ["controllability", "pc_plus_offset_cy_r_w", "serv_ctrl.v:47.15-47.36"]
+   ],
+   "serv_decode": [
+    ["controllability", "co_ctrl_mret", "serv_decode.v:146.9-146.21"],
+    ["controllability", "co_e_op", "serv_decode.v:149.9-149.16"],
+    ["observability", "csr_valid", "serv_decode.v:190.9-190.18"],
+    ["observability", "i_wb_rdt [22]", "serv_decode.v:14.22-14.30"],
+    ["controllability", "o_ctrl_mret", "serv_decode.v:40.21-40.32"],
+    ["observability", "op22", "serv_decode.v:75.15-75.19"]
+   ],
+   "serv_immdec": [
+    ["observability", "gen_immdec_w_eq_1.imm19_12_20 [2]", ""],
+    ["controllability", "gen_immdec_w_eq_1.imm7", ""],
+    ["controllability", "gen_immdec_w_eq_1.signbit", ""],
+    ["observability", "i_ctrl [1]", "serv_immdec.v:19.22-19.28"],
+    ["observability", "i_wb_rdt [12]", "serv_immdec.v:28.22-28.30"],
+    ["controllability", "o_imm", "serv_immdec.v:25.24-25.29"]
+   ],
+   "serv_mem_if": [
+    ["controllability", "dat_valid", "serv_mem_if.v:34.9-34.18"],
+    ["observability", "i_bytecnt [0]", "serv_mem_if.v:17.22-17.31"],
+    ["observability", "i_signed", "serv_mem_if.v:21.21-21.29"],
+    ["controllability", "o_misalign", "serv_mem_if.v:19.22-19.32"],
+    ["controllability", "o_wb_sel [0]", "serv_mem_if.v:30.22-30.30"],
+    ["observability", "signbit", "serv_mem_if.v:32.8-32.15"]
+   ],
+   "serv_rf_if": [
+    ["controllability", "gen_csr.rd", ""],
+    ["controllability", "gen_csr.sel_rs2", ""],
+    ["observability", "i_alu_rd", "serv_rf_if.v:43.21-43.29"],
+    ["observability", "i_csr_rd", "serv_rf_if.v:45.21-45.29"],
+    ["observability", "i_rs2_raddr [0]", "serv_rf_if.v:54.28-54.39"],
+    ["controllability", "o_rreg1 [2]", "serv_rf_if.v:22.31-22.38"]
+   ],
+   "serv_rf_ram": [
+    ["observability", "i_ren", "serv_rf_ram.v:16.21-16.26"],
+    ["observability", "i_waddr [0]", "serv_rf_ram.v:12.36-12.43"],
+    ["observability", "memrd_memory_DATA [0]", ""],
+    ["controllability", "regzero", "serv_rf_ram.v:38.8-38.15"]
+   ],
+   "serv_rf_ram_if": [
+    ["observability", "i_wen0", "serv_rf_ram_if.v:36.19-36.25"],
+    ["observability", "i_wen1", "serv_rf_ram_if.v:37.19-37.25"],
+    ["controllability", "o_raddr [3]", "serv_rf_ram_if.v:48.28-48.35"],
+    ["controllability", "o_waddr [1]", "serv_rf_ram_if.v:45.28-45.35"],
+    ["controllability", "rcnt [4]", "serv_rf_ram_if.v:58.20-58.24"],
+    ["observability", "wen0_r", "serv_rf_ram_if.v:70.15-70.21"]
+   ],
+   "serv_state": [
+    ["observability", "i_sh_done", "serv_state.v:37.21-37.30"],
+    ["observability", "i_sh_right", "serv_state.v:47.21-47.31"],
+    ["observability", "i_shift_op", "serv_state.v:46.21-46.31"],
+    ["controllability", "last_init", "serv_state.v:98.9-98.18"],
+    ["controllability", "o_cnt_done", "serv_state.v:31.22-31.32"],
+    ["controllability", "o_dbus_cyc", "serv_state.v:58.22-58.32"]
+   ],
+   "servant_gpio": [
+    ["observability", "i_wb_cyc", "servant_gpio.v:5.15-5.23"],
+    ["observability", "i_wb_dat", "servant_gpio.v:3.15-3.23"],
+    ["observability", "i_wb_we", "servant_gpio.v:4.15-4.22"]
+   ],
+   "servant_mux": [
+    ["observability", "i_rst", "servant_mux.v:10.22-10.27"],
+    ["observability", "i_wb_cpu_adr [31]", "servant_mux.v:11.23-11.35"],
+    ["observability", "i_wb_cpu_cyc", "servant_mux.v:15.22-15.34"],
+    ["controllability", "o_wb_cpu_ack", "servant_mux.v:17.22-17.34"],
+    ["controllability", "o_wb_cpu_rdt [1]", "servant_mux.v:16.23-16.35"],
+    ["controllability", "o_wb_gpio_cyc", "servant_mux.v:21.23-21.36"]
+   ],
+   "servant_ram": [
+    ["observability", "i_wb_dat [0]", "servant_ram.v:11.24-11.32"],
+    ["observability", "i_wb_sel [0]", "servant_ram.v:12.23-12.31"],
+    ["observability", "i_wb_we", "servant_ram.v:13.18-13.25"],
+    ["controllability", "o_wb_ack", "servant_ram.v:16.18-16.26"],
+    ["controllability", "we [0]", "servant_ram.v:18.17-18.19"]
+   ],
+   "servant_timer": [
+    ["observability", "i_wb_cyc", "servant_timer.v:11.21-11.29"],
+    ["observability", "i_wb_dat [0]", "servant_timer.v:9.22-9.30"],
+    ["observability", "i_wb_we", "servant_timer.v:10.21-10.28"],
+    ["controllability", "mtime [28]", "servant_timer.v:16.22-16.27"],
+    ["controllability", "mtimeslice [28]", "servant_timer.v:19.29-19.39"],
+    ["controllability", "o_wb_dat [28]", "servant_timer.v:12.22-12.30"]
+   ],
+   "servile_arbiter": [
+    ["observability", "i_wb_cpu_dbus_adr [0]", "servile_arbiter.v:11.23-11.40"],
+    ["observability", "i_wb_cpu_dbus_stb", "servile_arbiter.v:15.22-15.39"],
+    ["observability", "i_wb_cpu_dbus_we", "servile_arbiter.v:14.22-14.38"],
+    ["controllability", "o_wb_cpu_dbus_ack", "servile_arbiter.v:17.23-17.40"],
+    ["controllability", "o_wb_cpu_ibus_ack", "servile_arbiter.v:22.23-22.40"],
+    ["controllability", "o_wb_mem_stb", "servile_arbiter.v:28.23-28.35"]
+   ],
+   "servile_mux": [
+    ["controllability", "ext", "servile_mux.v:44.17-44.20"],
+    ["observability", "ext", "servile_mux.v:44.17-44.20"],
+    ["observability", "i_wb_mem_rdt [0]", "servile_mux.v:29.24-29.36"],
+    ["controllability", "o_wb_cpu_ack", "servile_mux.v:22.24-22.36"],
+    ["controllability", "o_wb_mem_stb", "servile_mux.v:28.24-28.36"],
+    ["observability", "sim_ack", "servile_mux.v:42.16-42.23"]
+   ]
+  },
+  "unused": {
+   "serv_bufreg": [
+    ["unused", "i_cnt_done", "serv_bufreg.v:16.22-16.32"],
+    ["unused", "i_right_shift_op", "serv_bufreg.v:26.22-26.38"],
+    ["unused", "i_shamt [2:0]", "serv_bufreg.v:27.23-27.30"],
+    ["unused", "i_shift_op", "serv_bufreg.v:25.22-25.32"]
+   ],
+   "serv_decode": [
+    ["unused", "i_wb_rdt [11:7]", "serv_decode.v:14.22-14.30"],
+    ["unused", "i_wb_rdt [19:15]", "serv_decode.v:14.22-14.30"],
+    ["unused", "i_wb_rdt [24:23]", "serv_decode.v:14.22-14.30"],
+    ["unused", "i_wb_rdt [29:27]", "serv_decode.v:14.22-14.30"],
+    ["unused", "i_wb_rdt [31]", "serv_decode.v:14.22-14.30"]
+   ],
+   "serv_top": [
+    ["unused", "i_ext_rd [31:0]", "serv_top.v:76.23-76.31"],
+    ["unused", "i_ibus_rdt [1:0]", "serv_top.v:64.29-64.39"],
+    ["unused", "i_wb_rdt [1:0]", "serv_top.v:185.16-185.24"],
+    ["unused", "o_ext_funct3 [2:0]", "serv_top.v:74.23-74.35"],
+    ["unused", "o_ext_rs1 [31:0]", "serv_top.v:77.23-77.32"],
+    ["unused", "o_ext_rs2 [31:0]", "serv_top.v:78.23-78.32"],
+    ["unused", "o_mdu_valid", "serv_top.v:80.23-80.34"],
+    ["unused", "wb_ibus_rdt [1:0]", "serv_top.v:189.16-189.27"]
+   ],
+   "servant": [
+    ["unused", "wb_mem_adr [1:0]", "servant.v:34.17-34.27"],
+    ["unused", "wb_mem_adr [31:13]", "servant.v:34.17-34.27"]
+   ],
+   "servant_mux": [
+    ["unused", "i_wb_cpu_adr [30:0]", "servant_mux.v:11.23-11.35"],
+    ["unused", "i_wb_cpu_sel [3:0]", "servant_mux.v:13.23-13.35"],
+    ["unused", "s [0]", "servant_mux.v:31.18-31.19"]
+   ],
+   "servile": [
+    ["unused", "mdu_op [2:0]", "servile.v:94.20-94.26"],
+    ["unused", "mdu_rs1 [31:0]", "servile.v:92.20-92.27"],
+    ["unused", "mdu_rs2 [31:0]", "servile.v:93.20-93.27"],
+    ["unused", "mdu_valid", "servile.v:95.14-95.23"],
+    ["unused", "o_wb_mem_adr [1:0]", "servile.v:30.29-30.41"],
+    ["unused", "o_wb_mem_adr [31:13]", "servile.v:30.29-30.41"]
+   ],
+   "servile_mux": [
+    ["unused", "i_clk", "servile_mux.v:13.23-13.28"],
+    ["unused", "i_rst", "servile_mux.v:14.23-14.28"]
+   ]
+  },
+  "xctrl": {
+   "serv_alu": [
+    ["unreset_control", "add_cy_r", "serv_alu.v:37.16-37.24"]
+   ],
+   "serv_bufreg": [
+    ["unreset_control", "c_r", "serv_bufreg.v:40.20-40.23"],
+    ["unreset_control", "data [2]", "serv_bufreg.v:41.21-41.25"]
+   ],
+   "serv_bufreg2": [
+    ["unreset_control", "dhi [0]", "serv_bufreg2.v:36.16-36.19"],
+    ["unreset_control", "dhi [1]", "serv_bufreg2.v:36.16-36.19"],
+    ["unreset_control", "dhi [2]", "serv_bufreg2.v:36.16-36.19"],
+    ["unreset_control", "dhi [3]", "serv_bufreg2.v:36.16-36.19"],
+    ["unreset_control", "dhi [4]", "serv_bufreg2.v:36.16-36.19"],
+    ["unreset_control", "dhi [5]", "serv_bufreg2.v:36.16-36.19"],
+    ["unreset_control", "dhi [6]", "serv_bufreg2.v:36.16-36.19"],
+    ["unreset_control", "dhi [7]", "serv_bufreg2.v:36.16-36.19"],
+    ["unreset_control", "dlo [10]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [11]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [12]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [13]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [14]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [15]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [16]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [17]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [18]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [19]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [1]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [20]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [21]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [22]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [23]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [2]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [3]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [4]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [5]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [6]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [7]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [8]", "serv_bufreg2.v:37.17-37.20"],
+    ["unreset_control", "dlo [9]", "serv_bufreg2.v:37.17-37.20"]
+   ],
+   "serv_csr": [
+    ["unreset_control", "mcause31", "serv_csr.v:57.10-57.18"],
+    ["unreset_control", "mcause3_0 [0]", "serv_csr.v:58.15-58.24"],
+    ["unreset_control", "mcause3_0 [1]", "serv_csr.v:58.15-58.24"],
+    ["unreset_control", "mcause3_0 [2]", "serv_csr.v:58.15-58.24"],
+    ["unreset_control", "mcause3_0 [3]", "serv_csr.v:58.15-58.24"],
+    ["unreset_control", "mie_mtie", "serv_csr.v:55.14-55.22"],
+    ["unreset_control", "mstatus_mie", "serv_csr.v:53.14-53.25"],
+    ["unreset_control", "mstatus_mpie", "serv_csr.v:54.14-54.26"],
+    ["unreset_control", "o_new_irq", "serv_csr.v:29.20-29.29"],
+    ["unreset_control", "timer_irq_r", "serv_csr.v:64.10-64.21"]
+   ],
+   "serv_ctrl": [
+    ["unreset_control", "o_ibus_adr [0]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [10]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [11]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [12]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [13]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [14]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [15]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [16]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [17]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [18]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [19]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [1]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [20]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [21]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [22]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [23]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [24]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [25]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [26]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [27]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [28]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [29]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [2]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [30]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [31]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [3]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [4]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [5]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [6]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [7]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [8]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "o_ibus_adr [9]", "serv_ctrl.v:38.22-38.32"],
+    ["unreset_control", "pc_plus_4_cy_r", "serv_ctrl.v:42.15-42.29"],
+    ["unreset_control", "pc_plus_offset_cy_r", "serv_ctrl.v:46.14-46.33"]
+   ],
+   "serv_immdec": [
+    ["unreset_control", "gen_immdec_w_eq_1.imm11_7 [1]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm11_7 [2]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm11_7 [3]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm11_7 [4]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [0]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [1]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [2]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [3]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [4]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [5]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [6]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [7]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm19_12_20 [8]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm24_20 [0]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm24_20 [1]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm24_20 [2]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm24_20 [3]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm24_20 [4]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm30_25 [0]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm30_25 [1]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm30_25 [2]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm30_25 [3]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm30_25 [4]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm30_25 [5]", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm31", ""],
+    ["unreset_control", "gen_immdec_w_eq_1.imm7", ""]
+   ],
+   "serv_rf_ram_if": [
+    ["unreset_control", "rcnt [0]", "serv_rf_ram_if.v:58.20-58.24"],
+    ["unreset_control", "rcnt [1]", "serv_rf_ram_if.v:58.20-58.24"],
+    ["unreset_control", "rcnt [2]", "serv_rf_ram_if.v:58.20-58.24"],
+    ["unreset_control", "rcnt [3]", "serv_rf_ram_if.v:58.20-58.24"],
+    ["unreset_control", "rcnt [4]", "serv_rf_ram_if.v:58.20-58.24"],
+    ["unreset_control", "rtrig1", "serv_rf_ram_if.v:60.12-60.18"]
+   ],
+   "serv_state": [
+    ["unreset_control", "gen_cnt_w_eq_1.cnt_lsb [2:0]", ""],
+    ["unreset_control", "gen_cnt_w_eq_1.cnt_lsb [3]", ""],
+    ["unreset_control", "init_done", "serv_state.v:68.9-68.18"],
+    ["unreset_control", "o_cnt [2]", "serv_state.v:71.14-71.19"],
+    ["unreset_control", "o_cnt [3]", "serv_state.v:71.14-71.19"],
+    ["unreset_control", "o_cnt [4]", "serv_state.v:71.14-71.19"]
+   ],
+   "servant_timer": [
+    ["unreset_control", "mtime [0]", "servant_timer.v:16.22-16.27"],
+    ["unreset_control", "mtime [31:1]", "servant_timer.v:16.22-16.27"],
+    ["unreset_control", "mtimecmp [31:0]", "servant_timer.v:17.29-17.37"]
+   ]
+  },
+  "xsource": {
+   "serv_rf_ram": [
+    ["cell", "rdata [1:0]", "serv_rf_ram.v:20.25-20.30"]
+   ]
+  }
+ }
+}
