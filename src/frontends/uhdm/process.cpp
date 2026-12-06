@@ -1569,6 +1569,136 @@ void UhdmImporter::finalize_unwritten_ff_holds()
 // `undriven`, issue #1841).  Tie every undriven bit of such a reader-made
 // wire to X.  Only wires this reader fabricated (`$...$local_...`) are
 // touched; user nets are never X-filled (see CLAUDE.md, "Undriven Nets").
+void UhdmImporter::narrow_async_slice_temps()
+{
+    if (async_slice_temps_.empty())
+        return;
+    struct Cand {
+        RTLIL::Process* proc;
+        RTLIL::Wire* sig;
+        int off, w;
+        bool ok = true;
+    };
+    dict<RTLIL::Module*, dict<RTLIL::Wire*, Cand>> by_mod;
+    for (const auto& t : async_slice_temps_) {
+        RTLIL::Module* mod = design->module(t.module);
+        if (!mod) continue;
+        RTLIL::Wire* tw = mod->wire(t.temp);
+        RTLIL::Wire* sw = mod->wire(t.signal);
+        auto pit = mod->processes.find(uid(t.process));
+        if (!tw || !sw || pit == mod->processes.end() || tw->width != sw->width ||
+            t.offset < 0 || t.offset + t.width > tw->width)
+            continue;
+        auto& cands = by_mod[mod];
+        if (cands.count(tw))
+            cands.at(tw).ok = false;   // recorded twice: leave it alone
+        else
+            cands[tw] = Cand{pit->second, sw, t.offset, t.width};
+    }
+    async_slice_temps_.clear();
+
+    for (auto& [mod, cands] : by_mod) {
+        // Every reference outside the owning process, or outside the slice
+        // (except the full-width hold default `temp = sig`), disqualifies.
+        RTLIL::Process* cur = nullptr;
+        auto check = [&](const RTLIL::SigSpec& s) {
+            for (const auto& ch : s.chunks()) {
+                if (!ch.wire) continue;
+                auto it = cands.find(ch.wire);
+                if (it == cands.end()) continue;
+                Cand& c = it->second;
+                if (cur != c.proc || ch.offset < c.off || ch.offset + ch.width > c.off + c.w)
+                    c.ok = false;
+            }
+        };
+        struct Checker {
+            std::function<void(const RTLIL::SigSpec&)> one;
+            dict<RTLIL::Wire*, Cand>* cands;
+            RTLIL::Process** cur;
+            void operator()(RTLIL::SigSpec& s) { one(s); }
+            void operator()(RTLIL::SigSpec& l, RTLIL::SigSpec& r) {
+                if (l.is_wire()) {
+                    auto it = cands->find(l.as_wire());
+                    if (it != cands->end() && r == RTLIL::SigSpec(it->second.sig)) {
+                        if (*cur != it->second.proc)
+                            it->second.ok = false;
+                        return;   // the hold default
+                    }
+                }
+                one(l);
+                one(r);
+            }
+        } checker{check, &cands, &cur};
+        for (auto* cell : mod->cells())
+            cell->rewrite_sigspecs2(checker);
+        for (auto& conn : mod->connections()) {
+            check(conn.first);
+            check(conn.second);
+        }
+        for (auto& [pname, proc] : mod->processes) {
+            cur = proc;
+            proc->rewrite_sigspecs2(checker);
+        }
+
+        dict<RTLIL::Wire*, RTLIL::Wire*> narrow;
+        pool<RTLIL::Wire*> dead;
+        for (auto& [tw, c] : cands) {
+            if (!c.ok) continue;
+            std::string name = tw->name.str();
+            auto attrs = tw->attributes;
+            mod->rename(tw, NEW_ID);
+            RTLIL::Wire* nw = mod->addWire(name, c.w);
+            nw->attributes = attrs;
+            narrow[tw] = nw;
+            dead.insert(tw);
+        }
+        if (narrow.empty()) continue;
+        auto remap = [&](RTLIL::SigSpec& s) {
+            bool hit = false;
+            for (const auto& ch : s.chunks())
+                if (ch.wire && narrow.count(ch.wire)) { hit = true; break; }
+            if (!hit) return;
+            RTLIL::SigSpec out;
+            for (const auto& ch : s.chunks()) {
+                auto it = ch.wire ? narrow.find(ch.wire) : narrow.end();
+                if (it == narrow.end()) { out.append(ch); continue; }
+                out.append(RTLIL::SigChunk(it->second, ch.offset - cands.at(ch.wire).off, ch.width));
+            }
+            s = out;
+        };
+        struct Rewriter {
+            std::function<void(RTLIL::SigSpec&)> one;
+            dict<RTLIL::Wire*, RTLIL::Wire*>* narrow;
+            dict<RTLIL::Wire*, Cand>* cands;
+            void operator()(RTLIL::SigSpec& s) { one(s); }
+            void operator()(RTLIL::SigSpec& l, RTLIL::SigSpec& r) {
+                if (l.is_wire()) {
+                    auto it = narrow->find(l.as_wire());
+                    if (it != narrow->end()) {
+                        const Cand& c = cands->at(l.as_wire());
+                        if (r == RTLIL::SigSpec(c.sig)) {
+                            l = RTLIL::SigSpec(it->second);
+                            r = r.extract(c.off, c.w);
+                            return;
+                        }
+                    }
+                }
+                one(l);
+                one(r);
+            }
+        } rewriter{remap, &narrow, &cands};
+        pool<RTLIL::Process*> owners;
+        for (auto& [tw, nw] : narrow)
+            owners.insert(cands.at(tw).proc);
+        for (auto* proc : owners)
+            proc->rewrite_sigspecs2(rewriter);
+        mod->remove(dead);
+        if (mode_debug)
+            log("UHDM: %s: narrowed %d async-reset slice temp(s) to their slice\n",
+                log_id(mod->name), GetSize(narrow));
+    }
+}
+
 void UhdmImporter::tie_unwritten_func_locals()
 {
     for (auto* mod : design->modules()) {
@@ -1985,6 +2115,17 @@ static void collect_block_local_decl_names(const any* stmt, std::set<std::string
 static void drop_block_local_assigned(const any* stmt, std::vector<UhdmImporter::AssignedSignal>& sigs,
                                       const std::map<std::string, RTLIL::Wire*>& name_map,
                                       RTLIL::Module* module);
+
+std::string UhdmImporter::fresh_temp_name(const std::string& key) {
+    int& next = temp_name_hint_[{module, key}];
+    auto name_of = [&](int k) {
+        return (k == 0 ? std::string("$0\\") : "$" + std::to_string(k) + "\\") + key;
+    };
+    std::string name = name_of(next);
+    while (module->wire(name))
+        name = name_of(++next);
+    return name;
+}
 
 void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Process* yosys_proc) {
     current_ff_iff_cond = RTLIL::SigSpec();
@@ -2704,10 +2845,7 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                             fc.wire == signal_wire) {
                         int off = fc.offset;
                         int w   = fc.width;
-                        std::string temp_name = "$0\\" + sig.name;
-                        int dup = 0;
-                        while (module->wire(temp_name))
-                            temp_name = "$" + std::to_string(++dup) + "\\" + sig.name;
+                        std::string temp_name = fresh_temp_name(sig.name);
                         RTLIL::Wire* temp_wire = module->addWire(temp_name, signal_spec.size());
                         if (uhdm_process)
                             add_src_attribute(temp_wire->attributes, uhdm_process);
@@ -3101,6 +3239,12 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                         RTLIL::SigSpec rhs = RTLIL::SigSpec(temp_wire);
                         auto ps = part_slice.find(sig_name);
                         if (ps != part_slice.end()) {
+                            if (lhs.is_wire() && temp_wire->width == lhs.size() &&
+                                ps->second.second < lhs.size())
+                                async_slice_temps_.push_back({module->name.str(),
+                                    yosys_proc->name.str(), temp_wire->name.str(),
+                                    lhs.as_wire()->name.str(), ps->second.first,
+                                    ps->second.second});
                             lhs = lhs.extract(ps->second.first, ps->second.second);
                             rhs = rhs.extract(ps->second.first, ps->second.second);
                             sync_clk->actions.push_back(RTLIL::SigSig(lhs, rhs));
@@ -4434,12 +4578,7 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                         if (signal_temp_wires.count(dedup_key)) {
                             temp_wires_map[sig.lhs_expr] = signal_temp_wires[dedup_key];
                         } else {
-                            std::string temp_name = "$0\\" + dedup_key;
-                            int dup_idx = 0;
-                            while (module->wire(temp_name)) {
-                                dup_idx++;
-                                temp_name = "$" + std::to_string(dup_idx) + "\\" + dedup_key;
-                            }
+                            std::string temp_name = fresh_temp_name(dedup_key);
                             RTLIL::SigChunk first_chunk = *lhs_spec.chunks().begin();
                             // Size to full base only when collapsing
                             // multiple slice writes; otherwise slice
@@ -5003,12 +5142,7 @@ void UhdmImporter::import_always_comb(const process_stmt* uhdm_process, RTLIL::P
         if (signal_temp_wires.count(dedup_key)) {
             temp_wire = signal_temp_wires[dedup_key];
         } else {
-            std::string temp_name = "$0\\" + dedup_key;
-            int dup_idx = 0;
-            while (module->wire(temp_name)) {
-                dup_idx++;
-                temp_name = "$" + std::to_string(dup_idx) + "\\" + dedup_key;
-            }
+            std::string temp_name = fresh_temp_name(dedup_key);
             // Size the temp wire to the FULL base wire when we're
             // collapsing multiple slice writes (so chunks share it);
             // otherwise to the slice width (matches the original

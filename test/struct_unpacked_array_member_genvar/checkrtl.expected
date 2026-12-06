@@ -18,18 +18,16 @@ Violations: 5
     3. dut.field_combo [136:133]  [undriven]  dut.sv:18.19-18.30
         wire has no driver (4 bits); used by: process assignment value in combinational process
         $proc$dut.sv:31$N; process assignment value in combinational process $proc$dut.sv:31$N
-    4. dut.field_storage [37:0]  [undriven]  dut.sv:29.21-29.34
-        wire has no driver (38 bits); used by: process assignment value in clocked process
-        $proc$dut.sv:43$N; process assignment value in clocked process $proc$dut.sv:43$N
-    5. dut.field_storage [101:70]  [undriven]  dut.sv:29.21-29.34
-        wire has no driver (32 bits); used by: process assignment value in clocked process
-        $proc$dut.sv:43$N; process assignment value in clocked process $proc$dut.sv:43$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.field_storage [37:0]  [unconnected]  dut.sv:29.21-29.34
+        wire is neither driven nor used (38 bits)
+    2. dut.field_storage [101:70]  [unconnected]  dut.sv:29.21-29.34
+        wire is neither driven nor used (32 bits)
 
 Summary
   rule           violations   waived
-  undriven                5        0
+  undriven                3        0
+  unused                  2        0
   total                   5        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, unused,
-  xsource
 ==== end of checkrtl report ====

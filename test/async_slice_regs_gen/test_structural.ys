@@ -1,0 +1,10 @@
+# Each block's temp must be narrowed to the one bit it writes: no `$k\q`
+# temp wider than one bit may survive the read (issue #1842).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+check -assert
+select -assert-count 8 w:$*\q
+select -assert-none w:$*\q s:2:1000000 %i
+proc
+check -assert
+select -assert-count 8 t:$adff

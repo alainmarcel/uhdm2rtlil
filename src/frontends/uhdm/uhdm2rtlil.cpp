@@ -1100,6 +1100,7 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
     finalize_dead_selfhold_defaults();
 
     tie_unwritten_func_locals();
+    narrow_async_slice_temps();
 
     finalize_unwritten_ff_holds();
 

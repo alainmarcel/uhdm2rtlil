@@ -3909,37 +3909,7 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                     // (module Parameters(), then the generate tree).
                     if (!par && !vs->Actual_group() && current_instance) {
                         if (auto m = dynamic_cast<const UHDM::module_inst*>(current_instance)) {
-                            if (m->Parameters())
-                                for (auto p : *m->Parameters())
-                                    if (std::string(p->VpiName()) == base_name) {
-                                        par = dynamic_cast<const UHDM::parameter*>(p);
-                                        break;
-                                    }
-                            if (!par) {
-                                std::function<const UHDM::parameter*(const UHDM::gen_scope*)>
-                                    scan_gs = [&](const UHDM::gen_scope* gs)
-                                        -> const UHDM::parameter* {
-                                    if (!gs) return nullptr;
-                                    if (gs->Parameters())
-                                        for (auto p : *gs->Parameters())
-                                            if (std::string(p->VpiName()) == base_name)
-                                                if (auto pp = dynamic_cast<const UHDM::parameter*>(p))
-                                                    return pp;
-                                    if (gs->Gen_scope_arrays())
-                                        for (auto gsa : *gs->Gen_scope_arrays())
-                                            if (gsa->Gen_scopes())
-                                                for (auto g2 : *gsa->Gen_scopes())
-                                                    if (auto r = scan_gs(g2)) return r;
-                                    return nullptr;
-                                };
-                                if (m->Gen_scope_arrays())
-                                    for (auto gsa : *m->Gen_scope_arrays()) {
-                                        if (par) break;
-                                        if (gsa->Gen_scopes())
-                                            for (auto g2 : *gsa->Gen_scopes())
-                                                if ((par = scan_gs(g2))) break;
-                                    }
-                            }
+                            par = find_instance_param_by_name(m, base_name);
                             if (par && mode_debug)
                                 log("  vpiVarSelect '%s': unbound select resolved to instance parameter\n",
                                     base_name.c_str());
@@ -15179,6 +15149,44 @@ static int packed_row_width(int total, int elem_w, int outer_l, int outer_r) {
     return (row > elem_w && row % elem_w == 0) ? row : elem_w;
 }
 
+const UHDM::parameter* UhdmImporter::find_instance_param_by_name(
+        const UHDM::module_inst* m, const std::string& name) {
+    if (!m)
+        return nullptr;
+    auto it = inst_param_index_.find(m);
+    if (it == inst_param_index_.end()) {
+        InstParamIndex idx;
+        if (m->Parameters())
+            for (auto p : *m->Parameters())
+                idx.own.emplace(std::string(p->VpiName()),
+                                dynamic_cast<const UHDM::parameter*>(p));
+        std::function<void(const UHDM::gen_scope*)> walk =
+            [&](const UHDM::gen_scope* gs) {
+            if (!gs) return;
+            if (gs->Parameters())
+                for (auto p : *gs->Parameters())
+                    if (auto pp = dynamic_cast<const UHDM::parameter*>(p))
+                        idx.gen.emplace(std::string(p->VpiName()), pp);
+            if (gs->Gen_scope_arrays())
+                for (auto gsa : *gs->Gen_scope_arrays())
+                    if (gsa->Gen_scopes())
+                        for (auto g2 : *gsa->Gen_scopes())
+                            walk(g2);
+        };
+        if (m->Gen_scope_arrays())
+            for (auto gsa : *m->Gen_scope_arrays())
+                if (gsa->Gen_scopes())
+                    for (auto g2 : *gsa->Gen_scopes())
+                        walk(g2);
+        it = inst_param_index_.emplace(m, std::move(idx)).first;
+    }
+    auto o = it->second.own.find(name);
+    if (o != it->second.own.end() && o->second)
+        return o->second;
+    auto g = it->second.gen.find(name);
+    return g != it->second.gen.end() ? g->second : nullptr;
+}
+
 RTLIL::SigSpec UhdmImporter::import_bit_select_inner(const bit_select* uhdm_bit, const UHDM::scope* inst, const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
     if (mode_debug)
         uhdm_trace("    Importing bit select\n");
@@ -15568,46 +15576,12 @@ RTLIL::SigSpec UhdmImporter::import_bit_select_inner(const bit_select* uhdm_bit,
             }
         }
         if (!param && current_instance) {
-            if (auto m = dynamic_cast<const UHDM::module_inst*>(current_instance)) {
-                if (m->Parameters()) {
-                    for (auto p : *m->Parameters()) {
-                        if (std::string(p->VpiName()) == signal_name) {
-                            param = dynamic_cast<const UHDM::parameter*>(p);
-                            break;
-                        }
-                    }
-                }
-                // GENERATE-scope localparam (`if (RV32B...) begin :
-                // g_alu_bitmanip  localparam logic [31:0] FLIP_MASK_L [4]
-                // = '{...}; end` — Pavona/OT-config ibex_alu): the param
-                // lives on a gen_scope, not the module.  Walk the
-                // elaborated generate tree.
-                if (!param) {
-                    std::function<const UHDM::parameter*(const UHDM::gen_scope*)>
-                        scan_gs = [&](const UHDM::gen_scope* gs)
-                            -> const UHDM::parameter* {
-                        if (!gs) return nullptr;
-                        if (gs->Parameters())
-                            for (auto p : *gs->Parameters())
-                                if (std::string(p->VpiName()) == signal_name)
-                                    if (auto pp = dynamic_cast<const UHDM::parameter*>(p))
-                                        return pp;
-                        if (gs->Gen_scope_arrays())
-                            for (auto gsa : *gs->Gen_scope_arrays())
-                                if (gsa->Gen_scopes())
-                                    for (auto g2 : *gsa->Gen_scopes())
-                                        if (auto r = scan_gs(g2)) return r;
-                        return nullptr;
-                    };
-                    if (m->Gen_scope_arrays())
-                        for (auto gsa : *m->Gen_scope_arrays()) {
-                            if (param) break;
-                            if (gsa->Gen_scopes())
-                                for (auto g2 : *gsa->Gen_scopes())
-                                    if ((param = scan_gs(g2))) break;
-                        }
-                }
-            }
+            // The module's own parameters, then a GENERATE-scope localparam
+            // (`if (RV32B...) begin : g_alu_bitmanip  localparam logic [31:0]
+            // FLIP_MASK_L [4] = '{...}; end` -- Pavona/OT-config ibex_alu),
+            // which lives on a gen_scope of the elaborated tree.
+            if (auto m = dynamic_cast<const UHDM::module_inst*>(current_instance))
+                param = find_instance_param_by_name(m, signal_name);
         }
         if (param) {
             // Pull the elaborated value from `Param_assigns()->Rhs()`

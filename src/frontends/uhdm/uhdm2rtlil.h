@@ -546,6 +546,25 @@ struct UhdmImporter {
     std::unordered_map<std::string, std::vector<const UHDM::module_inst*>>
         elab_typedef_owners_;
     bool in_typespec_width_retry_ = false;
+    // `$0\<key>`, or the first free `$<k>\<key>`.  A register vector written
+    // one bit per generate iteration (15,000 always_ff blocks over one `q`,
+    // issue #1842) used to probe `$0\q`, `$1\q`, ... from 0 on every block:
+    // quadratic.  The hint is only where the probe starts; every name is still
+    // checked against the module.
+    std::map<std::pair<RTLIL::Module*, std::string>, int> temp_name_hint_;
+    std::string fresh_temp_name(const std::string& key);
+    // A parameter of an elaborated instance looked up BY NAME: the instance's
+    // own Parameters() first (the first same-named entry decides, even when it
+    // is not a `parameter`), then the first `parameter` in a depth-first walk
+    // of its generate tree.  Indexed once per instance -- the walk was per
+    // bit-select, quadratic in the number of generate iterations (#1842).
+    struct InstParamIndex {
+        std::unordered_map<std::string, const UHDM::parameter*> own;
+        std::unordered_map<std::string, const UHDM::parameter*> gen;
+    };
+    std::unordered_map<const UHDM::module_inst*, InstParamIndex> inst_param_index_;
+    const UHDM::parameter* find_instance_param_by_name(const UHDM::module_inst* m,
+                                                       const std::string& name);
     // Delete a module that only existed to fold an expression in isolation,
     // dropping every cached pointer to the wires it owned first.
     void discard_eval_module(RTLIL::Module* tmp);
@@ -1143,6 +1162,18 @@ struct UhdmImporter {
     void merge_memwr_syncs();
     void finalize_dead_selfhold_defaults();
     void tie_unwritten_func_locals();
+    // An async-reset always_ff that writes ONE slice of a vector
+    // (`q[i] <= ...` per generate iteration) gets a temp as wide as the
+    // whole vector plus a full-width hold default, so N such blocks cost N*N
+    // bits and `proc` ran out of memory on 15,000 of them (#1842).  Each is
+    // recorded here when created and narrowed to its slice afterwards, where
+    // nothing outside the slice (other than the hold default) refers to it.
+    struct AsyncSliceTemp {
+        std::string module, process, temp, signal;
+        int offset, width;
+    };
+    std::vector<AsyncSliceTemp> async_slice_temps_;
+    void narrow_async_slice_temps();
     void finalize_unwritten_ff_holds();
     void drop_init_procs_driven_by_instances();
     // Per-module comb signals PROVEN write-before-read on every path of
