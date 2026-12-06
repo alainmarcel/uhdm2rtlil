@@ -1,0 +1,57 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  portwidth: a signal connected to a wider port
+    1. portwidth_marked.sx [2:0]  [input]  portwidth_marked.sv:14.25-14.27
+        3 bits wide, connected to the 4-bit input port u_mixed.s: extended by 1 bit
+    2. portwidth_marked.x [4:0]  [input]  portwidth_marked.sv:15.25-15.26
+        5 bits wide, connected to the 16-bit input port u_mixed.offset: extended by 11 bits
+    3. portwidth_marked.y4 [3:0]  [output]  portwidth_marked.sv:17.25-17.27
+        4 bits wide, connected to the 8-bit output port u_mixed.y: the upper 4 bits of the port are
+        lost
+
+Summary
+  rule           violations   waived
+  portwidth               3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  portwidth: a signal connected to a wider port
+    1. portwidth_marked.sx [2:0]  [input]  portwidth_marked.sv:14.25-14.27
+        3 bits wide, connected to the 4-bit input port u_mixed.s: extended by 1 bit
+    2. portwidth_marked.w16 [15:0]  [truncated]  portwidth_marked.sv:16.25-16.28
+        16 bits wide, connected to the 8-bit input port u_mixed.big: its upper 8 bits do not reach
+        the port
+    3. portwidth_marked.y4 [3:0]  [output]  portwidth_marked.sv:17.25-17.27
+        4 bits wide, connected to the 8-bit output port u_mixed.y: the upper 4 bits of the port are
+        lost
+
+Summary
+  rule           violations   waived
+  portwidth               3        0
+  total                   3        0
+==== end of checkrtl report ====

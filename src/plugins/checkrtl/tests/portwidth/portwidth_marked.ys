@@ -1,0 +1,12 @@
+# Without the marks, the shape decides: s and y, and the explicit
+# `{11'b0, x}` on offset too (3); the truncation of w16 is not seen.
+# With the marks, only what the frontend lists: s, y and the truncated big
+# (3), and not the explicit padding.  A marked module with nothing listed on
+# the instance: nothing (0).
+read_verilog -sv portwidth_marked.sv
+hierarchy -check -top portwidth_marked
+checkrtl -rule portwidth -expect portwidth 3
+setattr -mod -set uhdm_ports_marked 1 portwidth_marked
+checkrtl -rule portwidth -expect portwidth 0
+setattr -set uhdm_port_resized "s:3 big:16 y:4" portwidth_marked/c:u_mixed
+checkrtl -rule portwidth -expect portwidth 3

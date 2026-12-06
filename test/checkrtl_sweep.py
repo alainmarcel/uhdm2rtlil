@@ -179,7 +179,12 @@ def leaf_identifier(wire):
 
 
 def cross_check(finding, text):
-    ident = leaf_identifier(finding["array"] or finding["wire"])
+    if "lo" not in finding:
+        # A finding on no signal (it names an object, e.g. a pin): nothing
+        # to look up in the source.
+        finding.update(ident=finding.get("object", ""), src_refs=0, src_assigned=False, verdict="")
+        return
+    ident = leaf_identifier(finding.get("array") or finding.get("wire") or finding.get("object", ""))
     refs, assigned, word = 0, False, None
     if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_$]*", ident):
         word = r"(?<![A-Za-z0-9_$])" + re.escape(ident) + r"(?![A-Za-z0-9_$])"
@@ -401,7 +406,7 @@ def run_test(test, out, timeout):
             f["yosys_check_agrees"] = (f["module"], f["wire"]) in check_wires
         res["findings"].append(f)
     # A grouped array finding names its first element; `check` names them all.
-    arrays = {(f["module"], f["array"]) for f in data["findings"] if f["array"]}
+    arrays = {(f["module"], f["array"]) for f in data["findings"] if f.get("array")}
     res["check_only"] = sorted(f"{m}.{w}" for m, w in check_wires - ours
                                if (m, re.sub(r"(\[\d+\])+$", "", w)) not in arrays)
     return res

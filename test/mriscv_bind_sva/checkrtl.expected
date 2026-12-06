@@ -17,7 +17,7 @@ Resets: 0 asynchronous, 11 synchronous
   {rstn, mriscvcore_inst1.MULT_inst.cont3 [4], mriscvcore_inst1.MULT_inst.cont3 [3], mriscvcore_inst1.MULT_inst.cont3 [2], mriscvcore_inst1.MULT_inst.cont3 [1], mriscvcore_inst1.MULT_inst.cont3 [0]} 5 flip-flop bits (synchronous, active high)
   (no reset)                   456 flip-flop bits
 
-Violations: 124
+Violations: 136
 
   multidriven: a signal with more than one driver
     1. mriscvcore.rd [31:0]  [multidriven]  mriscvcore.v:43.13-43.15
@@ -28,48 +28,72 @@ Violations: 124
         trap[0] of cell mriscvcore_inst0 (mriscvcore)
 
   portwidth: a signal connected to a wider port
-    1. mriscvcore_top_s2qed.irq0  [input]  mriscvcore_top_s2qed.v:67.13-67.17
+    1. mriscvcore_top_s2qed.S2QED_BIND.cpu0_codif  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu0_codif: extended by 4 bits
+    2. mriscvcore_top_s2qed.S2QED_BIND.cpu0_imm  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu0_imm: extended by 4 bits
+    3. mriscvcore_top_s2qed.S2QED_BIND.cpu0_rdi  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu0_rdi: extended by 4 bits
+    4. mriscvcore_top_s2qed.S2QED_BIND.cpu0_reg  [input]
+        1 bit wide, connected to the 1024-bit input port S2QED_BIND.cpu0_reg: extended by 1023 bits
+    5. mriscvcore_top_s2qed.S2QED_BIND.cpu0_rs1i  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu0_rs1i: extended by 4 bits
+    6. mriscvcore_top_s2qed.S2QED_BIND.cpu0_rs2i  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu0_rs2i: extended by 4 bits
+    7. mriscvcore_top_s2qed.S2QED_BIND.cpu1_codif  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu1_codif: extended by 4 bits
+    8. mriscvcore_top_s2qed.S2QED_BIND.cpu1_imm  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu1_imm: extended by 4 bits
+    9. mriscvcore_top_s2qed.S2QED_BIND.cpu1_rdi  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu1_rdi: extended by 4 bits
+   10. mriscvcore_top_s2qed.S2QED_BIND.cpu1_reg  [input]
+        1 bit wide, connected to the 1024-bit input port S2QED_BIND.cpu1_reg: extended by 1023 bits
+   11. mriscvcore_top_s2qed.S2QED_BIND.cpu1_rs1i  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu1_rs1i: extended by 4 bits
+   12. mriscvcore_top_s2qed.S2QED_BIND.cpu1_rs2i  [input]
+        1 bit wide, connected to the 5-bit input port S2QED_BIND.cpu1_rs2i: extended by 4 bits
+   13. mriscvcore_top_s2qed.irq0  [input]  mriscvcore_top_s2qed.v:67.13-67.17
         1 bit wide, connected to the 32-bit input port mriscvcore_inst0.inirr: extended by 31 bits
-    2. mriscvcore_top_s2qed.irq1  [input]  mriscvcore_top_s2qed.v:92.13-92.17
+   14. mriscvcore_top_s2qed.irq1  [input]  mriscvcore_top_s2qed.v:92.13-92.17
         1 bit wide, connected to the 32-bit input port mriscvcore_inst1.inirr: extended by 31 bits
-    3. mriscvcore_top_s2qed.mem_axi_araddr0  [output]  mriscvcore_top_s2qed.v:61.13-61.28
+   15. mriscvcore_top_s2qed.mem_axi_araddr0  [output]  mriscvcore_top_s2qed.v:61.13-61.28
         1 bit wide, connected to the 32-bit output port mriscvcore_inst0.ARdata: the upper 31 bits
         of the port are lost
-    4. mriscvcore_top_s2qed.mem_axi_araddr1  [output]  mriscvcore_top_s2qed.v:86.13-86.28
+   16. mriscvcore_top_s2qed.mem_axi_araddr1  [output]  mriscvcore_top_s2qed.v:86.13-86.28
         1 bit wide, connected to the 32-bit output port mriscvcore_inst1.ARdata: the upper 31 bits
         of the port are lost
-    5. mriscvcore_top_s2qed.mem_axi_arprot0  [output]  mriscvcore_top_s2qed.v:62.13-62.28
+   17. mriscvcore_top_s2qed.mem_axi_arprot0  [output]  mriscvcore_top_s2qed.v:62.13-62.28
         1 bit wide, connected to the 3-bit output port mriscvcore_inst0.ARprot: the upper 2 bits of
         the port are lost
-    6. mriscvcore_top_s2qed.mem_axi_arprot1  [output]  mriscvcore_top_s2qed.v:87.13-87.28
+   18. mriscvcore_top_s2qed.mem_axi_arprot1  [output]  mriscvcore_top_s2qed.v:87.13-87.28
         1 bit wide, connected to the 3-bit output port mriscvcore_inst1.ARprot: the upper 2 bits of
         the port are lost
-    7. mriscvcore_top_s2qed.mem_axi_awaddr0  [output]  mriscvcore_top_s2qed.v:51.13-51.28
+   19. mriscvcore_top_s2qed.mem_axi_awaddr0  [output]  mriscvcore_top_s2qed.v:51.13-51.28
         1 bit wide, connected to the 32-bit output port mriscvcore_inst0.AWdata: the upper 31 bits
         of the port are lost
-    8. mriscvcore_top_s2qed.mem_axi_awaddr1  [output]  mriscvcore_top_s2qed.v:76.13-76.28
+   20. mriscvcore_top_s2qed.mem_axi_awaddr1  [output]  mriscvcore_top_s2qed.v:76.13-76.28
         1 bit wide, connected to the 32-bit output port mriscvcore_inst1.AWdata: the upper 31 bits
         of the port are lost
-    9. mriscvcore_top_s2qed.mem_axi_awprot0  [output]  mriscvcore_top_s2qed.v:52.13-52.28
+   21. mriscvcore_top_s2qed.mem_axi_awprot0  [output]  mriscvcore_top_s2qed.v:52.13-52.28
         1 bit wide, connected to the 3-bit output port mriscvcore_inst0.AWprot: the upper 2 bits of
         the port are lost
-   10. mriscvcore_top_s2qed.mem_axi_awprot1  [output]  mriscvcore_top_s2qed.v:77.13-77.28
+   22. mriscvcore_top_s2qed.mem_axi_awprot1  [output]  mriscvcore_top_s2qed.v:77.13-77.28
         1 bit wide, connected to the 3-bit output port mriscvcore_inst1.AWprot: the upper 2 bits of
         the port are lost
-   11. mriscvcore_top_s2qed.mem_axi_rdata0  [input]  mriscvcore_top_s2qed.v:65.13-65.27
+   23. mriscvcore_top_s2qed.mem_axi_rdata0  [input]  mriscvcore_top_s2qed.v:65.13-65.27
         1 bit wide, connected to the 32-bit input port mriscvcore_inst0.Rdata: extended by 31 bits
-   12. mriscvcore_top_s2qed.mem_axi_rdata1  [input]  mriscvcore_top_s2qed.v:90.13-90.27
+   24. mriscvcore_top_s2qed.mem_axi_rdata1  [input]  mriscvcore_top_s2qed.v:90.13-90.27
         1 bit wide, connected to the 32-bit input port mriscvcore_inst1.Rdata: extended by 31 bits
-   13. mriscvcore_top_s2qed.mem_axi_wdata0  [output]  mriscvcore_top_s2qed.v:55.13-55.27
+   25. mriscvcore_top_s2qed.mem_axi_wdata0  [output]  mriscvcore_top_s2qed.v:55.13-55.27
         1 bit wide, connected to the 32-bit output port mriscvcore_inst0.Wdata: the upper 31 bits of
         the port are lost
-   14. mriscvcore_top_s2qed.mem_axi_wdata1  [output]  mriscvcore_top_s2qed.v:80.13-80.27
+   26. mriscvcore_top_s2qed.mem_axi_wdata1  [output]  mriscvcore_top_s2qed.v:80.13-80.27
         1 bit wide, connected to the 32-bit output port mriscvcore_inst1.Wdata: the upper 31 bits of
         the port are lost
-   15. mriscvcore_top_s2qed.mem_axi_wstrb0  [output]  mriscvcore_top_s2qed.v:56.13-56.27
+   27. mriscvcore_top_s2qed.mem_axi_wstrb0  [output]  mriscvcore_top_s2qed.v:56.13-56.27
         1 bit wide, connected to the 4-bit output port mriscvcore_inst0.Wstrb: the upper 3 bits of
         the port are lost
-   16. mriscvcore_top_s2qed.mem_axi_wstrb1  [output]  mriscvcore_top_s2qed.v:81.13-81.27
+   28. mriscvcore_top_s2qed.mem_axi_wstrb1  [output]  mriscvcore_top_s2qed.v:81.13-81.27
         1 bit wide, connected to the 4-bit output port mriscvcore_inst1.Wstrb: the upper 3 bits of
         the port are lost
 
@@ -348,10 +372,10 @@ Violations: 124
 Summary
   rule           violations   waived
   multidriven             2        0
-  portwidth              16        0
+  portwidth              28        0
   stuck                   3        0
   undriven               12        0
   unused                 88        0
   xsource                 3        0
-  total                 124        0
+  total                 136        0
 ==== end of checkrtl report ====

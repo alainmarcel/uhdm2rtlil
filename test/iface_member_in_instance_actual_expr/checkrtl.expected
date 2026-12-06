@@ -6,12 +6,21 @@ Clocks: 1 domain, 8 flip-flop bits
 Resets: 0 asynchronous, 1 synchronous
   rst                          8 flip-flop bits (synchronous, active high)
 
-Violations: 0
+Violations: 3
+
+  portwidth: a signal connected to a wider port
+    1. leaf.port.popHeadNum [2:0]  [truncated]  dut.sv:9.15-9.25
+        3 bits wide, connected to the 2-bit input port ptr.popHeadCount: its upper 1 bit does not
+        reach the port
+    2. leaf.port.popTailNum [2:0]  [truncated]  dut.sv:9.39-9.49
+        3 bits wide, connected to the 2-bit input port ptr.popTailCount: its upper 1 bit does not
+        reach the port
+    3. leaf.port.pushNum [2:0]  [truncated]  dut.sv:9.63-9.70
+        3 bits wide, connected to the 2-bit input port ptr.pushTailCount: its upper 1 bit does not
+        reach the port
 
 Summary
   rule           violations   waived
-  total                   0        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
-  unused, xsource
+  portwidth               3        0
+  total                   3        0
 ==== end of checkrtl report ====

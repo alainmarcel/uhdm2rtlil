@@ -198,6 +198,17 @@ A signal wider than its port is cut to its lower bits, which looks like an
 ordinary part select and is not recognised; the bits cut off show up as
 `unused` or `undriven` when nothing else uses or drives them.
 
+A design read by the UHDM frontend does not need the guess. The frontend
+marks every module it reads (`uhdm_ports_marked`) and lists, on each instance,
+the ports whose connected signal had another width
+(`uhdm_port_resized = "<port>:<width> ..."`). In such a module only the listed
+ports are reported: an explicit `{4'b0, n}` or a cast has the width of its
+port and is not a finding, and a signal wider than its port is reported too:
+
+| Kind | Meaning |
+|---|---|
+| `truncated` | The signal is wider than the port: its upper bits do not reach an input port, or are not driven by an output port. Only with the marks of the UHDM frontend. |
+
 ## Tri-state drivers
 
 `multidriven` leaves tri-state drivers alone: several of them on one net is a

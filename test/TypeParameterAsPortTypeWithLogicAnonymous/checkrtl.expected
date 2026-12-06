@@ -4,7 +4,12 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 2
+Violations: 3
+
+  portwidth: a signal connected to a wider port
+    1. top.val [3:0]  [truncated]  dut.sv:11.15-11.22
+        4 bits wide, connected to the 2-bit input port inst1.a_in: its upper 2 bits do not reach the
+        port
 
   unused: a signal that is driven but never read, or not connected at all
     1. test_module$typaram_2_1.a_in [1]  [unused]  dut.sv:4.24-4.28
@@ -14,9 +19,7 @@ Violations: 2
 
 Summary
   rule           violations   waived
+  portwidth               1        0
   unused                  2        0
-  total                   2        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
-  xsource
+  total                   3        0
 ==== end of checkrtl report ====

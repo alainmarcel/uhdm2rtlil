@@ -4,7 +4,12 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 1
+Violations: 2
+
+  portwidth: a signal connected to a wider port
+    1. b.a_inst.a1  [output]
+        1 bit wide, connected to the 3-bit output port a_inst.a1: the upper 2 bits of the port are
+        lost
 
   unused: a signal that is driven but never read, or not connected at all
     1. b.b2  [unused]
@@ -12,9 +17,7 @@ Violations: 1
 
 Summary
   rule           violations   waived
+  portwidth               1        0
   unused                  1        0
-  total                   1        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
-  xsource
+  total                   2        0
 ==== end of checkrtl report ====

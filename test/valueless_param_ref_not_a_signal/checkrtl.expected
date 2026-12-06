@@ -6,7 +6,15 @@ Clocks: 1 domain, 9 flip-flop bits
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   9 flip-flop bits
 
-Violations: 2
+Violations: 4
+
+  portwidth: a signal connected to a wider port
+    1. repl#(scheme_p="lru").sel_i [1:0]  [truncated]  dut.sv:10.72-10.77
+        2 bits wide, connected to the 1-bit input port lru.upd_mux.b: its upper 1 bit does not reach
+        the port
+    2. top.vtag_r [7:0]  [truncated]  dut.sv:20.28-20.34
+        8 bits wide, connected to the 2-bit input port replacement_4k.sel_i: its upper 6 bits do not
+        reach the port
 
   unused: a signal that is driven but never read, or not connected at all
     1. repl#(scheme_p="lru").way_o [1]  [unused]  dut.sv:10.110-10.115
@@ -18,9 +26,7 @@ Violations: 2
 
 Summary
   rule           violations   waived
+  portwidth               2        0
   unused                  2        0
-  total                   2        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
-  xsource
+  total                   4        0
 ==== end of checkrtl report ====

@@ -4,25 +4,39 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 9
+Violations: 14
 
   portwidth: a signal connected to a wider port
-    1. act.$auto$rtlil.cc:Not$N [2:0]  [input]
-        3 bits wide, connected to the 4-bit input port pt7.a: extended by 1 bit
-    2. act.$auto$rtlil.cc:Xor$N [1:0]  [input]
-        2 bits wide, connected to the 4-bit input port pt5.a: extended by 2 bits
-    3. act.$auto$rtlil.cc:Mux$N [2:0]  [input]
-        3 bits wide, connected to the 4-bit input port pt6.a: extended by 1 bit
-    4. act.$auto$uhdm2rtlil.cpp:import_module_hierarchy$N  [input]
+    1. act.nay1 [2:0]  [truncated]  dut.v:27.54-27.58
+        3 bits wide, connected to the 1-bit output port ou1.out: its upper 2 bits are not driven by
+        the port
+    2. act.nay2 [2:0]  [truncated]  dut.v:27.66-27.70
+        3 bits wide, connected to the 2-bit output port ou2.out: its upper 1 bit is not driven by
+        the port
+    3. act.pt1.a  [input]
+        1 bit wide, connected to the 4-bit input port pt1.a: extended by 3 bits
+    4. act.pt3.a  [input]
         1 bit wide, connected to the 4-bit input port pt3.a: extended by 3 bits
-    5. act.tmp2  [input]  dut.v:34.7-34.11
+    5. act.pt5.a  [input]
+        2 bits wide, connected to the 4-bit input port pt5.a: extended by 2 bits
+    6. act.pt6.a  [input]
+        3 bits wide, connected to the 4-bit input port pt6.a: extended by 1 bit
+    7. act.pt7.a  [input]
+        3 bits wide, connected to the 4-bit input port pt7.a: extended by 1 bit
+    8. act.tmp2  [input]  dut.v:34.7-34.11
         1 bit wide, connected to the 4-bit input port pt2.a: extended by 3 bits
-    6. act.tmp4  [input]  dut.v:42.14-42.18
+    9. act.tmp4  [input]  dut.v:42.14-42.18
         1 bit wide, connected to the 4-bit input port pt4.a: extended by 3 bits
-    7. act.tmp8[0] [2:0]  [input]  dut.v:58.19-58.23
+   10. act.tmp8[0] [2:0]  [input]  dut.v:58.19-58.23
         3 bits wide, connected to the 4-bit input port pt8.a: extended by 1 bit
-    8. act.tmp9b [1:0]  [input]  dut.v:63.20-63.25
+   11. act.tmp9b [1:0]  [input]  dut.v:63.20-63.25
         2 bits wide, connected to the 4-bit input port pt9.a: extended by 2 bits
+   12. act.yay1 [2:0]  [truncated]  dut.v:27.48-27.52
+        3 bits wide, connected to the 1-bit output port os1.out: its upper 2 bits are not driven by
+        the port
+   13. act.yay2 [2:0]  [truncated]  dut.v:27.60-27.64
+        3 bits wide, connected to the 2-bit output port os2.out: its upper 1 bit is not driven by
+        the port
 
   unused: a signal that is driven but never read, or not connected at all
     1. act.tmp9a [2:0]  [unused]  dut.v:62.20-62.25
@@ -30,9 +44,7 @@ Violations: 9
 
 Summary
   rule           violations   waived
-  portwidth               8        0
+  portwidth              13        0
   unused                  1        0
-  total                   9        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, power, rdc, reconv, rstsync, stuck, tristate, undriven, xsource
+  total                  14        0
 ==== end of checkrtl report ====

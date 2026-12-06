@@ -8,7 +8,7 @@ Resets: 2 asynchronous, 0 synchronous
   {rst_ni, test_en_i, scan_rst_ni} 933 flip-flop bits (asynchronous, active low)
   (no reset)                   1472 flip-flop bits
 
-Violations: 38
+Violations: 39
 
   dead: an instance or a case item that can have no effect
     1. ibex_lockstep.shadow_rf_rdata_b_intg [6:0]  [instance]  ibex_lockstep.sv:419.56-419.78
@@ -64,6 +64,11 @@ Violations: 38
         path from the same start: illegal_c_insn_id_o (54), instr_expanded_id_o (54),
         instr_fetch_err_o (54), instr_fetch_err_plus2_o (54), +7 more (in instance
         u_shadow_core.if_stage_i)
+
+  portwidth: a signal connected to a wider port
+    1. ibex_lockstep.u_shadow_core.data_wdata_o  [truncated]
+        39 bits wide, connected to the 32-bit output port u_shadow_core.data_wdata_o: its upper 7
+        bits are not driven by the port
 
   unused: a signal that is driven but never read, or not connected at all
     1. ibex_alu#(RV32B=0,ADDR_W=32,BUS_SIZE=32,BUS_BYTES=4,+52 more).bfp_len [4:0]  [unused]  ibex_alu.sv:259.16-259.23
@@ -167,6 +172,7 @@ Summary
   rule           violations   waived
   dead                    1        0
   depth                   9        0
+  portwidth               1        0
   unused                 28        0
-  total                  38        0
+  total                  39        0
 ==== end of checkrtl report ====

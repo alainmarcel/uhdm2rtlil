@@ -4,12 +4,14 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 0
+Violations: 1
+
+  portwidth: a signal connected to a wider port
+    1. mid#(W=9,W=10,W=10).u.a  [input]
+        9 bits wide, connected to the 10-bit input port u.a: extended by 1 bit
 
 Summary
   rule           violations   waived
-  total                   0        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, stuck, tristate, undriven,
-  unused, xsource
+  portwidth               1        0
+  total                   1        0
 ==== end of checkrtl report ====
