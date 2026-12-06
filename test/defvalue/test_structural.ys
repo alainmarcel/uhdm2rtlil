@@ -1,0 +1,6 @@
+# An unconnected port's default `= 10` is an unsized literal: 32 bits, not
+# Surelog's internal 64 (the port-resize mark checkrtl reads).
+read_uhdm slpp_all/surelog.uhdm
+select -assert-count 1 c:bar a:uhdm_port_resized=delta:32 %i
+select -assert-count 0 a:uhdm_port_resized=delta:64
+hierarchy -check -top defvalue_top

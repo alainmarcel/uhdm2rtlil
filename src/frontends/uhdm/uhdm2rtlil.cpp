@@ -3711,6 +3711,31 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                             // For signed constants connected to wider ports, create a signed
                             // intermediate wire so the hierarchy pass will sign-extend them.
                             // Unsigned constants are left as-is (hierarchy zero-extends).
+                            // An UNSIZED decimal literal is 32 bits (IEEE 1800-2017
+                            // 5.7.1), but Surelog carries one at its internal
+                            // 64 -- also when it fills an unconnected port's
+                            // DEFAULT (`input [3:0] delta = 10`) into the
+                            // instance's connection.  The value is the same
+                            // either way; the width is what the port-resize
+                            // mark reports (`delta:64` for a 32-bit literal).
+                            // Only a value below 2^31 is narrowed, so any
+                            // extension or truncation of it is bit-identical.
+                            if (conn.is_fully_const() && conn.size() == 64 &&
+                                high_conn->UhdmType() == uhdmconstant) {
+                                const constant* uc = any_cast<const constant*>(high_conn);
+                                std::string dec(uc->VpiDecompile());
+                                bool unsized_decimal = uc->VpiSize() == 64 && !dec.empty() &&
+                                    dec.find_first_not_of("0123456789_") == std::string::npos;
+                                if (unsized_decimal) {
+                                    RTLIL::Const cv = conn.as_const();
+                                    bool fits = true;
+                                    for (int b = 31; b < 64 && fits; b++)
+                                        if (cv[b] != RTLIL::State::S0) fits = false;
+                                    if (fits)
+                                        conn = RTLIL::SigSpec(cv.extract(0, 32));
+                                }
+                            }
+
                             if (conn.is_fully_const() && high_conn->UhdmType() == uhdmconstant) {
                                 bool is_signed_const = false;
                                 if (auto ref_ts = high_conn->Typespec()) {
