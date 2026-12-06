@@ -449,7 +449,8 @@ def stable(text):
 
 def finding_key(f):
     """The core of a violation: (module, signal, location, kind, waived)."""
-    return (short_module(f["module"]), stable(f["range"] or f["wire"]), re.sub(r"[^\s|]*/", "", f["src"]),
+    return (short_module(f["module"]), stable(f.get("range") or f.get("wire") or f.get("object", "")),
+            re.sub(r"[^\s|]*/", "", f.get("src", "")),
             f["kind"], bool(f["waived"]))
 
 
