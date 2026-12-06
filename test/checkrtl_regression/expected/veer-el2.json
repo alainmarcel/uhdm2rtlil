@@ -2,10 +2,10 @@
  "core": "veer-el2",
  "status": "ok",
  "top": "el2_veer_wrapper",
- "violations": 1229,
+ "violations": 1228,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 10, "clkedge": 1, "dead": 40, "depth": 174, "dftrst": 2, "dftscan": 48, "dftscore": 6, "portwidth": 1, "rdc": 4, "reconv": 7, "rststyle": 2, "testability": 402, "undriven": 36, "unused": 496},
+ "rules": {"cdc": 10, "clkedge": 1, "dead": 40, "depth": 174, "dftrst": 2, "dftscan": 48, "dftscore": 6, "rdc": 4, "reconv": 7, "rststyle": 2, "testability": 402, "undriven": 36, "unused": 496},
  "findings": {
   "cdc": {
    "rvdff": [
@@ -328,11 +328,6 @@
     ["module", "dout [0]", "beh_lib.sv:25.31-25.35"],
     ["module", "dout [0]", "beh_lib.sv:25.31-25.35"],
     ["module", "dout [0]", "beh_lib.sv:25.31-25.35"]
-   ]
-  },
-  "portwidth": {
-   "el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:Not$", ""]
    ]
   },
   "rdc": {

@@ -2,10 +2,10 @@
  "core": "gemmini",
  "status": "ok",
  "top": "ExampleRocketSystem",
- "violations": 57803,
+ "violations": 57794,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 4582, "dead": 20, "depth": 53, "dftrst": 1, "dftscan": 3, "dftscore": 6, "dftx": 36, "portwidth": 10, "reconv": 155, "rstsync": 1, "stuck": 192, "testability": 1870, "undriven": 2, "unused": 36239, "xctrl": 14627, "xsource": 6},
+ "rules": {"cdc": 4582, "dead": 20, "depth": 53, "dftrst": 1, "dftscan": 3, "dftscore": 6, "dftx": 36, "portwidth": 1, "reconv": 155, "rstsync": 1, "stuck": 192, "testability": 1870, "undriven": 2, "unused": 36239, "xctrl": 14627, "xsource": 6},
  "findings": {
   "cdc": {
    "AXI4Deinterleaver": [
@@ -1285,25 +1285,8 @@
    ]
   },
   "portwidth": {
-   "ExecuteController": [
-    ["input", "$auto$rtlil.cc:And$", ""]
-   ],
-   "Gemmini": [
-    ["input", "_reservation_station_io_conv_ex_completed [1:0]", "Gemmini.sv:1075.16-1075.57"],
-    ["input", "_reservation_station_io_conv_ld_completed [1:0]", "Gemmini.sv:1074.16-1074.57"],
-    ["input", "_reservation_station_io_conv_st_completed [1:0]", "Gemmini.sv:1076.16-1076.57"],
-    ["input", "_reservation_station_io_matmul_ex_completed [1:0]", "Gemmini.sv:1078.16-1078.59"],
-    ["input", "_reservation_station_io_matmul_ld_completed [1:0]", "Gemmini.sv:1077.16-1077.59"],
-    ["input", "_reservation_station_io_matmul_st_completed [1:0]", "Gemmini.sv:1079.16-1079.59"]
-   ],
-   "Im2Col": [
-    ["input", "column_counter [5:0]", "Im2Col.sv:264.21-264.35"]
-   ],
-   "LoopConvLdWeight": [
-    ["input", "$auto$rtlil.cc:Not$", ""]
-   ],
-   "Scratchpad": [
-    ["input", "bank_ios_1_1_read_resp_ready", "Scratchpad.sv:3343.16-3343.44"]
+   "StoreController": [
+    ["truncated", "cmd_tracker.io_alloc_bits_bytes_to_read", ""]
    ]
   },
   "reconv": {

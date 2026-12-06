@@ -2,10 +2,10 @@
  "core": "boom",
  "status": "ok",
  "top": "ExampleRocketSystem",
- "violations": 112265,
+ "violations": 112242,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 1881, "dead": 28, "depth": 189, "dftrst": 1, "dftscan": 3, "dftscore": 6, "dftx": 70, "portwidth": 23, "reconv": 167, "rstsync": 1, "stuck": 194, "testability": 2002, "undriven": 2, "unused": 85143, "xctrl": 22534, "xsource": 21},
+ "rules": {"cdc": 1881, "dead": 28, "depth": 189, "dftrst": 1, "dftscan": 3, "dftscore": 6, "dftx": 70, "reconv": 167, "rstsync": 1, "stuck": 194, "testability": 2002, "undriven": 2, "unused": 85143, "xctrl": 22534, "xsource": 21},
  "findings": {
   "cdc": {
    "AXI4Deinterleaver": [
@@ -1646,37 +1646,6 @@
     ["assigned_x", "alt_1_u [0]", "TageBranchPredictorBank.sv:791.19-791.26"],
     ["assigned_x", "alt_1_u [0]", "TageBranchPredictorBank.sv:791.19-791.26"],
     ["assigned_x", "alt_1_u [0]", "TageBranchPredictorBank.sv:791.19-791.26"]
-   ]
-  },
-  "portwidth": {
-   "BoomCore": [
-    ["input", "_immregfile_io_rrd_read_resps_0 [19:0]", "BoomCore.sv:4306.19-4306.50"],
-    ["input", "_immregfile_io_rrd_read_resps_1 [19:0]", "BoomCore.sv:4307.19-4307.50"],
-    ["input", "_immregfile_io_rrd_read_resps_2 [19:0]", "BoomCore.sv:4308.19-4308.50"],
-    ["input", "_immregfile_io_rrd_read_resps_3 [19:0]", "BoomCore.sv:4309.19-4309.50"],
-    ["input", "_immregfile_io_rrd_read_resps_4 [19:0]", "BoomCore.sv:4310.19-4310.50"],
-    ["input", "_immregfile_io_rrd_read_resps_5 [19:0]", "BoomCore.sv:4311.19-4311.50"],
-    ["input", "csr_io_counters_0_inc_REG", "BoomCore.sv:12829.19-12829.44"],
-    ["input", "csr_io_counters_1_inc_REG", "BoomCore.sv:12845.19-12845.44"],
-    ["input", "io_lsu_fresp_0_bits_data_0 [63:0]", "BoomCore.sv:9246.19-9246.45"],
-    ["input", "rob_io_wb_resps_0_REG_1_bits_data [63:0]", "BoomCore.sv:14283.19-14283.52"],
-    ["input", "rob_io_wb_resps_1_bits_REG_data [63:0]", "BoomCore.sv:14708.19-14708.50"],
-    ["input", "rob_io_wb_resps_2_bits_REG_data [63:0]", "BoomCore.sv:14829.19-14829.50"],
-    ["input", "rob_io_wb_resps_3_bits_REG_data [63:0]", "BoomCore.sv:14948.19-14948.50"],
-    ["input", "rob_io_wb_resps_4_bits_REG_data [63:0]", "BoomCore.sv:15067.19-15067.50"],
-    ["input", "uop_1_br_tag [3:0]", "BoomCore.sv:13966.19-13966.31"],
-    ["input", "uop_1_pimm [4:0]", "BoomCore.sv:13983.19-13983.29"],
-    ["input", "uop_2_br_tag [3:0]", "BoomCore.sv:14079.19-14079.31"],
-    ["input", "uop_2_pimm [4:0]", "BoomCore.sv:14096.19-14096.29"],
-    ["input", "uop_br_tag [3:0]", "BoomCore.sv:13853.19-13853.29"],
-    ["input", "uop_pimm [4:0]", "BoomCore.sv:13870.19-13870.27"]
-   ],
-   "LSU": [
-    ["input", "$auto$rtlil.cc:Mux$ [39:0]", ""]
-   ],
-   "UniqueExeUnit": [
-    ["input", "exe_int_req_rs1_data [63:0]", "UniqueExeUnit.sv:2345.15-2345.35"],
-    ["input", "exe_int_req_rs2_data [63:0]", "UniqueExeUnit.sv:2347.15-2347.35"]
    ]
   },
   "reconv": {

@@ -3485,28 +3485,22 @@
   },
   "portwidth": {
    "aib_channel_n": [
-    ["input", "picode_even [6:0]", "aib_channel_n.v:459.14-459.25"],
-    ["input", "picode_odd [6:0]", "aib_channel_n.v:460.14-460.24"],
-    ["input", "rdll_cdrctrl_code [2:0]", "aib_channel_n.v:287.12-287.29"]
-   ],
-   "aib_phy_top": [
-    ["input", "adc_anain_0 [6:0]", "aib_phy_top.v:352.12-352.23"],
-    ["input", "adc_anain_1 [6:0]", "aib_phy_top.v:353.12-353.23"],
-    ["input", "adc_anain_2 [6:0]", "aib_phy_top.v:354.12-354.23"],
-    ["input", "adc_anain_3 [6:0]", "aib_phy_top.v:355.12-355.23"],
-    ["input", "adc_anain_4 [6:0]", "aib_phy_top.v:356.12-356.23"]
-   ],
-   "aibio_ana_top": [
-    ["input", "rx_ofscal_g1 [4:0]", "aibio_ana_top.v:34.21-34.33"],
-    ["input", "rx_ofscal_g2 [4:0]", "aibio_ana_top.v:35.21-35.33"],
-    ["input", "txdrv_npu_code [6:0]", "aibio_ana_top.v:230.11-230.25"],
-    ["input", "txdrv_npu_code [6:0]", "aibio_ana_top.v:230.11-230.25"],
-    ["input", "txdrv_ppu_code [6:0]", "aibio_ana_top.v:231.11-231.25"],
-    ["input", "txdrv_ppu_code [6:0]", "aibio_ana_top.v:231.11-231.25"]
-   ],
-   "aibio_inpclk_select": [
-    ["input", "i_clk_cdr_inn", "aibio_inpclk_select.sv:15.9-15.22"],
-    ["input", "i_clk_cdr_inp", "aibio_inpclk_select.sv:14.9-14.22"]
+    ["truncated", "dcs2_npdsel_code_ff [4:0]", "aib_channel_n.v:346.12-346.31"],
+    ["truncated", "dcs2_npdsel_code_sync [4:0]", "aib_channel_n.v:353.12-353.33"],
+    ["truncated", "dcs2_npusel_code_ff [4:0]", "aib_channel_n.v:345.12-345.31"],
+    ["truncated", "dcs2_npusel_code_sync [4:0]", "aib_channel_n.v:352.12-352.33"],
+    ["truncated", "dcs2_ppdsel_code_ff [4:0]", "aib_channel_n.v:348.12-348.31"],
+    ["truncated", "dcs2_ppdsel_code_sync [4:0]", "aib_channel_n.v:355.12-355.33"],
+    ["truncated", "dcs2_ppusel_code_ff [4:0]", "aib_channel_n.v:347.12-347.31"],
+    ["truncated", "dcs2_ppusel_code_sync [4:0]", "aib_channel_n.v:354.12-354.33"],
+    ["truncated", "ntl1_pad_num_ff [6:0]", "aib_channel_n.v:390.13-390.28"],
+    ["truncated", "ntl1_pad_num_sync [6:0]", "aib_channel_n.v:402.13-402.30"],
+    ["truncated", "rcomp_calcode_g1_ff [6:0]", "aib_channel_n.v:365.12-365.31"],
+    ["truncated", "rcomp_calcode_g1_ff_sync [6:0]", "aib_channel_n.v:373.12-373.36"],
+    ["truncated", "rcomp_calcode_g2_ff [6:0]", "aib_channel_n.v:362.12-362.31"],
+    ["truncated", "rcomp_calcode_g2_ff_sync [6:0]", "aib_channel_n.v:370.12-370.36"],
+    ["truncated", "vref_calvref_code [4:0]", "aib_channel_n.v:274.12-274.29"],
+    ["truncated", "vref_calvref_code_sync [4:0]", "aib_channel_n.v:277.12-277.34"]
    ]
   },
   "reconv": {

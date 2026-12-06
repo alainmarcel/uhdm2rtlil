@@ -2,10 +2,10 @@
  "core": "earlgrey-surelog",
  "status": "ok",
  "top": "top_earlgrey",
- "violations": 5975,
+ "violations": 5980,
  "waived": 1149,
  "max_violations": 1000,
- "rules": {"cdc": 933, "cdcbus": 514, "clkgate": 2, "dead": 45, "depth": 191, "dftclk": 18, "dftpulse": 2, "dftrst": 2, "dftscan": 1583, "dftscore": 6, "dftx": 45, "fsm": 2, "oneclock": 12, "rdc": 38, "reconv": 89, "rststyle": 165, "rstsync": 4, "stuck": 2, "testability": 2415, "unused": 382, "xctrl": 672, "xsource": 2},
+ "rules": {"cdc": 933, "cdcbus": 514, "clkgate": 2, "dead": 45, "depth": 191, "dftclk": 18, "dftpulse": 2, "dftrst": 2, "dftscan": 1583, "dftscore": 6, "dftx": 45, "fsm": 2, "oneclock": 12, "portwidth": 5, "rdc": 38, "reconv": 89, "rststyle": 165, "rstsync": 4, "stuck": 2, "testability": 2415, "unused": 382, "xctrl": 672, "xsource": 2},
  "findings": {
   "cdc": {
    "alert_handler_accu": [
@@ -3575,6 +3575,19 @@
    ],
    "spi_device": [
     ["module", "txf_empty_q", "spi_device.sv:191.21-191.32"]
+   ]
+  },
+  "portwidth": {
+   "otp_ctrl": [
+    ["input", "u_edn_arb.data_i", ""],
+    ["input", "u_part_sel_idx.data_i", ""]
+   ],
+   "otp_ctrl_dai": [
+    ["input", "u_part_sel_idx.data_i", ""]
+   ],
+   "top_earlgrey": [
+    ["input", "u_edn0.edn_i", ""],
+    ["input", "u_edn1.edn_i", ""]
    ]
   },
   "rdc": {

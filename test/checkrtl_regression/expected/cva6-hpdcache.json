@@ -2,10 +2,10 @@
  "core": "cva6-hpdcache",
  "status": "ok",
  "top": "cva6",
- "violations": 1930,
+ "violations": 1950,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"dead": 5, "depth": 84, "dftlatch": 3, "dftscore": 6, "dftx": 21, "fsm": 1, "rstenable": 4, "rststyle": 24, "stuck": 11, "testability": 843, "undriven": 32, "unused": 796, "xctrl": 69, "xsource": 31},
+ "rules": {"dead": 5, "depth": 84, "dftlatch": 3, "dftscore": 6, "dftx": 21, "fsm": 1, "portwidth": 20, "rstenable": 4, "rststyle": 24, "stuck": 11, "testability": 843, "undriven": 32, "unused": 796, "xctrl": 69, "xsource": 31},
  "findings": {
   "dead": {
    "ct_vfdsu_ctrl": [
@@ -279,6 +279,34 @@
   "fsm": {
    "load_unit$typaram_1_1_1_1_190_1_1_3_64_203_1_1_64_32_1_1_56_203_1_44_12_1_1_3_133_209_1": [
     ["unreachable", "state_q [3:0]", "load_unit.sv:97.16-97.23"]
+   ]
+  },
+  "portwidth": {
+   "hpdcache_memctrl": [
+    ["truncated", "data_flush_read_data_o [127:0]", "hpdcache_memctrl.sv:167.49-167.71"],
+    ["truncated", "gen_dir_sram[0].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[0].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[1].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[1].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[2].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[2].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[3].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[3].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[4].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[4].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[5].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[5].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[6].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[6].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[7].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[7].dir_sram.wdata", ""]
+   ],
+   "hpdcache_miss_handler": [
+    ["truncated", "refill_fifo_resp_data_rdata [127:0]", "hpdcache_miss_handler.sv:211.30-211.57"]
+   ],
+   "hpdcache_rtab": [
+    ["truncated", "pop_try_req [154:0]", "hpdcache_rtab.sv:212.34-212.45"],
+    ["truncated", "req_q [619:0]", "hpdcache_rtab.sv:149.34-149.39"]
    ]
   },
   "rstenable": {

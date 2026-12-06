@@ -2,10 +2,10 @@
  "core": "verilog-pcie",
  "status": "ok",
  "top": "pcie_us_if",
- "violations": 233,
+ "violations": 234,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"dftlatch": 3, "dftscore": 6, "dftx": 45, "latch": 3, "testability": 60, "unused": 116},
+ "rules": {"dftlatch": 3, "dftscore": 6, "dftx": 45, "latch": 3, "portwidth": 1, "testability": 60, "unused": 116},
  "findings": {
   "dftlatch": {
    "pcie_tlp_fifo": [
@@ -86,6 +86,11 @@
     ["inferred", "genblk2.cur_seg", ""],
     ["inferred", "genblk2.out_valid", ""],
     ["inferred", "genblk2.seg_valid", ""]
+   ]
+  },
+  "portwidth": {
+   "pcie_us_if_rq": [
+    ["input", "rd_req_fifo_inst.in_tlp_data", ""]
    ]
   },
   "testability": {

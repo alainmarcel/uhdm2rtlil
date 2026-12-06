@@ -2,10 +2,10 @@
  "core": "black-parrot",
  "status": "ok",
  "top": "bp_processor",
- "violations": 3400,
+ "violations": 3402,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"dead": 5, "depth": 118, "dftclk": 1, "dftlatch": 2, "dftscan": 3, "dftscore": 6, "dftx": 26, "stuck": 1, "testability": 1444, "undriven": 3, "unused": 1555, "xctrl": 221, "xsource": 15},
+ "rules": {"dead": 5, "depth": 118, "dftclk": 1, "dftlatch": 2, "dftscan": 3, "dftscore": 6, "dftx": 26, "portwidth": 2, "stuck": 1, "testability": 1444, "undriven": 3, "unused": 1555, "xctrl": 221, "xsource": 15},
  "findings": {
   "dead": {
    "bp_be_dcache": [
@@ -270,6 +270,12 @@
     ["assigned_x", "nz.r0_addr_r [0]", ""],
     ["assigned_x", "nz.r1_addr_r [0]", ""],
     ["assigned_x", "nz.r2_addr_r [0]", ""]
+   ]
+  },
+  "portwidth": {
+   "roundAnyRawFNToRecFN": [
+    ["truncated", "genblk2.genblk1.lowMask_roundMask.in", ""],
+    ["truncated", "genblk2.genblk1.lowMask_roundMask.in", ""]
    ]
   },
   "stuck": {

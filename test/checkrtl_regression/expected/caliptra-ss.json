@@ -2,10 +2,10 @@
  "core": "caliptra-ss",
  "status": "ok",
  "top": "caliptra_ss_top_w_stub",
- "violations": 15593,
+ "violations": 15620,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftrst": 7, "dftscan": 2925, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "oneclock": 1, "portwidth": 5, "rdc": 62, "reconv": 63, "rststyle": 425, "rstsync": 7, "stuck": 30, "testability": 4062, "undriven": 73, "unused": 3942},
+ "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftrst": 7, "dftscan": 2925, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "oneclock": 1, "portwidth": 32, "rdc": 62, "reconv": 63, "rststyle": 425, "rstsync": 7, "stuck": 30, "testability": 4062, "undriven": 73, "unused": 3942},
  "findings": {
   "cdc": {
    "abr_add_sub_mod": [
@@ -4496,18 +4496,59 @@
    ]
   },
   "portwidth": {
-   "css_mcu0_el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:Not$", ""]
+   "css_mcu0_el2_lsu_dccm_ctl": [
+    ["truncated", "Gen_dccm_enable.ld_sec_addr_hi_rff.din", ""],
+    ["truncated", "Gen_dccm_enable.ld_sec_addr_hi_rff.dout", ""],
+    ["truncated", "Gen_dccm_enable.ld_sec_addr_lo_rff.din", ""],
+    ["truncated", "Gen_dccm_enable.ld_sec_addr_lo_rff.dout", ""]
    ],
    "css_mcu0_el2_mem": [
     ["output", "mem_export_local.dccm_addr_bank [39:0]", "css_mcu0_el2_mem_if.sv:46.71-46.85"]
    ],
-   "el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:Not$", ""]
+   "ip_xxx_3511_hs_mem_compound_wrapper": [
+    ["truncated", "combo_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:248.16-248.32"],
+    ["truncated", "combo_ahb_hwdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:245.16-245.32"],
+    ["truncated", "combo_ahb_system_haddr [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:239.36-239.58"],
+    ["truncated", "dev0_mem_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:262.16-262.35"],
+    ["truncated", "dev0_mem_ahb_hwdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:259.16-259.35"],
+    ["truncated", "dev0_mem_ahb_system_haddr [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:253.39-253.64"],
+    ["truncated", "dev1_csr_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:276.16-276.35"],
+    ["truncated", "dev1_csr_ahb_hwdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:273.16-273.35"],
+    ["truncated", "dev1_csr_ahb_system_haddr [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:267.39-267.64"],
+    ["truncated", "dev1_mem_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:292.16-292.35"],
+    ["truncated", "dev1_mem_ahb_hwdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:289.16-289.35"],
+    ["truncated", "dev1_mem_ahb_system_haddr [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:283.39-283.64"]
+   ],
+   "kmac_app": [
+    ["input", "u_appid_arb.data_i", ""]
+   ],
+   "kmac_ss_app": [
+    ["input", "u_appid_arb.data_i", ""]
+   ],
+   "mci_axi_sub_top": [
+    ["truncated", "strap_mci_soc_config_axi_user [31:0]", "mci_axi_sub_top.sv:64.48-64.77"],
+    ["truncated", "strap_mcu_ifu_axi_user [31:0]", "mci_axi_sub_top.sv:66.48-66.70"],
+    ["truncated", "strap_mcu_lsu_axi_user [31:0]", "mci_axi_sub_top.sv:65.48-65.70"],
+    ["truncated", "strap_mcu_sram_config_axi_user [31:0]", "mci_axi_sub_top.sv:67.48-67.78"]
+   ],
+   "mci_top": [
+    ["truncated", "strap_mcu_lsu_axi_user [31:0]", "mci_top.sv:64.48-64.70"],
+    ["truncated", "strap_mcu_lsu_axi_user [31:0]", "mci_top.sv:64.48-64.70"],
+    ["truncated", "valid_mbox0_users [159:0]", "mci_top.sv:243.37-243.54"],
+    ["truncated", "valid_mbox1_users [159:0]", "mci_top.sv:244.37-244.54"]
    ],
    "mcu_mbox": [
     ["input", "s_cpuif_wr_biten [1:0]", "mcu_mbox.sv:87.47-87.63"],
     ["output", "sram_rdata_cor [1:0]", "mcu_mbox.sv:149.57-149.71"]
+   ],
+   "ntt_butterfly": [
+    ["truncated", "sub_inst_1.opb_i", ""]
+   ],
+   "otp_ctrl": [
+    ["input", "u_part_sel_idx.data_i", ""]
+   ],
+   "otp_ctrl_dai": [
+    ["input", "u_part_sel_idx.data_i", ""]
    ]
   },
   "rdc": {

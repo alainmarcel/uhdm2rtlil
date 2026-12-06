@@ -2,10 +2,10 @@
  "core": "cvw",
  "status": "ok",
  "top": "wallypipelinedsoc_cfg",
- "violations": 1772,
+ "violations": 1768,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"clkedge": 1, "dead": 3, "depth": 128, "dftscore": 6, "dftx": 6, "portwidth": 7, "rstenable": 4, "rststyle": 2, "stuck": 6, "testability": 1105, "undriven": 5, "unused": 443, "xctrl": 30, "xsource": 26},
+ "rules": {"clkedge": 1, "dead": 3, "depth": 128, "dftscore": 6, "dftx": 6, "portwidth": 3, "rstenable": 4, "rststyle": 2, "stuck": 6, "testability": 1105, "undriven": 5, "unused": 443, "xctrl": 30, "xsource": 26},
  "findings": {
   "clkedge": {
    "spi_controller": [
@@ -230,22 +230,12 @@
    ]
   },
   "portwidth": {
-   "align": [
-    ["input", "ByteMaskExtendedM [7:0]", "align.sv:47.35-47.52"],
-    ["input", "ByteMaskM [7:0]", "align.sv:46.35-46.44"]
+   "csrm": [
+    ["truncated", "MCOUNTINHIBITreg.d", ""],
+    ["truncated", "mcounteren.MCOUNTERENreg.d", ""]
    ],
-   "fdivsqrtpreproc": [
-    ["input", "Dnorm [70:0]", "fdivsqrtpreproc.sv:55.39-55.44"]
-   ],
-   "fdivsqrtstage4": [
-    ["input", "U [70:0]", "fdivsqrtstage4.sv:32.29-32.30"],
-    ["input", "UM [70:0]", "fdivsqrtstage4.sv:32.31-32.33"]
-   ],
-   "ifu": [
-    ["input", "InstrRawM [15:0]", "ifu.sv:145.43-145.52"]
-   ],
-   "uncore": [
-    ["input", "PWMGPIO [3:0]", "uncore.sv:65.32-65.39"]
+   "csrs": [
+    ["truncated", "genblk3.SCOUNTERENreg.d", ""]
    ]
   },
   "rstenable": {

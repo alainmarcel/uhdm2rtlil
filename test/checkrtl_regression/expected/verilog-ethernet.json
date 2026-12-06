@@ -2,10 +2,10 @@
  "core": "verilog-ethernet",
  "status": "ok",
  "top": "udp_complete_64",
- "violations": 198,
+ "violations": 200,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"dead": 1, "dftscore": 6, "dftx": 13, "fsm": 2, "stuck": 3, "testability": 101, "unused": 72},
+ "rules": {"dead": 1, "dftscore": 6, "dftx": 13, "fsm": 2, "portwidth": 2, "stuck": 3, "testability": 101, "unused": 72},
  "findings": {
   "dead": {
    "arbiter": [
@@ -65,6 +65,12 @@
    ],
    "udp_ip_tx_64": [
     ["unreachable", "state_reg [2:0]", "udp_ip_tx_64.v:148.11-148.20"]
+   ]
+  },
+  "portwidth": {
+   "udp_complete_64": [
+    ["input", "ip_arb_mux_inst.s_eth_dest_mac", ""],
+    ["input", "ip_arb_mux_inst.s_eth_src_mac", ""]
    ]
   },
   "stuck": {

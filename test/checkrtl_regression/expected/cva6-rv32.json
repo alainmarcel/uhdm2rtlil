@@ -2,10 +2,10 @@
  "core": "cva6-rv32",
  "status": "ok",
  "top": "cva6",
- "violations": 1458,
+ "violations": 1489,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"dead": 3, "depth": 65, "dftlatch": 3, "dftscore": 6, "dftx": 5, "fsm": 1, "portwidth": 2, "rstenable": 5, "rststyle": 16, "stuck": 9, "testability": 612, "undriven": 42, "unused": 688, "xsource": 1},
+ "rules": {"dead": 3, "depth": 65, "dftlatch": 3, "dftscore": 6, "dftx": 5, "fsm": 1, "portwidth": 33, "rstenable": 5, "rststyle": 16, "stuck": 9, "testability": 612, "undriven": 42, "unused": 688, "xsource": 1},
  "findings": {
   "dead": {
    "hpdcache_mem_req_read_arbiter": [
@@ -217,7 +217,42 @@
   "portwidth": {
    "hpdcache_memctrl": [
     ["output", "data_flush_row_data [127:0]", "hpdcache_memctrl.sv:1055.9-1055.28"],
-    ["input", "data_rentry [255:0]", "hpdcache_memctrl.sv:323.48-323.59"]
+    ["input", "data_rentry [255:0]", "hpdcache_memctrl.sv:323.48-323.59"],
+    ["output", "gen_data_sram_row[0].gen_data_sram_col[0].data_sram.rdata", ""],
+    ["input", "gen_data_sram_row[0].gen_data_sram_col[0].data_sram.wbyteenable", ""],
+    ["input", "gen_data_sram_row[0].gen_data_sram_col[0].data_sram.wdata", ""],
+    ["output", "gen_data_sram_row[0].gen_data_sram_col[1].data_sram.rdata", ""],
+    ["input", "gen_data_sram_row[0].gen_data_sram_col[1].data_sram.wbyteenable", ""],
+    ["input", "gen_data_sram_row[0].gen_data_sram_col[1].data_sram.wdata", ""],
+    ["output", "gen_data_sram_row[1].gen_data_sram_col[0].data_sram.rdata", ""],
+    ["input", "gen_data_sram_row[1].gen_data_sram_col[0].data_sram.wbyteenable", ""],
+    ["input", "gen_data_sram_row[1].gen_data_sram_col[0].data_sram.wdata", ""],
+    ["output", "gen_data_sram_row[1].gen_data_sram_col[1].data_sram.rdata", ""],
+    ["input", "gen_data_sram_row[1].gen_data_sram_col[1].data_sram.wbyteenable", ""],
+    ["input", "gen_data_sram_row[1].gen_data_sram_col[1].data_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[0].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[0].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[1].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[1].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[2].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[2].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[3].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[3].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[4].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[4].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[5].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[5].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[6].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[6].dir_sram.wdata", ""],
+    ["truncated", "gen_dir_sram[7].dir_sram.rdata", ""],
+    ["truncated", "gen_dir_sram[7].dir_sram.wdata", ""]
+   ],
+   "hpdcache_rtab": [
+    ["truncated", "pop_try_req [96:0]", "hpdcache_rtab.sv:212.34-212.45"],
+    ["truncated", "req_q [387:0]", "hpdcache_rtab.sv:149.34-149.39"]
+   ],
+   "hpdcache_wbuf": [
+    ["truncated", "send_be [7:0]", "hpdcache_wbuf.sv:224.49-224.56"]
    ]
   },
   "rstenable": {

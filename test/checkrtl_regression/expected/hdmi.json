@@ -2,10 +2,10 @@
  "core": "hdmi",
  "status": "ok",
  "top": "hdmi",
- "violations": 115,
+ "violations": 117,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 4, "depth": 2, "dftscore": 6, "dftx": 3, "oneclock": 2, "stuck": 5, "testability": 61, "undriven": 3, "unused": 26, "xsource": 3},
+ "rules": {"cdc": 4, "depth": 2, "dftscore": 6, "dftx": 3, "oneclock": 2, "portwidth": 2, "stuck": 5, "testability": 61, "undriven": 3, "unused": 26, "xsource": 3},
  "findings": {
   "cdc": {
    "OSERDESE2": [
@@ -56,6 +56,12 @@
    ],
    "packet_picker": [
     ["module", "audio_sample_word_transfer [0]", "packet_picker.sv:66.29-66.55"]
+   ]
+  },
+  "portwidth": {
+   "packet_picker": [
+    ["input", "audio_sample_packet.user_data_bit", ""],
+    ["input", "audio_sample_packet.valid_bit", ""]
    ]
   },
   "stuck": {

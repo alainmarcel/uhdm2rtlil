@@ -368,8 +368,8 @@
   },
   "portwidth": {
    "EH2_IC_DATA": [
-    ["input", "$auto$rtlil.cc:Mux$ [6:0]", ""],
-    ["input", "$auto$rtlil.cc:Mux$ [6:0]", ""]
+    ["input", "ECC1_MUX.ic_ecc_error[0].ecc_decode_64.ecc_in", ""],
+    ["input", "ECC1_MUX.ic_ecc_error[1].ecc_decode_64.ecc_in", ""]
    ],
    "eh2_ifu_mem_ctl": [
     ["output", "icache_ecc_1.ic_miss_buff_ecc [6:0]", ""],

@@ -2,10 +2,10 @@
  "core": "snitch",
  "status": "ok",
  "top": "snitch_cc",
- "violations": 509,
+ "violations": 519,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"casepragma": 1, "cdc": 49, "combloop": 4, "dftscore": 6, "dftx": 6, "multidriven": 9, "portwidth": 11, "rststyle": 28, "rstsync": 1, "stuck": 1, "testability": 178, "undriven": 9, "unused": 204, "xsource": 2},
+ "rules": {"casepragma": 1, "cdc": 49, "combloop": 4, "dftscore": 6, "dftx": 6, "multidriven": 9, "portwidth": 21, "rststyle": 28, "rstsync": 1, "stuck": 1, "testability": 178, "undriven": 9, "unused": 204, "xsource": 2},
  "findings": {
   "casepragma": {
    "snitch": [
@@ -141,9 +141,23 @@
     ["output", "match_in_idx", "cc_id_queue.sv:136.37-136.49"],
     ["output", "match_out_idx", "cc_id_queue.sv:137.37-137.50"]
    ],
+   "lsu": [
+    ["truncated", "gen_caq.i_caq.exists_data_i", ""],
+    ["truncated", "gen_caq.i_caq.inp_data_i", ""]
+   ],
+   "snitch": [
+    ["truncated", "gen_dtlb.i_snitch_l0_tlb_data.pte_i", ""],
+    ["truncated", "gen_itlb.i_snitch_l0_tlb_inst.pte_i", ""],
+    ["truncated", "ld_result [1:0]", "snitch.sv:312.10-312.19"],
+    ["truncated", "ls_paddr [1:0]", "snitch.sv:317.10-317.18"],
+    ["truncated", "ls_paddr [1:0]", "snitch.sv:317.10-317.18"],
+    ["truncated", "lsu_qdata [1:0]", "snitch.sv:3809.10-3809.19"]
+   ],
    "snitch_cc": [
     ["input", "hive_rsp_i", "snitch_cc.sv:137.45-137.55"],
     ["input", "hive_rsp_i", "snitch_cc.sv:137.45-137.55"],
+    ["output", "i_snitch.inst_req_o", ""],
+    ["output", "i_snitch.ptw_req_o", ""],
     ["output", "ssr_tcdm_req_0 [13:0]", "snitch_cc.sv:292.43-292.57"],
     ["input", "ssr_tcdm_rsp [3:0]", "snitch_cc.sv:291.43-291.55"],
     ["output", "x_commit", "snitch_cc.sv:237.18-237.26"],

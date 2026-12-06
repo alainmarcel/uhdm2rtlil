@@ -2,10 +2,10 @@
  "core": "pavona-dragonfly",
  "status": "ok",
  "top": "top_dragonfly",
- "violations": 11614,
+ "violations": 11619,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 1019, "cdcbus": 245, "dead": 64, "depth": 1065, "dftclk": 9, "dftpulse": 1, "dftrst": 6, "dftscan": 2667, "dftscore": 6, "dftx": 61, "fsm": 6, "multidriven": 1, "oneclock": 4, "portwidth": 1, "rdc": 92, "reconv": 586, "rstenable": 3, "rststyle": 206, "rstsync": 4, "testability": 4512, "undriven": 1, "unused": 1039, "xctrl": 15, "xsource": 1},
+ "rules": {"cdc": 1019, "cdcbus": 245, "dead": 64, "depth": 1065, "dftclk": 9, "dftpulse": 1, "dftrst": 6, "dftscan": 2667, "dftscore": 6, "dftx": 61, "fsm": 6, "multidriven": 1, "oneclock": 4, "portwidth": 6, "rdc": 92, "reconv": 586, "rstenable": 3, "rststyle": 206, "rstsync": 4, "testability": 4512, "undriven": 1, "unused": 1039, "xctrl": 15, "xsource": 1},
  "findings": {
   "cdc": {
    "alert_handler_reg_top": [
@@ -4329,8 +4329,21 @@
    ]
   },
   "portwidth": {
-   "prim_sha2": [
-    ["input", "message_length_i [63:0]", "prim_sha2.sv:42.29-42.45"]
+   "csrng_core": [
+    ["input", "u_prim_arbiter_ppc_acmd.data_i", ""]
+   ],
+   "edn_core": [
+    ["input", "u_prim_arbiter_ppc_packer_arb.data_i", ""]
+   ],
+   "kmac_app": [
+    ["input", "u_appid_arb.data_i", ""]
+   ],
+   "otp_ctrl": [
+    ["input", "u_edn_arb.data_i", ""],
+    ["input", "u_part_sel_idx.data_i", ""]
+   ],
+   "otp_ctrl_dai": [
+    ["input", "u_part_sel_idx.data_i", ""]
    ]
   },
   "rdc": {

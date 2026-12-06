@@ -2,10 +2,10 @@
  "core": "adams-bridge",
  "status": "ok",
  "top": "abr_top",
- "violations": 845,
+ "violations": 846,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"dead": 2, "depth": 7, "dftscore": 6, "dftx": 2, "rststyle": 112, "stuck": 16, "testability": 458, "unused": 242},
+ "rules": {"dead": 2, "depth": 7, "dftscore": 6, "dftx": 2, "portwidth": 1, "rststyle": 112, "stuck": 16, "testability": 458, "unused": 242},
  "findings": {
   "dead": {
    "abr_prim_count": [
@@ -56,6 +56,11 @@
    "ntt_top": [
     ["assigned_x", "twiddle_factor_reg [0]", "ntt_top.sv:115.50-115.68"],
     ["assigned_x", "twiddle_factor_reg [36]", "ntt_top.sv:115.50-115.68"]
+   ]
+  },
+  "portwidth": {
+   "ntt_butterfly": [
+    ["truncated", "sub_inst_1.opb_i", ""]
    ]
   },
   "rststyle": {

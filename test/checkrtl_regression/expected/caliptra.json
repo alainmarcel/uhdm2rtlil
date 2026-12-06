@@ -2,10 +2,10 @@
  "core": "caliptra",
  "status": "ok",
  "top": "caliptra_top",
- "violations": 6087,
+ "violations": 6094,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "portwidth": 3, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "unused": 1599},
+ "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "portwidth": 10, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "unused": 1599},
  "findings": {
   "cdc": {
    "caliptra_prim_generic_flop": [
@@ -2009,10 +2009,21 @@
   "portwidth": {
    "axi_dma_top": [
     ["output", "m_axi_r_if.araddr [31:0]", "axi_if.sv:24.36-24.42"],
-    ["output", "m_axi_w_if.awaddr [31:0]", "axi_if.sv:48.36-48.42"]
+    ["truncated", "m_axi_r_if.arid [7:0]", "axi_if.sv:29.36-29.40"],
+    ["truncated", "m_axi_r_if.rid [7:0]", "axi_if.sv:41.36-41.39"],
+    ["output", "m_axi_w_if.awaddr [31:0]", "axi_if.sv:48.36-48.42"],
+    ["truncated", "m_axi_w_if.awid [7:0]", "axi_if.sv:53.36-53.40"],
+    ["truncated", "m_axi_w_if.bid [7:0]", "axi_if.sv:72.36-72.39"]
    ],
-   "el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:Not$", ""]
+   "axi_sub": [
+    ["truncated", "s_axi_r_if.araddr [31:0]", "axi_if.sv:24.36-24.42"],
+    ["truncated", "s_axi_w_if.awaddr [31:0]", "axi_if.sv:48.36-48.42"]
+   ],
+   "kmac_app": [
+    ["input", "u_appid_arb.data_i", ""]
+   ],
+   "ntt_butterfly": [
+    ["truncated", "sub_inst_1.opb_i", ""]
    ]
   },
   "rdc": {

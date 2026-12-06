@@ -2,10 +2,10 @@
  "core": "black-parrot-unicore",
  "status": "ok",
  "top": "bp_unicore",
- "violations": 1839,
+ "violations": 1842,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"clkedge": 1, "dead": 4, "depth": 29, "dftscore": 6, "dftx": 17, "rstenable": 1, "testability": 1057, "undriven": 3, "unused": 597, "xctrl": 109, "xsource": 15},
+ "rules": {"clkedge": 1, "dead": 4, "depth": 29, "dftscore": 6, "dftx": 17, "portwidth": 3, "rstenable": 1, "testability": 1057, "undriven": 3, "unused": 597, "xctrl": 109, "xsource": 15},
  "findings": {
   "clkedge": {
    "bsg_dff_reset_half": [
@@ -120,6 +120,13 @@
     ["assigned_x", "nz.r0_addr_r [0]", ""],
     ["assigned_x", "nz.r1_addr_r [0]", ""],
     ["assigned_x", "nz.r2_addr_r [0]", ""]
+   ]
+  },
+  "portwidth": {
+   "roundAnyRawFNToRecFN": [
+    ["truncated", "genblk2.genblk1.lowMask_roundMask.in", ""],
+    ["truncated", "genblk2.genblk1.lowMask_roundMask.in", ""],
+    ["truncated", "genblk2.genblk1.lowMask_roundMask.in", ""]
    ]
   },
   "rstenable": {

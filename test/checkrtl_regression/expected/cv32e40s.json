@@ -2,10 +2,10 @@
  "core": "cv32e40s",
  "status": "ok",
  "top": "cv32e40s_core",
- "violations": 769,
+ "violations": 773,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"depth": 26, "dftclk": 2, "dftscan": 139, "dftscore": 6, "rststyle": 8, "stuck": 2, "testability": 278, "unused": 307, "xsource": 1},
+ "rules": {"depth": 26, "dftclk": 2, "dftscan": 139, "dftscore": 6, "portwidth": 4, "rststyle": 8, "stuck": 2, "testability": 278, "unused": 307, "xsource": 1},
  "findings": {
   "depth": {
    "cv32e40s_alert": [
@@ -296,6 +296,16 @@
    ],
    "cv32e40s_sequencer": [
     ["module", "instr_cnt_q [0]", "cv32e40s_sequencer.sv:65.24-65.35"]
+   ]
+  },
+  "portwidth": {
+   "cv32e40s_controller": [
+    ["truncated", "m_c_obi_data_if.req_payload [88:0]", "cv32e40s_if_c_obi.sv:35.32-35.43"],
+    ["truncated", "m_c_obi_data_if.resp_payload [40:0]", "cv32e40s_if_c_obi.sv:38.32-38.44"]
+   ],
+   "cv32e40s_load_store_unit": [
+    ["truncated", "m_c_obi_data_if.req_payload [88:0]", "cv32e40s_if_c_obi.sv:35.32-35.43"],
+    ["truncated", "m_c_obi_data_if.resp_payload [40:0]", "cv32e40s_if_c_obi.sv:38.32-38.44"]
    ]
   },
   "rststyle": {

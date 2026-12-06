@@ -2,10 +2,10 @@
  "core": "opentitan-rv-core-ibex",
  "status": "ok",
  "top": "rv_core_ibex",
- "violations": 1069,
+ "violations": 1068,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 1, "dead": 2, "depth": 86, "dftclk": 1, "dftrst": 1, "dftscan": 394, "dftscore": 6, "dftx": 9, "portwidth": 1, "rdc": 12, "rststyle": 10, "testability": 440, "undriven": 2, "unused": 102, "xsource": 2},
+ "rules": {"cdc": 1, "dead": 2, "depth": 86, "dftclk": 1, "dftrst": 1, "dftscan": 394, "dftscore": 6, "dftx": 9, "rdc": 12, "rststyle": 10, "testability": 440, "undriven": 2, "unused": 102, "xsource": 2},
  "findings": {
   "cdc": {
    "prim_flop": [
@@ -639,11 +639,6 @@
    "rv_core_ibex": [
     ["blackbox", "gen_tlul_lockstep.gen_tl_d_single_cycle_delay.tl_d_main_core_q [108]", ""],
     ["blackbox", "gen_tlul_lockstep.gen_tl_i_single_cycle_delay.tl_i_main_core_q [8]", ""]
-   ]
-  },
-  "portwidth": {
-   "ibex_core": [
-    ["input", "$cheriot_regcap_to_vec$func$ibex_core.sv:1253$_result [34:0]", ""]
    ]
   },
   "rdc": {

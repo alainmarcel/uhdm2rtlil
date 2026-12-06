@@ -2,10 +2,10 @@
  "core": "nvdla",
  "status": "ok",
  "top": "NV_NVDLA_partition_p",
- "violations": 35310,
+ "violations": 35315,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"combloop": 4, "dead": 54, "depth": 3, "dftclk": 103, "dftlatch": 480, "dftrst": 2, "dftscan": 13459, "dftscore": 6, "dftx": 410, "latch": 489, "multidriven": 14, "rstclk": 1, "rstglitch": 1, "rststyle": 38, "testability": 1745, "undriven": 1, "unused": 2706, "xctrl": 15375, "xsource": 419},
+ "rules": {"combloop": 4, "dead": 54, "depth": 3, "dftclk": 103, "dftlatch": 480, "dftrst": 2, "dftscan": 13459, "dftscore": 6, "dftx": 410, "latch": 489, "multidriven": 14, "portwidth": 5, "rstclk": 1, "rstglitch": 1, "rststyle": 38, "testability": 1745, "undriven": 1, "unused": 2706, "xctrl": 15375, "xsource": 419},
  "findings": {
   "combloop": {
    "SDP_X_mgc_out_fifo_wait_core_v9": [
@@ -2942,6 +2942,23 @@
     ["multidriven", "$auto$rtlil.cc:Mux$ [7]", ""],
     ["multidriven", "$auto$rtlil.cc:Mux$ [8]", ""],
     ["multidriven", "$auto$rtlil.cc:Mux$ [9]", ""]
+   ]
+  },
+  "portwidth": {
+   "nv_ram_rwsp_160x16_logic": [
+    ["truncated", "UJ_clk_jtag_Wa_reg_w0.E", ""]
+   ],
+   "nv_ram_rwsp_160x514_logic": [
+    ["truncated", "UJ_clk_jtag_Wa_reg_w0.E", ""]
+   ],
+   "nv_ram_rwsp_80x14_logic": [
+    ["truncated", "UJ_clk_jtag_Wa_reg_w0.E", ""]
+   ],
+   "nv_ram_rwsp_80x16_logic": [
+    ["truncated", "UJ_clk_jtag_Wa_reg_w0.E", ""]
+   ],
+   "nv_ram_rwsp_80x514_logic": [
+    ["truncated", "UJ_clk_jtag_Wa_reg_w0.E", ""]
    ]
   },
   "rstclk": {
