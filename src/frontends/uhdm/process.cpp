@@ -4809,7 +4809,26 @@ void UhdmImporter::import_always_comb(const process_stmt* uhdm_process, RTLIL::P
         // BASE-array ref_obj (name differs), use the element wire directly.
         RTLIL::SigSpec lhs_spec;
         bool used_element_wire = false;
+        // A promoted block-local is not an element: its scan name differs from
+        // the reference only by the GENERATE-SCOPE prefix
+        // (`genblk1[0].next_c`), and the wire of that name is the one the
+        // FIRST always block of the scope promoted.  A second block's
+        // same-named local has its own wire (`genblk1[0].next_c$2`): take it
+        // from the variable the reference is bound to, or this block's temp
+        // is copied back onto the first block's wire, which then has two
+        // drivers (Caliptra kv_reg, 48 wires; the values were right, the
+        // reads go through the in-flight temp).
         if (sig.lhs_expr && !sig.is_part_select &&
+            sig.lhs_expr->VpiType() == vpiRefObj) {
+            auto ro = any_cast<const UHDM::ref_obj*>(sig.lhs_expr);
+            if (ro && ro->Actual_group())
+                if (auto bw = block_local_var_wire_.find(ro->Actual_group());
+                    bw != block_local_var_wire_.end()) {
+                    lhs_spec = RTLIL::SigSpec(bw->second);
+                    used_element_wire = true;
+                }
+        }
+        if (!used_element_wire && sig.lhs_expr && !sig.is_part_select &&
             sig.lhs_expr->VpiType() == vpiRefObj &&
             std::string(sig.lhs_expr->VpiName()) != sig.name) {
             if (RTLIL::Wire* elem_w = module->wire(RTLIL::escape_id(sig.name))) {

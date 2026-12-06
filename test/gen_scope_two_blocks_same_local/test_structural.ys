@@ -1,0 +1,9 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top gen_scope_two_blocks_same_local
+# Each block's local is driven by its own block only.  The values were right
+# before the fix (reads go through the in-flight value), so no miter sees it:
+# the first block's wire simply had two drivers.
+proc
+check -assert
+select -assert-count 1 w:genblk1[0].next_c
+select -assert-count 1 w:genblk1[0].next_c$2
