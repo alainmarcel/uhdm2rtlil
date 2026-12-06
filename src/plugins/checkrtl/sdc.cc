@@ -122,8 +122,19 @@ void objects_of(const Word &w, Object::Kind kind, std::vector<Object> &out)
 		const Word &arg = w.words[a];
 		if (arg.kind == Word::Text && arg.text.size() > 1 && arg.text[0] == '-' && !isdigit((unsigned char)arg.text[1])) {
 			// -hierarchical, -quiet ...; -filter takes a value
-			if (arg.text == "-filter" || arg.text == "-of_objects" || arg.text == "-of")
-				a++;
+			if ((arg.text == "-of_objects" || arg.text == "-of") && a + 1 < w.words.size()) {
+				// The pins of cells: the cells are what is named.
+				objects_of(w.words[++a], k, out);
+			} else if (arg.text == "-filter" && a + 1 < w.words.size()) {
+				// `get_cells -hier -filter {NAME =~ *sync_reg[0]}`: the
+				// pattern is the name.
+				const Word &filter = w.words[++a];
+				if (query == "get_cells" && filter.kind == Word::List)
+					for (size_t f = 0; f + 2 < filter.words.size(); f++)
+						if (filter.words[f].kind == Word::Text && filter.words[f].text == "NAME" && filter.words[f + 1].kind == Word::Text &&
+						    (filter.words[f + 1].text == "=~" || filter.words[f + 1].text == "=="))
+							objects_of(filter.words[f + 2], k, out);
+			}
 			continue;
 		}
 		objects_of(arg, k, out);
@@ -247,6 +258,36 @@ std::string load_sdc(const std::string &path, Sdc &sdc)
 					a++;
 			}
 			sdc.groups.push_back(std::move(groups));
+			return;
+		}
+		if (name == "set_false_path" || name == "set_max_delay") {
+			// Only what ends on named registers is used: `-to <cells or
+			// pins>`.  A maximum delay is a cut when it replaces the
+			// timing between the clocks (-datapath_only).
+			PathCut cut;
+			cut.line = command_line;
+			bool datapath_only = false;
+			for (size_t a = 1; a < words.size(); a++) {
+				const Word &w = words[a];
+				if (!is_option(w))
+					continue;
+				if (w.text == "-datapath_only")
+					datapath_only = true;
+				else if ((w.text == "-to" || w.text == "-rise_to" || w.text == "-fall_to") && a + 1 < words.size())
+					objects_of(words[++a], Object::Unknown, cut.to);
+				else if (w.text == "-from" || w.text == "-rise_from" || w.text == "-fall_from" || w.text == "-through" ||
+					 w.text == "-rise_through" || w.text == "-fall_through" || w.text == "-comment")
+					a++;
+			}
+			std::vector<Object> registers;
+			for (auto &object : cut.to)
+				if (object.kind != Object::Clock && object.kind != Object::Port)
+					registers.push_back(object);
+			cut.to = registers;
+			if (!cut.to.empty() && (name == "set_false_path" || datapath_only))
+				sdc.cuts.push_back(std::move(cut));
+			else
+				sdc.skipped_commands++;
 			return;
 		}
 		sdc.skipped_commands++;

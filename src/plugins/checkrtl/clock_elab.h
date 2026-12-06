@@ -1273,6 +1273,9 @@ struct DesignCdc::Elab {
 		BitId bit = 0;
 	};
 	std::map<std::pair<int, int>, SdcPair> sdc_pairs; // (from clock, to clock), not declared asynchronous
+	// The registers a `set_false_path -to` or `set_max_delay -datapath_only
+	// -to` of the file ends on: (instance, net of the register).
+	std::set<std::pair<uint32_t, uint32_t>> sdc_cut;
 	// True when both domains are clocks of the constraints and nothing
 	// declares them asynchronous; the crossing is then counted for `sdc`.
 	bool sdc_related(DomainId from, DomainId to, uint32_t ci, BitId bit, bool unsynchronized)
@@ -1281,6 +1284,9 @@ struct DesignCdc::Elab {
 			return false;
 		int cf = sdc_domain_clock[from], ct = sdc_domain_clock[to];
 		if (cf < 0 || ct < 0 || cf == ct)
+			return false;
+		// A path the constraints cut at this register is not timed.
+		if (!sdc_cut.empty() && sdc_cut.count({ci, uint32_t(dc.instances_[ci].seq->graph().net(bit))}))
 			return false;
 		if (sdc_asynchronous(*dc.sdc, dc.sdc->clocks[cf].name, dc.sdc->clocks[ct].name))
 			return false;
@@ -1397,8 +1403,10 @@ struct DesignCdc::Elab {
 					from_names += (from_names.empty() ? "" : ", ") + dc.domain_name(d);
 				bool related = sdc_bound; // with constraints: only clocks they declare asynchronous
 				if (sdc_bound)
-					for (DomainId d : from)
-						related = related && sdc_related(d, to, ci, reg.q, false);
+					for (DomainId d : from) {
+						bool timed = sdc_related(d, to, ci, reg.q, false); // counts the crossing: once
+						related = related && timed;
+					}
 				if (wants("cdc") && !related && !load_conditions(seq, reg, skip, holds).empty() && holds)
 					add_finding("cdc", "sync_enable", ci, reg.q,
 						    stringf("first flop of a synchronizer from clock %s into clock %s has a load enable: while it holds, a "
@@ -1406,9 +1414,6 @@ struct DesignCdc::Elab {
 							    "enable after the synchronizer",
 							    from_names, dc.domain_name(to)),
 						    {"from clock " + from_names, "to clock " + dc.domain_name(to)});
-				if (sdc_bound)
-					for (DomainId d : from)
-						sdc_related(d, to, ci, reg.q, false);
 				tags.push_back(SyncTag{from.size() == 1 ? from[0] : kNoDomain, to,
 						       design_name(ci, find_source(seq, l, which, source, to)), ci, reg.q,
 						       launching_root(ci, source)});

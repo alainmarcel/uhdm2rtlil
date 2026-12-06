@@ -29,6 +29,7 @@
 // A clock object is found by name: `[get_ports clk]` is the top-level port
 // `clk`, `[get_pins u_pll/clk_o]` the signal `clk_o` of instance `u_pll`.
 
+#include <functional>
 #include "../clock_elab.h"
 #include "../constants.h"
 
@@ -210,6 +211,77 @@ void sdc_bind(Elab &e)
 		e.dc.sdc_domain_names[d] = sdc->clocks[clock->second].name;
 	}
 	e.sdc_bound = !root_clock.empty();
+
+	// The registers the file cuts the paths to.  A register is named as a
+	// place and route tool names it (`u_a/sync_reg[0]`, the cell, or
+	// `u_a/sync_reg[0]/D`, its data pin), with or without the `_reg` a
+	// synthesis tool adds to the name of the signal, and `*` for any text.
+	if (!sdc->cuts.empty()) {
+		std::function<bool(const char *, const char *)> glob = [&](const char *pattern, const char *text) {
+			for (; *pattern != 0; pattern++, text++) {
+				if (*pattern == '*') {
+					for (const char *rest = text;; rest++) {
+						if (glob(pattern + 1, rest))
+							return true;
+						if (*rest == 0)
+							return false;
+					}
+				}
+				if (*text == 0 || *pattern != *text)
+					return false;
+			}
+			return *text == 0;
+		};
+		auto slashes = [](std::string name) {
+			for (auto &c : name)
+				if (c == '.')
+					c = '/';
+			return name;
+		};
+		struct Pattern {
+			std::string whole, cell; // as written, and without a last `/PIN`
+			size_t cut = 0, object = 0;
+			bool found = false;
+		};
+		std::vector<Pattern> patterns;
+		for (size_t c = 0; c < sdc->cuts.size(); c++)
+			for (size_t o = 0; o < sdc->cuts[c].to.size(); o++) {
+				Pattern pattern;
+				pattern.whole = slashes(sdc->cuts[c].to[o].name);
+				size_t pin = pattern.whole.rfind('/');
+				pattern.cell = pin == std::string::npos ? "" : pattern.whole.substr(0, pin);
+				pattern.cut = c;
+				pattern.object = o;
+				patterns.push_back(pattern);
+			}
+		for (uint32_t ci = 0; ci < e.ctx.size(); ci++) {
+			const ModuleSeq *seq = e.dc.instances_[ci].seq;
+			const ModuleGraph &g = seq->graph();
+			std::string path = slashes(e.dc.instances_[ci].path);
+			for (auto &reg : seq->regs())
+				for (BitId bit : g.net_bits(g.net(reg.q))) {
+					RTLIL::SigBit sigbit = g.sigbit(bit);
+					if (sigbit.wire == nullptr || !sigbit.wire->name.isPublic())
+						continue;
+					std::string wire = (path.empty() ? "" : path + "/") + slashes(g.module()->twines().unescaped_str(sigbit.wire->name));
+					std::string index = sigbit.wire->width == 1 ? "" : stringf("[%d]", sigbit.wire->start_offset + sigbit.offset);
+					std::string names[2] = {wire + index, wire + "_reg" + index};
+					for (auto &pattern : patterns)
+						for (auto &name : names)
+							if (glob(pattern.whole.c_str(), name.c_str()) || (!pattern.cell.empty() && glob(pattern.cell.c_str(), name.c_str()))) {
+								pattern.found = true;
+								e.sdc_cut.insert({ci, uint32_t(g.net(reg.q))});
+							}
+				}
+		}
+		for (auto &pattern : patterns)
+			if (!pattern.found) {
+				const std::string &name = sdc->cuts[pattern.cut].to[pattern.object].name;
+				error("no_object", name,
+				      stringf("the end `%s` of a path the constraints cut (%s:%d) is not a register of the design", name, sdc->file,
+					      sdc->cuts[pattern.cut].line));
+			}
+	}
 
 	// Two clocks declared asynchronous that are one clock in the design.
 	std::map<int, std::vector<uint32_t>> clock_roots;

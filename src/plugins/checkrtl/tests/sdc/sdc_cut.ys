@@ -1,0 +1,16 @@
+# Two declared clocks and one synchronized crossing between them.
+# With nothing else in the file the pair is an undeclared crossing (1, and
+# the crossing is counted once).  A false path to the first flop of the
+# synchronizer, named by its data pin, through a cell filter, or a
+# set_max_delay -datapath_only to it: the path is not timed as synchronous
+# (0).  An end that is not a register of the design is reported, and the
+# crossing with it (2).
+read_verilog -sv sdc_cut.sv
+hierarchy -check -top sdc_cut
+proc
+opt_dff
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_none.sdc -expect sdc 1 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_pin.sdc -expect sdc 0 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_filter.sdc -expect sdc 0 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_maxdelay.sdc -expect sdc 0 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_bad.sdc -expect sdc 2 -expect cdc 0

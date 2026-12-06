@@ -88,6 +88,16 @@ Because the file is the reference, it also changes what the other rules see:
 are asynchronous to each other; with a single `-group`, its clocks are
 asynchronous to every other clock.
 
+A crossing can also be declared one register at a time, as FPGA constraints
+often do for the first flop of a synchronizer: `set_false_path -to <register>`
+or `set_max_delay -datapath_only <d> -to <register>`. The register is named
+by its cell or its data pin (`u_a/sync_reg[0]`, `u_a/sync_reg[0]/D`), with or
+without the `_reg` a synthesis tool adds to the signal name, with `*` for any
+text, or through `get_pins -of_objects [get_cells -hier -filter {NAME =~ ...}]`.
+A crossing that ends on such a register is not an `undeclared_crossing`, and
+rule `cdc` checks it like any other. An end that matches no register of the
+design is a `no_object`.
+
 An error on an object that does not exist is on no signal of the design; it
 is listed under the top module with the name of the object.
 

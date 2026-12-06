@@ -16,6 +16,12 @@
 //                                          clocks found in the design.
 //   set_clock_groups -asynchronous -group {a b} -group {c}
 //                                          read and kept for that rule.
+//   set_false_path -to <objects>
+//   set_max_delay -datapath_only <d> -to <objects>
+//                                          a path the constraints do not time
+//                                          as synchronous: a crossing that
+//                                          ends on such a register is one the
+//                                          file declares.
 #ifndef CHECKRTL_SDC_H
 #define CHECKRTL_SDC_H
 
@@ -51,11 +57,18 @@ struct ClockGroups {
 	int line = 0;
 };
 
+// The end points of `set_false_path -to` or `set_max_delay -datapath_only -to`.
+struct PathCut {
+	std::vector<Object> to; // registers, by cell (`sync_reg[0]`) or by data pin (`sync_reg[0]/D`)
+	int line = 0;
+};
+
 struct Sdc {
 	std::string file;
 	std::vector<CaseAnalysis> cases;
 	std::vector<Clock> clocks;
 	std::vector<ClockGroups> groups;
+	std::vector<PathCut> cuts;
 	int skipped_commands = 0; // commands the checker has no use for
 	std::vector<std::string> problems; // what could not be read, with its line
 	bool loaded = false;
