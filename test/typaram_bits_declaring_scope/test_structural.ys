@@ -1,0 +1,4 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt
+sat -verify -prove w 45 -prove w2 45

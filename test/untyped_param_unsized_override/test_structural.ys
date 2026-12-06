@@ -1,0 +1,5 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt_clean
+check -assert
+select -assert-count 1 t:$adff r:WIDTH=5 %i
