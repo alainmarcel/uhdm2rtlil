@@ -3,8 +3,10 @@
 // SDC is the constraint file a design is synthesized and timed with.  It is
 // Tcl; this reader takes the commands as they are usually written (one per
 // line, `\` to continue, `[get_ports x]` / `[get_pins u_a/x]` object
-// queries, `{a b}` lists) and does not run Tcl: no variables, no loops, no
-// procedures.  A command it does not use is counted and skipped.
+// queries, `{a b}` lists) and does not run Tcl: no loops, no procedures, no
+// expressions.  A variable is read when it is set to a word, a list or a
+// query (`set a [get_clocks clk_a]`) and used as `$a`.  A command it does
+// not use is counted and skipped.
 //
 //   set_case_analysis <0|1> <objects>      a signal held at a constant: the
 //                                          mode the design is analysed in
@@ -22,6 +24,10 @@
 //                                          as synchronous: a crossing that
 //                                          ends on such a register is one the
 //                                          file declares.
+//   set_false_path -from [get_clocks a] -to [get_clocks b]
+//   set_max_delay -datapath_only <d> -from [get_clocks a] -to [get_clocks b]
+//                                          the same for every path from the
+//                                          one clock to the other.
 #ifndef CHECKRTL_SDC_H
 #define CHECKRTL_SDC_H
 
@@ -67,12 +73,21 @@ struct PathCut {
 	int line = 0;
 };
 
+// `set_false_path -from [get_clocks a] -to [get_clocks b]`: what goes from a
+// clock of `from` to a clock of `to` is not timed.  An empty side is every
+// clock.
+struct ClockCut {
+	std::vector<std::string> from, to;
+	int line = 0;
+};
+
 struct Sdc {
 	std::string file;
 	std::vector<CaseAnalysis> cases;
 	std::vector<Clock> clocks;
 	std::vector<ClockGroups> groups;
 	std::vector<PathCut> cuts;
+	std::vector<ClockCut> clock_cuts;
 	int skipped_commands = 0; // commands the checker has no use for
 	std::vector<std::string> problems; // what could not be read, with its line
 	bool loaded = false;

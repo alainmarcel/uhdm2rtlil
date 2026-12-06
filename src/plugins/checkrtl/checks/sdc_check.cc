@@ -63,6 +63,19 @@ bool sdc_asynchronous(const checkrtl_sdc::Sdc &sdc, const std::string &a, const 
 	return false;
 }
 
+// The constraints cut every path from clock `from` to clock `to`
+// (set_false_path, or set_max_delay -datapath_only, between clocks).
+bool sdc_clock_cut(const checkrtl_sdc::Sdc &sdc, const std::string &from, const std::string &to)
+{
+	auto in = [](const std::vector<std::string> &names, const std::string &name) {
+		return names.empty() || std::find(names.begin(), names.end(), name) != names.end();
+	};
+	for (auto &cut : sdc.clock_cuts)
+		if (in(cut.from, from) && in(cut.to, to))
+			return true;
+	return false;
+}
+
 namespace {
 
 struct Bound {
@@ -307,6 +320,14 @@ void sdc_bind(Elab &e)
 					error("unknown_clock", name,
 					      stringf("set_clock_groups (%s:%d) names clock `%s`, which the constraints do not define", sdc->file,
 						      command.line, name));
+
+	for (auto &cut : sdc->clock_cuts)
+		for (auto *side : {&cut.from, &cut.to})
+			for (auto &name : *side)
+				if (!names.count(name))
+					error("unknown_clock", name,
+					      stringf("a path cut between clocks (%s:%d) names clock `%s`, which the constraints do not define",
+						      sdc->file, cut.line, name));
 
 	// A domain is a clock of the file when it has one root and a clock is
 	// on it.  (A clock mux keeps its set of roots.)

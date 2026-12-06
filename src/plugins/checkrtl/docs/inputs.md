@@ -13,8 +13,9 @@
 synthesized and timed with. The reader (`sdc.cc`) takes the commands as they
 are usually written, one per line with `\` to continue, `[get_ports x]`,
 `[get_pins u_a/x]`, `[get_nets ...]` and `{a b}` lists. It does not run Tcl:
-no variables, loops or procedures. Commands it has no use for are counted and
-skipped.
+no loops, procedures or expressions. A variable is read when it is set to a
+word, a list or a query (`set a [get_clocks clk_a]`) and used as `$a`.
+Commands it has no use for are counted and skipped.
 
 ### The mode: `set_case_analysis`
 
@@ -89,6 +90,13 @@ Because the file is the reference, it also changes what the other rules see:
 are asynchronous to each other; with a single `-group`, its clocks are
 asynchronous to every other clock.
 
+A crossing is also declared by a path cut between the two clocks:
+`set_false_path -from [get_clocks a] -to [get_clocks b]`, or `set_max_delay
+-datapath_only` with the same ends. It holds for that direction only: with no
+cut from `b` to `a`, a crossing that way is still an `undeclared_crossing`. A
+side that is not given is every clock. A clock such a command names and the
+file does not define is an `unknown_clock`.
+
 A crossing can also be declared one register at a time, as FPGA constraints
 often do for the first flop of a synchronizer: `set_false_path -to <register>`
 or `set_max_delay -datapath_only <d> -to <register>`. The register is named
@@ -127,8 +135,6 @@ Objects are found by name: `[get_ports clk]` is the top-level port,
 `[get_pins u_pll/clk_o]` the signal `clk_o` of instance `u_pll`. Technology
 pin names of a netlist (`u_reg/Q`) are not known to RTL. A domain with
 several roots (a clock mux) is not matched to one clock of the file.
-`set_false_path` and `set_max_delay -datapath_only` between clocks are not
-read yet: only `set_clock_groups` declares clocks asynchronous.
 
 ## Connectivity specification
 

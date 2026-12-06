@@ -1,0 +1,13 @@
+# The same crossing (clk_a to clk_b), cut between the clocks.  A false path
+# from clk_a to clk_b, with its reverse: not timed as synchronous (0).  The reverse alone leaves the crossing undeclared (1).  A clock held
+# in a Tcl variable (`set a [get_clocks clk_a]`, `$a`) is that clock (0).  A
+# cut to a clock the file does not define is reported, and the crossing with
+# it (2).
+read_verilog -sv sdc_cut.sv
+hierarchy -check -top sdc_cut
+proc
+opt_dff
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_clocks.sdc -expect sdc 0 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_clocks_back.sdc -expect sdc 1 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_var.sdc -expect sdc 0 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_cut_clocks_bad.sdc -expect sdc 2 -expect cdc 0

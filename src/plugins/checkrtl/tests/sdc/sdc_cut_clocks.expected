@@ -1,0 +1,89 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_cut_clocks.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_cut_clocks_back.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_cut.sync_reg [0]  [undeclared_crossing]  sdc_cut.sv:5.40-5.48
+        1 signal of clock clk_a is captured in clock clk_b (0 with no synchronizer), and the
+        constraints do not declare the two clocks asynchronous (set_clock_groups): these paths are
+        timed as synchronous; this is the first of them
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_cut_var.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_cut_clocks_bad.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 2
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_cut.ghost  [unknown_clock]
+        a path cut between clocks (sdc_cut_clocks_bad.sdc:3) names clock `ghost`, which the
+        constraints do not define
+    2. sdc_cut.sync_reg [0]  [undeclared_crossing]  sdc_cut.sv:5.40-5.48
+        1 signal of clock clk_a is captured in clock clk_b (0 with no synchronizer), and the
+        constraints do not declare the two clocks asynchronous (set_clock_groups): these paths are
+        timed as synchronous; this is the first of them
+
+Summary
+  rule           violations   waived
+  sdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====

@@ -3,6 +3,8 @@
 
 #include <cstdlib>
 #include <fstream>
+#include <functional>
+#include <map>
 #include <sstream>
 
 namespace checkrtl_sdc {
@@ -179,6 +181,21 @@ std::string load_sdc(const std::string &path, Sdc &sdc)
 	sdc.loaded = true;
 	std::string line, command;
 	int line_no = 0, command_line = 0;
+	std::map<std::string, Word> variables;
+	// `$a` is what `set a ...` gave it; an unknown variable stays as written.
+	std::function<void(std::vector<Word> &)> substitute = [&](std::vector<Word> &words) {
+		for (auto &w : words) {
+			if (w.kind != Word::Text) {
+				substitute(w.words);
+				continue;
+			}
+			if (w.text.size() < 2 || w.text[0] != '$')
+				continue;
+			auto variable = variables.find(w.text.substr(1));
+			if (variable != variables.end())
+				w = variable->second;
+		}
+	};
 	auto problem = [&](const std::string &what) { sdc.problems.push_back(path + ":" + std::to_string(command_line) + ": " + what); };
 	auto run = [&]() {
 		// Drop a comment that follows a command: `; # ...` or ` # ...`.
@@ -203,7 +220,14 @@ std::string load_sdc(const std::string &path, Sdc &sdc)
 		}
 		if (words.empty() || words[0].kind != Word::Text)
 			return;
+		substitute(words);
+		if (words[0].kind != Word::Text)
+			return;
 		const std::string &name = words[0].text;
+		if (name == "set" && words.size() == 3 && words[1].kind == Word::Text) {
+			variables[words[1].text] = words[2];
+			return;
+		}
 		auto is_option = [&](const Word &w) { return w.kind == Word::Text && w.text.size() > 1 && w.text[0] == '-' && !isdigit((unsigned char)w.text[1]); };
 		if (name == "set_case_analysis") {
 			if (words.size() < 3 || words[1].kind != Word::Text) {
@@ -287,25 +311,51 @@ std::string load_sdc(const std::string &path, Sdc &sdc)
 			// timing between the clocks (-datapath_only).
 			PathCut cut;
 			cut.line = command_line;
-			bool datapath_only = false;
+			bool datapath_only = false, through = false, has_from = false, has_to = false;
+			std::vector<Object> from;
 			for (size_t a = 1; a < words.size(); a++) {
 				const Word &w = words[a];
 				if (!is_option(w))
 					continue;
 				if (w.text == "-datapath_only")
 					datapath_only = true;
-				else if ((w.text == "-to" || w.text == "-rise_to" || w.text == "-fall_to") && a + 1 < words.size())
+				else if ((w.text == "-to" || w.text == "-rise_to" || w.text == "-fall_to") && a + 1 < words.size()) {
+					has_to = true;
 					objects_of(words[++a], Object::Unknown, cut.to);
-				else if (w.text == "-from" || w.text == "-rise_from" || w.text == "-fall_from" || w.text == "-through" ||
-					 w.text == "-rise_through" || w.text == "-fall_through" || w.text == "-comment")
+				} else if ((w.text == "-from" || w.text == "-rise_from" || w.text == "-fall_from") && a + 1 < words.size()) {
+					has_from = true;
+					objects_of(words[++a], Object::Unknown, from);
+				} else if (w.text == "-through" || w.text == "-rise_through" || w.text == "-fall_through") {
+					through = true;
 					a++;
+				} else if (w.text == "-comment")
+					a++;
+			}
+			bool is_cut = name == "set_false_path" || datapath_only;
+			// Between clocks: both ends are clocks, or one is and the
+			// other is not given.
+			auto clocks_only = [](const std::vector<Object> &objects) {
+				for (auto &object : objects)
+					if (object.kind != Object::Clock)
+						return false;
+				return !objects.empty();
+			};
+			if (is_cut && !through && (has_from || has_to) && (!has_from || clocks_only(from)) && (!has_to || clocks_only(cut.to))) {
+				ClockCut clocks;
+				clocks.line = command_line;
+				for (auto &object : from)
+					clocks.from.push_back(object.name);
+				for (auto &object : cut.to)
+					clocks.to.push_back(object.name);
+				sdc.clock_cuts.push_back(std::move(clocks));
+				return;
 			}
 			std::vector<Object> registers;
 			for (auto &object : cut.to)
 				if (object.kind != Object::Clock && object.kind != Object::Port)
 					registers.push_back(object);
 			cut.to = registers;
-			if (!cut.to.empty() && (name == "set_false_path" || datapath_only))
+			if (!cut.to.empty() && is_cut)
 				sdc.cuts.push_back(std::move(cut));
 			else
 				sdc.skipped_commands++;

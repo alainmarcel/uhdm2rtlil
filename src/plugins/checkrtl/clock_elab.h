@@ -63,6 +63,7 @@ void connspec_run(DesignCdc::Elab &e);
 void sdc_bind(DesignCdc::Elab &e);
 void sdc_finish(DesignCdc::Elab &e);
 bool sdc_asynchronous(const checkrtl_sdc::Sdc &sdc, const std::string &a, const std::string &b);
+bool sdc_clock_cut(const checkrtl_sdc::Sdc &sdc, const std::string &from, const std::string &to);
 
 // checks/power.cc
 void power_run(DesignCdc::Elab &e);
@@ -1295,6 +1296,8 @@ struct DesignCdc::Elab {
 		if (!sdc_cut.empty() && sdc_cut.count({ci, uint32_t(dc.instances_[ci].seq->graph().net(bit))}))
 			return false;
 		if (sdc_asynchronous(*dc.sdc, dc.sdc->clocks[cf].name, dc.sdc->clocks[ct].name))
+			return false;
+		if (sdc_clock_cut(*dc.sdc, dc.sdc->clocks[cf].name, dc.sdc->clocks[ct].name))
 			return false;
 		SdcPair &pair = sdc_pairs[{cf, ct}];
 		if (pair.crossings++ == 0) {
