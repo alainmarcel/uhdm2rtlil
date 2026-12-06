@@ -1,0 +1,48 @@
+==== checkrtl report ====
+
+Clocks: 3 domains, 6 flip-flop bits
+  clk_a                        3 flip-flop bits (3 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+  {clk_a, clk_b}               1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+      clock gate enable computed from register u_mux.s0
+      clock gate enable computed from register u_mux.s1
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   6 flip-flop bits
+
+Constraints: sdc_cut_mux.sdc
+  2 clocks, 0 case-analysis bits (2 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 6 flip-flop bits
+  clk_a                        3 flip-flop bits (3 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+  {clk_a, clk_b}               1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+      clock gate enable computed from register u_mux.s0
+      clock gate enable computed from register u_mux.s1
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   6 flip-flop bits
+
+Constraints: sdc_cut_mux_bad.sdc
+  2 clocks, 0 case-analysis bits (2 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_cut_mux.u_mux/Z*  [no_object]
+        the end `u_mux/Z*` of a path the constraints cut (sdc_cut_mux_bad.sdc:4) is not a register
+        of the design
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====

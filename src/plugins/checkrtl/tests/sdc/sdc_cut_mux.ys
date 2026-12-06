@@ -1,0 +1,12 @@
+# A false path to the select of a clock multiplexer, named as the pins of
+# the cell whose name matches a filter: `get_pins -filter {REF_PIN_NAME =~
+# S*} -of_objects [get_cells u_mux]` is `u_mux/S`, which is in the design
+# (0).  A filter that matches no pin of the cell is an end that does not
+# exist (1), and the error names the pins that were asked for.
+read_verilog -sv sdc_cut_mux.sv
+checkrtl_models
+hierarchy -check -top sdc_cut_mux
+proc
+flatten
+checkrtl -rule sdc -sdc sdc_cut_mux.sdc -expect sdc 0
+checkrtl -rule sdc -sdc sdc_cut_mux_bad.sdc -expect sdc 1

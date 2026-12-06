@@ -118,13 +118,30 @@ void objects_of(const Word &w, Object::Kind kind, std::vector<Object> &out)
 			 : query == "get_nets" ? Object::Net
 			 : query == "get_clocks" ? Object::Clock
 						 : Object::Unknown;
+	// `get_pins -filter {REF_PIN_NAME =~ S*} -of_objects <cells>`: the pins
+	// of those cells with that name, `<cell>/S*`.
+	std::string pin;
+	if (query == "get_pins")
+		for (size_t a = 1; a + 1 < w.words.size(); a++)
+			if (w.words[a].kind == Word::Text && w.words[a].text == "-filter" && w.words[a + 1].kind == Word::List) {
+				const std::vector<Word> &filter = w.words[a + 1].words;
+				for (size_t f = 0; f + 2 < filter.size(); f++)
+					if (filter[f].kind == Word::Text && filter[f].text == "REF_PIN_NAME" && filter[f + 1].kind == Word::Text &&
+					    (filter[f + 1].text == "=~" || filter[f + 1].text == "==") && filter[f + 2].kind == Word::Text)
+						pin = filter[f + 2].text;
+			}
 	for (size_t a = 1; a < w.words.size(); a++) {
 		const Word &arg = w.words[a];
 		if (arg.kind == Word::Text && arg.text.size() > 1 && arg.text[0] == '-' && !isdigit((unsigned char)arg.text[1])) {
 			// -hierarchical, -quiet ...; -filter takes a value
 			if ((arg.text == "-of_objects" || arg.text == "-of") && a + 1 < w.words.size()) {
-				// The pins of cells: the cells are what is named.
+				// The pins of cells: the cells are what is named, with
+				// the name of the pin when a filter gives one.
+				size_t first = out.size();
 				objects_of(w.words[++a], k, out);
+				if (!pin.empty())
+					for (size_t o = first; o < out.size(); o++)
+						out[o].name += "/" + pin;
 			} else if (arg.text == "-filter" && a + 1 < w.words.size()) {
 				// `get_cells -hier -filter {NAME =~ *sync_reg[0]}`: the
 				// pattern is the name.

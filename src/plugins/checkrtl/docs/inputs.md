@@ -95,6 +95,8 @@ or `set_max_delay -datapath_only <d> -to <register>`. The register is named
 by its cell or its data pin (`u_a/sync_reg[0]`, `u_a/sync_reg[0]/D`), with or
 without the `_reg` a synthesis tool adds to the signal name, with `*` for any
 text, or through `get_pins -of_objects [get_cells -hier -filter {NAME =~ ...}]`.
+With a pin filter, `get_pins -filter {REF_PIN_NAME =~ S*} -of_objects <cells>`
+is the pins of those cells with that name (`u_mux/S*`).
 A crossing that ends on such a register is not an `undeclared_crossing`, and
 rule `cdc` checks it like any other. An end that matches no register of the
 design is a `no_object`.
