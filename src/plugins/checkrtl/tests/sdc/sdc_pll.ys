@@ -1,0 +1,16 @@
+# The file declares the clock on the input of the PLL and nothing else.
+# The two output clocks are clocks of the constraints, derived from it:
+# nothing to report, and the path from one output clock to the other is
+# synchronous (0 sdc, 0 cdc).
+# When the declared clock is on the reset of the PLL instead, nothing is
+# derived: 2 unconstrained, 1 not_a_clock, and the crossing is a cdc.
+# With no clock generator known (-clock-generators none): the input clock
+# clocks nothing and the outputs are unconstrained (3).
+read_verilog -sv sdc_pll.sv
+hierarchy -check -top sdc_pll
+proc
+checkrtl -rule sdc -rule cdc -sdc sdc_pll.sdc -expect sdc 0 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_pll_other.sdc -expect sdc 3 -expect cdc 1
+checkrtl -rule sdc -rule cdc -sdc sdc_pll.sdc -clock-generators none -expect sdc 3 -expect cdc 1
+flatten
+checkrtl -rule sdc -rule cdc -sdc sdc_pll.sdc -expect sdc 0 -expect cdc 0

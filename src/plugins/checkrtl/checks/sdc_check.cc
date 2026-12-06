@@ -123,6 +123,16 @@ void sdc_bind(Elab &e)
 		return roots;
 	};
 
+	// What goes into a clock generator (a PLL): the clock on it is used,
+	// although it clocks no flip-flop itself.
+	std::set<uint32_t> generator_roots;
+	for (uint32_t ci = 0; ci < e.ctx.size(); ci++)
+		for (auto &it : e.dc.instances_[ci].seq->generator_outputs())
+			for (CombNode input : it.second)
+				for (uint32_t root : e.gtrace(ci, input, ModuleSeq::Trace::Clock).roots)
+					generator_roots.insert(root);
+	std::map<uint32_t, int> feeder_clock; // such a root -> clock of the file
+
 	std::map<uint32_t, int> root_clock; // root -> clock of the file (a master clock wins)
 	for (size_t c = 0; c < sdc->clocks.size(); c++) {
 		const checkrtl_sdc::Clock &clock = sdc->clocks[c];
@@ -150,6 +160,17 @@ void sdc_bind(Elab &e)
 			}
 			std::set<uint32_t> roots = roots_of(target);
 			if (roots.empty()) {
+				bool feeds = false;
+				for (BitId bit : target.bits)
+					for (uint32_t root : e.gtrace(target.ci, CombNode(target.graph->net(bit)), ModuleSeq::Trace::Clock).roots)
+						if (generator_roots.count(root)) {
+							feeds = true;
+							auto slot = feeder_clock.find(root);
+							if (slot == feeder_clock.end() || (sdc->clocks[slot->second].generated && !clock.generated))
+								feeder_clock[root] = int(c);
+						}
+				if (feeds)
+					continue;
 				if (!target.bits.empty())
 					e.add_finding("sdc", "not_a_clock", target.ci, target.bits[0],
 						      stringf("clock %s of the constraints (%s) is on this signal, which clocks no flip-flop of the design",
@@ -174,6 +195,42 @@ void sdc_bind(Elab &e)
 					root_clock[root] = int(c);
 			}
 		}
+	}
+	// A clock output of a clock generator whose input has a clock of the
+	// file: a clock the timing tool derives by itself, which no constraint
+	// file declares.  It is a clock of the constraints, under its own name.
+	std::vector<std::pair<uint32_t, int>> derived; // (root, the clock at the input)
+	for (auto &it : root_bits) {
+		if (root_clock.count(it.first))
+			continue;
+		auto site = e.dc.root_sites_[it.first];
+		const ModuleSeq *seq = e.dc.instances_[site.first].seq;
+		const std::vector<CombNode> *inputs = seq->generator_inputs(CombNode(seq->graph().net(site.second)));
+		if (inputs == nullptr)
+			continue;
+		int from = -1;
+		for (CombNode input : *inputs)
+			for (uint32_t root : e.gtrace(site.first, input, ModuleSeq::Trace::Clock).roots) {
+				auto declared = root_clock.find(root);
+				if (declared == root_clock.end()) {
+					declared = feeder_clock.find(root);
+					if (declared == feeder_clock.end())
+						continue;
+				}
+				if (from < 0)
+					from = declared->second;
+			}
+		if (from >= 0)
+			derived.push_back({it.first, from});
+	}
+	for (auto &it : derived) {
+		checkrtl_sdc::Clock clock;
+		clock.name = e.dc.root_names_[it.first];
+		clock.generated = true;
+		clock.source.name = sdc->clocks[it.second].name;
+		clock.derived_from = sdc->clocks[it.second].derived_from >= 0 ? sdc->clocks[it.second].derived_from : it.second;
+		root_clock[it.first] = int(sdc->clocks.size());
+		e.dc.sdc->clocks.push_back(clock);
 	}
 	for (auto &it : root_bits) {
 		if (root_clock.count(it.first) || it.second == 0)

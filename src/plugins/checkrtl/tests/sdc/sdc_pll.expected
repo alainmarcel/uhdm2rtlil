@@ -1,0 +1,109 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_pll                      1 flip-flop bit (1 on the clock itself)
+  clk_pll1                     2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_pll.sdc
+  1 clock, 0 case-analysis bits (0 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_pll                      1 flip-flop bit (1 on the clock itself)
+  clk_pll1                     2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_pll_other.sdc
+  1 clock, 0 case-analysis bits (0 nets constant)
+
+Violations: 4
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. sdc_pll.x  [single_flop]  sdc_pll.sv:8.94-8.95
+        register in clock clk_pll1 captures q, from clock clk_pll, with no synchronizer: its output
+        leaves the module
+        from q  sdc_pll.sv:8.61-8.62
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_pll.clk_pll  [unconstrained]  sdc_pll.sv:9.9-9.16
+        clock clk_pll of the design (1 flip-flop bit and memory ports) is not a clock of
+        sdc_pll_other.sdc
+    2. sdc_pll.clk_pll1  [unconstrained]  sdc_pll.sv:9.18-9.26
+        clock clk_pll1 of the design (2 flip-flop bits and memory ports) is not a clock of
+        sdc_pll_other.sdc
+    3. sdc_pll.rst  [not_a_clock]  sdc_pll.sv:8.34-8.37
+        clock other of the constraints (sdc_pll_other.sdc:1) is on this signal, which clocks no
+        flip-flop of the design
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  sdc                     3        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_pll                      1 flip-flop bit (1 on the clock itself)
+  clk_pll1                     2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_pll.sdc
+  1 clock, 0 case-analysis bits (0 nets constant)
+
+Violations: 4
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. sdc_pll.x  [single_flop]  sdc_pll.sv:8.94-8.95
+        register in clock clk_pll1 captures q, from clock clk_pll, with no synchronizer: its output
+        leaves the module
+        from q  sdc_pll.sv:8.61-8.62
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_pll.clk  [not_a_clock]  sdc_pll.sv:8.23-8.26
+        clock clk of the constraints (sdc_pll.sdc:1) is on this signal, which clocks no flip-flop of
+        the design
+    2. sdc_pll.clk_pll  [unconstrained]  sdc_pll.sv:9.9-9.16
+        clock clk_pll of the design (1 flip-flop bit and memory ports) is not a clock of sdc_pll.sdc
+    3. sdc_pll.clk_pll1  [unconstrained]  sdc_pll.sv:9.18-9.26
+        clock clk_pll1 of the design (2 flip-flop bits and memory ports) is not a clock of
+        sdc_pll.sdc
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  sdc                     3        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_pll                      1 flip-flop bit (1 on the clock itself)
+  clk_pll1                     2 flip-flop bits (2 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_pll.sdc
+  1 clock, 0 case-analysis bits (0 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====

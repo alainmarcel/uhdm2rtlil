@@ -49,6 +49,9 @@ struct Clock {
 	Object source; // -source of a generated clock
 	double period = 0;
 	int line = 0;
+	// For a clock the checker derived at the output of a clock generator:
+	// the clock of the file at its input.  -1 otherwise.
+	int derived_from = -1;
 };
 
 struct ClockGroups {

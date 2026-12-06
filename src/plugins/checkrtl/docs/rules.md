@@ -62,6 +62,7 @@ Options (`help checkrtl` prints the same list):
 | `-connections <file.json>` | For `connspec`: the connections the design must or must not have. |
 | `-power <file.json>` | For `power`: the power domains and the isolation cell modules. |
 | `-clock-buffers <list>` | The black box cells a clock goes through (default: the buffers of the common FPGA libraries). See [Clocks](clocks_resets.md#clocks-through-vendor-buffers). |
+| `-clock-generators <list>` | The black box cells that make clocks (default: the PLLs and clock managers of the common FPGA libraries). See [Clocks](clocks_resets.md#clocks-made-by-a-pll). |
 | `-cdc-attr <name>` | The attribute that marks a register as an intended clock crossing (default `ASYNC_REG`; `none` for none). See [Clock domain crossings](clocks_resets.md#clock-domain-crossings). |
 | `-testmode <port>[=0\|1]` | A pin held at a value during test (default 1); may be repeated. Propagated as a constant, like `set_case_analysis`, and turns on the scan rules (`dftclk`, `dftrst`, `dftx`, `dftlatch`, `dfttri`, `dftpulse`, `dftscan`) and `dftscore`. |
 | `-dftscore-modules <n>` | For `dftscore`: list the `<n>` lowest modules (default 5). |

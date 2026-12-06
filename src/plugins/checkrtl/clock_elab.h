@@ -1285,6 +1285,12 @@ struct DesignCdc::Elab {
 		int cf = sdc_domain_clock[from], ct = sdc_domain_clock[to];
 		if (cf < 0 || ct < 0 || cf == ct)
 			return false;
+		// The outputs of a clock generator and the clock at its input are
+		// synchronous to each other, and timed so: nothing to declare and
+		// nothing to synchronize.
+		auto family = [&](int c) { return dc.sdc->clocks[c].derived_from >= 0 ? dc.sdc->clocks[c].derived_from : c; };
+		if (family(cf) == family(ct))
+			return true;
 		// A path the constraints cut at this register is not timed.
 		if (!sdc_cut.empty() && sdc_cut.count({ci, uint32_t(dc.instances_[ci].seq->graph().net(bit))}))
 			return false;

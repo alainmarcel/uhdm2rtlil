@@ -83,6 +83,12 @@ struct SyncModules {
 	std::vector<std::string> clock_buffers = {"BUFG*", "BUFH*", "BUFR", "BUFIO", "BUFMR*", "IBUF", "IBUFG*", "IBUFDS*",
 						   "CC_BUFG", "SB_GB", "DCCA", "DCC", "CLKINT", "CLKBUF*"};
 	bool is_clock_buffer(const RTLIL::Module *module) const;
+	// Black box cells that make clocks: the PLLs and clock managers of a
+	// vendor library (-clock-generators).  Each clock output is a clock of
+	// its own, generated from the clocks at the clock inputs of the cell.
+	std::vector<std::string> clock_generators = {"PLLE2_*", "MMCME2_*", "PLLE3_*", "MMCME3_*", "PLLE4_*", "MMCME4_*", "PLL_BASE", "PLL_ADV",
+						      "DCM_SP", "DCM_ADV", "rPLL", "PLLVR", "EHXPLLL", "SB_PLL40_*", "CC_PLL*", "altpll", "PLL"};
+	bool is_clock_generator(const RTLIL::Module *module) const;
 	// Reads `["name", ...]` or `{"synchronizers": ["name", ...]}`.
 	// Returns an error message, empty on success.
 	std::string load_json(const std::string &filename);
@@ -185,6 +191,14 @@ public:
 		auto it = regs_by_d_.find(node);
 		return it == regs_by_d_.end() ? nullptr : &it->second;
 	}
+	const std::unordered_map<CombNode, std::vector<CombNode>> &generator_outputs() const { return generator_outputs_; }
+	// The clock inputs of the black box clock generator that drives `node`,
+	// or null.
+	const std::vector<CombNode> *generator_inputs(CombNode node) const
+	{
+		auto it = generator_outputs_.find(node);
+		return it == generator_outputs_.end() ? nullptr : &it->second;
+	}
 	const std::vector<uint32_t> *regs_driving(CombNode node) const
 	{
 		auto it = regs_by_q_.find(node);
@@ -233,6 +247,8 @@ private:
 	std::unordered_map<CombNode, std::vector<std::pair<uint32_t, BitId>>> child_outputs_;
 	// The output of a black box clock buffer -> its inputs.
 	std::unordered_map<CombNode, std::vector<CombNode>> buffer_outputs_;
+	// The output of a black box clock generator -> its clock inputs.
+	std::unordered_map<CombNode, std::vector<CombNode>> generator_outputs_;
 	// raw_roots() is computed on demand.
 	mutable std::vector<LocalRoot> roots_;
 	mutable std::map<std::tuple<int, BitId, uint32_t, uint32_t>, uint32_t> root_ids_;
@@ -322,7 +338,7 @@ public:
 	// The `power` rule works from this.
 	PowerSpec power;
 	// The constraints of the design (`-sdc`), for rule `sdc`; may be null.
-	const checkrtl_sdc::Sdc *sdc = nullptr;
+	checkrtl_sdc::Sdc *sdc = nullptr; // rule `sdc` adds the clocks a clock generator derives
 	const DesignGraph *sdc_design = nullptr;
 	// What rule `sdc` has to say that is not a violation of a signal: for
 	// the report.

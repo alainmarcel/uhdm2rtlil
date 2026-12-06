@@ -75,6 +75,15 @@ bool SyncModules::is_clock_buffer(const RTLIL::Module *module) const
 	return false;
 }
 
+bool SyncModules::is_clock_generator(const RTLIL::Module *module) const
+{
+	std::string name = module_base_name(module);
+	for (auto &pattern : clock_generators)
+		if (patmatch(pattern.c_str(), name.c_str()))
+			return true;
+	return false;
+}
+
 std::string SyncModules::load_json(const std::string &filename)
 {
 	std::ifstream in(filename);
@@ -349,6 +358,32 @@ ModuleSeq::ModuleSeq(const ModuleGraph &graph, const CombGraph &comb, const Desi
 						for (auto bit : conn.second)
 							if (bit.wire != nullptr)
 								buffer_outputs_[net_of(bit)] = inputs;
+				}
+			}
+			// A black box that makes clocks: its clock pins are told by
+			// their names (CLKIN1, CLKI, REFCLK, PACKAGEPIN; not the
+			// feedback CLKFBIN).
+			if (type->get_blackbox_attribute() && sync_modules.is_clock_generator(type)) {
+				auto is_clock_pin = [&](RTLIL::Wire *port) {
+					std::string name = type->twines().unescaped_str(port->name);
+					for (auto &c : name)
+						c = char(toupper(c));
+					return (name.find("CLK") != std::string::npos || name == "PACKAGEPIN" || name == "I") && name.find("FB") == std::string::npos;
+				};
+				std::vector<CombNode> inputs;
+				for (auto &conn : cell->connections()) {
+					RTLIL::Wire *port = type->wire(conn.first);
+					if (port != nullptr && port->port_input && !port->port_output && is_clock_pin(port))
+						for (auto bit : conn.second)
+							if (bit.wire != nullptr)
+								inputs.push_back(net_of(bit));
+				}
+				for (auto &conn : cell->connections()) {
+					RTLIL::Wire *port = type->wire(conn.first);
+					if (port != nullptr && port->port_output && !port->port_input)
+						for (auto bit : conn.second)
+							if (bit.wire != nullptr)
+								generator_outputs_[net_of(bit)] = inputs;
 				}
 			}
 			continue;

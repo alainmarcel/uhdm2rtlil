@@ -166,6 +166,15 @@ struct CheckRtlPass : public Pass {
 		log("        the buffers of the common FPGA libraries (BUFG*, BUFH*, IBUFG*,\n");
 		log("        CC_BUFG, SB_GB, DCCA, CLKINT, CLKBUF*, ...).\n");
 		log("\n");
+		log("    -clock-generators <list>\n");
+		log("        The black box cells that make clocks (PLLs, clock managers): each\n");
+		log("        output is a clock of its own, and with -sdc it is a clock the\n");
+		log("        constraints know when a clock of the file is on a clock input of\n");
+		log("        the cell (a name with CLK and without FB), as a timing tool\n");
+		log("        derives it.  Shell patterns separated by commas; 'none' for none.\n");
+		log("        Default: PLLE2_*, MMCME2_* (and E3, E4), rPLL, PLLVR, EHXPLLL,\n");
+		log("        SB_PLL40_*, CC_PLL*, altpll, ...\n");
+		log("\n");
 		log("    -cdc-attr <name>\n");
 		log("        The attribute that marks a register as an intended clock\n");
 		log("        crossing (default ASYNC_REG; 'none' for none).  A register that\n");
@@ -324,6 +333,19 @@ struct CheckRtlPass : public Pass {
 						end = list.size();
 					if (end > pos && list.substr(pos, end - pos) != "none")
 						sync_modules.clock_buffers.push_back(list.substr(pos, end - pos));
+					pos = end + 1;
+				}
+				continue;
+			}
+			if (args[argidx] == "-clock-generators" && argidx + 1 < args.size()) {
+				sync_modules.clock_generators.clear();
+				std::string list = args[++argidx];
+				for (size_t pos = 0; pos < list.size();) {
+					size_t end = list.find_first_of(" ,", pos);
+					if (end == std::string::npos)
+						end = list.size();
+					if (end > pos && list.substr(pos, end - pos) != "none")
+						sync_modules.clock_generators.push_back(list.substr(pos, end - pos));
 					pos = end + 1;
 				}
 				continue;

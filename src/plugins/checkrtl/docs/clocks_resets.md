@@ -123,6 +123,26 @@ list has the buffers of the common FPGA libraries (`BUFG*`, `BUFH*`, `BUFR`,
 it. The cell has to be known as a black box with port directions (for
 instance from `read_verilog -lib` of the vendor's cell library).
 
+### Clocks made by a PLL
+
+A black box cell whose module name is in the list of clock generators
+(`PLLE2_*`, `MMCME2_*` and their `E3` / `E4` forms, `PLL_BASE`, `PLL_ADV`,
+`DCM_SP`, `DCM_ADV`, `rPLL`, `PLLVR`, `EHXPLLL`, `SB_PLL40_*`, `CC_PLL*`,
+`altpll`, `PLL`; `-clock-generators a,b*` replaces it, `none` empties it) makes
+clocks: each of its outputs is a clock of its own. Its clock inputs are the
+input pins with `CLK` in their name and no `FB` (`CLKIN1`, `CLKI`, `REFCLK`),
+`PACKAGEPIN` and `I`; a reset or an enable of the cell is not part of the
+clock.
+
+With `-sdc`, a timing tool derives the output clocks of such a cell by
+itself, so a constraint file does not declare them. Rule `sdc` does the same:
+when a clock of the file is on a clock input of the cell, each clock output is
+a clock of the constraints under its own name, the clock at the input is not
+reported as clocking nothing (`not_a_clock`), and the outputs and the input
+clock are synchronous to each other (no `undeclared_crossing`, no `cdc`
+between them). A generator whose input has no clock of the file keeps its
+`unconstrained` outputs.
+
 ### Marking an intended crossing
 
 A register that captures one register of another clock, with no logic in
