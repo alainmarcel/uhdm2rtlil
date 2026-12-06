@@ -2,10 +2,10 @@
  "core": "veer-el2",
  "status": "ok",
  "top": "el2_veer_wrapper",
- "violations": 1232,
+ "violations": 1229,
  "waived": 0,
- "max_violations": 1000,
- "rules": {"cdc": 10, "clkedge": 1, "dead": 40, "depth": 174, "dftrst": 2, "dftscan": 48, "dftscore": 6, "portwidth": 1, "rdc": 4, "reconv": 7, "rststyle": 2, "testability": 402, "undriven": 39, "unused": 496},
+ "max_violations": 0,
+ "rules": {"cdc": 10, "clkedge": 1, "dead": 40, "depth": 174, "dftrst": 2, "dftscan": 48, "dftscore": 6, "portwidth": 1, "rdc": 4, "reconv": 7, "rststyle": 2, "testability": 402, "undriven": 36, "unused": 496},
  "findings": {
   "cdc": {
    "rvdff": [
@@ -879,11 +879,6 @@
    ]
   },
   "undriven": {
-   "el2_lsu_bus_buffer": [
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:617$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:618$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:619$$local_Enc_value [2:1]", ""]
-   ],
    "el2_veer": [
     ["undriven", "dma_axi_araddr_ahb [31:0]", "el2_veer.sv:592.34-592.52"],
     ["undriven", "dma_axi_arid_ahb", "el2_veer.sv:590.34-590.50"],

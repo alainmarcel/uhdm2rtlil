@@ -1099,6 +1099,8 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
 
     finalize_dead_selfhold_defaults();
 
+    tie_unwritten_func_locals();
+
     finalize_unwritten_ff_holds();
 
     // A declaration initialiser on a variable a child INSTANCE's output port

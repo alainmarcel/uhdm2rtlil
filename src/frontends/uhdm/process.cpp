@@ -1558,6 +1558,64 @@ void UhdmImporter::finalize_unwritten_ff_holds()
     }
 }
 
+// A function-level local whose FIRST write is a select (`Enc_value[0] = ...;
+// Enc_value[1] = ...; return Enc_value[2:0];`, VeeR EL2 f_Enc8to3) gets a
+// `$<ctx>$local_<name>` base wire from func_local_base_for_select, and the
+// first SSA write merges the new bits into that base -- so the bits not yet
+// written are READ from it.  Nothing ever drives the base: it stands for the
+// local's value at call entry, which for a 4-state variable is X (LRM 6.8).
+// The function value was right (later writes replace those bits), but the
+// read left a used, undriven wire in the netlist (`proc; check`, checkrtl
+// `undriven`, issue #1841).  Tie every undriven bit of such a reader-made
+// wire to X.  Only wires this reader fabricated (`$...$local_...`) are
+// touched; user nets are never X-filled (see CLAUDE.md, "Undriven Nets").
+void UhdmImporter::tie_unwritten_func_locals()
+{
+    for (auto* mod : design->modules()) {
+        std::vector<RTLIL::Wire*> cands;
+        for (auto* w : mod->wires()) {
+            const std::string n = w->name.str();
+            if (n[0] == '$' && n.find("$local_") != std::string::npos)
+                cands.push_back(w);
+        }
+        if (cands.empty()) continue;
+        pool<RTLIL::SigBit> driven;
+        auto add = [&](const RTLIL::SigSpec& s) {
+            for (auto& b : s) if (b.wire) driven.insert(b);
+        };
+        for (auto& c : mod->connections()) add(c.first);
+        for (auto* cell : mod->cells()) {
+            bool internal = cell->type.str()[0] == '$';
+            for (auto& conn : cell->connections())
+                if (!internal || cell->output(conn.first)) add(conn.second);
+        }
+        std::function<void(const RTLIL::CaseRule*)> walk = [&](const RTLIL::CaseRule* cr) {
+            for (auto& a : cr->actions) add(a.first);
+            for (auto* sw : cr->switches)
+                for (auto* c : sw->cases) walk(c);
+        };
+        for (auto& pit : mod->processes) {
+            walk(&pit.second->root_case);
+            for (auto* sync : pit.second->syncs)
+                for (auto& a : sync->actions) add(a.first);
+        }
+        for (auto* w : cands) {
+            int i = 0;
+            while (i < w->width) {
+                if (driven.count(RTLIL::SigBit(w, i))) { i++; continue; }
+                int j = i;
+                while (j < w->width && !driven.count(RTLIL::SigBit(w, j))) j++;
+                mod->connect(RTLIL::SigSpec(w, i, j - i),
+                             RTLIL::SigSpec(RTLIL::State::Sx, j - i));
+                if (mode_debug)
+                    log("  %s: tied unwritten function-local bits %s[%d:%d] to x\n",
+                        log_id(mod), log_id(w->name), j - 1, i);
+                i = j;
+            }
+        }
+    }
+}
+
 void UhdmImporter::finalize_dead_selfhold_defaults()
 {
     for (auto* mod : design->modules()) {

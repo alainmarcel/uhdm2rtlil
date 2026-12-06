@@ -1142,6 +1142,7 @@ struct UhdmImporter {
     void finalize_process_action_widths();
     void merge_memwr_syncs();
     void finalize_dead_selfhold_defaults();
+    void tie_unwritten_func_locals();
     void finalize_unwritten_ff_holds();
     void drop_init_procs_driven_by_instances();
     // Per-module comb signals PROVEN write-before-read on every path of

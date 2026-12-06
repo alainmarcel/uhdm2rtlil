@@ -1,0 +1,14 @@
+# The first bit write of `Enc_value` merges into the local's call-entry value,
+# a reader-made `$<ctx>$local_Enc_value` wire.  Nothing drove it, so `check`
+# reported its bits [2:1] as used and undriven (issue #1841; checkrtl
+# `undriven` on VeeR EL2).  It must be tied to x (LRM: a 4-state local starts
+# at x).  Run `check` BEFORE proc: proc drops the dead bits and hides it.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+check -assert
+proc
+opt
+sat -verify -prove y 3'b011 -set a 4'b1000
+sat -verify -prove y 3'b010 -set a 4'b0100
+sat -verify -prove z 3'b001 -set b 4'b0010
+sat -verify -prove z 3'b000 -set b 4'b0001
