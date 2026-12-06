@@ -1,0 +1,2 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -top dut

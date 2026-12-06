@@ -2386,6 +2386,36 @@ void UhdmImporter::discard_eval_module(RTLIL::Module* tmp) {
         };
         purge_vec(current_assert_enable_wires);
         purge_vec(pending_func_local_inits);
+        purge_val(block_local_var_wire_);
+        for (auto it = decl_init_sta_.begin(); it != decl_init_sta_.end(); )
+            if (doomed.count(it->first)) it = decl_init_sta_.erase(it); else ++it;
+        for (auto it = static_state_inflight_.begin(); it != static_state_inflight_.end(); )
+            if (doomed.count(it->first)) it = static_state_inflight_.erase(it); else ++it;
+        for (auto w : doomed)
+            explicit_self_hold_regs_.erase(w);
+    }
+    // Caches keyed by the MODULE outlive a single
+    // module import too: the post-passes in import_design walk them after
+    // every module has been read.
+    auto purge_mod_tuple = [&](auto& v) {
+        v.erase(std::remove_if(v.begin(), v.end(),
+                               [&](const auto& t) { return std::get<0>(t) == tmp; }),
+                v.end());
+    };
+    purge_mod_tuple(pending_xmr_reads_);
+    purge_mod_tuple(pending_xmr_writes_);
+    for (auto it = temp_name_hint_.begin(); it != temp_name_hint_.end(); )
+        if (it->first.first == tmp) it = temp_name_hint_.erase(it); else ++it;
+    dead_loop_vars_.erase(tmp);
+    comb_ssa_safe_.erase(tmp);
+    driven_wires_cache_.erase(tmp);
+    preexisting_modules_.erase(tmp);
+    {
+        const std::string mname = tmp->name.str();
+        async_slice_temps_.erase(
+            std::remove_if(async_slice_temps_.begin(), async_slice_temps_.end(),
+                           [&](const AsyncSliceTemp& t) { return t.module == mname; }),
+            async_slice_temps_.end());
     }
     design->remove(tmp);
 }
@@ -4858,7 +4888,10 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                        "parameters; re-importing it from the elaborated instance %s\n",
                        modname.c_str(), std::string(uhdm_module->VpiFullName()).c_str());
             modules_from_definition_.erase(modname);
-            design->remove(stale);
+            // NOT design->remove(): the body's wires are still referenced by
+            // caches the end-of-read post-passes walk (pending_func_local_inits
+            // crashed drive_undriven_func_locals on OpenTitan Earlgrey, #1870).
+            discard_eval_module(stale);
         }
     }
     if (design->module(mod_id)) {
