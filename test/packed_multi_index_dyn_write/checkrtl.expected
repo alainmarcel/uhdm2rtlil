@@ -1,14 +1,19 @@
 ==== checkrtl report ====
 
-Clocks: 1 domain, 192 flip-flop bits
-  clk                          192 flip-flop bits (192 on the clock itself)
+Clocks: 1 domain, 320 flip-flop bits
+  clk                          320 flip-flop bits (320 on the clock itself)
 
 Resets: 0 asynchronous, 1 synchronous
-  rst_n                        192 flip-flop bits (synchronous, active low)
+  rst_n                        320 flip-flop bits (synchronous, active low)
 
-Violations: 0
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.cntw [3:2]  [unused]  dut.sv:11.23-11.27
+        input port is never used (2 bits)
 
 Summary
   rule           violations   waived
-  total                   0        0
+  unused                  1        0
+  total                   1        0
 ==== end of checkrtl report ====

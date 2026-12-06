@@ -19372,9 +19372,15 @@ bool UhdmImporter::emit_dynamic_packed_select_write(
         // Plain index expressions only; a part-select tail is not handled.
         for (size_t k = 1; vs->Exprs()->size() > 2 && k < vs->Exprs()->size(); k++) {
             auto ek = (*vs->Exprs())[k];
-            if (ek->VpiType() == vpiPartSelect || ek->VpiType() == vpiIndexedPartSelect ||
-                !dynamic_cast<const UHDM::expr*>(ek))
-                return false;
+            if (!dynamic_cast<const UHDM::expr*>(ek)) return false;
+            // A part-select naming ANOTHER signal is the index VALUE
+            // (`key_state_d[i][j][cnt[EntropyRndWidth-1:0]]`, OpenTitan
+            // keymgr_ctrl), the same test the two-index path makes below.  A
+            // slice of the array itself is not handled here.
+            if (ek->VpiType() == vpiPartSelect || ek->VpiType() == vpiIndexedPartSelect) {
+                std::string nm = std::string(ek->VpiName());
+                if (nm.empty() || nm == std::string(vs->VpiName())) return false;
+            }
             idx_rest.push_back(any_cast<const UHDM::expr*>(ek));
         }
     } else {
