@@ -12445,6 +12445,13 @@ void UhdmImporter::import_tf_call_comb(const UHDM::tf_call* tc,
 
     // Process IO declarations - create wires and set up mappings
     std::map<std::string, RTLIL::SigSpec> output_targets; // output param name -> caller's output SigSpec
+    // Output actuals that are a FIELD of a RUNTIME-indexed array element
+    // (`wr(d[ptr].data, ...)`, CVA6 hpdcache_wbuf).  No RTLIL signal names
+    // that target: imported as an expression it is the $shiftx READ of
+    // d[ptr], and the write-back assigned that read wire (two drivers, `d`
+    // never written -- #1840).  They are written back the way the
+    // assignment `d[ptr].data = <formal>` is.
+    std::vector<std::pair<std::string, const UHDM::hier_path*>> dyn_field_targets;
     std::vector<std::pair<std::string, RTLIL::SigSpec>> inout_inflight_seed;
     if (io_decls) {
         int arg_idx = 0;
@@ -12650,8 +12657,26 @@ void UhdmImporter::import_tf_call_comb(const UHDM::tf_call* tc,
                             }
                         }
                     }
-                    if (caller_out.empty()) caller_out = import_expression(arg_expr, outer_mapping);
-                    output_targets[param_name] = caller_out;
+                    bool dyn_field = false;
+                    if (caller_out.empty() && arg_expr->VpiType() == vpiHierPath) {
+                        auto hp = any_cast<const hier_path*>(arg_expr);
+                        auto pe = hp->Path_elems();
+                        if (pe && pe->size() >= 2 && (*pe)[0]->VpiType() == vpiBitSelect) {
+                            auto bs = any_cast<const bit_select*>((*pe)[0]);
+                            std::string bn = std::string(bs->VpiName());
+                            RTLIL::SigSpec ix = bs->VpiIndex()
+                                ? import_expression(bs->VpiIndex(), outer_mapping) : RTLIL::SigSpec();
+                            if (!bn.empty() && !ix.empty() && !ix.is_fully_const() &&
+                                !(outer_mapping && outer_mapping->count(bn))) {
+                                dyn_field_targets.push_back({param_name, hp});
+                                dyn_field = true;
+                            }
+                        }
+                    }
+                    if (!dyn_field) {
+                        if (caller_out.empty()) caller_out = import_expression(arg_expr, outer_mapping);
+                        output_targets[param_name] = caller_out;
+                    }
                 }
             }
 
@@ -12735,6 +12760,28 @@ void UhdmImporter::import_tf_call_comb(const UHDM::tf_call* tc,
         inline_task_body_comb(task_stmt, proc, task_mapping, context, "", process_src);
     }
     tf_call_returned = saved_returned;
+
+    for (auto& [param_name, hp] : dyn_field_targets) {
+        auto it = task_mapping.find(param_name);
+        if (it == task_mapping.end() || it->second.empty()) continue;
+        RTLIL::SigSpec outv = it->second;
+        const RTLIL::SigSpec* saved = dyn_write_rhs_override;
+        dyn_write_rhs_override = &outv;
+        // In an arm the helper must get the CASE alone: it prefers `proc`
+        // (the root case) whenever one is given, as the statement path does.
+        bool done = emit_dynamic_array_elem_field_write(hp, hp,
+            target_case ? nullptr : proc, target_case);
+        dyn_write_rhs_override = saved;
+        uhdm_trace("    import_tf_call_comb: output %s -> dynamic element field %s: %s\n",
+            param_name.c_str(), std::string(hp->VpiName()).c_str(), done ? "written" : "NOT handled");
+        if (!done) {
+            // Previous behaviour: assign the imported actual.
+            RTLIL::SigSpec caller_out = import_expression(hp, outer_mapping);
+            if (outv.size() < caller_out.size()) outv.extend_u0(caller_out.size());
+            else if (outv.size() > caller_out.size()) outv = outv.extract(0, caller_out.size());
+            if (!caller_out.empty()) out_actions().push_back(RTLIL::SigSig(caller_out, outv));
+        }
+    }
 
     // Map output params to caller's variables
     for (auto& [param_name, caller_out] : output_targets) {
@@ -17895,6 +17942,16 @@ bool UhdmImporter::emit_dynamic_array_elem_field_write(
         else if (cur.size() > w) cur = cur.extract(0, w);
         return create_compound_op_cell(ot, cur, rhs, asg);
     };
+    // A task / function OUTPUT copied back into `arr[idx].field` has no
+    // UHDM right-hand side: the caller sets dyn_write_rhs_override to the
+    // formal's value and passes the hier_path itself as `rhs_any`.
+    auto dyn_rhs_value = [&](const UHDM::expr* e) -> RTLIL::SigSpec {
+        if (dyn_write_rhs_override) return *dyn_write_rhs_override;
+        return import_expression(e, comb_read_map());
+    };
+    auto dyn_rhs_signed = [&](const UHDM::expr* e) -> bool {
+        return !dyn_write_rhs_override && is_expr_signed(e);
+    };
     if (mode_debug) {
         std::string tys;
         for (auto e : *hp->Path_elems()) tys += UHDM::UhdmName(e->UhdmType()) + "(" + std::string(e->VpiName()) + ") ";
@@ -18334,10 +18391,10 @@ bool UhdmImporter::emit_dynamic_array_elem_field_write(
                             if (rtw && off >= 0 && off + write_w <= rtw->width) {
                                 int pc = expression_context_width;
                                 expression_context_width = write_w;
-                                RTLIL::SigSpec rv = import_expression(rhs_e2, comb_read_map());
+                                RTLIL::SigSpec rv = dyn_rhs_value(rhs_e2);
                                 expression_context_width = pc;
                                 if (rv.size() < write_w)
-                                    rv.extend_u0(write_w, is_expr_signed(rhs_e2));
+                                    rv.extend_u0(write_w, dyn_rhs_signed(rhs_e2));
                                 else if (rv.size() > write_w)
                                     rv = rv.extract(0, write_w);
                                 rv = compound_fold(rv, write_w);
@@ -18353,10 +18410,10 @@ bool UhdmImporter::emit_dynamic_array_elem_field_write(
                         }
                         int prev_ctx2 = expression_context_width;
                         expression_context_width = write_w;
-                        RTLIL::SigSpec rhs2 = import_expression(rhs_e2, comb_read_map());
+                        RTLIL::SigSpec rhs2 = dyn_rhs_value(rhs_e2);
                         expression_context_width = prev_ctx2;
                         if (rhs2.size() < write_w)
-                            rhs2.extend_u0(write_w, is_expr_signed(rhs_e2));
+                            rhs2.extend_u0(write_w, dyn_rhs_signed(rhs_e2));
                         else if (rhs2.size() > write_w)
                             rhs2 = rhs2.extract(0, write_w);
                         rhs2 = compound_fold(rhs2, write_w);
@@ -18501,10 +18558,10 @@ bool UhdmImporter::emit_dynamic_array_elem_field_write(
                     if (!rhs_e3) return false;
                     int prev_ctx3 = expression_context_width;
                     expression_context_width = write_w;
-                    RTLIL::SigSpec rhs3 = import_expression(rhs_e3, comb_read_map());
+                    RTLIL::SigSpec rhs3 = dyn_rhs_value(rhs_e3);
                     expression_context_width = prev_ctx3;
                     if (rhs3.size() < write_w)
-                        rhs3.extend_u0(write_w, is_expr_signed(rhs_e3));
+                        rhs3.extend_u0(write_w, dyn_rhs_signed(rhs_e3));
                     else if (rhs3.size() > write_w)
                         rhs3 = rhs3.extract(0, write_w);
                     rhs3 = compound_fold(rhs3, write_w);
@@ -18894,9 +18951,9 @@ bool UhdmImporter::emit_dynamic_array_elem_field_write(
         if (!rhs_e2) return false;
         int prev_ctx2 = expression_context_width;
         expression_context_width = write_w;
-        RTLIL::SigSpec rhs = import_expression(rhs_e2, comb_read_map());
+        RTLIL::SigSpec rhs = dyn_rhs_value(rhs_e2);
         expression_context_width = prev_ctx2;
-        if (rhs.size() < write_w) rhs.extend_u0(write_w, is_expr_signed(rhs_e2));
+        if (rhs.size() < write_w) rhs.extend_u0(write_w, dyn_rhs_signed(rhs_e2));
         else if (rhs.size() > write_w) rhs = rhs.extract(0, write_w);
         rhs = compound_fold(rhs, write_w);
 
@@ -19020,9 +19077,9 @@ bool UhdmImporter::emit_dynamic_array_elem_field_write(
         if (!rhs_e) return false;
         int prev_ctx = expression_context_width;
         expression_context_width = field_width;
-        RTLIL::SigSpec rhs = import_expression(rhs_e, comb_read_map());
+        RTLIL::SigSpec rhs = dyn_rhs_value(rhs_e);
         expression_context_width = prev_ctx;
-        if (rhs.size() < field_width) rhs.extend_u0(field_width, is_expr_signed(rhs_e));
+        if (rhs.size() < field_width) rhs.extend_u0(field_width, dyn_rhs_signed(rhs_e));
         else if (rhs.size() > field_width) rhs = rhs.extract(0, field_width);
         rhs = compound_fold(rhs, field_width);
         RTLIL::SigSpec lhs_slice = RTLIL::SigSpec(base_wire).extract(off, field_width);
@@ -19108,9 +19165,9 @@ bool UhdmImporter::emit_dynamic_array_elem_field_write(
     if (!rhs_e) return false;
     int prev_ctx = expression_context_width;
     expression_context_width = write_w;
-    RTLIL::SigSpec rhs = import_expression(rhs_e, comb_read_map());
+    RTLIL::SigSpec rhs = dyn_rhs_value(rhs_e);
     expression_context_width = prev_ctx;
-    if (rhs.size() < write_w) rhs.extend_u0(write_w, is_expr_signed(rhs_e));
+    if (rhs.size() < write_w) rhs.extend_u0(write_w, dyn_rhs_signed(rhs_e));
     else if (rhs.size() > write_w) rhs = rhs.extract(0, write_w);
     rhs = compound_fold(rhs, write_w);
 

@@ -1685,8 +1685,10 @@ struct UhdmImporter {
         RTLIL::CaseRule* case_rule);
     bool emit_dynamic_concat_lhs_write(const UHDM::assignment* assign,
         RTLIL::Process* proc, RTLIL::CaseRule* case_rule);
-    // When set, emit_dynamic_packed_select_write writes this value instead of
-    // importing its RHS expression (concat-LHS operand slices).
+    // When set, emit_dynamic_packed_select_write and
+    // emit_dynamic_array_elem_field_write write this value instead of
+    // importing their RHS expression (concat-LHS operand slices; a task
+    // output copied back into `arr[idx].field`).
     const RTLIL::SigSpec* dyn_write_rhs_override = nullptr;
     bool emit_dynamic_unpacked_array_write(
         const UHDM::bit_select* bs,

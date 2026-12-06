@@ -1,0 +1,8 @@
+# The write-back of a task output into `d[ptr].data` must write `d`, not the
+# $shiftx READ of d[ptr] (that wire then had two drivers and `d` was never
+# written, #1840).  Checked BEFORE any opt_clean, which removes the evidence.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+check -assert
+proc
+check -assert
