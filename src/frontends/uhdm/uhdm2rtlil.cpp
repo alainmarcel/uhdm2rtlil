@@ -4438,6 +4438,38 @@ void UhdmImporter::build_elab_index() {
 // An elaborated instance of the same definition as `def`, for the data the
 // AllModules definition view does not carry.  Returns nullptr when the
 // definition is not instantiated anywhere under TopModules.
+bool UhdmImporter::type_bindings_differ_from_definition(const module_inst* inst) {
+    if (!inst || !inst->Parameters() || !uhdm_design || !uhdm_design->AllModules())
+        return false;
+    const module_inst* def = nullptr;
+    for (auto m : *uhdm_design->AllModules())
+        if (m->VpiDefName() == inst->VpiDefName()) { def = m; break; }
+    if (!def || def == inst || !def->Parameters()) return false;
+    auto actual = [](const UHDM::any* p) -> const UHDM::typespec* {
+        auto tp = dynamic_cast<const UHDM::type_parameter*>(p);
+        return (tp && tp->Typespec()) ? tp->Typespec()->Actual_typespec() : nullptr;
+    };
+    for (auto ip : *inst->Parameters()) {
+        if (ip->UhdmType() != uhdmtype_parameter) continue;
+        const UHDM::typespec* its = actual(ip);
+        if (!its) continue;
+        for (auto dp : *def->Parameters()) {
+            if (dp->UhdmType() != uhdmtype_parameter || dp->VpiName() != ip->VpiName())
+                continue;
+            const UHDM::typespec* dts = actual(dp);
+            if (!dts) break;
+            bool same = its == dts ||
+                        (its->UhdmType() == dts->UhdmType() &&
+                         its->VpiLineNo() == dts->VpiLineNo() &&
+                         its->VpiColumnNo() == dts->VpiColumnNo() &&
+                         its->VpiFile() == dts->VpiFile());
+            if (!same) return true;
+            break;
+        }
+    }
+    return false;
+}
+
 const module_inst* UhdmImporter::find_elab_instance(const module_inst* def) {
     if (!def) return nullptr;
     build_elab_index();
@@ -4809,6 +4841,26 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
         log("Importing module: %s (ID: %s)\n", modname.c_str(), ustr(mod_id).c_str());
     
     // Check if module already exists (e.g., from AllModules import)
+    // Created from the DEFINITION (type parameters at their defaults) and now
+    // reached through an elaborated instance that binds a type parameter
+    // differently: the existing body measured every local type over the
+    // defaults (hpdcache's `hpdcache_dir_entry_t`, whose `tag` member is a
+    // `parameter type`, came out 5 bits instead of 48, #1866).  Import this
+    // module again from the instance.
+    if (RTLIL::Module* stale = design->module(mod_id)) {
+        bool is_definition = false;
+        if (uhdm_design && uhdm_design->AllModules())
+            for (auto m : *uhdm_design->AllModules())
+                if (m == uhdm_module) { is_definition = true; break; }
+        if (!is_definition && modules_from_definition_.count(modname) &&
+            type_bindings_differ_from_definition(uhdm_module)) {
+            uhdm_trace("UHDM: %s was imported from its definition with default type "
+                       "parameters; re-importing it from the elaborated instance %s\n",
+                       modname.c_str(), std::string(uhdm_module->VpiFullName()).c_str());
+            modules_from_definition_.erase(modname);
+            design->remove(stale);
+        }
+    }
     if (design->module(mod_id)) {
         // Module already exists, but update wire signedness from the elaborated nets
         // AllModules definitions may have incorrect signedness; the elaborated hierarchy
@@ -4831,6 +4883,9 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
     }
     
     module = design->addModule(mod_id);
+    if (uhdm_design && uhdm_design->AllModules())
+        for (auto m : *uhdm_design->AllModules())
+            if (m == uhdm_module) { modules_from_definition_.insert(modname); break; }
 
     // Mark that cells have not been processed yet (similar to AST frontend)
     module->set_bool_attribute(ID::cells_not_processed);

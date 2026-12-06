@@ -569,6 +569,14 @@ struct UhdmImporter {
     // dropping every cached pointer to the wires it owned first.
     void discard_eval_module(RTLIL::Module* tmp);
     void build_elab_index();
+    // Modules the AllModules (definition) pass created, by RTLIL name.  A
+    // `parameter type` module is named by its PORT widths, so an elaborated
+    // instance whose type binding changes only its INTERNALS (a local struct
+    // over the type parameter) gets the same name as the defaults-only
+    // definition body and used to reuse it (#1866).  import_module re-imports
+    // such a module from the elaborated instance.
+    std::set<std::string> modules_from_definition_;
+    bool type_bindings_differ_from_definition(const UHDM::module_inst* inst);
     const UHDM::module_inst* find_elab_instance(const UHDM::module_inst* def);
     // The elaborated instance whose CHILD CELLS import_module_hierarchy is
     // creating.  A port actual is imported there with `current_instance`

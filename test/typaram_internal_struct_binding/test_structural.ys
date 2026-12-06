@@ -1,0 +1,6 @@
+# The local struct over the bound type parameter is 48 bits wide in the
+# instance, and no port of memctrl is implicitly resized (#1866).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+select -assert-none a:uhdm_port_resized
+select -assert-count 1 w:we s:48 %i
