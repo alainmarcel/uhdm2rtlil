@@ -1,0 +1,10 @@
+# `sel` and `en` reach clock pins only together with a clock of the file: a
+# select and an enable, not clocks the file forgot.  `other` is one
+# (unconstrained).  clk_a and clk_b meet in the multiplexer: clock_mux,
+# unless the file declares the two exclusive or has a generated clock on the
+# output of the multiplexer.
+read_verilog -sv sdc_mux.sv
+hierarchy -check -top sdc_mux
+checkrtl -rule sdc -sdc sdc_mux.sdc -expect sdc 2
+checkrtl -rule sdc -sdc sdc_mux_exclusive.sdc -expect sdc 1
+checkrtl -rule sdc -sdc sdc_mux_generated.sdc -expect sdc 1

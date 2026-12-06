@@ -1,0 +1,78 @@
+==== checkrtl report ====
+
+Clocks: 3 domains, 3 flip-flop bits
+  other                        1 flip-flop bit (1 on the clock itself)
+  {clk_a, sel, clk_b}          1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+  {en, clk_a}                  1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_mux.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 2
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_mux.other  [unconstrained]  sdc_mux.sv:4.30-4.35
+        clock other of the design (1 flip-flop bit and memory ports) is not a clock of sdc_mux.sdc
+    2. sdc_mux.sel  [clock_mux]  sdc_mux.sv:4.37-4.40
+        clocks clk_a and clk_b of the constraints are combined in logic (a clock multiplexer) and
+        clock 1 flip-flop bit (domain {clk_a, sel, clk_b}); the constraints have no
+        create_generated_clock on the output and no set_clock_groups that declares the two exclusive
+
+Summary
+  rule           violations   waived
+  sdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 3 flip-flop bits
+  other                        1 flip-flop bit (1 on the clock itself)
+  {clk_a, sel, clk_b}          1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+  {en, clk_a}                  1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_mux_exclusive.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_mux.other  [unconstrained]  sdc_mux.sv:4.30-4.35
+        clock other of the design (1 flip-flop bit and memory ports) is not a clock of
+        sdc_mux_exclusive.sdc
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 3 flip-flop bits
+  other                        1 flip-flop bit (1 on the clock itself)
+  {clk_a, sel, clk_b}          1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+  {en, clk_a}                  1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_mux_generated.sdc
+  3 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_mux.other  [unconstrained]  sdc_mux.sv:4.30-4.35
+        clock other of the design (1 flip-flop bit and memory ports) is not a clock of
+        sdc_mux_generated.sdc
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====

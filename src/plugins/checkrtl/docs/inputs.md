@@ -72,6 +72,7 @@ error of rule `sdc` (`checks/sdc_check.cc`):
 | `not_generated` | A `create_generated_clock` whose target does not come from its `-source` in the design. |
 | `undeclared_crossing` | Signals go from one clock of the file to another and no `set_clock_groups` declares the two asynchronous (or exclusive): the constraints time those paths as synchronous. One error per pair of clocks, with the number of crossings and how many have no synchronizer. |
 | `same_clock` | Two clocks the file declares asynchronous are one clock in the design. |
+| `clock_mux` | Two clocks of the file are combined in logic (a clock multiplexer) and clock flip-flops, and the file has neither a `create_generated_clock` on the output nor a `set_clock_groups` that declares the two exclusive (or asynchronous). The finding is on the select. |
 | `unknown_clock` | `set_clock_groups` names a clock the file does not define. |
 
 Because the file is the reference, it also changes what the other rules see:
@@ -97,6 +98,10 @@ text, or through `get_pins -of_objects [get_cells -hier -filter {NAME =~ ...}]`.
 A crossing that ends on such a register is not an `undeclared_crossing`, and
 rule `cdc` checks it like any other. An end that matches no register of the
 design is a `no_object`.
+
+A signal that reaches clock pins only together with a clock of the file (the
+select of a clock multiplexer, the enable of a clock gate) is not
+`unconstrained`: it is not a clock the file forgot.
 
 An error on an object that does not exist is on no signal of the design; it
 is listed under the top module with the name of the object.

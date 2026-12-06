@@ -19,6 +19,9 @@
 //                        One error per pair of clocks.  (`cdc` does not
 //                        report those crossings: for the constraints, there
 //                        is nothing to synchronize.)
+//   clock_mux            two clocks of the file are combined in logic and
+//                        clock flip-flops, with no generated clock on the
+//                        output and no set_clock_groups between them.
 //   same_clock           two clocks the file declares asynchronous are one
 //                        clock in the design.
 //   unknown_clock        `set_clock_groups` names a clock the file does not
@@ -29,6 +32,7 @@
 // A clock object is found by name: `[get_ports clk]` is the top-level port
 // `clk`, `[get_pins u_pll/clk_o]` the signal `clk_o` of instance `u_pll`.
 
+#include <algorithm>
 #include <functional>
 #include "../clock_elab.h"
 #include "../constants.h"
@@ -134,6 +138,7 @@ void sdc_bind(Elab &e)
 	std::map<uint32_t, int> feeder_clock; // such a root -> clock of the file
 
 	std::map<uint32_t, int> root_clock; // root -> clock of the file (a master clock wins)
+	std::set<std::set<uint32_t>> generated_on; // the roots under each generated clock of the file
 	for (size_t c = 0; c < sdc->clocks.size(); c++) {
 		const checkrtl_sdc::Clock &clock = sdc->clocks[c];
 		std::string where = stringf("%s:%d", sdc->file, clock.line);
@@ -159,6 +164,8 @@ void sdc_bind(Elab &e)
 				continue;
 			}
 			std::set<uint32_t> roots = roots_of(target);
+			if (clock.generated)
+				generated_on.insert(roots);
 			if (roots.empty()) {
 				bool feeds = false;
 				for (BitId bit : target.bits)
@@ -232,8 +239,56 @@ void sdc_bind(Elab &e)
 		root_clock[it.first] = int(sdc->clocks.size());
 		e.dc.sdc->clocks.push_back(clock);
 	}
+	// A signal that reaches clock pins only together with a clock of the
+	// file is the select of a clock multiplexer or the enable of a clock
+	// gate, not a clock the file forgot.  And two clocks of the file that
+	// reach the same clock pins meet in logic: the constraints have to say
+	// what the clock behind is (create_generated_clock on the output) and
+	// that the two are never active together (set_clock_groups).
+	std::set<uint32_t> alone, with_declared;
+	std::set<std::pair<int, int>> muxed;
+	for (DomainId d = 0; d < e.dc.num_domains(); d++) {
+		const DesignCdc::DomainInfo &info = e.dc.domain(d);
+		std::vector<int> declared;
+		for (uint32_t root : info.roots) {
+			auto clock = root_clock.find(root);
+			if (clock != root_clock.end() && std::find(declared.begin(), declared.end(), clock->second) == declared.end())
+				declared.push_back(clock->second);
+		}
+		for (uint32_t root : info.roots)
+			(declared.empty() ? alone : with_declared).insert(root);
+		if (declared.size() < 2 || info.bits + info.memories == 0)
+			continue;
+		if (generated_on.count(std::set<uint32_t>(info.roots.begin(), info.roots.end())))
+			continue;
+		for (size_t a = 0; a < declared.size(); a++)
+			for (size_t b = a + 1; b < declared.size(); b++) {
+				const checkrtl_sdc::Clock &ca = sdc->clocks[declared[a]], &cb = sdc->clocks[declared[b]];
+				// One of them generated from the other is one clock twice.
+				if ((ca.generated && !cb.generated) || (cb.generated && !ca.generated))
+					continue;
+				if (sdc_asynchronous(*sdc, ca.name, cb.name) || !muxed.insert({std::min(declared[a], declared[b]), std::max(declared[a], declared[b])}).second)
+					continue;
+				// On the select or the enable, when there is one.
+				uint32_t at = info.roots[0];
+				for (uint32_t root : info.roots)
+					if (!root_clock.count(root)) {
+						at = root;
+						break;
+					}
+				auto site = e.dc.root_sites_[at];
+				e.add_finding("sdc", "clock_mux", site.first, site.second,
+					      stringf("clocks %s and %s of the constraints are combined in logic (a clock multiplexer) and clock %d "
+						      "flip-flop bit%s (domain %s); the constraints have no create_generated_clock on the output and "
+						      "no set_clock_groups that declares the two exclusive",
+						      ca.name, cb.name, int(info.bits), info.bits == 1 ? "" : "s", e.dc.domain_name(d)),
+					      {"clock " + ca.name, "clock " + cb.name});
+			}
+	}
 	for (auto &it : root_bits) {
 		if (root_clock.count(it.first) || it.second == 0)
+			continue;
+		if (with_declared.count(it.first) && !alone.count(it.first))
 			continue;
 		auto site = e.dc.root_sites_[it.first];
 		e.add_finding("sdc", "unconstrained", site.first, site.second,
