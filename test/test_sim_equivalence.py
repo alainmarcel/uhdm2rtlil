@@ -991,9 +991,33 @@ VERILATOR_BUILD_TIMEOUT = int(os.environ.get("COSIM_BUILD_TIMEOUT", "1800"))
 VERILATOR_SIM_TIMEOUT = int(os.environ.get("COSIM_SIM_TIMEOUT", "600"))
 
 
+# The group of the step running now.  A CALLER's timeout reaches only this
+# script (run_all_tests.sh wraps it in `timeout -k 10 900`, shorter than the
+# build bound above), and the step's own session is outside that signal's
+# reach: the Verilator compile then survived, re-parented to init, and its
+# cc1plus spun on an obj_dir the next run had deleted (rp32_soc_vfriendly, 30
+# minutes at 100% CPU).  Forward a termination to the group before exiting.
+_ACTIVE_PGID: int | None = None
+
+
+def _kill_active_group(signum, _frame):
+    if _ACTIVE_PGID is not None:
+        try:
+            os.killpg(_ACTIVE_PGID, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    sys.exit(128 + signum)
+
+
+for _sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+    signal.signal(_sig, _kill_active_group)
+
+
 def _run_bounded(cmd, cwd, timeout: int) -> tuple[int, str]:
+    global _ACTIVE_PGID
     proc = subprocess.Popen(cmd, cwd=cwd, text=True, start_new_session=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    _ACTIVE_PGID = proc.pid
     try:
         out, _ = proc.communicate(timeout=timeout)
         return proc.returncode, out
@@ -1004,6 +1028,8 @@ def _run_bounded(cmd, cwd, timeout: int) -> tuple[int, str]:
             pass
         out, _ = proc.communicate()
         return 124, (out or "") + f"\n[{cmd[0]} timed out after {timeout}s]\n"
+    finally:
+        _ACTIVE_PGID = None
 
 
 def main() -> int:
