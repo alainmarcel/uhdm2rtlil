@@ -2,10 +2,10 @@
  "core": "cva6-rv32",
  "status": "ok",
  "top": "cva6",
- "violations": 1462,
+ "violations": 1458,
  "waived": 0,
- "max_violations": 1000,
- "rules": {"dead": 3, "depth": 65, "dftlatch": 3, "dftscore": 6, "dftx": 3, "fsm": 1, "multidriven": 6, "portwidth": 2, "rstenable": 5, "rststyle": 16, "stuck": 9, "testability": 612, "undriven": 42, "unused": 688, "xsource": 1},
+ "max_violations": 0,
+ "rules": {"dead": 3, "depth": 65, "dftlatch": 3, "dftscore": 6, "dftx": 3, "fsm": 1, "multidriven": 2, "portwidth": 2, "rstenable": 5, "rststyle": 16, "stuck": 9, "testability": 612, "undriven": 42, "unused": 688, "xsource": 1},
  "findings": {
   "dead": {
    "hpdcache_mem_req_read_arbiter": [
@@ -211,15 +211,9 @@
    ]
   },
   "multidriven": {
-   "cva6_icache": [
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [21:0]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [43:22]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [65:44]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [87:66]", ""]
-   ],
    "hpdcache_wbuf": [
-    ["multidriven", "$auto$expression.cpp:20963:import_hier_path$ [71:8]", ""],
-    ["multidriven", "$auto$expression.cpp:20963:import_hier_path$ [7:0]", ""]
+    ["multidriven", "$auto$expression.cpp:20989:import_hier_path$ [71:8]", ""],
+    ["multidriven", "$auto$expression.cpp:20989:import_hier_path$ [7:0]", ""]
    ]
   },
   "portwidth": {

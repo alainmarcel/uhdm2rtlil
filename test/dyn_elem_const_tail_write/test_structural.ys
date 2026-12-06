@@ -1,0 +1,8 @@
+# `tag_mirror[vld_addr][i] <= cl_tag_q` used to be lowered as a READ of the
+# element (a $shiftx over every slot) whose output the process then assigned:
+# that wire had two drivers and the array was never written (issue #1840).
+# `check` must find no conflicting drivers before proc.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+check -assert
+select -assert-none t:$shiftx %co1 w:cl_tag_q %ci1 %i

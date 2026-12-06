@@ -2,10 +2,10 @@
  "core": "cva6",
  "status": "ok",
  "top": "cva6",
- "violations": 1669,
+ "violations": 1657,
  "waived": 0,
- "max_violations": 1000,
- "rules": {"dead": 2, "depth": 71, "dftlatch": 4, "dftscore": 6, "dftx": 18, "fsm": 1, "multidriven": 12, "rstenable": 2, "rststyle": 40, "stuck": 11, "testability": 640, "undriven": 21, "unused": 742, "xctrl": 69, "xsource": 30},
+ "max_violations": 0,
+ "rules": {"dead": 2, "depth": 71, "dftlatch": 4, "dftscore": 6, "dftx": 18, "fsm": 1, "rstenable": 2, "rststyle": 40, "stuck": 11, "testability": 640, "undriven": 21, "unused": 742, "xctrl": 69, "xsource": 30},
  "findings": {
   "dead": {
    "ct_vfdsu_ctrl": [
@@ -229,24 +229,6 @@
   "fsm": {
    "load_unit$typaram_1_1_1_1_190_1_1_3_64_203_1_1_64_32_1_1_56_203_1_44_12_1_1_3_131_207_1": [
     ["unreachable", "state_q [3:0]", "load_unit.sv:97.16-97.23"]
-   ]
-  },
-  "multidriven": {
-   "cva6_icache": [
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [131:88]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [175:132]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [43:0]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [87:44]", ""]
-   ],
-   "wt_dcache_mem": [
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [131:88]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [175:132]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [219:176]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [263:220]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [307:264]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [351:308]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [43:0]", ""],
-    ["multidriven", "$auto$expression.cpp:5766:import_expression$ [87:44]", ""]
    ]
   },
   "rstenable": {

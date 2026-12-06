@@ -17042,7 +17042,83 @@ bool UhdmImporter::emit_dynamic_unpacked_array_partial_write(
         w   = std::abs(li - ri) + 1;
         if (off < 0 || w <= 0) return false;
     } else {
-        return false;
+        // `arr[addr][i] = v` with a CONSTANT tail index (an unrolled loop
+        // variable): CVA6 cva6_icache / wt_dcache_mem
+        //     logic [TAG_WIDTH-1:0] tag_mirror[NUM_WORDS-1:0][SET_ASSOC-1:0];
+        //     tag_mirror[vld_addr][i] <= cl_tag_q;
+        // The tail selects a ROW of an inner UNPACKED dim (the element wire
+        // holds all SET_ASSOC tags) or, with one unpacked dim, a BIT of the
+        // packed element (`vld_mirror[vld_addr][i]`).  Neither was
+        // recognised, so the generic LHS import READ the element (a $shiftx
+        // over every slot) and assigned into that read's output: the cell
+        // and the process both drove it (528 multiply-driven bits, issue
+        // #1840) and the mirror was never written.
+        bool sf = force_const_fold;
+        force_const_fold = true;
+        RTLIL::SigSpec ks = import_expression(dynamic_cast<const UHDM::expr*>(sel));
+        force_const_fold = sf;
+        if (!ks.is_fully_const()) return false;
+        int k = ks.as_const().as_int();
+        const UHDM::any* ag = vs->Actual_group();
+        const UHDM::VectorOfrange* ranges = nullptr;
+        const UHDM::array_var* av = dynamic_cast<const UHDM::array_var*>(ag);
+        if (av) {
+            ranges = av->Ranges();
+        } else if (auto an = dynamic_cast<const UHDM::array_net*>(ag)) {
+            ranges = an->Ranges();
+        }
+        if (!ranges || ranges->empty()) return false;
+        auto range_bounds = [&](const UHDM::range* rr, int& lo, int& hi) -> bool {
+            bool sf2 = force_const_fold;
+            force_const_fold = true;
+            RTLIL::SigSpec l = import_expression(rr->Left_expr());
+            RTLIL::SigSpec r = import_expression(rr->Right_expr());
+            force_const_fold = sf2;
+            if (!l.is_fully_const() || !r.is_fully_const()) return false;
+            int a = l.as_const().as_int(), b = r.as_const().as_int();
+            lo = std::min(a, b);
+            hi = std::max(a, b);
+            return true;
+        };
+        std::string eb = expanded_array_base(base_name);
+        if (eb.empty()) eb = base_name;
+        RTLIL::Wire* ew = module->wire(RTLIL::escape_id(
+            eb + "[" + std::to_string(expanded_array_low(base_name)) + "]"));
+        if (!ew) return false;
+        if (ranges->size() == 2) {
+            // Inner unpacked dim: element 0 sits at the LSB of the row wire
+            // (the read path's convention for the same wire).
+            int lo, hi;
+            if (!range_bounds((*ranges)[1], lo, hi)) return false;
+            int cnt = hi - lo + 1;
+            if (cnt <= 0 || ew->width % cnt != 0) return false;
+            int stride = ew->width / cnt;
+            if (k < lo || k > hi) return false;
+            off = (k - lo) * stride;
+            w = stride;
+        } else if (ranges->size() == 1 && av && av->Variables() &&
+                   !av->Variables()->empty()) {
+            // One unpacked dim: a bit of a single-range packed element.
+            auto v0 = dynamic_cast<const UHDM::variables*>((*av->Variables())[0]);
+            const UHDM::logic_typespec* lt = nullptr;
+            if (v0 && v0->Typespec())
+                lt = v0->Typespec()->Actual_typespec<UHDM::logic_typespec>();
+            if (!lt || lt->Elem_typespec() || !lt->Ranges() || lt->Ranges()->size() != 1)
+                return false;
+            const UHDM::range* pr = (*lt->Ranges())[0];
+            int lo, hi;
+            if (!range_bounds(pr, lo, hi)) return false;
+            if (hi - lo + 1 != ew->width || k < lo || k > hi) return false;
+            bool sf3 = force_const_fold;
+            force_const_fold = true;
+            RTLIL::SigSpec l = import_expression(pr->Left_expr());
+            force_const_fold = sf3;
+            bool desc = l.as_const().as_int() == hi;
+            off = desc ? (k - lo) : (hi - k);
+            w = 1;
+        } else {
+            return false;
+        }
     }
 
     return emit_dynamic_unpacked_array_elem_write(
