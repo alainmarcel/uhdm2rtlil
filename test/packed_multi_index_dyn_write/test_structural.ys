@@ -1,0 +1,7 @@
+# The writes must reach `d` / `k`, not the $shiftx READ of the element: no
+# conflicting drivers, checked BEFORE any opt_clean (it hides them, #1852).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+check -assert
+proc
+check -assert

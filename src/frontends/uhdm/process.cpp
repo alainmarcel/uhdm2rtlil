@@ -19353,6 +19353,7 @@ bool UhdmImporter::emit_dynamic_packed_select_write(
     const UHDM::any* actual = nullptr;
     const UHDM::expr* idx0_e = nullptr;      // first (element) index
     const UHDM::any*  idx1_e = nullptr;      // optional second index / ips
+    std::vector<const UHDM::expr*> idx_rest; // indices 2..N-1 when N >= 3
     if (lhs_e->VpiType() == vpiBitSelect) {
         auto bs = any_cast<const bit_select*>(lhs_e);
         base_name = std::string(bs->VpiName());
@@ -19362,10 +19363,20 @@ bool UhdmImporter::emit_dynamic_packed_select_write(
         auto vs = any_cast<const var_select*>(lhs_e);
         base_name = std::string(vs->VpiName());
         actual = vs->Actual_group();
-        if (!vs->Exprs() || vs->Exprs()->empty() || vs->Exprs()->size() > 2)
-            return false;
+        if (!vs->Exprs() || vs->Exprs()->empty()) return false;
         idx0_e = dynamic_cast<const UHDM::expr*>((*vs->Exprs())[0]);
         if (vs->Exprs()->size() == 2) idx1_e = (*vs->Exprs())[1];
+        // THREE or more indices (`d[i][j][cnt] = v` on a 4-D packed array,
+        // OpenTitan keymgr_ctrl's key_state_d, #1852): each index past the
+        // first walks one more declared dimension (see the idx_rest loop).
+        // Plain index expressions only; a part-select tail is not handled.
+        for (size_t k = 1; vs->Exprs()->size() > 2 && k < vs->Exprs()->size(); k++) {
+            auto ek = (*vs->Exprs())[k];
+            if (ek->VpiType() == vpiPartSelect || ek->VpiType() == vpiIndexedPartSelect ||
+                !dynamic_cast<const UHDM::expr*>(ek))
+                return false;
+            idx_rest.push_back(any_cast<const UHDM::expr*>(ek));
+        }
     } else {
         return false;
     }
@@ -19782,7 +19793,54 @@ bool UhdmImporter::emit_dynamic_packed_select_write(
 
     // Inner shift within the element (0 when the whole element is written).
     RTLIL::SigSpec inner_shift = RTLIL::SigSpec(RTLIL::Const(0, shamt_w));
-    if (idx1_e) {
+    if (!idx_rest.empty()) {
+        // N >= 3 indices: index k (k >= 1) selects within declared dimension
+        // k, whose sub-element is the product of the dimensions after it.
+        // Every one of those dimensions must be a constant declared range.
+        if (ranges->size() < idx_rest.size() + 1) return false;
+        int cur_w = elem_w;
+        std::vector<RTLIL::SigSpec> terms;
+        for (size_t k = 0; k < idx_rest.size(); k++) {
+            auto rk = (*ranges)[k + 1];
+            if (!rk->Left_expr() || !rk->Right_expr()) return false;
+            RTLIL::SigSpec ls = import_expression(rk->Left_expr());
+            RTLIL::SigSpec rs = import_expression(rk->Right_expr());
+            if (!ls.is_fully_const() || !rs.is_fully_const()) return false;
+            int l = ls.as_int(), r = rs.as_int();
+            int dsz = std::abs(l - r) + 1;
+            if (dsz < 1 || cur_w % dsz != 0) return false;
+            int sub_w = cur_w / dsz;
+            bool asc = (l < r) && !base_is_unpacked;
+            int hi = std::max(l, r), lo = std::min(l, r);
+            RTLIL::SigSpec ik = import_expression(idx_rest[k], comb_read_map());
+            if (ik.empty()) return false;
+            if (ik.is_fully_const()) {
+                int v = ik.as_const().as_int();
+                int pos = asc ? hi - v : v - lo;
+                if (pos < 0 || pos >= dsz) return false;
+                terms.push_back(RTLIL::SigSpec(RTLIL::Const(pos * sub_w, shamt_w)));
+            } else {
+                shamt_w = std::max(shamt_w, ik.size() + 6);
+                terms.push_back(asc ? make_neg(ik, sub_w, hi) : make_pos(ik, sub_w, lo));
+                any_dynamic = true;
+            }
+            cur_w = sub_w;
+        }
+        write_w = cur_w;
+        RTLIL::SigSpec acc = RTLIL::SigSpec(RTLIL::Const(0, shamt_w));
+        for (auto t : terms) {
+            t.extend_u0(shamt_w, false);
+            if (t.is_fully_const() && t.as_const().as_int() == 0) continue;
+            if (acc.is_fully_const() && acc.as_const().as_int() == 0) { acc = t; continue; }
+            RTLIL::Wire* aw = module->addWire(NEW_ID, shamt_w);
+            module->addAdd(NEW_ID, acc, t, aw, false);
+            acc = RTLIL::SigSpec(aw);
+        }
+        inner_shift = acc;
+        if (mode_debug)
+            uhdm_trace("    dyn_packed_select_write: '%s' %d indices, element %d bits, write %d bits\n",
+                       base_name.c_str(), (int)idx_rest.size() + 1, elem_w, write_w);
+    } else if (idx1_e) {
         // Second selector: a bit inside the element (width 1), or an
         // indexed part select `base +: W` (vpiIndexedPartSelectType 1).
         // A part-select that names ANOTHER SIGNAL is neither: it is the
