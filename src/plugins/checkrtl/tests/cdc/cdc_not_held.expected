@@ -1,0 +1,135 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 59 flip-flop bits
+  clk_a                        33 flip-flop bits (33 on the clock itself)
+  clk_b                        26 flip-flop bits (26 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        59 flip-flop bits (asynchronous, active low)
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_not_held.captured [7:0]  [not_held]  cdc_not_held.sv:7.22-7.30
+        register in clock clk_b captures data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req), but the data is not held until the
+        enable has crossed: data loads a new value on every cycle of its clock
+        from data  cdc_not_held.sv:9.20-9.24
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 59 flip-flop bits
+  clk_a                        33 flip-flop bits (33 on the clock itself)
+  clk_b                        26 flip-flop bits (26 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        59 flip-flop bits (asynchronous, active low)
+
+Violations: 3
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_not_held.captured [7:0]  [not_held]  cdc_not_held.sv:7.22-7.30
+        register in clock clk_b captures data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req), but the data is not held until the
+        enable has crossed: data loads a new value on every cycle of its clock
+        from data  cdc_not_held.sv:9.20-9.24
+    2. cdc_not_held.ok [7:0]  [qualified]  cdc_not_held.sv:7.32-7.34
+        register in clock clk_b captures held, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req): a multi-cycle path formulation, safe as
+        long as the data is held until the enable has crossed
+        from held  cdc_not_held.sv:9.26-9.30
+    3. cdc_not_held.ok2 [7:0]  [qualified]  cdc_not_held.sv:7.36-7.39
+        register in clock clk_b captures held2_q, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req): a multi-cycle path formulation, safe as
+        long as the data is held until the enable has crossed
+        from held2_q  cdc_not_held.sv:9.41-9.48
+
+Summary
+  rule           violations   waived
+  cdc                     3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 59 flip-flop bits
+  clk_a                        33 flip-flop bits (33 on the clock itself)
+  clk_b                        26 flip-flop bits (26 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        59 flip-flop bits (asynchronous, active low)
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_not_held.captured [7:0]  [not_held]  cdc_not_held.sv:7.22-7.30
+        register in clock clk_b captures data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req), but the data is not held until the
+        enable has crossed: data loads a new value on every cycle of its clock
+        from data  cdc_not_held.sv:9.20-9.24
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 59 flip-flop bits
+  clk_a                        33 flip-flop bits (33 on the clock itself)
+  clk_b                        26 flip-flop bits (26 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        59 flip-flop bits (asynchronous, active low)
+
+Violations: 1
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_not_held.captured [7:0]  [not_held]  cdc_not_held.sv:7.22-7.30
+        register in clock clk_b captures data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req), but the data is not held until the
+        enable has crossed: data loads a new value on every cycle of its clock
+        from data  cdc_not_held.sv:9.20-9.24
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 59 flip-flop bits
+  clk_a                        33 flip-flop bits (33 on the clock itself)
+  clk_b                        26 flip-flop bits (26 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst_n                        59 flip-flop bits (asynchronous, active low)
+
+Violations: 3
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. cdc_not_held.captured [7:0]  [not_held]  cdc_not_held.sv:7.22-7.30
+        register in clock clk_b captures data, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req), but the data is not held until the
+        enable has crossed: data loads a new value on every cycle of its clock
+        from data  cdc_not_held.sv:9.20-9.24
+    2. cdc_not_held.ok [7:0]  [qualified]  cdc_not_held.sv:7.32-7.34
+        register in clock clk_b captures held, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req): a multi-cycle path formulation, safe as
+        long as the data is held until the enable has crossed
+        from held  cdc_not_held.sv:9.26-9.30
+    3. cdc_not_held.ok2 [7:0]  [qualified]  cdc_not_held.sv:7.36-7.39
+        register in clock clk_b captures held2_q, from clock clk_a, with no synchronizer, when an
+        enable synchronized from that clock allows it (req): a multi-cycle path formulation, safe as
+        long as the data is held until the enable has crossed
+        from held2_q  cdc_not_held.sv:9.41-9.48
+
+Summary
+  rule           violations   waived
+  cdc                     3        0
+  total                   3        0
+==== end of checkrtl report ====

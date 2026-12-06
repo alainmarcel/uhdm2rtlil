@@ -1,0 +1,19 @@
+# A crossing under an enable synchronized from the clock of the data is the
+# multi-cycle path formulation, hidden without -all (kind qualified).  It is
+# safe only while the data is held: `data` loads on every cycle of clk_a, so
+# what `captured` takes is reported (not_held).  `held` (an enable) and
+# `held2_q` (the hold written in a combinational process) stay qualified.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc_not_held
+checkrtl -rule cdc -expect cdc 1
+checkrtl -rule cdc -all -expect cdc 3
+design -reset
+# and through read_verilog, as processes and as cells
+read_verilog -sv cdc_not_held.sv
+hierarchy -check -top cdc_not_held
+checkrtl -rule cdc -expect cdc 1
+proc
+opt_dff
+checkrtl -rule cdc -expect cdc 1
+checkrtl -rule cdc -all -expect cdc 3

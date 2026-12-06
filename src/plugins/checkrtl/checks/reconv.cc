@@ -21,6 +21,7 @@
 // reported: nothing has combined its bits yet.
 
 #include <functional>
+#include <memory>
 #include "kernel/sigtools.h"
 
 #include "../clock_elab.h"
@@ -240,6 +241,58 @@ static bool is_gray(DesignCdc::Elab &e, const std::string &source)
 	return e.gray_names.count(source) != 0;
 }
 
+// The data inputs of the multiplexer cells of a module, per output net.
+static std::map<CombNode, std::vector<CombNode>> mux_inputs(const ModuleSeq *seq)
+{
+	std::map<CombNode, std::vector<CombNode>> mux_data;
+	for (auto cell : seq->graph().module()->cells())
+		if (cell->type.in(ID($mux), ID($pmux))) {
+			RTLIL::SigSpec y = cell->getPort(ID::Y), a = cell->getPort(ID::A), b = cell->getPort(ID::B);
+			for (int k = 0; k < y.size(); k++) {
+				if (y[k].wire == nullptr)
+					continue;
+				std::vector<CombNode> &from = mux_data[seq->net_of(y[k])];
+				if (a[k].wire != nullptr)
+					from.push_back(seq->net_of(a[k]));
+				for (int j = k; j < b.size(); j += y.size())
+					if (b[j].wire != nullptr)
+						from.push_back(seq->net_of(b[j]));
+			}
+		}
+	return mux_data;
+}
+
+// True when the register can keep its value: it has an enable, or one of
+// the values it loads is its own (through the branches of an `if` or a
+// `case`, in a process or as multiplexer cells).  False: it loads something
+// else on every cycle of its clock.
+static bool keeps_value(const ModuleSeq *seq, const ModuleSeq::Reg &reg, const std::map<CombNode, std::vector<CombNode>> &mux_data)
+{
+	if (reg.enables > 0 || reg.d == DesignCdc::Elab::none)
+		return true;
+	const CombGraph &cg = seq->comb();
+	CombNode own = CombNode(seq->graph().net(reg.q));
+	std::vector<CombNode> todo{reg.d};
+	std::set<CombNode> seen{reg.d};
+	while (!todo.empty()) {
+		CombNode cur = todo.back();
+		todo.pop_back();
+		if (cur == own)
+			return true;
+		for (auto &arc : cg.in(cur))
+			if (arc.copy && !arc.async && seen.insert(arc.to).second)
+				todo.push_back(arc.to);
+		auto mux = mux_data.find(cur);
+		if (mux != mux_data.end())
+			for (CombNode from : mux->second)
+				if (seen.insert(from).second)
+					todo.push_back(from);
+		if (seen.size() > 4096)
+			return true; // not known: assume it can
+	}
+	return false;
+}
+
 // The multi-cycle path formulation: data crosses with no synchronizer and is
 // loaded when an enable allows it, and the enable was synchronized from the
 // clock of the data.  The data has been stable for the time the enable took
@@ -251,6 +304,7 @@ void qualified_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synce
 	using Elab = DesignCdc::Elab;
 	const ModuleSeq *seq = e.dc.instances_[ci].seq;
 	const CombGraph &cg = seq->comb();
+	std::unique_ptr<std::map<CombNode, std::vector<CombNode>>> mux_data; // when a crossing is qualified
 	for (auto &flop : e.single_flops) {
 		if (flop.instance != ci)
 			continue;
@@ -315,6 +369,51 @@ void qualified_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synce
 		if (found == nullptr)
 			continue;
 		DesignFinding &f = e.dc.findings_[flop.finding];
+		// The formulation rests on the data being held while the enable
+		// crosses.  A register of the other clock, in this module, that
+		// the data comes from and that loads a new value on every cycle
+		// does not hold it.
+		if (mux_data == nullptr)
+			mux_data.reset(new std::map<CombNode, std::vector<CombNode>>(mux_inputs(seq)));
+		std::string moving;
+		{
+			std::vector<CombNode> back{reg.d};
+			std::set<CombNode> visited{reg.d};
+			while (moving.empty() && !back.empty() && visited.size() < 4096) {
+				CombNode cur = back.back();
+				back.pop_back();
+				if (cur == own)
+					continue;
+				const std::vector<uint32_t> *regs = seq->regs_driving(cur);
+				if (regs != nullptr && !regs->empty()) {
+					for (uint32_t r : *regs) {
+						DomainId domain = e.ctx[ci].reg_domain[Elab::CLOCK][r];
+						if (std::find(flop.from.begin(), flop.from.end(), domain) != flop.from.end() &&
+						    !keeps_value(seq, seq->regs()[r], *mux_data)) {
+							moving = Elab::bit_name(seq->graph().sigbit(seq->graph().net_bits(seq->graph().net(seq->regs()[r].q))[0]));
+							break;
+						}
+					}
+					continue;
+				}
+				for (auto &arc : cg.in(cur))
+					if (arc.copy && !arc.async && visited.insert(arc.to).second)
+						back.push_back(arc.to);
+				auto mux = mux_data->find(cur);
+				if (mux != mux_data->end())
+					for (CombNode from : mux->second)
+						if (visited.insert(from).second)
+							back.push_back(from);
+			}
+		}
+		if (!moving.empty()) {
+			f.kind = "not_held";
+			size_t cut = f.text.find(", with no synchronizer");
+			f.text = f.text.substr(0, cut) + stringf(", with no synchronizer, when an enable synchronized from that clock allows it (%s), but the data "
+								 "is not held until the enable has crossed: %s loads a new value on every cycle of its clock",
+								 found->source, synchronized_wire(moving));
+			continue;
+		}
 		if (!e.report_all) {
 			f.rule.clear(); // not a finding: shown with -all
 			continue;

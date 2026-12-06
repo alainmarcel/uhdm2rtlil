@@ -86,6 +86,7 @@ instances of a module is one finding that says how many.
 | `logic` | Captured through combinational logic, as a condition, as an enable or reset of a flip-flop cell, or after a choice among sources. |
 | `memory` | A memory written in one clock and read through a clocked port in another. |
 | `qualified` | With `-all` only: a `single_flop` crossing whose register is enabled by a signal synchronized from the clock of the data; or a `logic` crossing (the read multiplexer of an asynchronous FIFO) into a register that holds its value and loads under conditions that are all of its own clock, one of them synchronized from the clock of the data. |
+| `not_held` | A crossing that would be `qualified`, but a register the data comes from, in the same module, loads a new value on every cycle of its clock (no enable, and its own value is not one of the values it loads): the data is not held while the enable crosses. Reported without `-all`. |
 | `sync_enable` | The first flop of a synchronizer has a load enable (Golson, SNUG 2014): while it holds, a metastable value goes round through its own input. Synchronize every cycle and apply the enable after. A synchronous reset is not a load enable, in the source or as the reset pin of a `$sdff` cell. |
 
 What this means in practice:
