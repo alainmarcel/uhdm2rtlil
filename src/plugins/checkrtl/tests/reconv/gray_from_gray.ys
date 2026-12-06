@@ -1,0 +1,13 @@
+# No finding: the bus is a Gray code although `v` of `(v >> 1) ^ v` is
+# written twice.  With -all it is shown as kind `gray`.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top gray_from_gray
+checkrtl -rule cdcbus -expect cdcbus 0
+checkrtl -rule cdcbus -all -expect cdcbus 1
+design -reset
+# and through read_verilog
+read_verilog -sv gray_from_gray.sv
+hierarchy -check -top gray_from_gray
+checkrtl -rule cdcbus -expect cdcbus 0
+checkrtl -rule cdcbus -all -expect cdcbus 1

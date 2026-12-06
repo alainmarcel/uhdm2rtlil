@@ -20,6 +20,7 @@
 // A bus that is synchronized bit by bit and merely passed on as a bus is not
 // reported: nothing has combined its bits yet.
 
+#include <functional>
 #include "kernel/sigtools.h"
 
 #include "../clock_elab.h"
@@ -82,18 +83,55 @@ static std::vector<uint32_t> gray_registers(const ModuleSeq *seq)
 			for (int k = 0; k < y.size(); k++)
 				shifted[y[k]] = {cell, k};
 		}
+	// `v` written twice (`((b + 1) >> 1) ^ (b + 1)`) is two cells until an
+	// optimisation merges them: two bits are the same value when the same
+	// output bit of two cells of one type, with the same parameters, computes
+	// them from the same inputs.
+	dict<RTLIL::SigBit, std::pair<RTLIL::Cell *, std::pair<RTLIL::IdString, int>>> driver;
+	for (auto cell : module->cells())
+		if (cell->type.in(ID($add), ID($sub), ID($not), ID($neg), ID($pos), ID($and), ID($or), ID($xor), ID($xnor)))
+			for (auto &conn : cell->connections())
+				if (cell->output(conn.first)) {
+					RTLIL::SigSpec y = sigmap(conn.second);
+					for (int k = 0; k < y.size(); k++)
+						if (y[k].wire != nullptr)
+							driver[y[k]] = {cell, {conn.first, k}};
+				}
+	std::function<bool(RTLIL::SigBit, RTLIL::SigBit, int)> same = [&](RTLIL::SigBit x, RTLIL::SigBit y, int depth) {
+		if (x == y)
+			return true;
+		auto dx = driver.find(x), dy = driver.find(y);
+		if (depth == 0 || dx == driver.end() || dy == driver.end() || dx->second.second != dy->second.second)
+			return false;
+		RTLIL::Cell *cx = dx->second.first, *cy = dy->second.first;
+		if (cx->type != cy->type || cx->parameters != cy->parameters)
+			return false;
+		for (auto &conn : cx->connections()) {
+			if (cx->output(conn.first))
+				continue;
+			if (!cy->hasPort(conn.first))
+				return false;
+			RTLIL::SigSpec px = sigmap(conn.second), py = sigmap(cy->getPort(conn.first));
+			if (px.size() != py.size())
+				return false;
+			for (int k = 0; k < px.size(); k++)
+				if (!same(px[k], py[k], depth - 1))
+					return false;
+		}
+		return true;
+	};
 	// Bit `k` of `v >> 1`: bit `k + 1` of `v`, or nothing above it.
 	auto is_shift_of = [&](const RTLIL::SigSpec &s, const RTLIL::SigSpec &v) {
 		int n = v.size();
 		for (int k = 0; k < s.size(); k++) {
 			RTLIL::SigBit want = k + 1 < n ? v[k + 1] : RTLIL::SigBit(RTLIL::State::S0);
-			if (s[k] == want)
+			if (same(s[k], want, 2))
 				continue;
 			auto it = shifted.find(s[k]);
 			if (it == shifted.end() || it->second.second != k)
 				return false;
 			RTLIL::SigSpec a = sigmap(it->second.first->getPort(ID::A));
-			if (k + 1 < a.size() ? a[k + 1] != want : want != RTLIL::SigBit(RTLIL::State::S0))
+			if (k + 1 < a.size() ? !same(a[k + 1], want, 2) : want != RTLIL::SigBit(RTLIL::State::S0))
 				return false;
 		}
 		return true;
