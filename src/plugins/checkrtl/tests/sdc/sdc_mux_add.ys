@@ -1,0 +1,18 @@
+# A clock multiplexer with one generated clock per input on its output
+# (create_generated_clock -add, set_clock_groups -physically_exclusive): each
+# generated clock is the input named by its -source, not both, so the two are
+# not one clock of the design (0).  p1_gtx and p2_gtx both come from clk_a:
+# declared asynchronous, they are one clock (same_clock, 1).
+read_verilog -sv sdc_mux_add.sv
+checkrtl_models
+hierarchy -check -top sdc_mux_add
+proc
+flatten
+checkrtl -rule sdc -sdc sdc_mux_add.sdc -expect sdc 0
+checkrtl -rule sdc -sdc sdc_mux_add_same.sdc -expect sdc 1
+design -reset
+# the same in the hierarchy
+read_verilog -sv sdc_mux_add.sv
+hierarchy -check -top sdc_mux_add
+proc
+checkrtl -rule sdc -clock-buffers BUFGMUX_CTRL -sdc sdc_mux_add.sdc -expect sdc 0

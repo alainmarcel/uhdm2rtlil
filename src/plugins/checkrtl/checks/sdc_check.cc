@@ -404,19 +404,31 @@ void sdc_bind(Elab &e)
 			if (!sdc_asynchronous(*sdc, sdc->clocks[a].name, sdc->clocks[b].name))
 				continue;
 			// (root_clock keeps one clock per root: compare the objects)
-			std::set<uint32_t> ra, rb;
-			for (auto &object : sdc->clocks[a].objects) {
-				Bound t = bind(e, object.name);
-				if (t.graph != nullptr)
-					for (uint32_t r : roots_of(t))
-						ra.insert(r);
-			}
-			for (auto &object : sdc->clocks[b].objects) {
-				Bound t = bind(e, object.name);
-				if (t.graph != nullptr)
-					for (uint32_t r : roots_of(t))
-						rb.insert(r);
-			}
+			// A generated clock is the clock that comes from its -source:
+			// on the output of a clock multiplexer, where each input has
+			// its own generated clock (-add), each of them is one input
+			// of the multiplexer and not the other.
+			auto design_roots = [&](const checkrtl_sdc::Clock &clock) -> std::set<uint32_t> {
+				std::set<uint32_t> roots;
+				for (auto &object : clock.objects) {
+					Bound t = bind(e, object.name);
+					if (t.graph != nullptr)
+						for (uint32_t r : roots_of(t))
+							roots.insert(r);
+				}
+				if (clock.generated && !clock.source.name.empty()) {
+					Bound from = bind(e, clock.source.name);
+					std::set<uint32_t> through;
+					if (from.graph != nullptr)
+						for (uint32_t r : roots_of(from))
+							if (roots.count(r))
+								through.insert(r);
+					if (!through.empty())
+						return through;
+				}
+				return roots;
+			};
+			std::set<uint32_t> ra = design_roots(sdc->clocks[a]), rb = design_roots(sdc->clocks[b]);
 			for (uint32_t r : ra)
 				if (rb.count(r)) {
 					auto site = e.dc.root_sites_[r];
