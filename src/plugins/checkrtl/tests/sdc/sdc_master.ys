@@ -1,0 +1,12 @@
+# A clock generated behind a clock multiplexer with -master_clock is that
+# master clock alone, not every clock on the output of the multiplexer:
+# gtx_fwd comes from tx_gtx, so from clk_a, and clk_b and tx_mii, declared
+# asynchronous to the rest, are not the same clock (0).  With -master_clock
+# tx_mii it is clk_b: asynchronous to clk_b and tx_mii, and the same clock (2).
+read_verilog -sv sdc_master.sv
+checkrtl_models
+hierarchy -check -top sdc_master
+proc
+flatten
+checkrtl -rule sdc -sdc sdc_master.sdc -expect sdc 0
+checkrtl -rule sdc -sdc sdc_master_other.sdc -expect sdc 2

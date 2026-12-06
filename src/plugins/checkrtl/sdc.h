@@ -47,6 +47,7 @@ struct Clock {
 	std::vector<Object> objects; // where it is defined; empty for a virtual clock
 	bool generated = false;
 	Object source; // -source of a generated clock
+	std::string master; // -master_clock: the one clock on the source it comes from
 	double period = 0;
 	int line = 0;
 	// For a clock the checker derived at the output of a clock generator:

@@ -408,7 +408,11 @@ void sdc_bind(Elab &e)
 			// on the output of a clock multiplexer, where each input has
 			// its own generated clock (-add), each of them is one input
 			// of the multiplexer and not the other.
-			auto design_roots = [&](const checkrtl_sdc::Clock &clock) -> std::set<uint32_t> {
+			// With -master_clock it is that clock alone, of those on its
+			// source: a clock forwarded from one of the generated clocks of
+			// a multiplexer is not the other input.
+			std::function<std::set<uint32_t>(const checkrtl_sdc::Clock &, int)> design_roots = [&](const checkrtl_sdc::Clock &clock,
+													       int depth) -> std::set<uint32_t> {
 				std::set<uint32_t> roots;
 				for (auto &object : clock.objects) {
 					Bound t = bind(e, object.name);
@@ -416,7 +420,9 @@ void sdc_bind(Elab &e)
 						for (uint32_t r : roots_of(t))
 							roots.insert(r);
 				}
-				if (clock.generated && !clock.source.name.empty()) {
+				if (!clock.generated)
+					return roots;
+				if (!clock.source.name.empty()) {
 					Bound from = bind(e, clock.source.name);
 					std::set<uint32_t> through;
 					if (from.graph != nullptr)
@@ -424,11 +430,22 @@ void sdc_bind(Elab &e)
 							if (roots.count(r))
 								through.insert(r);
 					if (!through.empty())
-						return through;
+						roots = through;
 				}
+				if (!clock.master.empty() && depth < 16)
+					for (auto &master : sdc->clocks)
+						if (master.name == clock.master && &master != &clock) {
+							std::set<uint32_t> through;
+							for (uint32_t r : design_roots(master, depth + 1))
+								if (roots.count(r))
+									through.insert(r);
+							if (!through.empty())
+								roots = through;
+							break;
+						}
 				return roots;
 			};
-			std::set<uint32_t> ra = design_roots(sdc->clocks[a]), rb = design_roots(sdc->clocks[b]);
+			std::set<uint32_t> ra = design_roots(sdc->clocks[a], 0), rb = design_roots(sdc->clocks[b], 0);
 			for (uint32_t r : ra)
 				if (rb.count(r)) {
 					auto site = e.dc.root_sites_[r];

@@ -1,0 +1,51 @@
+==== checkrtl report ====
+
+Clocks: 3 domains, 9 flip-flop bits
+  clk_a                        2 flip-flop bits (2 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+  {clk_b, clk_a}               5 flip-flop bits (0 on the clock itself, 5 on a gated clock)
+      clock gate enable computed from register u_mux.s0
+      clock gate enable computed from register u_mux.s1
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   9 flip-flop bits
+
+Constraints: sdc_master.sdc
+  5 clocks, 0 case-analysis bits (15 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 9 flip-flop bits
+  clk_a                        2 flip-flop bits (2 on the clock itself)
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+  {clk_b, clk_a}               5 flip-flop bits (0 on the clock itself, 5 on a gated clock)
+      clock gate enable computed from register u_mux.s0
+      clock gate enable computed from register u_mux.s1
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   9 flip-flop bits
+
+Constraints: sdc_master_other.sdc
+  5 clocks, 0 case-analysis bits (15 nets constant)
+
+Violations: 2
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_master.clk_b  [same_clock]  sdc_master.sv:11.39-11.44
+        clocks clk_b and gtx_fwd are declared asynchronous by the constraints, but both are this
+        clock in the design
+    2. sdc_master.clk_b  [same_clock]  sdc_master.sv:11.39-11.44
+        clocks tx_mii and gtx_fwd are declared asynchronous by the constraints, but both are this
+        clock in the design
+
+Summary
+  rule           violations   waived
+  sdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====

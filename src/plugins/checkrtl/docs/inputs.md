@@ -71,7 +71,7 @@ error of rule `sdc` (`checks/sdc_check.cc`):
 | `not_a_clock` | A clock of the file is on a signal that clocks no flip-flop. |
 | `not_generated` | A `create_generated_clock` whose target does not come from its `-source` in the design. |
 | `undeclared_crossing` | Signals go from one clock of the file to another and no `set_clock_groups` declares the two asynchronous (or exclusive): the constraints time those paths as synchronous. One error per pair of clocks, with the number of crossings and how many have no synchronizer. |
-| `same_clock` | Two clocks the file declares asynchronous are one clock in the design. A generated clock is the clock that reaches it through its `-source`: the generated clocks of the two inputs of a clock multiplexer (`-add`) are two clocks. |
+| `same_clock` | Two clocks the file declares asynchronous are one clock in the design. A generated clock is the clock that reaches it through its `-source`: the generated clocks of the two inputs of a clock multiplexer (`-add`) are two clocks. With `-master_clock` it is that clock alone: a clock forwarded from one of them is not the other. |
 | `clock_mux` | Two clocks of the file are combined in logic (a clock multiplexer) and clock flip-flops, and the file has neither a `create_generated_clock` on the output nor a `set_clock_groups` that declares the two exclusive (or asynchronous). The finding is on the select. |
 | `unknown_clock` | `set_clock_groups` names a clock the file does not define. |
 

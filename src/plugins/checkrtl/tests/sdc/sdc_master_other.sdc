@@ -1,0 +1,7 @@
+create_clock -period 8.0 -name clk_a [get_ports clk_a]
+create_clock -period 40.0 -name clk_b [get_ports clk_b]
+create_generated_clock -name tx_gtx -divide_by 1 -source [get_pins u_mux/I0] [get_pins u_mux/O]
+create_generated_clock -name tx_mii -divide_by 1 -add -master_clock clk_b -source [get_pins u_mux/I1] [get_pins u_mux/O]
+set_clock_groups -physically_exclusive -group [get_clocks tx_gtx] -group [get_clocks tx_mii]
+set_clock_groups -asynchronous -group [get_clocks {clk_b tx_mii}]
+create_generated_clock -name gtx_fwd -invert -divide_by 1 -add -master_clock tx_mii -source [get_pins u_oddr/C] [get_ports gtxc]

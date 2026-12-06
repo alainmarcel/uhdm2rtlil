@@ -226,7 +226,11 @@ std::string load_sdc(const std::string &path, Sdc &sdc)
 					clock.name = value.text;
 				else if (w.text == "-period" && value.kind == Word::Text)
 					clock.period = atof(value.text.c_str());
-				else if (w.text == "-source") {
+				else if (w.text == "-master_clock") {
+					std::vector<std::string> master = names_of(value);
+					if (!master.empty())
+						clock.master = master[0];
+				} else if (w.text == "-source") {
 					std::vector<Object> source;
 					objects_of(value, Object::Unknown, source);
 					if (!source.empty())
