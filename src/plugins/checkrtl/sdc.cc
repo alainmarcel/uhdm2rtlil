@@ -141,6 +141,11 @@ void objects_of(const Word &w, Object::Kind kind, std::vector<Object> &out)
 				// the name of the pin when a filter gives one.
 				size_t first = out.size();
 				objects_of(w.words[++a], k, out);
+				if (query == "get_clocks")
+					for (size_t o = first; o < out.size(); o++) {
+						out[o].kind = Object::Clock;
+						out[o].clocks_of = true;
+					}
 				if (!pin.empty())
 					for (size_t o = first; o < out.size(); o++)
 						out[o].name += "/" + pin;
@@ -166,7 +171,7 @@ std::vector<std::string> names_of(const Word &w)
 	objects_of(w, Object::Clock, objects);
 	std::vector<std::string> names;
 	for (auto &o : objects)
-		names.push_back(o.name);
+		names.push_back(o.clocks_of ? kClocksOf + o.name : o.name);
 	return names;
 }
 
@@ -344,9 +349,9 @@ std::string load_sdc(const std::string &path, Sdc &sdc)
 				ClockCut clocks;
 				clocks.line = command_line;
 				for (auto &object : from)
-					clocks.from.push_back(object.name);
+					clocks.from.push_back(object.clocks_of ? kClocksOf + object.name : object.name);
 				for (auto &object : cut.to)
-					clocks.to.push_back(object.name);
+					clocks.to.push_back(object.clocks_of ? kClocksOf + object.name : object.name);
 				sdc.clock_cuts.push_back(std::move(clocks));
 				return;
 			}

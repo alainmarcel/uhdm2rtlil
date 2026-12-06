@@ -252,6 +252,59 @@ void sdc_bind(Elab &e)
 		root_clock[it.first] = int(sdc->clocks.size());
 		e.dc.sdc->clocks.push_back(clock);
 	}
+	// `get_clocks -of_objects x`: the clocks the file defines on `x`, or
+	// the clock of the design signal behind it (a derived clock has no
+	// definition to look at).
+	auto clocks_of = [&](std::vector<std::string> &names, int line) {
+		std::vector<std::string> resolved;
+		for (auto &name : names) {
+			if (name.empty() || name[0] != checkrtl_sdc::kClocksOf) {
+				resolved.push_back(name);
+				continue;
+			}
+			const std::string object = name.substr(1);
+			std::vector<std::string> found;
+			for (auto &clock : sdc->clocks)
+				for (auto &on : clock.objects)
+					if (on.name == object)
+						found.push_back(clock.name);
+			if (found.empty()) {
+				Bound b = bind(e, object);
+				if (b.graph == nullptr) {
+					error("no_object", object,
+					      stringf("`get_clocks -of_objects %s` (%s:%d): `%s` is not in the design: %s", object, sdc->file, line,
+						      object, b.why));
+					continue;
+				}
+				for (uint32_t root : roots_of(b)) {
+					auto clock = root_clock.find(root);
+					if (clock != root_clock.end())
+						found.push_back(sdc->clocks[clock->second].name);
+				}
+			}
+			if (found.empty())
+				error("unknown_clock", object,
+				      stringf("`get_clocks -of_objects %s` (%s:%d): the constraints have no clock on `%s`", object, sdc->file, line,
+					      object));
+			for (auto &clock : found)
+				if (std::find(resolved.begin(), resolved.end(), clock) == resolved.end())
+					resolved.push_back(clock);
+		}
+		names = resolved;
+	};
+	for (auto &command : e.dc.sdc->groups)
+		for (auto &group : command.groups)
+			clocks_of(group, command.line);
+	for (auto &cut : e.dc.sdc->clock_cuts) {
+		bool had_from = !cut.from.empty(), had_to = !cut.to.empty();
+		clocks_of(cut.from, cut.line);
+		clocks_of(cut.to, cut.line);
+		// An end that names no clock cuts nothing (an empty side would be
+		// every clock).
+		if ((had_from && cut.from.empty()) || (had_to && cut.to.empty()))
+			cut.from = cut.to = {std::string(1, checkrtl_sdc::kClocksOf)};
+	}
+
 	// A signal that reaches clock pins only together with a clock of the
 	// file is the select of a clock multiplexer or the enable of a clock
 	// gate, not a clock the file forgot.  And two clocks of the file that

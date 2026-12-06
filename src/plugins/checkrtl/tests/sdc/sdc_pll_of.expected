@@ -1,0 +1,67 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+  clk_pll                      1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_pll_of.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+  clk_pll                      1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_pll_of_cut.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 3 flip-flop bits
+  clk_b                        2 flip-flop bits (2 on the clock itself)
+  clk_pll                      1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   3 flip-flop bits
+
+Constraints: sdc_pll_of_bad.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 3
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_pll_of.sync_reg [0]  [undeclared_crossing]  sdc_pll_of.sv:11.40-11.48
+        1 signal of clock clk_pll is captured in clock clk_b (0 with no synchronizer), and the
+        constraints do not declare the two clocks asynchronous (set_clock_groups): these paths are
+        timed as synchronous; this is the first of them
+    2. sdc_pll_of.u_none/O  [no_object]
+        `get_clocks -of_objects u_none/O` (sdc_pll_of_bad.sdc:4): `u_none/O` is not in the design:
+        no instance `u_none` in the top module
+    3. sdc_pll_of.u_pll/RST  [unknown_clock]
+        `get_clocks -of_objects u_pll/RST` (sdc_pll_of_bad.sdc:3): the constraints have no clock on
+        `u_pll/RST`
+
+Summary
+  rule           violations   waived
+  sdc                     3        0
+  total                   3        0
+==== end of checkrtl report ====

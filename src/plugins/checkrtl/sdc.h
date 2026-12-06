@@ -40,6 +40,9 @@ namespace checkrtl_sdc {
 struct Object {
 	enum Kind { Port, Pin, Net, Clock, Unknown } kind = Unknown;
 	std::string name; // `clk`, `u_a/u_b/q`, `data[3]`
+	// `get_clocks -of_objects <pin, port or net>`: the clocks on `name`,
+	// known once the clocks are found in the design.
+	bool clocks_of = false;
 };
 
 struct CaseAnalysis {
@@ -60,6 +63,10 @@ struct Clock {
 	// the clock of the file at its input.  -1 otherwise.
 	int derived_from = -1;
 };
+
+// In a list of clock names, `get_clocks -of_objects x` is kept as this
+// character and `x` until the design says which clocks are on `x`.
+const char kClocksOf = '\x01';
 
 struct ClockGroups {
 	std::string relation; // asynchronous, logically_exclusive, physically_exclusive

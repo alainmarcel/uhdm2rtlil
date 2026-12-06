@@ -86,6 +86,11 @@ Because the file is the reference, it also changes what the other rules see:
   `undeclared_crossing` instead of a `cdc` finding per register. A domain
   that is no clock of the file (`unconstrained`) keeps its `cdc` findings.
 
+A clock can be named by where it is: `get_clocks -of_objects [get_pins
+u_pll/CLKOUT0]` is the clock (or clocks) the file defines on that pin, port
+or net, or the clock derived there at the output of a clock generator. A
+signal with no clock of the file on it is an `unknown_clock`.
+
 `set_clock_groups` follows SDC: clocks in different `-group`s of one command
 are asynchronous to each other; with a single `-group`, its clocks are
 asynchronous to every other clock.

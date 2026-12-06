@@ -1,0 +1,14 @@
+# The clock on the output of the PLL has no definition in the file: the
+# timing tool derives it.  `get_clocks -of_objects [get_pins
+# u_pll/CLKOUT0]` is that clock, so the groups declare its crossing to clk_b
+# (0).  The same through a variable and a false path between the clocks,
+# with clk_b named by its port (0).  A pin that carries no clock is an
+# unknown_clock and a pin that is not in the design a no_object; the
+# crossing is then undeclared (3).
+read_verilog -sv sdc_pll_of.sv
+hierarchy -check -top sdc_pll_of
+proc
+opt_dff
+checkrtl -rule sdc -rule cdc -sdc sdc_pll_of.sdc -expect sdc 0 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_pll_of_cut.sdc -expect sdc 0 -expect cdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_pll_of_bad.sdc -expect sdc 3 -expect cdc 0
