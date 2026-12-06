@@ -1,0 +1,35 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 8
+
+  portwidth: a signal connected to a wider port
+    1. dut.sx [2:0]  [input]  dut.sv:11.59-11.61
+        3 bits wide, connected to the 4-bit input port u_implicit.s: extended by 1 bit
+    2. dut.sx [2:0]  [input]  dut.sv:11.59-11.61
+        3 bits wide, connected to the 4-bit input port u_mixed.s: extended by 1 bit
+    3. dut.x [4:0]  [input]  dut.sv:11.31-11.32
+        5 bits wide, connected to the 16-bit input port u_explicit.offset: extended by 11 bits
+    4. dut.x [4:0]  [input]  dut.sv:11.31-11.32
+        5 bits wide, connected to the 16-bit input port u_implicit.offset: extended by 11 bits
+    5. dut.x [4:0]  [input]  dut.sv:11.31-11.32
+        5 bits wide, connected to the 16-bit input port u_mixed.offset: extended by 11 bits
+    6. dut.z3 [1:0]  [output]  dut.sv:13.63-13.65
+        2 bits wide, connected to the 4-bit output port u_out.z: the upper 2 bits of the port are
+        lost
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. sub#(W=8).s [3:2]  [unused]  dut.sv:6.79-6.80
+        input port is never used (2 bits) [same net as \z [2]]
+    2. sub#(W=8).z [3:2]  [unused]  dut.sv:7.76-7.77
+        output port is not read by any instance of the module (2 bits) [same net as \s [2]]
+
+Summary
+  rule           violations   waived
+  portwidth               6        0
+  unused                  2        0
+  total                   8        0
+==== end of checkrtl report ====

@@ -3422,6 +3422,45 @@ bool UhdmImporter::slice_instance_array_actual(const UHDM::module_inst* uhdm_ins
     return true;
 }
 
+void UhdmImporter::mark_port_resized(RTLIL::Cell* cell, const std::string& port, int actual_w) {
+    if (!cell) return;
+    RTLIL::IdString key = uid("\\uhdm_port_resized");
+    std::string pn = RTLIL::unescape_id(port);
+    std::string cur = cell->has_attribute(key) ? cell->get_string_attribute(key) : "";
+    // One entry per port: a port marked at the widening site is not marked
+    // again by the post-pass.
+    std::string pfx = pn + ":";
+    size_t pos = 0;
+    while (pos < cur.size()) {
+        size_t end = cur.find(' ', pos);
+        if (end == std::string::npos) end = cur.size();
+        if (cur.compare(pos, pfx.size(), pfx) == 0) return;
+        pos = end + 1;
+    }
+    cell->set_string_attribute(key, cur.empty() ? pfx + std::to_string(actual_w)
+                                                : cur + " " + pfx + std::to_string(actual_w));
+}
+
+void UhdmImporter::mark_implicit_port_resizes() {
+    RTLIL::IdString marked = uid("\\uhdm_ports_marked");
+    for (auto* mod : design->modules()) {
+        if (preexisting_modules_.count(mod)) continue;
+        mod->set_bool_attribute(marked);
+        for (auto* cell : mod->cells()) {
+            if (cell->type.str()[0] == '$' && cell->type.str().rfind("$paramod", 0) != 0)
+                continue;   // an internal cell, not an instance
+            RTLIL::Module* child = design->module(cell->type);
+            if (!child) continue;
+            for (auto& conn : cell->connections()) {
+                RTLIL::Wire* pw = child->wire(conn.first);
+                if (!pw || !pw->port_id) continue;
+                if (conn.second.size() != 0 && conn.second.size() != pw->width)
+                    mark_port_resized(cell, ustr(conn.first), conn.second.size());
+            }
+        }
+    }
+}
+
 void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
     uhdm_trace("UHDM: import_instance called for '%s' of type '%s'\n", 
         std::string(uhdm_inst->VpiName()).c_str(), 

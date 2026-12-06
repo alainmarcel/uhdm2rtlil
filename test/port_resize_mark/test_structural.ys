@@ -1,0 +1,15 @@
+# Implicitly resized port actuals are marked, explicit pads are not (#1843).
+# Every module read_uhdm creates is stamped `uhdm_ports_marked`; a module read
+# by ANOTHER frontend first is not (checked before `hierarchy` deletes it).
+read_verilog -sv <<EOT
+module other_frontend (input [3:0] a, output [3:0] b); assign b = a; endmodule
+EOT
+read_uhdm slpp_all/surelog.uhdm
+select -assert-mod-count 1 dut A:uhdm_ports_marked %i
+select -assert-mod-count 0 other_frontend A:uhdm_ports_marked %i
+hierarchy -check -top dut
+select -assert-none c:u_explicit a:uhdm_port_resized %i
+select -assert-count 1 c:u_implicit a:uhdm_port_resized=*offset:5* %i
+select -assert-count 1 c:u_implicit a:uhdm_port_resized=*s:3* %i
+select -assert-count 1 c:u_out a:uhdm_port_resized=z:2 %i
+select -assert-count 1 c:u_mixed a:uhdm_port_resized=s:3 %i
