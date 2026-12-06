@@ -2,10 +2,10 @@
  "core": "cva6-hpdcache",
  "status": "ok",
  "top": "cva6",
- "violations": 1950,
+ "violations": 1931,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"dead": 5, "depth": 84, "dftlatch": 3, "dftscore": 6, "dftx": 21, "fsm": 1, "portwidth": 20, "rstenable": 4, "rststyle": 24, "stuck": 11, "testability": 843, "undriven": 32, "unused": 796, "xctrl": 69, "xsource": 31},
+ "rules": {"dead": 5, "depth": 85, "dftlatch": 3, "dftscore": 6, "dftx": 27, "fsm": 1, "portwidth": 2, "rstenable": 4, "rststyle": 24, "stuck": 11, "testability": 843, "undriven": 28, "unused": 792, "xctrl": 69, "xsource": 31},
  "findings": {
   "dead": {
    "ct_vfdsu_ctrl": [
@@ -16,7 +16,7 @@
     ["instance", "gnt_index_o", "hpdcache_mem_req_read_arbiter.sv:50.39-50.50"]
    ],
    "hpdcache_memctrl": [
-    ["instance", "data_flush_read_data_o [127:0]", "hpdcache_memctrl.sv:167.49-167.71"],
+    ["instance", "data_flush_read_data_o [63:0]", "hpdcache_memctrl.sv:167.49-167.71"],
     ["instance", "data_flush_row_data [127:0]", "hpdcache_memctrl.sv:1055.9-1055.28"]
    ]
   },
@@ -111,6 +111,9 @@
     ["path", "gnt_q [0]", "hpdcache_fxarb.sv:47.25-47.30"],
     ["path", "gnt_q [0]", "hpdcache_fxarb.sv:47.25-47.30"],
     ["path", "gnt_q [0]", "hpdcache_fxarb.sv:47.25-47.30"]
+   ],
+   "hpdcache_lfsr": [
+    ["path", "lfsr_q [0]", "hpdcache_lfsr.sv:63.8-63.14"]
    ],
    "hpdcache_memctrl": [
     ["path", "dir_req_set_q [0]", "hpdcache_memctrl.sv:306.51-306.64"]
@@ -226,11 +229,11 @@
    "cva6": [
     ["design", "clk_i", "cva6.sv:320.17-320.22"]
    ],
+   "hpdcache_ctrl": [
+    ["module", "cmo_valid_max_set_q [0]", "hpdcache_ctrl.sv:1622.20-1622.39"]
+   ],
    "hpdcache_decoder": [
     ["module", "en_i", "hpdcache_decoder.sv:40.20-40.24"]
-   ],
-   "hpdcache_wbuf": [
-    ["module", "wbuf_data_valid_q [0]", "hpdcache_wbuf.sv:183.49-183.66"]
    ],
    "raw_checker": [
     ["module", "clk_i", "raw_checker.sv:16.17-16.22"]
@@ -266,11 +269,15 @@
     ["assigned_x", "mid_pipe_dest_exp_q [0]", "fpnew_cast_multi.sv:334.63-334.82"]
    ],
    "hpdcache_ctrl": [
-    ["assigned_x", "st1_req_q [7]", "hpdcache_ctrl.sv:301.30-301.39"]
-   ],
-   "hpdcache_wbuf": [
-    ["undriven", "wbuf_data_q [0]", "hpdcache_wbuf.sv:184.49-184.60"],
-    ["undriven", "wbuf_data_q [0]", "hpdcache_wbuf.sv:184.49-184.60"]
+    ["assigned_x", "st1_req_q [7]", "hpdcache_ctrl.sv:301.30-301.39"],
+    ["memory", "st2_dir_updt_q", "hpdcache_ctrl.sv:320.30-320.44"],
+    ["memory", "st2_dir_updt_q", "hpdcache_ctrl.sv:320.30-320.44"],
+    ["memory", "st2_dir_updt_q", "hpdcache_ctrl.sv:320.30-320.44"],
+    ["memory", "st2_dir_updt_q", "hpdcache_ctrl.sv:320.30-320.44"],
+    ["memory", "st2_dir_updt_q", "hpdcache_ctrl.sv:320.30-320.44"],
+    ["memory", "st2_dir_updt_q", "hpdcache_ctrl.sv:320.30-320.44"],
+    ["memory", "st2_dir_updt_q", "hpdcache_ctrl.sv:320.30-320.44"],
+    ["memory", "st2_dir_updt_q", "hpdcache_ctrl.sv:320.30-320.44"]
    ],
    "tc_sram": [
     ["memory", "rdata_q [0]", "tc_sram.sv:108.38-108.45"]
@@ -282,28 +289,6 @@
    ]
   },
   "portwidth": {
-   "hpdcache_memctrl": [
-    ["truncated", "data_flush_read_data_o [127:0]", "hpdcache_memctrl.sv:167.49-167.71"],
-    ["truncated", "gen_dir_sram[0].dir_sram.rdata", ""],
-    ["truncated", "gen_dir_sram[0].dir_sram.wdata", ""],
-    ["truncated", "gen_dir_sram[1].dir_sram.rdata", ""],
-    ["truncated", "gen_dir_sram[1].dir_sram.wdata", ""],
-    ["truncated", "gen_dir_sram[2].dir_sram.rdata", ""],
-    ["truncated", "gen_dir_sram[2].dir_sram.wdata", ""],
-    ["truncated", "gen_dir_sram[3].dir_sram.rdata", ""],
-    ["truncated", "gen_dir_sram[3].dir_sram.wdata", ""],
-    ["truncated", "gen_dir_sram[4].dir_sram.rdata", ""],
-    ["truncated", "gen_dir_sram[4].dir_sram.wdata", ""],
-    ["truncated", "gen_dir_sram[5].dir_sram.rdata", ""],
-    ["truncated", "gen_dir_sram[5].dir_sram.wdata", ""],
-    ["truncated", "gen_dir_sram[6].dir_sram.rdata", ""],
-    ["truncated", "gen_dir_sram[6].dir_sram.wdata", ""],
-    ["truncated", "gen_dir_sram[7].dir_sram.rdata", ""],
-    ["truncated", "gen_dir_sram[7].dir_sram.wdata", ""]
-   ],
-   "hpdcache_miss_handler": [
-    ["truncated", "refill_fifo_resp_data_rdata [127:0]", "hpdcache_miss_handler.sv:211.30-211.57"]
-   ],
    "hpdcache_rtab": [
     ["truncated", "pop_try_req [154:0]", "hpdcache_rtab.sv:212.34-212.45"],
     ["truncated", "req_q [619:0]", "hpdcache_rtab.sv:149.34-149.39"]
@@ -311,7 +296,7 @@
   },
   "rstenable": {
    "hpdcache_regbank_wbyteenable_1rw": [
-    ["follower", "rdata [127:0]", "hpdcache_regbank_wbyteenable_1rw.sv:40.36-40.41"]
+    ["follower", "rdata [511:0]", "hpdcache_regbank_wbyteenable_1rw.sv:40.36-40.41"]
    ],
    "hwpf_stride": [
     ["follower", "csr_throttle_q [31:0]", "hwpf_stride.sv:112.28-112.42"]
@@ -1001,12 +986,12 @@
     ["observability", "req_i [1]", "hpdcache_mem_to_axi_write.sv:39.43-39.48"]
    ],
    "hpdcache_memctrl": [
-    ["controllability", "cmo_hit [0]", "hpdcache_memctrl.sv:647.27-647.34"],
+    ["controllability", "dir_cmo_check_nline_hit_way_o [0]", "hpdcache_memctrl.sv:96.49-96.78"],
     ["observability", "dir_err_set_i [0]", "hpdcache_memctrl.sv:126.49-126.62"],
     ["observability", "dir_err_way_i [0]", "hpdcache_memctrl.sv:127.49-127.62"],
     ["observability", "dir_err_wdata_i [0]", "hpdcache_memctrl.sv:131.49-131.64"],
-    ["controllability", "inval_hit [0]", "hpdcache_memctrl.sv:648.27-648.36"],
-    ["controllability", "req_hit [0]", "hpdcache_memctrl.sv:646.27-646.34"]
+    ["controllability", "dir_hit_way_o [0]", "hpdcache_memctrl.sv:59.49-59.62"],
+    ["controllability", "dir_inval_hit_way [0]", "hpdcache_memctrl.sv:355.48-355.65"]
    ],
    "hpdcache_miss_handler": [
     ["observability", "mem_req_ready_i", "hpdcache_miss_handler.sv:135.35-135.50"],
@@ -1495,12 +1480,6 @@
     ["undriven", "data_read_words [447:385]", "hpdcache_memctrl.sv:973.79-973.94"],
     ["undriven", "data_read_words [511:449]", "hpdcache_memctrl.sv:973.79-973.94"],
     ["undriven", "data_read_words [63:1]", "hpdcache_memctrl.sv:973.79-973.94"]
-   ],
-   "hpdcache_wbuf": [
-    ["undriven", "$\\wbuf_data_write$func$hpdcache_wbuf.sv:553$.wbuf_ret_be[15:0]$ [15:8]", "hpdcache_wbuf.sv:553.13-559.26"],
-    ["undriven", "$\\wbuf_data_write$func$hpdcache_wbuf.sv:553$.wbuf_ret_data[127:0]$ [127:64]", "hpdcache_wbuf.sv:553.13-559.26"],
-    ["undriven", "write_be [15:1]", "hpdcache_wbuf.sv:231.49-231.57"],
-    ["undriven", "write_data [63:0]", "hpdcache_wbuf.sv:230.49-230.59"]
    ],
    "issue_read_operands$typaram_1_1_1_1_438_438_32_1_1_3860_207_2_64_64_64_1_1_1_1_1_1_32_67_1_1_1_1_1_1_2_3_1_1_1_1_32_64_1_4_1_99_1_1_197_1_68_1_1_1_3_10_128_2_2_1_64_64_6": [
     ["undriven", "operand_c_gpr [63:0]", "issue_read_operands.sv:153.59-153.72"],
@@ -2090,7 +2069,7 @@
     ["unconnected", "flush_alloc_nline [51:0]", "hpdcache.sv:325.28-325.45"],
     ["unconnected", "flush_alloc_way [7:0]", "hpdcache.sv:326.28-326.43"],
     ["unused", "flush_check_nline [51:0]", "hpdcache.sv:321.28-321.45"],
-    ["unused", "flush_data_read_data [127:0]", "hpdcache.sv:331.28-331.48"],
+    ["unused", "flush_data_read_data [63:0]", "hpdcache.sv:331.28-331.48"],
     ["unused", "mem_req_write_flush_data_ready", "hpdcache.sv:386.28-386.58"],
     ["unused", "mem_req_write_flush_ready", "hpdcache.sv:382.28-382.53"]
    ],
@@ -2111,15 +2090,15 @@
     ["unused", "cfg_scrub_restart_i", "hpdcache_ctrl.sv:244.35-244.54"],
     ["unused", "cmo_core_rsp_i [0]", "hpdcache_ctrl.sv:229.35-229.49"],
     ["unused", "cmo_flush_all_i", "hpdcache_ctrl.sv:204.35-204.50"],
-    ["unused", "err_dat_rdata_d [127:0]", "hpdcache_ctrl.sv:337.47-337.62"],
-    ["unconnected", "err_dat_rdata_q [127:0]", "hpdcache_ctrl.sv:337.30-337.45"],
+    ["unused", "err_dat_rdata_d [63:0]", "hpdcache_ctrl.sv:337.47-337.62"],
+    ["unconnected", "err_dat_rdata_q [63:0]", "hpdcache_ctrl.sv:337.30-337.45"],
     ["unused", "err_dir_rdata_d [47:0]", "hpdcache_ctrl.sv:333.47-333.62"],
     ["unconnected", "err_dir_rdata_q [47:0]", "hpdcache_ctrl.sv:333.30-333.45"],
     ["unconnected", "err_way_d [7:0]", "hpdcache_ctrl.sv:330.41-330.50"],
     ["unused", "flush_alloc_nline_o [51:0]", "hpdcache_ctrl.sv:123.35-123.54"],
     ["unused", "flush_alloc_o", "hpdcache_ctrl.sv:121.35-121.48"],
     ["unused", "flush_alloc_way_o [7:0]", "hpdcache_ctrl.sv:124.35-124.52"],
-    ["unused", "flush_data_read_data_o [127:0]", "hpdcache_ctrl.sv:129.35-129.57"],
+    ["unused", "flush_data_read_data_o [63:0]", "hpdcache_ctrl.sv:129.35-129.57"],
     ["unused", "refill_core_rsp_i [0]", "hpdcache_ctrl.sv:113.35-113.52"],
     ["unused", "scrub_req [151:0]", "hpdcache_ctrl.sv:438.30-438.39"],
     ["unused", "scrub_req_ready", "hpdcache_ctrl.sv:437.30-437.45"],
@@ -2169,7 +2148,7 @@
    "hpdcache_memctrl": [
     ["unused", "data_ecc_cor [7:0]", "hpdcache_memctrl.sv:351.48-351.60"],
     ["unused", "data_ecc_unc [7:0]", "hpdcache_memctrl.sv:351.62-351.74"],
-    ["unused", "data_err_rdata_o [127:0]", "hpdcache_memctrl.sv:181.49-181.65"],
+    ["unused", "data_err_rdata_o [63:0]", "hpdcache_memctrl.sv:181.49-181.65"],
     ["unconnected", "data_flush_read_q", "hpdcache_memctrl.sv:1063.50-1063.67"],
     ["unused", "data_flush_row_data [127:2]", "hpdcache_memctrl.sv:1055.9-1055.28"],
     ["unused", "data_req_write_merge_i", "hpdcache_memctrl.sv:146.49-146.71"],
@@ -2183,19 +2162,18 @@
     ["unused", "mshr_check_nline_i [7:0]", "hpdcache_miss_handler.sv:83.35-83.53"],
     ["unused", "mshr_check_offset_i [3:0]", "hpdcache_miss_handler.sv:82.35-82.54"],
     ["unused", "mshr_full_o", "hpdcache_miss_handler.sv:71.35-71.46"],
-    ["unused", "refill_fifo_resp_data_rdata [127:64]", "hpdcache_miss_handler.sv:211.30-211.57"],
     ["unused", "refill_fifo_resp_meta_rdata [56]", "hpdcache_miss_handler.sv:206.59-206.86"]
    ],
    "hpdcache_mshr": [
     ["unused", "ack_cbuf_id_o [2:0]", "hpdcache_mshr.sv:95.35-95.48"],
-    ["unused", "mshr_rdata [111:106]", "hpdcache_mshr.sv:141.51-141.61"],
-    ["unused", "mshr_rdata [127:122]", "hpdcache_mshr.sv:141.51-141.61"],
-    ["unused", "mshr_rdata [15:10]", "hpdcache_mshr.sv:141.51-141.61"],
-    ["unused", "mshr_rdata [31:26]", "hpdcache_mshr.sv:141.51-141.61"],
-    ["unused", "mshr_rdata [47:42]", "hpdcache_mshr.sv:141.51-141.61"],
-    ["unused", "mshr_rdata [63:58]", "hpdcache_mshr.sv:141.51-141.61"],
-    ["unused", "mshr_rdata [79:74]", "hpdcache_mshr.sv:141.51-141.61"],
-    ["unused", "mshr_rdata [95:90]", "hpdcache_mshr.sv:141.51-141.61"]
+    ["unused", "mshr_rdata [127:125]", "hpdcache_mshr.sv:141.51-141.61"],
+    ["unused", "mshr_rdata [191:189]", "hpdcache_mshr.sv:141.51-141.61"],
+    ["unused", "mshr_rdata [255:253]", "hpdcache_mshr.sv:141.51-141.61"],
+    ["unused", "mshr_rdata [319:317]", "hpdcache_mshr.sv:141.51-141.61"],
+    ["unused", "mshr_rdata [383:381]", "hpdcache_mshr.sv:141.51-141.61"],
+    ["unused", "mshr_rdata [447:445]", "hpdcache_mshr.sv:141.51-141.61"],
+    ["unused", "mshr_rdata [511:509]", "hpdcache_mshr.sv:141.51-141.61"],
+    ["unused", "mshr_rdata [63:61]", "hpdcache_mshr.sv:141.51-141.61"]
    ],
    "hpdcache_rtab": [
     ["unused", "check_i", "hpdcache_rtab.sv:46.35-46.42"]
@@ -2233,11 +2211,8 @@
     ["unused", "mem_resp_write_i [6]", "hpdcache_wbuf.sv:102.35-102.51"],
     ["unused", "read_addr_i [3:0]", "hpdcache_wbuf.sv:79.35-79.46"],
     ["unused", "replay_addr_i [2:0]", "hpdcache_wbuf.sv:84.35-84.48"],
-    ["unused", "send_be [15:8]", "hpdcache_wbuf.sv:224.49-224.56"],
-    ["unused", "send_data [127:64]", "hpdcache_wbuf.sv:223.49-223.58"],
     ["unused", "send_tag [55:0]", "hpdcache_wbuf.sv:222.49-222.57"],
-    ["unused", "write_addr_i [2:0]", "hpdcache_wbuf.sv:73.35-73.47"],
-    ["unused", "write_be_i [7:1]", "hpdcache_wbuf.sv:75.35-75.45"]
+    ["unused", "write_addr_i [2:0]", "hpdcache_wbuf.sv:73.35-73.47"]
    ],
    "hwpf_stride": [
     ["unconnected", "hpdcache_req_o [2:0]", "hwpf_stride.sv:72.41-72.55"],

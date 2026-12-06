@@ -2,10 +2,10 @@
  "core": "aib-phy",
  "status": "ok",
  "top": "aib_phy_top",
- "violations": 27673,
+ "violations": 27734,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 42, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftrst": 55, "dftscan": 9355, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "portwidth": 16, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 9, "unused": 433, "xctrl": 4, "xsource": 5},
+ "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 40, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftrst": 55, "dftscan": 9451, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 8, "unused": 417, "xctrl": 4, "xsource": 5},
  "findings": {
   "cdc": {
    "DFF": [
@@ -1336,8 +1336,6 @@
     ["instance", "dcs2_ppusel_code_sync [4:0]", "aib_channel_n.v:354.12-354.33"],
     ["instance", "onehot_anaviewsel [4:0]", "aib_channel_n.v:582.14-582.31"],
     ["instance", "pi_trim_bits [2:0]", "aib_channel_n.v:310.12-310.24"],
-    ["instance", "rcomp_calcode_g1_ff_sync [6:0]", "aib_channel_n.v:373.12-373.36"],
-    ["instance", "rcomp_calcode_g2_ff_sync [6:0]", "aib_channel_n.v:370.12-370.36"],
     ["instance", "rx_dll_trim_bits [2:0]", "aib_channel_n.v:307.12-307.28"],
     ["instance", "tx_dll_trim_bits [2:0]", "aib_channel_n.v:306.12-306.28"],
     ["instance", "vref_calvref_code_sync [4:0]", "aib_channel_n.v:277.12-277.34"]
@@ -3481,26 +3479,6 @@
     ["module", "phase_detect_ff", "phase_adjust_fsm.v:38.18-38.33"],
     ["module", "phase_detect_ff", "phase_adjust_fsm.v:38.18-38.33"],
     ["module", "phase_detect_ff", "phase_adjust_fsm.v:38.18-38.33"]
-   ]
-  },
-  "portwidth": {
-   "aib_channel_n": [
-    ["truncated", "dcs2_npdsel_code_ff [4:0]", "aib_channel_n.v:346.12-346.31"],
-    ["truncated", "dcs2_npdsel_code_sync [4:0]", "aib_channel_n.v:353.12-353.33"],
-    ["truncated", "dcs2_npusel_code_ff [4:0]", "aib_channel_n.v:345.12-345.31"],
-    ["truncated", "dcs2_npusel_code_sync [4:0]", "aib_channel_n.v:352.12-352.33"],
-    ["truncated", "dcs2_ppdsel_code_ff [4:0]", "aib_channel_n.v:348.12-348.31"],
-    ["truncated", "dcs2_ppdsel_code_sync [4:0]", "aib_channel_n.v:355.12-355.33"],
-    ["truncated", "dcs2_ppusel_code_ff [4:0]", "aib_channel_n.v:347.12-347.31"],
-    ["truncated", "dcs2_ppusel_code_sync [4:0]", "aib_channel_n.v:354.12-354.33"],
-    ["truncated", "ntl1_pad_num_ff [6:0]", "aib_channel_n.v:390.13-390.28"],
-    ["truncated", "ntl1_pad_num_sync [6:0]", "aib_channel_n.v:402.13-402.30"],
-    ["truncated", "rcomp_calcode_g1_ff [6:0]", "aib_channel_n.v:365.12-365.31"],
-    ["truncated", "rcomp_calcode_g1_ff_sync [6:0]", "aib_channel_n.v:373.12-373.36"],
-    ["truncated", "rcomp_calcode_g2_ff [6:0]", "aib_channel_n.v:362.12-362.31"],
-    ["truncated", "rcomp_calcode_g2_ff_sync [6:0]", "aib_channel_n.v:370.12-370.36"],
-    ["truncated", "vref_calvref_code [4:0]", "aib_channel_n.v:274.12-274.29"],
-    ["truncated", "vref_calvref_code_sync [4:0]", "aib_channel_n.v:277.12-277.34"]
    ]
   },
   "reconv": {
@@ -6309,9 +6287,6 @@
    ]
   },
   "undriven": {
-   "aib_bus_sync": [
-    ["undriven", "dest_data_ff [36:1]", "aib_bus_sync.v:18.29-18.41"]
-   ],
    "aib_channel_n": [
     ["undriven", "i_scan_dout [9:0]", "aib_channel_n.v:112.30-112.41"]
    ],
@@ -6346,13 +6321,6 @@
     ["unused", "co_nc", "aib_adapt_rx_fifo.v:66.18-66.23"]
    ],
    "aib_avalon": [
-    ["unused", "dcs2_npdsel_code_ff [4:1]", "aib_avalon.v:156.14-156.33"],
-    ["unused", "dcs2_npusel_code_ff [4:1]", "aib_avalon.v:155.14-155.33"],
-    ["unused", "dcs2_ppdsel_code_ff [4:1]", "aib_avalon.v:158.14-158.33"],
-    ["unused", "dcs2_ppusel_code_ff [4:1]", "aib_avalon.v:157.14-157.33"],
-    ["unused", "ntl1_pad_num_ff [6:1]", "aib_avalon.v:185.16-185.31"],
-    ["unused", "rcomp_calcode_g1_ff [6:1]", "aib_avalon.v:168.15-168.34"],
-    ["unused", "rcomp_calcode_g2_ff [6:1]", "aib_avalon.v:165.15-165.34"],
     ["unused", "redund_3 [31:6]", "aib_avalon.v:59.15-59.23"],
     ["unused", "rx_adapt_0 [23:2]", "aib_avalon.v:21.15-21.25"],
     ["unused", "rx_adapt_0 [31:28]", "aib_avalon.v:21.15-21.25"],
@@ -6389,27 +6357,16 @@
     ["unused", "jtag_rstb", "aib_bscan.v:16.12-16.21"],
     ["unused", "jtag_rstb_en", "aib_bscan.v:15.12-15.24"]
    ],
-   "aib_bus_sync": [
-    ["unused", "src_data [36:1]", "aib_bus_sync.v:16.25-16.33"],
-    ["unconnected", "src_data_ff [36:1]", "aib_bus_sync.v:27.18-27.29"]
-   ],
    "aib_channel_n": [
     ["unused", "co1_nc", "aib_channel_n.v:493.12-493.18"],
     ["unused", "co2_nc", "aib_channel_n.v:494.12-494.18"],
     ["unused", "co3_nc", "aib_channel_n.v:495.12-495.18"],
-    ["unused", "dcs2_npdsel_code_ff [4:1]", "aib_channel_n.v:346.12-346.31"],
-    ["unused", "dcs2_npusel_code_ff [4:1]", "aib_channel_n.v:345.12-345.31"],
-    ["unused", "dcs2_ppdsel_code_ff [4:1]", "aib_channel_n.v:348.12-348.31"],
-    ["unused", "dcs2_ppusel_code_ff [4:1]", "aib_channel_n.v:347.12-347.31"],
     ["unused", "digviewout [1:0]", "aib_channel_n.v:134.19-134.29"],
     ["unused", "i_scan_clk", "aib_channel_n.v:106.16-106.26"],
     ["unused", "i_scan_clk_1000m", "aib_channel_n.v:108.16-108.32"],
     ["unused", "i_scan_clk_500m", "aib_channel_n.v:107.16-107.31"],
     ["unused", "i_scan_din [9:0]", "aib_channel_n.v:111.30-111.40"],
     ["unused", "i_scan_en", "aib_channel_n.v:109.16-109.25"],
-    ["unused", "ntl1_pad_num_ff [6:1]", "aib_channel_n.v:390.13-390.28"],
-    ["unused", "rcomp_calcode_g1_ff [6:1]", "aib_channel_n.v:365.12-365.31"],
-    ["unused", "rcomp_calcode_g2_ff [6:1]", "aib_channel_n.v:362.12-362.31"],
     ["unused", "redund_3 [31:6]", "aib_channel_n.v:166.13-166.21"],
     ["unused", "rx_adapt_0 [23:2]", "aib_channel_n.v:159.13-159.23"],
     ["unused", "rx_adapt_0 [31:28]", "aib_channel_n.v:159.13-159.23"],
