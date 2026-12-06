@@ -2,10 +2,10 @@
  "core": "veer-eh1",
  "status": "ok",
  "top": "veer_wrapper",
- "violations": 1022,
+ "violations": 1020,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 11, "clkedge": 1, "dead": 33, "depth": 80, "dftrst": 2, "dftscan": 43, "dftscore": 6, "dftx": 3, "rdc": 4, "reconv": 7, "rststyle": 2, "testability": 340, "undriven": 29, "unused": 458, "xsource": 3},
+ "rules": {"cdc": 11, "clkedge": 1, "dead": 33, "depth": 80, "dftrst": 2, "dftscan": 43, "dftscore": 6, "dftx": 3, "rdc": 4, "reconv": 7, "rststyle": 2, "testability": 340, "undriven": 27, "unused": 458, "xsource": 3},
  "findings": {
   "cdc": {
    "rvdff": [
@@ -745,10 +745,6 @@
    ],
    "lsu": [
     ["undriven", "exception_no_lsu_flush", ""]
-   ],
-   "lsu_bus_buffer": [
-    ["undriven", "$f_Enc8to3$func$lsu_bus_buffer.sv:607$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$lsu_bus_buffer.sv:608$$local_Enc_value [2:1]", ""]
    ],
    "lsu_stbuf": [
     ["undriven", "ldecc_stbuffull_commit", ""]

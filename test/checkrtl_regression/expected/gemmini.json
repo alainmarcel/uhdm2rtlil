@@ -1286,7 +1286,7 @@
   },
   "portwidth": {
    "ExecuteController": [
-    ["input", "$auto$rtlil.cc:3245:And$", ""]
+    ["input", "$auto$rtlil.cc:And$", ""]
    ],
    "Gemmini": [
     ["input", "_reservation_station_io_conv_ex_completed [1:0]", "Gemmini.sv:1075.16-1075.57"],
@@ -1300,7 +1300,7 @@
     ["input", "column_counter [5:0]", "Im2Col.sv:264.21-264.35"]
    ],
    "LoopConvLdWeight": [
-    ["input", "$auto$rtlil.cc:3197:Not$", ""]
+    ["input", "$auto$rtlil.cc:Not$", ""]
    ],
    "Scratchpad": [
     ["input", "bank_ios_1_1_read_resp_ready", "Scratchpad.sv:3343.16-3343.44"]

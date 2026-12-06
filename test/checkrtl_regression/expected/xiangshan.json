@@ -2226,7 +2226,7 @@
     ["input", "intRounderInput [22:0]", "CVT32NarrowModuleS1.sv:60.15-60.30"]
    ],
    "CVT64NarrowConvert": [
-    ["input", "$auto$rtlil.cc:3333:Mux$ [22:0]", ""]
+    ["input", "$auto$rtlil.cc:Mux$ [22:0]", ""]
    ],
    "CtrlBlock": [
     ["input", "delayedNotFlushedWriteBackNums_delayed_bits_r_15 [2:0]", "CtrlBlock.sv:7192.20-7192.68"],
@@ -2317,16 +2317,16 @@
     ["input", "io_in_bits_toRF_pdest [5:0]", "ExeUnitImp_7.sv:61.17-61.38"]
    ],
    "FALUAddS0": [
-    ["input", "$auto$rtlil.cc:3246:Or$ [22:0]", ""],
-    ["input", "$auto$rtlil.cc:3246:Or$ [22:0]", ""]
+    ["input", "$auto$rtlil.cc:Or$ [22:0]", ""],
+    ["input", "$auto$rtlil.cc:Or$ [22:0]", ""]
    ],
    "FALUAddS0_4": [
-    ["input", "$auto$rtlil.cc:3246:Or$ [48:0]", ""],
-    ["input", "$auto$rtlil.cc:3246:Or$ [48:0]", ""]
+    ["input", "$auto$rtlil.cc:Or$ [48:0]", ""],
+    ["input", "$auto$rtlil.cc:Or$ [48:0]", ""]
    ],
    "FALUAddS0_6": [
-    ["input", "$auto$rtlil.cc:3246:Or$ [106:0]", ""],
-    ["input", "$auto$rtlil.cc:3246:Or$ [106:0]", ""]
+    ["input", "$auto$rtlil.cc:Or$ [106:0]", ""],
+    ["input", "$auto$rtlil.cc:Or$ [106:0]", ""]
    ],
    "FMULS0_0": [
     ["input", "_booth4Opt_io_out_pp_0 [21:0]", "FMULS0_0.sv:27.16-27.38"],
@@ -2370,38 +2370,38 @@
     ["input", "is1_bits_imm [4:0]", "IssuePipeVialu_1.sv:378.16-378.28"]
    ],
    "IssueQueueAluCsrFenceLinkBrhNjmp": [
-    ["input", "$auto$rtlil.cc:3245:And$", ""]
+    ["input", "$auto$rtlil.cc:And$", ""]
    ],
    "IssueQueueAluDivBrhNjmp": [
-    ["input", "$auto$rtlil.cc:3245:And$", ""]
+    ["input", "$auto$rtlil.cc:And$", ""]
    ],
    "L2TLB": [
     ["input", "_arb1_io_chosen", "L2TLB.sv:861.21-861.36"]
    ],
    "MemBlock": [
-    ["input", "$auto$expression.cpp:11768:import_operation$ [1:0]", ""],
-    ["input", "$auto$expression.cpp:11768:import_operation$ [1:0]", ""]
+    ["input", "$auto$expression.cpp:import_operation$ [1:0]", ""],
+    ["input", "$auto$expression.cpp:import_operation$ [1:0]", ""]
    ],
    "MemMisc": [
     ["input", "_out_back_q_io_deq_bits_read", "MemMisc.sv:277.20-277.48"]
    ],
    "MulModuleS0": [
-    ["input", "$auto$rtlil.cc:3333:Mux$ [112:0]", ""],
-    ["input", "$auto$rtlil.cc:3333:Mux$ [80:0]", ""]
+    ["input", "$auto$rtlil.cc:Mux$ [112:0]", ""],
+    ["input", "$auto$rtlil.cc:Mux$ [80:0]", ""]
    ],
    "Rob": [
-    ["input", "$auto$expression.cpp:11768:import_operation$ [3:0]", ""],
-    ["input", "$auto$expression.cpp:11768:import_operation$ [3:0]", ""],
+    ["input", "$auto$expression.cpp:import_operation$ [3:0]", ""],
+    ["input", "$auto$expression.cpp:import_operation$ [3:0]", ""],
     ["input", "state", "Rob.sv:6076.20-6076.25"]
    ],
    "TLDebugModuleInner": [
-    ["input", "$auto$rtlil.cc:3333:Mux$ [63:0]", ""]
+    ["input", "$auto$rtlil.cc:Mux$ [63:0]", ""]
    ],
    "TLToAXI4": [
     ["input", "auto_in_a_bits_size [2:0]", "TLToAXI4.sv:52.17-52.36"]
    ],
    "TLToAXI4_1": [
-    ["input", "$auto$rtlil.cc:3333:Mux$ [1:0]", ""],
+    ["input", "$auto$rtlil.cc:Mux$ [1:0]", ""],
     ["input", "auto_in_a_bits_size [1:0]", "TLToAXI4_1.sv:52.17-52.36"]
    ],
    "Trace": [
@@ -2415,14 +2415,14 @@
     ["input", "s1_out_blocks_7_bits_r_tracePipe_iretire [4:0]", "Trace.sv:185.14-185.54"]
    ],
    "VCVTWrapper": [
-    ["input", "$auto$rtlil.cc:3333:Mux$ [31:0]", ""],
-    ["input", "$auto$rtlil.cc:3333:Mux$ [31:0]", ""]
+    ["input", "$auto$rtlil.cc:Mux$ [31:0]", ""],
+    ["input", "$auto$rtlil.cc:Mux$ [31:0]", ""]
    ],
    "VIAluWrapper": [
-    ["input", "$auto$rtlil.cc:3333:Mux$ [31:0]", ""],
-    ["input", "$auto$rtlil.cc:3333:Mux$ [31:0]", ""],
-    ["input", "$auto$rtlil.cc:3333:Mux$ [31:0]", ""],
-    ["input", "$auto$rtlil.cc:3333:Mux$ [31:0]", ""]
+    ["input", "$auto$rtlil.cc:Mux$ [31:0]", ""],
+    ["input", "$auto$rtlil.cc:Mux$ [31:0]", ""],
+    ["input", "$auto$rtlil.cc:Mux$ [31:0]", ""],
+    ["input", "$auto$rtlil.cc:Mux$ [31:0]", ""]
    ],
    "XSTile": [
     ["input", "io_hartId [5:0]", "XSTile.sv:13.18-13.27"]

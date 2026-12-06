@@ -4,15 +4,15 @@
  "top": "cva6",
  "violations": 1458,
  "waived": 0,
- "max_violations": 0,
- "rules": {"dead": 3, "depth": 65, "dftlatch": 3, "dftscore": 6, "dftx": 3, "fsm": 1, "multidriven": 2, "portwidth": 2, "rstenable": 5, "rststyle": 16, "stuck": 9, "testability": 612, "undriven": 42, "unused": 688, "xsource": 1},
+ "max_violations": 1000,
+ "rules": {"dead": 3, "depth": 65, "dftlatch": 3, "dftscore": 6, "dftx": 5, "fsm": 1, "portwidth": 2, "rstenable": 5, "rststyle": 16, "stuck": 9, "testability": 612, "undriven": 42, "unused": 688, "xsource": 1},
  "findings": {
   "dead": {
    "hpdcache_mem_req_read_arbiter": [
     ["instance", "gnt_index_o", "hpdcache_mem_req_read_arbiter.sv:50.39-50.50"]
    ],
    "hpdcache_memctrl": [
-    ["instance", "$auto$uhdm2rtlil.cpp:3737:import_module_hierarchy$ [255:0]", ""],
+    ["instance", "$auto$uhdm2rtlil.cpp:import_module_hierarchy$ [255:0]", ""],
     ["instance", "data_flush_read_data_o [63:0]", "hpdcache_memctrl.sv:167.49-167.71"]
    ]
   },
@@ -106,7 +106,7 @@
     ["path", "lrsc_rsrv_valid_q", "hpdcache_uncached.sv:244.25-244.42"]
    ],
    "hpdcache_wbuf": [
-    ["path", "wbuf_dir_state_q [0]", "hpdcache_wbuf.sv:181.49-181.65"]
+    ["path", "wbuf_data_q [0]", "hpdcache_wbuf.sv:184.49-184.60"]
    ],
    "hwpf_stride": [
     ["path", "inflight_cnt_q [0]", "hwpf_stride.sv:105.48-105.62"]
@@ -200,6 +200,10 @@
    "hpdcache_ctrl": [
     ["assigned_x", "st1_req_q [7]", "hpdcache_ctrl.sv:301.30-301.39"]
    ],
+   "hpdcache_wbuf": [
+    ["undriven", "wbuf_data_q [0]", "hpdcache_wbuf.sv:184.49-184.60"],
+    ["undriven", "wbuf_data_q [0]", "hpdcache_wbuf.sv:184.49-184.60"]
+   ],
    "tc_sram": [
     ["memory", "rdata_q [0]", "tc_sram.sv:108.38-108.45"],
     ["memory", "rdata_q [0]", "tc_sram.sv:108.38-108.45"]
@@ -208,12 +212,6 @@
   "fsm": {
    "load_unit": [
     ["unreachable", "state_q [3:0]", "load_unit.sv:97.16-97.23"]
-   ]
-  },
-  "multidriven": {
-   "hpdcache_wbuf": [
-    ["multidriven", "$auto$expression.cpp:20989:import_hier_path$ [71:8]", ""],
-    ["multidriven", "$auto$expression.cpp:20989:import_hier_path$ [7:0]", ""]
    ]
   },
   "portwidth": {

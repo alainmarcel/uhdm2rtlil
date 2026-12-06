@@ -2,10 +2,10 @@
  "core": "veerwolf",
  "status": "ok",
  "top": "veerwolf_core",
- "violations": 1669,
+ "violations": 1666,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"dead": 47, "depth": 174, "dftscore": 6, "dftx": 4, "fsm": 1, "portwidth": 1, "rststyle": 24, "stuck": 1, "testability": 581, "undriven": 52, "unused": 762, "xctrl": 13, "xsource": 3},
+ "rules": {"dead": 47, "depth": 174, "dftscore": 6, "dftx": 4, "fsm": 1, "portwidth": 1, "rststyle": 24, "stuck": 1, "testability": 581, "undriven": 49, "unused": 762, "xctrl": 13, "xsource": 3},
  "findings": {
   "dead": {
    "el2_dec_decode_ctl": [
@@ -291,7 +291,7 @@
   },
   "portwidth": {
    "el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:3197:Not$", ""]
+    ["input", "$auto$rtlil.cc:Not$", ""]
    ]
   },
   "rststyle": {
@@ -1099,11 +1099,6 @@
     ["undriven", "slaves_resp [163]", "axi_intercon.v:239.21-239.32"],
     ["undriven", "slaves_resp [75]", "axi_intercon.v:239.21-239.32"],
     ["undriven", "slaves_resp [88]", "axi_intercon.v:239.21-239.32"]
-   ],
-   "el2_lsu_bus_buffer": [
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:590$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:591$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:592$$local_Enc_value [2:1]", ""]
    ],
    "el2_veer": [
     ["undriven", "dma_axi_araddr_ahb [31:0]", "el2_veer.sv:490.34-490.52"],

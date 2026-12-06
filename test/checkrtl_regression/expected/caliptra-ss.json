@@ -2,10 +2,10 @@
  "core": "caliptra-ss",
  "status": "ok",
  "top": "caliptra_ss_top_w_stub",
- "violations": 15599,
+ "violations": 15593,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftrst": 7, "dftscan": 2925, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "oneclock": 1, "portwidth": 5, "rdc": 62, "reconv": 63, "rststyle": 425, "rstsync": 7, "stuck": 30, "testability": 4062, "undriven": 79, "unused": 3942},
+ "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftrst": 7, "dftscan": 2925, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "oneclock": 1, "portwidth": 5, "rdc": 62, "reconv": 63, "rststyle": 425, "rstsync": 7, "stuck": 30, "testability": 4062, "undriven": 73, "unused": 3942},
  "findings": {
   "cdc": {
    "abr_add_sub_mod": [
@@ -4497,13 +4497,13 @@
   },
   "portwidth": {
    "css_mcu0_el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:3197:Not$", ""]
+    ["input", "$auto$rtlil.cc:Not$", ""]
    ],
    "css_mcu0_el2_mem": [
     ["output", "mem_export_local.dccm_addr_bank [39:0]", "css_mcu0_el2_mem_if.sv:46.71-46.85"]
    ],
    "el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:3197:Not$", ""]
+    ["input", "$auto$rtlil.cc:Not$", ""]
    ],
    "mcu_mbox": [
     ["input", "s_cpuif_wr_biten [1:0]", "mcu_mbox.sv:87.47-87.63"],
@@ -6683,11 +6683,6 @@
    "caliptra_ss_top": [
     ["undriven", "ext_int [254:31]", "caliptra_ss_top.sv:394.33-394.40"]
    ],
-   "css_mcu0_el2_lsu_bus_buffer": [
-    ["undriven", "$f_Enc8to3$func$css_mcu0_el2_lsu_bus_buffer.sv:617$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$css_mcu0_el2_lsu_bus_buffer.sv:618$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$css_mcu0_el2_lsu_bus_buffer.sv:619$$local_Enc_value [2:1]", ""]
-   ],
    "css_mcu0_el2_pic_ctrl": [
     ["undriven", "genblock.level_intpend_id [2063:272]", ""],
     ["undriven", "genblock.level_intpend_w_prior_en [1031:136]", ""]
@@ -6729,11 +6724,6 @@
     ["undriven", "sb_axi_rresp_ahb [1:0]", "css_mcu0_el2_veer.sv:543.34-543.50"],
     ["undriven", "sb_axi_rvalid_ahb", "css_mcu0_el2_veer.sv:540.34-540.51"],
     ["undriven", "sb_axi_wready_ahb", "css_mcu0_el2_veer.sv:534.34-534.51"]
-   ],
-   "el2_lsu_bus_buffer": [
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:617$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:618$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:619$$local_Enc_value [2:1]", ""]
    ],
    "ip_xxx_3511_hs_mem_compound_wrapper": [
     ["undriven", "dev0_csr_hrdata [31:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:303.16-303.31"],

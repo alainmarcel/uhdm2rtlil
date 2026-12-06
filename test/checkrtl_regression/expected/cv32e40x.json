@@ -2,10 +2,10 @@
  "core": "cv32e40x",
  "status": "ok",
  "top": "cv32e40x_core",
- "violations": 594,
+ "violations": 595,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"depth": 20, "dftclk": 1, "dftscan": 134, "dftscore": 6, "multidriven": 1, "portwidth": 4, "rststyle": 8, "stuck": 1, "testability": 205, "unused": 209, "xsource": 5},
+ "rules": {"depth": 20, "dftclk": 1, "dftscan": 134, "dftscore": 6, "multidriven": 1, "portwidth": 4, "rststyle": 8, "stuck": 1, "testability": 205, "unused": 210, "xsource": 5},
  "findings": {
   "depth": {
    "cv32e40x_align_check": [
@@ -701,6 +701,7 @@
    ],
    "cv32e40x_csr": [
     ["unused", "rd_data_o [3]", "cv32e40x_csr.sv:20.30-20.39"],
+    ["unused", "rdata_q [3]", "cv32e40x_csr.sv:23.21-23.28"],
     ["unused", "wr_data_i [0]", "cv32e40x_csr.sv:18.30-18.39"],
     ["unused", "wr_data_i [10:8]", "cv32e40x_csr.sv:18.30-18.39"],
     ["unused", "wr_data_i [14:12]", "cv32e40x_csr.sv:18.30-18.39"],

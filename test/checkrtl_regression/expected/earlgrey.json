@@ -4290,7 +4290,7 @@
   },
   "multidriven": {
    "cheriot_rmw_filter$typaram_1_1_109_1_5_66_1_109_66_1_1_1": [
-    ["multidriven", "$auto$expression.cpp:23551:import_hier_path$", ""]
+    ["multidriven", "$auto$expression.cpp:import_hier_path$", ""]
    ],
    "otp_ctrl": [
     ["multidriven", "k", ""]

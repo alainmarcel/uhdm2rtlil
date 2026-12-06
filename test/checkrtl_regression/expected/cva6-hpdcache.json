@@ -4,8 +4,8 @@
  "top": "cva6",
  "violations": 1930,
  "waived": 0,
- "max_violations": 0,
- "rules": {"dead": 5, "depth": 84, "dftlatch": 3, "dftscore": 6, "dftx": 19, "fsm": 1, "multidriven": 2, "rstenable": 4, "rststyle": 24, "stuck": 11, "testability": 843, "undriven": 32, "unused": 796, "xctrl": 69, "xsource": 31},
+ "max_violations": 1000,
+ "rules": {"dead": 5, "depth": 84, "dftlatch": 3, "dftscore": 6, "dftx": 21, "fsm": 1, "rstenable": 4, "rststyle": 24, "stuck": 11, "testability": 843, "undriven": 32, "unused": 796, "xctrl": 69, "xsource": 31},
  "findings": {
   "dead": {
    "ct_vfdsu_ctrl": [
@@ -143,7 +143,7 @@
     ["path", "lrsc_rsrv_valid_q", "hpdcache_uncached.sv:244.25-244.42"]
    ],
    "hpdcache_wbuf": [
-    ["path", "wbuf_dir_state_q [0]", "hpdcache_wbuf.sv:181.49-181.65"]
+    ["path", "wbuf_data_q [0]", "hpdcache_wbuf.sv:184.49-184.60"]
    ],
    "hwpf_stride": [
     ["path", "inflight_cnt_q [0]", "hwpf_stride.sv:105.48-105.62"]
@@ -226,11 +226,11 @@
    "cva6": [
     ["design", "clk_i", "cva6.sv:320.17-320.22"]
    ],
-   "hpdcache_ctrl_pe": [
-    ["module", "core_req_valid_i", "hpdcache_ctrl_pe.sv:29.36-29.52"]
-   ],
    "hpdcache_decoder": [
     ["module", "en_i", "hpdcache_decoder.sv:40.20-40.24"]
+   ],
+   "hpdcache_wbuf": [
+    ["module", "wbuf_data_valid_q [0]", "hpdcache_wbuf.sv:183.49-183.66"]
    ],
    "raw_checker": [
     ["module", "clk_i", "raw_checker.sv:16.17-16.22"]
@@ -268,6 +268,10 @@
    "hpdcache_ctrl": [
     ["assigned_x", "st1_req_q [7]", "hpdcache_ctrl.sv:301.30-301.39"]
    ],
+   "hpdcache_wbuf": [
+    ["undriven", "wbuf_data_q [0]", "hpdcache_wbuf.sv:184.49-184.60"],
+    ["undriven", "wbuf_data_q [0]", "hpdcache_wbuf.sv:184.49-184.60"]
+   ],
    "tc_sram": [
     ["memory", "rdata_q [0]", "tc_sram.sv:108.38-108.45"]
    ]
@@ -275,12 +279,6 @@
   "fsm": {
    "load_unit$typaram_1_1_1_1_190_1_1_3_64_203_1_1_64_32_1_1_56_203_1_44_12_1_1_3_133_209_1": [
     ["unreachable", "state_q [3:0]", "load_unit.sv:97.16-97.23"]
-   ]
-  },
-  "multidriven": {
-   "hpdcache_wbuf": [
-    ["multidriven", "$auto$expression.cpp:20989:import_hier_path$ [143:16]", ""],
-    ["multidriven", "$auto$expression.cpp:20989:import_hier_path$ [15:0]", ""]
    ]
   },
   "rstenable": {

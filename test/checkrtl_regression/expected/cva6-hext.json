@@ -4,7 +4,7 @@
  "top": "cva6",
  "violations": 1519,
  "waived": 0,
- "max_violations": 0,
+ "max_violations": 1000,
  "rules": {"dead": 2, "depth": 71, "dftlatch": 4, "dftscore": 6, "dftx": 18, "fsm": 1, "rstenable": 1, "rststyle": 40, "stuck": 5, "testability": 634, "undriven": 14, "unused": 624, "xctrl": 69, "xsource": 30},
  "findings": {
   "dead": {

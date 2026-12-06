@@ -2,10 +2,10 @@
  "core": "veer-eh2",
  "status": "ok",
  "top": "eh2_veer_wrapper",
- "violations": 1692,
+ "violations": 1689,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 12, "clkedge": 1, "dead": 50, "depth": 164, "dftrst": 2, "dftscan": 52, "dftscore": 6, "dftx": 4, "portwidth": 4, "rdc": 4, "reconv": 8, "rststyle": 2, "testability": 439, "undriven": 67, "unused": 873, "xsource": 4},
+ "rules": {"cdc": 12, "clkedge": 1, "dead": 50, "depth": 164, "dftrst": 2, "dftscan": 52, "dftscore": 6, "dftx": 4, "portwidth": 4, "rdc": 4, "reconv": 8, "rststyle": 2, "testability": 439, "undriven": 64, "unused": 873, "xsource": 4},
  "findings": {
   "cdc": {
    "rvdff": [
@@ -368,8 +368,8 @@
   },
   "portwidth": {
    "EH2_IC_DATA": [
-    ["input", "$auto$rtlil.cc:3333:Mux$ [6:0]", ""],
-    ["input", "$auto$rtlil.cc:3333:Mux$ [6:0]", ""]
+    ["input", "$auto$rtlil.cc:Mux$ [6:0]", ""],
+    ["input", "$auto$rtlil.cc:Mux$ [6:0]", ""]
    ],
    "eh2_ifu_mem_ctl": [
     ["output", "icache_ecc_1.ic_miss_buff_ecc [6:0]", ""],
@@ -992,9 +992,6 @@
     ["undriven", "offset_0_fastint", ""]
    ],
    "eh2_lsu_bus_buffer": [
-    ["undriven", "$f_Enc8to3$func$eh2_lsu_bus_buffer.sv:564$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$eh2_lsu_bus_buffer.sv:565$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$eh2_lsu_bus_buffer.sv:566$$local_Enc_value [2:1]", ""],
     ["undriven", "obuf_nosend_sideeffect", ""]
    ],
    "eh2_lsu_bus_intf": [

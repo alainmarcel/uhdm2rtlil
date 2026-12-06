@@ -1672,7 +1672,7 @@
     ["input", "uop_pimm [4:0]", "BoomCore.sv:13870.19-13870.27"]
    ],
    "LSU": [
-    ["input", "$auto$rtlil.cc:3333:Mux$ [39:0]", ""]
+    ["input", "$auto$rtlil.cc:Mux$ [39:0]", ""]
    ],
    "UniqueExeUnit": [
     ["input", "exe_int_req_rs1_data [63:0]", "UniqueExeUnit.sv:2345.15-2345.35"],

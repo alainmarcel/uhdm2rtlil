@@ -5,7 +5,7 @@
  "violations": 27673,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 42, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftrst": 55, "dftscan": 9355, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "portwidth": 16, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 10, "unused": 432, "xctrl": 4, "xsource": 5},
+ "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 42, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftrst": 55, "dftscan": 9355, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "portwidth": 16, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 9, "unused": 433, "xctrl": 4, "xsource": 5},
  "findings": {
   "cdc": {
    "DFF": [
@@ -6316,8 +6316,7 @@
   },
   "undriven": {
    "aib_bus_sync": [
-    ["undriven", "dest_data_ff [36:1]", "aib_bus_sync.v:18.29-18.41"],
-    ["undriven", "src_data_ff [36:1]", "aib_bus_sync.v:27.18-27.29"]
+    ["undriven", "dest_data_ff [36:1]", "aib_bus_sync.v:18.29-18.41"]
    ],
    "aib_channel_n": [
     ["undriven", "i_scan_dout [9:0]", "aib_channel_n.v:112.30-112.41"]
@@ -6397,7 +6396,8 @@
     ["unused", "jtag_rstb_en", "aib_bscan.v:15.12-15.24"]
    ],
    "aib_bus_sync": [
-    ["unused", "src_data [36:1]", "aib_bus_sync.v:16.25-16.33"]
+    ["unused", "src_data [36:1]", "aib_bus_sync.v:16.25-16.33"],
+    ["unconnected", "src_data_ff [36:1]", "aib_bus_sync.v:27.18-27.29"]
    ],
    "aib_channel_n": [
     ["unused", "co1_nc", "aib_channel_n.v:493.12-493.18"],

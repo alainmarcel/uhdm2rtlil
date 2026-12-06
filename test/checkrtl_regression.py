@@ -441,9 +441,10 @@ def short_module(name):
 
 
 def stable(text):
-    """Without the serial number of a generated name (`$auto$...$1234`),
-    which moves with any change of the reader."""
-    return re.sub(r"\$\d+", "$", text)
+    """Without the serial number of a generated name (`$auto$...$1234`) and
+    the line of the reader's source in it (`$auto$expression.cpp:20963:`),
+    which move with any change of the reader."""
+    return re.sub(r"(\$auto\$[\w.]+):\d+:", r"\1:", re.sub(r"\$\d+", "$", text))
 
 
 def finding_key(f):
@@ -511,7 +512,7 @@ def load_expected(name):
     with open(path) as f:
         old = json.load(f)
     if "findings" in old:
-        old["findings"] = {rule: sorted((module, e[1], e[2], e[0], len(e) > 3)
+        old["findings"] = {rule: sorted((module, stable(e[1]), e[2], e[0], len(e) > 3)
                                         for module, entries in modules.items() for e in entries)
                            for rule, modules in old["findings"].items()}
     return old

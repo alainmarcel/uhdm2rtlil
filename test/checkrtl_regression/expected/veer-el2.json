@@ -4,7 +4,7 @@
  "top": "el2_veer_wrapper",
  "violations": 1229,
  "waived": 0,
- "max_violations": 0,
+ "max_violations": 1000,
  "rules": {"cdc": 10, "clkedge": 1, "dead": 40, "depth": 174, "dftrst": 2, "dftscan": 48, "dftscore": 6, "portwidth": 1, "rdc": 4, "reconv": 7, "rststyle": 2, "testability": 402, "undriven": 36, "unused": 496},
  "findings": {
   "cdc": {
@@ -332,7 +332,7 @@
   },
   "portwidth": {
    "el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:3197:Not$", ""]
+    ["input", "$auto$rtlil.cc:Not$", ""]
    ]
   },
   "rdc": {

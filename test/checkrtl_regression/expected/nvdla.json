@@ -2,10 +2,10 @@
  "core": "nvdla",
  "status": "ok",
  "top": "NV_NVDLA_partition_p",
- "violations": 35350,
+ "violations": 35310,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"combloop": 4, "dead": 54, "depth": 3, "dftclk": 103, "dftlatch": 480, "dftrst": 2, "dftscan": 13459, "dftscore": 6, "dftx": 410, "latch": 489, "multidriven": 14, "rstclk": 1, "rstglitch": 1, "rststyle": 38, "testability": 1745, "undriven": 41, "unused": 2706, "xctrl": 15375, "xsource": 419},
+ "rules": {"combloop": 4, "dead": 54, "depth": 3, "dftclk": 103, "dftlatch": 480, "dftrst": 2, "dftscan": 13459, "dftscore": 6, "dftx": 410, "latch": 489, "multidriven": 14, "rstclk": 1, "rstglitch": 1, "rststyle": 38, "testability": 1745, "undriven": 1, "unused": 2706, "xctrl": 15375, "xsource": 419},
  "findings": {
   "combloop": {
    "SDP_X_mgc_out_fifo_wait_core_v9": [
@@ -2928,20 +2928,20 @@
   },
   "multidriven": {
    "vram_RAMDP_80X14_GL_M2_E2": [
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [0]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [10]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [11]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [12]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [13]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [1]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [2]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [3]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [4]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [5]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [6]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [7]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [8]", ""],
-    ["multidriven", "$auto$rtlil.cc:3333:Mux$ [9]", ""]
+    ["multidriven", "$auto$rtlil.cc:Mux$ [0]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [10]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [11]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [12]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [13]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [1]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [2]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [3]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [4]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [5]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [6]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [7]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [8]", ""],
+    ["multidriven", "$auto$rtlil.cc:Mux$ [9]", ""]
    ]
   },
   "rstclk": {
@@ -4405,56 +4405,6 @@
    ]
   },
   "undriven": {
-   "NV_NVDLA_SDP_MRDMA_EG_dout": [
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""],
-    ["undriven", "$fun_cnt_lead_zero$func$NV_NVDLA_SDP_MRDMA_EG_dout.v:1509$$local_ybits [9:0]", ""]
-   ],
-   "SDP_X_mgc_shift_bl_v4": [
-    ["undriven", "$fshl_s$func$NV_NVDLA_SDP_CORE_x.v:406$$local_sbit_arg1 [23:0]", ""]
-   ],
-   "SDP_Y_CORE_mgc_shift_bl_v4": [
-    ["undriven", "$fshl_s$func$NV_NVDLA_SDP_CORE_Y_core.v:140$$local_sbit_arg1 [23:0]", ""]
-   ],
-   "SDP_Y_IDX_mgc_shift_bl_v4": [
-    ["undriven", "$fshl_s$func$NV_NVDLA_SDP_CORE_Y_idx.v:263$$local_sbit_arg1 [0]", ""],
-    ["undriven", "$fshl_s$func$NV_NVDLA_SDP_CORE_Y_idx.v:263$$local_sbit_arg1 [23:0]", ""],
-    ["undriven", "$fshl_s$func$NV_NVDLA_SDP_CORE_Y_idx.v:263$$local_sbit_arg1 [23:0]", ""],
-    ["undriven", "$fshl_s$func$NV_NVDLA_SDP_CORE_Y_idx.v:263$$local_sbit_arg1 [23:0]", ""]
-   ],
-   "SDP_Y_INP_mgc_shift_bl_v4": [
-    ["undriven", "$fshl_s$func$NV_NVDLA_SDP_CORE_Y_inp.v:297$$local_sbit_arg1 [10:0]", ""],
-    ["undriven", "$fshl_s$func$NV_NVDLA_SDP_CORE_Y_inp.v:297$$local_sbit_arg1 [23:0]", ""]
-   ],
    "vram_RAMDP_80X14_GL_M2_E2": [
     ["undriven", "array[0] [13:0]", "RAMDP_80X14_GL_M2_E2.v:862.17-862.22"]
    ]

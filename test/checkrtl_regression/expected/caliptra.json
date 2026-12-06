@@ -2,10 +2,10 @@
  "core": "caliptra",
  "status": "ok",
  "top": "caliptra_top",
- "violations": 6090,
+ "violations": 6087,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "portwidth": 3, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "undriven": 3, "unused": 1599},
+ "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "portwidth": 3, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "unused": 1599},
  "findings": {
   "cdc": {
    "caliptra_prim_generic_flop": [
@@ -2012,7 +2012,7 @@
     ["output", "m_axi_w_if.awaddr [31:0]", "axi_if.sv:48.36-48.42"]
    ],
    "el2_ifu_bp_ctl": [
-    ["input", "$auto$rtlil.cc:3197:Not$", ""]
+    ["input", "$auto$rtlil.cc:Not$", ""]
    ]
   },
   "rdc": {
@@ -3989,13 +3989,6 @@
    ],
    "dv": [
     ["observability", "dv_reg_read_error", "dv.sv:53.7-53.24"]
-   ]
-  },
-  "undriven": {
-   "el2_lsu_bus_buffer": [
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:617$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:618$$local_Enc_value [2:1]", ""],
-    ["undriven", "$f_Enc8to3$func$el2_lsu_bus_buffer.sv:619$$local_Enc_value [2:1]", ""]
    ]
   },
   "unused": {
