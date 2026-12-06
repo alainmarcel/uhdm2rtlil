@@ -1,0 +1,12 @@
+# Names with `/` between the instances, down to a pin of a cell
+# (`u_clk/u_bufg/O`): found in the hierarchy, where the cell is `u_bufg` in
+# `clkgen`, and after `flatten`, where it is the cell `u_clk.u_bufg` of the
+# top module.  A pin the cell does not have is still reported (1).
+read_verilog -sv sdc_hier.sv
+hierarchy -check -top sdc_hier
+checkrtl -rule sdc -clock-buffers BUFG -sdc sdc_hier.sdc -expect sdc 0
+checkrtl -rule sdc -clock-buffers BUFG -sdc sdc_hier_bad.sdc -expect sdc 1
+proc
+flatten
+checkrtl -rule sdc -clock-buffers BUFG -sdc sdc_hier.sdc -expect sdc 0
+checkrtl -rule sdc -clock-buffers BUFG -sdc sdc_hier_bad.sdc -expect sdc 1

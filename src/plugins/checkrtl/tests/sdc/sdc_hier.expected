@@ -1,0 +1,80 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 1 flip-flop bit
+  clk                          1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   1 flip-flop bit
+
+Constraints: sdc_hier.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 1 flip-flop bit
+  clk                          1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   1 flip-flop bit
+
+Constraints: sdc_hier_bad.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_hier.u_clk/u_bufg/Q  [no_object]
+        clock gclk (sdc_hier_bad.sdc:2) is on `u_clk/u_bufg/Q`, which is not in the design: `u_bufg`
+        has no pin `Q`
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 1 flip-flop bit
+  clk                          1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   1 flip-flop bit
+
+Constraints: sdc_hier.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 1 flip-flop bit
+  clk                          1 flip-flop bit (1 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   1 flip-flop bit
+
+Constraints: sdc_hier_bad.sdc
+  2 clocks, 0 case-analysis bits (0 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_hier.u_clk/u_bufg/Q  [no_object]
+        clock gclk (sdc_hier_bad.sdc:2) is on `u_clk/u_bufg/Q`, which is not in the design:
+        `u_clk.u_bufg` has no pin `Q`
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====

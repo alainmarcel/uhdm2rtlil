@@ -1,4 +1,5 @@
 // checkrtl: constant propagation of `set_case_analysis`.  See constants.h.
+#include <functional>
 #include "constants.h"
 
 #include "kernel/celltypes.h"
@@ -219,43 +220,98 @@ const ModuleGraph *find_design_object(const DesignGraph &design, const std::stri
 			break;
 		start = sep + 1;
 	}
-	for (auto top : top_modules(design)) {
-		const ModuleGraph *g = top;
-		bool found = true;
-		std::string walked;
-		for (size_t p = 0; p + 1 < parts.size() && found; p++) {
-			RTLIL::Cell *cell = g->module()->cell(RTLIL::escape_id(parts[p]));
-			RTLIL::Module *child = cell ? design.design()->module(cell->type) : nullptr;
-			const ModuleGraph *child_graph = child ? design.graph(child) : nullptr;
-			if (child_graph == nullptr) {
-				why = "no instance `" + parts[p] + "` in " + (walked.empty() ? "the top module" : "`" + walked + "`");
-				found = false;
-				break;
+	// A name is walked from a top module.  A step is an instance (`u_a`), or
+	// after `flatten` several of them in one cell or wire name
+	// (`u_a.u_b`): the shortest name that is there is taken first.  The last
+	// part is a signal of the module reached, or a pin of the cell before it
+	// (`u_a/u_buf/O`, the way a place and route tool names it), which is the
+	// net on that pin.
+	auto join = [&](size_t from, size_t to) {
+		std::string joined = parts[from];
+		for (size_t k = from + 1; k <= to; k++)
+			joined += "." + parts[k];
+		return joined;
+	};
+	// Of the reasons a name is not found, the one from the longest part of
+	// it that was found.
+	std::string best_why;
+	size_t best_depth = 0;
+	auto reason = [&](size_t depth, const std::string &text) {
+		if (best_why.empty() || depth > best_depth) {
+			best_why = text;
+			best_depth = depth;
+		}
+	};
+	std::function<const ModuleGraph *(const ModuleGraph *, size_t, const std::string &)> walk =
+		[&](const ModuleGraph *g, size_t at, const std::string &walked) -> const ModuleGraph * {
+		std::string here = walked.empty() ? "the top module" : "`" + walked + "`";
+		for (size_t to = at; to < parts.size(); to++) {
+			std::string name = join(at, to);
+			if (to + 1 == parts.size()) {
+				RTLIL::Wire *wire = g->module()->wire(RTLIL::escape_id(name));
+				if (wire == nullptr) {
+					if (to == at)
+						reason(at, "no signal `" + parts.back() + "` in " + here);
+					continue;
+				}
+				int lo = 0, hi = wire->width - 1;
+				if (index >= 0) {
+					int offset = wire->upto ? wire->start_offset + wire->width - 1 - index : index - wire->start_offset;
+					if (offset < 0 || offset >= wire->width) {
+						reason(to + 1, "`" + parts.back() + "` has no bit " + std::to_string(index));
+						continue;
+					}
+					lo = hi = offset;
+				}
+				for (int k = lo; k <= hi; k++)
+					bits.push_back(g->wire_base(wire) + k);
+				path = walked;
+				return g;
 			}
-			walked += (walked.empty() ? "" : ".") + parts[p];
-			g = child_graph;
-		}
-		if (!found)
-			continue;
-		RTLIL::Wire *wire = g->module()->wire(RTLIL::escape_id(parts.back()));
-		if (wire == nullptr) {
-			why = "no signal `" + parts.back() + "` in " + (walked.empty() ? "the top module" : "`" + walked + "`");
-			continue;
-		}
-		int lo = 0, hi = wire->width - 1;
-		if (index >= 0) {
-			int offset = wire->upto ? wire->start_offset + wire->width - 1 - index : index - wire->start_offset;
-			if (offset < 0 || offset >= wire->width) {
-				why = "`" + parts.back() + "` has no bit " + std::to_string(index);
+			RTLIL::Cell *cell = g->module()->cell(RTLIL::escape_id(name));
+			if (cell == nullptr) {
+				if (to == at)
+					reason(at, "no instance `" + parts[at] + "` in " + here);
 				continue;
 			}
-			lo = hi = offset;
+			RTLIL::Module *child = design.design()->module(cell->type);
+			const ModuleGraph *child_graph = child ? design.graph(child) : nullptr;
+			if (child_graph != nullptr)
+				if (const ModuleGraph *found = walk(child_graph, to + 1, walked + (walked.empty() ? "" : ".") + name))
+					return found;
+			// A pin of the cell: the net connected to it, in this module.
+			const RTLIL::SigSpec *pin = nullptr;
+			if (to + 2 == parts.size())
+				for (auto &conn : cell->connections())
+					if (g->module()->twines().unescaped_str(conn.first) == parts.back())
+						pin = &conn.second;
+			if (pin != nullptr) {
+				const RTLIL::SigSpec &sig = *pin;
+				int lo = 0, hi = sig.size() - 1;
+				if (index >= 0)
+					lo = hi = index;
+				for (int k = lo; k <= hi && k < sig.size(); k++)
+					if (sig[k].wire != nullptr)
+						bits.push_back(g->bit_id(sig[k]));
+				if (!bits.empty()) {
+					path = walked;
+					return g;
+				}
+				reason(to + 1, "pin `" + parts.back() + "` of `" + name + "` is not connected to a signal");
+			} else if (child_graph == nullptr)
+				reason(to + 1, to + 2 == parts.size() ? "`" + name + "` has no pin `" + parts.back() + "`"
+								      : "`" + name + "` in " + here + " is not an instance of a module of the design");
 		}
-		for (int k = lo; k <= hi; k++)
-			bits.push_back(g->wire_base(wire) + k);
-		path = walked;
-		why.clear();
-		return g;
+		return nullptr;
+	};
+	for (auto top : top_modules(design)) {
+		best_why.clear();
+		best_depth = 0;
+		if (const ModuleGraph *g = walk(top, 0, "")) {
+			why.clear();
+			return g;
+		}
+		why = best_why;
 	}
 	if (why.empty())
 		why = "the design has no top module";
