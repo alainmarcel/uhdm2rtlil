@@ -20,7 +20,7 @@ Written by `test/checkrtl_regression.py --update`; do not edit. The same data, w
 | caliptra | Caliptra, caliptra_top | `caliptra_top` | ok | 204,838 | 6,094 | 0 | 24 | 3,283 | 426 | 17,411 |
 | pavona-egret | Pavona, top_egret | `top_egret` | ok | 149,451 | 13,531 | 0 | 66 | 5,317 | 424 | 10,418 |
 | pavona-dragonfly | Pavona, top_dragonfly | `top_dragonfly` | ok | 176,385 | 11,619 | 0 | 83 | 6,303 | 605 | 11,503 |
-| earlgrey | OpenTitan Earlgrey (lowRISC/opentitan) | `top_earlgrey` | ok | 154,181 | 13,964 | 0 | 79 | 5,474 | 743 | 9,704 |
+| earlgrey | OpenTitan Earlgrey (lowRISC/opentitan) | `top_earlgrey` | ok | 154,181 | 13,963 | 0 | 79 | 5,472 | 748 | 9,673 |
 | opentitan-otbn | OpenTitan IP, otbn | `otbn` | ok | 21,903 | 750 | 0 | 9 | 948 | 9 | 1,206 |
 | opentitan-rv-core-ibex | OpenTitan IP, rv_core_ibex | `rv_core_ibex` | ok | 13,053 | 1,068 | 0 | 8 | 902 | 6 | 550 |
 | caliptra-ss | Caliptra Subsystem, caliptra_ss_top_w_stub | `caliptra_ss_top_w_stub` | ok | 350,852 | 15,620 | 0 | 66 | 5,836 | 988 | 27,173 |
@@ -74,7 +74,7 @@ Written by `test/checkrtl_regression.py --update`; do not edit. The same data, w
 | verilog-ethernet | verilog-ethernet, udp_complete_64 | `udp_complete_64` | ok | 5,536 | 200 | 0 | 1 | 130 | 1 | 117 |
 | verilog-pcie | verilog-pcie, pcie_us_if | `pcie_us_if` | ok | 10,490 | 234 | 0 | 1 | 106 | 0 | 86 |
 | hdmi | hdl-util hdmi, hdmi | `hdmi` | ok | 551 | 117 | 0 | 0 | 64 | 0 | 105 |
-| **65 of 68 checked** |  |  |  | 6,838,308 | 713,954 | 1,149 | 1,590 | 35,810 | 5,462 | 27,173 |
+| **65 of 68 checked** |  |  |  | 6,838,308 | 713,953 | 1,149 | 1,590 | 35,810 | 5,468 | 27,173 |
 
 Not checked:
 
@@ -100,7 +100,7 @@ Not checked:
 | caliptra |  | 1,599 | 1,596 | 1,978 | 36 | 337 | 23 | 282 | 7 | 80 | 26 |  |  |  | 87 | 22 |  | 1 |  | 6 |  | 10 |  |  | 3 |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | pavona-egret | 14 | 1,087 | 3,281 | 4,817 | 1,647 | 920 | 807 | 312 | 81 | 90 |  | 1 | 7 | 274 | 133 | 18 |  |  | 1 | 6 | 9 | 6 | 1 |  | 7 | 5 |  | 1 |  | 5 |  |  | 1 |  |  |  |  |
 | pavona-dragonfly | 15 | 1,039 | 2,667 | 4,512 | 1,019 | 1,065 | 586 | 206 | 61 | 64 |  | 1 | 4 | 245 | 92 | 9 |  |  | 1 | 6 | 4 | 6 |  |  | 6 | 3 |  | 1 |  | 6 |  |  | 1 |  |  |  |  |
-| earlgrey | 23 | 1,026 | 3,405 | 4,929 | 1,711 | 929 | 1,082 | 296 | 58 | 93 |  | 3 | 7 | 207 | 129 | 18 |  |  |  | 6 | 11 | 10 | 1 |  | 7 | 5 |  | 2 |  | 5 |  |  | 1 |  |  |  |  |
+| earlgrey | 23 | 1,026 | 3,405 | 4,929 | 1,711 | 929 | 1,082 | 296 | 58 | 93 |  | 3 | 7 | 207 | 129 | 18 |  |  |  | 6 | 11 | 10 | 1 |  | 7 | 5 |  | 1 |  | 5 |  |  | 1 |  |  |  |  |
 | opentitan-otbn | 23 | 119 |  | 521 |  | 63 |  | 10 | 4 | 4 |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | opentitan-rv-core-ibex |  | 102 | 394 | 440 | 1 | 86 |  | 10 | 9 | 2 |  | 2 |  |  | 12 | 1 |  |  | 2 | 6 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
 | caliptra-ss |  | 3,942 | 2,925 | 4,062 | 2,383 | 747 | 63 | 425 | 46 | 635 | 30 |  | 7 | 106 | 62 | 53 |  | 2 | 73 | 6 | 1 | 32 |  |  | 7 |  |  |  | 1 | 1 | 2 | 9 |  |  |  |  |  |
@@ -151,7 +151,7 @@ Not checked:
 | verilog-ethernet |  | 72 |  | 101 |  |  |  |  | 13 | 1 | 3 |  |  |  |  |  |  |  |  | 6 |  | 2 |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |
 | verilog-pcie |  | 116 |  | 60 |  |  |  |  | 45 |  |  |  |  |  |  |  | 3 | 3 |  | 6 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | hdmi |  | 26 |  | 61 | 4 | 2 |  |  | 3 |  | 5 | 3 |  |  |  |  |  |  | 3 | 6 | 2 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **total** | 226,197 | 213,156 | 151,460 | 64,530 | 28,743 | 7,753 | 4,697 | 2,898 | 2,606 | 1,560 | 1,483 | 1,428 | 1,317 | 1,198 | 878 | 838 | 571 | 514 | 498 | 387 | 319 | 212 | 151 | 126 | 120 | 98 | 61 | 40 | 37 | 36 | 20 | 11 | 5 | 2 | 2 | 1 | 1 |
+| **total** | 226,197 | 213,156 | 151,460 | 64,530 | 28,743 | 7,753 | 4,697 | 2,898 | 2,606 | 1,560 | 1,483 | 1,428 | 1,317 | 1,198 | 878 | 838 | 571 | 514 | 498 | 387 | 319 | 212 | 151 | 126 | 120 | 98 | 61 | 39 | 37 | 36 | 20 | 11 | 5 | 2 | 2 | 1 | 1 |
 
 ## The recorded violations
 

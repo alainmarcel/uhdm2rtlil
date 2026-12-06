@@ -2,10 +2,10 @@
  "core": "earlgrey",
  "status": "ok",
  "top": "top_earlgrey",
- "violations": 13964,
+ "violations": 13963,
  "waived": 0,
  "max_violations": 1000,
- "rules": {"cdc": 1711, "cdcbus": 207, "clkdata": 1, "dead": 93, "depth": 929, "dftclk": 18, "dftpulse": 1, "dftrst": 7, "dftscan": 3405, "dftscore": 6, "dftx": 58, "fsm": 5, "multidriven": 2, "oneclock": 11, "portwidth": 10, "rdc": 129, "reconv": 1082, "rstenable": 5, "rststyle": 296, "rstsync": 7, "testability": 4929, "unused": 1026, "xctrl": 23, "xsource": 3},
+ "rules": {"cdc": 1711, "cdcbus": 207, "clkdata": 1, "dead": 93, "depth": 929, "dftclk": 18, "dftpulse": 1, "dftrst": 7, "dftscan": 3405, "dftscore": 6, "dftx": 58, "fsm": 5, "multidriven": 1, "oneclock": 11, "portwidth": 10, "rdc": 129, "reconv": 1082, "rstenable": 5, "rststyle": 296, "rstsync": 7, "testability": 4929, "unused": 1026, "xctrl": 23, "xsource": 3},
  "findings": {
   "cdc": {
    "adc_ctrl_reg_top": [
@@ -4289,9 +4289,6 @@
    ]
   },
   "multidriven": {
-   "cheriot_rmw_filter$typaram_1_1_109_1_5_66_1_109_66_1_1_1": [
-    ["multidriven", "$auto$expression.cpp:import_hier_path$", ""]
-   ],
    "otp_ctrl": [
     ["multidriven", "k", ""]
    ]
@@ -6575,8 +6572,8 @@
     ["observability", "bit_sel_q [0]", "cheriot_rmw_filter.sv:68.15-68.24"],
     ["controllability", "forward_r_req", "cheriot_rmw_filter.sv:54.9-54.22"],
     ["controllability", "is_read_q", "cheriot_rmw_filter.sv:64.20-64.29"],
-    ["observability", "tag_h_i", "cheriot_rmw_filter.sv:16.29-16.36"],
-    ["controllability", "tag_h_o", "cheriot_rmw_filter.sv:19.29-19.36"]
+    ["controllability", "tag_h_o", "cheriot_rmw_filter.sv:19.29-19.36"],
+    ["observability", "tag_up_to_date", "cheriot_rmw_filter.sv:80.9-80.23"]
    ],
    "cheriot_tag_filter": [
     ["controllability", "addr_tagged", "cheriot_tag_filter.sv:113.15-113.26"],
