@@ -142,13 +142,26 @@ has them, and under a memory guard.
 
 | File | Content |
 |---|---|
-| `expected/<core>.json` | the violations of the core: the total, the count of each rule and, for the first 1000 of each rule, the kind, the module, the signal and the source location, one per line. For a core that is not checked, its status |
-| `results.json`, `results.md` | the table of the recording run, with the times and the peak memory; `results.md` also has the violations per rule, the size of `expected/` and the nightly rotation |
+| `expected/<core>.json` | the violations of the core: the total, the count of each rule and, for the first 1000 of each rule, the kind, the module, the signal and the source location, one per line, with its measure when it has one; the DFT score of the design (`dft_score`). For a core that is not checked, its status |
+| `results.json`, `results.md` | the table of the recording run, with the DFT score of each core, the times and the peak memory; `results.md` also has the violations per rule, the size of `expected/` and the nightly rotation |
 
 A violation is recorded without its sentence and with what does not move
 from one run to the next: the module without its parameter values, a
 generated name without its serial number, the source file without its
 directory.
+
+A violation that states a measure is recorded with it, after the location:
+
+| Rule, kind | Recorded |
+|---|---|
+| `testability`, `controllability` | `3.6e-08, SCOAP 2 for a 0 and inf for a 1`: the measure, and SCOAP's two counts |
+| `testability`, `observability` | `0.0007, SCOAP 20` |
+| `dftscore`, `module` | `score 13, rank 1 of 29, 15 of 15 flip-flop bits are off scan (dftclk 15, dftrst 0, dftx 0), controllability 0.42, observability 0.10` |
+| `dftscore`, `design` | `score 38, scan 0.00 (4 of 2050 bits), controllability 0.94, observability 0.56, modules 29` |
+
+The measures are read from the checker's sentence (`VALUES` in the script);
+a sentence it cannot read ends the run, so that a change of wording is not
+a silent loss of the record.
 
 Every run checks itself against `expected/`. Any difference is an error,
 and the run prints each one, then exits with code 1:
@@ -160,16 +173,21 @@ ok   ibex: 367 violations, elaboration 2 s 361 MB, check 0 s 130 MB
              the longest combinational path into this register is 67 levels deep (limit 40); ...
        - depth [path] ibex_controller.ctrl_fsm_ns [0]  ibex_controller.sv:117.14-117.25
        unused: 24 -> 25 violations
+       DFT score: 38 -> 30
+       ~ testability [controllability] ibex_alu.adder_op_a_shift3  ibex_alu.sv:50.16-50.33
+             3.6e-08, SCOAP 2 for a 0 and inf for a 1  ->  4e-09, SCOAP 2 for a 0 and inf for a 1
 ```
 
 `+` is a violation the record does not have (with the checker's sentence),
-`-` one that the run no longer reports. The other lines are a count, the top
+`-` one that the run no longer reports, `~` one whose measure moved (the
+recorded one, then the run's). The other lines are a count, the top
 or the status that changed. The last column of the table says, per core:
 
 | | |
 |---|---|
 | `same` | checked, the same violations |
 | `DIFFERENT: N violations` | checked, with `N` lines `+` or `-` |
+| `DIFFERENT: N violations, M measures` | the same, and `M` lines `~` |
 | `DIFFERENT: checked (was: ...)` | checked, and recorded as failing: record it |
 | `known failure` | fails, and is recorded with that status |
 | `REGRESSION` | fails, and is recorded as checked or with another status |

@@ -454,21 +454,65 @@ def finding_key(f):
             f["kind"], bool(f["waived"]))
 
 
+# The measure a violation carries, read from its text: recorded and compared
+# with it, so that a score that moves is a difference.  (rule, kind): the
+# text, and how the measure is written in the record.
+VALUES = {
+    ("testability", "controllability"): (
+        r"controllability (\S+): .*\(SCOAP: (\S+) signals? to set for a 0, (\S+) for a 1\)",
+        "{0}, SCOAP {1} for a 0 and {2} for a 1"),
+    ("testability", "observability"): (
+        r"observability (\S+): .*\(SCOAP: (\S+) signals? to set for one to show\)", "{0}, SCOAP {1}"),
+    ("dftscore", "module"): (
+        r"rank (\d+) of (\d+), DFT score (\d+)/100: (.*); average controllability (\S+), "
+        r"average observability (\S+);",
+        "score {2}, rank {0} of {1}, {3}, controllability {4}, observability {5}"),
+    ("dftscore", "design"): (
+        r"DFT score of the design: (\d+)/100\. Scan (\S+) \((\d+) of (\d+) flip-flop bits .*, "
+        r"average controllability (\S+), average observability (\S+), over (\d+) modules?;",
+        "score {0}, scan {1} ({2} of {3} bits), controllability {4}, observability {5}, modules {6}"),
+}
+
+
+def finding_value(f):
+    """`0.0007, SCOAP 20` for an observability, `score 13, rank 1 of 29, ...`
+    for a module's DFT score; None for a violation that has no measure."""
+    how = VALUES.get((f["rule"], f["kind"]))
+    if not how:
+        return None
+    m = re.search(how[0], f.get("text", ""))
+    if not m:
+        sys.exit(f"{f['rule']} [{f['kind']}]: no measure is read from its text, VALUES is to be brought up to date:\n"
+                 f"  {f.get('text', '')}")
+    return how[1].format(*m.groups())
+
+
 def snapshot(row, data, cap):
     """What is recorded for a core that was checked, and the text of each
     violation that is kept (for the lines of a difference)."""
     per, texts = {}, {}
+    score = None
     for f in data["findings"]:
         key = finding_key(f)
-        per.setdefault(f["rule"], []).append(key)
+        value = finding_value(f)
+        per.setdefault(f["rule"], []).append((key, value or ""))
         texts[(f["rule"], key)] = f.get("text", "")
-    for keys in per.values():
-        keys.sort()
-    kept = {rule: keys[:cap] if cap else keys for rule, keys in sorted(per.items())}
-    texts = {(rule, key): texts[(rule, key)] for rule, keys in kept.items() for key in keys}
-    return {"core": row["name"], "status": "ok", "top": row["top"], "violations": row["violations"],
-            "waived": row["waived"], "max_violations": cap,
-            "rules": {rule: len(keys) for rule, keys in sorted(per.items())}, "findings": kept}, texts
+        if (f["rule"], f["kind"]) == ("dftscore", "design"):
+            score = int(value.split(",")[0].split()[1])
+    for pairs in per.values():
+        pairs.sort()
+    kept = {rule: pairs[:cap] if cap else pairs for rule, pairs in sorted(per.items())}
+    texts = {(rule, key): texts[(rule, key)] for rule, pairs in kept.items() for key, _ in pairs}
+    found = {"core": row["name"], "status": "ok", "top": row["top"], "violations": row["violations"],
+             "waived": row["waived"], "max_violations": cap}
+    if score is not None:
+        found["dft_score"] = row["dft_score"] = score
+    found["rules"] = {rule: len(pairs) for rule, pairs in sorted(per.items())}
+    found["findings"] = {rule: [key for key, _ in pairs] for rule, pairs in kept.items()}
+    # Beside each violation of "findings", its measure ("" when it has none).
+    found["values"] = {rule: [value for _, value in pairs] for rule, pairs in kept.items()
+                       if any(value for _, value in pairs)}
+    return found, texts
 
 
 def expected_path(name):
@@ -476,8 +520,10 @@ def expected_path(name):
 
 
 def write_expected(found):
-    """One violation per line, under its rule and its module."""
-    head = {k: v for k, v in found.items() if k != "findings"}
+    """One violation per line, under its rule and its module:
+    [kind, signal, location], then its measure when it has one (a
+    controllability, a DFT score), then "waived" when it is."""
+    head = {k: v for k, v in found.items() if k not in ("findings", "values")}
     lines = ["{"] + [f" {json.dumps(k)}: {json.dumps(v)}," for k, v in head.items()]
     if "findings" not in found:
         lines[-1] = lines[-1][:-1]
@@ -486,8 +532,10 @@ def write_expected(found):
         for rule, keys in found["findings"].items():
             lines.append(f"  {json.dumps(rule)}: {{")
             modules = {}
-            for module, signal, src, kind, waived in keys:
-                modules.setdefault(module, []).append([kind, signal, src] + (["waived"] if waived else []))
+            values = found.get("values", {}).get(rule) or [""] * len(keys)
+            for (module, signal, src, kind, waived), value in zip(keys, values):
+                modules.setdefault(module, []).append([kind, signal, src] + ([value] if value else []) +
+                                                      (["waived"] if waived else []))
             for module, entries in modules.items():
                 lines.append(f"   {json.dumps(module)}: [")
                 lines += [f"    {json.dumps(e)}," for e in entries]
@@ -513,9 +561,12 @@ def load_expected(name):
     with open(path) as f:
         old = json.load(f)
     if "findings" in old:
-        old["findings"] = {rule: sorted((module, stable(e[1]), e[2], e[0], len(e) > 3)
-                                        for module, entries in modules.items() for e in entries)
-                           for rule, modules in old["findings"].items()}
+        pairs = {rule: sorted(((module, stable(e[1]), e[2], e[0], e[-1] == "waived"),
+                               e[3] if len(e) > 3 and e[3] != "waived" else "")
+                              for module, entries in modules.items() for e in entries)
+                 for rule, modules in old["findings"].items()}
+        old["findings"] = {rule: [key for key, _ in p] for rule, p in pairs.items()}
+        old["values"] = {rule: [value for _, value in p] for rule, p in pairs.items() if any(v for _, v in p)}
     return old
 
 
@@ -545,6 +596,8 @@ def differences(new, old, texts):
     if new["status"] != "ok" or old["status"] != "ok":
         return [] if new["status"] == old["status"] else [f"status: {old['status']} -> {new['status']}"]
     lines = [f"{what}: {old[what]} -> {new[what]}" for what in ("top", "violations", "waived") if old[what] != new[what]]
+    if "dft_score" in old and old["dft_score"] != new.get("dft_score"):
+        lines.append(f"DFT score: {old['dft_score']} -> {new.get('dft_score', 'none')}")
     caps = [c for c in (new["max_violations"], old["max_violations"]) if c]
     cap = min(caps) if caps else None
     for rule in sorted(set(new["rules"]) | set(old["rules"])):
@@ -552,6 +605,14 @@ def differences(new, old, texts):
         if before != after:
             lines.append(f"{rule}: {before} -> {after} violations")
         was, now = old["findings"].get(rule, [])[:cap], new["findings"].get(rule, [])[:cap]
+        # The measures, of the violations that both have.  A record made
+        # before they were kept has none: nothing to compare.
+        if rule in old.get("values", {}):
+            before_v, after_v = measures(was, old["values"][rule]), measures(now, new.get("values", {}).get(rule, []))
+            for key in sorted(set(before_v) & set(after_v)):
+                if before_v[key] != after_v[key] and len(before_v[key]) == len(after_v[key]):
+                    lines += [f"~ {readable(rule, key)}\n      {a}  ->  {b}"
+                              for a, b in zip(before_v[key], after_v[key]) if a != b]
         if was == now:
             continue
         gone, come = count(was), count(now)
@@ -564,6 +625,14 @@ def differences(new, old, texts):
             lines.append(f"  ({rule}: the first {cap} of {after} are compared, in the order of module, signal and "
                          f"location: one that appears pushes the last one out)")
     return lines
+
+
+def measures(keys, values):
+    """key: its measures (several when the instances of a module share it)."""
+    by = {}
+    for key, value in zip(keys, values):
+        by.setdefault(key, []).append(value)
+    return by
 
 
 def count(keys):
@@ -594,7 +663,9 @@ def verdict(row, diff, old):
             return "REGRESSION", True
         if old["status"] != "ok":
             return f"DIFFERENT: checked (was: {old['status']})", True
-        return f"DIFFERENT: {sum(1 for d in diff if d[:1] in '+-')} violations", True
+        moved = sum(1 for d in diff if d[:1] == "~")
+        return (f"DIFFERENT: {sum(1 for d in diff if d[:1] in '+-')} violations" +
+                (f", {moved} measures" if moved else "")), True
     return ("same" if row["status"] == "ok" else "known failure"), False
 
 
@@ -614,19 +685,21 @@ def progress_line(row):
             f"{num(row, 'elab_mb', ' MB')}, check {num(row, 'check_s', ' s')} {num(row, 'check_mb', ' MB')}")
 
 
-COLUMNS = [("core", "<"), ("top", "<"), ("status", "<"), ("flip-flop bits", ">"), ("violations", ">"), ("waived", ">"),
+COLUMNS = [("core", "<"), ("top", "<"), ("status", "<"), ("flip-flop bits", ">"), ("DFT score", ">"),
+           ("violations", ">"), ("waived", ">"),
            ("elab s", ">"), ("elab MB", ">"), ("check s", ">"), ("check MB", ">")]
 
 
 def cells(row):
-    return [row["name"], row.get("top", "-"), row["status"], num(row, "ff_bits"), num(row, "violations"),
+    return [row["name"], row.get("top", "-"), row["status"], num(row, "ff_bits"), num(row, "dft_score"),
+            num(row, "violations"),
             num(row, "waived"), num(row, "elab_s") + ("*" if row.get("elab_reused") else ""), num(row, "elab_mb"),
             num(row, "check_s"), num(row, "check_mb")]
 
 
 def totals(rows):
     ok = [r for r in rows if r["status"] == "ok"]
-    return [f"{len(ok)} of {len(rows)} checked", "", "", f"{sum(r.get('ff_bits', 0) for r in ok):,}",
+    return [f"{len(ok)} of {len(rows)} checked", "", "", f"{sum(r.get('ff_bits', 0) for r in ok):,}", "",
             f"{sum(r['violations'] for r in ok):,}", f"{sum(r['waived'] for r in ok):,}",
             f"{sum(r.get('elab_s') or 0 for r in rows):,.0f}", f"{max([r.get('elab_mb') or 0 for r in rows] + [0]):,.0f}",
             f"{sum(r.get('check_s') or 0 for r in rows):,.0f}", f"{max([r.get('check_mb') or 0 for r in rows] + [0]):,.0f}"]
@@ -659,7 +732,7 @@ def markdown(rows, verdicts=None, title=None, info=None, diffs=None, limit=40):
         lines += [info, ""]
     head = ["core", "design", "top"] + [c for c, _ in COLUMNS[2:]] + (["against the record"] if verdicts else [])
     lines.append("| " + " | ".join(head) + " |")
-    lines.append("|" + "|".join(["---"] * 4 + ["---:"] * 7 + (["---"] if verdicts else [])) + "|")
+    lines.append("|" + "|".join(["---"] * 4 + ["---:"] * 8 + (["---"] if verdicts else [])) + "|")
     for r in rows:
         c = cells(r)
         lines.append("| " + " | ".join([c[0], r["title"], f"`{c[1]}`"] + c[2:] +
