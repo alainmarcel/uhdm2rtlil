@@ -5,6 +5,7 @@
  "violations": 846,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 87,
  "rules": {"dead": 2, "depth": 7, "dftscore": 6, "dftx": 2, "portwidth": 1, "rststyle": 112, "stuck": 16, "testability": 458, "unused": 242},
  "findings": {
   "dead": {
@@ -38,18 +39,18 @@
   },
   "dftscore": {
    "abr_piso_multi": [
-    ["module", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"],
-    ["module", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"],
-    ["module", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"]
+    ["module", "buffer [0]", "abr_piso_multi.sv:42.29-42.35", "score 62, rank 3 of 116, all 1451 flip-flop bits are ready for scan, controllability 0.46, observability 0.04"],
+    ["module", "buffer [0]", "abr_piso_multi.sv:42.29-42.35", "score 63, rank 4 of 116, all 111 flip-flop bits are ready for scan, controllability 0.32, observability 0.18"],
+    ["module", "buffer [0]", "abr_piso_multi.sv:42.29-42.35", "score 63, rank 5 of 116, all 79 flip-flop bits are ready for scan, controllability 0.34, observability 0.18"]
    ],
    "abr_top": [
-    ["design", "ntt_sib_rd_detect_d1 [0]", "abr_top.sv:375.27-375.47"]
+    ["design", "ntt_sib_rd_detect_d1 [0]", "abr_top.sv:375.27-375.47", "score 87, scan 0.99 (40470 of 40700 bits), controllability 0.79, observability 0.71, modules 116"]
    ],
    "sib_mem": [
-    ["module", "rdata_o [0]", "sib_mem.sv:31.50-31.57"]
+    ["module", "rdata_o [0]", "sib_mem.sv:31.50-31.57", "score 54, rank 1 of 116, all 528 flip-flop bits are ready for scan, controllability 0.03, observability 0.12"]
    ],
    "skencode": [
-    ["module", "buffer [0]", "skencode.sv:81.18-81.24"]
+    ["module", "buffer [0]", "skencode.sv:81.18-81.24", "score 56, rank 2 of 116, all 247 flip-flop bits are ready for scan, controllability 0.08, observability 0.16"]
    ]
   },
   "dftx": {
@@ -309,614 +310,614 @@
   },
   "testability": {
    "abr_add_sub_mod": [
-    ["observability", "carry0", "abr_add_sub_mod.sv:47.28-47.34"],
-    ["controllability", "carry0_reg", "abr_add_sub_mod.sv:51.28-51.38"],
-    ["observability", "carry1", "abr_add_sub_mod.sv:53.28-53.34"],
-    ["observability", "prime_i [0]", "abr_add_sub_mod.sv:38.33-38.40"],
-    ["controllability", "push_result_reg [0]", "abr_add_sub_mod.sv:54.28-54.43"],
-    ["controllability", "ready_o", "abr_add_sub_mod.sv:40.33-40.40"]
+    ["observability", "carry0", "abr_add_sub_mod.sv:47.28-47.34", "0.1, SCOAP 17"],
+    ["controllability", "carry0_reg", "abr_add_sub_mod.sv:51.28-51.38", "0.65, SCOAP 4 for a 0 and 7 for a 1"],
+    ["observability", "carry1", "abr_add_sub_mod.sv:53.28-53.34", "0.083, SCOAP 20"],
+    ["observability", "prime_i [0]", "abr_add_sub_mod.sv:38.33-38.40", "0.12, SCOAP 7"],
+    ["controllability", "push_result_reg [0]", "abr_add_sub_mod.sv:54.28-54.43", "0.25, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "ready_o", "abr_add_sub_mod.sv:40.33-40.40", "0.25, SCOAP 4 for a 0 and 13 for a 1"]
    ],
    "abr_adder": [
-    ["controllability", "cout_o", "abr_adder.sv:34.30-34.36"],
-    ["controllability", "s_full [5]", "abr_adder.sv:37.25-37.31"]
+    ["controllability", "cout_o", "abr_adder.sv:34.30-34.36", "1, SCOAP 11 for a 0 and 11 for a 1"],
+    ["controllability", "s_full [5]", "abr_adder.sv:37.25-37.31", "1, SCOAP 11 for a 0 and 11 for a 1"]
    ],
    "abr_ahb_slv_sif": [
-    ["controllability", "dv", "abr_ahb_slv_sif.sv:43.42-43.44"],
-    ["observability", "err", "abr_ahb_slv_sif.sv:45.42-45.45"],
-    ["controllability", "hrdata_o [0]", "abr_ahb_slv_sif.sv:40.39-40.47"],
-    ["controllability", "hreadyout_o", "abr_ahb_slv_sif.sv:39.18-39.29"],
-    ["observability", "htrans_i [0]", "abr_ahb_slv_sif.sv:34.23-34.31"],
-    ["observability", "hwrite_i", "abr_ahb_slv_sif.sv:31.17-31.25"]
+    ["controllability", "dv", "abr_ahb_slv_sif.sv:43.42-43.44", "0.76, SCOAP 4 for a 0 and 11 for a 1"],
+    ["observability", "err", "abr_ahb_slv_sif.sv:45.42-45.45", "0.25, SCOAP 8"],
+    ["controllability", "hrdata_o [0]", "abr_ahb_slv_sif.sv:40.39-40.47", "0.81, SCOAP 8 for a 0 and 8 for a 1"],
+    ["controllability", "hreadyout_o", "abr_ahb_slv_sif.sv:39.18-39.29", "0.78, SCOAP 5 for a 0 and 2 for a 1"],
+    ["observability", "htrans_i [0]", "abr_ahb_slv_sif.sv:34.23-34.31", "0.094, SCOAP 11"],
+    ["observability", "hwrite_i", "abr_ahb_slv_sif.sv:31.17-31.25", "0.19, SCOAP 10"]
    ],
    "abr_ctrl": [
-    ["controllability", "ctx_cnt [5]", "abr_ctrl.sv:550.54-550.61"],
-    ["controllability", "ctx_cnt_nxt [5]", "abr_ctrl.sv:550.62-550.73"],
-    ["observability", "external_mu_mode_nxt", "abr_ctrl.sv:225.27-225.47"],
-    ["observability", "mldsa_keygen_signing_process_nxt", "abr_ctrl.sv:501.39-501.71"],
-    ["observability", "mlkem_encaps_process_nxt", "abr_ctrl.sv:504.31-504.55"],
-    ["controllability", "msg_cnt [10]", "abr_ctrl.sv:559.57-559.64"]
+    ["controllability", "ctx_cnt [5]", "abr_ctrl.sv:550.54-550.61", "1.5e-146, SCOAP 4 for a 0 and 24064 for a 1"],
+    ["controllability", "ctx_cnt_nxt [5]", "abr_ctrl.sv:550.62-550.73", "1.2e-145, SCOAP 2 for a 0 and 24053 for a 1"],
+    ["observability", "external_mu_mode_nxt", "abr_ctrl.sv:225.27-225.47", "2.7e-09, SCOAP 145"],
+    ["observability", "mldsa_keygen_signing_process_nxt", "abr_ctrl.sv:501.39-501.71", "2.7e-09, SCOAP 145"],
+    ["observability", "mlkem_encaps_process_nxt", "abr_ctrl.sv:504.31-504.55", "9.4e-09, SCOAP 175"],
+    ["controllability", "msg_cnt [10]", "abr_ctrl.sv:559.57-559.64", "2.8e-47, SCOAP 4 for a 0 and 168960 for a 1"]
    ],
    "abr_keccak_2share": [
-    ["observability", "chi_data[0] [0]", "abr_keccak_2share.sv:66.9-66.17"],
-    ["observability", "chi_data[1] [0]", "abr_keccak_2share.sv:66.9-66.17"],
-    ["observability", "rnd_i [0]", "abr_keccak_2share.sv:31.20-31.25"],
-    ["observability", "rnd_i [0]", "abr_keccak_2share.sv:31.20-31.25"]
+    ["observability", "chi_data[0] [0]", "abr_keccak_2share.sv:66.9-66.17", "0.029, SCOAP 4979"],
+    ["observability", "chi_data[1] [0]", "abr_keccak_2share.sv:66.9-66.17", "0.029, SCOAP 1612"],
+    ["observability", "rnd_i [0]", "abr_keccak_2share.sv:31.20-31.25", "0.0073, SCOAP 4920"],
+    ["observability", "rnd_i [0]", "abr_keccak_2share.sv:31.20-31.25", "0.25, SCOAP 4910"]
    ],
    "abr_keccak_round": [
-    ["controllability", "complete_d", "abr_keccak_round.sv:148.9-148.19"],
-    ["controllability", "complete_o", "abr_keccak_round.sv:79.34-79.44"],
-    ["observability", "data_i [0]", "abr_keccak_round.sv:63.27-63.33"],
-    ["observability", "data_i[0] [0]", "abr_keccak_round.sv:63.27-63.33"],
-    ["observability", "data_i[1] [0]", "abr_keccak_round.sv:63.27-63.33"],
-    ["controllability", "rst_rnd_num", "abr_keccak_round.sv:132.9-132.20"]
+    ["controllability", "complete_d", "abr_keccak_round.sv:148.9-148.19", "0.011, SCOAP 2 for a 0 and 48 for a 1"],
+    ["controllability", "complete_o", "abr_keccak_round.sv:79.34-79.44", "0.006, SCOAP 4 for a 0 and 53 for a 1"],
+    ["observability", "data_i [0]", "abr_keccak_round.sv:63.27-63.33", "9.7e-05, SCOAP 37"],
+    ["observability", "data_i[0] [0]", "abr_keccak_round.sv:63.27-63.33", "9.7e-05, SCOAP 37"],
+    ["observability", "data_i[1] [0]", "abr_keccak_round.sv:63.27-63.33", "9.7e-05, SCOAP 37"],
+    ["controllability", "rst_rnd_num", "abr_keccak_round.sv:132.9-132.20", "0.011, SCOAP 2 for a 0 and 48 for a 1"]
    ],
    "abr_msg_buffer": [
-    ["controllability", "buffer [0]", "abr_msg_buffer.sv:58.47-58.53"],
-    ["observability", "buffer_d [64]", "abr_msg_buffer.sv:58.55-58.63"],
-    ["controllability", "buffer_shift [0]", "abr_msg_buffer.sv:58.65-58.77"],
-    ["observability", "buffer_wr_data_shift [64]", "abr_msg_buffer.sv:53.63-53.83"],
-    ["observability", "flush", "abr_msg_buffer.sv:36.15-36.20"],
-    ["controllability", "num_valid [4]", "abr_msg_buffer.sv:59.34-59.43"]
+    ["controllability", "buffer [0]", "abr_msg_buffer.sv:58.47-58.53", "0.35, SCOAP 4 for a 0 and 390 for a 1"],
+    ["observability", "buffer_d [64]", "abr_msg_buffer.sv:58.55-58.63", "0.013, SCOAP 858"],
+    ["controllability", "buffer_shift [0]", "abr_msg_buffer.sv:58.65-58.77", "0.35, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "buffer_wr_data_shift [64]", "abr_msg_buffer.sv:53.63-53.83", "0.012, SCOAP 871"],
+    ["observability", "flush", "abr_msg_buffer.sv:36.15-36.20", "0.0052, SCOAP 89"],
+    ["controllability", "num_valid [4]", "abr_msg_buffer.sv:59.34-59.43", "1.9e-05, SCOAP 2 for a 0 and 1165 for a 1"]
    ],
    "abr_ntt_add_sub_mod": [
-    ["observability", "carry0_int", "abr_ntt_add_sub_mod.sv:51.28-51.38"],
-    ["observability", "carry0_int", "abr_ntt_add_sub_mod.sv:51.28-51.38"],
-    ["controllability", "carry0_reg", "abr_ntt_add_sub_mod.sv:55.28-55.38"],
-    ["controllability", "carry0_reg", "abr_ntt_add_sub_mod.sv:55.28-55.38"],
-    ["observability", "carry1", "abr_ntt_add_sub_mod.sv:57.28-57.34"],
-    ["observability", "carry1", "abr_ntt_add_sub_mod.sv:57.28-57.34"],
-    ["observability", "carry1_int", "abr_ntt_add_sub_mod.sv:58.28-58.38"],
-    ["observability", "carry1_int", "abr_ntt_add_sub_mod.sv:58.28-58.38"],
-    ["controllability", "push_result_reg [0]", "abr_ntt_add_sub_mod.sv:59.28-59.43"],
-    ["controllability", "push_result_reg [0]", "abr_ntt_add_sub_mod.sv:59.28-59.43"],
-    ["controllability", "ready_o", "abr_ntt_add_sub_mod.sv:43.33-43.40"],
-    ["controllability", "ready_o", "abr_ntt_add_sub_mod.sv:43.33-43.40"]
+    ["observability", "carry0_int", "abr_ntt_add_sub_mod.sv:51.28-51.38", "0.026, SCOAP 22"],
+    ["observability", "carry0_int", "abr_ntt_add_sub_mod.sv:51.28-51.38", "0.026, SCOAP 22"],
+    ["controllability", "carry0_reg", "abr_ntt_add_sub_mod.sv:55.28-55.38", "0.65, SCOAP 4 for a 0 and 9 for a 1"],
+    ["controllability", "carry0_reg", "abr_ntt_add_sub_mod.sv:55.28-55.38", "0.65, SCOAP 4 for a 0 and 9 for a 1"],
+    ["observability", "carry1", "abr_ntt_add_sub_mod.sv:57.28-57.34", "0.042, SCOAP 23"],
+    ["observability", "carry1", "abr_ntt_add_sub_mod.sv:57.28-57.34", "0.042, SCOAP 23"],
+    ["observability", "carry1_int", "abr_ntt_add_sub_mod.sv:58.28-58.38", "0.021, SCOAP 25"],
+    ["observability", "carry1_int", "abr_ntt_add_sub_mod.sv:58.28-58.38", "0.021, SCOAP 25"],
+    ["controllability", "push_result_reg [0]", "abr_ntt_add_sub_mod.sv:59.28-59.43", "0.54, SCOAP 4 for a 0 and 11 for a 1"],
+    ["controllability", "push_result_reg [0]", "abr_ntt_add_sub_mod.sv:59.28-59.43", "0.54, SCOAP 4 for a 0 and 11 for a 1"],
+    ["controllability", "ready_o", "abr_ntt_add_sub_mod.sv:43.33-43.40", "0.54, SCOAP 4 for a 0 and 11 for a 1"],
+    ["controllability", "ready_o", "abr_ntt_add_sub_mod.sv:43.33-43.40", "0.54, SCOAP 4 for a 0 and 11 for a 1"]
    ],
    "abr_piso_multi": [
-    ["controllability", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"],
-    ["controllability", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"],
-    ["controllability", "buffer [0]", "abr_piso_multi.sv:42.29-42.35"],
-    ["observability", "buffer_d [120]", "abr_piso_multi.sv:42.37-42.45"],
-    ["observability", "buffer_d [32]", "abr_piso_multi.sv:42.37-42.45"],
-    ["observability", "buffer_d [48]", "abr_piso_multi.sv:42.37-42.45"],
-    ["observability", "buffer_rw_ptr [0]", "abr_piso_multi.sv:44.26-44.39"],
-    ["observability", "buffer_rw_ptr [0]", "abr_piso_multi.sv:44.26-44.39"],
-    ["observability", "buffer_rw_ptr [0]", "abr_piso_multi.sv:44.26-44.39"],
-    ["observability", "buffer_wdata [0]", "abr_piso_multi.sv:50.29-50.41"],
-    ["observability", "buffer_wdata [0]", "abr_piso_multi.sv:50.29-50.41"],
-    ["observability", "buffer_wdata [0]", "abr_piso_multi.sv:50.29-50.41"],
-    ["controllability", "buffer_wr_ptr [0]", "abr_piso_multi.sv:43.26-43.39"],
-    ["controllability", "buffer_wr_ptr [0]", "abr_piso_multi.sv:43.26-43.39"],
-    ["controllability", "buffer_wr_ptr [0]", "abr_piso_multi.sv:43.26-43.39"],
-    ["controllability", "buffer_wr_ptr_d [0]", "abr_piso_multi.sv:43.41-43.56"],
-    ["controllability", "data_o [0]", "abr_piso_multi.sv:37.43-37.49"],
-    ["controllability", "data_o [0]", "abr_piso_multi.sv:37.43-37.49"]
+    ["controllability", "buffer [0]", "abr_piso_multi.sv:42.29-42.35", "0.089, SCOAP 4 for a 0 and 69937 for a 1"],
+    ["controllability", "buffer [0]", "abr_piso_multi.sv:42.29-42.35", "0.095, SCOAP 4 for a 0 and 69937 for a 1"],
+    ["controllability", "buffer [0]", "abr_piso_multi.sv:42.29-42.35", "0.12, SCOAP 4 for a 0 and 113989 for a 1"],
+    ["observability", "buffer_d [120]", "abr_piso_multi.sv:42.37-42.45", "0.0039, SCOAP 100405"],
+    ["observability", "buffer_d [32]", "abr_piso_multi.sv:42.37-42.45", "0.0039, SCOAP 59637"],
+    ["observability", "buffer_d [48]", "abr_piso_multi.sv:42.37-42.45", "0.0039, SCOAP 59765"],
+    ["observability", "buffer_rw_ptr [0]", "abr_piso_multi.sv:44.26-44.39", "0.0019, SCOAP 162060"],
+    ["observability", "buffer_rw_ptr [0]", "abr_piso_multi.sv:44.26-44.39", "0.002, SCOAP 97640"],
+    ["observability", "buffer_rw_ptr [0]", "abr_piso_multi.sv:44.26-44.39", "0.002, SCOAP 97704"],
+    ["observability", "buffer_wdata [0]", "abr_piso_multi.sv:50.29-50.41", "0.014, SCOAP 42578"],
+    ["observability", "buffer_wdata [0]", "abr_piso_multi.sv:50.29-50.41", "0.014, SCOAP 42642"],
+    ["observability", "buffer_wdata [0]", "abr_piso_multi.sv:50.29-50.41", "0.014, SCOAP 71770"],
+    ["controllability", "buffer_wr_ptr [0]", "abr_piso_multi.sv:43.26-43.39", "0.035, SCOAP 4 for a 0 and 31816 for a 1"],
+    ["controllability", "buffer_wr_ptr [0]", "abr_piso_multi.sv:43.26-43.39", "0.037, SCOAP 4 for a 0 and 31816 for a 1"],
+    ["controllability", "buffer_wr_ptr [0]", "abr_piso_multi.sv:43.26-43.39", "0.045, SCOAP 4 for a 0 and 49504 for a 1"],
+    ["controllability", "buffer_wr_ptr_d [0]", "abr_piso_multi.sv:43.41-43.56", "0.12, SCOAP 15 for a 0 and 25827 for a 1"],
+    ["controllability", "data_o [0]", "abr_piso_multi.sv:37.43-37.49", "0.089, SCOAP 6 for a 0 and 69939 for a 1"],
+    ["controllability", "data_o [0]", "abr_piso_multi.sv:37.43-37.49", "0.095, SCOAP 6 for a 0 and 69939 for a 1"]
    ],
    "abr_prim_count": [
-    ["controllability", "err_o", "abr_prim_count.sv:44.16-44.21"],
-    ["observability", "gen_cnts[0].ext_cnt [5]", ""],
-    ["controllability", "gen_cnts[0].oflow", ""],
-    ["controllability", "gen_cnts[0].uflow", ""],
-    ["observability", "gen_cnts[1].ext_cnt [5]", ""],
-    ["observability", "step_i [0]", "abr_prim_count.sv:41.21-41.27"]
+    ["controllability", "err_o", "abr_prim_count.sv:44.16-44.21", "0.12, SCOAP 63 for a 0 and 6 for a 1"],
+    ["observability", "gen_cnts[0].ext_cnt [5]", "", "0.027, SCOAP 28"],
+    ["controllability", "gen_cnts[0].oflow", "", "0.68, SCOAP 2 for a 0 and 9 for a 1"],
+    ["controllability", "gen_cnts[0].uflow", "", "0.68, SCOAP 2 for a 0 and 9 for a 1"],
+    ["observability", "gen_cnts[1].ext_cnt [5]", "", "0.027, SCOAP 28"],
+    ["observability", "step_i [0]", "abr_prim_count.sv:41.21-41.27", "0.031, SCOAP 27"]
    ],
    "abr_prim_dom_and_2share": [
-    ["observability", "a0_i [0]", "abr_prim_dom_and_2share.sv:35.18-35.22"],
-    ["observability", "a1_i [0]", "abr_prim_dom_and_2share.sv:36.18-36.22"],
-    ["observability", "b0_i [0]", "abr_prim_dom_and_2share.sv:37.18-37.22"],
-    ["controllability", "t_a0b0_d [0]", "abr_prim_dom_and_2share.sv:49.18-49.26"],
-    ["controllability", "t_a0b1 [0]", "abr_prim_dom_and_2share.sv:50.18-50.24"],
-    ["controllability", "t_a1b0 [0]", "abr_prim_dom_and_2share.sv:50.26-50.32"]
+    ["observability", "a0_i [0]", "abr_prim_dom_and_2share.sv:35.18-35.22", "0.5, SCOAP 2"],
+    ["observability", "a1_i [0]", "abr_prim_dom_and_2share.sv:36.18-36.22", "0.5, SCOAP 2"],
+    ["observability", "b0_i [0]", "abr_prim_dom_and_2share.sv:37.18-37.22", "0.5, SCOAP 2"],
+    ["controllability", "t_a0b0_d [0]", "abr_prim_dom_and_2share.sv:49.18-49.26", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["controllability", "t_a0b1 [0]", "abr_prim_dom_and_2share.sv:50.18-50.24", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["controllability", "t_a1b0 [0]", "abr_prim_dom_and_2share.sv:50.26-50.32", "0.81, SCOAP 2 for a 0 and 3 for a 1"]
    ],
    "abr_prim_generic_flop_en": [
-    ["observability", "d_i [0]", "abr_prim_generic_flop_en.sv:15.28-15.31"],
-    ["observability", "en", "abr_prim_generic_flop_en.sv:19.9-19.11"],
-    ["observability", "en_i", "abr_prim_generic_flop_en.sv:14.28-14.32"]
+    ["observability", "d_i [0]", "abr_prim_generic_flop_en.sv:15.28-15.31", "0.5, SCOAP 5"],
+    ["observability", "en", "abr_prim_generic_flop_en.sv:19.9-19.11", "0.5, SCOAP 4"],
+    ["observability", "en_i", "abr_prim_generic_flop_en.sv:14.28-14.32", "0.5, SCOAP 4"]
    ],
    "abr_prim_lfsr": [
-    ["observability", "entropy_i [0]", "abr_prim_lfsr.sv:71.33-71.42"],
-    ["observability", "entropy_i [0]", "abr_prim_lfsr.sv:71.33-71.42"],
-    ["observability", "entropy_i [0]", "abr_prim_lfsr.sv:71.33-71.42"],
-    ["observability", "lfsr_en_i", "abr_prim_lfsr.sv:70.33-70.42"],
-    ["observability", "lfsr_en_i", "abr_prim_lfsr.sv:70.33-70.42"],
-    ["observability", "lfsr_en_i", "abr_prim_lfsr.sv:70.33-70.42"],
-    ["controllability", "lockup", "abr_prim_lfsr.sv:310.9-310.15"],
-    ["controllability", "lockup", "abr_prim_lfsr.sv:310.9-310.15"],
-    ["controllability", "lockup", "abr_prim_lfsr.sv:310.9-310.15"],
-    ["observability", "lockup", "abr_prim_lfsr.sv:310.9-310.15"],
-    ["observability", "lockup", "abr_prim_lfsr.sv:310.9-310.15"],
-    ["observability", "lockup", "abr_prim_lfsr.sv:310.9-310.15"]
+    ["observability", "entropy_i [0]", "abr_prim_lfsr.sv:71.33-71.42", "0.25, SCOAP 133"],
+    ["observability", "entropy_i [0]", "abr_prim_lfsr.sv:71.33-71.42", "0.25, SCOAP 184"],
+    ["observability", "entropy_i [0]", "abr_prim_lfsr.sv:71.33-71.42", "0.25, SCOAP 95"],
+    ["observability", "lfsr_en_i", "abr_prim_lfsr.sv:70.33-70.42", "0.25, SCOAP 21"],
+    ["observability", "lfsr_en_i", "abr_prim_lfsr.sv:70.33-70.42", "0.25, SCOAP 21"],
+    ["observability", "lfsr_en_i", "abr_prim_lfsr.sv:70.33-70.42", "0.25, SCOAP 21"],
+    ["controllability", "lockup", "abr_prim_lfsr.sv:310.9-310.15", "2e-29, SCOAP 5 for a 0 and 712 for a 1"],
+    ["controllability", "lockup", "abr_prim_lfsr.sv:310.9-310.15", "3.5e-18, SCOAP 5 for a 0 and 446 for a 1"],
+    ["controllability", "lockup", "abr_prim_lfsr.sv:310.9-310.15", "5.5e-47, SCOAP 5 for a 0 and 1125 for a 1"],
+    ["observability", "lockup", "abr_prim_lfsr.sv:310.9-310.15", "0.12, SCOAP 18"],
+    ["observability", "lockup", "abr_prim_lfsr.sv:310.9-310.15", "0.12, SCOAP 18"],
+    ["observability", "lockup", "abr_prim_lfsr.sv:310.9-310.15", "0.12, SCOAP 18"]
    ],
    "abr_rd_lat_buffer": [
-    ["observability", "buffer_d [24]", "abr_rd_lat_buffer.sv:48.36-48.44"],
-    ["observability", "buffer_d [52]", "abr_rd_lat_buffer.sv:48.36-48.44"],
-    ["observability", "buffer_d [64]", "abr_rd_lat_buffer.sv:48.36-48.44"],
-    ["controllability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40"],
-    ["controllability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40"],
-    ["controllability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40"],
-    ["observability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40"],
-    ["observability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40"],
-    ["observability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40"],
-    ["controllability", "wr_ptr [0]", "abr_rd_lat_buffer.sv:49.34-49.40"],
-    ["controllability", "wr_ptr [0]", "abr_rd_lat_buffer.sv:49.34-49.40"],
-    ["controllability", "wr_ptr [0]", "abr_rd_lat_buffer.sv:49.34-49.40"],
-    ["controllability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50"],
-    ["controllability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50"],
-    ["controllability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50"],
-    ["observability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50"],
-    ["observability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50"],
-    ["observability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50"]
+    ["observability", "buffer_d [24]", "abr_rd_lat_buffer.sv:48.36-48.44", "0.048, SCOAP 257"],
+    ["observability", "buffer_d [52]", "abr_rd_lat_buffer.sv:48.36-48.44", "0.048, SCOAP 517"],
+    ["observability", "buffer_d [64]", "abr_rd_lat_buffer.sv:48.36-48.44", "0.048, SCOAP 713"],
+    ["controllability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40", "0.00094, SCOAP 7 for a 0 and inf for a 1"],
+    ["controllability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40", "0.00094, SCOAP 7 for a 0 and inf for a 1"],
+    ["controllability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40", "0.00094, SCOAP 7 for a 0 and inf for a 1"],
+    ["observability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40", "0.038, SCOAP 224"],
+    ["observability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40", "0.038, SCOAP 327"],
+    ["observability", "rw_ptr [0]", "abr_rd_lat_buffer.sv:50.34-50.40", "0.038, SCOAP 411"],
+    ["controllability", "wr_ptr [0]", "abr_rd_lat_buffer.sv:49.34-49.40", "0.0005, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "wr_ptr [0]", "abr_rd_lat_buffer.sv:49.34-49.40", "0.0005, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "wr_ptr [0]", "abr_rd_lat_buffer.sv:49.34-49.40", "0.0005, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50", "0.00094, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50", "0.00094, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50", "0.00094, SCOAP 14 for a 0 and inf for a 1"],
+    ["observability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50", "0.094, SCOAP 43"],
+    ["observability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50", "0.094, SCOAP 47"],
+    ["observability", "wr_ptr_d [0]", "abr_rd_lat_buffer.sv:49.42-49.50", "0.094, SCOAP 51"]
    ],
    "abr_recombiner": [
-    ["observability", "sum_lane[0] [23]", "abr_recombiner.sv:57.28-57.36"],
-    ["observability", "sum_lane[1] [23]", "abr_recombiner.sv:57.28-57.36"],
-    ["observability", "sum_lane[2] [23]", "abr_recombiner.sv:57.28-57.36"]
+    ["observability", "sum_lane[0] [23]", "abr_recombiner.sv:57.28-57.36", "0.25, SCOAP 171"],
+    ["observability", "sum_lane[1] [23]", "abr_recombiner.sv:57.28-57.36", "0.25, SCOAP 171"],
+    ["observability", "sum_lane[2] [23]", "abr_recombiner.sv:57.28-57.36", "0.25, SCOAP 171"]
    ],
    "abr_reg": [
-    ["controllability", "cpuif_req_stall_rd", "abr_reg.sv:34.11-34.29"],
-    ["controllability", "cpuif_req_stall_wr", "abr_reg.sv:33.11-33.29"],
-    ["observability", "field_combo [402]", "abr_reg.sv:587.19-587.30"],
-    ["observability", "field_storage [362]", "abr_reg.sv:852.21-852.34"],
-    ["observability", "hwif_in [887]", "abr_reg.sv:21.42-21.49"],
-    ["controllability", "readback_array [1088]", "abr_reg.sv:2445.26-2445.40"]
+    ["controllability", "cpuif_req_stall_rd", "abr_reg.sv:34.11-34.29", "5.2e-09, SCOAP 4 for a 0 and 114 for a 1"],
+    ["controllability", "cpuif_req_stall_wr", "abr_reg.sv:33.11-33.29", "5.2e-09, SCOAP 4 for a 0 and 114 for a 1"],
+    ["observability", "field_combo [402]", "abr_reg.sv:587.19-587.30", "1.9e-08, SCOAP 319"],
+    ["observability", "field_storage [362]", "abr_reg.sv:852.21-852.34", "3.8e-08, SCOAP 315"],
+    ["observability", "hwif_in [887]", "abr_reg.sv:21.42-21.49", "9.6e-09, SCOAP 284"],
+    ["controllability", "readback_array [1088]", "abr_reg.sv:2445.26-2445.40", "1.4e-10, SCOAP 4 for a 0 and 79 for a 1"]
    ],
    "abr_sample_buffer": [
-    ["controllability", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53"],
-    ["controllability", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53"],
-    ["observability", "buffer_valid_d [0]", "abr_sample_buffer.sv:51.42-51.56"],
-    ["controllability", "buffer_wr", "abr_sample_buffer.sv:43.20-43.29"],
-    ["observability", "buffer_wr_data_shift [12]", "abr_sample_buffer.sv:47.63-47.83"],
-    ["observability", "buffer_wr_data_shift [48]", "abr_sample_buffer.sv:47.63-47.83"],
-    ["observability", "buffer_wr_data_shift [92]", "abr_sample_buffer.sv:47.63-47.83"],
-    ["observability", "buffer_wr_valid_shift [0]", "abr_sample_buffer.sv:48.45-48.66"],
-    ["observability", "data_i [0]", "abr_sample_buffer.sv:35.48-35.54"],
-    ["observability", "data_i [0]", "abr_sample_buffer.sv:35.48-35.54"],
-    ["observability", "data_i [0]", "abr_sample_buffer.sv:35.48-35.54"],
-    ["observability", "data_i [0]", "abr_sample_buffer.sv:35.48-35.54"],
-    ["observability", "data_valid_i [0]", "abr_sample_buffer.sv:34.48-34.60"],
-    ["observability", "data_valid_i [0]", "abr_sample_buffer.sv:34.48-34.60"],
-    ["observability", "data_valid_i [0]", "abr_sample_buffer.sv:34.48-34.60"],
-    ["controllability", "data_valid_o", "abr_sample_buffer.sv:38.48-38.60"],
-    ["controllability", "data_valid_o", "abr_sample_buffer.sv:38.48-38.60"],
-    ["controllability", "data_valid_o", "abr_sample_buffer.sv:38.48-38.60"],
-    ["controllability", "num_valid [3]", "abr_sample_buffer.sv:53.34-53.43"],
-    ["controllability", "num_valid [4]", "abr_sample_buffer.sv:53.34-53.43"],
-    ["controllability", "num_valid [4]", "abr_sample_buffer.sv:53.34-53.43"],
-    ["controllability", "num_valid [4]", "abr_sample_buffer.sv:53.34-53.43"],
-    ["controllability", "sample_wr_ptr [3]", "abr_sample_buffer.sv:78.36-78.49"],
-    ["controllability", "update_buffer", "abr_sample_buffer.sv:44.9-44.22"]
+    ["controllability", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53", "0.48, SCOAP 4 for a 0 and 402 for a 1"],
+    ["controllability", "buffer [0]", "abr_sample_buffer.sv:52.47-52.53", "0.5, SCOAP 4 for a 0 and 406 for a 1"],
+    ["observability", "buffer_valid_d [0]", "abr_sample_buffer.sv:51.42-51.56", "0.021, SCOAP 131"],
+    ["controllability", "buffer_wr", "abr_sample_buffer.sv:43.20-43.29", "0.34, SCOAP 8 for a 0 and 8 for a 1"],
+    ["observability", "buffer_wr_data_shift [12]", "abr_sample_buffer.sv:47.63-47.83", "0.023, SCOAP 651"],
+    ["observability", "buffer_wr_data_shift [48]", "abr_sample_buffer.sv:47.63-47.83", "0.023, SCOAP 1187"],
+    ["observability", "buffer_wr_data_shift [92]", "abr_sample_buffer.sv:47.63-47.83", "0.02, SCOAP 1323"],
+    ["observability", "buffer_wr_valid_shift [0]", "abr_sample_buffer.sv:48.45-48.66", "0.018, SCOAP 145"],
+    ["observability", "data_i [0]", "abr_sample_buffer.sv:35.48-35.54", "0.00032, SCOAP 3446"],
+    ["observability", "data_i [0]", "abr_sample_buffer.sv:35.48-35.54", "0.0013, SCOAP 908"],
+    ["observability", "data_i [0]", "abr_sample_buffer.sv:35.48-35.54", "0.01, SCOAP 2100"],
+    ["observability", "data_i [0]", "abr_sample_buffer.sv:35.48-35.54", "0.023, SCOAP 730"],
+    ["observability", "data_valid_i [0]", "abr_sample_buffer.sv:34.48-34.60", "0.0005, SCOAP 36"],
+    ["observability", "data_valid_i [0]", "abr_sample_buffer.sv:34.48-34.60", "0.002, SCOAP 34"],
+    ["observability", "data_valid_i [0]", "abr_sample_buffer.sv:34.48-34.60", "0.017, SCOAP 31"],
+    ["controllability", "data_valid_o", "abr_sample_buffer.sv:38.48-38.60", "0.36, SCOAP 5 for a 0 and 73 for a 1"],
+    ["controllability", "data_valid_o", "abr_sample_buffer.sv:38.48-38.60", "0.39, SCOAP 5 for a 0 and 79 for a 1"],
+    ["controllability", "data_valid_o", "abr_sample_buffer.sv:38.48-38.60", "0.4, SCOAP 5 for a 0 and 83 for a 1"],
+    ["controllability", "num_valid [3]", "abr_sample_buffer.sv:53.34-53.43", "0.012, SCOAP 2 for a 0 and 523 for a 1"],
+    ["controllability", "num_valid [4]", "abr_sample_buffer.sv:53.34-53.43", "0.00053, SCOAP 2 for a 0 and 1357 for a 1"],
+    ["controllability", "num_valid [4]", "abr_sample_buffer.sv:53.34-53.43", "0.0023, SCOAP 2 for a 0 and 1421 for a 1"],
+    ["controllability", "num_valid [4]", "abr_sample_buffer.sv:53.34-53.43", "9.1e-06, SCOAP 2 for a 0 and 1261 for a 1"],
+    ["controllability", "sample_wr_ptr [3]", "abr_sample_buffer.sv:78.36-78.49", "0.15, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "update_buffer", "abr_sample_buffer.sv:44.9-44.22", "0.3, SCOAP 17 for a 0 and 11 for a 1"]
    ],
    "abr_sampler_top": [
-    ["controllability", "coeff_cnt [6]", "abr_sampler_top.sv:158.37-158.46"],
-    ["observability", "mldsa_rejs_data_q [0]", "abr_sampler_top.sv:108.52-108.69"],
-    ["observability", "mlkem_rejs_data_q [0]", "abr_sampler_top.sv:115.52-115.69"],
-    ["controllability", "sampler_ntt_data[1] [12]", "abr_sampler_top.sv:174.48-174.64"],
-    ["controllability", "sampler_ntt_data_o [12]", "abr_sampler_top.sv:57.55-57.73"],
-    ["observability", "sha3_squeezing", "abr_sampler_top.sv:84.9-84.23"]
+    ["controllability", "coeff_cnt [6]", "abr_sampler_top.sv:158.37-158.46", "2.8e-09, SCOAP 4 for a 0 and 1536 for a 1"],
+    ["observability", "mldsa_rejs_data_q [0]", "abr_sampler_top.sv:108.52-108.69", "0.00095, SCOAP 26"],
+    ["observability", "mlkem_rejs_data_q [0]", "abr_sampler_top.sv:115.52-115.69", "0.00095, SCOAP 26"],
+    ["controllability", "sampler_ntt_data[1] [12]", "abr_sampler_top.sv:174.48-174.64", "0.011, SCOAP 4 for a 0 and 23 for a 1"],
+    ["controllability", "sampler_ntt_data_o [12]", "abr_sampler_top.sv:57.55-57.73", "0.011, SCOAP 6 for a 0 and 25 for a 1"],
+    ["observability", "sha3_squeezing", "abr_sampler_top.sv:84.9-84.23", "3.2e-05, SCOAP 76"]
    ],
    "abr_seq": [
-    ["observability", "addr_i [0]", "abr_seq.sv:29.40-29.46"],
-    ["controllability", "data_o [64]", "abr_seq.sv:30.26-30.32"],
-    ["controllability", "data_o_rom [64]", "abr_seq.sv:37.21-37.31"],
-    ["observability", "en_i", "abr_seq.sv:28.16-28.20"]
+    ["observability", "addr_i [0]", "abr_seq.sv:29.40-29.46", "0.25, SCOAP 3"],
+    ["controllability", "data_o [64]", "abr_seq.sv:30.26-30.32", "0.0039, SCOAP 3 for a 0 and 13 for a 1"],
+    ["controllability", "data_o_rom [64]", "abr_seq.sv:37.21-37.31", "0.0039, SCOAP 3 for a 0 and 13 for a 1"],
+    ["observability", "en_i", "abr_seq.sv:28.16-28.20", "0.5, SCOAP 2"]
    ],
    "abr_sha3": [
-    ["controllability", "error_o [3]", "abr_sha3.sv:71.16-71.23"],
-    ["observability", "process_i", "abr_sha3.sv:46.15-46.24"],
-    ["observability", "processing", "abr_sha3.sv:119.9-119.19"],
-    ["observability", "run_i", "abr_sha3.sv:51.37-51.42"],
-    ["controllability", "state_guarded [0]", "abr_sha3.sv:100.22-100.35"],
-    ["controllability", "state_guarded[0] [0]", "abr_sha3.sv:100.22-100.35"]
+    ["controllability", "error_o [3]", "abr_sha3.sv:71.16-71.23", "3.6e-18, SCOAP 2 for a 0 and inf for a 1"],
+    ["observability", "process_i", "abr_sha3.sv:46.15-46.24", "0.013, SCOAP 10"],
+    ["observability", "processing", "abr_sha3.sv:119.9-119.19", "0.0038, SCOAP 11"],
+    ["observability", "run_i", "abr_sha3.sv:51.37-51.42", "0.013, SCOAP 8"],
+    ["controllability", "state_guarded [0]", "abr_sha3.sv:100.22-100.35", "3.8e-17, SCOAP 20 for a 0 and 90 for a 1"],
+    ["controllability", "state_guarded[0] [0]", "abr_sha3.sv:100.22-100.35", "3.8e-17, SCOAP 20 for a 0 and 90 for a 1"]
    ],
    "abr_sha3pad": [
-    ["observability", "clr_msgbuf", "abr_sha3pad.sv:204.9-204.19"],
-    ["controllability", "funcpad_data [37]", "abr_sha3pad.sv:442.24-442.36"],
-    ["controllability", "funcpad_data[0] [37]", "abr_sha3pad.sv:442.24-442.36"],
-    ["controllability", "funcpad_data[1] [32]", "abr_sha3pad.sv:442.24-442.36"],
-    ["observability", "mode_i [0]", "abr_sha3pad.sv:38.27-38.33"],
-    ["observability", "msg_strb_i [0]", "abr_sha3pad.sv:23.36-23.46"]
+    ["observability", "clr_msgbuf", "abr_sha3pad.sv:204.9-204.19", "1.6e-06, SCOAP 225"],
+    ["controllability", "funcpad_data [37]", "abr_sha3pad.sv:442.24-442.36", "3.7e-17, SCOAP 31 for a 0 and 130 for a 1"],
+    ["controllability", "funcpad_data[0] [37]", "abr_sha3pad.sv:442.24-442.36", "3.7e-17, SCOAP 31 for a 0 and 130 for a 1"],
+    ["controllability", "funcpad_data[1] [32]", "abr_sha3pad.sv:442.24-442.36", "3.7e-17, SCOAP 30 for a 0 and 130 for a 1"],
+    ["observability", "mode_i [0]", "abr_sha3pad.sv:38.27-38.33", "6.5e-06, SCOAP 249"],
+    ["observability", "msg_strb_i [0]", "abr_sha3pad.sv:23.36-23.46", "2.4e-07, SCOAP 40"]
    ],
    "abr_splitter": [
-    ["observability", "rand_coeff[0] [0]", "abr_splitter.sv:57.30-57.40"],
-    ["observability", "rand_coeff[1] [0]", "abr_splitter.sv:57.30-57.40"],
-    ["observability", "rand_coeff[2] [0]", "abr_splitter.sv:57.30-57.40"],
-    ["controllability", "rand_d2[0] [12]", "abr_splitter.sv:65.30-65.37"],
-    ["controllability", "rand_d2[1] [12]", "abr_splitter.sv:65.30-65.37"],
-    ["controllability", "rand_d2[2] [12]", "abr_splitter.sv:65.30-65.37"]
+    ["observability", "rand_coeff[0] [0]", "abr_splitter.sv:57.30-57.40", "0.25, SCOAP 108"],
+    ["observability", "rand_coeff[1] [0]", "abr_splitter.sv:57.30-57.40", "0.25, SCOAP 108"],
+    ["observability", "rand_coeff[2] [0]", "abr_splitter.sv:57.30-57.40", "0.25, SCOAP 108"],
+    ["controllability", "rand_d2[0] [12]", "abr_splitter.sv:65.30-65.37", "0.43, SCOAP 4 for a 0 and 119 for a 1"],
+    ["controllability", "rand_d2[1] [12]", "abr_splitter.sv:65.30-65.37", "0.43, SCOAP 4 for a 0 and 119 for a 1"],
+    ["controllability", "rand_d2[2] [12]", "abr_splitter.sv:65.30-65.37", "0.43, SCOAP 4 for a 0 and 119 for a 1"]
    ],
    "abr_top": [
-    ["controllability", "ntt_mem_we0_bank [1]", "abr_top.sv:338.32-338.48"],
-    ["observability", "ntt_mem_wr_data [0]", "abr_top.sv:147.51-147.66"],
-    ["observability", "ntt_mem_wr_req [0]", "abr_top.sv:143.30-143.44"],
-    ["observability", "pwm_b_rd_req [1]", "abr_top.sv:153.30-153.42"],
-    ["controllability", "pwo_b_mem_re0_bank[1] [0]", "abr_top.sv:358.32-358.50"],
-    ["controllability", "zeroize_mem_re", "abr_top.sv:318.9-318.23"]
+    ["controllability", "ntt_mem_we0_bank [1]", "abr_top.sv:338.32-338.48", "0.0061, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "ntt_mem_wr_data [0]", "abr_top.sv:147.51-147.66", "0.0009, SCOAP 40"],
+    ["observability", "ntt_mem_wr_req [0]", "abr_top.sv:143.30-143.44", "0.00085, SCOAP 45"],
+    ["observability", "pwm_b_rd_req [1]", "abr_top.sv:153.30-153.42", "0.00035, SCOAP 69"],
+    ["controllability", "pwo_b_mem_re0_bank[1] [0]", "abr_top.sv:358.32-358.50", "0.045, SCOAP 4 for a 0 and 25 for a 1"],
+    ["controllability", "zeroize_mem_re", "abr_top.sv:318.9-318.23", "0.00027, SCOAP 5 for a 0 and 23 for a 1"]
    ],
    "barrett_reduction": [
-    ["observability", "r_est [12]", "barrett_reduction.sv:37.37-37.42"],
-    ["observability", "r_est [23]", "barrett_reduction.sv:37.37-37.42"],
-    ["observability", "u_est [12]", "barrett_reduction.sv:36.28-36.33"],
-    ["observability", "u_est [23]", "barrett_reduction.sv:36.28-36.33"],
-    ["observability", "u_prime [12]", "barrett_reduction.sv:37.28-37.35"],
-    ["observability", "u_prime [23]", "barrett_reduction.sv:37.28-37.35"]
+    ["observability", "r_est [12]", "barrett_reduction.sv:37.37-37.42", "0.25, SCOAP 16058"],
+    ["observability", "r_est [23]", "barrett_reduction.sv:37.37-37.42", "0.25, SCOAP 105158"],
+    ["observability", "u_est [12]", "barrett_reduction.sv:36.28-36.33", "0.25, SCOAP 16373"],
+    ["observability", "u_est [23]", "barrett_reduction.sv:36.28-36.33", "0.25, SCOAP 106265"],
+    ["observability", "u_prime [12]", "barrett_reduction.sv:37.28-37.35", "0.25, SCOAP 16060"],
+    ["observability", "u_prime [23]", "barrett_reduction.sv:37.28-37.35", "0.25, SCOAP 105160"]
    ],
    "cbd_sampler": [
-    ["controllability", "b [1]", "cbd_sampler.sv:32.25-32.26"],
-    ["controllability", "c [1]", "cbd_sampler.sv:33.25-33.26"],
-    ["controllability", "data_o [2]", "cbd_sampler.sv:27.22-27.28"]
+    ["controllability", "b [1]", "cbd_sampler.sv:32.25-32.26", "0.81, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "c [1]", "cbd_sampler.sv:33.25-33.26", "0.81, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "data_o [2]", "cbd_sampler.sv:27.22-27.28", "0.93, SCOAP 15 for a 0 and 15 for a 1"]
    ],
    "cbd_sampler_ctrl": [
-    ["controllability", "data_o [2]", "cbd_sampler_ctrl.sv:35.61-35.67"],
-    ["observability", "data_valid_i", "cbd_sampler_ctrl.sv:29.57-29.69"],
-    ["controllability", "data_valid_o", "cbd_sampler_ctrl.sv:34.61-34.73"],
-    ["observability", "sample_data [0]", "cbd_sampler_ctrl.sv:39.37-39.48"],
-    ["observability", "zeroize", "cbd_sampler_ctrl.sv:27.15-27.22"]
+    ["controllability", "data_o [2]", "cbd_sampler_ctrl.sv:35.61-35.67", "0.38, SCOAP 5 for a 0 and 5 for a 1"],
+    ["observability", "data_valid_i", "cbd_sampler_ctrl.sv:29.57-29.69", "0.5, SCOAP 5"],
+    ["controllability", "data_valid_o", "cbd_sampler_ctrl.sv:34.61-34.73", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
+    ["observability", "sample_data [0]", "cbd_sampler_ctrl.sv:39.37-39.48", "0.5, SCOAP 2"],
+    ["observability", "zeroize", "cbd_sampler_ctrl.sv:27.15-27.22", "0.5, SCOAP 5"]
    ],
    "compress": [
-    ["observability", "d [0]", "compress.sv:34.17-34.18"],
-    ["controllability", "d [1]", "compress.sv:34.17-34.18"],
-    ["observability", "mode [0]", "compress.sv:28.31-28.35"],
-    ["observability", "red_o [0]", "compress.sv:36.31-36.36"]
+    ["observability", "d [0]", "compress.sv:34.17-34.18", "0.5, SCOAP 30"],
+    ["controllability", "d [1]", "compress.sv:34.17-34.18", "0.59, SCOAP 4 for a 0 and 4 for a 1"],
+    ["observability", "mode [0]", "compress.sv:28.31-28.35", "0.25, SCOAP 7"],
+    ["observability", "red_o [0]", "compress.sv:36.31-36.36", "0.75, SCOAP 5"]
    ],
    "compress_ctrl": [
-    ["controllability", "arc_CMP_RD_MEM_CMD_RD_IDLE", "compress_ctrl.sv:46.11-46.37"],
-    ["controllability", "inc_rd_addr", "compress_ctrl.sv:39.11-39.22"],
-    ["controllability", "last_poly_last_addr_rd", "compress_ctrl.sv:41.11-41.33"],
-    ["observability", "mem_rd_addr_nxt [0]", "compress_ctrl.sv:38.49-38.64"],
-    ["observability", "mem_rd_pace [4]", "compress_ctrl.sv:42.18-42.29"],
-    ["observability", "mem_rd_pace_init [3]", "compress_ctrl.sv:42.31-42.47"]
+    ["controllability", "arc_CMP_RD_MEM_CMD_RD_IDLE", "compress_ctrl.sv:46.11-46.37", "1.4e-19, SCOAP 8 for a 0 and 1333 for a 1"],
+    ["controllability", "inc_rd_addr", "compress_ctrl.sv:39.11-39.22", "0.058, SCOAP 2 for a 0 and 44 for a 1"],
+    ["controllability", "last_poly_last_addr_rd", "compress_ctrl.sv:41.11-41.33", "3.5e-18, SCOAP 14 for a 0 and 1286 for a 1"],
+    ["observability", "mem_rd_addr_nxt [0]", "compress_ctrl.sv:38.49-38.64", "0.002, SCOAP 66"],
+    ["observability", "mem_rd_pace [4]", "compress_ctrl.sv:42.18-42.29", "5.9e-09, SCOAP 210"],
+    ["observability", "mem_rd_pace_init [3]", "compress_ctrl.sv:42.31-42.47", "9.4e-08, SCOAP 181"]
    ],
    "compress_top": [
-    ["observability", "api_rd_data_valid", "compress_top.sv:49.22-49.39"],
-    ["controllability", "compare_failed", "compress_top.sv:50.22-50.36"],
-    ["observability", "compare_failure", "compress_top.sv:63.11-63.26"],
-    ["observability", "compare_failure_set", "compress_top.sv:63.28-63.47"],
-    ["controllability", "compress_done", "compress_top.sv:51.22-51.35"],
-    ["controllability", "last_poly_last_addr_wr", "compress_top.sv:61.11-61.33"]
+    ["observability", "api_rd_data_valid", "compress_top.sv:49.22-49.39", "0.0035, SCOAP 63"],
+    ["controllability", "compare_failed", "compress_top.sv:50.22-50.36", "0.033, SCOAP 7 for a 0 and 54 for a 1"],
+    ["observability", "compare_failure", "compress_top.sv:63.11-63.26", "0.017, SCOAP 36"],
+    ["observability", "compare_failure_set", "compress_top.sv:63.28-63.47", "0.007, SCOAP 52"],
+    ["controllability", "compress_done", "compress_top.sv:51.22-51.35", "0.13, SCOAP 5 for a 0 and 33 for a 1"],
+    ["controllability", "last_poly_last_addr_wr", "compress_top.sv:61.11-61.33", "7.8e-09, SCOAP 4154 for a 0 and 261254 for a 1"]
    ],
    "decompose": [
-    ["controllability", "mem_wr_data [19]", "decompose.sv:59.41-59.52"],
-    ["observability", "r1_usehint [0]", "decompose.sv:79.34-79.44"],
-    ["observability", "usehint_ready [0]", "decompose.sv:91.17-91.30"],
-    ["controllability", "z_neq_z [0]", "decompose.sv:67.28-67.35"],
-    ["observability", "z_neq_z_int [0]", "decompose.sv:86.41-86.52"],
-    ["controllability", "z_neq_z_mux [0]", "decompose.sv:86.54-86.65"]
+    ["controllability", "mem_wr_data [19]", "decompose.sv:59.41-59.52", "0.3, SCOAP 4 for a 0 and 32 for a 1"],
+    ["observability", "r1_usehint [0]", "decompose.sv:79.34-79.44", "0.031, SCOAP 13"],
+    ["observability", "usehint_ready [0]", "decompose.sv:91.17-91.30", "0.062, SCOAP 9"],
+    ["controllability", "z_neq_z [0]", "decompose.sv:67.28-67.35", "0.2, SCOAP 4 for a 0 and 23 for a 1"],
+    ["observability", "z_neq_z_int [0]", "decompose.sv:86.41-86.52", "0.062, SCOAP 22"],
+    ["controllability", "z_neq_z_mux [0]", "decompose.sv:86.54-86.65", "0.34, SCOAP 7 for a 0 and 18 for a 1"]
    ],
    "decompose_ctrl": [
-    ["controllability", "arc_DCMP_RD_MEM_DCMP_RD_IDLE", "decompose_ctrl.sv:52.11-52.39"],
-    ["controllability", "arc_DCMP_WR_MEM_DCMP_WR_IDLE", "decompose_ctrl.sv:55.11-55.39"],
-    ["observability", "dest_base_addr_reg [13]", "decompose_ctrl.sv:39.55-39.73"],
-    ["controllability", "last_poly_last_addr_rd", "decompose_ctrl.sv:44.11-44.33"],
-    ["observability", "last_poly_last_addr_wr", "decompose_ctrl.sv:45.11-45.33"],
-    ["observability", "src_base_addr_reg [13]", "decompose_ctrl.sv:39.36-39.53"]
+    ["controllability", "arc_DCMP_RD_MEM_DCMP_RD_IDLE", "decompose_ctrl.sv:52.11-52.39", "0.00034, SCOAP 8 for a 0 and 2302 for a 1"],
+    ["controllability", "arc_DCMP_WR_MEM_DCMP_WR_IDLE", "decompose_ctrl.sv:55.11-55.39", "0.0001, SCOAP 8 for a 0 and 2325 for a 1"],
+    ["observability", "dest_base_addr_reg [13]", "decompose_ctrl.sv:39.55-39.73", "1.2e-08, SCOAP 2315"],
+    ["controllability", "last_poly_last_addr_rd", "decompose_ctrl.sv:44.11-44.33", "0.0014, SCOAP 11 for a 0 and 2277 for a 1"],
+    ["observability", "last_poly_last_addr_wr", "decompose_ctrl.sv:45.11-45.33", "7e-05, SCOAP 63"],
+    ["observability", "src_base_addr_reg [13]", "decompose_ctrl.sv:39.36-39.53", "6.9e-07, SCOAP 2292"]
    ],
    "decompose_mod_2gamma2": [
-    ["observability", "add_en_i", "decompose_mod_2gamma2.sv:34.33-34.41"],
-    ["observability", "carry0", "decompose_mod_2gamma2.sv:45.11-45.17"],
-    ["controllability", "carry0_reg", "decompose_mod_2gamma2.sv:48.11-48.21"],
-    ["controllability", "opb1 [9]", "decompose_mod_2gamma2.sv:42.36-42.40"],
-    ["observability", "r0 [0]", "decompose_mod_2gamma2.sv:43.36-43.38"],
-    ["controllability", "r0_reg [0]", "decompose_mod_2gamma2.sv:47.36-47.42"]
+    ["observability", "add_en_i", "decompose_mod_2gamma2.sv:34.33-34.41", "0.5, SCOAP 5"],
+    ["observability", "carry0", "decompose_mod_2gamma2.sv:45.11-45.17", "0.12, SCOAP 14"],
+    ["controllability", "carry0_reg", "decompose_mod_2gamma2.sv:48.11-48.21", "0.65, SCOAP 4 for a 0 and 7 for a 1"],
+    ["controllability", "opb1 [9]", "decompose_mod_2gamma2.sv:42.36-42.40", "0.00014, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "r0 [0]", "decompose_mod_2gamma2.sv:43.36-43.38", "0.25, SCOAP 6"],
+    ["controllability", "r0_reg [0]", "decompose_mod_2gamma2.sv:47.36-47.42", "0.65, SCOAP 4 for a 0 and 7 for a 1"]
    ],
    "decompose_r1_lut": [
-    ["observability", "r [0]", "decompose_r1_lut.sv:29.35-29.36"],
-    ["controllability", "r1 [3]", "decompose_r1_lut.sv:30.28-30.30"],
-    ["controllability", "r_corner", "decompose_r1_lut.sv:31.22-31.30"]
+    ["observability", "r [0]", "decompose_r1_lut.sv:29.35-29.36", "0.25, SCOAP 25"],
+    ["controllability", "r1 [3]", "decompose_r1_lut.sv:30.28-30.30", "0.037, SCOAP 26 for a 0 and 218 for a 1"],
+    ["controllability", "r_corner", "decompose_r1_lut.sv:31.22-31.30", "0.0014, SCOAP 2 for a 0 and 386 for a 1"]
    ],
    "decompose_usehint": [
-    ["controllability", "hint_reg", "decompose_usehint.sv:51.11-51.19"],
-    ["observability", "w0_i [0]", "decompose_usehint.sv:36.35-36.39"],
-    ["observability", "w0_reg [0]", "decompose_usehint.sv:49.26-49.32"],
-    ["observability", "w1_minus_one [0]", "decompose_usehint.sv:46.30-46.42"],
-    ["controllability", "w1_mux [0]", "decompose_usehint.sv:47.17-47.23"],
-    ["controllability", "w1_o [0]", "decompose_usehint.sv:41.28-41.32"]
+    ["controllability", "hint_reg", "decompose_usehint.sv:51.11-51.19", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
+    ["observability", "w0_i [0]", "decompose_usehint.sv:36.35-36.39", "0.0078, SCOAP 120"],
+    ["observability", "w0_reg [0]", "decompose_usehint.sv:49.26-49.32", "0.016, SCOAP 115"],
+    ["observability", "w1_minus_one [0]", "decompose_usehint.sv:46.30-46.42", "0.031, SCOAP 110"],
+    ["controllability", "w1_mux [0]", "decompose_usehint.sv:47.17-47.23", "0.54, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "w1_o [0]", "decompose_usehint.sv:41.28-41.32", "0.4, SCOAP 6 for a 0 and 19 for a 1"]
    ],
    "decompose_w1_encode": [
-    ["observability", "buffer_count [1]", "decompose_w1_encode.sv:48.17-48.29"],
-    ["controllability", "buffer_en", "decompose_w1_encode.sv:42.22-42.31"],
-    ["controllability", "decr_buf_count", "decompose_w1_encode.sv:53.11-53.25"],
-    ["observability", "init_count_first", "decompose_w1_encode.sv:52.11-52.27"],
-    ["observability", "r1_i [0]", "decompose_w1_encode.sv:39.31-39.35"],
-    ["controllability", "w1_o [0]", "decompose_w1_encode.sv:41.29-41.33"]
+    ["observability", "buffer_count [1]", "decompose_w1_encode.sv:48.17-48.29", "0.17, SCOAP 12"],
+    ["controllability", "buffer_en", "decompose_w1_encode.sv:42.22-42.31", "0.53, SCOAP 5 for a 0 and 16 for a 1"],
+    ["controllability", "decr_buf_count", "decompose_w1_encode.sv:53.11-53.25", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
+    ["observability", "init_count_first", "decompose_w1_encode.sv:52.11-52.27", "0.044, SCOAP 17"],
+    ["observability", "r1_i [0]", "decompose_w1_encode.sv:39.31-39.35", "0.25, SCOAP 6"],
+    ["controllability", "w1_o [0]", "decompose_w1_encode.sv:41.29-41.33", "0.054, SCOAP 4 for a 0 and 25 for a 1"]
    ],
    "decompress": [
-    ["observability", "d [0]", "decompress.sv:29.17-29.18"],
-    ["controllability", "d [1]", "decompress.sv:29.17-29.18"],
-    ["observability", "mode [0]", "decompress.sv:25.33-25.37"],
-    ["controllability", "op [0]", "decompress.sv:31.31-31.33"],
-    ["observability", "op [0]", "decompress.sv:31.31-31.33"],
-    ["controllability", "op_o [0]", "decompress.sv:26.42-26.46"]
+    ["observability", "d [0]", "decompress.sv:29.17-29.18", "0.38, SCOAP 16007"],
+    ["controllability", "d [1]", "decompress.sv:29.17-29.18", "0.59, SCOAP 4 for a 0 and 4 for a 1"],
+    ["observability", "mode [0]", "decompress.sv:25.33-25.37", "0.25, SCOAP 388"],
+    ["controllability", "op [0]", "decompress.sv:31.31-31.33", "0.81, SCOAP 16 for a 0 and 17 for a 1"],
+    ["observability", "op [0]", "decompress.sv:31.31-31.33", "0.25, SCOAP 6"],
+    ["controllability", "op_o [0]", "decompress.sv:26.42-26.46", "0.99, SCOAP 22 for a 0 and 23 for a 1"]
    ],
    "decompress_ctrl": [
-    ["observability", "decompress_enable", "decompress_ctrl.sv:28.20-28.37"],
-    ["observability", "dest_base_addr [0]", "decompress_ctrl.sv:31.45-31.59"],
-    ["controllability", "done", "decompress_ctrl.sv:33.22-33.26"],
-    ["controllability", "last_poly_last_addr_wr", "decompress_ctrl.sv:37.11-37.33"],
-    ["controllability", "mem_wr_addr [13]", "decompress_ctrl.sv:32.47-32.58"],
-    ["observability", "mem_wr_valid", "decompress_ctrl.sv:30.20-30.32"]
+    ["observability", "decompress_enable", "decompress_ctrl.sv:28.20-28.37", "0.25, SCOAP 19"],
+    ["observability", "dest_base_addr [0]", "decompress_ctrl.sv:31.45-31.59", "0.25, SCOAP 20"],
+    ["controllability", "done", "decompress_ctrl.sv:33.22-33.26", "1.8e-18, SCOAP 4 for a 0 and 1291 for a 1"],
+    ["controllability", "last_poly_last_addr_wr", "decompress_ctrl.sv:37.11-37.33", "3.5e-18, SCOAP 14 for a 0 and 1286 for a 1"],
+    ["controllability", "mem_wr_addr [13]", "decompress_ctrl.sv:32.47-32.58", "0.65, SCOAP 4 for a 0 and 21 for a 1"],
+    ["observability", "mem_wr_valid", "decompress_ctrl.sv:30.20-30.32", "0.12, SCOAP 20"]
    ],
    "decompress_top": [
-    ["controllability", "mem_rd_pace [15]", "decompress_top.sv:56.18-56.29"],
-    ["observability", "mem_rd_pace [5]", "decompress_top.sv:56.18-56.29"],
-    ["observability", "mem_rd_pace_init [4]", "decompress_top.sv:56.31-56.47"],
-    ["controllability", "mem_wr_req_d2 [0]", "decompress_top.sv:263.29-263.42"],
-    ["controllability", "read_done", "decompress_top.sv:55.11-55.20"],
-    ["observability", "read_done", "decompress_top.sv:55.11-55.20"]
+    ["controllability", "mem_rd_pace [15]", "decompress_top.sv:56.18-56.29", "0.15, SCOAP 4 for a 0 and 20547 for a 1"],
+    ["observability", "mem_rd_pace [5]", "decompress_top.sv:56.18-56.29", "1.1e-06, SCOAP 123219"],
+    ["observability", "mem_rd_pace_init [4]", "decompress_top.sv:56.31-56.47", "3.4e-06, SCOAP 102688"],
+    ["controllability", "mem_wr_req_d2 [0]", "decompress_top.sv:263.29-263.42", "0.2, SCOAP 4 for a 0 and 15 for a 1"],
+    ["controllability", "read_done", "decompress_top.sv:55.11-55.20", "7.8e-09, SCOAP 20522 for a 0 and 1292438 for a 1"],
+    ["observability", "read_done", "decompress_top.sv:55.11-55.20", "0.069, SCOAP 22"]
    ],
    "exp_mask": [
-    ["observability", "c0", "exp_mask.sv:34.9-34.11"],
-    ["controllability", "c1", "exp_mask.sv:34.13-34.15"],
-    ["observability", "c1", "exp_mask.sv:34.13-34.15"],
-    ["observability", "data_i [0]", "exp_mask.sv:26.35-26.41"]
+    ["observability", "c0", "exp_mask.sv:34.9-34.11", "0.5, SCOAP 31"],
+    ["controllability", "c1", "exp_mask.sv:34.13-34.15", "0.011, SCOAP inf for a 0 and 16 for a 1"],
+    ["observability", "c1", "exp_mask.sv:34.13-34.15", "0.25, SCOAP inf"],
+    ["observability", "data_i [0]", "exp_mask.sv:26.35-26.41", "0.5, SCOAP 11"]
    ],
    "exp_mask_ctrl": [
-    ["observability", "data_valid_i", "exp_mask_ctrl.sv:29.57-29.69"],
-    ["controllability", "data_valid_o", "exp_mask_ctrl.sv:34.60-34.72"],
-    ["observability", "zeroize", "exp_mask_ctrl.sv:27.15-27.22"]
+    ["observability", "data_valid_i", "exp_mask_ctrl.sv:29.57-29.69", "0.5, SCOAP 5"],
+    ["controllability", "data_valid_o", "exp_mask_ctrl.sv:34.60-34.72", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
+    ["observability", "zeroize", "exp_mask_ctrl.sv:27.15-27.22", "0.5, SCOAP 5"]
    ],
    "hintgen": [
-    ["controllability", "and_res", "hintgen.sv:45.29-45.36"],
-    ["controllability", "h", "hintgen.sv:38.22-38.23"],
-    ["observability", "r [0]", "hintgen.sv:36.35-36.36"],
-    ["controllability", "r_eq_q_minus_gamma2", "hintgen.sv:44.11-44.30"],
-    ["observability", "r_eq_q_minus_gamma2", "hintgen.sv:44.11-44.30"],
-    ["observability", "z_neq_z", "hintgen.sv:37.20-37.27"]
+    ["controllability", "and_res", "hintgen.sv:45.29-45.36", "1.5e-06, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "h", "hintgen.sv:38.22-38.23", "0.34, SCOAP 3 for a 0 and 37 for a 1"],
+    ["observability", "r [0]", "hintgen.sv:36.35-36.36", "0.062, SCOAP 65"],
+    ["controllability", "r_eq_q_minus_gamma2", "hintgen.sv:44.11-44.30", "2.9e-06, SCOAP 5 for a 0 and 27 for a 1"],
+    ["observability", "r_eq_q_minus_gamma2", "hintgen.sv:44.11-44.30", "0.094, SCOAP 39"],
+    ["observability", "z_neq_z", "hintgen.sv:37.20-37.27", "2.2e-08, SCOAP 65"]
    ],
    "makehint": [
-    ["observability", "arc_MH_WAIT_MH_FLUSH", "makehint.sv:101.11-101.31"],
-    ["observability", "arc_MH_WAIT_MH_RD_MEM", "makehint.sv:100.11-100.32"],
-    ["observability", "incr_poly", "makehint.sv:86.11-86.20"],
-    ["controllability", "max_index_buffer_data [7]", "makehint.sv:67.18-67.39"],
-    ["controllability", "poly_last", "makehint.sv:88.11-88.20"],
-    ["controllability", "poly_last_reg", "makehint.sv:88.22-88.35"]
+    ["observability", "arc_MH_WAIT_MH_FLUSH", "makehint.sv:101.11-101.31", "1.2e-08, SCOAP inf"],
+    ["observability", "arc_MH_WAIT_MH_RD_MEM", "makehint.sv:100.11-100.32", "1.2e-08, SCOAP inf"],
+    ["observability", "incr_poly", "makehint.sv:86.11-86.20", "8.7e-09, SCOAP inf"],
+    ["controllability", "max_index_buffer_data [7]", "makehint.sv:67.18-67.39", "3.3e-21, SCOAP 9 for a 0 and inf for a 1"],
+    ["controllability", "poly_last", "makehint.sv:88.11-88.20", "4.1e-32, SCOAP 7 for a 0 and inf for a 1"],
+    ["controllability", "poly_last_reg", "makehint.sv:88.22-88.35", "3.9e-33, SCOAP 4 for a 0 and inf for a 1"]
    ],
    "norm_check": [
-    ["observability", "bound [0]", "norm_check.sv:38.26-38.31"],
-    ["controllability", "bound [18]", "norm_check.sv:38.26-38.31"],
-    ["controllability", "invalid", "norm_check.sv:35.22-35.29"],
-    ["observability", "mode [0]", "norm_check.sv:33.31-33.35"],
-    ["observability", "opa_i [0]", "norm_check.sv:34.35-34.40"],
-    ["controllability", "q_minus_bound [19]", "norm_check.sv:39.26-39.39"]
+    ["observability", "bound [0]", "norm_check.sv:38.26-38.31", "0.12, SCOAP 505"],
+    ["controllability", "bound [18]", "norm_check.sv:38.26-38.31", "0.81, SCOAP 4 for a 0 and 4 for a 1"],
+    ["controllability", "invalid", "norm_check.sv:35.22-35.29", "0.54, SCOAP 5 for a 0 and 509 for a 1"],
+    ["observability", "mode [0]", "norm_check.sv:33.31-33.35", "0.062, SCOAP 481"],
+    ["observability", "opa_i [0]", "norm_check.sv:34.35-34.40", "0.12, SCOAP 508"],
+    ["controllability", "q_minus_bound [19]", "norm_check.sv:39.26-39.39", "0.12, SCOAP 63 for a 0 and 14 for a 1"]
    ],
    "norm_check_ctrl": [
-    ["observability", "increment_addr [0]", "norm_check_ctrl.sv:58.17-58.31"],
-    ["controllability", "last_poly_last_addr", "norm_check_ctrl.sv:53.11-53.30"],
-    ["observability", "last_poly_last_addr", "norm_check_ctrl.sv:53.11-53.30"],
-    ["controllability", "mem_rd_addr [6]", "norm_check_ctrl.sv:49.36-49.47"],
-    ["observability", "mem_rd_data_valid", "norm_check_ctrl.sv:42.21-42.38"],
-    ["controllability", "neutral_cnt [6]", "norm_check_ctrl.sv:59.17-59.28"]
+    ["observability", "increment_addr [0]", "norm_check_ctrl.sv:58.17-58.31", "0.00016, SCOAP 74"],
+    ["controllability", "last_poly_last_addr", "norm_check_ctrl.sv:53.11-53.30", "2.8e-22, SCOAP 7 for a 0 and 2275 for a 1"],
+    ["observability", "last_poly_last_addr", "norm_check_ctrl.sv:53.11-53.30", "0.02, SCOAP 31"],
+    ["controllability", "mem_rd_addr [6]", "norm_check_ctrl.sv:49.36-49.47", "3.9e-05, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "mem_rd_data_valid", "norm_check_ctrl.sv:42.21-42.38", "0.00034, SCOAP 63"],
+    ["controllability", "neutral_cnt [6]", "norm_check_ctrl.sv:59.17-59.28", "3.9e-05, SCOAP 4 for a 0 and 2304 for a 1"]
    ],
    "norm_check_top": [
-    ["observability", "check_a_invalid [0]", "norm_check_top.sv:56.17-56.32"],
-    ["controllability", "invalid", "norm_check_top.sv:51.22-51.29"],
-    ["controllability", "norm_check_done", "norm_check_top.sv:53.22-53.37"],
-    ["observability", "norm_check_done_rd", "norm_check_top.sv:57.11-57.29"],
-    ["controllability", "norm_check_ready", "norm_check_top.sv:52.22-52.38"]
+    ["observability", "check_a_invalid [0]", "norm_check_top.sv:56.17-56.32", "0.032, SCOAP 19"],
+    ["controllability", "invalid", "norm_check_top.sv:51.22-51.29", "0.98, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "norm_check_done", "norm_check_top.sv:53.22-53.37", "0.54, SCOAP 4 for a 0 and 9 for a 1"],
+    ["observability", "norm_check_done_rd", "norm_check_top.sv:57.11-57.29", "0.25, SCOAP 8"],
+    ["controllability", "norm_check_ready", "norm_check_top.sv:52.22-52.38", "0.34, SCOAP 4 for a 0 and 14 for a 1"]
    ],
    "ntt_butterfly": [
-    ["observability", "accumulate", "ntt_butterfly.sv:44.16-44.26"],
-    ["observability", "mldsa_add_res_div2 [0]", "ntt_butterfly.sv:80.26-80.44"],
-    ["controllability", "pairwm_mul_red_o [0]", "ntt_butterfly.sv:55.35-55.51"],
-    ["controllability", "u_o [12]", "ntt_butterfly.sv:51.35-51.38"],
-    ["controllability", "v_o [12]", "ntt_butterfly.sv:52.35-52.38"],
-    ["observability", "w_reg_d2 [0]", "ntt_butterfly.sv:61.33-61.41"]
+    ["observability", "accumulate", "ntt_butterfly.sv:44.16-44.26", "0.024, SCOAP 13"],
+    ["observability", "mldsa_add_res_div2 [0]", "ntt_butterfly.sv:80.26-80.44", "0.055, SCOAP 7"],
+    ["controllability", "pairwm_mul_red_o [0]", "ntt_butterfly.sv:55.35-55.51", "0.12, SCOAP 3 for a 0 and 14 for a 1"],
+    ["controllability", "u_o [12]", "ntt_butterfly.sv:51.35-51.38", "0.44, SCOAP 5 for a 0 and 6 for a 1"],
+    ["controllability", "v_o [12]", "ntt_butterfly.sv:52.35-52.38", "0.39, SCOAP 5 for a 0 and 6 for a 1"],
+    ["observability", "w_reg_d2 [0]", "ntt_butterfly.sv:61.33-61.41", "0.048, SCOAP 7"]
    ],
    "ntt_ctrl": [
-    ["observability", "buf_rdptr_reg [8]", "ntt_ctrl.sv:122.38-122.51"],
-    ["observability", "buf_wrptr_reg [4]", "ntt_ctrl.sv:123.48-123.61"],
-    ["observability", "chunk_count_reg [20]", "ntt_ctrl.sv:125.38-125.53"],
-    ["controllability", "ntt_passthrough", "ntt_ctrl.sv:79.18-79.33"],
-    ["controllability", "rd_valid_count [6]", "ntt_ctrl.sv:180.33-180.47"],
-    ["controllability", "wr_valid_count [6]", "ntt_ctrl.sv:179.13-179.27"]
+    ["observability", "buf_rdptr_reg [8]", "ntt_ctrl.sv:122.38-122.51", "4e-09, SCOAP 231"],
+    ["observability", "buf_wrptr_reg [4]", "ntt_ctrl.sv:123.48-123.61", "1.4e-09, SCOAP 190"],
+    ["observability", "chunk_count_reg [20]", "ntt_ctrl.sv:125.38-125.53", "1.4e-09, SCOAP 245"],
+    ["controllability", "ntt_passthrough", "ntt_ctrl.sv:79.18-79.33", "3.8e-15, SCOAP 5 for a 0 and 754 for a 1"],
+    ["controllability", "rd_valid_count [6]", "ntt_ctrl.sv:180.33-180.47", "5.9e-16, SCOAP 4 for a 0 and 976 for a 1"],
+    ["controllability", "wr_valid_count [6]", "ntt_ctrl.sv:179.13-179.27", "6e-16, SCOAP 4 for a 0 and 944 for a 1"]
    ],
    "ntt_div2": [
-    ["observability", "op_i [0]", "ntt_div2.sv:29.37-29.41"],
-    ["observability", "op_i [0]", "ntt_div2.sv:29.37-29.41"]
+    ["observability", "op_i [0]", "ntt_div2.sv:29.37-29.41", "0.5, SCOAP 9"],
+    ["observability", "op_i [0]", "ntt_div2.sv:29.37-29.41", "0.5, SCOAP 9"]
    ],
    "ntt_hybrid_butterfly_2x2": [
-    ["observability", "enable", "ntt_hybrid_butterfly_2x2.sv:31.16-31.22"],
-    ["controllability", "pairwm_uvw01_i [0]", "ntt_hybrid_butterfly_2x2.sv:283.19-283.33"],
-    ["controllability", "pairwm_uvw23_i [0]", "ntt_hybrid_butterfly_2x2.sv:283.35-283.49"],
-    ["controllability", "ready_reg [3]", "ntt_hybrid_butterfly_2x2.sv:346.28-346.37"],
-    ["observability", "ready_reg [5]", "ntt_hybrid_butterfly_2x2.sv:346.28-346.37"],
-    ["observability", "uvw_i [12]", "ntt_hybrid_butterfly_2x2.sv:34.21-34.26"]
+    ["observability", "enable", "ntt_hybrid_butterfly_2x2.sv:31.16-31.22", "0.021, SCOAP 9"],
+    ["controllability", "pairwm_uvw01_i [0]", "ntt_hybrid_butterfly_2x2.sv:283.19-283.33", "0.2, SCOAP 4 for a 0 and 9 for a 1"],
+    ["controllability", "pairwm_uvw23_i [0]", "ntt_hybrid_butterfly_2x2.sv:283.35-283.49", "0.2, SCOAP 4 for a 0 and 9 for a 1"],
+    ["controllability", "ready_reg [3]", "ntt_hybrid_butterfly_2x2.sv:346.28-346.37", "0.048, SCOAP 4 for a 0 and 12 for a 1"],
+    ["observability", "ready_reg [5]", "ntt_hybrid_butterfly_2x2.sv:346.28-346.37", "3e-08, SCOAP 45"],
+    ["observability", "uvw_i [12]", "ntt_hybrid_butterfly_2x2.sv:34.21-34.26", "0.042, SCOAP 26"]
    ],
    "ntt_karatsuba_pairwm": [
-    ["observability", "pwo_uvw_i [0]", "ntt_karatsuba_pairwm.sv:37.42-37.51"],
-    ["observability", "w0 [0]", "ntt_karatsuba_pairwm.sv:47.48-47.50"],
-    ["controllability", "w0_reg [36]", "ntt_karatsuba_pairwm.sv:106.37-106.43"],
-    ["observability", "w1 [0]", "ntt_karatsuba_pairwm.sv:47.52-47.54"],
-    ["controllability", "w1_reg [36]", "ntt_karatsuba_pairwm.sv:106.45-106.51"],
-    ["controllability", "z_reg [12]", "ntt_karatsuba_pairwm.sv:93.37-93.42"]
+    ["observability", "pwo_uvw_i [0]", "ntt_karatsuba_pairwm.sv:37.42-37.51", "0.062, SCOAP 23"],
+    ["observability", "w0 [0]", "ntt_karatsuba_pairwm.sv:47.48-47.50", "0.062, SCOAP 21"],
+    ["controllability", "w0_reg [36]", "ntt_karatsuba_pairwm.sv:106.37-106.43", "0.2, SCOAP 4 for a 0 and 23 for a 1"],
+    ["observability", "w1 [0]", "ntt_karatsuba_pairwm.sv:47.52-47.54", "0.062, SCOAP 21"],
+    ["controllability", "w1_reg [36]", "ntt_karatsuba_pairwm.sv:106.45-106.51", "0.2, SCOAP 4 for a 0 and 23 for a 1"],
+    ["controllability", "z_reg [12]", "ntt_karatsuba_pairwm.sv:93.37-93.42", "0.54, SCOAP 4 for a 0 and 13 for a 1"]
    ],
    "ntt_mult_dsp": [
-    ["observability", "A_i [0]", "ntt_mult_dsp.sv:29.39-29.42"],
-    ["observability", "A_i [0]", "ntt_mult_dsp.sv:29.39-29.42"],
-    ["observability", "B_i [0]", "ntt_mult_dsp.sv:30.39-30.42"],
-    ["observability", "B_i [0]", "ntt_mult_dsp.sv:30.39-30.42"]
+    ["observability", "A_i [0]", "ntt_mult_dsp.sv:29.39-29.42", "0.5, SCOAP 26"],
+    ["observability", "A_i [0]", "ntt_mult_dsp.sv:29.39-29.42", "0.5, SCOAP 48"],
+    ["observability", "B_i [0]", "ntt_mult_dsp.sv:30.39-30.42", "0.5, SCOAP 26"],
+    ["observability", "B_i [0]", "ntt_mult_dsp.sv:30.39-30.42", "0.5, SCOAP 48"]
    ],
    "ntt_shuffle_buffer": [
-    ["controllability", "buf_valid", "ntt_shuffle_buffer.sv:50.22-50.31"],
-    ["observability", "data_i_count [0]", "ntt_shuffle_buffer.sv:57.21-57.33"],
-    ["controllability", "lo_hi", "ntt_shuffle_buffer.sv:58.15-58.20"],
-    ["controllability", "lo_hi_reg", "ntt_shuffle_buffer.sv:58.22-58.31"],
-    ["observability", "mode [0]", "ntt_shuffle_buffer.sv:41.22-41.26"],
-    ["observability", "shuffle_en", "ntt_shuffle_buffer.sv:42.20-42.30"]
+    ["controllability", "buf_valid", "ntt_shuffle_buffer.sv:50.22-50.31", "0.0008, SCOAP 7 for a 0 and 53 for a 1"],
+    ["observability", "data_i_count [0]", "ntt_shuffle_buffer.sv:57.21-57.33", "0.00036, SCOAP 41"],
+    ["controllability", "lo_hi", "ntt_shuffle_buffer.sv:58.15-58.20", "0.0019, SCOAP 12 for a 0 and 58 for a 1"],
+    ["controllability", "lo_hi_reg", "ntt_shuffle_buffer.sv:58.22-58.31", "0.001, SCOAP 4 for a 0 and 63 for a 1"],
+    ["observability", "mode [0]", "ntt_shuffle_buffer.sv:41.22-41.26", "1.3e-05, SCOAP 70"],
+    ["observability", "shuffle_en", "ntt_shuffle_buffer.sv:42.20-42.30", "1.3e-05, SCOAP 70"]
    ],
    "ntt_top": [
-    ["observability", "mem_wr_addr_reg [0]", "ntt_top.sv:91.49-91.64"],
-    ["observability", "mem_wren_reg", "ntt_top.sv:90.21-90.33"],
-    ["controllability", "mlkem_pairwm_zeta13_i [0]", "ntt_top.sv:145.25-145.46"],
-    ["controllability", "pw_uvw_i [0]", "ntt_top.sv:120.16-120.24"],
-    ["observability", "pwm_a_rd_data [0]", "ntt_top.sv:76.41-76.54"],
-    ["controllability", "pwm_rd_data_c_reg [0]", "ntt_top.sv:142.76-142.93"]
+    ["observability", "mem_wr_addr_reg [0]", "ntt_top.sv:91.49-91.64", "0.025, SCOAP 19"],
+    ["observability", "mem_wren_reg", "ntt_top.sv:90.21-90.33", "0.025, SCOAP 20"],
+    ["controllability", "mlkem_pairwm_zeta13_i [0]", "ntt_top.sv:145.25-145.46", "0.12, SCOAP 4 for a 0 and 14 for a 1"],
+    ["controllability", "pw_uvw_i [0]", "ntt_top.sv:120.16-120.24", "0.021, SCOAP 5 for a 0 and 24 for a 1"],
+    ["observability", "pwm_a_rd_data [0]", "ntt_top.sv:76.41-76.54", "0.017, SCOAP 22"],
+    ["controllability", "pwm_rd_data_c_reg [0]", "ntt_top.sv:142.76-142.93", "0.09, SCOAP 4 for a 0 and 19 for a 1"]
    ],
    "ntt_twiddle_lookup": [
-    ["observability", "mlkem", "ntt_twiddle_lookup.sv:35.16-35.21"],
-    ["observability", "mode [0]", "ntt_twiddle_lookup.sv:33.18-33.22"],
-    ["observability", "raddr [0]", "ntt_twiddle_lookup.sv:34.33-34.38"],
-    ["controllability", "rdata [62]", "ntt_twiddle_lookup.sv:36.39-36.44"]
+    ["observability", "mlkem", "ntt_twiddle_lookup.sv:35.16-35.21", "0.5, SCOAP 2"],
+    ["observability", "mode [0]", "ntt_twiddle_lookup.sv:33.18-33.22", "0.069, SCOAP 19"],
+    ["observability", "raddr [0]", "ntt_twiddle_lookup.sv:34.33-34.38", "0.0011, SCOAP 25"],
+    ["controllability", "rdata [62]", "ntt_twiddle_lookup.sv:36.39-36.44", "0.3, SCOAP 9 for a 0 and 17 for a 1"]
    ],
    "pkdecode": [
-    ["observability", "dest_base_addr [0]", "pkdecode.sv:39.45-39.59"],
-    ["controllability", "next_state [1]", "pkdecode.sv:68.24-68.34"],
-    ["observability", "next_state [1]", "pkdecode.sv:68.24-68.34"],
-    ["controllability", "pkdecode_done", "pkdecode.sv:50.22-50.35"],
-    ["observability", "pkdecode_enable", "pkdecode.sv:38.20-38.35"],
-    ["controllability", "state [1]", "pkdecode.sv:68.17-68.22"]
+    ["observability", "dest_base_addr [0]", "pkdecode.sv:39.45-39.59", "0.062, SCOAP 17"],
+    ["controllability", "next_state [1]", "pkdecode.sv:68.24-68.34", "8.1e-09, SCOAP 6 for a 0 and 8024 for a 1"],
+    ["observability", "next_state [1]", "pkdecode.sv:68.24-68.34", "0.031, SCOAP 22"],
+    ["controllability", "pkdecode_done", "pkdecode.sv:50.22-50.35", "5.7e-09, SCOAP 4 for a 0 and 8051 for a 1"],
+    ["observability", "pkdecode_enable", "pkdecode.sv:38.20-38.35", "0.062, SCOAP 16"],
+    ["controllability", "state [1]", "pkdecode.sv:68.17-68.22", "4.2e-09, SCOAP 4 for a 0 and 8029 for a 1"]
    ],
    "power2round_core": [
-    ["controllability", "sum0 [23]", "power2round_core.sv:31.26-31.30"]
+    ["controllability", "sum0 [23]", "power2round_core.sv:31.26-31.30", "0.0061, SCOAP 2 for a 0 and 2 for a 1"]
    ],
    "power2round_ctrl": [
-    ["controllability", "last_pk_wr_addr", "power2round_ctrl.sv:57.44-57.59"],
-    ["observability", "mem_rd_addr_nxt [0]", "power2round_ctrl.sv:51.49-51.64"],
-    ["controllability", "pk_write_fsm_state_ns [1]", "power2round_ctrl.sv:48.60-48.81"],
-    ["controllability", "pk_write_fsm_state_ps [1]", "power2round_ctrl.sv:48.37-48.58"],
-    ["observability", "skmem_dest_base_addr [0]", "power2round_ctrl.sv:29.45-29.65"],
-    ["observability", "skmem_wr_addr [0]", "power2round_ctrl.sv:52.36-52.49"]
+    ["controllability", "last_pk_wr_addr", "power2round_ctrl.sv:57.44-57.59", "1.1e-81, SCOAP 5 for a 0 and 15811 for a 1"],
+    ["observability", "mem_rd_addr_nxt [0]", "power2round_ctrl.sv:51.49-51.64", "1.5e-08, SCOAP 175"],
+    ["controllability", "pk_write_fsm_state_ns [1]", "power2round_ctrl.sv:48.60-48.81", "6.2e-85, SCOAP 20 for a 0 and 15896 for a 1"],
+    ["controllability", "pk_write_fsm_state_ps [1]", "power2round_ctrl.sv:48.37-48.58", "3.1e-85, SCOAP 4 for a 0 and 15901 for a 1"],
+    ["observability", "skmem_dest_base_addr [0]", "power2round_ctrl.sv:29.45-29.65", "3.4e-09, SCOAP 160"],
+    ["observability", "skmem_wr_addr [0]", "power2round_ctrl.sv:52.36-52.49", "3.4e-09, SCOAP 157"]
    ],
    "power2round_top": [
-    ["observability", "mem_rd_data_a [0]", "power2round_top.sv:34.39-34.52"],
-    ["controllability", "pk_t1_wrdata [0]", "power2round_top.sv:45.33-45.45"],
-    ["observability", "r0_packed [0]", "power2round_top.sv:54.34-54.43"],
-    ["controllability", "r0_packed_reg [0]", "power2round_top.sv:54.45-54.58"],
-    ["observability", "r1 [0]", "power2round_top.sv:55.39-55.41"],
-    ["controllability", "r1_reg [0]", "power2round_top.sv:55.43-55.49"]
+    ["observability", "mem_rd_data_a [0]", "power2round_top.sv:34.39-34.52", "0.25, SCOAP 6"],
+    ["controllability", "pk_t1_wrdata [0]", "power2round_top.sv:45.33-45.45", "0.47, SCOAP 6 for a 0 and 14 for a 1"],
+    ["observability", "r0_packed [0]", "power2round_top.sv:54.34-54.43", "0.12, SCOAP 11"],
+    ["controllability", "r0_packed_reg [0]", "power2round_top.sv:54.45-54.58", "0.47, SCOAP 4 for a 0 and 12 for a 1"],
+    ["observability", "r1 [0]", "power2round_top.sv:55.39-55.41", "0.12, SCOAP 13"],
+    ["controllability", "r1_reg [0]", "power2round_top.sv:55.43-55.49", "0.47, SCOAP 4 for a 0 and 12 for a 1"]
    ],
    "rej_bounded2": [
-    ["observability", "a [0]", "rej_bounded2.sv:35.15-35.16"],
-    ["controllability", "b [2]", "rej_bounded2.sv:36.15-36.16"],
-    ["observability", "data_i [0]", "rej_bounded2.sv:27.22-27.28"],
-    ["controllability", "data_o [2]", "rej_bounded2.sv:31.22-31.28"],
-    ["observability", "valid_i", "rej_bounded2.sv:26.22-26.29"],
-    ["controllability", "valid_o", "rej_bounded2.sv:30.22-30.29"]
+    ["observability", "a [0]", "rej_bounded2.sv:35.15-35.16", "0.62, SCOAP 8"],
+    ["controllability", "b [2]", "rej_bounded2.sv:36.15-36.16", "0.95, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "data_i [0]", "rej_bounded2.sv:27.22-27.28", "0.62, SCOAP 8"],
+    ["controllability", "data_o [2]", "rej_bounded2.sv:31.22-31.28", "0.74, SCOAP 6 for a 0 and 15 for a 1"],
+    ["observability", "valid_i", "rej_bounded2.sv:26.22-26.29", "0.5, SCOAP 8"],
+    ["controllability", "valid_o", "rej_bounded2.sv:30.22-30.29", "0.81, SCOAP 4 for a 0 and 9 for a 1"]
    ],
    "rej_bounded_ctrl": [
-    ["controllability", "data_o [2]", "rej_bounded_ctrl.sv:37.61-37.67"],
-    ["observability", "rej_buffer [0]", "rej_bounded_ctrl.sv:45.49-45.59"]
+    ["controllability", "data_o [2]", "rej_bounded_ctrl.sv:37.61-37.67", "0.38, SCOAP 5 for a 0 and 5 for a 1"],
+    ["observability", "rej_buffer [0]", "rej_bounded_ctrl.sv:45.49-45.59", "0.5, SCOAP 2"]
    ],
    "rej_sampler": [
-    ["observability", "valid_i", "rej_sampler.sv:27.35-27.42"],
-    ["observability", "valid_i", "rej_sampler.sv:27.35-27.42"],
-    ["controllability", "valid_o", "rej_sampler.sv:31.39-31.46"],
-    ["controllability", "valid_o", "rej_sampler.sv:31.39-31.46"]
+    ["observability", "valid_i", "rej_sampler.sv:27.35-27.42", "0.5, SCOAP 16"],
+    ["observability", "valid_i", "rej_sampler.sv:27.35-27.42", "0.5, SCOAP 27"],
+    ["controllability", "valid_o", "rej_sampler.sv:31.39-31.46", "0.81, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "valid_o", "rej_sampler.sv:31.39-31.46", "0.81, SCOAP 4 for a 0 and 28 for a 1"]
    ],
    "sample_in_ball": [
-    ["observability", "data_i [0]", "sample_in_ball.sv:26.35-26.41"],
-    ["observability", "rej_value_i [0]", "sample_in_ball.sv:27.35-27.46"],
-    ["observability", "valid_i", "sample_in_ball.sv:25.35-25.42"],
-    ["controllability", "valid_o", "sample_in_ball.sv:30.35-30.42"]
+    ["observability", "data_i [0]", "sample_in_ball.sv:26.35-26.41", "0.25, SCOAP 20"],
+    ["observability", "rej_value_i [0]", "sample_in_ball.sv:27.35-27.46", "0.25, SCOAP 20"],
+    ["observability", "valid_i", "sample_in_ball.sv:25.35-25.42", "0.5, SCOAP 20"],
+    ["controllability", "valid_o", "sample_in_ball.sv:30.35-30.42", "0.81, SCOAP 4 for a 0 and 21 for a 1"]
    ],
    "sample_in_ball_ctrl": [
-    ["controllability", "last_sample", "sample_in_ball_ctrl.sv:50.9-50.20"],
-    ["controllability", "rej_value [7]", "sample_in_ball_ctrl.sv:57.28-57.37"],
-    ["controllability", "sampler_mask [3]", "sample_in_ball_ctrl.sv:66.32-66.44"],
-    ["observability", "sampler_mask_d [0]", "sample_in_ball_ctrl.sv:66.46-66.60"],
-    ["observability", "sign_buffer_d [1]", "sample_in_ball_ctrl.sv:52.36-52.49"],
-    ["observability", "sign_buffer_nxt [1]", "sample_in_ball_ctrl.sv:53.37-53.52"]
+    ["controllability", "last_sample", "sample_in_ball_ctrl.sv:50.9-50.20", "1.8e-22, SCOAP 5 for a 0 and 1760 for a 1"],
+    ["controllability", "rej_value [7]", "sample_in_ball_ctrl.sv:57.28-57.37", "0.00023, SCOAP 1764 for a 0 and 4 for a 1"],
+    ["controllability", "sampler_mask [3]", "sample_in_ball_ctrl.sv:66.32-66.44", "0.0042, SCOAP 76 for a 0 and 4 for a 1"],
+    ["observability", "sampler_mask_d [0]", "sample_in_ball_ctrl.sv:66.46-66.60", "0.00061, SCOAP 62"],
+    ["observability", "sign_buffer_d [1]", "sample_in_ball_ctrl.sv:52.36-52.49", "0.00012, SCOAP 306"],
+    ["observability", "sign_buffer_nxt [1]", "sample_in_ball_ctrl.sv:53.37-53.52", "0.0001, SCOAP 313"]
    ],
    "sample_in_ball_shuffler": [
-    ["controllability", "addr_match", "sample_in_ball_shuffler.sv:46.9-46.19"],
-    ["observability", "nxt_i [0]", "sample_in_ball_shuffler.sv:47.15-47.20"],
-    ["observability", "nxt_j [0]", "sample_in_ball_shuffler.sv:47.22-47.27"],
-    ["observability", "rddata_i [0]", "sample_in_ball_shuffler.sv:41.34-41.42"],
-    ["controllability", "read_valid", "sample_in_ball_shuffler.sv:45.9-45.19"],
-    ["controllability", "we_o [0]", "sample_in_ball_shuffler.sv:38.34-38.38"]
+    ["controllability", "addr_match", "sample_in_ball_shuffler.sv:46.9-46.19", "0.12, SCOAP 5 for a 0 and 15 for a 1"],
+    ["observability", "nxt_i [0]", "sample_in_ball_shuffler.sv:47.15-47.20", "0.25, SCOAP 11"],
+    ["observability", "nxt_j [0]", "sample_in_ball_shuffler.sv:47.22-47.27", "0.25, SCOAP 4"],
+    ["observability", "rddata_i [0]", "sample_in_ball_shuffler.sv:41.34-41.42", "0.25, SCOAP 4"],
+    ["controllability", "read_valid", "sample_in_ball_shuffler.sv:45.9-45.19", "0.72, SCOAP 4 for a 0 and 12 for a 1"],
+    ["controllability", "we_o [0]", "sample_in_ball_shuffler.sv:38.34-38.38", "0.72, SCOAP 7 for a 0 and 21 for a 1"]
    ],
    "sib_mem": [
-    ["observability", "addr_i [0]", "sib_mem.sv:29.50-29.56"],
-    ["controllability", "mem [0]", "sib_mem.sv:35.39-35.42"],
-    ["controllability", "rdata_o [0]", "sib_mem.sv:31.50-31.57"],
-    ["observability", "rst_b", "sib_mem.sv:24.50-24.55"],
-    ["observability", "wdata_i [8]", "sib_mem.sv:30.50-30.57"]
+    ["observability", "addr_i [0]", "sib_mem.sv:29.50-29.56", "0.031, SCOAP 2281"],
+    ["controllability", "mem [0]", "sib_mem.sv:35.39-35.42", "0.031, SCOAP 4 for a 0 and 235 for a 1"],
+    ["controllability", "rdata_o [0]", "sib_mem.sv:31.50-31.57", "0.0083, SCOAP 4 for a 0 and 469 for a 1"],
+    ["observability", "rst_b", "sib_mem.sv:24.50-24.55", "4.9e-05, SCOAP 3"],
+    ["observability", "wdata_i [8]", "sib_mem.sv:30.50-30.57", "0.016, SCOAP 2528"]
    ],
    "sigdecode_h": [
-    ["controllability", "bitmap [0]", "sigdecode_h.sv:57.25-57.31"],
-    ["observability", "first_hint", "sigdecode_h.sv:69.11-69.21"],
-    ["observability", "hint_rd_en_pulse", "sigdecode_h.sv:68.25-68.41"],
-    ["controllability", "hintsum_max_error_i", "sigdecode_h.sv:65.11-65.30"],
-    ["controllability", "mem_wr_data [0]", "sigdecode_h.sv:44.41-44.52"],
-    ["observability", "prev_hint_byte [0]", "sigdecode_h.sv:67.17-67.31"]
+    ["controllability", "bitmap [0]", "sigdecode_h.sv:57.25-57.31", "0.023, SCOAP 4 for a 0 and 41 for a 1"],
+    ["observability", "first_hint", "sigdecode_h.sv:69.11-69.21", "5.1e-06, SCOAP 238"],
+    ["observability", "hint_rd_en_pulse", "sigdecode_h.sv:68.25-68.41", "2.6e-06, SCOAP 243"],
+    ["controllability", "hintsum_max_error_i", "sigdecode_h.sv:65.11-65.30", "0.037, SCOAP 2 for a 0 and 11 for a 1"],
+    ["controllability", "mem_wr_data [0]", "sigdecode_h.sv:44.41-44.52", "0.013, SCOAP 4 for a 0 and 56 for a 1"],
+    ["observability", "prev_hint_byte [0]", "sigdecode_h.sv:67.17-67.31", "4.2e-06, SCOAP 173"]
    ],
    "sigdecode_h_ctrl": [
-    ["observability", "hintsum_i [0]", "sigdecode_h_ctrl.sv:35.26-35.35"],
-    ["controllability", "incr_poly", "sigdecode_h_ctrl.sv:51.11-51.20"],
-    ["controllability", "last_poly", "sigdecode_h_ctrl.sv:50.35-50.44"],
-    ["observability", "last_poly_last_addr_wr", "sigdecode_h_ctrl.sv:50.11-50.33"],
-    ["observability", "mem_wr_addr_nxt [0]", "sigdecode_h_ctrl.sv:48.49-48.64"],
-    ["controllability", "rst_bitmap", "sigdecode_h_ctrl.sv:42.22-42.32"]
+    ["observability", "hintsum_i [0]", "sigdecode_h_ctrl.sv:35.26-35.35", "1.8e-09, SCOAP 314"],
+    ["controllability", "incr_poly", "sigdecode_h_ctrl.sv:51.11-51.20", "3.6e-10, SCOAP 2 for a 0 and 362 for a 1"],
+    ["controllability", "last_poly", "sigdecode_h_ctrl.sv:50.35-50.44", "2.3e-14, SCOAP 7 for a 0 and 2653 for a 1"],
+    ["observability", "last_poly_last_addr_wr", "sigdecode_h_ctrl.sv:50.11-50.33", "5.9e-09, SCOAP 280"],
+    ["observability", "mem_wr_addr_nxt [0]", "sigdecode_h_ctrl.sv:48.49-48.64", "7.5e-09, SCOAP 283"],
+    ["controllability", "rst_bitmap", "sigdecode_h_ctrl.sv:42.22-42.32", "9e-13, SCOAP 2 for a 0 and 531 for a 1"]
    ],
    "sigdecode_z_top": [
-    ["observability", "dest_base_addr [0]", "sigdecode_z_top.sv:43.42-43.56"],
-    ["controllability", "next_state [1]", "sigdecode_z_top.sv:69.24-69.34"],
-    ["observability", "next_state [1]", "sigdecode_z_top.sv:69.24-69.34"],
-    ["controllability", "sigdecode_z_done", "sigdecode_z_top.sv:56.22-56.38"],
-    ["observability", "sigdecode_z_enable", "sigdecode_z_top.sv:55.21-55.39"],
-    ["controllability", "state [1]", "sigdecode_z_top.sv:69.17-69.22"]
+    ["observability", "dest_base_addr [0]", "sigdecode_z_top.sv:43.42-43.56", "0.062, SCOAP 17"],
+    ["controllability", "next_state [1]", "sigdecode_z_top.sv:69.24-69.34", "8.1e-09, SCOAP 6 for a 0 and 7484 for a 1"],
+    ["observability", "next_state [1]", "sigdecode_z_top.sv:69.24-69.34", "0.031, SCOAP 22"],
+    ["controllability", "sigdecode_z_done", "sigdecode_z_top.sv:56.22-56.38", "5.7e-09, SCOAP 4 for a 0 and 7511 for a 1"],
+    ["observability", "sigdecode_z_enable", "sigdecode_z_top.sv:55.21-55.39", "0.062, SCOAP 16"],
+    ["controllability", "state [1]", "sigdecode_z_top.sv:69.17-69.22", "4.2e-09, SCOAP 4 for a 0 and 7489 for a 1"]
    ],
    "sigdecode_z_unit": [
-    ["observability", "carry0", "sigdecode_z_unit.sv:46.11-46.17"],
-    ["controllability", "carry0_reg", "sigdecode_z_unit.sv:48.11-48.21"],
-    ["observability", "carry0_reg", "sigdecode_z_unit.sv:48.11-48.21"],
-    ["controllability", "data_o [0]", "sigdecode_z_unit.sv:34.33-34.39"],
-    ["observability", "r0 [0]", "sigdecode_z_unit.sv:41.26-41.28"],
-    ["controllability", "r0_reg [0]", "sigdecode_z_unit.sv:44.26-44.32"]
+    ["observability", "carry0", "sigdecode_z_unit.sv:46.11-46.17", "0.25, SCOAP 16"],
+    ["controllability", "carry0_reg", "sigdecode_z_unit.sv:48.11-48.21", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
+    ["observability", "carry0_reg", "sigdecode_z_unit.sv:48.11-48.21", "0.5, SCOAP 11"],
+    ["controllability", "data_o [0]", "sigdecode_z_unit.sv:34.33-34.39", "0.99, SCOAP 11 for a 0 and 11 for a 1"],
+    ["observability", "r0 [0]", "sigdecode_z_unit.sv:41.26-41.28", "0.5, SCOAP 5"],
+    ["controllability", "r0_reg [0]", "sigdecode_z_unit.sv:44.26-44.32", "0.81, SCOAP 4 for a 0 and 6 for a 1"]
    ],
    "sigencode_z_top": [
-    ["controllability", "next_state [1]", "sigencode_z_top.sv:72.24-72.34"],
-    ["observability", "next_state [1]", "sigencode_z_top.sv:72.24-72.34"],
-    ["controllability", "sigencode_z_done", "sigencode_z_top.sv:59.22-59.38"],
-    ["observability", "sigencode_z_enable", "sigencode_z_top.sv:58.20-58.38"],
-    ["observability", "src_base_addr [0]", "sigencode_z_top.sv:43.41-43.54"],
-    ["controllability", "state [1]", "sigencode_z_top.sv:72.17-72.22"]
+    ["controllability", "next_state [1]", "sigencode_z_top.sv:72.24-72.34", "8.1e-09, SCOAP 6 for a 0 and 1156 for a 1"],
+    ["observability", "next_state [1]", "sigencode_z_top.sv:72.24-72.34", "0.031, SCOAP 22"],
+    ["controllability", "sigencode_z_done", "sigencode_z_top.sv:59.22-59.38", "5.7e-09, SCOAP 4 for a 0 and 1183 for a 1"],
+    ["observability", "sigencode_z_enable", "sigencode_z_top.sv:58.20-58.38", "0.062, SCOAP 16"],
+    ["observability", "src_base_addr [0]", "sigencode_z_top.sv:43.41-43.54", "0.026, SCOAP 37"],
+    ["controllability", "state [1]", "sigencode_z_top.sv:72.17-72.22", "4.2e-09, SCOAP 4 for a 0 and 1161 for a 1"]
    ],
    "sigencode_z_unit": [
-    ["observability", "carry0", "sigencode_z_unit.sv:47.11-47.17"],
-    ["controllability", "carry0_reg", "sigencode_z_unit.sv:49.11-49.21"],
-    ["observability", "carry0_reg", "sigencode_z_unit.sv:49.11-49.21"],
-    ["controllability", "data_o [0]", "sigencode_z_unit.sv:34.33-34.39"],
-    ["observability", "r0 [0]", "sigencode_z_unit.sv:41.26-41.28"],
-    ["controllability", "r0_reg [0]", "sigencode_z_unit.sv:44.26-44.32"]
+    ["observability", "carry0", "sigencode_z_unit.sv:47.11-47.17", "0.25, SCOAP 16"],
+    ["controllability", "carry0_reg", "sigencode_z_unit.sv:49.11-49.21", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
+    ["observability", "carry0_reg", "sigencode_z_unit.sv:49.11-49.21", "0.5, SCOAP 11"],
+    ["controllability", "data_o [0]", "sigencode_z_unit.sv:34.33-34.39", "0.99, SCOAP 11 for a 0 and 11 for a 1"],
+    ["observability", "r0 [0]", "sigencode_z_unit.sv:41.26-41.28", "0.5, SCOAP 5"],
+    ["controllability", "r0_reg [0]", "sigencode_z_unit.sv:44.26-44.32", "0.81, SCOAP 4 for a 0 and 6 for a 1"]
    ],
    "skdecode_ctrl": [
-    ["controllability", "arc_SKDEC_RD_T0_SKDEC_RD_IDLE", "skdecode_ctrl.sv:84.11-84.40"],
-    ["controllability", "arc_SKDEC_WR_S2_SKDEC_WR_STAGE", "skdecode_ctrl.sv:74.11-74.41"],
-    ["observability", "dest_base_addr [0]", "skdecode_ctrl.sv:35.45-35.59"],
-    ["observability", "mem_rd_pace [3]", "skdecode_ctrl.sv:99.18-99.29"],
-    ["observability", "mem_wr_addr_nxt [0]", "skdecode_ctrl.sv:52.49-52.64"],
-    ["controllability", "write_fsm_state_ps [2]", "skdecode_ctrl.sv:69.25-69.43"]
+    ["controllability", "arc_SKDEC_RD_T0_SKDEC_RD_IDLE", "skdecode_ctrl.sv:84.11-84.40", "1.6e-36, SCOAP 7 for a 0 and 511698 for a 1"],
+    ["controllability", "arc_SKDEC_WR_S2_SKDEC_WR_STAGE", "skdecode_ctrl.sv:74.11-74.41", "2.2e-37, SCOAP 5 for a 0 and 113701 for a 1"],
+    ["observability", "dest_base_addr [0]", "skdecode_ctrl.sv:35.45-35.59", "7.7e-06, SCOAP 170631"],
+    ["observability", "mem_rd_pace [3]", "skdecode_ctrl.sv:99.18-99.29", "4.5e-06, SCOAP 557"],
+    ["observability", "mem_wr_addr_nxt [0]", "skdecode_ctrl.sv:52.49-52.64", "1.3e-07, SCOAP 170687"],
+    ["controllability", "write_fsm_state_ps [2]", "skdecode_ctrl.sv:69.25-69.43", "6e-34, SCOAP 4 for a 0 and 199113 for a 1"]
    ],
    "skdecode_s1s2_unpack": [
-    ["observability", "data_i [0]", "skdecode_s1s2_unpack.sv:31.39-31.45"],
-    ["controllability", "data_o [2]", "skdecode_s1s2_unpack.sv:33.37-33.43"],
-    ["observability", "enable", "skdecode_s1s2_unpack.sv:32.21-32.27"],
-    ["controllability", "error_o", "skdecode_s1s2_unpack.sv:35.22-35.29"],
-    ["controllability", "eta_minus_data [0]", "skdecode_s1s2_unpack.sv:38.26-38.40"]
+    ["observability", "data_i [0]", "skdecode_s1s2_unpack.sv:31.39-31.45", "0.25, SCOAP 3"],
+    ["controllability", "data_o [2]", "skdecode_s1s2_unpack.sv:33.37-33.43", "0.23, SCOAP 2 for a 0 and 6 for a 1"],
+    ["observability", "enable", "skdecode_s1s2_unpack.sv:32.21-32.27", "0.5, SCOAP 2"],
+    ["controllability", "error_o", "skdecode_s1s2_unpack.sv:35.22-35.29", "0.82, SCOAP 2 for a 0 and 8 for a 1"],
+    ["controllability", "eta_minus_data [0]", "skdecode_s1s2_unpack.sv:38.26-38.40", "0.81, SCOAP 2 for a 0 and 2 for a 1"]
    ],
    "skdecode_t0_unpack": [
-    ["observability", "carry0", "skdecode_t0_unpack.sv:44.11-44.17"],
-    ["controllability", "carry0_reg", "skdecode_t0_unpack.sv:46.11-46.21"],
-    ["observability", "carry1", "skdecode_t0_unpack.sv:45.11-45.17"],
-    ["controllability", "opb1 [0]", "skdecode_t0_unpack.sv:40.26-40.30"],
-    ["observability", "r0 [0]", "skdecode_t0_unpack.sv:39.26-39.28"],
-    ["controllability", "r0_reg [0]", "skdecode_t0_unpack.sv:42.26-42.32"]
+    ["observability", "carry0", "skdecode_t0_unpack.sv:44.11-44.17", "0.1, SCOAP 17"],
+    ["controllability", "carry0_reg", "skdecode_t0_unpack.sv:46.11-46.21", "0.65, SCOAP 4 for a 0 and 7 for a 1"],
+    ["observability", "carry1", "skdecode_t0_unpack.sv:45.11-45.17", "0.083, SCOAP 20"],
+    ["controllability", "opb1 [0]", "skdecode_t0_unpack.sv:40.26-40.30", "0.65, SCOAP 4 for a 0 and 8 for a 1"],
+    ["observability", "r0 [0]", "skdecode_t0_unpack.sv:39.26-39.28", "0.25, SCOAP 6"],
+    ["controllability", "r0_reg [0]", "skdecode_t0_unpack.sv:42.26-42.32", "0.65, SCOAP 4 for a 0 and 7 for a 1"]
    ],
    "skdecode_top": [
-    ["controllability", "keymem_rd_data_reg [32]", "skdecode_top.sv:80.36-80.54"],
-    ["controllability", "mem_a_wr_req_d2 [0]", "skdecode_top.sv:195.31-195.46"],
-    ["observability", "s1s2_error_set [0]", "skdecode_top.sv:70.17-70.31"],
-    ["observability", "s1s2_valid [0]", "skdecode_top.sv:67.17-67.27"],
-    ["controllability", "split_pipe_active [1]", "skdecode_top.sv:229.17-229.34"],
-    ["observability", "t0_data [0]", "skdecode_top.sv:72.31-72.38"]
+    ["controllability", "keymem_rd_data_reg [32]", "skdecode_top.sv:80.36-80.54", "0.47, SCOAP 4 for a 0 and 10 for a 1"],
+    ["controllability", "mem_a_wr_req_d2 [0]", "skdecode_top.sv:195.31-195.46", "0.54, SCOAP 4 for a 0 and 11 for a 1"],
+    ["observability", "s1s2_error_set [0]", "skdecode_top.sv:70.17-70.31", "0.0013, SCOAP 28"],
+    ["observability", "s1s2_valid [0]", "skdecode_top.sv:67.17-67.27", "0.0078, SCOAP 8"],
+    ["controllability", "split_pipe_active [1]", "skdecode_top.sv:229.17-229.34", "0.31, SCOAP 4 for a 0 and 16 for a 1"],
+    ["observability", "t0_data [0]", "skdecode_top.sv:72.31-72.38", "0.0037, SCOAP 15"]
    ],
    "skencode": [
-    ["observability", "buffer [32]", "skencode.sv:81.18-81.24"],
-    ["observability", "dest_base_addr [0]", "skencode.sv:47.41-47.55"],
-    ["controllability", "main_state [1]", "skencode.sv:76.17-76.27"],
-    ["controllability", "next_main_state [1]", "skencode.sv:76.29-76.44"],
-    ["observability", "next_write_state [2]", "skencode.sv:76.59-76.75"],
-    ["controllability", "num_mem_operands [0]", "skencode.sv:83.18-83.34"]
+    ["observability", "buffer [32]", "skencode.sv:81.18-81.24", "6.6e-08, SCOAP 98"],
+    ["observability", "dest_base_addr [0]", "skencode.sv:47.41-47.55", "0.0044, SCOAP 65"],
+    ["controllability", "main_state [1]", "skencode.sv:76.17-76.27", "3.6e-26, SCOAP 4 for a 0 and 20735 for a 1"],
+    ["controllability", "next_main_state [1]", "skencode.sv:76.29-76.44", "1.4e-25, SCOAP 6 for a 0 and 20728 for a 1"],
+    ["observability", "next_write_state [2]", "skencode.sv:76.59-76.75", "0.0021, SCOAP 50"],
+    ["controllability", "num_mem_operands [0]", "skencode.sv:83.18-83.34", "2.8e-17, SCOAP 4 for a 0 and inf for a 1"]
    ]
   },
   "unused": {

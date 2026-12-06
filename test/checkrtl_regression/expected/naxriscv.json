@@ -5,24 +5,25 @@
  "violations": 2966,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 52,
  "rules": {"dftscore": 6, "dftx": 180, "fsm": 1, "stuck": 18, "testability": 90, "unused": 455, "xctrl": 2119, "xsource": 97},
  "findings": {
   "dftscore": {
    "DataCache": [
-    ["module", "invalidate_counter [0]", "NaxRiscv.v:47050.23-47050.41"]
+    ["module", "invalidate_counter [0]", "NaxRiscv.v:47050.23-47050.41", "score 52, rank 2 of 24, 663 of 1250 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 663), controllability 0.93, observability 0.20"]
    ],
    "DependencyStorage": [
-    ["module", "status_busy [0]", "NaxRiscv.v:43681.23-43681.34"]
+    ["module", "status_busy [0]", "NaxRiscv.v:43681.23-43681.34", "score 67, rank 3 of 24, all 64 flip-flop bits are ready for scan, controllability 0.29, observability 0.40"]
    ],
    "DivRadix4": [
-    ["module", "counter [0]", "NaxRiscv.v:46393.23-46393.30"]
+    ["module", "counter [0]", "NaxRiscv.v:46393.23-46393.30", "score 76, rank 4 of 24, all 170 flip-flop bits are ready for scan, controllability 0.63, observability 0.39"]
    ],
    "IssueQueue": [
-    ["module", "lines_0_ways_0_context_euCtx_0 [0]", "NaxRiscv.v:44208.23-44208.53"]
+    ["module", "lines_0_ways_0_context_euCtx_0 [0]", "NaxRiscv.v:44208.23-44208.53", "score 81, rank 5 of 24, all 1394 flip-flop bits are ready for scan, controllability 0.59, observability 0.65"]
    ],
    "NaxRiscv": [
-    ["design", "ALU0_ExecutionUnitBase_pipeline_execute_1_BRANCH_EARLY_pc [0]", "NaxRiscv.v:2707.23-2707.80"],
-    ["module", "ALU0_ExecutionUnitBase_pipeline_execute_1_BRANCH_EARLY_pc [0]", "NaxRiscv.v:2707.23-2707.80"]
+    ["design", "ALU0_ExecutionUnitBase_pipeline_execute_1_BRANCH_EARLY_pc [0]", "NaxRiscv.v:2707.23-2707.80", "score 52, scan 0.44 (4535 of 10324 bits), controllability 0.83, observability 0.38, modules 24"],
+    ["module", "ALU0_ExecutionUnitBase_pipeline_execute_1_BRANCH_EARLY_pc [0]", "NaxRiscv.v:2707.23-2707.80", "score 44, rank 1 of 24, 5126 of 7379 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 5126), controllability 0.82, observability 0.35"]
    ]
   },
   "dftx": {
@@ -242,138 +243,138 @@
   },
   "testability": {
    "AllocatorMultiPortMem": [
-    ["controllability", "_zz_ptr_occupancy_2 [0]", "NaxRiscv.v:49889.23-49889.42"],
-    ["controllability", "_zz_ptr_occupancy_3 [0]", "NaxRiscv.v:49890.23-49890.42"],
-    ["observability", "io_push_0_payload [0]", "NaxRiscv.v:49867.24-49867.41"],
-    ["observability", "ptr_push [0]", "NaxRiscv.v:49914.23-49914.31"],
-    ["observability", "pushArbitration_pushOffset [0]", "NaxRiscv.v:49918.23-49918.49"],
-    ["controllability", "ways_0_push_hits [0]", "NaxRiscv.v:49922.23-49922.39"]
+    ["controllability", "_zz_ptr_occupancy_2 [0]", "NaxRiscv.v:49889.23-49889.42", "0.64, SCOAP 2 for a 0 and 6 for a 1"],
+    ["controllability", "_zz_ptr_occupancy_3 [0]", "NaxRiscv.v:49890.23-49890.42", "0.64, SCOAP 2 for a 0 and 6 for a 1"],
+    ["observability", "io_push_0_payload [0]", "NaxRiscv.v:49867.24-49867.41", "0.11, SCOAP 15"],
+    ["observability", "ptr_push [0]", "NaxRiscv.v:49914.23-49914.31", "0.19, SCOAP 7"],
+    ["observability", "pushArbitration_pushOffset [0]", "NaxRiscv.v:49918.23-49918.49", "0.19, SCOAP 7"],
+    ["controllability", "ways_0_push_hits [0]", "NaxRiscv.v:49922.23-49922.39", "0.81, SCOAP 2 for a 0 and 6 for a 1"]
    ],
    "DataCache": [
-    ["controllability", "invalidate_firstEver", "NaxRiscv.v:47055.23-47055.43"],
-    ["observability", "io_store_cmd_payload_data [0]", "NaxRiscv.v:46625.24-46625.49"],
-    ["observability", "store_pipeline_stages_0_CPU_WORD [0]", "NaxRiscv.v:46815.23-46815.55"],
-    ["observability", "store_pipeline_stages_1_CPU_WORD [0]", "NaxRiscv.v:46741.23-46741.55"],
-    ["controllability", "store_pipeline_stages_2_REFILL_HITS [1]", "NaxRiscv.v:46781.23-46781.58"],
-    ["controllability", "when_DataCache_l897", "NaxRiscv.v:47056.23-47056.42"]
+    ["controllability", "invalidate_firstEver", "NaxRiscv.v:47055.23-47055.43", "1.9e-11, SCOAP 771 for a 0 and 3 for a 1"],
+    ["observability", "io_store_cmd_payload_data [0]", "NaxRiscv.v:46625.24-46625.49", "1.7e-09, SCOAP 297"],
+    ["observability", "store_pipeline_stages_0_CPU_WORD [0]", "NaxRiscv.v:46815.23-46815.55", "1.7e-09, SCOAP 297"],
+    ["observability", "store_pipeline_stages_1_CPU_WORD [0]", "NaxRiscv.v:46741.23-46741.55", "1.7e-09, SCOAP 295"],
+    ["controllability", "store_pipeline_stages_2_REFILL_HITS [1]", "NaxRiscv.v:46781.23-46781.58", "7.2e-10, SCOAP 4 for a 0 and 902 for a 1"],
+    ["controllability", "when_DataCache_l897", "NaxRiscv.v:47056.23-47056.42", "1.9e-11, SCOAP 770 for a 0 and 8 for a 1"]
    ],
    "DependencyStorage": [
-    ["controllability", "_zz_status_clears [0]", "NaxRiscv.v:43675.23-43675.40"],
-    ["controllability", "_zz_status_clears_1 [0]", "NaxRiscv.v:43676.23-43676.42"],
-    ["controllability", "_zz_status_clears_2 [0]", "NaxRiscv.v:43677.23-43677.42"],
-    ["observability", "io_commits_0_valid", "NaxRiscv.v:43627.24-43627.42"],
-    ["observability", "io_commits_1_valid", "NaxRiscv.v:43629.24-43629.42"],
-    ["observability", "io_commits_2_valid", "NaxRiscv.v:43631.24-43631.42"]
+    ["controllability", "_zz_status_clears [0]", "NaxRiscv.v:43675.23-43675.40", "0.12, SCOAP 7 for a 0 and 7 for a 1"],
+    ["controllability", "_zz_status_clears_1 [0]", "NaxRiscv.v:43676.23-43676.42", "0.12, SCOAP 7 for a 0 and 7 for a 1"],
+    ["controllability", "_zz_status_clears_2 [0]", "NaxRiscv.v:43677.23-43677.42", "0.12, SCOAP 7 for a 0 and 7 for a 1"],
+    ["observability", "io_commits_0_valid", "NaxRiscv.v:43627.24-43627.42", "0.0041, SCOAP 872"],
+    ["observability", "io_commits_1_valid", "NaxRiscv.v:43629.24-43629.42", "0.0041, SCOAP 872"],
+    ["observability", "io_commits_2_valid", "NaxRiscv.v:43631.24-43631.42", "0.0041, SCOAP 872"]
    ],
    "DivRadix4": [
-    ["controllability", "_zz_sel [0]", "NaxRiscv.v:46417.23-46417.30"],
-    ["controllability", "_zz_sel_1", "NaxRiscv.v:46418.23-46418.32"],
-    ["observability", "counter [0]", "NaxRiscv.v:46393.23-46393.30"],
-    ["controllability", "div1 [32]", "NaxRiscv.v:46401.23-46401.27"],
-    ["observability", "io_rsp_ready", "NaxRiscv.v:46380.24-46380.36"],
-    ["observability", "slicesZero_0", "NaxRiscv.v:46413.23-46413.35"]
+    ["controllability", "_zz_sel [0]", "NaxRiscv.v:46417.23-46417.30", "1.5e-06, SCOAP 3 for a 0 and 28 for a 1"],
+    ["controllability", "_zz_sel_1", "NaxRiscv.v:46418.23-46418.32", "1.5e-06, SCOAP 3 for a 0 and 28 for a 1"],
+    ["observability", "counter [0]", "NaxRiscv.v:46393.23-46393.30", "3.9e-07, SCOAP 185"],
+    ["controllability", "div1 [32]", "NaxRiscv.v:46401.23-46401.27", "1.6e-22, SCOAP 6 for a 0 and inf for a 1"],
+    ["observability", "io_rsp_ready", "NaxRiscv.v:46380.24-46380.36", "7.1e-08, SCOAP 232"],
+    ["observability", "slicesZero_0", "NaxRiscv.v:46413.23-46413.35", "5.9e-06, SCOAP 43"]
    ],
    "IssueQueue": [
-    ["controllability", "lines_0_ways_0_triggers", "NaxRiscv.v:44203.23-44203.46"],
-    ["observability", "lines_0_ways_1_ready", "NaxRiscv.v:44214.23-44214.43"],
-    ["controllability", "lines_0_ways_1_triggers [0]", "NaxRiscv.v:44213.23-44213.46"],
-    ["observability", "lines_0_ways_1_triggers [0]", "NaxRiscv.v:44213.23-44213.46"],
-    ["observability", "lines_1_ways_0_ready", "NaxRiscv.v:44224.23-44224.43"],
-    ["controllability", "lines_1_ways_0_triggers [0]", "NaxRiscv.v:44223.23-44223.46"]
+    ["controllability", "lines_0_ways_0_triggers", "NaxRiscv.v:44203.23-44203.46", "2.1e-09, SCOAP 5 for a 0 and 704 for a 1"],
+    ["observability", "lines_0_ways_1_ready", "NaxRiscv.v:44214.23-44214.43", "2e-06, SCOAP 723"],
+    ["controllability", "lines_0_ways_1_triggers [0]", "NaxRiscv.v:44213.23-44213.46", "2.1e-09, SCOAP 5 for a 0 and 704 for a 1"],
+    ["observability", "lines_0_ways_1_triggers [0]", "NaxRiscv.v:44213.23-44213.46", "2e-06, SCOAP 724"],
+    ["observability", "lines_1_ways_0_ready", "NaxRiscv.v:44224.23-44224.43", "2e-06, SCOAP 684"],
+    ["controllability", "lines_1_ways_0_triggers [0]", "NaxRiscv.v:44223.23-44223.46", "2.1e-09, SCOAP 5 for a 0 and 660 for a 1"]
    ],
    "NaxRiscv": [
-    ["controllability", "FetchCachePlugin_logic_refill_start_address [0]", "NaxRiscv.v:3689.23-3689.66"],
-    ["controllability", "FetchPlugin_stages_2_Fetch_FETCH_PC_INC [0]", "NaxRiscv.v:1793.23-1793.62"],
-    ["controllability", "FetchPlugin_stages_2_MMU_TRANSLATED [0]", "NaxRiscv.v:3262.23-3262.58"],
-    ["observability", "FetchPlugin_stages_2_Prediction_WORD_BRANCH_SLICE_s2mBuffer", "NaxRiscv.v:7036.23-7036.82"],
-    ["observability", "FrontendPlugin_allocated_LQ_ALLOC_0", "NaxRiscv.v:1847.23-1847.58"],
-    ["observability", "_zz_Lsu2Plugin_setup_translationStorage_logic_sl_0_write_mask_1 [0]", "NaxRiscv.v:1197.23-1197.86"]
+    ["controllability", "FetchCachePlugin_logic_refill_start_address [0]", "NaxRiscv.v:3689.23-3689.66", "3.8e-294, SCOAP 26 for a 0 and inf for a 1"],
+    ["controllability", "FetchPlugin_stages_2_Fetch_FETCH_PC_INC [0]", "NaxRiscv.v:1793.23-1793.62", "1.6e-298, SCOAP 10 for a 0 and inf for a 1"],
+    ["controllability", "FetchPlugin_stages_2_MMU_TRANSLATED [0]", "NaxRiscv.v:3262.23-3262.58", "3.8e-294, SCOAP 26 for a 0 and inf for a 1"],
+    ["observability", "FetchPlugin_stages_2_Prediction_WORD_BRANCH_SLICE_s2mBuffer", "NaxRiscv.v:7036.23-7036.82", "1.1e-09, SCOAP 2299"],
+    ["observability", "FrontendPlugin_allocated_LQ_ALLOC_0", "NaxRiscv.v:1847.23-1847.58", "1.2e-09, SCOAP 1586"],
+    ["observability", "_zz_Lsu2Plugin_setup_translationStorage_logic_sl_0_write_mask_1 [0]", "NaxRiscv.v:1197.23-1197.86", "1.1e-09, SCOAP 6371"]
    ],
    "RamAsyncMwMux": [
-    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43532.24-43532.48"],
-    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43535.24-43535.48"],
-    ["observability", "location_io_read_0_rsp", "NaxRiscv.v:43552.23-43552.45"]
+    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43532.24-43532.48", "0.5, SCOAP 2"],
+    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43535.24-43535.48", "0.5, SCOAP 2"],
+    ["observability", "location_io_read_0_rsp", "NaxRiscv.v:43552.23-43552.45", "0.5, SCOAP 2"]
    ],
    "RamAsyncMwMux_1": [
-    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43465.24-43465.48"],
-    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43468.24-43468.48"],
-    ["observability", "location_io_read_0_rsp", "NaxRiscv.v:43480.23-43480.45"]
+    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43465.24-43465.48", "0.5, SCOAP 2"],
+    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43468.24-43468.48", "0.5, SCOAP 2"],
+    ["observability", "location_io_read_0_rsp", "NaxRiscv.v:43480.23-43480.45", "0.5, SCOAP 2"]
    ],
    "RamAsyncMwMux_2": [
-    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43151.24-43151.48"],
-    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43154.24-43154.48"],
-    ["observability", "location_io_read_0_rsp", "NaxRiscv.v:43166.23-43166.45"]
+    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43151.24-43151.48", "0.5, SCOAP 2"],
+    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43154.24-43154.48", "0.5, SCOAP 2"],
+    ["observability", "location_io_read_0_rsp", "NaxRiscv.v:43166.23-43166.45", "0.5, SCOAP 2"]
    ],
    "RamAsyncMwMux_3": [
-    ["observability", "memrd_ram_2_DATA [0]", ""],
-    ["observability", "memrd_ram_2_DATA_1 [0]", ""],
-    ["observability", "memrd_ram_2_DATA_2 [0]", ""]
+    ["observability", "memrd_ram_2_DATA [0]", "", "0.14, SCOAP 4"],
+    ["observability", "memrd_ram_2_DATA_1 [0]", "", "0.14, SCOAP 4"],
+    ["observability", "memrd_ram_2_DATA_2 [0]", "", "0.14, SCOAP 4"]
    ],
    "RamAsyncMwXor": [
-    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43368.24-43368.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:43366.24-43366.41"],
-    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43371.24-43371.48"]
+    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43368.24-43368.48", "0.5, SCOAP 4"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:43366.24-43366.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43371.24-43371.48", "0.5, SCOAP 4"]
    ],
    "RamAsyncMwXor_1": [
-    ["observability", "io_writes_0_payload_data", "NaxRiscv.v:43281.24-43281.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:43279.24-43279.41"],
-    ["observability", "io_writes_1_payload_data", "NaxRiscv.v:43284.24-43284.48"]
+    ["observability", "io_writes_0_payload_data", "NaxRiscv.v:43281.24-43281.48", "0.5, SCOAP 6"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:43279.24-43279.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data", "NaxRiscv.v:43284.24-43284.48", "0.5, SCOAP 6"]
    ],
    "RamAsyncMwXor_10": [
-    ["observability", "io_writes_0_payload_data", "NaxRiscv.v:50634.24-50634.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:50632.24-50632.41"],
-    ["observability", "io_writes_1_payload_data", "NaxRiscv.v:50637.24-50637.48"]
+    ["observability", "io_writes_0_payload_data", "NaxRiscv.v:50634.24-50634.48", "0.5, SCOAP 4"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:50632.24-50632.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data", "NaxRiscv.v:50637.24-50637.48", "0.5, SCOAP 4"]
    ],
    "RamAsyncMwXor_11": [
-    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:50703.24-50703.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:50701.24-50701.41"],
-    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:50706.24-50706.48"]
+    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:50703.24-50703.48", "0.5, SCOAP 4"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:50701.24-50701.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:50706.24-50706.48", "0.5, SCOAP 4"]
    ],
    "RamAsyncMwXor_12": [
-    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:51198.24-51198.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:51196.24-51196.41"],
-    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:51201.24-51201.48"]
+    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:51198.24-51198.48", "0.5, SCOAP 4"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:51196.24-51196.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:51201.24-51201.48", "0.5, SCOAP 4"]
    ],
    "RamAsyncMwXor_14": [
-    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:51323.24-51323.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:51321.24-51321.41"],
-    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:51326.24-51326.48"]
+    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:51323.24-51323.48", "0.5, SCOAP 8"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:51321.24-51321.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:51326.24-51326.48", "0.5, SCOAP 8"]
    ],
    "RamAsyncMwXor_6": [
-    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43218.24-43218.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:43216.24-43216.41"],
-    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43221.24-43221.48"]
+    ["observability", "io_writes_0_payload_data [0]", "NaxRiscv.v:43218.24-43218.48", "0.5, SCOAP 4"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:43216.24-43216.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data [0]", "NaxRiscv.v:43221.24-43221.48", "0.5, SCOAP 4"]
    ],
    "RamAsyncMwXor_7": [
-    ["observability", "io_writes_0_payload_data", "NaxRiscv.v:43068.24-43068.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:43066.24-43066.41"],
-    ["observability", "io_writes_1_payload_data", "NaxRiscv.v:43071.24-43071.48"]
+    ["observability", "io_writes_0_payload_data", "NaxRiscv.v:43068.24-43068.48", "0.5, SCOAP 4"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:43066.24-43066.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data", "NaxRiscv.v:43071.24-43071.48", "0.5, SCOAP 4"]
    ],
    "RamAsyncMwXor_9": [
-    ["observability", "io_writes_0_payload_data", "NaxRiscv.v:50579.24-50579.48"],
-    ["observability", "io_writes_0_valid", "NaxRiscv.v:50577.24-50577.41"],
-    ["observability", "io_writes_1_payload_data", "NaxRiscv.v:50582.24-50582.48"]
+    ["observability", "io_writes_0_payload_data", "NaxRiscv.v:50579.24-50579.48", "0.5, SCOAP 4"],
+    ["observability", "io_writes_0_valid", "NaxRiscv.v:50577.24-50577.41", "0.5, SCOAP 1"],
+    ["observability", "io_writes_1_payload_data", "NaxRiscv.v:50582.24-50582.48", "0.5, SCOAP 4"]
    ],
    "RegFileAsync": [
-    ["observability", "banks_0_writePort_0_valid", "NaxRiscv.v:43813.23-43813.48"],
-    ["observability", "banks_0_writePort_1_valid", "NaxRiscv.v:43816.23-43816.48"],
-    ["observability", "banks_0_writePort_2_valid", "NaxRiscv.v:43819.23-43819.48"]
+    ["observability", "banks_0_writePort_0_valid", "NaxRiscv.v:43813.23-43813.48", "0.5, SCOAP 2"],
+    ["observability", "banks_0_writePort_1_valid", "NaxRiscv.v:43816.23-43816.48", "0.5, SCOAP 2"],
+    ["observability", "banks_0_writePort_2_valid", "NaxRiscv.v:43819.23-43819.48", "0.5, SCOAP 2"]
    ],
    "StreamFifo": [
-    ["observability", "io_pop_ready", "NaxRiscv.v:51080.24-51080.36"],
-    ["observability", "logic_pop_addressGen_ready", "NaxRiscv.v:51109.23-51109.49"],
-    ["observability", "logic_pop_addressGen_translated_ready", "NaxRiscv.v:51116.23-51116.60"],
-    ["controllability", "logic_ptr_pop [5]", "NaxRiscv.v:51098.23-51098.36"],
-    ["controllability", "logic_ptr_popOnIo [5]", "NaxRiscv.v:51100.23-51100.40"],
-    ["controllability", "logic_ptr_push [5]", "NaxRiscv.v:51097.23-51097.37"]
+    ["observability", "io_pop_ready", "NaxRiscv.v:51080.24-51080.36", "0.21, SCOAP 28"],
+    ["observability", "logic_pop_addressGen_ready", "NaxRiscv.v:51109.23-51109.49", "0.21, SCOAP 28"],
+    ["observability", "logic_pop_addressGen_translated_ready", "NaxRiscv.v:51116.23-51116.60", "0.21, SCOAP 28"],
+    ["controllability", "logic_ptr_pop [5]", "NaxRiscv.v:51098.23-51098.36", "2e-05, SCOAP 3 for a 0 and 1056 for a 1"],
+    ["controllability", "logic_ptr_popOnIo [5]", "NaxRiscv.v:51100.23-51100.40", "2e-05, SCOAP 3 for a 0 and 1056 for a 1"],
+    ["controllability", "logic_ptr_push [5]", "NaxRiscv.v:51097.23-51097.37", "2e-05, SCOAP 3 for a 0 and 608 for a 1"]
    ],
    "TranslatorWithRollback": [
-    ["controllability", "location_set_0_hits_0", "NaxRiscv.v:50140.23-50140.44"],
-    ["controllability", "location_set_0_hits_1", "NaxRiscv.v:50141.23-50141.44"],
-    ["controllability", "location_set_10_hits_0", "NaxRiscv.v:50170.23-50170.45"],
-    ["observability", "read_0_written [0]", "NaxRiscv.v:50236.23-50236.37"],
-    ["observability", "read_1_written [0]", "NaxRiscv.v:50240.23-50240.37"],
-    ["observability", "read_2_written [0]", "NaxRiscv.v:50244.23-50244.37"]
+    ["controllability", "location_set_0_hits_0", "NaxRiscv.v:50140.23-50140.44", "0.12, SCOAP 2 for a 0 and 8 for a 1"],
+    ["controllability", "location_set_0_hits_1", "NaxRiscv.v:50141.23-50141.44", "0.12, SCOAP 2 for a 0 and 8 for a 1"],
+    ["controllability", "location_set_10_hits_0", "NaxRiscv.v:50170.23-50170.45", "0.12, SCOAP 2 for a 0 and 8 for a 1"],
+    ["observability", "read_0_written [0]", "NaxRiscv.v:50236.23-50236.37", "0.03, SCOAP 18"],
+    ["observability", "read_1_written [0]", "NaxRiscv.v:50240.23-50240.37", "0.03, SCOAP 18"],
+    ["observability", "read_2_written [0]", "NaxRiscv.v:50244.23-50244.37", "0.03, SCOAP 18"]
    ]
   },
   "unused": {

@@ -5,6 +5,7 @@
  "violations": 395,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 72,
  "rules": {"depth": 8, "dftscore": 6, "dftx": 46, "rststyle": 1, "stuck": 7, "testability": 99, "undriven": 1, "unused": 198, "xctrl": 3, "xsource": 26},
  "findings": {
   "depth": {
@@ -33,20 +34,20 @@
   },
   "dftscore": {
    "r5p_degu": [
-    ["module", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24"]
+    ["module", "ifu_pc [0]", "r5p_degu.sv:77.18-77.24", "score 49, rank 3 of 23, 33 of 34 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 33), controllability 0.94, observability 0.97"]
    ],
    "r5p_degu_soc_top": [
-    ["design", "tcb_lsm.dly[1].req_tmp [0]", ""],
-    ["module", "tcb_lsm.dly[1].req_tmp [0]", ""]
+    ["design", "tcb_lsm.dly[1].req_tmp [0]", "", "score 72, scan 0.57 (645 of 1123 bits), controllability 0.97, observability 0.77, modules 23"],
+    ["module", "tcb_lsm.dly[1].req_tmp [0]", "", "score 56, rank 4 of 23, 408 of 462 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 408), controllability 1.00, observability 1.00"]
    ],
    "r5p_lsu": [
-    ["module", "dly_fn3 [0]", "r5p_lsu.sv:86.14-86.21"]
+    ["module", "dly_fn3 [0]", "r5p_lsu.sv:86.14-86.21", "score 41, rank 2 of 23, 3 of 3 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 3), controllability 0.99, observability 0.66"]
    ],
    "r5p_wbu": [
-    ["module", "tmp [0]", "r5p_wbu.sv:43.18-43.21"]
+    ["module", "tmp [0]", "r5p_wbu.sv:43.18-43.21", "score 40, rank 1 of 23, 32 of 43 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 32), controllability 1.00, observability 0.09"]
    ],
    "tcb_dev_uart_ser": [
-    ["module", "shf_dat [0]", "tcb_dev_uart_ser.sv:53.23-53.30"]
+    ["module", "shf_dat [0]", "tcb_dev_uart_ser.sv:53.23-53.30", "score 68, rank 5 of 23, all 23 flip-flop bits are ready for scan, controllability 0.61, observability 0.09"]
    ]
   },
   "dftx": {
@@ -125,141 +126,141 @@
   },
   "testability": {
    "r5p_alu": [
-    ["controllability", "add_inv", "r5p_alu.sv:60.27-60.34"],
-    ["controllability", "add_op2 [32]", "r5p_alu.sv:65.27-65.34"],
-    ["observability", "log_op1 [0]", "r5p_alu.sv:72.27-72.34"],
-    ["observability", "log_op2 [0]", "r5p_alu.sv:73.27-73.34"],
-    ["controllability", "shf_ext [32]", "r5p_alu.sv:80.27-80.34"],
-    ["observability", "shf_tmp [0]", "r5p_alu.sv:79.27-79.34"]
+    ["controllability", "add_inv", "r5p_alu.sv:60.27-60.34", "0.99, SCOAP 7 for a 0 and 10 for a 1"],
+    ["controllability", "add_op2 [32]", "r5p_alu.sv:65.27-65.34", "0.99, SCOAP 8 for a 0 and 11 for a 1"],
+    ["observability", "log_op1 [0]", "r5p_alu.sv:72.27-72.34", "0.0013, SCOAP 20"],
+    ["observability", "log_op2 [0]", "r5p_alu.sv:73.27-73.34", "0.0013, SCOAP 20"],
+    ["controllability", "shf_ext [32]", "r5p_alu.sv:80.27-80.34", "0.95, SCOAP 4 for a 0 and 4 for a 1"],
+    ["observability", "shf_tmp [0]", "r5p_alu.sv:79.27-79.34", "0.0017, SCOAP 2075"]
    ],
    "r5p_degu": [
-    ["observability", "alu_sum [32]", "r5p_degu.sv:93.18-93.25"],
-    ["controllability", "gen_d16.idu_tmp [274]", ""],
-    ["controllability", "idu_dec [274]", "r5p_degu.sv:84.18-84.25"],
-    ["controllability", "ifu_pc [14]", "r5p_degu.sv:77.18-77.24"],
-    ["observability", "ifu_tkn", "r5p_degu.sv:76.18-76.25"],
-    ["observability", "tcb_ifu.rsp [5]", "tcb_lite_if.sv:65.11-65.14"]
+    ["observability", "alu_sum [32]", "r5p_degu.sv:93.18-93.25", "0.00031, SCOAP 549"],
+    ["controllability", "gen_d16.idu_tmp [274]", "", "0.0062, SCOAP 26 for a 0 and 170 for a 1"],
+    ["controllability", "idu_dec [274]", "r5p_degu.sv:84.18-84.25", "0.0062, SCOAP 26 for a 0 and 170 for a 1"],
+    ["controllability", "ifu_pc [14]", "r5p_degu.sv:77.18-77.24", "0.0029, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "ifu_tkn", "r5p_degu.sv:76.18-76.25", "0.0035, SCOAP 469"],
+    ["observability", "tcb_ifu.rsp [5]", "tcb_lite_if.sv:65.11-65.14", "0.021, SCOAP 153"]
    ],
    "r5p_degu_soc_top": [
-    ["controllability", "tcb_ifm.dly[1].trn_tmp", ""],
-    ["controllability", "tcb_ifm.stl", "tcb_lite_if.sv:73.11-73.14"],
-    ["controllability", "tcb_ifm.trn", "tcb_lite_if.sv:72.11-72.14"]
+    ["controllability", "tcb_ifm.dly[1].trn_tmp", "", "0.81, SCOAP 4 for a 0 and 5 for a 1"],
+    ["controllability", "tcb_ifm.stl", "tcb_lite_if.sv:73.11-73.14", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "tcb_ifm.trn", "tcb_lite_if.sv:72.11-72.14", "0.81, SCOAP 2 for a 0 and 3 for a 1"]
    ],
    "r5p_gpr_2r1w": [
-    ["observability", "a_rd [0]", "r5p_gpr_2r1w.sv:40.29-40.33"],
-    ["observability", "d_rd [0]", "r5p_gpr_2r1w.sv:44.29-44.33"],
-    ["observability", "en0", "r5p_gpr_2r1w.sv:32.29-32.32"]
+    ["observability", "a_rd [0]", "r5p_gpr_2r1w.sv:40.29-40.33", "0.49, SCOAP 5"],
+    ["observability", "d_rd [0]", "r5p_gpr_2r1w.sv:44.29-44.33", "0.49, SCOAP 5"],
+    ["observability", "en0", "r5p_gpr_2r1w.sv:32.29-32.32", "0.0078, SCOAP 10"]
    ],
    "r5p_lsu": [
-    ["observability", "dec [237]", "r5p_lsu.sv:37.29-37.32"],
-    ["controllability", "rdt [16]", "r5p_lsu.sv:43.29-43.32"],
-    ["observability", "tcb.rsp [19]", ""],
-    ["observability", "tcb.trn", "tcb_lite_if.sv:72.11-72.14"],
-    ["controllability", "tcb.vld", "tcb_lite_if.sv:60.11-60.14"]
+    ["observability", "dec [237]", "r5p_lsu.sv:37.29-37.32", "0.12, SCOAP 4"],
+    ["controllability", "rdt [16]", "r5p_lsu.sv:43.29-43.32", "0.98, SCOAP 12 for a 0 and 12 for a 1"],
+    ["observability", "tcb.rsp [19]", "", "0.096, SCOAP 11"],
+    ["observability", "tcb.trn", "tcb_lite_if.sv:72.11-72.14", "0.13, SCOAP 9"],
+    ["controllability", "tcb.vld", "tcb_lite_if.sv:60.11-60.14", "0.59, SCOAP 3 for a 0 and 4 for a 1"]
    ],
    "r5p_soc_memory": [
-    ["observability", "memrd_mem_DATA [0]", ""],
-    ["observability", "memrd_mem_DATA [0]", ""],
-    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14"],
-    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14"],
-    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"],
-    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+    ["observability", "memrd_mem_DATA [0]", "", "0.25, SCOAP 4"],
+    ["observability", "memrd_mem_DATA [0]", "", "0.25, SCOAP 4"],
+    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14", "0.12, SCOAP 4"],
+    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14", "0.12, SCOAP 4"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14", "0.5, SCOAP 1"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14", "0.5, SCOAP 1"]
    ],
    "r5p_wbu": [
-    ["observability", "alu [0]", "r5p_wbu.sv:30.27-30.30"],
-    ["observability", "lui [0]", "r5p_wbu.sv:33.27-33.30"],
-    ["observability", "pcs [0]", "r5p_wbu.sv:32.27-32.30"]
+    ["observability", "alu [0]", "r5p_wbu.sv:30.27-30.30", "0.0083, SCOAP 26"],
+    ["observability", "lui [0]", "r5p_wbu.sv:33.27-33.30", "0.0023, SCOAP 26"],
+    ["observability", "pcs [0]", "r5p_wbu.sv:32.27-32.30", "0.0049, SCOAP 26"]
    ],
    "tcb_dev_gpio": [
-    ["controllability", "irq", "tcb_dev_gpio.sv:52.33-52.36"],
-    ["controllability", "irq_clr [0]", "tcb_dev_gpio.sv:84.26-84.33"],
-    ["observability", "irq_clr [0]", "tcb_dev_gpio.sv:84.26-84.33"],
-    ["controllability", "irq_dly [0]", "tcb_dev_gpio.sv:81.26-81.33"],
-    ["observability", "irq_ena [0]", "tcb_dev_gpio.sv:75.26-75.33"],
-    ["observability", "irq_pol [0]", "tcb_dev_gpio.sv:77.26-77.33"]
+    ["controllability", "irq", "tcb_dev_gpio.sv:52.33-52.36", "0.00038, SCOAP 353 for a 0 and 22 for a 1"],
+    ["controllability", "irq_clr [0]", "tcb_dev_gpio.sv:84.26-84.33", "0.2, SCOAP 3 for a 0 and 8 for a 1"],
+    ["observability", "irq_clr [0]", "tcb_dev_gpio.sv:84.26-84.33", "0.0081, SCOAP 43"],
+    ["controllability", "irq_dly [0]", "tcb_dev_gpio.sv:81.26-81.33", "0.81, SCOAP 3 for a 0 and 20 for a 1"],
+    ["observability", "irq_ena [0]", "tcb_dev_gpio.sv:75.26-75.33", "0.01, SCOAP 21"],
+    ["observability", "irq_pol [0]", "tcb_dev_gpio.sv:77.26-77.33", "0.01, SCOAP 26"]
    ],
    "tcb_dev_gpio_cdc": [
-    ["observability", "gpio_e [0]", "tcb_dev_gpio_cdc__generic.sv:30.28-30.34"],
-    ["observability", "gpio_i [0]", "tcb_dev_gpio_cdc__generic.sv:29.28-29.34"],
-    ["controllability", "gpio_r [0]", "tcb_dev_gpio_cdc__generic.sv:31.28-31.34"],
-    ["controllability", "gpio_t [0]", "tcb_dev_gpio_cdc__generic.sv:49.21-49.27"],
-    ["controllability", "gpio_t[0] [0]", "tcb_dev_gpio_cdc__generic.sv:49.21-49.27"]
+    ["observability", "gpio_e [0]", "tcb_dev_gpio_cdc__generic.sv:30.28-30.34", "0.5, SCOAP 8"],
+    ["observability", "gpio_i [0]", "tcb_dev_gpio_cdc__generic.sv:29.28-29.34", "0.5, SCOAP 8"],
+    ["controllability", "gpio_r [0]", "tcb_dev_gpio_cdc__generic.sv:31.28-31.34", "0.81, SCOAP 3 for a 0 and 9 for a 1"],
+    ["controllability", "gpio_t [0]", "tcb_dev_gpio_cdc__generic.sv:49.21-49.27", "0.81, SCOAP 3 for a 0 and 6 for a 1"],
+    ["controllability", "gpio_t[0] [0]", "tcb_dev_gpio_cdc__generic.sv:49.21-49.27", "0.81, SCOAP 3 for a 0 and 6 for a 1"]
    ],
    "tcb_dev_uart": [
-    ["observability", "rx_bus_dat [0]", "tcb_dev_uart.sv:74.38-74.48"],
-    ["controllability", "rx_bus_rdy", "tcb_dev_uart.sv:75.38-75.48"],
-    ["controllability", "sys_rdt [8]", "tcb_dev_uart.sv:54.32-54.39"],
-    ["observability", "sys_wad [0]", "tcb_dev_uart.sv:49.32-49.39"],
-    ["observability", "sys_wen", "tcb_dev_uart.sv:48.32-48.39"],
-    ["controllability", "tx_bus_vld", "tcb_dev_uart.sv:73.26-73.36"]
+    ["observability", "rx_bus_dat [0]", "tcb_dev_uart.sv:74.38-74.48", "0.045, SCOAP 7"],
+    ["controllability", "rx_bus_rdy", "tcb_dev_uart.sv:75.38-75.48", "0.2, SCOAP 2 for a 0 and 7 for a 1"],
+    ["controllability", "sys_rdt [8]", "tcb_dev_uart.sv:54.32-54.39", "0.98, SCOAP 6 for a 0 and 6 for a 1"],
+    ["observability", "sys_wad [0]", "tcb_dev_uart.sv:49.32-49.39", "0.031, SCOAP 8"],
+    ["observability", "sys_wen", "tcb_dev_uart.sv:48.32-48.39", "0.031, SCOAP 8"],
+    ["controllability", "tx_bus_vld", "tcb_dev_uart.sv:73.26-73.36", "0.12, SCOAP 3 for a 0 and 9 for a 1"]
    ],
    "tcb_dev_uart_des": [
-    ["observability", "bdr_cnt [0]", "tcb_dev_uart_des.sv:45.21-45.28"],
-    ["controllability", "bdr_cnt [8]", "tcb_dev_uart_des.sv:45.21-45.28"],
-    ["controllability", "bdr_end", "tcb_dev_uart_des.sv:46.21-46.28"],
-    ["observability", "cfg_bdr [0]", "tcb_dev_uart_des.sv:28.28-28.35"],
-    ["observability", "cfg_smp [0]", "tcb_dev_uart_des.sv:29.28-29.35"],
-    ["controllability", "str_vld", "tcb_dev_uart_des.sv:31.28-31.35"]
+    ["observability", "bdr_cnt [0]", "tcb_dev_uart_des.sv:45.21-45.28", "0.0018, SCOAP 49"],
+    ["controllability", "bdr_cnt [8]", "tcb_dev_uart_des.sv:45.21-45.28", "0.0032, SCOAP 3 for a 0 and 6656 for a 1"],
+    ["controllability", "bdr_end", "tcb_dev_uart_des.sv:46.21-46.28", "0.02, SCOAP 5 for a 0 and 37 for a 1"],
+    ["observability", "cfg_bdr [0]", "tcb_dev_uart_des.sv:28.28-28.35", "3.7e-05, SCOAP 106"],
+    ["observability", "cfg_smp [0]", "tcb_dev_uart_des.sv:29.28-29.35", "0.0018, SCOAP 51"],
+    ["controllability", "str_vld", "tcb_dev_uart_des.sv:31.28-31.35", "0.00025, SCOAP 3 for a 0 and 606 for a 1"]
    ],
    "tcb_dev_uart_fifo": [
-    ["observability", "sti_adr [0]", "tcb_dev_uart_fifo.sv:52.21-52.28"],
-    ["controllability", "sti_adr [4]", "tcb_dev_uart_fifo.sv:52.21-52.28"],
-    ["observability", "sti_dat [0]", "tcb_dev_uart_fifo.sv:30.28-30.35"],
-    ["controllability", "sti_rdy", "tcb_dev_uart_fifo.sv:31.28-31.35"],
-    ["observability", "sti_vld", "tcb_dev_uart_fifo.sv:29.28-29.35"],
-    ["controllability", "sto_vld", "tcb_dev_uart_fifo.sv:33.28-33.35"]
+    ["observability", "sti_adr [0]", "tcb_dev_uart_fifo.sv:52.21-52.28", "0.49, SCOAP 7"],
+    ["controllability", "sti_adr [4]", "tcb_dev_uart_fifo.sv:52.21-52.28", "0.98, SCOAP 3 for a 0 and 288 for a 1"],
+    ["observability", "sti_dat [0]", "tcb_dev_uart_fifo.sv:30.28-30.35", "0.49, SCOAP 7"],
+    ["controllability", "sti_rdy", "tcb_dev_uart_fifo.sv:31.28-31.35", "0.12, SCOAP 623 for a 0 and 4 for a 1"],
+    ["observability", "sti_vld", "tcb_dev_uart_fifo.sv:29.28-29.35", "0.98, SCOAP 6"],
+    ["controllability", "sto_vld", "tcb_dev_uart_fifo.sv:33.28-33.35", "0.12, SCOAP 19 for a 0 and 19 for a 1"]
    ],
    "tcb_dev_uart_ser": [
-    ["controllability", "bdr_end", "tcb_dev_uart_ser.sv:45.21-45.28"],
-    ["observability", "shf_cnt [2]", "tcb_dev_uart_ser.sv:48.21-48.28"],
-    ["observability", "shf_dat [3]", "tcb_dev_uart_ser.sv:53.23-53.30"],
-    ["controllability", "shf_end", "tcb_dev_uart_ser.sv:49.21-49.28"],
-    ["observability", "str_dat [1]", "tcb_dev_uart_ser.sv:31.28-31.35"],
-    ["controllability", "str_trn", "tcb_dev_uart_ser.sv:41.21-41.28"]
+    ["controllability", "bdr_end", "tcb_dev_uart_ser.sv:45.21-45.28", "0.02, SCOAP 5 for a 0 and 37 for a 1"],
+    ["observability", "shf_cnt [2]", "tcb_dev_uart_ser.sv:48.21-48.28", "5.7e-06, SCOAP 603"],
+    ["observability", "shf_dat [3]", "tcb_dev_uart_ser.sv:53.23-53.30", "7e-09, SCOAP 126"],
+    ["controllability", "shf_end", "tcb_dev_uart_ser.sv:49.21-49.28", "0.029, SCOAP 4 for a 0 and 556 for a 1"],
+    ["observability", "str_dat [1]", "tcb_dev_uart_ser.sv:31.28-31.35", "8e-08, SCOAP 94"],
+    ["controllability", "str_trn", "tcb_dev_uart_ser.sv:41.21-41.28", "0.15, SCOAP 2 for a 0 and 7 for a 1"]
    ],
    "tcb_lite_dev_gpio": [
-    ["observability", "sub.req [73]", "tcb_lite_if.sv:64.11-64.14"],
-    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+    ["observability", "sub.req [73]", "tcb_lite_if.sv:64.11-64.14", "0.5, SCOAP 2"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14", "0.5, SCOAP 2"]
    ],
    "tcb_lite_dev_uart": [
-    ["observability", "sub.req [73]", "tcb_lite_if.sv:64.11-64.14"],
-    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+    ["observability", "sub.req [73]", "tcb_lite_if.sv:64.11-64.14", "0.5, SCOAP 2"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14", "0.5, SCOAP 2"]
    ],
    "tcb_lite_lib_decoder": [
-    ["observability", "adr [17]", "tcb_lite_lib_decoder.sv:48.21-48.24"],
-    ["controllability", "err", "tcb_lite_lib_decoder.sv:34.28-34.31"],
-    ["controllability", "err", "tcb_lite_lib_decoder.sv:34.28-34.31"],
-    ["controllability", "mch [0]", "tcb_lite_lib_decoder.sv:58.21-58.24"],
-    ["observability", "mch [0]", "tcb_lite_lib_decoder.sv:58.21-58.24"],
-    ["observability", "mon.req [55]", "tcb_lite_if.sv:64.11-64.14"],
-    ["controllability", "sel", "tcb_lite_lib_decoder.sv:33.28-33.31"]
+    ["observability", "adr [17]", "tcb_lite_lib_decoder.sv:48.21-48.24", "6.1e-05, SCOAP 52"],
+    ["controllability", "err", "tcb_lite_lib_decoder.sv:34.28-34.31", "0.00094, SCOAP 50 for a 0 and 8 for a 1"],
+    ["controllability", "err", "tcb_lite_lib_decoder.sv:34.28-34.31", "0.81, SCOAP 36 for a 0 and 8 for a 1"],
+    ["controllability", "mch [0]", "tcb_lite_lib_decoder.sv:58.21-58.24", "0.0005, SCOAP 3 for a 0 and 48 for a 1"],
+    ["observability", "mch [0]", "tcb_lite_lib_decoder.sv:58.21-58.24", "0.5, SCOAP 5"],
+    ["observability", "mon.req [55]", "tcb_lite_if.sv:64.11-64.14", "6.1e-05, SCOAP 52"],
+    ["controllability", "sel", "tcb_lite_lib_decoder.sv:33.28-33.31", "0.0005, SCOAP 3 for a 0 and 54 for a 1"]
    ],
    "tcb_lite_lib_demultiplexer": [
-    ["observability", "err[0]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36"],
-    ["observability", "err[0]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36"],
-    ["observability", "err[1]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36"],
-    ["observability", "err[1]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36"],
-    ["observability", "man[0].rdy", "tcb_lite_if.sv:61.11-61.14"],
-    ["controllability", "man[0].vld", "tcb_lite_if.sv:60.11-60.14"],
-    ["controllability", "man[0].vld", "tcb_lite_if.sv:60.11-60.14"],
-    ["controllability", "man[1].vld", "tcb_lite_if.sv:60.11-60.14"],
-    ["controllability", "man[1].vld", "tcb_lite_if.sv:60.11-60.14"],
-    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+    ["observability", "err[0]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36", "0.5, SCOAP 3"],
+    ["observability", "err[0]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36", "0.5, SCOAP 5"],
+    ["observability", "err[1]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36", "0.5, SCOAP 3"],
+    ["observability", "err[1]", "tcb_lite_lib_demultiplexer.sv:60.33-60.36", "0.5, SCOAP 7"],
+    ["observability", "man[0].rdy", "tcb_lite_if.sv:61.11-61.14", "0.5, SCOAP 3"],
+    ["controllability", "man[0].vld", "tcb_lite_if.sv:60.11-60.14", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["controllability", "man[0].vld", "tcb_lite_if.sv:60.11-60.14", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["controllability", "man[1].vld", "tcb_lite_if.sv:60.11-60.14", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["controllability", "man[1].vld", "tcb_lite_if.sv:60.11-60.14", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14", "0.25, SCOAP 7"]
    ],
    "tcb_lite_lib_logsize2byteena": [
-    ["controllability", "man.req [35]", "tcb_lite_if.sv:64.11-64.14"],
-    ["observability", "req_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.33-67.40"],
-    ["observability", "req_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.33-67.40"],
-    ["observability", "rsp_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.42-67.49"],
-    ["observability", "rsp_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.42-67.49"],
-    ["observability", "sub.req_dly [114]", ""],
-    ["observability", "sub.req_dly [114]", ""]
+    ["controllability", "man.req [35]", "tcb_lite_if.sv:64.11-64.14", "0.81, SCOAP 7 for a 0 and 13 for a 1"],
+    ["observability", "req_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.33-67.40", "0.25, SCOAP 18824"],
+    ["observability", "req_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.33-67.40", "0.38, SCOAP 9"],
+    ["observability", "rsp_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.42-67.49", "0.062, SCOAP 118472"],
+    ["observability", "rsp_off [0]", "tcb_lite_lib_logsize2byteena.sv:67.42-67.49", "0.25, SCOAP 196"],
+    ["observability", "sub.req_dly [114]", "", "0.062, SCOAP 118472"],
+    ["observability", "sub.req_dly [114]", "", "0.25, SCOAP 196"]
    ],
    "tcb_lite_lib_register_request": [
-    ["observability", "man.rdy", "tcb_lite_if.sv:61.11-61.14"],
-    ["controllability", "sub.rdy", "tcb_lite_if.sv:61.11-61.14"],
-    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14"],
-    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14"]
+    ["observability", "man.rdy", "tcb_lite_if.sv:61.11-61.14", "0.5, SCOAP 8"],
+    ["controllability", "sub.rdy", "tcb_lite_if.sv:61.11-61.14", "0.81, SCOAP 9 for a 0 and 2 for a 1"],
+    ["observability", "sub.req [0]", "tcb_lite_if.sv:64.11-64.14", "0.12, SCOAP 198"],
+    ["observability", "sub.trn", "tcb_lite_if.sv:72.11-72.14", "0.5, SCOAP 2"]
    ]
   },
   "undriven": {

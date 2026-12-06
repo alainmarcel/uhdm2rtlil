@@ -5,21 +5,22 @@
  "violations": 690,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 74,
  "rules": {"dftscore": 5, "dftx": 26, "stuck": 4, "testability": 24, "undriven": 2, "unused": 184, "xctrl": 429, "xsource": 16},
  "findings": {
   "dftscore": {
    "DataCache": [
-    ["module", "loader_counter_value [0]", "VexRiscv.v:5368.23-5368.43"]
+    ["module", "loader_counter_value [0]", "VexRiscv.v:5368.23-5368.43", "score 49, rank 1 of 4, 145 of 220 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 145), controllability 0.92, observability 0.37"]
    ],
    "InstructionCache": [
-    ["module", "_zz_when_InstructionCache_l342", "VexRiscv.v:6076.23-6076.53"]
+    ["module", "_zz_when_InstructionCache_l342", "VexRiscv.v:6076.23-6076.53", "score 82, rank 4 of 4, 34 of 176 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 34), controllability 0.96, observability 0.72"]
    ],
    "VexRiscv": [
-    ["module", "CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr [0]", "VexRiscv.v:959.23-959.75"]
+    ["module", "CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr [0]", "VexRiscv.v:959.23-959.75", "score 76, rank 3 of 4, 162 of 1814 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 162), controllability 0.86, observability 0.36"]
    ],
    "sim": [
-    ["design", "storage_dat1 [0]", "sim.v:1443.11-1443.23"],
-    ["module", "storage_dat1 [0]", "sim.v:1443.11-1443.23"]
+    ["design", "storage_dat1 [0]", "sim.v:1443.11-1443.23", "score 74, scan 0.87 (2327 of 2676 bits), controllability 0.85, observability 0.35, modules 4"],
+    ["module", "storage_dat1 [0]", "sim.v:1443.11-1443.23", "score 74, rank 2 of 4, 8 of 466 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 8), controllability 0.77, observability 0.23"]
    ]
   },
   "dftx": {
@@ -70,36 +71,36 @@
   },
   "testability": {
    "DataCache": [
-    ["controllability", "loader_counter_willOverflow", "VexRiscv.v:5370.23-5370.50"],
-    ["controllability", "loader_counter_willOverflowIfInc", "VexRiscv.v:5369.23-5369.55"],
-    ["controllability", "loader_done", "VexRiscv.v:5376.23-5376.34"],
-    ["observability", "memrd_ways_0_tags_DATA [0]", ""],
-    ["observability", "stage0_dataColisions", "VexRiscv.v:5283.23-5283.43"],
-    ["observability", "when_DataCache_l776_3", "VexRiscv.v:5297.23-5297.44"]
+    ["controllability", "loader_counter_willOverflow", "VexRiscv.v:5370.23-5370.50", "5.2e-11, SCOAP 3 for a 0 and 505 for a 1"],
+    ["controllability", "loader_counter_willOverflowIfInc", "VexRiscv.v:5369.23-5369.55", "1.9e-09, SCOAP 4 for a 0 and 449 for a 1"],
+    ["controllability", "loader_done", "VexRiscv.v:5376.23-5376.34", "5.2e-11, SCOAP 3 for a 0 and 505 for a 1"],
+    ["observability", "memrd_ways_0_tags_DATA [0]", "", "1.2e-08, SCOAP 313"],
+    ["observability", "stage0_dataColisions", "VexRiscv.v:5283.23-5283.43", "3.4e-08, SCOAP 343"],
+    ["observability", "when_DataCache_l776_3", "VexRiscv.v:5297.23-5297.44", "3.4e-08, SCOAP 341"]
    ],
    "InstructionCache": [
-    ["observability", "_zz_fetchStage_read_waysValues_0_tag_valid_2 [0]", "VexRiscv.v:6105.23-6105.67"],
-    ["observability", "_zz_ways_0_tags_port1 [0]", "VexRiscv.v:6065.23-6065.44"],
-    ["controllability", "decodeStage_hit_valid", "VexRiscv.v:6124.23-6124.44"],
-    ["controllability", "fetchStage_hit_hits_0", "VexRiscv.v:6106.23-6106.44"],
-    ["controllability", "io_cpu_prefetch_haltIt", "VexRiscv.v:6024.24-6024.46"],
-    ["observability", "memrd_ways_0_tags_DATA [0]", ""]
+    ["observability", "_zz_fetchStage_read_waysValues_0_tag_valid_2 [0]", "VexRiscv.v:6105.23-6105.67", "4.8e-07, SCOAP 128"],
+    ["observability", "_zz_ways_0_tags_port1 [0]", "VexRiscv.v:6065.23-6065.44", "4.8e-07, SCOAP 128"],
+    ["controllability", "decodeStage_hit_valid", "VexRiscv.v:6124.23-6124.44", "1.1e-05, SCOAP 11 for a 0 and 132 for a 1"],
+    ["controllability", "fetchStage_hit_hits_0", "VexRiscv.v:6106.23-6106.44", "1.1e-05, SCOAP 6 for a 0 and 127 for a 1"],
+    ["controllability", "io_cpu_prefetch_haltIt", "VexRiscv.v:6024.24-6024.46", "4.1e-08, SCOAP 19 for a 0 and 3 for a 1"],
+    ["observability", "memrd_ways_0_tags_DATA [0]", "", "2.4e-07, SCOAP 132"]
    ],
    "VexRiscv": [
-    ["controllability", "BranchPlugin_branchExceptionPort_payload_badAddr [0]", "VexRiscv.v:647.23-647.71"],
-    ["observability", "CsrPlugin_pipelineLiberator_done", "VexRiscv.v:986.23-986.55"],
-    ["controllability", "memory_DivPlugin_div_counter_value [5]", "VexRiscv.v:1040.23-1040.57"],
-    ["controllability", "memory_DivPlugin_div_counter_valueNext [5]", "VexRiscv.v:1039.23-1039.61"],
-    ["observability", "when_MulDivIterativePlugin_l132", "VexRiscv.v:1049.23-1049.54"],
-    ["observability", "when_MulDivIterativePlugin_l151", "VexRiscv.v:1055.23-1055.54"]
+    ["controllability", "BranchPlugin_branchExceptionPort_payload_badAddr [0]", "VexRiscv.v:647.23-647.71", "2.3e-152, SCOAP 12 for a 0 and inf for a 1"],
+    ["observability", "CsrPlugin_pipelineLiberator_done", "VexRiscv.v:986.23-986.55", "1.6e-09, SCOAP 483"],
+    ["controllability", "memory_DivPlugin_div_counter_value [5]", "VexRiscv.v:1040.23-1040.57", "2.2e-164, SCOAP 3 for a 0 and 10432 for a 1"],
+    ["controllability", "memory_DivPlugin_div_counter_valueNext [5]", "VexRiscv.v:1039.23-1039.61", "4.5e-164, SCOAP 12 for a 0 and 10429 for a 1"],
+    ["observability", "when_MulDivIterativePlugin_l132", "VexRiscv.v:1049.23-1049.54", "1.1e-09, SCOAP 607"],
+    ["observability", "when_MulDivIterativePlugin_l151", "VexRiscv.v:1055.23-1055.54", "1.1e-09, SCOAP 621"]
    ],
    "sim": [
-    ["observability", "bus_errors [8]", "sim.v:109.15-109.33"],
-    ["observability", "bus_errors_status [8]", "sim.v:111.15-111.32"],
-    ["controllability", "count [17]", "sim.v:113.15-113.34"],
-    ["observability", "csr_bankarray_csrbank0_bus_errors_w [8]", "sim.v:118.15-118.50"],
-    ["controllability", "csr_bankarray_csrbank2_rxfull_re", "sim.v:179.15-179.54"],
-    ["controllability", "csr_bankarray_interface2_bank_bus_dat_r [8]", "sim.v:203.15-203.62"]
+    ["observability", "bus_errors [8]", "sim.v:109.15-109.33", "1e-09, SCOAP inf"],
+    ["observability", "bus_errors_status [8]", "sim.v:111.15-111.32", "1e-09, SCOAP inf"],
+    ["controllability", "count [17]", "sim.v:113.15-113.34", "2.3e-14, SCOAP inf for a 0 and 6 for a 1"],
+    ["observability", "csr_bankarray_csrbank0_bus_errors_w [8]", "sim.v:118.15-118.50", "1e-09, SCOAP inf"],
+    ["controllability", "csr_bankarray_csrbank2_rxfull_re", "sim.v:179.15-179.54", "3.9e-09, SCOAP 2 for a 0 and inf for a 1"],
+    ["controllability", "csr_bankarray_interface2_bank_bus_dat_r [8]", "sim.v:203.15-203.62", "7.5e-126, SCOAP 2 for a 0 and inf for a 1"]
    ]
   },
   "undriven": {

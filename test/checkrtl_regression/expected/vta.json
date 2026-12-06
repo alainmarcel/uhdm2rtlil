@@ -5,26 +5,27 @@
  "violations": 929,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 94,
  "rules": {"dftscore": 6, "dftx": 3, "rstenable": 12, "testability": 255, "unused": 214, "xctrl": 439},
  "findings": {
   "dftscore": {
    "Compute": [
-    ["module", "io_out_wr_0_bits_idx_REG", "VTA.DefaultDe10Config.sv:18980.8-18980.32"]
+    ["module", "io_out_wr_0_bits_idx_REG", "VTA.DefaultDe10Config.sv:18980.8-18980.32", "score 48, rank 1 of 63, 11 of 11 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 11), controllability 1.00, observability 0.91"]
    ],
    "Core": [
-    ["design", "finish", "VTA.DefaultDe10Config.sv:21935.8-21935.14"]
+    ["design", "finish", "VTA.DefaultDe10Config.sv:21935.8-21935.14", "score 94, scan 1.00 (10710 of 10725 bits), controllability 0.96, observability 0.82, modules 63"]
    ],
    "EventCounters": [
-    ["module", "acc_wr_count [0]", "VTA.DefaultDe10Config.sv:21106.14-21106.26"]
+    ["module", "acc_wr_count [0]", "VTA.DefaultDe10Config.sv:21106.14-21106.26", "score 65, rank 4 of 63, all 64 flip-flop bits are ready for scan, controllability 0.04, observability 0.56"]
    ],
    "FetchDecode": [
-    ["module", "io_inst [0]", "VTA.DefaultDe10Config.sv:1769.18-1769.25"]
+    ["module", "io_inst [0]", "VTA.DefaultDe10Config.sv:1769.18-1769.25", "score 66, rank 5 of 63, no flip-flop, controllability 0.63, observability 0.02"]
    ],
    "Load": [
-    ["module", "state [0]", "VTA.DefaultDe10Config.sv:7649.13-7649.18"]
+    ["module", "state [0]", "VTA.DefaultDe10Config.sv:7649.13-7649.18", "score 50, rank 3 of 63, 2 of 2 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 2), controllability 1.00, observability 1.00"]
    ],
    "Store": [
-    ["module", "state [0]", "VTA.DefaultDe10Config.sv:20918.13-20918.18"]
+    ["module", "state [0]", "VTA.DefaultDe10Config.sv:20918.13-20918.18", "score 50, rank 2 of 63, 2 of 2 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 2), controllability 0.99, observability 0.99"]
    ]
   },
   "dftx": {
@@ -68,351 +69,351 @@
   },
   "testability": {
    "Alu": [
-    ["observability", "_m_T_1 [0]", "VTA.DefaultDe10Config.sv:16113.14-16113.20"],
-    ["observability", "fop_0 [0]", "VTA.DefaultDe10Config.sv:16115.15-16115.20"],
-    ["observability", "m [0]", "VTA.DefaultDe10Config.sv:16114.14-16114.15"]
+    ["observability", "_m_T_1 [0]", "VTA.DefaultDe10Config.sv:16113.14-16113.20", "0.062, SCOAP 90"],
+    ["observability", "fop_0 [0]", "VTA.DefaultDe10Config.sv:16115.15-16115.20", "0.073, SCOAP 17"],
+    ["observability", "m [0]", "VTA.DefaultDe10Config.sv:16114.14-16114.15", "0.062, SCOAP 89"]
    ],
    "AluReg": [
-    ["observability", "io_a_bits [0]", "VTA.DefaultDe10Config.sv:16132.17-16132.26"],
-    ["observability", "io_a_valid", "VTA.DefaultDe10Config.sv:16131.17-16131.27"],
-    ["observability", "io_b_bits [0]", "VTA.DefaultDe10Config.sv:16134.17-16134.26"]
+    ["observability", "io_a_bits [0]", "VTA.DefaultDe10Config.sv:16132.17-16132.26", "0.5, SCOAP 3"],
+    ["observability", "io_a_valid", "VTA.DefaultDe10Config.sv:16131.17-16131.27", "0.5, SCOAP 2"],
+    ["observability", "io_b_bits [0]", "VTA.DefaultDe10Config.sv:16134.17-16134.26", "0.5, SCOAP 3"]
    ],
    "AluVector": [
-    ["observability", "_io_acc_y_data_valid_T [0]", "VTA.DefaultDe10Config.sv:16437.15-16437.37"],
-    ["observability", "f_0_io_y_valid", "VTA.DefaultDe10Config.sv:16298.9-16298.23"],
-    ["observability", "f_10_io_y_valid", "VTA.DefaultDe10Config.sv:16378.9-16378.24"],
-    ["controllability", "io_acc_y_data_valid", "VTA.DefaultDe10Config.sv:16257.17-16257.36"],
-    ["controllability", "io_out_data_valid", "VTA.DefaultDe10Config.sv:16274.17-16274.34"]
+    ["observability", "_io_acc_y_data_valid_T [0]", "VTA.DefaultDe10Config.sv:16437.15-16437.37", "3.1e-05, SCOAP 16"],
+    ["observability", "f_0_io_y_valid", "VTA.DefaultDe10Config.sv:16298.9-16298.23", "3.1e-05, SCOAP 16"],
+    ["observability", "f_10_io_y_valid", "VTA.DefaultDe10Config.sv:16378.9-16378.24", "3.1e-05, SCOAP 16"],
+    ["controllability", "io_acc_y_data_valid", "VTA.DefaultDe10Config.sv:16257.17-16257.36", "0.00027, SCOAP 2 for a 0 and 17 for a 1"],
+    ["controllability", "io_out_data_valid", "VTA.DefaultDe10Config.sv:16274.17-16274.34", "0.00027, SCOAP 2 for a 0 and 17 for a 1"]
    ],
    "Compute": [
-    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:18966.14-18966.20"],
-    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:18967.14-18967.20"],
-    ["controllability", "_inst_q_io_deq_ready_T_1", "VTA.DefaultDe10Config.sv:18968.9-18968.33"],
-    ["controllability", "io_finish", "VTA.DefaultDe10Config.sv:18402.18-18402.27"],
-    ["observability", "loadUop_io_done", "VTA.DefaultDe10Config.sv:18430.9-18430.24"],
-    ["observability", "tensorAcc_io_done", "VTA.DefaultDe10Config.sv:18451.9-18451.26"]
+    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:18966.14-18966.20", "0.018, SCOAP 3 for a 0 and 27 for a 1"],
+    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:18967.14-18967.20", "0.00057, SCOAP 69"],
+    ["controllability", "_inst_q_io_deq_ready_T_1", "VTA.DefaultDe10Config.sv:18968.9-18968.33", "0.042, SCOAP 5 for a 0 and 35 for a 1"],
+    ["controllability", "io_finish", "VTA.DefaultDe10Config.sv:18402.18-18402.27", "0.023, SCOAP 2 for a 0 and 37 for a 1"],
+    ["observability", "loadUop_io_done", "VTA.DefaultDe10Config.sv:18430.9-18430.24", "0.0013, SCOAP 49"],
+    ["observability", "tensorAcc_io_done", "VTA.DefaultDe10Config.sv:18451.9-18451.26", "0.0014, SCOAP 46"]
    ],
    "ComputeDecode": [
-    ["controllability", "_io_isLoadAcc_T_1", "VTA.DefaultDe10Config.sv:18060.9-18060.26"],
-    ["observability", "_io_isLoadAcc_T_1", "VTA.DefaultDe10Config.sv:18060.9-18060.26"],
-    ["controllability", "_io_isLoadAcc_T_2", "VTA.DefaultDe10Config.sv:18061.9-18061.26"],
-    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:18058.15-18058.24"],
-    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:18046.18-18046.25"],
-    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:18053.18-18053.27"]
+    ["controllability", "_io_isLoadAcc_T_1", "VTA.DefaultDe10Config.sv:18060.9-18060.26", "0.12, SCOAP 3 for a 0 and 135 for a 1"],
+    ["observability", "_io_isLoadAcc_T_1", "VTA.DefaultDe10Config.sv:18060.9-18060.26", "1.5e-05, SCOAP 22"],
+    ["controllability", "_io_isLoadAcc_T_2", "VTA.DefaultDe10Config.sv:18061.9-18061.26", "0.00027, SCOAP 17 for a 0 and 2 for a 1"],
+    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:18058.15-18058.24", "9.5e-07, SCOAP 152"],
+    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:18046.18-18046.25", "9.5e-07, SCOAP 152"],
+    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:18053.18-18053.27", "1.1e-05, SCOAP 3 for a 0 and 154 for a 1"]
    ],
    "EventCounters": [
-    ["observability", "_acc_wr_count_T_1 [0]", "VTA.DefaultDe10Config.sv:21107.15-21107.32"],
-    ["observability", "_cycle_cnt_T_1 [0]", "VTA.DefaultDe10Config.sv:21105.15-21105.29"],
-    ["controllability", "_cycle_cnt_T_1 [15]", "VTA.DefaultDe10Config.sv:21105.15-21105.29"],
-    ["controllability", "cycle_cnt [15]", "VTA.DefaultDe10Config.sv:21104.14-21104.23"],
-    ["observability", "io_acc_wr_event", "VTA.DefaultDe10Config.sv:21098.17-21098.32"],
-    ["controllability", "io_ecnt_0_bits [15]", "VTA.DefaultDe10Config.sv:21095.17-21095.31"]
+    ["observability", "_acc_wr_count_T_1 [0]", "VTA.DefaultDe10Config.sv:21107.15-21107.32", "0.12, SCOAP 7"],
+    ["observability", "_cycle_cnt_T_1 [0]", "VTA.DefaultDe10Config.sv:21105.15-21105.29", "0.12, SCOAP 7"],
+    ["controllability", "_cycle_cnt_T_1 [15]", "VTA.DefaultDe10Config.sv:21105.15-21105.29", "7.9e-07, SCOAP 7 for a 0 and 360441 for a 1"],
+    ["controllability", "cycle_cnt [15]", "VTA.DefaultDe10Config.sv:21104.14-21104.23", "1.1e-07, SCOAP 3 for a 0 and 360448 for a 1"],
+    ["observability", "io_acc_wr_event", "VTA.DefaultDe10Config.sv:21098.17-21098.32", "0.12, SCOAP 6"],
+    ["controllability", "io_ecnt_0_bits [15]", "VTA.DefaultDe10Config.sv:21095.17-21095.31", "1.1e-07, SCOAP 3 for a 0 and 360448 for a 1"]
    ],
    "Fetch64Bit": [
-    ["observability", "_GEN_15 [2]", "VTA.DefaultDe10Config.sv:1878.14-1878.21"],
-    ["controllability", "_GEN_24 [31]", "VTA.DefaultDe10Config.sv:1887.15-1887.22"],
-    ["controllability", "_GEN_36 [31]", "VTA.DefaultDe10Config.sv:1897.15-1897.22"],
-    ["controllability", "_GEN_37 [30]", "VTA.DefaultDe10Config.sv:1898.15-1898.22"],
-    ["observability", "_ilen_T_4 [3]", "VTA.DefaultDe10Config.sv:1873.15-1873.24"],
-    ["observability", "xrem [4]", "VTA.DefaultDe10Config.sv:1855.14-1855.18"]
+    ["observability", "_GEN_15 [2]", "VTA.DefaultDe10Config.sv:1878.14-1878.21", "3.2e-08, SCOAP 644"],
+    ["controllability", "_GEN_24 [31]", "VTA.DefaultDe10Config.sv:1887.15-1887.22", "2.9e-06, SCOAP 5 for a 0 and 4624 for a 1"],
+    ["controllability", "_GEN_36 [31]", "VTA.DefaultDe10Config.sv:1897.15-1897.22", "2.3e-06, SCOAP 20 for a 0 and 4639 for a 1"],
+    ["controllability", "_GEN_37 [30]", "VTA.DefaultDe10Config.sv:1898.15-1898.22", "2.3e-06, SCOAP 20 for a 0 and 4639 for a 1"],
+    ["observability", "_ilen_T_4 [3]", "VTA.DefaultDe10Config.sv:1873.15-1873.24", "6.3e-08, SCOAP 4280"],
+    ["observability", "xrem [4]", "VTA.DefaultDe10Config.sv:1855.14-1855.18", "6.3e-08, SCOAP 4280"]
    ],
    "FetchDecode": [
-    ["observability", "_csignals_T [3]", "VTA.DefaultDe10Config.sv:1774.16-1774.27"],
-    ["controllability", "_csignals_T_1", "VTA.DefaultDe10Config.sv:1775.9-1775.22"],
-    ["observability", "_csignals_T_14 [3]", "VTA.DefaultDe10Config.sv:1783.16-1783.30"],
-    ["controllability", "_csignals_T_15", "VTA.DefaultDe10Config.sv:1784.9-1784.23"],
-    ["observability", "io_inst [108]", "VTA.DefaultDe10Config.sv:1769.18-1769.25"],
-    ["controllability", "io_isCompute", "VTA.DefaultDe10Config.sv:1771.18-1771.30"]
+    ["observability", "_csignals_T [3]", "VTA.DefaultDe10Config.sv:1774.16-1774.27", "0.002, SCOAP 400"],
+    ["controllability", "_csignals_T_1", "VTA.DefaultDe10Config.sv:1775.9-1775.22", "0.12, SCOAP 3 for a 0 and 135 for a 1"],
+    ["observability", "_csignals_T_14 [3]", "VTA.DefaultDe10Config.sv:1783.16-1783.30", "0.002, SCOAP 400"],
+    ["controllability", "_csignals_T_15", "VTA.DefaultDe10Config.sv:1784.9-1784.23", "0.12, SCOAP 3 for a 0 and 135 for a 1"],
+    ["observability", "io_inst [108]", "VTA.DefaultDe10Config.sv:1769.18-1769.25", "0.004, SCOAP 400"],
+    ["controllability", "io_isCompute", "VTA.DefaultDe10Config.sv:1771.18-1771.30", "0.099, SCOAP 44 for a 0 and 546 for a 1"]
    ],
    "GenVMECmd": [
-    ["observability", "_GEN_20 [0]", "VTA.DefaultDe10Config.sv:2447.15-2447.22"],
-    ["observability", "_GEN_23 [0]", "VTA.DefaultDe10Config.sv:2450.15-2450.22"],
-    ["observability", "_GEN_43 [4]", "VTA.DefaultDe10Config.sv:2439.15-2439.22"],
-    ["controllability", "blocksReadNb [16]", "VTA.DefaultDe10Config.sv:2396.14-2396.26"],
-    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:2421.14-2421.27"],
-    ["controllability", "stride", "VTA.DefaultDe10Config.sv:2411.9-2411.15"]
+    ["observability", "_GEN_20 [0]", "VTA.DefaultDe10Config.sv:2447.15-2447.22", "1.2e-09, SCOAP 4386"],
+    ["observability", "_GEN_23 [0]", "VTA.DefaultDe10Config.sv:2450.15-2450.22", "2.5e-09, SCOAP 4384"],
+    ["observability", "_GEN_43 [4]", "VTA.DefaultDe10Config.sv:2439.15-2439.22", "2.5e-09, SCOAP 4388"],
+    ["controllability", "blocksReadNb [16]", "VTA.DefaultDe10Config.sv:2396.14-2396.26", "3.9e-05, SCOAP 4 for a 0 and 3227648 for a 1"],
+    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:2421.14-2421.27", "3.9e-05, SCOAP 3 for a 0 and 39321600 for a 1"],
+    ["controllability", "stride", "VTA.DefaultDe10Config.sv:2411.9-2411.15", "5.6e-06, SCOAP 3 for a 0 and 4180 for a 1"]
    ],
    "GenVMECmdWide": [
-    ["observability", "_GEN_34 [2]", "VTA.DefaultDe10Config.sv:8439.15-8439.22"],
-    ["controllability", "_io_vmeCmd_bits_tag_T_1 [0]", "VTA.DefaultDe10Config.sv:8494.15-8494.38"],
-    ["observability", "_nextLineBeginElemAddr_T [2]", "VTA.DefaultDe10Config.sv:8438.15-8438.39"],
-    ["controllability", "io_vmeCmd_bits_tag [0]", "VTA.DefaultDe10Config.sv:8381.17-8381.35"],
-    ["observability", "io_xstride [0]", "VTA.DefaultDe10Config.sv:8386.17-8386.27"],
-    ["controllability", "rdCmdLastPluseTensNb [0]", "VTA.DefaultDe10Config.sv:8459.14-8459.34"]
+    ["observability", "_GEN_34 [2]", "VTA.DefaultDe10Config.sv:8439.15-8439.22", "1.9e-06, SCOAP 474561"],
+    ["controllability", "_io_vmeCmd_bits_tag_T_1 [0]", "VTA.DefaultDe10Config.sv:8494.15-8494.38", "0.0002, SCOAP 2701 for a 0 and 475114 for a 1"],
+    ["observability", "_nextLineBeginElemAddr_T [2]", "VTA.DefaultDe10Config.sv:8438.15-8438.39", "1.9e-06, SCOAP 474561"],
+    ["controllability", "io_vmeCmd_bits_tag [0]", "VTA.DefaultDe10Config.sv:8381.17-8381.35", "0.0002, SCOAP 2701 for a 0 and 475114 for a 1"],
+    ["observability", "io_xstride [0]", "VTA.DefaultDe10Config.sv:8386.17-8386.27", "1.9e-06, SCOAP 474561"],
+    ["controllability", "rdCmdLastPluseTensNb [0]", "VTA.DefaultDe10Config.sv:8459.14-8459.34", "0.0002, SCOAP 2701 for a 0 and 475114 for a 1"]
    ],
    "GenVMECmdWideTL": [
-    ["controllability", "cmdGen_io_updateState", "VTA.DefaultDe10Config.sv:8690.9-8690.30"],
-    ["observability", "io_vmeCmd_ready", "VTA.DefaultDe10Config.sv:8678.18-8678.33"]
+    ["controllability", "cmdGen_io_updateState", "VTA.DefaultDe10Config.sv:8690.9-8690.30", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["observability", "io_vmeCmd_ready", "VTA.DefaultDe10Config.sv:8678.18-8678.33", "0.5, SCOAP 2"]
    ],
    "GenVMECmd_1": [
-    ["observability", "_GEN_36 [0]", "VTA.DefaultDe10Config.sv:3487.15-3487.22"],
-    ["observability", "_T_8 [0]", "VTA.DefaultDe10Config.sv:3476.15-3476.19"],
-    ["observability", "_rdCmdStartIdx_T_3 [0]", "VTA.DefaultDe10Config.sv:3501.15-3501.33"],
-    ["controllability", "blocksReadNb [20]", "VTA.DefaultDe10Config.sv:3464.14-3464.26"],
-    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:3489.14-3489.27"],
-    ["controllability", "stride", "VTA.DefaultDe10Config.sv:3479.9-3479.15"]
+    ["observability", "_GEN_36 [0]", "VTA.DefaultDe10Config.sv:3487.15-3487.22", "0.00021, SCOAP 559"],
+    ["observability", "_T_8 [0]", "VTA.DefaultDe10Config.sv:3476.15-3476.19", "3.4e-09, SCOAP 7304"],
+    ["observability", "_rdCmdStartIdx_T_3 [0]", "VTA.DefaultDe10Config.sv:3501.15-3501.33", "0.00021, SCOAP 547"],
+    ["controllability", "blocksReadNb [20]", "VTA.DefaultDe10Config.sv:3464.14-3464.26", "3.9e-05, SCOAP 4 for a 0 and 59113472 for a 1"],
+    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:3489.14-3489.27", "3.9e-05, SCOAP 3 for a 0 and 39321600 for a 1"],
+    ["controllability", "stride", "VTA.DefaultDe10Config.sv:3479.9-3479.15", "4.2e-07, SCOAP 3 for a 0 and 7753 for a 1"]
    ],
    "GenVMECmd_2": [
-    ["observability", "_GEN_36 [0]", "VTA.DefaultDe10Config.sv:9503.15-9503.22"],
-    ["observability", "_T_8 [0]", "VTA.DefaultDe10Config.sv:9492.15-9492.19"],
-    ["observability", "_rdCmdStartIdx_T_3 [0]", "VTA.DefaultDe10Config.sv:9517.15-9517.33"],
-    ["controllability", "blocksReadNb [18]", "VTA.DefaultDe10Config.sv:9480.14-9480.26"],
-    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:9505.14-9505.27"],
-    ["controllability", "stride", "VTA.DefaultDe10Config.sv:9495.9-9495.15"]
+    ["observability", "_GEN_36 [0]", "VTA.DefaultDe10Config.sv:9503.15-9503.22", "0.00021, SCOAP 551"],
+    ["observability", "_T_8 [0]", "VTA.DefaultDe10Config.sv:9492.15-9492.19", "1.8e-08, SCOAP 5335"],
+    ["observability", "_rdCmdStartIdx_T_3 [0]", "VTA.DefaultDe10Config.sv:9517.15-9517.33", "0.00021, SCOAP 539"],
+    ["controllability", "blocksReadNb [18]", "VTA.DefaultDe10Config.sv:9480.14-9480.26", "3.9e-05, SCOAP 4 for a 0 and 13647872 for a 1"],
+    ["controllability", "currentRowIdx [19]", "VTA.DefaultDe10Config.sv:9505.14-9505.27", "3.9e-05, SCOAP 3 for a 0 and 39321600 for a 1"],
+    ["controllability", "stride", "VTA.DefaultDe10Config.sv:9495.9-9495.15", "2e-06, SCOAP 3 for a 0 and 5738 for a 1"]
    ],
    "Load": [
-    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:7653.14-7653.20"],
-    ["observability", "_GEN_0 [1]", "VTA.DefaultDe10Config.sv:7653.14-7653.20"],
-    ["controllability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:7654.14-7654.20"],
-    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:7654.14-7654.20"],
-    ["controllability", "io_o_post", "VTA.DefaultDe10Config.sv:7020.18-7020.27"],
-    ["observability", "tensorLoad_0_io_done", "VTA.DefaultDe10Config.sv:7346.9-7346.29"]
+    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:7653.14-7653.20", "0.19, SCOAP 3 for a 0 and 19 for a 1"],
+    ["observability", "_GEN_0 [1]", "VTA.DefaultDe10Config.sv:7653.14-7653.20", "0.03, SCOAP 26"],
+    ["controllability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:7654.14-7654.20", "0.26, SCOAP 4 for a 0 and 22 for a 1"],
+    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:7654.14-7654.20", "0.0027, SCOAP 56"],
+    ["controllability", "io_o_post", "VTA.DefaultDe10Config.sv:7020.18-7020.27", "0.37, SCOAP 2 for a 0 and 22 for a 1"],
+    ["observability", "tensorLoad_0_io_done", "VTA.DefaultDe10Config.sv:7346.9-7346.29", "0.035, SCOAP 30"]
    ],
    "LoadDecode": [
-    ["controllability", "_io_isInput_T_1", "VTA.DefaultDe10Config.sv:2341.9-2341.24"],
-    ["observability", "_io_isInput_T_1", "VTA.DefaultDe10Config.sv:2341.9-2341.24"],
-    ["controllability", "_io_isInput_T_2", "VTA.DefaultDe10Config.sv:2342.9-2342.24"],
-    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:2339.15-2339.24"],
-    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:2332.18-2332.25"],
-    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:2337.18-2337.27"]
+    ["controllability", "_io_isInput_T_1", "VTA.DefaultDe10Config.sv:2341.9-2341.24", "0.12, SCOAP 3 for a 0 and 135 for a 1"],
+    ["observability", "_io_isInput_T_1", "VTA.DefaultDe10Config.sv:2341.9-2341.24", "1.5e-05, SCOAP 22"],
+    ["controllability", "_io_isInput_T_2", "VTA.DefaultDe10Config.sv:2342.9-2342.24", "0.00027, SCOAP 17 for a 0 and 2 for a 1"],
+    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:2339.15-2339.24", "9.5e-07, SCOAP 152"],
+    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:2332.18-2332.25", "9.5e-07, SCOAP 152"],
+    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:2337.18-2337.27", "1.1e-05, SCOAP 3 for a 0 and 154 for a 1"]
    ],
    "MAC": [
-    ["observability", "io_a [0]", "VTA.DefaultDe10Config.sv:11118.17-11118.21"],
-    ["observability", "io_b [0]", "VTA.DefaultDe10Config.sv:11119.17-11119.21"],
-    ["observability", "rA [0]", "VTA.DefaultDe10Config.sv:11126.13-11126.15"]
+    ["observability", "io_a [0]", "VTA.DefaultDe10Config.sv:11118.17-11118.21", "0.5, SCOAP 48"],
+    ["observability", "io_b [0]", "VTA.DefaultDe10Config.sv:11119.17-11119.21", "0.5, SCOAP 48"],
+    ["observability", "rA [0]", "VTA.DefaultDe10Config.sv:11126.13-11126.15", "0.5, SCOAP 46"]
    ],
    "MatrixVectorMultiplicationBypass": [
-    ["observability", "io_acc_i_data_bits_0_0 [8]", "VTA.DefaultDe10Config.sv:11946.17-11946.39"],
-    ["observability", "io_acc_i_data_bits_0_1 [8]", "VTA.DefaultDe10Config.sv:11947.17-11947.39"],
-    ["observability", "io_acc_i_data_bits_0_10 [8]", "VTA.DefaultDe10Config.sv:11956.17-11956.40"],
-    ["controllability", "io_acc_o_data_bits_0_0 [0]", "VTA.DefaultDe10Config.sv:11963.17-11963.39"],
-    ["controllability", "io_acc_o_data_bits_0_1 [0]", "VTA.DefaultDe10Config.sv:11964.17-11964.39"],
-    ["controllability", "io_acc_o_data_bits_0_10 [0]", "VTA.DefaultDe10Config.sv:11973.17-11973.40"]
+    ["observability", "io_acc_i_data_bits_0_0 [8]", "VTA.DefaultDe10Config.sv:11946.17-11946.39", "0.25, SCOAP 6"],
+    ["observability", "io_acc_i_data_bits_0_1 [8]", "VTA.DefaultDe10Config.sv:11947.17-11947.39", "0.25, SCOAP 6"],
+    ["observability", "io_acc_i_data_bits_0_10 [8]", "VTA.DefaultDe10Config.sv:11956.17-11956.40", "0.25, SCOAP 6"],
+    ["controllability", "io_acc_o_data_bits_0_0 [0]", "VTA.DefaultDe10Config.sv:11963.17-11963.39", "0.81, SCOAP 2 for a 0 and 7 for a 1"],
+    ["controllability", "io_acc_o_data_bits_0_1 [0]", "VTA.DefaultDe10Config.sv:11964.17-11964.39", "0.81, SCOAP 2 for a 0 and 7 for a 1"],
+    ["controllability", "io_acc_o_data_bits_0_10 [0]", "VTA.DefaultDe10Config.sv:11973.17-11973.40", "0.81, SCOAP 2 for a 0 and 7 for a 1"]
    ],
    "OneCycleQueue": [
-    ["observability", "_GEN_4 [0]", "VTA.DefaultDe10Config.sv:1228.14-1228.20"],
-    ["observability", "_value_T_1 [0]", "VTA.DefaultDe10Config.sv:1223.14-1223.24"],
-    ["controllability", "ram0_io_rd_addr [2]", "VTA.DefaultDe10Config.sv:1212.15-1212.30"],
-    ["controllability", "value_1 [2]", "VTA.DefaultDe10Config.sv:1215.13-1215.20"],
-    ["controllability", "wrap", "VTA.DefaultDe10Config.sv:1222.9-1222.13"],
-    ["observability", "wrap", "VTA.DefaultDe10Config.sv:1222.9-1222.13"]
+    ["observability", "_GEN_4 [0]", "VTA.DefaultDe10Config.sv:1228.14-1228.20", "0.2, SCOAP 32"],
+    ["observability", "_value_T_1 [0]", "VTA.DefaultDe10Config.sv:1223.14-1223.24", "0.2, SCOAP 37"],
+    ["controllability", "ram0_io_rd_addr [2]", "VTA.DefaultDe10Config.sv:1212.15-1212.30", "0.022, SCOAP 10 for a 0 and 143 for a 1"],
+    ["controllability", "value_1 [2]", "VTA.DefaultDe10Config.sv:1215.13-1215.20", "0.012, SCOAP 3 for a 0 and 136 for a 1"],
+    ["controllability", "wrap", "VTA.DefaultDe10Config.sv:1222.9-1222.13", "0.0001, SCOAP 4 for a 0 and 239 for a 1"],
+    ["observability", "wrap", "VTA.DefaultDe10Config.sv:1222.9-1222.13", "0.17, SCOAP 37"]
    ],
    "OneCycleQueue_1": [
-    ["observability", "_GEN_4 [0]", "VTA.DefaultDe10Config.sv:17657.14-17657.20"],
-    ["observability", "_value_T_1 [0]", "VTA.DefaultDe10Config.sv:17652.14-17652.24"],
-    ["controllability", "ram0_io_wr_addr [8]", "VTA.DefaultDe10Config.sv:17638.15-17638.30"],
-    ["controllability", "value [8]", "VTA.DefaultDe10Config.sv:17643.13-17643.18"],
-    ["controllability", "wrap", "VTA.DefaultDe10Config.sv:17651.9-17651.13"],
-    ["observability", "wrap", "VTA.DefaultDe10Config.sv:17651.9-17651.13"]
+    ["observability", "_GEN_4 [0]", "VTA.DefaultDe10Config.sv:17657.14-17657.20", "0.23, SCOAP 32"],
+    ["observability", "_value_T_1 [0]", "VTA.DefaultDe10Config.sv:17652.14-17652.24", "0.23, SCOAP 37"],
+    ["controllability", "ram0_io_wr_addr [8]", "VTA.DefaultDe10Config.sv:17638.15-17638.30", "5.6e-06, SCOAP 3 for a 0 and 3584 for a 1"],
+    ["controllability", "value [8]", "VTA.DefaultDe10Config.sv:17643.13-17643.18", "5.6e-06, SCOAP 3 for a 0 and 3584 for a 1"],
+    ["controllability", "wrap", "VTA.DefaultDe10Config.sv:17651.9-17651.13", "7.2e-41, SCOAP 4 for a 0 and 17375 for a 1"],
+    ["observability", "wrap", "VTA.DefaultDe10Config.sv:17651.9-17651.13", "0.19, SCOAP 37"]
    ],
    "Pipe": [
-    ["observability", "io_deq_b", "VTA.DefaultDe10Config.sv:10863.8-10863.16"],
-    ["observability", "io_deq_outPipe_bits", "VTA.DefaultDe10Config.sv:10865.8-10865.27"],
-    ["controllability", "io_deq_outPipe_valid", "VTA.DefaultDe10Config.sv:10864.8-10864.28"],
-    ["controllability", "io_deq_outPipe_valid_1", "VTA.DefaultDe10Config.sv:10866.8-10866.30"],
-    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:10851.11-10851.23"],
-    ["observability", "io_enq_bits", "VTA.DefaultDe10Config.sv:10850.11-10850.22"]
+    ["observability", "io_deq_b", "VTA.DefaultDe10Config.sv:10863.8-10863.16", "0.031, SCOAP 15"],
+    ["observability", "io_deq_outPipe_bits", "VTA.DefaultDe10Config.sv:10865.8-10865.27", "0.12, SCOAP 9"],
+    ["controllability", "io_deq_outPipe_valid", "VTA.DefaultDe10Config.sv:10864.8-10864.28", "0.54, SCOAP 3 for a 0 and 7 for a 1"],
+    ["controllability", "io_deq_outPipe_valid_1", "VTA.DefaultDe10Config.sv:10866.8-10866.30", "0.34, SCOAP 3 for a 0 and 10 for a 1"],
+    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:10851.11-10851.23", "0.34, SCOAP 3 for a 0 and 10 for a 1"],
+    ["observability", "io_enq_bits", "VTA.DefaultDe10Config.sv:10850.11-10850.22", "0.016, SCOAP 18"]
    ],
    "Pipe_1": [
-    ["controllability", "io_deq_v", "VTA.DefaultDe10Config.sv:10964.8-10964.16"],
-    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:10957.17-10957.29"],
-    ["observability", "io_enq_bits [0]", "VTA.DefaultDe10Config.sv:10956.17-10956.28"],
-    ["observability", "io_enq_valid", "VTA.DefaultDe10Config.sv:10955.17-10955.29"],
-    ["observability", "reset", "VTA.DefaultDe10Config.sv:10954.17-10954.22"]
+    ["controllability", "io_deq_v", "VTA.DefaultDe10Config.sv:10964.8-10964.16", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:10957.17-10957.29", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["observability", "io_enq_bits [0]", "VTA.DefaultDe10Config.sv:10956.17-10956.28", "0.5, SCOAP 3"],
+    ["observability", "io_enq_valid", "VTA.DefaultDe10Config.sv:10955.17-10955.29", "0.5, SCOAP 2"],
+    ["observability", "reset", "VTA.DefaultDe10Config.sv:10954.17-10954.22", "0.5, SCOAP 2"]
    ],
    "Pipe_2": [
-    ["observability", "io_deq_b [0]", "VTA.DefaultDe10Config.sv:11041.14-11041.22"],
-    ["controllability", "io_deq_outPipe_valid", "VTA.DefaultDe10Config.sv:11042.8-11042.28"],
-    ["controllability", "io_deq_v", "VTA.DefaultDe10Config.sv:11040.8-11040.16"],
-    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:11031.17-11031.29"],
-    ["observability", "io_enq_bits [0]", "VTA.DefaultDe10Config.sv:11030.17-11030.28"],
-    ["observability", "io_enq_valid", "VTA.DefaultDe10Config.sv:11029.17-11029.29"]
+    ["observability", "io_deq_b [0]", "VTA.DefaultDe10Config.sv:11041.14-11041.22", "0.25, SCOAP 6"],
+    ["controllability", "io_deq_outPipe_valid", "VTA.DefaultDe10Config.sv:11042.8-11042.28", "0.54, SCOAP 3 for a 0 and 7 for a 1"],
+    ["controllability", "io_deq_v", "VTA.DefaultDe10Config.sv:11040.8-11040.16", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["controllability", "io_deq_valid", "VTA.DefaultDe10Config.sv:11031.17-11031.29", "0.54, SCOAP 3 for a 0 and 7 for a 1"],
+    ["observability", "io_enq_bits [0]", "VTA.DefaultDe10Config.sv:11030.17-11030.28", "0.12, SCOAP 9"],
+    ["observability", "io_enq_valid", "VTA.DefaultDe10Config.sv:11029.17-11029.29", "0.25, SCOAP 5"]
    ],
    "Queue_5": [
-    ["observability", "_value_T_3 [0]", "VTA.DefaultDe10Config.sv:1386.14-1386.24"],
-    ["controllability", "deq_ptr_value [1]", "VTA.DefaultDe10Config.sv:1376.13-1376.26"],
-    ["controllability", "ram_io_deq_bits_MPORT_addr [1]", "VTA.DefaultDe10Config.sv:1369.14-1369.40"],
-    ["observability", "wrap", "VTA.DefaultDe10Config.sv:1383.9-1383.13"],
-    ["controllability", "wrap_1", "VTA.DefaultDe10Config.sv:1385.9-1385.15"],
-    ["observability", "wrap_1", "VTA.DefaultDe10Config.sv:1385.9-1385.15"]
+    ["observability", "_value_T_3 [0]", "VTA.DefaultDe10Config.sv:1386.14-1386.24", "0.12, SCOAP 32"],
+    ["controllability", "deq_ptr_value [1]", "VTA.DefaultDe10Config.sv:1376.13-1376.26", "0.21, SCOAP 3 for a 0 and 72 for a 1"],
+    ["controllability", "ram_io_deq_bits_MPORT_addr [1]", "VTA.DefaultDe10Config.sv:1369.14-1369.40", "0.21, SCOAP 3 for a 0 and 72 for a 1"],
+    ["observability", "wrap", "VTA.DefaultDe10Config.sv:1383.9-1383.13", "0.087, SCOAP 19"],
+    ["controllability", "wrap_1", "VTA.DefaultDe10Config.sv:1385.9-1385.15", "0.19, SCOAP 4 for a 0 and 76 for a 1"],
+    ["observability", "wrap_1", "VTA.DefaultDe10Config.sv:1385.9-1385.15", "0.06, SCOAP 28"]
    ],
    "Queue_6": [
-    ["observability", "_value_T_1 [8]", "VTA.DefaultDe10Config.sv:2244.14-2244.24"],
-    ["observability", "_value_T_3 [0]", "VTA.DefaultDe10Config.sv:2245.14-2245.24"],
-    ["controllability", "deq_ptr_value [8]", "VTA.DefaultDe10Config.sv:2237.13-2237.26"],
-    ["controllability", "enq_ptr_value [8]", "VTA.DefaultDe10Config.sv:2236.13-2236.26"],
-    ["observability", "io_deq_ready", "VTA.DefaultDe10Config.sv:2216.18-2216.30"],
-    ["controllability", "ram_MPORT_addr [8]", "VTA.DefaultDe10Config.sv:2233.14-2233.28"]
+    ["observability", "_value_T_1 [8]", "VTA.DefaultDe10Config.sv:2244.14-2244.24", "0.11, SCOAP 19"],
+    ["observability", "_value_T_3 [0]", "VTA.DefaultDe10Config.sv:2245.14-2245.24", "0.13, SCOAP 25"],
+    ["controllability", "deq_ptr_value [8]", "VTA.DefaultDe10Config.sv:2237.13-2237.26", "2e-05, SCOAP 3 for a 0 and 7424 for a 1"],
+    ["controllability", "enq_ptr_value [8]", "VTA.DefaultDe10Config.sv:2236.13-2236.26", "2e-05, SCOAP 3 for a 0 and 3584 for a 1"],
+    ["observability", "io_deq_ready", "VTA.DefaultDe10Config.sv:2216.18-2216.30", "0.13, SCOAP 24"],
+    ["controllability", "ram_MPORT_addr [8]", "VTA.DefaultDe10Config.sv:2233.14-2233.28", "2e-05, SCOAP 3 for a 0 and 3584 for a 1"]
    ],
    "ReadVMEData": [
-    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:2616.9-2616.13"],
-    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:2617.9-2617.13"],
-    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:2618.9-2618.13"],
-    ["observability", "io_vmeData_bits_tag [12]", "VTA.DefaultDe10Config.sv:2598.17-2598.36"],
-    ["observability", "rdDataIdx [11]", "VTA.DefaultDe10Config.sv:2609.15-2609.24"],
-    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:2608.14-2608.30"]
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:2616.9-2616.13", "1.1e-05, SCOAP 232 for a 0 and 12 for a 1"],
+    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:2617.9-2617.13", "0.59, SCOAP 4 for a 0 and 20 for a 1"],
+    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:2618.9-2618.13", "0.54, SCOAP 13 for a 0 and 5 for a 1"],
+    ["observability", "io_vmeData_bits_tag [12]", "VTA.DefaultDe10Config.sv:2598.17-2598.36", "9.7e-09, SCOAP 261"],
+    ["observability", "rdDataIdx [11]", "VTA.DefaultDe10Config.sv:2609.15-2609.24", "9.7e-09, SCOAP 261"],
+    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:2608.14-2608.30", "9.7e-09, SCOAP 252"]
    ],
    "ReadVMEDataWide": [
-    ["controllability", "_GEN_10 [1]", "VTA.DefaultDe10Config.sv:8802.15-8802.22"],
-    ["controllability", "_GEN_11 [1]", "VTA.DefaultDe10Config.sv:8804.15-8804.22"],
-    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:8785.9-8785.13"],
-    ["observability", "io_vmeData_bits_tag [15]", "VTA.DefaultDe10Config.sv:8756.17-8756.36"],
-    ["observability", "rdDataElemIdx [11]", "VTA.DefaultDe10Config.sv:8771.15-8771.28"],
-    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:8770.14-8770.30"]
+    ["controllability", "_GEN_10 [1]", "VTA.DefaultDe10Config.sv:8802.15-8802.22", "0.39, SCOAP 7 for a 0 and 25 for a 1"],
+    ["controllability", "_GEN_11 [1]", "VTA.DefaultDe10Config.sv:8804.15-8804.22", "0.39, SCOAP 7 for a 0 and 25 for a 1"],
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:8785.9-8785.13", "1.1e-05, SCOAP 232 for a 0 and 12 for a 1"],
+    ["observability", "io_vmeData_bits_tag [15]", "VTA.DefaultDe10Config.sv:8756.17-8756.36", "9.7e-09, SCOAP 265"],
+    ["observability", "rdDataElemIdx [11]", "VTA.DefaultDe10Config.sv:8771.15-8771.28", "9.7e-09, SCOAP 265"],
+    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:8770.14-8770.30", "9.7e-09, SCOAP 256"]
    ],
    "ReadVMEData_1": [
-    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:3684.9-3684.13"],
-    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:3685.9-3685.13"],
-    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:3686.9-3686.13"],
-    ["observability", "io_vmeData_bits_tag [15]", "VTA.DefaultDe10Config.sv:3666.17-3666.36"],
-    ["observability", "rdDataIdx [10]", "VTA.DefaultDe10Config.sv:3677.15-3677.24"],
-    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:3676.14-3676.30"]
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:3684.9-3684.13", "1.1e-05, SCOAP 232 for a 0 and 12 for a 1"],
+    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:3685.9-3685.13", "0.59, SCOAP 4 for a 0 and 20 for a 1"],
+    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:3686.9-3686.13", "0.54, SCOAP 13 for a 0 and 5 for a 1"],
+    ["observability", "io_vmeData_bits_tag [15]", "VTA.DefaultDe10Config.sv:3666.17-3666.36", "9.7e-09, SCOAP 260"],
+    ["observability", "rdDataIdx [10]", "VTA.DefaultDe10Config.sv:3677.15-3677.24", "9.7e-09, SCOAP 260"],
+    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:3676.14-3676.30", "9.7e-09, SCOAP 251"]
    ],
    "ReadVMEData_2": [
-    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:9700.9-9700.13"],
-    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:9701.9-9701.13"],
-    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:9702.9-9702.13"],
-    ["observability", "io_vmeData_bits_tag [14]", "VTA.DefaultDe10Config.sv:9682.17-9682.36"],
-    ["observability", "rdDataIdx [11]", "VTA.DefaultDe10Config.sv:9693.15-9693.24"],
-    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:9692.14-9692.30"]
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:9700.9-9700.13", "1.1e-05, SCOAP 232 for a 0 and 12 for a 1"],
+    ["controllability", "_T_4", "VTA.DefaultDe10Config.sv:9701.9-9701.13", "0.59, SCOAP 4 for a 0 and 20 for a 1"],
+    ["controllability", "_T_5", "VTA.DefaultDe10Config.sv:9702.9-9702.13", "0.54, SCOAP 13 for a 0 and 5 for a 1"],
+    ["observability", "io_vmeData_bits_tag [14]", "VTA.DefaultDe10Config.sv:9682.17-9682.36", "9.7e-09, SCOAP 261"],
+    ["observability", "rdDataIdx [11]", "VTA.DefaultDe10Config.sv:9693.15-9693.24", "9.7e-09, SCOAP 261"],
+    ["observability", "vmeTagDecodeLast [0]", "VTA.DefaultDe10Config.sv:9692.14-9692.30", "9.7e-09, SCOAP 252"]
    ],
    "Semaphore": [
-    ["controllability", "_cnt_T_1 [7]", "VTA.DefaultDe10Config.sv:2152.14-2152.22"],
-    ["observability", "_cnt_T_1 [7]", "VTA.DefaultDe10Config.sv:2152.14-2152.22"],
-    ["controllability", "_cnt_T_3 [0]", "VTA.DefaultDe10Config.sv:2153.14-2153.22"],
-    ["observability", "_cnt_T_3 [7]", "VTA.DefaultDe10Config.sv:2153.14-2153.22"],
-    ["controllability", "cnt [7]", "VTA.DefaultDe10Config.sv:2151.13-2151.16"],
-    ["observability", "io_spost", "VTA.DefaultDe10Config.sv:2144.11-2144.19"]
+    ["controllability", "_cnt_T_1 [7]", "VTA.DefaultDe10Config.sv:2152.14-2152.22", "0.32, SCOAP 7 for a 0 and 2228 for a 1"],
+    ["observability", "_cnt_T_1 [7]", "VTA.DefaultDe10Config.sv:2152.14-2152.22", "0.052, SCOAP 37"],
+    ["controllability", "_cnt_T_3 [0]", "VTA.DefaultDe10Config.sv:2153.14-2153.22", "0.73, SCOAP 20 for a 0 and 4 for a 1"],
+    ["observability", "_cnt_T_3 [7]", "VTA.DefaultDe10Config.sv:2153.14-2153.22", "0.033, SCOAP 50"],
+    ["controllability", "cnt [7]", "VTA.DefaultDe10Config.sv:2151.13-2151.16", "0.32, SCOAP 3 for a 0 and 2240 for a 1"],
+    ["observability", "io_spost", "VTA.DefaultDe10Config.sv:2144.11-2144.19", "0.062, SCOAP 36"]
    ],
    "Store": [
-    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:20921.14-20921.20"],
-    ["observability", "_GEN_0 [1]", "VTA.DefaultDe10Config.sv:20921.14-20921.20"],
-    ["controllability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:20922.14-20922.20"],
-    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:20922.14-20922.20"],
-    ["controllability", "state [1]", "VTA.DefaultDe10Config.sv:20918.13-20918.18"],
-    ["observability", "tensorStore_io_done", "VTA.DefaultDe10Config.sv:20889.9-20889.28"]
+    ["controllability", "_GEN_0 [0]", "VTA.DefaultDe10Config.sv:20921.14-20921.20", "0.33, SCOAP 2 for a 0 and 17 for a 1"],
+    ["observability", "_GEN_0 [1]", "VTA.DefaultDe10Config.sv:20921.14-20921.20", "0.03, SCOAP 26"],
+    ["controllability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:20922.14-20922.20", "0.2, SCOAP 2 for a 0 and 19 for a 1"],
+    ["observability", "_GEN_3 [1]", "VTA.DefaultDe10Config.sv:20922.14-20922.20", "0.0016, SCOAP 55"],
+    ["controllability", "state [1]", "VTA.DefaultDe10Config.sv:20918.13-20918.18", "0.33, SCOAP 3 for a 0 and 17 for a 1"],
+    ["observability", "tensorStore_io_done", "VTA.DefaultDe10Config.sv:20889.9-20889.28", "0.048, SCOAP 27"]
    ],
    "StoreDecode": [
-    ["controllability", "_io_isStore_T_1", "VTA.DefaultDe10Config.sv:20206.9-20206.24"],
-    ["observability", "_io_isStore_T_1", "VTA.DefaultDe10Config.sv:20206.9-20206.24"],
-    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:20204.15-20204.24"],
-    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:20198.18-20198.25"],
-    ["controllability", "io_isStore", "VTA.DefaultDe10Config.sv:20201.18-20201.28"],
-    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:20202.18-20202.27"]
+    ["controllability", "_io_isStore_T_1", "VTA.DefaultDe10Config.sv:20206.9-20206.24", "0.54, SCOAP 3 for a 0 and 132 for a 1"],
+    ["observability", "_io_isStore_T_1", "VTA.DefaultDe10Config.sv:20206.9-20206.24", "1.5e-05, SCOAP 18"],
+    ["observability", "dec_xsize [0]", "VTA.DefaultDe10Config.sv:20204.15-20204.24", "3.8e-06, SCOAP 149"],
+    ["observability", "io_inst [80]", "VTA.DefaultDe10Config.sv:20198.18-20198.25", "3.8e-06, SCOAP 149"],
+    ["controllability", "io_isStore", "VTA.DefaultDe10Config.sv:20201.18-20201.28", "0.54, SCOAP 4 for a 0 and 135 for a 1"],
+    ["controllability", "io_isSync", "VTA.DefaultDe10Config.sv:20202.18-20202.27", "3.9e-05, SCOAP 3 for a 0 and 150 for a 1"]
    ],
    "SyncQueue2PortMemImpl": [
-    ["observability", "_count_T_1 [0]", "VTA.DefaultDe10Config.sv:1525.14-1525.24"],
-    ["controllability", "_count_T_1 [3]", "VTA.DefaultDe10Config.sv:1525.14-1525.24"],
-    ["observability", "_count_T_3 [0]", "VTA.DefaultDe10Config.sv:1527.14-1527.24"],
-    ["controllability", "countNext [3]", "VTA.DefaultDe10Config.sv:1523.13-1523.22"],
-    ["controllability", "io_enq_ready", "VTA.DefaultDe10Config.sv:1491.18-1491.30"],
-    ["observability", "memoryQueue_io_count [0]", "VTA.DefaultDe10Config.sv:1510.14-1510.34"]
+    ["observability", "_count_T_1 [0]", "VTA.DefaultDe10Config.sv:1525.14-1525.24", "0.12, SCOAP 20"],
+    ["controllability", "_count_T_1 [3]", "VTA.DefaultDe10Config.sv:1525.14-1525.24", "0.11, SCOAP 7 for a 0 and 172 for a 1"],
+    ["observability", "_count_T_3 [0]", "VTA.DefaultDe10Config.sv:1527.14-1527.24", "0.0094, SCOAP 44"],
+    ["controllability", "countNext [3]", "VTA.DefaultDe10Config.sv:1523.13-1523.22", "0.11, SCOAP 3 for a 0 and 192 for a 1"],
+    ["controllability", "io_enq_ready", "VTA.DefaultDe10Config.sv:1491.18-1491.30", "0.087, SCOAP 202 for a 0 and 4 for a 1"],
+    ["observability", "memoryQueue_io_count [0]", "VTA.DefaultDe10Config.sv:1510.14-1510.34", "0.062, SCOAP 7"]
    ],
    "SyncQueue2PortMemImpl_1": [
-    ["controllability", "_count_T_1 [9]", "VTA.DefaultDe10Config.sv:17811.14-17811.24"],
-    ["observability", "_count_T_1 [9]", "VTA.DefaultDe10Config.sv:17811.14-17811.24"],
-    ["observability", "_count_T_3 [9]", "VTA.DefaultDe10Config.sv:17813.14-17813.24"],
-    ["controllability", "io_enq_ready", "VTA.DefaultDe10Config.sv:17778.18-17778.30"],
-    ["controllability", "memoryQueueHasValues", "VTA.DefaultDe10Config.sv:17805.9-17805.29"],
-    ["observability", "memoryQueue_io_count [0]", "VTA.DefaultDe10Config.sv:17796.14-17796.34"]
+    ["controllability", "_count_T_1 [9]", "VTA.DefaultDe10Config.sv:17811.14-17811.24", "0.14, SCOAP 7 for a 0 and 12268 for a 1"],
+    ["observability", "_count_T_1 [9]", "VTA.DefaultDe10Config.sv:17811.14-17811.24", "0.079, SCOAP 48"],
+    ["observability", "_count_T_3 [9]", "VTA.DefaultDe10Config.sv:17813.14-17813.24", "0.01, SCOAP 72"],
+    ["controllability", "io_enq_ready", "VTA.DefaultDe10Config.sv:17778.18-17778.30", "0.099, SCOAP 12316 for a 0 and 4 for a 1"],
+    ["controllability", "memoryQueueHasValues", "VTA.DefaultDe10Config.sv:17805.9-17805.29", "0.011, SCOAP 11 for a 0 and 2 for a 1"],
+    ["observability", "memoryQueue_io_count [0]", "VTA.DefaultDe10Config.sv:17796.14-17796.34", "0.00098, SCOAP 13"]
    ],
    "TensorAlu": [
-    ["observability", "_src_offset_T [11]", "VTA.DefaultDe10Config.sv:16956.15-16956.28"],
-    ["controllability", "bypass_dst", "VTA.DefaultDe10Config.sv:16990.9-16990.19"],
-    ["controllability", "bypass_src", "VTA.DefaultDe10Config.sv:16992.9-16992.19"],
-    ["controllability", "io_acc_rd_0_idx_bits_REG [21]", "VTA.DefaultDe10Config.sv:16968.14-16968.38"],
-    ["observability", "io_uop_data_bits_u2 [0]", "VTA.DefaultDe10Config.sv:16748.17-16748.36"],
-    ["observability", "src_idx_r2 [0]", "VTA.DefaultDe10Config.sv:16962.14-16962.24"]
+    ["observability", "_src_offset_T [11]", "VTA.DefaultDe10Config.sv:16956.15-16956.28", "1.9e-09, SCOAP 443"],
+    ["controllability", "bypass_dst", "VTA.DefaultDe10Config.sv:16990.9-16990.19", "2e-05, SCOAP 5 for a 0 and 326 for a 1"],
+    ["controllability", "bypass_src", "VTA.DefaultDe10Config.sv:16992.9-16992.19", "2.9e-08, SCOAP 5 for a 0 and 448 for a 1"],
+    ["controllability", "io_acc_rd_0_idx_bits_REG [21]", "VTA.DefaultDe10Config.sv:16968.14-16968.38", "0.004, SCOAP 7 for a 0 and 31 for a 1"],
+    ["observability", "io_uop_data_bits_u2 [0]", "VTA.DefaultDe10Config.sv:16748.17-16748.36", "1.9e-09, SCOAP 443"],
+    ["observability", "src_idx_r2 [0]", "VTA.DefaultDe10Config.sv:16962.14-16962.24", "1.9e-09, SCOAP 441"]
    ],
    "TensorAluIndexGenerator": [
-    ["observability", "_GEN_20", "VTA.DefaultDe10Config.sv:15954.9-15954.16"],
-    ["controllability", "_GEN_28", "VTA.DefaultDe10Config.sv:15955.9-15955.16"],
-    ["controllability", "_GEN_36", "VTA.DefaultDe10Config.sv:15956.9-15956.16"],
-    ["observability", "_uop_idx_T_1 [11]", "VTA.DefaultDe10Config.sv:15938.15-15938.27"],
-    ["observability", "io_dec_uop_begin [11]", "VTA.DefaultDe10Config.sv:15901.17-15901.33"],
-    ["controllability", "io_last", "VTA.DefaultDe10Config.sv:15892.17-15892.24"]
+    ["observability", "_GEN_20", "VTA.DefaultDe10Config.sv:15954.9-15954.16", "8.7e-06, SCOAP 155"],
+    ["controllability", "_GEN_28", "VTA.DefaultDe10Config.sv:15955.9-15955.16", "9.9e-12, SCOAP 11 for a 0 and 394 for a 1"],
+    ["controllability", "_GEN_36", "VTA.DefaultDe10Config.sv:15956.9-15956.16", "5.4e-12, SCOAP 6 for a 0 and 397 for a 1"],
+    ["observability", "_uop_idx_T_1 [11]", "VTA.DefaultDe10Config.sv:15938.15-15938.27", "1.3e-06, SCOAP 172"],
+    ["observability", "io_dec_uop_begin [11]", "VTA.DefaultDe10Config.sv:15901.17-15901.33", "6.4e-06, SCOAP 153"],
+    ["controllability", "io_last", "VTA.DefaultDe10Config.sv:15892.17-15892.24", "1.5e-12, SCOAP 5 for a 0 and 409 for a 1"]
    ],
    "TensorGemm": [
-    ["controllability", "_T_10", "VTA.DefaultDe10Config.sv:14745.9-14745.14"],
-    ["observability", "_inflight_T_3 [3]", "VTA.DefaultDe10Config.sv:14752.14-14752.27"],
-    ["controllability", "io_done", "VTA.DefaultDe10Config.sv:13940.17-13940.24"],
-    ["controllability", "mvc_0_io_bypass_cond", "VTA.DefaultDe10Config.sv:14702.9-14702.29"],
-    ["observability", "wrpipe2_io_deq_bits [0]", "VTA.DefaultDe10Config.sv:14708.15-14708.34"],
-    ["observability", "wrpipe2_io_deq_valid", "VTA.DefaultDe10Config.sv:14707.9-14707.29"]
+    ["controllability", "_T_10", "VTA.DefaultDe10Config.sv:14745.9-14745.14", "3.8e-37, SCOAP 14 for a 0 and 1665 for a 1"],
+    ["observability", "_inflight_T_3 [3]", "VTA.DefaultDe10Config.sv:14752.14-14752.27", "0.023, SCOAP 32"],
+    ["controllability", "io_done", "VTA.DefaultDe10Config.sv:13940.17-13940.24", "0.13, SCOAP 10 for a 0 and 47 for a 1"],
+    ["controllability", "mvc_0_io_bypass_cond", "VTA.DefaultDe10Config.sv:14702.9-14702.29", "0.0018, SCOAP 2 for a 0 and 27 for a 1"],
+    ["observability", "wrpipe2_io_deq_bits [0]", "VTA.DefaultDe10Config.sv:14708.15-14708.34", "0.00024, SCOAP 26"],
+    ["observability", "wrpipe2_io_deq_valid", "VTA.DefaultDe10Config.sv:14707.9-14707.29", "0.00024, SCOAP 26"]
    ],
    "TensorGemmIndexGenerator": [
-    ["controllability", "_GEN_19", "VTA.DefaultDe10Config.sv:10688.9-10688.16"],
-    ["observability", "_GEN_19", "VTA.DefaultDe10Config.sv:10688.9-10688.16"],
-    ["controllability", "_GEN_29", "VTA.DefaultDe10Config.sv:10689.9-10689.16"],
-    ["observability", "_uop_idx_T_1 [11]", "VTA.DefaultDe10Config.sv:10676.15-10676.27"],
-    ["observability", "io_dec_uop_begin [11]", "VTA.DefaultDe10Config.sv:10643.17-10643.33"],
-    ["controllability", "io_last", "VTA.DefaultDe10Config.sv:10633.17-10633.24"]
+    ["controllability", "_GEN_19", "VTA.DefaultDe10Config.sv:10688.9-10688.16", "1.1e-07, SCOAP 10 for a 0 and 254 for a 1"],
+    ["observability", "_GEN_19", "VTA.DefaultDe10Config.sv:10688.9-10688.16", "1.6e-05, SCOAP 152"],
+    ["controllability", "_GEN_29", "VTA.DefaultDe10Config.sv:10689.9-10689.16", "9.9e-12, SCOAP 11 for a 0 and 394 for a 1"],
+    ["observability", "_uop_idx_T_1 [11]", "VTA.DefaultDe10Config.sv:10676.15-10676.27", "4.4e-06, SCOAP 168"],
+    ["observability", "io_dec_uop_begin [11]", "VTA.DefaultDe10Config.sv:10643.17-10643.33", "1.2e-05, SCOAP 151"],
+    ["controllability", "io_last", "VTA.DefaultDe10Config.sv:10633.17-10633.24", "2.8e-12, SCOAP 5 for a 0 and 406 for a 1"]
    ],
    "TensorLoadNarrowVME": [
-    ["observability", "_T_3", "VTA.DefaultDe10Config.sv:3019.9-3019.13"],
-    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:3022.9-3022.13"],
-    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:3022.9-3022.13"],
-    ["controllability", "_blocksInFlight_T_1 [11]", "VTA.DefaultDe10Config.sv:3021.15-3021.34"],
-    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:3023.15-3023.34"],
-    ["controllability", "blocksInFlight [11]", "VTA.DefaultDe10Config.sv:3007.14-3007.28"]
+    ["observability", "_T_3", "VTA.DefaultDe10Config.sv:3019.9-3019.13", "0.0038, SCOAP 33"],
+    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:3022.9-3022.13", "0.082, SCOAP 4 for a 0 and 18 for a 1"],
+    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:3022.9-3022.13", "0.0036, SCOAP 33"],
+    ["controllability", "_blocksInFlight_T_1 [11]", "VTA.DefaultDe10Config.sv:3021.15-3021.34", "0.13, SCOAP 7 for a 0 and 2960 for a 1"],
+    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:3023.15-3023.34", "0.0024, SCOAP 59"],
+    ["controllability", "blocksInFlight [11]", "VTA.DefaultDe10Config.sv:3007.14-3007.28", "0.13, SCOAP 3 for a 0 and 2960 for a 1"]
    ],
    "TensorLoadNarrowVME_1": [
-    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:4724.9-4724.13"],
-    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:4724.9-4724.13"],
-    ["controllability", "_blocksInFlight_T_1 [14]", "VTA.DefaultDe10Config.sv:4723.15-4723.34"],
-    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:4725.15-4725.34"],
-    ["controllability", "blocksInFlight [14]", "VTA.DefaultDe10Config.sv:4709.14-4709.28"],
-    ["observability", "readData_io_col [0]", "VTA.DefaultDe10Config.sv:4379.14-4379.29"]
+    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:4724.9-4724.13", "0.082, SCOAP 4 for a 0 and 18 for a 1"],
+    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:4724.9-4724.13", "0.0036, SCOAP 33"],
+    ["controllability", "_blocksInFlight_T_1 [14]", "VTA.DefaultDe10Config.sv:4723.15-4723.34", "0.13, SCOAP 7 for a 0 and 23680 for a 1"],
+    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:4725.15-4725.34", "0.0024, SCOAP 68"],
+    ["controllability", "blocksInFlight [14]", "VTA.DefaultDe10Config.sv:4709.14-4709.28", "0.13, SCOAP 3 for a 0 and 23680 for a 1"],
+    ["observability", "readData_io_col [0]", "VTA.DefaultDe10Config.sv:4379.14-4379.29", "0.00064, SCOAP 25"]
    ],
    "TensorLoadNarrowVME_2": [
-    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:10005.9-10005.13"],
-    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:10005.9-10005.13"],
-    ["controllability", "_blocksInFlight_T_1 [13]", "VTA.DefaultDe10Config.sv:10004.15-10004.34"],
-    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:10006.15-10006.34"],
-    ["controllability", "blocksInFlight [13]", "VTA.DefaultDe10Config.sv:9990.14-9990.28"],
-    ["observability", "readData_io_col [0]", "VTA.DefaultDe10Config.sv:9900.14-9900.29"]
+    ["controllability", "_T_6", "VTA.DefaultDe10Config.sv:10005.9-10005.13", "0.082, SCOAP 4 for a 0 and 18 for a 1"],
+    ["observability", "_T_6", "VTA.DefaultDe10Config.sv:10005.9-10005.13", "0.0036, SCOAP 33"],
+    ["controllability", "_blocksInFlight_T_1 [13]", "VTA.DefaultDe10Config.sv:10004.15-10004.34", "0.13, SCOAP 7 for a 0 and 11840 for a 1"],
+    ["observability", "_blocksInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:10006.15-10006.34", "0.0024, SCOAP 65"],
+    ["controllability", "blocksInFlight [13]", "VTA.DefaultDe10Config.sv:9990.14-9990.28", "0.13, SCOAP 3 for a 0 and 11840 for a 1"],
+    ["observability", "readData_io_col [0]", "VTA.DefaultDe10Config.sv:9900.14-9900.29", "0.0026, SCOAP 23"]
    ],
    "TensorLoadWideVME": [
-    ["observability", "_GEN_26 [0]", "VTA.DefaultDe10Config.sv:9024.15-9024.22"],
-    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:9023.9-9023.13"],
-    ["observability", "_clInFlight_T_1 [0]", "VTA.DefaultDe10Config.sv:9025.15-9025.30"],
-    ["observability", "_clInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:9027.15-9027.30"],
-    ["controllability", "io_done", "VTA.DefaultDe10Config.sv:8927.18-8927.25"],
-    ["controllability", "localDone", "VTA.DefaultDe10Config.sv:9017.9-9017.18"]
+    ["observability", "_GEN_26 [0]", "VTA.DefaultDe10Config.sv:9024.15-9024.22", "0.01, SCOAP 51"],
+    ["controllability", "_T_3", "VTA.DefaultDe10Config.sv:9023.9-9023.13", "0.25, SCOAP 4 for a 0 and 13 for a 1"],
+    ["observability", "_clInFlight_T_1 [0]", "VTA.DefaultDe10Config.sv:9025.15-9025.30", "0.01, SCOAP 47"],
+    ["observability", "_clInFlight_T_5 [0]", "VTA.DefaultDe10Config.sv:9027.15-9027.30", "0.0099, SCOAP 50"],
+    ["controllability", "io_done", "VTA.DefaultDe10Config.sv:8927.18-8927.25", "0.22, SCOAP 2 for a 0 and 44 for a 1"],
+    ["controllability", "localDone", "VTA.DefaultDe10Config.sv:9017.9-9017.18", "0.22, SCOAP 2 for a 0 and 44 for a 1"]
    ],
    "TensorStoreNarrowVME": [
-    ["controllability", "_GEN_12 [8]", "VTA.DefaultDe10Config.sv:20355.15-20355.22"],
-    ["controllability", "_GEN_20 [8]", "VTA.DefaultDe10Config.sv:20366.15-20366.22"],
-    ["observability", "_GEN_69 [0]", "VTA.DefaultDe10Config.sv:20416.15-20416.22"],
-    ["observability", "_GEN_95 [0]", "VTA.DefaultDe10Config.sv:20409.15-20409.22"],
-    ["observability", "_raddr_cur_T_3 [0]", "VTA.DefaultDe10Config.sv:20410.15-20410.29"],
-    ["controllability", "xfer_bytes [8]", "VTA.DefaultDe10Config.sv:20302.14-20302.24"]
+    ["controllability", "_GEN_12 [8]", "VTA.DefaultDe10Config.sv:20355.15-20355.22", "1.8e-21, SCOAP 16 for a 0 and inf for a 1"],
+    ["controllability", "_GEN_20 [8]", "VTA.DefaultDe10Config.sv:20366.15-20366.22", "2e-23, SCOAP 773 for a 0 and inf for a 1"],
+    ["observability", "_GEN_69 [0]", "VTA.DefaultDe10Config.sv:20416.15-20416.22", "1.1e-09, SCOAP 21158"],
+    ["observability", "_GEN_95 [0]", "VTA.DefaultDe10Config.sv:20409.15-20409.22", "1.1e-09, SCOAP 21156"],
+    ["observability", "_raddr_cur_T_3 [0]", "VTA.DefaultDe10Config.sv:20410.15-20410.29", "1.1e-09, SCOAP 21154"],
+    ["controllability", "xfer_bytes [8]", "VTA.DefaultDe10Config.sv:20302.14-20302.24", "2.7e-17, SCOAP 12 for a 0 and inf for a 1"]
    ],
    "TwoPortMem": [
-    ["observability", "io_rd_addr [0]", "VTA.DefaultDe10Config.sv:1100.18-1100.28"],
-    ["observability", "io_rd_en", "VTA.DefaultDe10Config.sv:1099.18-1099.26"],
-    ["observability", "io_wr_addr [0]", "VTA.DefaultDe10Config.sv:1097.18-1097.28"]
+    ["observability", "io_rd_addr [0]", "VTA.DefaultDe10Config.sv:1100.18-1100.28", "0.5, SCOAP 3"],
+    ["observability", "io_rd_en", "VTA.DefaultDe10Config.sv:1099.18-1099.26", "0.5, SCOAP 2"],
+    ["observability", "io_wr_addr [0]", "VTA.DefaultDe10Config.sv:1097.18-1097.28", "0.5, SCOAP 3"]
    ],
    "TwoPortMem_1": [
-    ["observability", "io_rd_addr [0]", "VTA.DefaultDe10Config.sv:17529.18-17529.28"],
-    ["observability", "io_rd_en", "VTA.DefaultDe10Config.sv:17528.18-17528.26"],
-    ["observability", "io_wr_addr [0]", "VTA.DefaultDe10Config.sv:17526.18-17526.28"]
+    ["observability", "io_rd_addr [0]", "VTA.DefaultDe10Config.sv:17529.18-17529.28", "0.5, SCOAP 3"],
+    ["observability", "io_rd_en", "VTA.DefaultDe10Config.sv:17528.18-17528.26", "0.5, SCOAP 2"],
+    ["observability", "io_wr_addr [0]", "VTA.DefaultDe10Config.sv:17526.18-17526.28", "0.5, SCOAP 3"]
    ],
    "ZeroPadding": [
-    ["observability", "_GEN_12 [1]", "VTA.DefaultDe10Config.sv:2771.14-2771.21"],
-    ["controllability", "_GEN_16", "VTA.DefaultDe10Config.sv:2783.9-2783.16"],
-    ["controllability", "_T_51", "VTA.DefaultDe10Config.sv:2779.9-2779.14"],
-    ["controllability", "_T_53", "VTA.DefaultDe10Config.sv:2780.9-2780.14"],
-    ["observability", "_zpColIdx_T_7 [23]", "VTA.DefaultDe10Config.sv:2801.15-2801.28"],
-    ["observability", "_zpColIdx_T_9 [23]", "VTA.DefaultDe10Config.sv:2802.15-2802.28"]
+    ["observability", "_GEN_12 [1]", "VTA.DefaultDe10Config.sv:2771.14-2771.21", "1.5e-08, SCOAP 414"],
+    ["controllability", "_GEN_16", "VTA.DefaultDe10Config.sv:2783.9-2783.16", "2.2e-06, SCOAP 13 for a 0 and 400 for a 1"],
+    ["controllability", "_T_51", "VTA.DefaultDe10Config.sv:2779.9-2779.14", "7.6e-09, SCOAP 3 for a 0 and 560 for a 1"],
+    ["controllability", "_T_53", "VTA.DefaultDe10Config.sv:2780.9-2780.14", "1.7e-13, SCOAP 4 for a 0 and 1257 for a 1"],
+    ["observability", "_zpColIdx_T_7 [23]", "VTA.DefaultDe10Config.sv:2801.15-2801.28", "7.7e-09, SCOAP 990"],
+    ["observability", "_zpColIdx_T_9 [23]", "VTA.DefaultDe10Config.sv:2802.15-2802.28", "7.7e-09, SCOAP 989"]
    ],
    "ZeroPadding_1": [
-    ["observability", "_GEN_12 [1]", "VTA.DefaultDe10Config.sv:3843.14-3843.21"],
-    ["controllability", "_GEN_16", "VTA.DefaultDe10Config.sv:3855.9-3855.16"],
-    ["controllability", "_T_51", "VTA.DefaultDe10Config.sv:3851.9-3851.14"],
-    ["controllability", "_T_53", "VTA.DefaultDe10Config.sv:3852.9-3852.14"],
-    ["observability", "_zpColIdx_T_7 [23]", "VTA.DefaultDe10Config.sv:3873.15-3873.28"],
-    ["observability", "_zpColIdx_T_9 [23]", "VTA.DefaultDe10Config.sv:3874.15-3874.28"]
+    ["observability", "_GEN_12 [1]", "VTA.DefaultDe10Config.sv:3843.14-3843.21", "1.5e-08, SCOAP 414"],
+    ["controllability", "_GEN_16", "VTA.DefaultDe10Config.sv:3855.9-3855.16", "2.2e-06, SCOAP 13 for a 0 and 400 for a 1"],
+    ["controllability", "_T_51", "VTA.DefaultDe10Config.sv:3851.9-3851.14", "7.6e-09, SCOAP 3 for a 0 and 560 for a 1"],
+    ["controllability", "_T_53", "VTA.DefaultDe10Config.sv:3852.9-3852.14", "1.7e-13, SCOAP 4 for a 0 and 1257 for a 1"],
+    ["observability", "_zpColIdx_T_7 [23]", "VTA.DefaultDe10Config.sv:3873.15-3873.28", "7.7e-09, SCOAP 990"],
+    ["observability", "_zpColIdx_T_9 [23]", "VTA.DefaultDe10Config.sv:3874.15-3874.28", "7.7e-09, SCOAP 989"]
    ]
   },
   "unused": {

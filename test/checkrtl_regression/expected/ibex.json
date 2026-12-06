@@ -5,6 +5,7 @@
  "violations": 367,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 38,
  "rules": {"depth": 21, "dftclk": 1, "dftscan": 100, "dftscore": 6, "dftx": 4, "testability": 127, "unused": 25, "xctrl": 83},
  "findings": {
   "depth": {
@@ -189,22 +190,22 @@
   },
   "dftscore": {
    "ibex_controller": [
-    ["module", "ctrl_fsm_cs [0]", "ibex_controller.sv:117.14-117.25"]
+    ["module", "ctrl_fsm_cs [0]", "ibex_controller.sv:117.14-117.25", "score 13, rank 1 of 29, 15 of 15 flip-flop bits are off scan (dftclk 15, dftrst 0, dftx 0), controllability 0.42, observability 0.10"]
    ],
    "ibex_cs_registers": [
-    ["module", "mcountinhibit_q [0]", "ibex_cs_registers.sv:261.64-261.79"]
+    ["module", "mcountinhibit_q [0]", "ibex_cs_registers.sv:261.64-261.79", "score 28, rank 3 of 29, 5 of 5 flip-flop bits are off scan (dftclk 5, dftrst 0, dftx 2), controllability 0.85, observability 0.27"]
    ],
    "ibex_fetch_fifo": [
-    ["module", "valid_q [0]", "ibex_fetch_fifo.sv:46.40-46.47"]
+    ["module", "valid_q [0]", "ibex_fetch_fifo.sv:46.40-46.47", "score 33, rank 5 of 29, 133 of 133 flip-flop bits are off scan (dftclk 133, dftrst 0, dftx 0), controllability 0.97, observability 0.33"]
    ],
    "ibex_multdiv_fast": [
-    ["module", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"]
+    ["module", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44", "score 31, rank 4 of 29, 75 of 75 flip-flop bits are off scan (dftclk 75, dftrst 0, dftx 0), controllability 0.83, observability 0.42"]
    ],
    "ibex_register_file_ff": [
-    ["module", "g_rf_flops[31].rf_reg_q [0]", ""]
+    ["module", "g_rf_flops[31].rf_reg_q [0]", "", "score 25, rank 2 of 29, 992 of 992 flip-flop bits are off scan (dftclk 992, dftrst 0, dftx 0), controllability 0.99, observability 0.03"]
    ],
    "ibex_top": [
-    ["design", "core_busy_q [0]", "ibex_top.sv:206.45-206.56"]
+    ["design", "core_busy_q [0]", "ibex_top.sv:206.45-206.56", "score 38, scan 0.00 (4 of 2050 bits), controllability 0.94, observability 0.56, modules 29"]
    ]
   },
   "dftx": {
@@ -217,169 +218,169 @@
   },
   "testability": {
    "ibex_alu": [
-    ["controllability", "adder_op_a_shift3", "ibex_alu.sv:50.16-50.33"],
-    ["observability", "bwlogic_and_result [0]", "ibex_alu.sv:365.16-365.34"],
-    ["observability", "bwlogic_or_result [0]", "ibex_alu.sv:364.16-364.33"],
-    ["observability", "instr_first_cycle_i", "ibex_alu.sv:16.29-16.48"],
-    ["controllability", "is_equal", "ibex_alu.sv:115.9-115.17"],
-    ["controllability", "is_equal_result_o", "ibex_alu.sv:32.29-32.46"]
+    ["controllability", "adder_op_a_shift3", "ibex_alu.sv:50.16-50.33", "3.6e-08, SCOAP 2 for a 0 and inf for a 1"],
+    ["observability", "bwlogic_and_result [0]", "ibex_alu.sv:365.16-365.34", "0.0007, SCOAP 20"],
+    ["observability", "bwlogic_or_result [0]", "ibex_alu.sv:364.16-364.33", "0.00072, SCOAP 20"],
+    ["observability", "instr_first_cycle_i", "ibex_alu.sv:16.29-16.48", "0.0088, SCOAP 470"],
+    ["controllability", "is_equal", "ibex_alu.sv:115.9-115.17", "7.8e-09, SCOAP 18 for a 0 and 545 for a 1"],
+    ["controllability", "is_equal_result_o", "ibex_alu.sv:32.29-32.46", "7.8e-09, SCOAP 18 for a 0 and 545 for a 1"]
    ],
    "ibex_compressed_decoder": [
-    ["observability", "cm_state_d [0]", "ibex_compressed_decoder.sv:195.15-195.25"],
-    ["controllability", "cm_state_d [2]", "ibex_compressed_decoder.sv:195.15-195.25"],
-    ["controllability", "cm_state_q [2]", "ibex_compressed_decoder.sv:195.27-195.37"],
-    ["observability", "flush_expanded_i", "ibex_compressed_decoder.sv:28.32-28.48"],
-    ["controllability", "gets_expanded_o [1]", "ibex_compressed_decoder.sv:27.32-27.47"],
-    ["observability", "id_in_ready_i", "ibex_compressed_decoder.sv:23.32-23.45"]
+    ["observability", "cm_state_d [0]", "ibex_compressed_decoder.sv:195.15-195.25", "0.00026, SCOAP 20"],
+    ["controllability", "cm_state_d [2]", "ibex_compressed_decoder.sv:195.15-195.25", "0.0045, SCOAP 6 for a 0 and 29 for a 1"],
+    ["controllability", "cm_state_q [2]", "ibex_compressed_decoder.sv:195.27-195.37", "0.0024, SCOAP 4 for a 0 and 35 for a 1"],
+    ["observability", "flush_expanded_i", "ibex_compressed_decoder.sv:28.32-28.48", "3.7e-07, SCOAP 48"],
+    ["controllability", "gets_expanded_o [1]", "ibex_compressed_decoder.sv:27.32-27.47", "0.0043, SCOAP 2 for a 0 and 28 for a 1"],
+    ["observability", "id_in_ready_i", "ibex_compressed_decoder.sv:23.32-23.45", "3.1e-08, SCOAP 48"]
    ],
    "ibex_controller": [
-    ["controllability", "csr_restore_dret_id_o", "ibex_controller.sv:98.33-98.54"],
-    ["controllability", "exc_cause_o [6]", "ibex_controller.sv:59.33-59.44"],
-    ["observability", "irqs_i [0]", "ibex_controller.sv:78.33-78.39"],
-    ["observability", "lsu_addr_last_i [0]", "ibex_controller.sv:62.33-62.48"],
-    ["observability", "mfip_id [0]", "ibex_controller.sv:160.15-160.22"],
-    ["controllability", "pc_mux_o [2]", "ibex_controller.sv:54.33-54.41"]
+    ["controllability", "csr_restore_dret_id_o", "ibex_controller.sv:98.33-98.54", "0.00017, SCOAP 2 for a 0 and 149 for a 1"],
+    ["controllability", "exc_cause_o [6]", "ibex_controller.sv:59.33-59.44", "9.1e-05, SCOAP 2 for a 0 and 180 for a 1"],
+    ["observability", "irqs_i [0]", "ibex_controller.sv:78.33-78.39", "1.4e-05, SCOAP 177"],
+    ["observability", "lsu_addr_last_i [0]", "ibex_controller.sv:62.33-62.48", "4.5e-05, SCOAP 153"],
+    ["observability", "mfip_id [0]", "ibex_controller.sv:160.15-160.22", "2.8e-05, SCOAP 175"],
+    ["controllability", "pc_mux_o [2]", "ibex_controller.sv:54.33-54.41", "0.00017, SCOAP 2 for a 0 and 149 for a 1"]
    ],
    "ibex_core": [
-    ["controllability", "alert_major_bus_o", "ibex_core.sv:174.40-174.57"],
-    ["controllability", "alert_major_internal_o", "ibex_core.sv:173.40-173.62"],
-    ["controllability", "core_busy_o [0]", "ibex_core.sv:175.40-175.51"],
-    ["observability", "ctrl_busy", "ibex_core.sv:245.16-245.25"],
-    ["observability", "if_busy", "ibex_core.sv:246.16-246.23"],
-    ["observability", "instr_intg_err", "ibex_core.sv:227.16-227.30"]
+    ["controllability", "alert_major_bus_o", "ibex_core.sv:174.40-174.57", "0.54, SCOAP 5 for a 0 and 2 for a 1"],
+    ["controllability", "alert_major_internal_o", "ibex_core.sv:173.40-173.62", "0.81, SCOAP 4 for a 0 and 2 for a 1"],
+    ["controllability", "core_busy_o [0]", "ibex_core.sv:175.40-175.51", "0.54, SCOAP 6 for a 0 and 3 for a 1"],
+    ["observability", "ctrl_busy", "ibex_core.sv:245.16-245.25", "0.25, SCOAP 5"],
+    ["observability", "if_busy", "ibex_core.sv:246.16-246.23", "0.25, SCOAP 5"],
+    ["observability", "instr_intg_err", "ibex_core.sv:227.16-227.30", "0.25, SCOAP 4"]
    ],
    "ibex_counter": [
-    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36"],
-    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36"],
-    ["observability", "counter_upd [0]", "ibex_counter.sv:24.28-24.39"],
-    ["observability", "counter_val_i [0]", "ibex_counter.sv:18.23-18.36"],
-    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35"],
-    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35"],
-    ["controllability", "we", "ibex_counter.sv:26.28-26.30"],
-    ["controllability", "we", "ibex_counter.sv:26.28-26.30"]
+    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36", "0.12, SCOAP 9"],
+    ["observability", "counter_inc_i", "ibex_counter.sv:15.23-15.36", "0.12, SCOAP 9"],
+    ["observability", "counter_upd [0]", "ibex_counter.sv:24.28-24.39", "0.12, SCOAP 10"],
+    ["observability", "counter_val_i [0]", "ibex_counter.sv:18.23-18.36", "0.38, SCOAP 10"],
+    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35", "0.25, SCOAP 8"],
+    ["observability", "counter_we_i", "ibex_counter.sv:17.23-17.35", "0.25, SCOAP 8"],
+    ["controllability", "we", "ibex_counter.sv:26.28-26.30", "0.81, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "we", "ibex_counter.sv:26.28-26.30", "0.81, SCOAP 2 for a 0 and 2 for a 1"]
    ],
    "ibex_cs_registers": [
-    ["controllability", "g_mcountinhibit_reduced.unused_mhphcounter_we [0]", ""],
-    ["controllability", "g_mcountinhibit_reduced.unused_mhphcounterh_we [0]", ""],
-    ["observability", "instr_ret_spec_i", "ibex_cs_registers.sv:119.32-119.48"],
-    ["controllability", "mcounteren_we", "ibex_cs_registers.sv:267.47-267.60"],
-    ["observability", "mcounteren_writable_i [0]", "ibex_cs_registers.sv:101.32-101.53"],
-    ["observability", "minstret_next [32]", "ibex_cs_registers.sv:282.16-282.29"]
+    ["controllability", "g_mcountinhibit_reduced.unused_mhphcounter_we [0]", "", "0.00065, SCOAP 2 for a 0 and 31 for a 1"],
+    ["controllability", "g_mcountinhibit_reduced.unused_mhphcounterh_we [0]", "", "0.00065, SCOAP 2 for a 0 and 31 for a 1"],
+    ["observability", "instr_ret_spec_i", "ibex_cs_registers.sv:119.32-119.48", "2.3e-05, SCOAP 117"],
+    ["controllability", "mcounteren_we", "ibex_cs_registers.sv:267.47-267.60", "5.3e-05, SCOAP 2 for a 0 and 29 for a 1"],
+    ["observability", "mcounteren_writable_i [0]", "ibex_cs_registers.sv:101.32-101.53", "4.5e-06, SCOAP 28"],
+    ["observability", "minstret_next [32]", "ibex_cs_registers.sv:282.16-282.29", "2.3e-05, SCOAP 116"]
    ],
    "ibex_csr": [
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"],
-    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35"]
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "ibex_csr.sv:19.28-19.37", "0.5, SCOAP 5"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "ibex_csr.sv:20.28-20.35", "0.5, SCOAP 4"]
    ],
    "ibex_decoder": [
-    ["controllability", "alu_multicycle_o", "ibex_decoder.sv:72.32-72.48"],
-    ["observability", "branch_taken_i", "ibex_decoder.sv:34.32-34.46"],
-    ["observability", "instr_alu [25]", "ibex_decoder.sv:109.16-109.25"],
-    ["observability", "instr_rdata_alu_i [25]", "ibex_decoder.sv:40.32-40.49"],
-    ["controllability", "use_rs3_d", "ibex_decoder.sv:117.16-117.25"],
-    ["controllability", "use_rs3_q", "ibex_decoder.sv:118.16-118.25"]
+    ["controllability", "alu_multicycle_o", "ibex_decoder.sv:72.32-72.48", "6.3e-07, SCOAP 2 for a 0 and inf for a 1"],
+    ["observability", "branch_taken_i", "ibex_decoder.sv:34.32-34.46", "0.0038, SCOAP 11"],
+    ["observability", "instr_alu [25]", "ibex_decoder.sv:109.16-109.25", "0.0018, SCOAP 10"],
+    ["observability", "instr_rdata_alu_i [25]", "ibex_decoder.sv:40.32-40.49", "0.0018, SCOAP 10"],
+    ["controllability", "use_rs3_d", "ibex_decoder.sv:117.16-117.25", "6.3e-07, SCOAP 2 for a 0 and inf for a 1"],
+    ["controllability", "use_rs3_q", "ibex_decoder.sv:118.16-118.25", "6.3e-07, SCOAP 2 for a 0 and inf for a 1"]
    ],
    "ibex_ex_block": [
-    ["observability", "alu_imd_val_d [0]", "ibex_ex_block.sv:66.16-66.29"],
-    ["observability", "alu_imd_val_d[0] [0]", "ibex_ex_block.sv:66.16-66.29"],
-    ["observability", "alu_imd_val_d[1] [0]", "ibex_ex_block.sv:66.16-66.29"],
-    ["controllability", "imd_val_d_o [32]", "ibex_ex_block.sv:44.33-44.44"],
-    ["controllability", "imd_val_d_o[0] [32]", "ibex_ex_block.sv:44.33-44.44"],
-    ["controllability", "multdiv_sel", "ibex_ex_block.sv:64.16-64.27"]
+    ["observability", "alu_imd_val_d [0]", "ibex_ex_block.sv:66.16-66.29", "0.25, SCOAP 4"],
+    ["observability", "alu_imd_val_d[0] [0]", "ibex_ex_block.sv:66.16-66.29", "0.25, SCOAP 4"],
+    ["observability", "alu_imd_val_d[1] [0]", "ibex_ex_block.sv:66.16-66.29", "0.25, SCOAP 4"],
+    ["controllability", "imd_val_d_o [32]", "ibex_ex_block.sv:44.33-44.44", "0.95, SCOAP 4 for a 0 and 4 for a 1"],
+    ["controllability", "imd_val_d_o[0] [32]", "ibex_ex_block.sv:44.33-44.44", "0.95, SCOAP 4 for a 0 and 4 for a 1"],
+    ["controllability", "multdiv_sel", "ibex_ex_block.sv:64.16-64.27", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ],
    "ibex_fetch_fifo": [
-    ["controllability", "busy_o [1]", "ibex_fetch_fifo.sv:24.31-24.37"],
-    ["observability", "entry_en [2]", "ibex_fetch_fifo.sv:49.29-49.37"],
-    ["observability", "err_q [2]", "ibex_fetch_fifo.sv:45.40-45.45"],
-    ["observability", "rdata_q [80]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["controllability", "valid_d [2]", "ibex_fetch_fifo.sv:46.29-46.36"],
-    ["controllability", "valid_q [2]", "ibex_fetch_fifo.sv:46.40-46.47"]
+    ["controllability", "busy_o [1]", "ibex_fetch_fifo.sv:24.31-24.37", "0.17, SCOAP 4 for a 0 and 59 for a 1"],
+    ["observability", "entry_en [2]", "ibex_fetch_fifo.sv:49.29-49.37", "4.4e-05, SCOAP 146"],
+    ["observability", "err_q [2]", "ibex_fetch_fifo.sv:45.40-45.45", "4.4e-05, SCOAP 167"],
+    ["observability", "rdata_q [80]", "ibex_fetch_fifo.sv:44.40-44.47", "6.7e-06, SCOAP 179"],
+    ["controllability", "valid_d [2]", "ibex_fetch_fifo.sv:46.29-46.36", "0.17, SCOAP 3 for a 0 and 55 for a 1"],
+    ["controllability", "valid_q [2]", "ibex_fetch_fifo.sv:46.40-46.47", "0.17, SCOAP 4 for a 0 and 59 for a 1"]
    ],
    "ibex_id_stage": [
-    ["observability", "branch_decision_i", "ibex_id_stage.sv:52.37-52.54"],
-    ["observability", "data_ind_timing_i", "ibex_id_stage.sv:111.37-111.54"],
-    ["controllability", "jump_set", "ibex_id_stage.sv:218.16-218.24"],
-    ["controllability", "minstret_write", "ibex_id_stage.sv:1083.9-1083.23"],
-    ["controllability", "no_flush_csr_addr", "ibex_id_stage.sv:295.16-295.33"],
-    ["observability", "no_flush_csr_addr", "ibex_id_stage.sv:295.16-295.33"]
+    ["observability", "branch_decision_i", "ibex_id_stage.sv:52.37-52.54", "0.0019, SCOAP 26"],
+    ["observability", "data_ind_timing_i", "ibex_id_stage.sv:111.37-111.54", "0.0019, SCOAP 26"],
+    ["controllability", "jump_set", "ibex_id_stage.sv:218.16-218.24", "0.012, SCOAP 3 for a 0 and 20 for a 1"],
+    ["controllability", "minstret_write", "ibex_id_stage.sv:1083.9-1083.23", "0.002, SCOAP 3 for a 0 and 21 for a 1"],
+    ["controllability", "no_flush_csr_addr", "ibex_id_stage.sv:295.16-295.33", "0.0061, SCOAP 5 for a 0 and 14 for a 1"],
+    ["observability", "no_flush_csr_addr", "ibex_id_stage.sv:295.16-295.33", "0.0018, SCOAP 43"]
    ],
    "ibex_if_stage": [
-    ["observability", "csr_mtvec_i [8]", "ibex_if_stage.sv:118.39-118.50"],
-    ["controllability", "csr_mtvec_init_o", "ibex_if_stage.sv:119.39-119.55"],
-    ["observability", "exc_cause [0]", "ibex_if_stage.sv:100.39-100.48"],
-    ["controllability", "flush_expanded", "ibex_if_stage.sv:417.9-417.23"],
-    ["controllability", "if_id_pipe_reg_we", "ibex_if_stage.sv:166.22-166.39"],
-    ["observability", "pmp_err_if_plus2_i", "ibex_if_stage.sv:90.39-90.57"]
+    ["observability", "csr_mtvec_i [8]", "ibex_if_stage.sv:118.39-118.50", "0.015, SCOAP 15"],
+    ["controllability", "csr_mtvec_init_o", "ibex_if_stage.sv:119.39-119.55", "0.34, SCOAP 2 for a 0 and 6 for a 1"],
+    ["observability", "exc_cause [0]", "ibex_if_stage.sv:100.39-100.48", "0.0045, SCOAP 17"],
+    ["controllability", "flush_expanded", "ibex_if_stage.sv:417.9-417.23", "0.34, SCOAP 2 for a 0 and 6 for a 1"],
+    ["controllability", "if_id_pipe_reg_we", "ibex_if_stage.sv:166.22-166.39", "0.34, SCOAP 3 for a 0 and 9 for a 1"],
+    ["observability", "pmp_err_if_plus2_i", "ibex_if_stage.sv:90.39-90.57", "0.0039, SCOAP 20"]
    ],
    "ibex_load_store_unit": [
-    ["observability", "data_sign_ext_q", "ibex_load_store_unit.sv:83.17-83.32"],
-    ["controllability", "ls_fsm_cs [2]", "ibex_load_store_unit.sv:109.12-109.21"],
-    ["controllability", "ls_fsm_ns [2]", "ibex_load_store_unit.sv:109.23-109.32"],
-    ["observability", "lsu_sign_ext_i", "ibex_load_store_unit.sv:41.24-41.38"],
-    ["controllability", "rdata_update", "ibex_load_store_unit.sv:79.17-79.29"],
-    ["observability", "rdata_update", "ibex_load_store_unit.sv:79.17-79.29"]
+    ["observability", "data_sign_ext_q", "ibex_load_store_unit.sv:83.17-83.32", "0.031, SCOAP 38"],
+    ["controllability", "ls_fsm_cs [2]", "ibex_load_store_unit.sv:109.12-109.21", "0.16, SCOAP 4 for a 0 and 49 for a 1"],
+    ["controllability", "ls_fsm_ns [2]", "ibex_load_store_unit.sv:109.23-109.32", "0.16, SCOAP 6 for a 0 and 45 for a 1"],
+    ["observability", "lsu_sign_ext_i", "ibex_load_store_unit.sv:41.24-41.38", "0.01, SCOAP 58"],
+    ["controllability", "rdata_update", "ibex_load_store_unit.sv:79.17-79.29", "0.2, SCOAP 2 for a 0 and 45 for a 1"],
+    ["observability", "rdata_update", "ibex_load_store_unit.sv:79.17-79.29", "0.03, SCOAP 41"]
    ],
    "ibex_multdiv_fast": [
-    ["observability", "div_by_zero_d", "ibex_multdiv_fast.sv:82.16-82.29"],
-    ["observability", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44"],
-    ["controllability", "div_counter_d [4]", "ibex_multdiv_fast.sv:78.31-78.44"],
-    ["controllability", "div_counter_q [4]", "ibex_multdiv_fast.sv:78.16-78.29"],
-    ["controllability", "div_hold", "ibex_multdiv_fast.sv:81.16-81.24"],
-    ["observability", "op_quotient_d [0]", "ibex_multdiv_fast.sv:73.16-73.29"]
+    ["observability", "div_by_zero_d", "ibex_multdiv_fast.sv:82.16-82.29", "9e-05, SCOAP 88"],
+    ["observability", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44", "0.00018, SCOAP 79"],
+    ["controllability", "div_counter_d [4]", "ibex_multdiv_fast.sv:78.31-78.44", "3.7e-05, SCOAP 30 for a 0 and 14 for a 1"],
+    ["controllability", "div_counter_q [4]", "ibex_multdiv_fast.sv:78.16-78.29", "4.5e-05, SCOAP 4 for a 0 and 23 for a 1"],
+    ["controllability", "div_hold", "ibex_multdiv_fast.sv:81.16-81.24", "0.036, SCOAP 2 for a 0 and 68 for a 1"],
+    ["observability", "op_quotient_d [0]", "ibex_multdiv_fast.sv:73.16-73.29", "0.00033, SCOAP 62"]
    ],
    "ibex_prefetch_buffer": [
-    ["controllability", "branch_discard_q [1]", "ibex_prefetch_buffer.sv:48.60-48.76"],
-    ["controllability", "branch_discard_s [1]", "ibex_prefetch_buffer.sv:48.42-48.58"],
-    ["observability", "discard_req_d", "ibex_prefetch_buffer.sv:46.24-46.37"],
-    ["observability", "discard_req_q", "ibex_prefetch_buffer.sv:46.39-46.52"],
-    ["observability", "fifo_busy [1]", "ibex_prefetch_buffer.sv:61.24-61.33"],
-    ["controllability", "rdata_outstanding_q [1]", "ibex_prefetch_buffer.sv:47.66-47.85"]
+    ["controllability", "branch_discard_q [1]", "ibex_prefetch_buffer.sv:48.60-48.76", "0.31, SCOAP 4 for a 0 and 51 for a 1"],
+    ["controllability", "branch_discard_s [1]", "ibex_prefetch_buffer.sv:48.42-48.58", "0.31, SCOAP 2 for a 0 and 47 for a 1"],
+    ["observability", "discard_req_d", "ibex_prefetch_buffer.sv:46.24-46.37", "0.041, SCOAP 31"],
+    ["observability", "discard_req_q", "ibex_prefetch_buffer.sv:46.39-46.52", "0.0056, SCOAP 52"],
+    ["observability", "fifo_busy [1]", "ibex_prefetch_buffer.sv:61.24-61.33", "0.059, SCOAP 24"],
+    ["controllability", "rdata_outstanding_q [1]", "ibex_prefetch_buffer.sv:47.66-47.85", "0.43, SCOAP 4 for a 0 and 41 for a 1"]
    ],
    "ibex_register_file_ff": [
-    ["controllability", "rdata_a_o [0]", "ibex_register_file_ff.sv:29.32-29.41"],
-    ["controllability", "unused_strobe", "ibex_register_file_ff.sv:54.9-54.22"],
-    ["observability", "waddr_a_i [0]", "ibex_register_file_ff.sv:37.32-37.41"],
-    ["observability", "wdata_a_i [0]", "ibex_register_file_ff.sv:38.32-38.41"],
-    ["controllability", "we_a_dec [0]", "ibex_register_file_ff.sv:46.25-46.33"],
-    ["observability", "we_a_i", "ibex_register_file_ff.sv:39.32-39.38"]
+    ["controllability", "rdata_a_o [0]", "ibex_register_file_ff.sv:29.32-29.41", "1, SCOAP 7 for a 0 and 25 for a 1"],
+    ["controllability", "unused_strobe", "ibex_register_file_ff.sv:54.9-54.22", "0.12, SCOAP 5 for a 0 and 10 for a 1"],
+    ["observability", "waddr_a_i [0]", "ibex_register_file_ff.sv:37.32-37.41", "0.0058, SCOAP 23"],
+    ["observability", "wdata_a_i [0]", "ibex_register_file_ff.sv:38.32-38.41", "0.0058, SCOAP 24"],
+    ["controllability", "we_a_dec [0]", "ibex_register_file_ff.sv:46.25-46.33", "0.12, SCOAP 5 for a 0 and 10 for a 1"],
+    ["observability", "we_a_i", "ibex_register_file_ff.sv:39.32-39.38", "0.0058, SCOAP 23"]
    ],
    "ibex_top": [
-    ["controllability", "clock_en", "ibex_top.sv:207.32-207.40"],
-    ["observability", "core_busy_d [0]", "ibex_top.sv:206.32-206.43"],
-    ["observability", "core_busy_q [0]", "ibex_top.sv:206.45-206.56"],
-    ["controllability", "core_sleep_o", "ibex_top.sv:167.71-167.83"],
-    ["controllability", "gen_norams.unused_ram_cfg", ""],
-    ["observability", "irq_pending", "ibex_top.sv:208.32-208.43"]
+    ["controllability", "clock_en", "ibex_top.sv:207.32-207.40", "0.34, SCOAP 10 for a 0 and 2 for a 1"],
+    ["observability", "core_busy_d [0]", "ibex_top.sv:206.32-206.43", "0.12, SCOAP 10"],
+    ["observability", "core_busy_q [0]", "ibex_top.sv:206.45-206.56", "0.12, SCOAP 6"],
+    ["controllability", "core_sleep_o", "ibex_top.sv:167.71-167.83", "0.34, SCOAP 3 for a 0 and 11 for a 1"],
+    ["controllability", "gen_norams.unused_ram_cfg", "", "1.8e-13, SCOAP 49 for a 0 and 2 for a 1"],
+    ["observability", "irq_pending", "ibex_top.sv:208.32-208.43", "0.12, SCOAP 9"]
    ],
    "ibex_wb_stage": [
-    ["observability", "instr_is_compressed_id_i", "ibex_wb_stage.sv:28.36-28.60"],
-    ["observability", "lsu_resp_err_i", "ibex_wb_stage.sv:59.36-59.50"],
-    ["observability", "lsu_resp_valid_i", "ibex_wb_stage.sv:58.36-58.52"],
-    ["controllability", "perf_instr_ret_compressed_wb_o", "ibex_wb_stage.sv:37.36-37.66"],
-    ["controllability", "perf_instr_ret_wb_o", "ibex_wb_stage.sv:36.36-36.55"],
-    ["controllability", "rf_we_wb_o", "ibex_wb_stage.sv:54.36-54.46"]
+    ["observability", "instr_is_compressed_id_i", "ibex_wb_stage.sv:28.36-28.60", "0.19, SCOAP 8"],
+    ["observability", "lsu_resp_err_i", "ibex_wb_stage.sv:59.36-59.50", "0.12, SCOAP 7"],
+    ["observability", "lsu_resp_valid_i", "ibex_wb_stage.sv:58.36-58.52", "0.12, SCOAP 7"],
+    ["controllability", "perf_instr_ret_compressed_wb_o", "ibex_wb_stage.sv:37.36-37.66", "0.45, SCOAP 2 for a 0 and 9 for a 1"],
+    ["controllability", "perf_instr_ret_wb_o", "ibex_wb_stage.sv:36.36-36.55", "0.7, SCOAP 3 for a 0 and 7 for a 1"],
+    ["controllability", "rf_we_wb_o", "ibex_wb_stage.sv:54.36-54.46", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ],
    "prim_clock_gating": [
-    ["controllability", "clk_o", "prim_clock_gating.sv:17.16-17.21"],
-    ["observability", "en_i", "prim_clock_gating.sv:15.16-15.20"],
-    ["controllability", "en_latch", "prim_clock_gating.sv:20.9-20.17"],
-    ["observability", "en_latch", "prim_clock_gating.sv:20.9-20.17"],
-    ["observability", "test_en_i", "prim_clock_gating.sv:16.16-16.25"]
+    ["controllability", "clk_o", "prim_clock_gating.sv:17.16-17.21", "0.95, SCOAP 2 for a 0 and 8 for a 1"],
+    ["observability", "en_i", "prim_clock_gating.sv:15.16-15.20", "0.12, SCOAP 8"],
+    ["controllability", "en_latch", "prim_clock_gating.sv:20.9-20.17", "0.81, SCOAP 7 for a 0 and 6 for a 1"],
+    ["observability", "en_latch", "prim_clock_gating.sv:20.9-20.17", "0.5, SCOAP 2"],
+    ["observability", "test_en_i", "prim_clock_gating.sv:16.16-16.25", "0.12, SCOAP 8"]
    ]
   },
   "unused": {

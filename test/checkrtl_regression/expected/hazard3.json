@@ -5,6 +5,7 @@
  "violations": 324,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 79,
  "rules": {"cdc": 130, "depth": 3, "dftscore": 6, "dftx": 4, "oneclock": 1, "rstsync": 1, "stuck": 21, "testability": 71, "unused": 86, "xsource": 1},
  "findings": {
   "cdc": {
@@ -168,20 +169,20 @@
   },
   "dftscore": {
    "hazard3_core": [
-    ["module", "mw_rd [0]", "hazard3_core.v:372.22-372.27"]
+    ["module", "mw_rd [0]", "hazard3_core.v:372.22-372.27", "score 50, rank 2 of 15, 106 of 123 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 106), controllability 0.96, observability 0.74"]
    ],
    "hazard3_cpu_1port": [
-    ["design", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21"],
-    ["module", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21"]
+    ["design", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21", "score 79, scan 0.87 (755 of 868 bits), controllability 0.89, observability 0.55, modules 15"],
+    ["module", "bus_active_dph_d", "hazard3_cpu_1port.v:236.5-236.21", "score 41, rank 1 of 15, 7 of 7 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 7), controllability 0.97, observability 0.69"]
    ],
    "hazard3_onehot_encode": [
-    ["module", "req [0]", "hazard3_onehot_encode.v:15.26-15.29"]
+    ["module", "req [0]", "hazard3_onehot_encode.v:15.26-15.29", "score 57, rank 4 of 15, no flip-flop, controllability 0.00, observability 0.27"]
    ],
    "hazard3_onehot_priority": [
-    ["module", "req [0]", "hazard3_onehot_priority.v:16.26-16.29"]
+    ["module", "req [0]", "hazard3_onehot_priority.v:16.26-16.29", "score 54, rank 3 of 15, no flip-flop, controllability 0.10, observability 0.07"]
    ],
    "hazard3_power_ctrl": [
-    ["module", "block_wakeup_req", "hazard3_power_ctrl.v:56.19-56.35"]
+    ["module", "block_wakeup_req", "hazard3_power_ctrl.v:56.19-56.35", "score 71, rank 5 of 15, all 6 flip-flop bits are ready for scan, controllability 0.70, observability 0.13"]
    ]
   },
   "dftx": {
@@ -235,103 +236,103 @@
   },
   "testability": {
    "hazard3_alu": [
-    ["controllability", "cmp_is_unsigned", "hazard3_alu.v:44.6-44.21"],
-    ["controllability", "ctz_clz [5]", "hazard3_alu.v:89.19-89.26"],
-    ["observability", "op_a_rev [0]", "hazard3_alu.v:78.18-78.26"],
-    ["observability", "op_a_shifted [0]", "hazard3_alu.v:33.19-33.31"],
-    ["observability", "shift_dout [0]", "hazard3_alu.v:56.19-56.29"],
-    ["controllability", "xperm8 [0]", "hazard3_alu.v:135.18-135.24"]
+    ["controllability", "cmp_is_unsigned", "hazard3_alu.v:44.6-44.21", "0.12, SCOAP 4 for a 0 and 9 for a 1"],
+    ["controllability", "ctz_clz [5]", "hazard3_alu.v:89.19-89.26", "7.8e-09, SCOAP 3 for a 0 and 34 for a 1"],
+    ["observability", "op_a_rev [0]", "hazard3_alu.v:78.18-78.26", "0.016, SCOAP 8"],
+    ["observability", "op_a_shifted [0]", "hazard3_alu.v:33.19-33.31", "0.016, SCOAP 26"],
+    ["observability", "shift_dout [0]", "hazard3_alu.v:56.19-56.29", "0.015, SCOAP 8"],
+    ["controllability", "xperm8 [0]", "hazard3_alu.v:135.18-135.24", "0.066, SCOAP 4 for a 0 and 209 for a 1"]
    ],
    "hazard3_branchcmp": [
-    ["observability", "cir [13]", "hazard3_branchcmp.v:21.28-21.31"],
-    ["controllability", "cmp", "hazard3_branchcmp.v:24.28-24.31"],
-    ["observability", "cmp_is_unsigned", "hazard3_branchcmp.v:40.6-40.21"],
-    ["observability", "diff [31]", "hazard3_branchcmp.v:29.19-29.23"]
+    ["observability", "cir [13]", "hazard3_branchcmp.v:21.28-21.31", "0.12, SCOAP 9"],
+    ["controllability", "cmp", "hazard3_branchcmp.v:24.28-24.31", "0.81, SCOAP 9 for a 0 and 5 for a 1"],
+    ["observability", "cmp_is_unsigned", "hazard3_branchcmp.v:40.6-40.21", "0.12, SCOAP 9"],
+    ["observability", "diff [31]", "hazard3_branchcmp.v:29.19-29.23", "0.25, SCOAP 6"]
    ],
    "hazard3_core": [
-    ["observability", "bus_dph_exokay_d", "hazard3_core.v:51.29-51.45"],
-    ["observability", "has_muldiv.x_muldiv_op_rdy", ""],
-    ["observability", "m_sleep_stall_release", "hazard3_core.v:487.6-487.27"],
-    ["controllability", "mw_local_exclusive_reserved", "hazard3_core.v:618.5-618.32"],
-    ["controllability", "x_stall_on_exclusive_overlap", "hazard3_core.v:424.6-424.34"],
-    ["controllability", "xm_no_pc_increment", "hazard3_core.v:404.22-404.40"]
+    ["observability", "bus_dph_exokay_d", "hazard3_core.v:51.29-51.45", "0.00026, SCOAP 109"],
+    ["observability", "has_muldiv.x_muldiv_op_rdy", "", "4.2e-05, SCOAP 59"],
+    ["observability", "m_sleep_stall_release", "hazard3_core.v:487.6-487.27", "8.2e-05, SCOAP 137"],
+    ["controllability", "mw_local_exclusive_reserved", "hazard3_core.v:618.5-618.32", "3.1e-08, SCOAP 4 for a 0 and 287 for a 1"],
+    ["controllability", "x_stall_on_exclusive_overlap", "hazard3_core.v:424.6-424.34", "2.5e-08, SCOAP 11 for a 0 and 277 for a 1"],
+    ["controllability", "xm_no_pc_increment", "hazard3_core.v:404.22-404.40", "4.2e-30, SCOAP 4 for a 0 and inf for a 1"]
    ],
    "hazard3_cpu_1port": [
-    ["controllability", "bus_active_dph_s", "hazard3_cpu_1port.v:226.5-226.21"],
-    ["observability", "bus_gnt_ids_prev [0]", "hazard3_cpu_1port.v:199.11-199.27"],
-    ["observability", "core_aph_req_i", "hazard3_cpu_1port.v:97.19-97.33"],
-    ["controllability", "dbg_sbus_err", "hazard3_cpu_1port.v:79.28-79.40"],
-    ["controllability", "dbg_sbus_rdy", "hazard3_cpu_1port.v:78.28-78.40"],
-    ["observability", "dbg_sbus_vld", "hazard3_cpu_1port.v:77.28-77.40"]
+    ["controllability", "bus_active_dph_s", "hazard3_cpu_1port.v:226.5-226.21", "0.5, SCOAP 4 for a 0 and 22 for a 1"],
+    ["observability", "bus_gnt_ids_prev [0]", "hazard3_cpu_1port.v:199.11-199.27", "0.089, SCOAP 31"],
+    ["observability", "core_aph_req_i", "hazard3_cpu_1port.v:97.19-97.33", "0.057, SCOAP 15"],
+    ["controllability", "dbg_sbus_err", "hazard3_cpu_1port.v:79.28-79.40", "0.31, SCOAP 2 for a 0 and 24 for a 1"],
+    ["controllability", "dbg_sbus_rdy", "hazard3_cpu_1port.v:78.28-78.40", "0.31, SCOAP 2 for a 0 and 24 for a 1"],
+    ["observability", "dbg_sbus_vld", "hazard3_cpu_1port.v:77.28-77.40", "0.091, SCOAP 20"]
    ],
    "hazard3_csr": [
-    ["controllability", "dbg_data0_wen", "hazard3_csr.v:34.28-34.41"],
-    ["observability", "delay_irq_entry", "hazard3_csr.v:87.29-87.44"],
-    ["observability", "loadstore_dphase_pending", "hazard3_csr.v:83.29-83.53"],
-    ["controllability", "mepc [0]", "hazard3_csr.v:301.16-301.20"],
-    ["observability", "standard_irq_num [1]", "hazard3_csr.v:1447.12-1447.28"],
-    ["controllability", "vector_sel [2]", "hazard3_csr.v:1460.12-1460.22"]
+    ["controllability", "dbg_data0_wen", "hazard3_csr.v:34.28-34.41", "0.00094, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "delay_irq_entry", "hazard3_csr.v:87.29-87.44", "3.3e-05, SCOAP 112"],
+    ["observability", "loadstore_dphase_pending", "hazard3_csr.v:83.29-83.53", "3.3e-05, SCOAP 112"],
+    ["controllability", "mepc [0]", "hazard3_csr.v:301.16-301.20", "2.2e-08, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "standard_irq_num [1]", "hazard3_csr.v:1447.12-1447.28", "1.8e-05, SCOAP 138"],
+    ["controllability", "vector_sel [2]", "hazard3_csr.v:1460.12-1460.22", "0.00017, SCOAP 6 for a 0 and 195 for a 1"]
    ],
    "hazard3_decode": [
-    ["controllability", "d_sleep_wfi", "hazard3_decode.v:70.30-70.41"],
-    ["observability", "fd_cir_invalid_16bit", "hazard3_decode.v:21.30-21.50"],
-    ["observability", "fd_cir_is_uop", "hazard3_decode.v:22.30-22.43"],
-    ["observability", "fd_cir_uop_no_pc_update", "hazard3_decode.v:24.30-24.53"],
-    ["controllability", "raw_except [0]", "hazard3_decode.v:339.22-339.32"],
-    ["controllability", "raw_sleep_wfi", "hazard3_decode.v:340.22-340.35"]
+    ["controllability", "d_sleep_wfi", "hazard3_decode.v:70.30-70.41", "4.1e-11, SCOAP 4 for a 0 and 71 for a 1"],
+    ["observability", "fd_cir_invalid_16bit", "hazard3_decode.v:21.30-21.50", "0.0091, SCOAP 19"],
+    ["observability", "fd_cir_is_uop", "hazard3_decode.v:22.30-22.43", "0.0033, SCOAP 28"],
+    ["observability", "fd_cir_uop_no_pc_update", "hazard3_decode.v:24.30-24.53", "0.009, SCOAP 21"],
+    ["controllability", "raw_except [0]", "hazard3_decode.v:339.22-339.32", "3.8e-09, SCOAP 68 for a 0 and 2 for a 1"],
+    ["controllability", "raw_sleep_wfi", "hazard3_decode.v:340.22-340.35", "3.8e-09, SCOAP 2 for a 0 and 69 for a 1"]
    ],
    "hazard3_frontend": [
-    ["controllability", "cir_is_uop", "hazard3_frontend.v:61.27-61.37"],
-    ["controllability", "cir_uop_atomic", "hazard3_frontend.v:64.27-64.41"],
-    ["controllability", "cir_uop_no_pc_update", "hazard3_frontend.v:63.27-63.47"],
-    ["observability", "fifo_break_any[1] [1]", "hazard3_frontend.v:151.22-151.36"],
-    ["observability", "fifo_break_d_mode[1] [1]", "hazard3_frontend.v:152.22-152.39"],
-    ["observability", "fifo_mem[1] [0]", "hazard3_frontend.v:149.22-149.30"]
+    ["controllability", "cir_is_uop", "hazard3_frontend.v:61.27-61.37", "4.5e-37, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "cir_uop_atomic", "hazard3_frontend.v:64.27-64.41", "4.5e-37, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "cir_uop_no_pc_update", "hazard3_frontend.v:63.27-63.47", "4.5e-37, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "fifo_break_any[1] [1]", "hazard3_frontend.v:151.22-151.36", "9.4e-07, SCOAP 817"],
+    ["observability", "fifo_break_d_mode[1] [1]", "hazard3_frontend.v:152.22-152.39", "9.4e-07, SCOAP 817"],
+    ["observability", "fifo_mem[1] [0]", "hazard3_frontend.v:149.22-149.30", "4.2e-06, SCOAP 772"]
    ],
    "hazard3_instr_decompress": [
-    ["observability", "imm_c_lb [20]", "hazard3_instr_decompress.v:87.13-87.21"],
-    ["observability", "imm_c_lh [21]", "hazard3_instr_decompress.v:94.13-94.21"],
-    ["observability", "instr_in [16]", "hazard3_instr_decompress.v:16.21-16.29"],
-    ["controllability", "zcmp_pop_lw_instr [28]", "hazard3_instr_decompress.v:160.13-160.30"],
-    ["controllability", "zcmp_pop_stack_adj_instr [27]", "hazard3_instr_decompress.v:169.13-169.37"],
-    ["controllability", "zcmp_stack_lw_offset [8]", "hazard3_instr_decompress.v:147.13-147.33"]
+    ["observability", "imm_c_lb [20]", "hazard3_instr_decompress.v:87.13-87.21", "0.38, SCOAP 4"],
+    ["observability", "imm_c_lh [21]", "hazard3_instr_decompress.v:94.13-94.21", "0.38, SCOAP 4"],
+    ["observability", "instr_in [16]", "hazard3_instr_decompress.v:16.21-16.29", "0.25, SCOAP 5"],
+    ["controllability", "zcmp_pop_lw_instr [28]", "hazard3_instr_decompress.v:160.13-160.30", "0.059, SCOAP 123 for a 0 and 121 for a 1"],
+    ["controllability", "zcmp_pop_stack_adj_instr [27]", "hazard3_instr_decompress.v:169.13-169.37", "0.21, SCOAP 17 for a 0 and 24 for a 1"],
+    ["controllability", "zcmp_stack_lw_offset [8]", "hazard3_instr_decompress.v:147.13-147.33", "0.059, SCOAP 120 for a 0 and 120 for a 1"]
    ],
    "hazard3_muldiv_seq": [
-    ["controllability", "accum_incr_h", "hazard3_muldiv_seq.v:86.6-86.18"],
-    ["controllability", "neg_l_borrow", "hazard3_muldiv_seq.v:96.18-96.30"],
-    ["observability", "neg_l_borrow", "hazard3_muldiv_seq.v:96.18-96.30"],
-    ["observability", "op [0]", "hazard3_muldiv_seq.v:27.28-27.30"],
-    ["observability", "op_r [0]", "hazard3_muldiv_seq.v:58.19-58.23"],
-    ["controllability", "sign_postadj_carry", "hazard3_muldiv_seq.v:128.5-128.23"]
+    ["controllability", "accum_incr_h", "hazard3_muldiv_seq.v:86.6-86.18", "0.062, SCOAP 22 for a 0 and 88 for a 1"],
+    ["controllability", "neg_l_borrow", "hazard3_muldiv_seq.v:96.18-96.30", "8.8e-09, SCOAP 2 for a 0 and 200 for a 1"],
+    ["observability", "neg_l_borrow", "hazard3_muldiv_seq.v:96.18-96.30", "2.3e-05, SCOAP 135"],
+    ["observability", "op [0]", "hazard3_muldiv_seq.v:27.28-27.30", "0.0041, SCOAP 75"],
+    ["observability", "op_r [0]", "hazard3_muldiv_seq.v:58.19-58.23", "0.0076, SCOAP 69"],
+    ["controllability", "sign_postadj_carry", "hazard3_muldiv_seq.v:128.5-128.23", "4.5e-11, SCOAP 4 for a 0 and 291 for a 1"]
    ],
    "hazard3_onehot_encode": [
-    ["controllability", "gnt [0]", "hazard3_onehot_encode.v:16.26-16.29"],
-    ["observability", "req [31]", "hazard3_onehot_encode.v:15.26-15.29"]
+    ["controllability", "gnt [0]", "hazard3_onehot_encode.v:16.26-16.29", "0.00027, SCOAP 2 for a 0 and 5 for a 1"],
+    ["observability", "req [31]", "hazard3_onehot_encode.v:15.26-15.29", "3.1e-05, SCOAP 81"]
    ],
    "hazard3_onehot_priority": [
-    ["controllability", "gnt [31]", "hazard3_onehot_priority.v:17.26-17.29"],
-    ["observability", "req [29]", "hazard3_onehot_priority.v:16.26-16.29"]
+    ["controllability", "gnt [31]", "hazard3_onehot_priority.v:17.26-17.29", "7.8e-09, SCOAP 4 for a 0 and 69 for a 1"],
+    ["observability", "req [29]", "hazard3_onehot_priority.v:16.26-16.29", "1.9e-09, SCOAP 66"]
    ],
    "hazard3_power_ctrl": [
-    ["observability", "allow_sleep_on_block", "hazard3_power_ctrl.v:33.27-33.47"],
-    ["controllability", "block_wakeup_req", "hazard3_power_ctrl.v:56.19-56.35"],
-    ["observability", "block_wakeup_req_pulse", "hazard3_power_ctrl.v:42.27-42.49"],
-    ["observability", "pwrup_ack", "hazard3_power_ctrl.v:21.27-21.36"],
-    ["controllability", "stall_release", "hazard3_power_ctrl.v:43.27-43.40"],
-    ["controllability", "state [0]", "hazard3_power_ctrl.v:55.19-55.24"]
+    ["observability", "allow_sleep_on_block", "hazard3_power_ctrl.v:33.27-33.47", "0.015, SCOAP 28"],
+    ["controllability", "block_wakeup_req", "hazard3_power_ctrl.v:56.19-56.35", "0.84, SCOAP 4 for a 0 and 6 for a 1"],
+    ["observability", "block_wakeup_req_pulse", "hazard3_power_ctrl.v:42.27-42.49", "0.0093, SCOAP 35"],
+    ["observability", "pwrup_ack", "hazard3_power_ctrl.v:21.27-21.36", "0.00015, SCOAP 44"],
+    ["controllability", "stall_release", "hazard3_power_ctrl.v:43.27-43.40", "0.81, SCOAP 4 for a 0 and 22 for a 1"],
+    ["controllability", "state [0]", "hazard3_power_ctrl.v:55.19-55.24", "0.13, SCOAP 4 for a 0 and 31 for a 1"]
    ],
    "hazard3_regfile_1w2r": [
-    ["observability", "waddr [0]", "hazard3_regfile_1w2r.v:23.26-23.31"],
-    ["observability", "waddr_masked [0]", "hazard3_regfile_1w2r.v:33.12-33.24"],
-    ["observability", "wdata [0]", "hazard3_regfile_1w2r.v:24.26-24.31"]
+    ["observability", "waddr [0]", "hazard3_regfile_1w2r.v:23.26-23.31", "0.5, SCOAP 3"],
+    ["observability", "waddr_masked [0]", "hazard3_regfile_1w2r.v:33.12-33.24", "0.5, SCOAP 2"],
+    ["observability", "wdata [0]", "hazard3_regfile_1w2r.v:24.26-24.31", "0.5, SCOAP 2"]
    ],
    "hazard3_shift_barrel": [
-    ["observability", "arith", "hazard3_shift_barrel.v:21.27-21.32"],
-    ["observability", "din [1]", "hazard3_shift_barrel.v:17.27-17.30"],
-    ["controllability", "dout [0]", "hazard3_shift_barrel.v:22.27-22.31"],
-    ["controllability", "sext", "hazard3_shift_barrel.v:27.5-27.9"],
-    ["observability", "shamt [0]", "hazard3_shift_barrel.v:18.27-18.32"],
-    ["controllability", "shift_accum [0]", "hazard3_shift_barrel.v:26.18-26.29"]
+    ["observability", "arith", "hazard3_shift_barrel.v:21.27-21.32", "0.059, SCOAP 26"],
+    ["observability", "din [1]", "hazard3_shift_barrel.v:17.27-17.30", "0.0078, SCOAP 16"],
+    ["controllability", "dout [0]", "hazard3_shift_barrel.v:22.27-22.31", "0.98, SCOAP 17 for a 0 and 14 for a 1"],
+    ["controllability", "sext", "hazard3_shift_barrel.v:27.5-27.9", "0.81, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "shamt [0]", "hazard3_shift_barrel.v:18.27-18.32", "0.016, SCOAP 22"],
+    ["controllability", "shift_accum [0]", "hazard3_shift_barrel.v:26.18-26.29", "0.95, SCOAP 2 for a 0 and 2 for a 1"]
    ]
   },
   "unused": {

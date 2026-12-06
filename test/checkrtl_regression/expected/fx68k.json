@@ -5,26 +5,27 @@
  "violations": 450,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 65,
  "rules": {"dftscore": 6, "dftx": 21, "rstenable": 20, "testability": 95, "unused": 32, "xctrl": 256, "xsource": 20},
  "findings": {
   "dftscore": {
    "busArbiter": [
-    ["module", "BGn", "fx68k.sv:2184.16-2184.19"]
+    ["module", "BGn", "fx68k.sv:2184.16-2184.19", "score 52, rank 1 of 21, all 34 flip-flop bits are ready for scan, controllability 0.04, observability 0.05"]
    ],
    "busControl": [
-    ["module", "bcPend", "fx68k.sv:2288.6-2288.12"]
+    ["module", "bcPend", "fx68k.sv:2288.6-2288.12", "score 58, rank 4 of 21, all 45 flip-flop bits are ready for scan, controllability 0.14, observability 0.17"]
    ],
    "excUnit": [
-    ["module", "alub [0]", "fx68k.sv:1651.13-1651.17"]
+    ["module", "alub [0]", "fx68k.sv:1651.13-1651.17", "score 55, rank 3 of 21, 224 of 395 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 224), controllability 0.94, observability 0.40"]
    ],
    "fx68k": [
-    ["design", "ftu [0]", "fx68k.sv:306.13-306.16"]
+    ["design", "ftu [0]", "fx68k.sv:306.13-306.16", "score 65, scan 0.66 (664 of 1004 bits), controllability 0.84, observability 0.45, modules 21"]
    ],
    "fx68kAlu": [
-    ["module", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21"]
+    ["module", "aluLatch [0]", "fx68kAlu.sv:65.13-65.21", "score 53, rank 2 of 21, 53 of 84 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 53), controllability 0.95, observability 0.45"]
    ],
    "rowDecoder": [
-    ["module", "ird [0]", "fx68kAlu.sv:624.33-624.36"]
+    ["module", "ird [0]", "fx68kAlu.sv:624.33-624.36", "score 62, rank 5 of 21, no flip-flop, controllability 0.31, observability 0.15"]
    ]
   },
   "dftx": {
@@ -86,137 +87,137 @@
   },
   "testability": {
    "aluCorf": [
-    ["observability", "bAdd", "fx68kAlu.sv:457.46-457.50"],
-    ["observability", "hCarry", "fx68kAlu.sv:457.69-457.75"],
-    ["controllability", "hNib [4]", "fx68kAlu.sv:461.12-461.16"],
-    ["observability", "htemp [5]", "fx68kAlu.sv:460.12-460.17"],
-    ["controllability", "htemp [8]", "fx68kAlu.sv:460.12-460.17"],
-    ["controllability", "ov", "fx68kAlu.sv:458.50-458.52"]
+    ["observability", "bAdd", "fx68kAlu.sv:457.46-457.50", "0.5, SCOAP 2"],
+    ["observability", "hCarry", "fx68kAlu.sv:457.69-457.75", "0.41, SCOAP 9"],
+    ["controllability", "hNib [4]", "fx68kAlu.sv:461.12-461.16", "0.78, SCOAP 12 for a 0 and 18 for a 1"],
+    ["observability", "htemp [5]", "fx68kAlu.sv:460.12-460.17", "0.031, SCOAP 32"],
+    ["controllability", "htemp [8]", "fx68kAlu.sv:460.12-460.17", "0.11, SCOAP 5 for a 0 and 16 for a 1"],
+    ["controllability", "ov", "fx68kAlu.sv:458.50-458.52", "0.81, SCOAP 5 for a 0 and 19 for a 1"]
    ],
    "aluGetOp": [
-    ["controllability", "aluOp [4]", "fx68kAlu.sv:528.21-528.26"],
-    ["observability", "col [0]", "fx68kAlu.sv:527.48-527.51"],
-    ["observability", "isCorf", "fx68kAlu.sv:527.59-527.65"],
-    ["observability", "row [1]", "fx68kAlu.sv:527.31-527.34"]
+    ["controllability", "aluOp [4]", "fx68kAlu.sv:528.21-528.26", "0.59, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "col [0]", "fx68kAlu.sv:527.48-527.51", "0.5, SCOAP 2"],
+    ["observability", "isCorf", "fx68kAlu.sv:527.59-527.65", "0.01, SCOAP 9"],
+    ["observability", "row [1]", "fx68kAlu.sv:527.31-527.34", "0.38, SCOAP inf"]
    ],
    "aluShifter": [
-    ["observability", "data [15]", "fx68kAlu.sv:492.33-492.37"],
-    ["observability", "isByte", "fx68kAlu.sv:493.8-493.14"],
-    ["observability", "isLong", "fx68kAlu.sv:493.22-493.28"]
+    ["observability", "data [15]", "fx68kAlu.sv:492.33-492.37", "0.25, SCOAP 7"],
+    ["observability", "isByte", "fx68kAlu.sv:493.8-493.14", "0.094, SCOAP 9"],
+    ["observability", "isLong", "fx68kAlu.sv:493.22-493.28", "0.07, SCOAP 12"]
    ],
    "busArbiter": [
-    ["controllability", "BGn", "fx68k.sv:2184.16-2184.19"],
-    ["observability", "bgBlock", "fx68k.sv:2182.29-2182.36"],
-    ["observability", "dmaPhase [0]", "fx68k.sv:2186.72-2186.80"],
-    ["controllability", "dmaPhase [3]", "fx68k.sv:2186.72-2186.80"],
-    ["observability", "next [0]", "fx68k.sv:2186.82-2186.86"],
-    ["controllability", "next [3]", "fx68k.sv:2186.82-2186.86"]
+    ["controllability", "BGn", "fx68k.sv:2184.16-2184.19", "0.041, SCOAP 3249 for a 0 and 3 for a 1"],
+    ["observability", "bgBlock", "fx68k.sv:2182.29-2182.36", "0.0016, SCOAP 208"],
+    ["observability", "dmaPhase [0]", "fx68k.sv:2186.72-2186.80", "0.016, SCOAP 13"],
+    ["controllability", "dmaPhase [3]", "fx68k.sv:2186.72-2186.80", "2.9e-06, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "next [0]", "fx68k.sv:2186.82-2186.86", "0.031, SCOAP 11"],
+    ["controllability", "next [3]", "fx68k.sv:2186.82-2186.86", "1.4e-44, SCOAP 98 for a 0 and inf for a 1"]
    ],
    "busControl": [
-    ["controllability", "busPhase [3]", "fx68k.sv:2305.67-2305.75"],
-    ["controllability", "eRWn", "fx68k.sv:2278.41-2278.45"],
-    ["observability", "iStop", "fx68k.sv:2266.30-2266.35"],
-    ["controllability", "isRcmReset", "fx68k.sv:2297.7-2297.17"],
-    ["observability", "isRcmReset", "fx68k.sv:2297.7-2297.17"],
-    ["observability", "rDtack", "fx68k.sv:2277.9-2277.15"]
+    ["controllability", "busPhase [3]", "fx68k.sv:2305.67-2305.75", "1.5e-08, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "eRWn", "fx68k.sv:2278.41-2278.45", "7.7e-05, SCOAP 336 for a 0 and 3 for a 1"],
+    ["observability", "iStop", "fx68k.sv:2266.30-2266.35", "2.9e-06, SCOAP 617"],
+    ["controllability", "isRcmReset", "fx68k.sv:2297.7-2297.17", "2.9e-05, SCOAP 4 for a 0 and 623 for a 1"],
+    ["observability", "isRcmReset", "fx68k.sv:2297.7-2297.17", "3.3e-06, SCOAP 712"],
+    ["observability", "rDtack", "fx68k.sv:2277.9-2277.15", "2.9e-06, SCOAP 617"]
    ],
    "ccrTable": [
-    ["controllability", "ccrMask [2]", "fx68kAlu.sv:760.32-760.39"],
-    ["controllability", "ccrMask1 [0]", "fx68kAlu.sv:778.25-778.33"],
-    ["observability", "ccrMask1 [0]", "fx68kAlu.sv:778.25-778.33"],
-    ["observability", "finish", "fx68kAlu.sv:759.43-759.49"],
-    ["observability", "row [0]", "fx68kAlu.sv:759.32-759.35"]
+    ["controllability", "ccrMask [2]", "fx68kAlu.sv:760.32-760.39", "0.93, SCOAP 6 for a 0 and 6 for a 1"],
+    ["controllability", "ccrMask1 [0]", "fx68kAlu.sv:778.25-778.33", "0.95, SCOAP 5 for a 0 and 5 for a 1"],
+    ["observability", "ccrMask1 [0]", "fx68kAlu.sv:778.25-778.33", "0.12, SCOAP 5"],
+    ["observability", "finish", "fx68kAlu.sv:759.43-759.49", "0.062, SCOAP 7"],
+    ["observability", "row [0]", "fx68kAlu.sv:759.32-759.35", "0.042, SCOAP 5"]
    ],
    "dataIo": [
-    ["observability", "Irdecod [32]", "fx68k.sv:1706.39-1706.46"],
-    ["observability", "aob0", "fx68k.sv:1708.8-1708.12"],
-    ["controllability", "byteMux", "fx68k.sv:1728.6-1728.13"],
-    ["observability", "isByte_T4", "fx68k.sv:1728.15-1728.24"],
-    ["controllability", "xToDbin", "fx68k.sv:1726.6-1726.13"],
-    ["controllability", "xToIrc", "fx68k.sv:1726.15-1726.21"]
+    ["observability", "Irdecod [32]", "fx68k.sv:1706.39-1706.46", "0.016, SCOAP 16"],
+    ["observability", "aob0", "fx68k.sv:1708.8-1708.12", "0.0026, SCOAP 28"],
+    ["controllability", "byteMux", "fx68k.sv:1728.6-1728.13", "0.54, SCOAP 6 for a 0 and 12 for a 1"],
+    ["observability", "isByte_T4", "fx68k.sv:1728.15-1728.24", "0.0026, SCOAP 25"],
+    ["controllability", "xToDbin", "fx68k.sv:1726.6-1726.13", "0.65, SCOAP 3 for a 0 and 5 for a 1"],
+    ["controllability", "xToIrc", "fx68k.sv:1726.15-1726.21", "0.65, SCOAP 3 for a 0 and 5 for a 1"]
    ],
    "excUnit": [
-    ["observability", "abh2Pch", "fx68k.sv:1553.24-1553.31"],
-    ["controllability", "ablIdle", "fx68k.sv:1326.17-1326.24"],
-    ["observability", "auInpMux [24]", "fx68k.sv:1477.15-1477.23"],
-    ["observability", "auResult [24]", "fx68k.sv:1504.14-1504.22"],
-    ["controllability", "dbdIdle", "fx68k.sv:1327.26-1327.33"],
-    ["controllability", "prenEmpty", "fx68k.sv:1161.9-1161.18"]
+    ["observability", "abh2Pch", "fx68k.sv:1553.24-1553.31", "0.00062, SCOAP 26"],
+    ["controllability", "ablIdle", "fx68k.sv:1326.17-1326.24", "0.14, SCOAP 2 for a 0 and 13 for a 1"],
+    ["observability", "auInpMux [24]", "fx68k.sv:1477.15-1477.23", "0.00035, SCOAP 39"],
+    ["observability", "auResult [24]", "fx68k.sv:1504.14-1504.22", "0.00035, SCOAP 24"],
+    ["controllability", "dbdIdle", "fx68k.sv:1327.26-1327.33", "0.18, SCOAP 2 for a 0 and 10 for a 1"],
+    ["controllability", "prenEmpty", "fx68k.sv:1161.9-1161.18", "0.00051, SCOAP 8 for a 0 and 98 for a 1"]
    ],
    "fx68k": [
-    ["observability", "Abl [0]", "fx68k.sv:310.14-310.17"],
-    ["controllability", "Iac", "fx68k.sv:343.7-343.10"],
-    ["observability", "Irc [0]", "fx68k.sv:307.13-307.16"],
-    ["controllability", "Tpend", "fx68k.sv:298.6-298.11"],
-    ["controllability", "tState [3]", "fx68k.sv:177.46-177.52"],
-    ["observability", "tvn [0]", "fx68k.sv:327.13-327.16"]
+    ["observability", "Abl [0]", "fx68k.sv:310.14-310.17", "4e-08, SCOAP 415"],
+    ["controllability", "Iac", "fx68k.sv:343.7-343.10", "2.5e-14, SCOAP 4 for a 0 and 1104 for a 1"],
+    ["observability", "Irc [0]", "fx68k.sv:307.13-307.16", "4.7e-09, SCOAP 638"],
+    ["controllability", "Tpend", "fx68k.sv:298.6-298.11", "1.9e-11, SCOAP 3 for a 0 and 1254 for a 1"],
+    ["controllability", "tState [3]", "fx68k.sv:177.46-177.52", "3.8e-19, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "tvn [0]", "fx68k.sv:327.13-327.16", "1.3e-09, SCOAP 643"]
    ],
    "fx68kAlu": [
-    ["observability", "bcdC", "fx68kAlu.sv:170.7-170.11"],
-    ["observability", "bcdCarry", "fx68kAlu.sv:115.6-115.14"],
-    ["observability", "bcdV", "fx68kAlu.sv:170.13-170.17"],
-    ["controllability", "ccrCore [2]", "fx68kAlu.sv:67.12-67.19"],
-    ["controllability", "ccrTemp [2]", "fx68kAlu.sv:70.14-70.21"],
-    ["controllability", "ze", "fx68kAlu.sv:39.9-39.11"]
+    ["observability", "bcdC", "fx68kAlu.sv:170.7-170.11", "0.00054, SCOAP 52"],
+    ["observability", "bcdCarry", "fx68kAlu.sv:115.6-115.14", "0.0011, SCOAP 49"],
+    ["observability", "bcdV", "fx68kAlu.sv:170.13-170.17", "0.00055, SCOAP 52"],
+    ["controllability", "ccrCore [2]", "fx68kAlu.sv:67.12-67.19", "0.022, SCOAP 33 for a 0 and 200 for a 1"],
+    ["controllability", "ccrTemp [2]", "fx68kAlu.sv:70.14-70.21", "0.021, SCOAP 26 for a 0 and 193 for a 1"],
+    ["controllability", "ze", "fx68kAlu.sv:39.9-39.11", "0.022, SCOAP 201 for a 0 and 34 for a 1"]
    ],
    "irdDecode": [
-    ["controllability", "Irdecod [5]", "fx68k.sv:939.21-939.28"],
-    ["controllability", "eaImmOrAbs", "fx68k.sv:1002.7-1002.17"],
-    ["observability", "isDynShift", "fx68k.sv:948.7-948.17"],
-    ["observability", "xIsScc", "fx68k.sv:1033.7-1033.13"],
-    ["controllability", "xStaticMem", "fx68k.sv:1034.7-1034.17"],
-    ["observability", "xStaticMem", "fx68k.sv:1034.7-1034.17"]
+    ["controllability", "Irdecod [5]", "fx68k.sv:939.21-939.28", "2.6e-05, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "eaImmOrAbs", "fx68k.sv:1002.7-1002.17", "0.34, SCOAP 3 for a 0 and 7 for a 1"],
+    ["observability", "isDynShift", "fx68k.sv:948.7-948.17", "0.031, SCOAP 11"],
+    ["observability", "xIsScc", "fx68k.sv:1033.7-1033.13", "0.047, SCOAP 6"],
+    ["controllability", "xStaticMem", "fx68k.sv:1034.7-1034.17", "0.12, SCOAP 3 for a 0 and 9 for a 1"],
+    ["observability", "xStaticMem", "fx68k.sv:1034.7-1034.17", "0.036, SCOAP 20"]
    ],
    "microToNanoAddr": [
-    ["observability", "baseAddr [2]", "fx68k.sv:2497.25-2497.33"],
-    ["controllability", "orgAddr [8]", "fx68k.sv:2495.27-2495.34"],
-    ["controllability", "orgBase [8]", "fx68k.sv:2498.26-2498.33"],
-    ["observability", "uAddr [2]", "fx68k.sv:2494.26-2494.31"]
+    ["observability", "baseAddr [2]", "fx68k.sv:2497.25-2497.33", "0.5, SCOAP 2"],
+    ["controllability", "orgAddr [8]", "fx68k.sv:2495.27-2495.34", "0.95, SCOAP 10 for a 0 and 10 for a 1"],
+    ["controllability", "orgBase [8]", "fx68k.sv:2498.26-2498.33", "0.95, SCOAP 10 for a 0 and 10 for a 1"],
+    ["observability", "uAddr [2]", "fx68k.sv:2494.26-2494.31", "0.5, SCOAP 2"]
    ],
    "nDecoder3": [
-    ["controllability", "Nanod [83]", "fx68k.sv:658.78-658.83"],
-    ["observability", "abhSpecial", "fx68k.sv:871.7-871.17"],
-    ["observability", "ablSpecial", "fx68k.sv:870.7-870.17"],
-    ["observability", "nanoLatch [25]", "fx68k.sv:661.25-661.34"],
-    ["controllability", "pcRelAbh", "fx68k.sv:885.7-885.15"],
-    ["controllability", "pcRelAbl", "fx68k.sv:884.7-884.15"]
+    ["controllability", "Nanod [83]", "fx68k.sv:658.78-658.83", "0.34, SCOAP 5 for a 0 and 17 for a 1"],
+    ["observability", "abhSpecial", "fx68k.sv:871.7-871.17", "0.12, SCOAP 8"],
+    ["observability", "ablSpecial", "fx68k.sv:870.7-870.17", "0.12, SCOAP 8"],
+    ["observability", "nanoLatch [25]", "fx68k.sv:661.25-661.34", "0.062, SCOAP 16"],
+    ["controllability", "pcRelAbh", "fx68k.sv:885.7-885.15", "0.54, SCOAP 2 for a 0 and 6 for a 1"],
+    ["controllability", "pcRelAbl", "fx68k.sv:884.7-884.15", "0.54, SCOAP 2 for a 0 and 6 for a 1"]
    ],
    "onehotEncoder4": [
-    ["observability", "bin [0]", "fx68k.sv:1889.36-1889.39"],
-    ["controllability", "bitMap [15]", "fx68k.sv:1889.59-1889.65"]
+    ["observability", "bin [0]", "fx68k.sv:1889.36-1889.39", "0.5, SCOAP 2"],
+    ["controllability", "bitMap [15]", "fx68k.sv:1889.59-1889.65", "0.23, SCOAP 6 for a 0 and 6 for a 1"]
    ],
    "pla_lined": [
-    ["observability", "a1Misc [0]", "uaddrPla.sv:63.19-63.25"],
-    ["controllability", "arA1[6] [6]", "uaddrPla.sv:58.19-58.23"],
-    ["controllability", "arIll [1]", "uaddrPla.sv:57.17-57.22"],
-    ["observability", "illMisc", "uaddrPla.sv:62.10-62.17"],
-    ["observability", "opcode [0]", "uaddrPla.sv:45.17-45.23"],
-    ["controllability", "palIll", "uaddrPla.sv:48.11-48.17"]
+    ["observability", "a1Misc [0]", "uaddrPla.sv:63.19-63.25", "0.00038, SCOAP 71"],
+    ["controllability", "arA1[6] [6]", "uaddrPla.sv:58.19-58.23", "0.035, SCOAP 7 for a 0 and 14 for a 1"],
+    ["controllability", "arIll [1]", "uaddrPla.sv:57.17-57.22", "0.71, SCOAP 10 for a 0 and 10 for a 1"],
+    ["observability", "illMisc", "uaddrPla.sv:62.10-62.17", "1.4e-05, SCOAP 86"],
+    ["observability", "opcode [0]", "uaddrPla.sv:45.17-45.23", "0.00031, SCOAP 37"],
+    ["controllability", "palIll", "uaddrPla.sv:48.11-48.17", "0.022, SCOAP 33 for a 0 and 5 for a 1"]
    ],
    "pren": [
-    ["controllability", "hbit [3]", "fx68k.sv:1916.20-1916.24"],
-    ["observability", "mask [0]", "fx68k.sv:1916.14-1916.18"]
+    ["controllability", "hbit [3]", "fx68k.sv:1916.20-1916.24", "0.037, SCOAP 2 for a 0 and 3 for a 1"],
+    ["observability", "mask [0]", "fx68k.sv:1916.14-1916.18", "0.5, SCOAP 2"]
    ],
    "rowDecoder": [
-    ["observability", "eaAdir", "fx68kAlu.sv:631.7-631.13"],
-    ["observability", "eaRdir", "fx68kAlu.sv:629.7-629.13"],
-    ["observability", "ird [3]", "fx68kAlu.sv:624.33-624.36"],
-    ["controllability", "isArX", "fx68kAlu.sv:625.56-625.61"],
-    ["controllability", "noCcrEn", "fx68kAlu.sv:625.34-625.41"],
-    ["controllability", "row [0]", "fx68kAlu.sv:625.22-625.25"]
+    ["observability", "eaAdir", "fx68kAlu.sv:631.7-631.13", "0.06, SCOAP 13"],
+    ["observability", "eaRdir", "fx68kAlu.sv:629.7-629.13", "0.007, SCOAP 10"],
+    ["observability", "ird [3]", "fx68kAlu.sv:624.33-624.36", "0.015, SCOAP 9"],
+    ["controllability", "isArX", "fx68kAlu.sv:625.56-625.61", "0.021, SCOAP 5 for a 0 and 17 for a 1"],
+    ["controllability", "noCcrEn", "fx68kAlu.sv:625.34-625.41", "0.3, SCOAP 11 for a 0 and 12 for a 1"],
+    ["controllability", "row [0]", "fx68kAlu.sv:625.22-625.25", "1.1e-07, SCOAP 6 for a 0 and inf for a 1"]
    ],
    "sequencer": [
-    ["controllability", "A0Sel", "fx68k.sv:1956.7-1956.12"],
-    ["controllability", "grp1Nma [0]", "fx68k.sv:1953.26-1953.33"],
-    ["observability", "isIllegal", "fx68k.sv:1943.24-1943.33"],
-    ["observability", "isPriv", "fx68k.sv:1943.35-1943.41"],
-    ["observability", "psw [13]", "fx68k.sv:1944.15-1944.18"],
-    ["controllability", "tvn [2]", "fx68k.sv:1949.21-1949.24"]
+    ["controllability", "A0Sel", "fx68k.sv:1956.7-1956.12", "0.25, SCOAP 62 for a 0 and 10 for a 1"],
+    ["controllability", "grp1Nma [0]", "fx68k.sv:1953.26-1953.33", "6.3e-10, SCOAP 2 for a 0 and inf for a 1"],
+    ["observability", "isIllegal", "fx68k.sv:1943.24-1943.33", "0.00018, SCOAP 77"],
+    ["observability", "isPriv", "fx68k.sv:1943.35-1943.41", "0.00037, SCOAP 75"],
+    ["observability", "psw [13]", "fx68k.sv:1944.15-1944.18", "0.00037, SCOAP 75"],
+    ["controllability", "tvn [2]", "fx68k.sv:1949.21-1949.24", "0.48, SCOAP 11 for a 0 and 50 for a 1"]
    ],
    "uaddrDecode": [
-    ["controllability", "eaCol [3]", "fx68k.sv:1811.14-1811.19"],
-    ["controllability", "isPriv", "fx68k.sv:1807.15-1807.21"],
-    ["controllability", "movEa [3]", "fx68k.sv:1811.21-1811.26"]
+    ["controllability", "eaCol [3]", "fx68k.sv:1811.14-1811.19", "0.5, SCOAP 5 for a 0 and 15 for a 1"],
+    ["controllability", "isPriv", "fx68k.sv:1807.15-1807.21", "5.5e-07, SCOAP 4 for a 0 and 42 for a 1"],
+    ["controllability", "movEa [3]", "fx68k.sv:1811.21-1811.26", "0.5, SCOAP 5 for a 0 and 15 for a 1"]
    ]
   },
   "unused": {

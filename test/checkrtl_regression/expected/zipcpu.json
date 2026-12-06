@@ -5,26 +5,27 @@
  "violations": 287,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 81,
  "rules": {"dftscore": 6, "dftx": 5, "rstenable": 13, "rststyle": 3, "stuck": 10, "testability": 155, "unused": 29, "xctrl": 66},
  "findings": {
   "dftscore": {
    "zipcounter": [
-    ["module", "o_int", "zipcounter.v:73.16-73.21"]
+    ["module", "o_int", "zipcounter.v:73.16-73.21", "score 66, rank 4 of 29, all 34 flip-flop bits are ready for scan, controllability 0.48, observability 0.15"]
    ],
    "zipdma_ctrl": [
-    ["module", "int_sel [0]", "zipdma_ctrl.v:94.12-94.19"]
+    ["module", "int_sel [0]", "zipdma_ctrl.v:94.12-94.19", "score 66, rank 5 of 29, all 159 flip-flop bits are ready for scan, controllability 0.56, observability 0.09"]
    ],
    "zipdma_fsm": [
-    ["module", "o_dma_err", "zipdma_fsm.v:59.17-59.26"]
+    ["module", "o_dma_err", "zipdma_fsm.v:59.17-59.26", "score 60, rank 1 of 29, all 113 flip-flop bits are ready for scan, controllability 0.13, observability 0.29"]
    ],
    "zipdma_rxgears": [
-    ["module", "m_last", "zipdma_rxgears.v:83.18-83.24"]
+    ["module", "m_last", "zipdma_rxgears.v:83.18-83.24", "score 66, rank 3 of 29, all 74 flip-flop bits are ready for scan, controllability 0.32, observability 0.30"]
    ],
    "zipdma_s2mm": [
-    ["module", "o_wr_data [0]", "zipdma_s2mm.v:80.23-80.32"]
+    ["module", "o_wr_data [0]", "zipdma_s2mm.v:80.23-80.32", "score 64, rank 2 of 29, all 123 flip-flop bits are ready for scan, controllability 0.45, observability 0.10"]
    ],
    "zipsystem": [
-    ["design", "r_mmus_ack", "zipsystem.v:1613.6-1613.16"]
+    ["design", "r_mmus_ack", "zipsystem.v:1613.6-1613.16", "score 81, scan 0.97 (3396 of 3495 bits), controllability 0.81, observability 0.49, modules 29"]
    ]
   },
   "dftx": {
@@ -96,209 +97,209 @@
   },
   "testability": {
    "busdelay": [
-    ["observability", "SKIDBUFFER.r_addr [0]", ""],
-    ["observability", "SKIDBUFFER.r_data [0]", ""],
-    ["observability", "SKIDBUFFER.r_sel [0]", ""],
-    ["controllability", "SKIDBUFFER.r_stb", ""],
-    ["controllability", "o_wb_ack", "busdelay.v:84.16-84.24"],
-    ["controllability", "o_wb_stall", "busdelay.v:83.17-83.27"]
+    ["observability", "SKIDBUFFER.r_addr [0]", "", "0.003, SCOAP 53"],
+    ["observability", "SKIDBUFFER.r_data [0]", "", "0.003, SCOAP 53"],
+    ["observability", "SKIDBUFFER.r_sel [0]", "", "0.003, SCOAP 53"],
+    ["controllability", "SKIDBUFFER.r_stb", "", "0.031, SCOAP 6 for a 0 and 48 for a 1"],
+    ["controllability", "o_wb_ack", "busdelay.v:84.16-84.24", "0.18, SCOAP 6 for a 0 and 31 for a 1"],
+    ["controllability", "o_wb_stall", "busdelay.v:83.17-83.27", "0.031, SCOAP 6 for a 0 and 48 for a 1"]
    ],
    "cpuops": [
-    ["controllability", "o_f [0]", "cpuops.v:53.21-53.24"],
-    ["observability", "w_asr_result [0]", "cpuops.v:78.29-78.41"],
-    ["controllability", "w_lsl_result [0]", "cpuops.v:78.43-78.55"],
-    ["observability", "w_lsl_result [0]", "cpuops.v:78.43-78.55"],
-    ["observability", "w_lsr_result [0]", "cpuops.v:78.15-78.27"],
-    ["controllability", "z", "cpuops.v:75.7-75.8"]
+    ["controllability", "o_f [0]", "cpuops.v:53.21-53.24", "3e-08, SCOAP 7 for a 0 and 193 for a 1"],
+    ["observability", "w_asr_result [0]", "cpuops.v:78.29-78.41", "0.02, SCOAP 7"],
+    ["controllability", "w_lsl_result [0]", "cpuops.v:78.43-78.55", "5.7e-08, SCOAP 4 for a 0 and 40 for a 1"],
+    ["observability", "w_lsl_result [0]", "cpuops.v:78.43-78.55", "0.021, SCOAP 7"],
+    ["observability", "w_lsr_result [0]", "cpuops.v:78.15-78.27", "0.023, SCOAP 7"],
+    ["controllability", "z", "cpuops.v:75.7-75.8", "3e-08, SCOAP 7 for a 0 and 193 for a 1"]
    ],
    "dcache": [
-    ["controllability", "OPT_PIPE_FIFO.rdaddr [4]", ""],
-    ["observability", "end_of_line", "dcache.v:164.26-164.37"],
-    ["controllability", "last_tag_valid", "dcache.v:191.8-191.22"],
-    ["observability", "npending [0]", "dcache.v:168.13-168.21"],
-    ["controllability", "r_dvalid", "dcache.v:209.28-209.36"],
-    ["observability", "wr_addr [0]", "dcache.v:176.17-176.24"]
+    ["controllability", "OPT_PIPE_FIFO.rdaddr [4]", "", "5.6e-14, SCOAP 4 for a 0 and 576 for a 1"],
+    ["observability", "end_of_line", "dcache.v:164.26-164.37", "0.00031, SCOAP 38"],
+    ["controllability", "last_tag_valid", "dcache.v:191.8-191.22", "3.3e-23, SCOAP 3 for a 0 and 1208 for a 1"],
+    ["observability", "npending [0]", "dcache.v:168.13-168.21", "4.3e-05, SCOAP 77"],
+    ["controllability", "r_dvalid", "dcache.v:209.28-209.36", "1.2e-15, SCOAP 3 for a 0 and 1218 for a 1"],
+    ["observability", "wr_addr [0]", "dcache.v:176.17-176.24", "5.8e-07, SCOAP 146"]
    ],
    "div": [
-    ["observability", "i_denominator [31]", "div.v:107.38-107.51"],
-    ["observability", "i_numerator [27]", "div.v:107.25-107.36"],
-    ["controllability", "last_bit", "div.v:126.36-126.44"],
-    ["controllability", "o_flags [2]", "div.v:111.21-111.28"],
-    ["controllability", "o_quotient [17]", "div.v:110.25-110.35"],
-    ["observability", "r_dividend [26]", "div.v:122.19-122.29"]
+    ["observability", "i_denominator [31]", "div.v:107.38-107.51", "0.0026, SCOAP 18"],
+    ["observability", "i_numerator [27]", "div.v:107.25-107.36", "2.6e-05, SCOAP 71"],
+    ["controllability", "last_bit", "div.v:126.36-126.44", "3.6e-24, SCOAP 3 for a 0 and 496 for a 1"],
+    ["controllability", "o_flags [2]", "div.v:111.21-111.28", "2.7e-12, SCOAP 3 for a 0 and 133 for a 1"],
+    ["controllability", "o_quotient [17]", "div.v:110.25-110.35", "2.7e-12, SCOAP 3 for a 0 and 133 for a 1"],
+    ["observability", "r_dividend [26]", "div.v:122.19-122.29", "2e-05, SCOAP 67"]
    ],
    "icontrol": [
-    ["observability", "disable_ints", "icontrol.v:104.32-104.44"],
-    ["observability", "disable_ints", "icontrol.v:104.32-104.44"],
-    ["observability", "i_wb_data [0]", "icontrol.v:88.23-88.32"],
-    ["observability", "i_wb_data [0]", "icontrol.v:88.23-88.32"],
-    ["observability", "i_wb_we", "icontrol.v:87.36-87.43"],
-    ["observability", "i_wb_we", "icontrol.v:87.36-87.43"],
-    ["controllability", "o_interrupt", "icontrol.v:93.16-93.27"],
-    ["controllability", "o_interrupt", "icontrol.v:93.16-93.27"],
-    ["controllability", "o_wb_data [31]", "icontrol.v:91.23-91.32"],
-    ["controllability", "o_wb_data [31]", "icontrol.v:91.23-91.32"],
-    ["controllability", "r_int_enable [0]", "icontrol.v:100.20-100.32"],
-    ["controllability", "r_int_enable [0]", "icontrol.v:100.20-100.32"]
+    ["observability", "disable_ints", "icontrol.v:104.32-104.44", "0.22, SCOAP 7"],
+    ["observability", "disable_ints", "icontrol.v:104.32-104.44", "0.22, SCOAP 7"],
+    ["observability", "i_wb_data [0]", "icontrol.v:88.23-88.32", "0.02, SCOAP 19"],
+    ["observability", "i_wb_data [0]", "icontrol.v:88.23-88.32", "0.02, SCOAP 19"],
+    ["observability", "i_wb_we", "icontrol.v:87.36-87.43", "0.12, SCOAP 7"],
+    ["observability", "i_wb_we", "icontrol.v:87.36-87.43", "0.12, SCOAP 7"],
+    ["controllability", "o_interrupt", "icontrol.v:93.16-93.27", "0.032, SCOAP 3 for a 0 and 33 for a 1"],
+    ["controllability", "o_interrupt", "icontrol.v:93.16-93.27", "0.036, SCOAP 3 for a 0 and 33 for a 1"],
+    ["controllability", "o_wb_data [31]", "icontrol.v:91.23-91.32", "0.31, SCOAP 5 for a 0 and 12 for a 1"],
+    ["controllability", "o_wb_data [31]", "icontrol.v:91.23-91.32", "0.31, SCOAP 5 for a 0 and 12 for a 1"],
+    ["controllability", "r_int_enable [0]", "icontrol.v:100.20-100.32", "0.31, SCOAP 3 for a 0 and 10 for a 1"],
+    ["controllability", "r_int_enable [0]", "icontrol.v:100.20-100.32", "0.31, SCOAP 3 for a 0 and 10 for a 1"]
    ],
    "idecode": [
-    ["controllability", "GEN_EARLY_BRANCH_LOGIC.r_branch_pc [0]", ""],
-    ["observability", "GEN_OPIPE.r_insn_is_pipeable", ""],
-    ["observability", "insn_is_pipeable", "idecode.v:123.8-123.24"],
-    ["controllability", "o_FP", "idecode.v:75.33-75.37"],
-    ["observability", "r_nxt_half [2]", "idecode.v:115.13-115.23"],
-    ["controllability", "w_ljmp", "idecode.v:111.8-111.14"]
+    ["controllability", "GEN_EARLY_BRANCH_LOGIC.r_branch_pc [0]", "", "2.1e-07, SCOAP 6 for a 0 and inf for a 1"],
+    ["observability", "GEN_OPIPE.r_insn_is_pipeable", "", "0.00037, SCOAP 248"],
+    ["observability", "insn_is_pipeable", "idecode.v:123.8-123.24", "0.00037, SCOAP 248"],
+    ["controllability", "o_FP", "idecode.v:75.33-75.37", "2.1e-07, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "r_nxt_half [2]", "idecode.v:115.13-115.23", "0.0056, SCOAP 49"],
+    ["controllability", "w_ljmp", "idecode.v:111.8-111.14", "7.5e-09, SCOAP 7 for a 0 and 193 for a 1"]
    ],
    "iscachable": [
-    ["observability", "i_addr [28]", "iscachable.v:52.23-52.29"]
+    ["observability", "i_addr [28]", "iscachable.v:52.23-52.29", "0.5, SCOAP 36"]
    ],
    "mpyop": [
-    ["controllability", "MPN2.MPY3CK.mpypipe [1]", ""],
-    ["observability", "MPN2.MPY3CK.r_mpy_a_input [0]", ""],
-    ["observability", "MPN2.MPY3CK.r_mpy_b_input [0]", ""],
-    ["observability", "MPN2.MPY3CK.u_mpy_a_input [0]", ""],
-    ["controllability", "o_busy", "mpyop.v:71.16-71.22"],
-    ["controllability", "o_valid", "mpyop.v:70.16-70.23"]
+    ["controllability", "MPN2.MPY3CK.mpypipe [1]", "", "0.54, SCOAP 3 for a 0 and 7 for a 1"],
+    ["observability", "MPN2.MPY3CK.r_mpy_a_input [0]", "", "0.25, SCOAP 199"],
+    ["observability", "MPN2.MPY3CK.r_mpy_b_input [0]", "", "0.25, SCOAP 199"],
+    ["observability", "MPN2.MPY3CK.u_mpy_a_input [0]", "", "0.25, SCOAP 199"],
+    ["controllability", "o_busy", "mpyop.v:71.16-71.22", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["controllability", "o_valid", "mpyop.v:70.16-70.23", "0.54, SCOAP 3 for a 0 and 7 for a 1"]
    ],
    "pfcache": [
-    ["observability", "i_wb_err", "pfcache.v:108.38-108.46"],
-    ["observability", "last_ack", "pfcache.v:159.16-159.24"],
-    ["controllability", "last_addr", "pfcache.v:159.36-159.45"],
-    ["observability", "last_addr", "pfcache.v:159.36-159.45"],
-    ["controllability", "r_v", "pfcache.v:136.9-136.12"],
-    ["controllability", "r_v_from_last", "pfcache.v:142.21-142.34"]
+    ["observability", "i_wb_err", "pfcache.v:108.38-108.46", "0.00044, SCOAP 152"],
+    ["observability", "last_ack", "pfcache.v:159.16-159.24", "0.00011, SCOAP 156"],
+    ["controllability", "last_addr", "pfcache.v:159.36-159.45", "3.6e-16, SCOAP 7 for a 0 and 1193 for a 1"],
+    ["observability", "last_addr", "pfcache.v:159.36-159.45", "0.00088, SCOAP 154"],
+    ["controllability", "r_v", "pfcache.v:136.9-136.12", "3.4e-13, SCOAP 13 for a 0 and 2606 for a 1"],
+    ["controllability", "r_v_from_last", "pfcache.v:142.21-142.34", "6.6e-13, SCOAP 6 for a 0 and 2575 for a 1"]
    ],
    "sfifo": [
-    ["observability", "i_rd", "sfifo.v:46.15-46.19"],
-    ["controllability", "o_full", "sfifo.v:42.17-42.23"],
-    ["controllability", "rd_addr [8]", "sfifo.v:69.26-69.33"],
-    ["observability", "rd_addr [8]", "sfifo.v:69.26-69.33"],
-    ["observability", "w_rd", "sfifo.v:72.7-72.11"],
-    ["controllability", "wr_addr [8]", "sfifo.v:69.17-69.24"]
+    ["observability", "i_rd", "sfifo.v:46.15-46.19", "0.073, SCOAP 18"],
+    ["controllability", "o_full", "sfifo.v:42.17-42.23", "0.054, SCOAP 4 for a 0 and 2994 for a 1"],
+    ["controllability", "rd_addr [8]", "sfifo.v:69.26-69.33", "7.4e-05, SCOAP 3 for a 0 and 5888 for a 1"],
+    ["observability", "rd_addr [8]", "sfifo.v:69.26-69.33", "0.27, SCOAP 11"],
+    ["observability", "w_rd", "sfifo.v:72.7-72.11", "0.25, SCOAP 3"],
+    ["controllability", "wr_addr [8]", "sfifo.v:69.17-69.24", "7.4e-05, SCOAP 3 for a 0 and 3584 for a 1"]
    ],
    "wbarbiter": [
-    ["observability", "ALT.last_owner", ""],
-    ["observability", "i_a_adr [0]", "wbarbiter.v:81.25-81.32"],
-    ["observability", "i_a_cyc", "wbarbiter.v:80.16-80.23"],
-    ["controllability", "o_a_ack", "wbarbiter.v:84.28-84.35"],
-    ["controllability", "o_a_err", "wbarbiter.v:84.37-84.44"],
-    ["controllability", "o_a_stall", "wbarbiter.v:84.17-84.26"]
+    ["observability", "ALT.last_owner", "", "0.12, SCOAP 10"],
+    ["observability", "i_a_adr [0]", "wbarbiter.v:81.25-81.32", "0.47, SCOAP inf"],
+    ["observability", "i_a_cyc", "wbarbiter.v:80.16-80.23", "0.47, SCOAP 8"],
+    ["controllability", "o_a_ack", "wbarbiter.v:84.28-84.35", "0.78, SCOAP inf for a 0 and inf for a 1"],
+    ["controllability", "o_a_err", "wbarbiter.v:84.37-84.44", "0.78, SCOAP inf for a 0 and inf for a 1"],
+    ["controllability", "o_a_stall", "wbarbiter.v:84.17-84.26", "0.78, SCOAP inf for a 0 and inf for a 1"]
    ],
    "wbdblpriarb": [
-    ["observability", "i_b_adr [0]", "wbdblpriarb.v:109.25-109.32"],
-    ["observability", "i_b_cyc_a", "wbdblpriarb.v:107.16-107.25"],
-    ["observability", "i_b_cyc_b", "wbdblpriarb.v:107.27-107.36"],
-    ["controllability", "o_b_ack", "wbdblpriarb.v:112.28-112.35"],
-    ["controllability", "o_b_err", "wbdblpriarb.v:112.37-112.44"],
-    ["controllability", "o_b_stall", "wbdblpriarb.v:112.17-112.26"]
+    ["observability", "i_b_adr [0]", "wbdblpriarb.v:109.25-109.32", "0.1, SCOAP 15"],
+    ["observability", "i_b_cyc_a", "wbdblpriarb.v:107.16-107.25", "0.1, SCOAP 9"],
+    ["observability", "i_b_cyc_b", "wbdblpriarb.v:107.27-107.36", "0.1, SCOAP 9"],
+    ["controllability", "o_b_ack", "wbdblpriarb.v:112.28-112.35", "0.29, SCOAP 5 for a 0 and 17 for a 1"],
+    ["controllability", "o_b_err", "wbdblpriarb.v:112.37-112.44", "0.29, SCOAP 5 for a 0 and 17 for a 1"],
+    ["controllability", "o_b_stall", "wbdblpriarb.v:112.17-112.26", "0.29, SCOAP 17 for a 0 and 5 for a 1"]
    ],
    "wbpriarbiter": [
-    ["observability", "i_b_adr [0]", "wbpriarbiter.v:82.25-82.32"],
-    ["observability", "i_b_dat [0]", "wbpriarbiter.v:83.25-83.32"],
-    ["observability", "i_b_sel [0]", "wbpriarbiter.v:84.27-84.34"],
-    ["controllability", "o_b_ack", "wbpriarbiter.v:85.28-85.35"],
-    ["controllability", "o_b_err", "wbpriarbiter.v:85.37-85.44"],
-    ["controllability", "o_b_stall", "wbpriarbiter.v:85.17-85.26"]
+    ["observability", "i_b_adr [0]", "wbpriarbiter.v:82.25-82.32", "0.11, SCOAP 11"],
+    ["observability", "i_b_dat [0]", "wbpriarbiter.v:83.25-83.32", "0.11, SCOAP 11"],
+    ["observability", "i_b_sel [0]", "wbpriarbiter.v:84.27-84.34", "0.11, SCOAP 11"],
+    ["controllability", "o_b_ack", "wbpriarbiter.v:85.28-85.35", "0.31, SCOAP 6 for a 0 and 13 for a 1"],
+    ["controllability", "o_b_err", "wbpriarbiter.v:85.37-85.44", "0.31, SCOAP 6 for a 0 and 13 for a 1"],
+    ["controllability", "o_b_stall", "wbpriarbiter.v:85.17-85.26", "0.31, SCOAP 13 for a 0 and 6 for a 1"]
    ],
    "wbwatchdog": [
-    ["observability", "i_reset", "wbwatchdog.v:55.22-55.29"],
-    ["observability", "i_timeout [0]", "wbwatchdog.v:57.25-57.34"],
-    ["controllability", "o_int", "wbwatchdog.v:59.15-59.20"],
-    ["observability", "r_value [0]", "wbwatchdog.v:63.17-63.24"]
+    ["observability", "i_reset", "wbwatchdog.v:55.22-55.29", "0.5, SCOAP 2"],
+    ["observability", "i_timeout [0]", "wbwatchdog.v:57.25-57.34", "3.1e-05, SCOAP 63"],
+    ["controllability", "o_int", "wbwatchdog.v:59.15-59.20", "0.0005, SCOAP 3 for a 0 and 64 for a 1"],
+    ["observability", "r_value [0]", "wbwatchdog.v:63.17-63.24", "6.1e-05, SCOAP 60"]
    ],
    "zipcore": [
-    ["controllability", "GEN_IHALT_PHASE.r_ihalt_phase", ""],
-    ["observability", "GEN_PENDING_INTERRUPT.r_user_stepped", ""],
-    ["controllability", "bvsrc [2]", "zipcore.v:899.12-899.17"],
-    ["observability", "op_Fl [3]", "zipcore.v:274.13-274.18"],
-    ["controllability", "op_valid_fpu", "zipcore.v:259.21-259.33"],
-    ["observability", "stepped", "zipcore.v:174.4-174.11"]
+    ["controllability", "GEN_IHALT_PHASE.r_ihalt_phase", "", "6.5e-11, SCOAP 3 for a 0 and 607 for a 1"],
+    ["observability", "GEN_PENDING_INTERRUPT.r_user_stepped", "", "1.1e-09, SCOAP 349"],
+    ["controllability", "bvsrc [2]", "zipcore.v:899.12-899.17", "3.2e-13, SCOAP 2 for a 0 and 17 for a 1"],
+    ["observability", "op_Fl [3]", "zipcore.v:274.13-274.18", "1.4e-08, SCOAP 434"],
+    ["controllability", "op_valid_fpu", "zipcore.v:259.21-259.33", "2.4e-39, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "stepped", "zipcore.v:174.4-174.11", "1.1e-09, SCOAP 349"]
    ],
    "zipcounter": [
-    ["observability", "i_event", "zipcounter.v:64.32-64.39"],
-    ["observability", "i_wb_data [0]", "zipcounter.v:67.25-67.34"],
-    ["observability", "i_wb_we", "zipcounter.v:66.36-66.43"],
-    ["controllability", "o_int", "zipcounter.v:73.16-73.21"],
-    ["controllability", "o_wb_ack", "zipcounter.v:70.16-70.24"],
-    ["controllability", "o_wb_data [21]", "zipcounter.v:71.25-71.34"]
+    ["observability", "i_event", "zipcounter.v:64.32-64.39", "0.19, SCOAP 5"],
+    ["observability", "i_wb_data [0]", "zipcounter.v:67.25-67.34", "0.12, SCOAP 6"],
+    ["observability", "i_wb_we", "zipcounter.v:66.36-66.43", "0.12, SCOAP 5"],
+    ["controllability", "o_int", "zipcounter.v:73.16-73.21", "8.4e-31, SCOAP 3 for a 0 and 231 for a 1"],
+    ["controllability", "o_wb_ack", "zipcounter.v:70.16-70.24", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["controllability", "o_wb_data [21]", "zipcounter.v:71.25-71.34", "0.47, SCOAP 3 for a 0 and 7 for a 1"]
    ],
    "zipdma_ctrl": [
-    ["observability", "i_data [10]", "zipdma_ctrl.v:59.31-59.37"],
-    ["observability", "i_dma_int [0]", "zipdma_ctrl.v:86.21-86.30"],
-    ["controllability", "o_dma_abort", "zipdma_ctrl.v:71.17-71.28"],
-    ["controllability", "o_dma_request", "zipdma_ctrl.v:70.17-70.30"],
-    ["controllability", "o_length [0]", "zipdma_ctrl.v:75.32-75.40"],
-    ["observability", "r_zero_len", "zipdma_ctrl.v:93.27-93.37"]
+    ["observability", "i_data [10]", "zipdma_ctrl.v:59.31-59.37", "0.0059, SCOAP 21"],
+    ["observability", "i_dma_int [0]", "zipdma_ctrl.v:86.21-86.30", "0.00097, SCOAP 80"],
+    ["controllability", "o_dma_abort", "zipdma_ctrl.v:71.17-71.28", "1.3e-07, SCOAP 3 for a 0 and 53 for a 1"],
+    ["controllability", "o_dma_request", "zipdma_ctrl.v:70.17-70.30", "0.0009, SCOAP 3 for a 0 and 47 for a 1"],
+    ["controllability", "o_length [0]", "zipdma_ctrl.v:75.32-75.40", "0.032, SCOAP 3 for a 0 and 22 for a 1"],
+    ["observability", "r_zero_len", "zipdma_ctrl.v:93.27-93.37", "0.0033, SCOAP 24"]
    ],
    "zipdma_fsm": [
-    ["controllability", "fsm_state [0]", "zipdma_fsm.v:100.14-100.23"],
-    ["observability", "fsm_state [0]", "zipdma_fsm.v:100.14-100.23"],
-    ["observability", "i_mm2s_inc", "zipdma_fsm.v:73.17-73.27"],
-    ["observability", "i_s2mm_inc", "zipdma_fsm.v:83.17-83.27"],
-    ["controllability", "o_dma_err", "zipdma_fsm.v:59.17-59.26"],
-    ["controllability", "o_s2mm_request", "zipdma_fsm.v:80.17-80.31"]
+    ["controllability", "fsm_state [0]", "zipdma_fsm.v:100.14-100.23", "0.11, SCOAP 4 for a 0 and 17 for a 1"],
+    ["observability", "fsm_state [0]", "zipdma_fsm.v:100.14-100.23", "0.00095, SCOAP 25"],
+    ["observability", "i_mm2s_inc", "zipdma_fsm.v:73.17-73.27", "6.9e-06, SCOAP 54"],
+    ["observability", "i_s2mm_inc", "zipdma_fsm.v:83.17-83.27", "1.1e-07, SCOAP 67"],
+    ["controllability", "o_dma_err", "zipdma_fsm.v:59.17-59.26", "0.032, SCOAP 5 for a 0 and 26 for a 1"],
+    ["controllability", "o_s2mm_request", "zipdma_fsm.v:80.17-80.31", "0.00024, SCOAP 4 for a 0 and 54 for a 1"]
    ],
    "zipdma_mm2s": [
-    ["controllability", "fill [3]", "zipdma_mm2s.v:118.18-118.22"],
-    ["controllability", "next_addr [32]", "zipdma_mm2s.v:111.24-111.33"],
-    ["observability", "nxtstb_size [0]", "zipdma_mm2s.v:108.16-108.27"],
-    ["observability", "r_addr [0]", "zipdma_mm2s.v:132.26-132.32"],
-    ["observability", "r_transferlen [0]", "zipdma_mm2s.v:131.19-131.32"],
-    ["controllability", "r_wrap", "zipdma_mm2s.v:110.9-110.15"]
+    ["controllability", "fill [3]", "zipdma_mm2s.v:118.18-118.22", "0.03, SCOAP 6 for a 0 and 114 for a 1"],
+    ["controllability", "next_addr [32]", "zipdma_mm2s.v:111.24-111.33", "6.2e-22, SCOAP 2 for a 0 and 469 for a 1"],
+    ["observability", "nxtstb_size [0]", "zipdma_mm2s.v:108.16-108.27", "0.00024, SCOAP 105"],
+    ["observability", "r_addr [0]", "zipdma_mm2s.v:132.26-132.32", "2.8e-05, SCOAP 213"],
+    ["observability", "r_transferlen [0]", "zipdma_mm2s.v:131.19-131.32", "3.4e-05, SCOAP 204"],
+    ["controllability", "r_wrap", "zipdma_mm2s.v:110.9-110.15", "1.8e-08, SCOAP 6 for a 0 and 512 for a 1"]
    ],
    "zipdma_rxgears": [
-    ["controllability", "M_DATA [0]", "zipdma_rxgears.v:70.24-70.30"],
-    ["controllability", "M_LAST", "zipdma_rxgears.v:73.17-73.23"],
-    ["observability", "S_DATA [0]", "zipdma_rxgears.v:61.23-61.29"],
-    ["controllability", "m_last", "zipdma_rxgears.v:83.18-83.24"],
-    ["observability", "shift [0]", "zipdma_rxgears.v:86.19-86.24"],
-    ["observability", "sreg [0]", "zipdma_rxgears.v:81.18-81.22"]
+    ["controllability", "M_DATA [0]", "zipdma_rxgears.v:70.24-70.30", "0.13, SCOAP 5 for a 0 and 869 for a 1"],
+    ["controllability", "M_LAST", "zipdma_rxgears.v:73.17-73.23", "0.089, SCOAP 4 for a 0 and 64 for a 1"],
+    ["observability", "S_DATA [0]", "zipdma_rxgears.v:61.23-61.29", "0.052, SCOAP 934"],
+    ["controllability", "m_last", "zipdma_rxgears.v:83.18-83.24", "0.089, SCOAP 4 for a 0 and 64 for a 1"],
+    ["observability", "shift [0]", "zipdma_rxgears.v:86.19-86.24", "0.026, SCOAP 924"],
+    ["observability", "sreg [0]", "zipdma_rxgears.v:81.18-81.22", "0.0089, SCOAP 41"]
    ],
    "zipdma_s2mm": [
-    ["controllability", "addr_overflow", "zipdma_s2mm.v:114.9-114.22"],
-    ["observability", "i_inc", "zipdma_s2mm.v:61.16-61.21"],
-    ["observability", "i_size [0]", "zipdma_s2mm.v:62.21-62.27"],
-    ["controllability", "next_addr [32]", "zipdma_s2mm.v:104.24-104.33"],
-    ["observability", "r_inc", "zipdma_s2mm.v:101.9-101.14"],
-    ["controllability", "wb_pipeline_full", "zipdma_s2mm.v:113.9-113.25"]
+    ["controllability", "addr_overflow", "zipdma_s2mm.v:114.9-114.22", "3.3e-13, SCOAP 4 for a 0 and 380 for a 1"],
+    ["observability", "i_inc", "zipdma_s2mm.v:61.16-61.21", "5.5e-05, SCOAP 107"],
+    ["observability", "i_size [0]", "zipdma_s2mm.v:62.21-62.27", "0.00022, SCOAP 89"],
+    ["controllability", "next_addr [32]", "zipdma_s2mm.v:104.24-104.33", "3.3e-13, SCOAP 2 for a 0 and 378 for a 1"],
+    ["observability", "r_inc", "zipdma_s2mm.v:101.9-101.14", "0.00014, SCOAP 99"],
+    ["controllability", "wb_pipeline_full", "zipdma_s2mm.v:113.9-113.25", "1.8e-16, SCOAP 4 for a 0 and 33315 for a 1"]
    ],
    "zipdma_txgears": [
-    ["controllability", "M_LAST", "zipdma_txgears.v:73.17-73.23"],
-    ["observability", "S_LAST", "zipdma_txgears.v:64.16-64.22"],
-    ["observability", "fill [0]", "zipdma_txgears.v:87.25-87.29"],
-    ["controllability", "m_last", "zipdma_txgears.v:85.17-85.23"],
-    ["controllability", "r_last", "zipdma_txgears.v:85.25-85.31"],
-    ["observability", "r_last", "zipdma_txgears.v:85.25-85.31"]
+    ["controllability", "M_LAST", "zipdma_txgears.v:73.17-73.23", "0.17, SCOAP 4 for a 0 and 19 for a 1"],
+    ["observability", "S_LAST", "zipdma_txgears.v:64.16-64.22", "0.057, SCOAP 14"],
+    ["observability", "fill [0]", "zipdma_txgears.v:87.25-87.29", "0.016, SCOAP 20"],
+    ["controllability", "m_last", "zipdma_txgears.v:85.17-85.23", "0.17, SCOAP 4 for a 0 and 19 for a 1"],
+    ["controllability", "r_last", "zipdma_txgears.v:85.25-85.31", "0.19, SCOAP 4 for a 0 and 19 for a 1"],
+    ["observability", "r_last", "zipdma_txgears.v:85.25-85.31", "0.016, SCOAP 25"]
    ],
    "zipjiffies": [
-    ["observability", "i_wb_data [0]", "zipjiffies.v:80.25-80.34"],
-    ["observability", "i_wb_we", "zipjiffies.v:79.36-79.43"],
-    ["controllability", "int_now", "zipjiffies.v:95.28-95.35"],
-    ["controllability", "o_wb_data [27]", "zipjiffies.v:85.26-85.35"],
-    ["controllability", "r_counter [27]", "zipjiffies.v:93.18-93.27"],
-    ["observability", "till_wb [0]", "zipjiffies.v:97.24-97.31"]
+    ["observability", "i_wb_data [0]", "zipjiffies.v:80.25-80.34", "0.016, SCOAP 793"],
+    ["observability", "i_wb_we", "zipjiffies.v:79.36-79.43", "0.062, SCOAP 793"],
+    ["controllability", "int_now", "zipjiffies.v:95.28-95.35", "2.1e-09, SCOAP 3 for a 0 and 25799 for a 1"],
+    ["controllability", "o_wb_data [27]", "zipjiffies.v:85.26-85.35", "0.0005, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "r_counter [27]", "zipjiffies.v:93.18-93.27", "0.0005, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "till_wb [0]", "zipjiffies.v:97.24-97.31", "0.016, SCOAP 784"]
    ],
    "zipsystem": [
-    ["observability", "ACCOUNTING_COUNTERS.uic_data [0]", ""],
-    ["observability", "ACCOUNTING_COUNTERS.uoc_data [0]", ""],
-    ["observability", "ACCOUNTING_COUNTERS.upc_data [0]", ""],
-    ["controllability", "cmd_clear_cache", "zipsystem.v:455.39-455.54"],
-    ["controllability", "cmd_halt", "zipsystem.v:455.19-455.27"],
-    ["controllability", "cpu_halt", "zipsystem.v:461.20-461.28"]
+    ["observability", "ACCOUNTING_COUNTERS.uic_data [0]", "", "2.4e-05, SCOAP 69"],
+    ["observability", "ACCOUNTING_COUNTERS.uoc_data [0]", "", "3.1e-05, SCOAP 69"],
+    ["observability", "ACCOUNTING_COUNTERS.upc_data [0]", "", "2.7e-05, SCOAP 69"],
+    ["controllability", "cmd_clear_cache", "zipsystem.v:455.39-455.54", "4e-05, SCOAP 4 for a 0 and 44 for a 1"],
+    ["controllability", "cmd_halt", "zipsystem.v:455.19-455.27", "0.00097, SCOAP 41 for a 0 and 3 for a 1"],
+    ["controllability", "cpu_halt", "zipsystem.v:461.20-461.28", "0.00097, SCOAP 41 for a 0 and 3 for a 1"]
    ],
    "ziptimer": [
-    ["controllability", "GEN_RELOAD.r_auto_reload", ""],
-    ["controllability", "GEN_RELOAD.r_interval_count [0]", ""],
-    ["observability", "GEN_RELOAD.r_interval_count [0]", ""],
-    ["observability", "i_wb_data [0]", "ziptimer.v:83.23-83.32"],
-    ["observability", "interval_count [0]", "ziptimer.v:103.18-103.32"],
-    ["controllability", "o_int", "ziptimer.v:90.15-90.20"],
-    ["controllability", "o_int", "ziptimer.v:90.15-90.20"],
-    ["controllability", "o_wb_data [30]", "ziptimer.v:88.24-88.33"],
-    ["observability", "r_running", "ziptimer.v:96.8-96.17"],
-    ["controllability", "r_value [30]", "ziptimer.v:98.17-98.24"],
-    ["observability", "r_zero", "ziptimer.v:97.8-97.22"],
-    ["observability", "r_zero", "ziptimer.v:97.8-97.22"]
+    ["controllability", "GEN_RELOAD.r_auto_reload", "", "0.47, SCOAP 3 for a 0 and 10 for a 1"],
+    ["controllability", "GEN_RELOAD.r_interval_count [0]", "", "0.47, SCOAP 3 for a 0 and 7 for a 1"],
+    ["observability", "GEN_RELOAD.r_interval_count [0]", "", "0.0021, SCOAP 29"],
+    ["observability", "i_wb_data [0]", "ziptimer.v:83.23-83.32", "0.12, SCOAP 6"],
+    ["observability", "interval_count [0]", "ziptimer.v:103.18-103.32", "0.0021, SCOAP 29"],
+    ["controllability", "o_int", "ziptimer.v:90.15-90.20", "0.0093, SCOAP 5 for a 0 and 107 for a 1"],
+    ["controllability", "o_int", "ziptimer.v:90.15-90.20", "0.0093, SCOAP 5 for a 0 and 107 for a 1"],
+    ["controllability", "o_wb_data [30]", "ziptimer.v:88.24-88.33", "0.47, SCOAP 3 for a 0 and 7 for a 1"],
+    ["observability", "r_running", "ziptimer.v:96.8-96.17", "0.094, SCOAP 7"],
+    ["controllability", "r_value [30]", "ziptimer.v:98.17-98.24", "0.47, SCOAP 3 for a 0 and 7 for a 1"],
+    ["observability", "r_zero", "ziptimer.v:97.8-97.22", "0.016, SCOAP 16"],
+    ["observability", "r_zero", "ziptimer.v:97.8-97.22", "0.018, SCOAP 14"]
    ]
   },
   "unused": {

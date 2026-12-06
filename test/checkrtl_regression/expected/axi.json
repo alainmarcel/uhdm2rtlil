@@ -5,52 +5,53 @@
  "violations": 42,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 99,
  "rules": {"dftscore": 6, "testability": 18, "undriven": 2, "unused": 16},
  "findings": {
   "dftscore": {
    "axi_id_remap": [
-    ["module", "state_q [0]", "axi_id_remap.sv:203.61-203.68"]
+    ["module", "state_q [0]", "axi_id_remap.sv:203.61-203.68", "score 97, rank 3 of 7, all 7 flip-flop bits are ready for scan, controllability 0.97, observability 0.91"]
    ],
    "axi_id_remap_table": [
-    ["module", "table_q [0]", "axi_id_remap.sv:566.40-566.47"]
+    ["module", "table_q [0]", "axi_id_remap.sv:566.40-566.47", "score 94, rank 2 of 7, all 32 flip-flop bits are ready for scan, controllability 0.90, observability 0.85"]
    ],
    "axi_xbar": [
-    ["module", "clk_i", "axi_xbar.sv:68.73-68.78"]
+    ["module", "clk_i", "axi_xbar.sv:68.73-68.78", "score 100, rank 4 of 7, no flip-flop, controllability 1.00, observability 1.00"]
    ],
    "axi_xbar_unmuxed": [
-    ["module", "clk_i", "axi_xbar_unmuxed.sv:56.73-56.78"]
+    ["module", "clk_i", "axi_xbar_unmuxed.sv:56.73-56.78", "score 100, rank 5 of 7, no flip-flop, controllability 1.00, observability 1.00"]
    ],
    "axi_xp_bound": [
-    ["design", "clk_i", "axi_xp_bound.sv:42.15-42.20"]
+    ["design", "clk_i", "axi_xp_bound.sv:42.15-42.20", "score 99, scan 1.00 (142 of 142 bits), controllability 0.99, observability 0.98, modules 7"]
    ],
    "cc_lzc": [
-    ["module", "in_i [0]", "cc_lzc.sv:28.31-28.35"]
+    ["module", "in_i [0]", "cc_lzc.sv:28.31-28.35", "score 86, rank 1 of 7, no flip-flop, controllability 0.88, observability 0.56"]
    ]
   },
   "testability": {
    "axi_id_remap": [
-    ["observability", "ar_id_d [0]", "axi_id_remap.sv:204.9-204.16"],
-    ["observability", "ar_id_q [0]", "axi_id_remap.sv:204.18-204.25"],
-    ["controllability", "ar_prio_d", "axi_id_remap.sv:206.9-206.18"],
-    ["observability", "aw_id_d [0]", "axi_id_remap.sv:205.9-205.16"],
-    ["controllability", "state_d [0]", "axi_id_remap.sv:203.52-203.59"],
-    ["controllability", "state_q [0]", "axi_id_remap.sv:203.61-203.68"]
+    ["observability", "ar_id_d [0]", "axi_id_remap.sv:204.9-204.16", "0.014, SCOAP 38"],
+    ["observability", "ar_id_q [0]", "axi_id_remap.sv:204.18-204.25", "0.014, SCOAP 34"],
+    ["controllability", "ar_prio_d", "axi_id_remap.sv:206.9-206.18", "0.49, SCOAP 6 for a 0 and 30 for a 1"],
+    ["observability", "aw_id_d [0]", "axi_id_remap.sv:205.9-205.16", "0.02, SCOAP 41"],
+    ["controllability", "state_d [0]", "axi_id_remap.sv:203.52-203.59", "0.42, SCOAP 6 for a 0 and 24 for a 1"],
+    ["controllability", "state_q [0]", "axi_id_remap.sv:203.61-203.68", "0.42, SCOAP 4 for a 0 and 28 for a 1"]
    ],
    "axi_id_remap_table": [
-    ["controllability", "exists_full_o", "axi_id_remap.sv:543.19-543.32"],
-    ["observability", "exists_inp_id_i [0]", "axi_id_remap.sv:536.19-536.34"],
-    ["controllability", "free_o [0]", "axi_id_remap.sv:520.19-520.25"],
-    ["controllability", "match [0]", "axi_id_remap.sv:589.11-589.16"],
-    ["observability", "pop_oup_id_i [0]", "axi_id_remap.sv:549.19-549.31"],
-    ["observability", "push_oup_id_i [0]", "axi_id_remap.sv:533.19-533.32"]
+    ["controllability", "exists_full_o", "axi_id_remap.sv:543.19-543.32", "0.6, SCOAP 102 for a 0 and 531 for a 1"],
+    ["observability", "exists_inp_id_i [0]", "axi_id_remap.sv:536.19-536.34", "0.031, SCOAP 39"],
+    ["controllability", "free_o [0]", "axi_id_remap.sv:520.19-520.25", "0.84, SCOAP 232 for a 0 and 13 for a 1"],
+    ["controllability", "match [0]", "axi_id_remap.sv:589.11-589.16", "0.12, SCOAP 7 for a 0 and 40 for a 1"],
+    ["observability", "pop_oup_id_i [0]", "axi_id_remap.sv:549.19-549.31", "0.25, SCOAP 224"],
+    ["observability", "push_oup_id_i [0]", "axi_id_remap.sv:533.19-533.32", "0.088, SCOAP 245"]
    ],
    "cc_lzc": [
-    ["controllability", "cnt_o [1]", "cc_lzc.sv:30.31-30.36"],
-    ["controllability", "empty_o", "cc_lzc.sv:32.31-32.38"],
-    ["observability", "gen_lzc.in_tmp [3]", ""],
-    ["observability", "gen_lzc.index_nodes [4]", ""],
-    ["controllability", "gen_lzc.sel_nodes [0]", ""],
-    ["observability", "in_i [3]", "cc_lzc.sv:28.31-28.35"]
+    ["controllability", "cnt_o [1]", "cc_lzc.sv:30.31-30.36", "0.81, SCOAP 7 for a 0 and 8 for a 1"],
+    ["controllability", "empty_o", "cc_lzc.sv:32.31-32.38", "0.34, SCOAP 4 for a 0 and 8 for a 1"],
+    ["observability", "gen_lzc.in_tmp [3]", "", "0.12, SCOAP 7"],
+    ["observability", "gen_lzc.index_nodes [4]", "", "0.25, SCOAP 5"],
+    ["controllability", "gen_lzc.sel_nodes [0]", "", "0.34, SCOAP 7 for a 0 and 3 for a 1"],
+    ["observability", "in_i [3]", "cc_lzc.sv:28.31-28.35", "0.12, SCOAP 7"]
    ]
   },
   "undriven": {

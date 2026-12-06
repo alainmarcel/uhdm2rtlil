@@ -5,6 +5,7 @@
  "violations": 281,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 85,
  "rules": {"cdc": 14, "cdcbus": 28, "dftscore": 6, "dftx": 6, "oneclock": 4, "rstenable": 6, "rststyle": 6, "stuck": 16, "testability": 113, "undriven": 3, "unused": 60, "xctrl": 19},
  "findings": {
   "cdc": {
@@ -79,20 +80,20 @@
   },
   "dftscore": {
    "hbmc_iobuf": [
-    ["module", "iserdes_o [0]", "hbmc_iobuf.v:47.29-47.38"]
+    ["module", "iserdes_o [0]", "hbmc_iobuf.v:47.29-47.38", "score 50, rank 2 of 35, 6 of 6 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 6), controllability 1.00, observability 1.00"]
    ],
    "hbmc_tl_port": [
-    ["module", "rdata_q [0]", "hbmc_tl_port.sv:306.30-306.37"],
-    ["module", "rdata_q [0]", "hbmc_tl_port.sv:306.30-306.37"]
+    ["module", "rdata_q [0]", "hbmc_tl_port.sv:306.30-306.37", "score 48, rank 1 of 35, 32 of 34 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 32), controllability 0.95, observability 0.85"],
+    ["module", "rdata_q [0]", "hbmc_tl_port.sv:306.30-306.37", "score 77, rank 5 of 35, 32 of 89 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 32), controllability 0.96, observability 0.85"]
    ],
    "hyperram": [
-    ["design", "clk_i", "hyperram.sv:17.21-17.26"]
+    ["design", "clk_i", "hyperram.sv:17.21-17.26", "score 85, scan 0.86 (1313 of 1519 bits), controllability 0.93, observability 0.74, modules 35"]
    ],
    "hyperram_rdbuf": [
-    ["module", "woffset [9]", "hyperram_rdbuf.sv:156.34-156.41"]
+    ["module", "woffset [9]", "hyperram_rdbuf.sv:156.34-156.41", "score 55, rank 3 of 35, 44 of 124 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 44), controllability 0.73, observability 0.19"]
    ],
    "prim_fifo_sync_cnt": [
-    ["module", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39"]
+    ["module", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39", "score 75, rank 4 of 35, all 6 flip-flop bits are ready for scan, controllability 0.48, observability 0.52"]
    ]
   },
   "dftx": {
@@ -165,145 +166,145 @@
   },
   "testability": {
    "hbmc_ctrl": [
-    ["observability", "hb_recov_data_vld", "hbmc_ctrl.v:312.21-312.38"],
-    ["observability", "mem_access", "hbmc_ctrl.v:294.41-294.51"],
-    ["controllability", "rd_done", "hbmc_ctrl.v:614.25-614.32"],
-    ["observability", "state [0]", "hbmc_ctrl.v:804.25-804.39"],
-    ["controllability", "state [1]", "hbmc_ctrl.v:804.25-804.39"],
-    ["controllability", "wr_done", "hbmc_ctrl.v:518.25-518.32"]
+    ["observability", "hb_recov_data_vld", "hbmc_ctrl.v:312.21-312.38", "4.4e-07, SCOAP inf"],
+    ["observability", "mem_access", "hbmc_ctrl.v:294.41-294.51", "0.5, SCOAP 2"],
+    ["controllability", "rd_done", "hbmc_ctrl.v:614.25-614.32", "2.2e-11, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "state [0]", "hbmc_ctrl.v:804.25-804.39", "0.5, SCOAP 3"],
+    ["controllability", "state [1]", "hbmc_ctrl.v:804.25-804.39", "5.2e-12, SCOAP 3 for a 0 and 1400061 for a 1"],
+    ["controllability", "wr_done", "hbmc_ctrl.v:518.25-518.32", "2.2e-17, SCOAP 4 for a 0 and inf for a 1"]
    ],
    "hbmc_dfifo": [
-    ["observability", "fifo_rd_ena", "hbmc_dfifo.sv:22.45-22.56"],
-    ["observability", "fifo_rdata [0]", "hbmc_dfifo.sv:28.37-28.47"],
-    ["observability", "fifo_rdata_half_sel", "hbmc_dfifo.sv:30.9-30.28"],
-    ["controllability", "fifo_rready", "hbmc_dfifo.sv:29.35-29.46"]
+    ["observability", "fifo_rd_ena", "hbmc_dfifo.sv:22.45-22.56", "0.5, SCOAP 6"],
+    ["observability", "fifo_rdata [0]", "hbmc_dfifo.sv:28.37-28.47", "0.5, SCOAP 5"],
+    ["observability", "fifo_rdata_half_sel", "hbmc_dfifo.sv:30.9-30.28", "0.5, SCOAP 2"],
+    ["controllability", "fifo_rready", "hbmc_dfifo.sv:29.35-29.46", "0.81, SCOAP 2 for a 0 and 12 for a 1"]
    ],
    "hbmc_dru": [
-    ["observability", "data_2 [0]", "hbmc_dru.v:183.21-183.27"],
-    ["observability", "data_mux_2 [0]", "hbmc_dru.v:160.21-160.31"],
-    ["observability", "data_oversampled [2]", "hbmc_dru.v:114.29-114.45"],
-    ["controllability", "data_valid", "hbmc_dru.v:310.21-310.31"],
-    ["controllability", "rwds_error", "hbmc_dru.v:118.29-118.39"],
-    ["controllability", "temp_valid [1]", "hbmc_dru.v:309.21-309.31"]
+    ["observability", "data_2 [0]", "hbmc_dru.v:183.21-183.27", "3.1e-05, SCOAP 125"],
+    ["observability", "data_mux_2 [0]", "hbmc_dru.v:160.21-160.31", "0.00043, SCOAP 63"],
+    ["observability", "data_oversampled [2]", "hbmc_dru.v:114.29-114.45", "0.00043, SCOAP 66"],
+    ["controllability", "data_valid", "hbmc_dru.v:310.21-310.31", "0.38, SCOAP 3 for a 0 and 38 for a 1"],
+    ["controllability", "rwds_error", "hbmc_dru.v:118.29-118.39", "6e-15, SCOAP 3 for a 0 and 42 for a 1"],
+    ["controllability", "temp_valid [1]", "hbmc_dru.v:309.21-309.31", "0.17, SCOAP 3 for a 0 and 90 for a 1"]
    ],
    "hbmc_tl_port": [
-    ["controllability", "rdbuf_hit", "hbmc_tl_port.sv:89.9-89.18"],
-    ["controllability", "rdbuf_re", "hbmc_tl_port.sv:90.9-90.17"],
-    ["controllability", "rdbuf_re", "hbmc_tl_port.sv:90.9-90.17"],
-    ["controllability", "rdbuf_set", "hbmc_tl_port.sv:158.8-158.17"],
-    ["controllability", "rdbuf_set", "hbmc_tl_port.sv:158.8-158.17"],
-    ["observability", "tl_req_fifo_depth [1]", "hbmc_tl_port.sv:234.31-234.48"],
-    ["observability", "tl_req_fifo_depth [1]", "hbmc_tl_port.sv:234.31-234.48"],
-    ["observability", "tl_req_fifo_le1", "hbmc_tl_port.sv:84.9-84.24"],
-    ["observability", "tl_req_fifo_le1", "hbmc_tl_port.sv:84.9-84.24"],
-    ["observability", "ufifo_rd_last", "hbmc_tl_port.sv:74.39-74.52"],
-    ["observability", "ufifo_rd_last", "hbmc_tl_port.sv:74.39-74.52"],
-    ["controllability", "wr_notify_o", "hbmc_tl_port.sv:45.39-45.50"]
+    ["controllability", "rdbuf_hit", "hbmc_tl_port.sv:89.9-89.18", "0.2, SCOAP 2 for a 0 and 8 for a 1"],
+    ["controllability", "rdbuf_re", "hbmc_tl_port.sv:90.9-90.17", "0.017, SCOAP 2 for a 0 and 26 for a 1"],
+    ["controllability", "rdbuf_re", "hbmc_tl_port.sv:90.9-90.17", "0.017, SCOAP 2 for a 0 and 26 for a 1"],
+    ["controllability", "rdbuf_set", "hbmc_tl_port.sv:158.8-158.17", "0.017, SCOAP 3 for a 0 and 28 for a 1"],
+    ["controllability", "rdbuf_set", "hbmc_tl_port.sv:158.8-158.17", "0.017, SCOAP 3 for a 0 and 28 for a 1"],
+    ["observability", "tl_req_fifo_depth [1]", "hbmc_tl_port.sv:234.31-234.48", "0.00085, SCOAP 29"],
+    ["observability", "tl_req_fifo_depth [1]", "hbmc_tl_port.sv:234.31-234.48", "0.00085, SCOAP 29"],
+    ["observability", "tl_req_fifo_le1", "hbmc_tl_port.sv:84.9-84.24", "0.0017, SCOAP 26"],
+    ["observability", "tl_req_fifo_le1", "hbmc_tl_port.sv:84.9-84.24", "0.0017, SCOAP 26"],
+    ["observability", "ufifo_rd_last", "hbmc_tl_port.sv:74.39-74.52", "0.0044, SCOAP 33"],
+    ["observability", "ufifo_rd_last", "hbmc_tl_port.sv:74.39-74.52", "0.0044, SCOAP 33"],
+    ["controllability", "wr_notify_o", "hbmc_tl_port.sv:45.39-45.50", "0.094, SCOAP 4 for a 0 and 28 for a 1"]
    ],
    "hbmc_tl_top": [
-    ["observability", "cmd_rdata [0]", "hbmc_tl_top.sv:416.32-416.41"],
-    ["observability", "cmd_seq_dst [0]", "hbmc_tl_top.sv:414.32-414.43"],
-    ["controllability", "tag_rdata_valid_d", "hbmc_tl_top.sv:588.28-588.45"],
-    ["controllability", "tag_rdata_valid_q", "hbmc_tl_top.sv:588.9-588.26"],
-    ["observability", "ufifo_all_rd_ena [0]", "hbmc_tl_top.sv:251.24-251.40"],
-    ["controllability", "ufifo_rd_ena", "hbmc_tl_top.sv:148.30-148.42"]
+    ["observability", "cmd_rdata [0]", "hbmc_tl_top.sv:416.32-416.41", "0.25, SCOAP 5"],
+    ["observability", "cmd_seq_dst [0]", "hbmc_tl_top.sv:414.32-414.43", "0.25, SCOAP 5"],
+    ["controllability", "tag_rdata_valid_d", "hbmc_tl_top.sv:588.28-588.45", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "tag_rdata_valid_q", "hbmc_tl_top.sv:588.9-588.26", "0.81, SCOAP 4 for a 0 and 8 for a 1"],
+    ["observability", "ufifo_all_rd_ena [0]", "hbmc_tl_top.sv:251.24-251.40", "0.5, SCOAP 2"],
+    ["controllability", "ufifo_rd_ena", "hbmc_tl_top.sv:148.30-148.42", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ],
    "hbmc_ufifo": [
-    ["observability", "fifo_wdata_half_sel", "hbmc_ufifo.sv:35.9-35.28"],
-    ["observability", "fifo_wr_ena", "hbmc_ufifo.sv:17.41-17.52"],
-    ["controllability", "fifo_wvalid", "hbmc_ufifo.sv:34.22-34.33"]
+    ["observability", "fifo_wdata_half_sel", "hbmc_ufifo.sv:35.9-35.28", "0.5, SCOAP 2"],
+    ["observability", "fifo_wr_ena", "hbmc_ufifo.sv:17.41-17.52", "0.5, SCOAP 4"],
+    ["controllability", "fifo_wvalid", "hbmc_ufifo.sv:34.22-34.33", "0.81, SCOAP 2 for a 0 and 12 for a 1"]
    ],
    "hyperram_rdbuf": [
-    ["controllability", "ur_buf [1]", "hyperram_rdbuf.sv:142.24-142.30"],
-    ["controllability", "ur_valid_all [2]", "hyperram_rdbuf.sv:141.20-141.32"],
-    ["controllability", "valid_all [2]", "hyperram_rdbuf.sv:89.21-89.30"],
-    ["observability", "woffset [0]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["observability", "write_i", "hyperram_rdbuf.sv:55.31-55.38"],
-    ["observability", "wseq_i [0]", "hyperram_rdbuf.sv:56.31-56.37"]
+    ["controllability", "ur_buf [1]", "hyperram_rdbuf.sv:142.24-142.30", "2.3e-06, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "ur_valid_all [2]", "hyperram_rdbuf.sv:141.20-141.32", "9e-07, SCOAP 10 for a 0 and inf for a 1"],
+    ["controllability", "valid_all [2]", "hyperram_rdbuf.sv:89.21-89.30", "9e-07, SCOAP 6 for a 0 and inf for a 1"],
+    ["observability", "woffset [0]", "hyperram_rdbuf.sv:156.34-156.41", "6.8e-09, SCOAP 2622"],
+    ["observability", "write_i", "hyperram_rdbuf.sv:55.31-55.38", "1.8e-08, SCOAP 2488"],
+    ["observability", "wseq_i [0]", "hyperram_rdbuf.sv:56.31-56.37", "1.8e-08, SCOAP 2488"]
    ],
    "hyperram_wrbuf": [
-    ["controllability", "burst_max", "hyperram_wrbuf.sv:151.6-151.15"],
-    ["observability", "contig_above", "hyperram_wrbuf.sv:107.6-107.18"],
-    ["observability", "exp_addr [0]", "hyperram_wrbuf.sv:96.19-96.27"],
-    ["observability", "next_addr [2]", "hyperram_wrbuf.sv:104.18-104.27"],
-    ["controllability", "next_len [3]", "hyperram_wrbuf.sv:123.28-123.36"],
-    ["controllability", "wr_timer [4]", "hyperram_wrbuf.sv:92.20-92.28"]
+    ["controllability", "burst_max", "hyperram_wrbuf.sv:151.6-151.15", "4.1e-10, SCOAP 20 for a 0 and 3239 for a 1"],
+    ["observability", "contig_above", "hyperram_wrbuf.sv:107.6-107.18", "0.013, SCOAP 85"],
+    ["observability", "exp_addr [0]", "hyperram_wrbuf.sv:96.19-96.27", "3.2e-07, SCOAP 478"],
+    ["observability", "next_addr [2]", "hyperram_wrbuf.sv:104.18-104.27", "3.2e-07, SCOAP 497"],
+    ["controllability", "next_len [3]", "hyperram_wrbuf.sv:123.28-123.36", "5.9e-09, SCOAP 20 for a 0 and 3151 for a 1"],
+    ["controllability", "wr_timer [4]", "hyperram_wrbuf.sv:92.20-92.28", "2.1e-06, SCOAP 200 for a 0 and 20 for a 1"]
    ],
    "prim_arbiter_fixed": [
-    ["observability", "data_i [0]", "prim_arbiter_fixed.sv:32.28-32.34"],
-    ["observability", "data_i[0] [0]", "prim_arbiter_fixed.sv:32.28-32.34"],
-    ["controllability", "gen_normal_case.gnt_tree [1]", ""],
-    ["controllability", "gen_normal_case.req_tree [0]", ""],
-    ["controllability", "gnt_o [0]", "prim_arbiter_fixed.sv:33.28-33.33"],
-    ["observability", "ready_i", "prim_arbiter_fixed.sv:38.28-38.35"]
+    ["observability", "data_i [0]", "prim_arbiter_fixed.sv:32.28-32.34", "0.5, SCOAP 5"],
+    ["observability", "data_i[0] [0]", "prim_arbiter_fixed.sv:32.28-32.34", "0.5, SCOAP 5"],
+    ["controllability", "gen_normal_case.gnt_tree [1]", "", "0.7, SCOAP 5 for a 0 and 12 for a 1"],
+    ["controllability", "gen_normal_case.req_tree [0]", "", "0.81, SCOAP 5 for a 0 and 4 for a 1"],
+    ["controllability", "gnt_o [0]", "prim_arbiter_fixed.sv:33.28-33.33", "0.7, SCOAP 5 for a 0 and 12 for a 1"],
+    ["observability", "ready_i", "prim_arbiter_fixed.sv:38.28-38.35", "0.38, SCOAP 10"]
    ],
    "prim_fifo_async": [
-    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57"],
-    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57"],
-    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57"],
-    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65"],
-    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65"],
-    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65"],
-    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49"],
-    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49"],
-    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49"],
-    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44"],
-    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44"],
-    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44"],
-    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45"],
-    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45"],
-    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45"],
-    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34"],
-    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34"],
-    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34"]
+    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57", "0.2, SCOAP 10 for a 0 and 101 for a 1"],
+    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57", "0.34, SCOAP 10 for a 0 and 71 for a 1"],
+    ["controllability", "empty_rclk", "prim_fifo_async.sv:46.47-46.57", "0.54, SCOAP 10 for a 0 and 46 for a 1"],
+    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65", "0.22, SCOAP 45"],
+    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65", "0.23, SCOAP 49"],
+    ["observability", "fifo_rptr_gray_sync [0]", "prim_fifo_async.sv:42.46-42.65", "0.24, SCOAP 53"],
+    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49", "0.22, SCOAP 31"],
+    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49", "0.23, SCOAP 31"],
+    ["observability", "fifo_wptr_d [0]", "prim_fifo_async.sv:39.38-39.49", "0.24, SCOAP 31"],
+    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44", "0.22, SCOAP 46"],
+    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44", "0.23, SCOAP 52"],
+    ["observability", "fifo_wptr_gray_sync [0]", "prim_fifo_async.sv:42.25-42.44", "0.24, SCOAP 57"],
+    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45", "0.2, SCOAP 16 for a 0 and 101 for a 1"],
+    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45", "0.34, SCOAP 15 for a 0 and 71 for a 1"],
+    ["controllability", "full_rclk", "prim_fifo_async.sv:46.36-46.45", "0.54, SCOAP 14 for a 0 and 46 for a 1"],
+    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34", "0.2, SCOAP 10 for a 0 and 51 for a 1"],
+    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34", "0.34, SCOAP 10 for a 0 and 42 for a 1"],
+    ["controllability", "full_wclk", "prim_fifo_async.sv:46.25-46.34", "0.54, SCOAP 10 for a 0 and 33 for a 1"]
    ],
    "prim_fifo_sync": [
-    ["controllability", "gen_normal_fifo.empty", ""],
-    ["controllability", "gen_normal_fifo.empty", ""],
-    ["controllability", "gen_normal_fifo.empty", ""],
-    ["observability", "gen_normal_fifo.fifo_empty", ""],
-    ["observability", "gen_normal_fifo.fifo_empty", ""],
-    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
-    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
-    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
-    ["controllability", "gen_normal_fifo.fifo_incr_rptr", ""],
-    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
-    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
-    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
-    ["controllability", "gen_normal_fifo.fifo_incr_wptr", ""],
-    ["observability", "gen_normal_fifo.fifo_rptr [0]", ""],
-    ["observability", "gen_normal_fifo.fifo_wptr [0]", ""],
-    ["observability", "gen_normal_fifo.fifo_wptr [0]", ""],
-    ["controllability", "rdata_o [0]", "prim_fifo_sync.sv:29.27-29.34"],
-    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35"],
-    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35"],
-    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35"],
-    ["observability", "wdata_i", "prim_fifo_sync.sv:25.27-25.34"],
-    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34"],
-    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34"],
-    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34"]
+    ["controllability", "gen_normal_fifo.empty", "", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "gen_normal_fifo.empty", "", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "gen_normal_fifo.empty", "", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["observability", "gen_normal_fifo.fifo_empty", "", "0.25, SCOAP 9"],
+    ["observability", "gen_normal_fifo.fifo_empty", "", "0.25, SCOAP 9"],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", "", "0.34, SCOAP 3 for a 0 and 34 for a 1"],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", "", "0.45, SCOAP 3 for a 0 and 35 for a 1"],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", "", "0.45, SCOAP 3 for a 0 and 35 for a 1"],
+    ["controllability", "gen_normal_fifo.fifo_incr_rptr", "", "0.45, SCOAP 3 for a 0 and 35 for a 1"],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", "", "0.34, SCOAP 3 for a 0 and 34 for a 1"],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", "", "0.34, SCOAP 3 for a 0 and 34 for a 1"],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", "", "0.34, SCOAP 3 for a 0 and 34 for a 1"],
+    ["controllability", "gen_normal_fifo.fifo_incr_wptr", "", "0.34, SCOAP 3 for a 0 and 34 for a 1"],
+    ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.12, SCOAP 6578"],
+    ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0052, SCOAP 6688"],
+    ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.012, SCOAP 177"],
+    ["controllability", "rdata_o [0]", "prim_fifo_sync.sv:29.27-29.34", "0.76, SCOAP 2 for a 0 and 234 for a 1"],
+    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35", "0.19, SCOAP 34"],
+    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35", "0.19, SCOAP 34"],
+    ["observability", "rready_i", "prim_fifo_sync.sv:28.27-28.35", "0.19, SCOAP 34"],
+    ["observability", "wdata_i", "prim_fifo_sync.sv:25.27-25.34", "0.19, SCOAP 7"],
+    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34", "0.021, SCOAP 6688"],
+    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34", "0.19, SCOAP 7"],
+    ["observability", "wdata_i [0]", "prim_fifo_sync.sv:25.27-25.34", "0.19, SCOAP 7"]
    ],
    "prim_fifo_sync_cnt": [
-    ["controllability", "full_o", "prim_fifo_sync_cnt.sv:27.16-27.22"],
-    ["observability", "incr_rptr_i", "prim_fifo_sync_cnt.sv:23.9-23.20"],
-    ["observability", "incr_rptr_i", "prim_fifo_sync_cnt.sv:23.9-23.20"],
-    ["controllability", "rptr_o", "prim_fifo_sync_cnt.sv:26.27-26.33"],
-    ["controllability", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
-    ["controllability", "rptr_wrap_set", "prim_fifo_sync_cnt.sv:50.24-50.37"],
-    ["observability", "rptr_wrap_set_cnt [1]", "prim_fifo_sync_cnt.sv:38.41-38.58"],
-    ["observability", "rptr_wrap_set_cnt [2]", "prim_fifo_sync_cnt.sv:38.41-38.58"],
-    ["controllability", "wptr_o", "prim_fifo_sync_cnt.sv:25.27-25.33"],
-    ["controllability", "wptr_wrap_set", "prim_fifo_sync_cnt.sv:50.9-50.22"],
-    ["observability", "wptr_wrap_set_cnt [1]", "prim_fifo_sync_cnt.sv:37.41-37.58"],
-    ["observability", "wptr_wrap_set_cnt [2]", "prim_fifo_sync_cnt.sv:37.41-37.58"]
+    ["controllability", "full_o", "prim_fifo_sync_cnt.sv:27.16-27.22", "0.16, SCOAP 10 for a 0 and 76 for a 1"],
+    ["observability", "incr_rptr_i", "prim_fifo_sync_cnt.sv:23.9-23.20", "0.21, SCOAP 7"],
+    ["observability", "incr_rptr_i", "prim_fifo_sync_cnt.sv:23.9-23.20", "0.25, SCOAP 7"],
+    ["controllability", "rptr_o", "prim_fifo_sync_cnt.sv:26.27-26.33", "0.59, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "rptr_wrap_cnt_q [0]", "prim_fifo_sync_cnt.sv:38.24-38.39", "0.59, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "rptr_wrap_set", "prim_fifo_sync_cnt.sv:50.24-50.37", "0.094, SCOAP 2 for a 0 and 42 for a 1"],
+    ["observability", "rptr_wrap_set_cnt [1]", "prim_fifo_sync_cnt.sv:38.41-38.58", "0.16, SCOAP 25"],
+    ["observability", "rptr_wrap_set_cnt [2]", "prim_fifo_sync_cnt.sv:38.41-38.58", "0.0034, SCOAP 68"],
+    ["controllability", "wptr_o", "prim_fifo_sync_cnt.sv:25.27-25.33", "0.59, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "wptr_wrap_set", "prim_fifo_sync_cnt.sv:50.9-50.22", "0.094, SCOAP 2 for a 0 and 42 for a 1"],
+    ["observability", "wptr_wrap_set_cnt [1]", "prim_fifo_sync_cnt.sv:37.41-37.58", "0.16, SCOAP 25"],
+    ["observability", "wptr_wrap_set_cnt [2]", "prim_fifo_sync_cnt.sv:37.41-37.58", "0.0034, SCOAP 68"]
    ],
    "prim_generic_ram_1p": [
-    ["observability", "wdata_i", "prim_generic_ram_1p.sv:22.28-22.35"],
-    ["observability", "wmask", "prim_generic_ram_1p.sv:49.25-49.30"],
-    ["observability", "wmask_i", "prim_generic_ram_1p.sv:23.28-23.35"]
+    ["observability", "wdata_i", "prim_generic_ram_1p.sv:22.28-22.35", "0.12, SCOAP 5"],
+    ["observability", "wmask", "prim_generic_ram_1p.sv:49.25-49.30", "0.12, SCOAP 3"],
+    ["observability", "wmask_i", "prim_generic_ram_1p.sv:23.28-23.35", "0.12, SCOAP 4"]
    ],
    "tlul_fifo_sync": [
-    ["observability", "tl_d_i [17]", "tlul_fifo_sync.sv:22.29-22.35"]
+    ["observability", "tl_d_i [17]", "tlul_fifo_sync.sv:22.29-22.35", "0.12, SCOAP 5"]
    ]
   },
   "undriven": {

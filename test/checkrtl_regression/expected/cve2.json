@@ -5,6 +5,7 @@
  "violations": 289,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 41,
  "rules": {"combloop": 1, "depth": 19, "dftclk": 1, "dftlatch": 1, "dftscan": 65, "dftscore": 6, "dftx": 2, "initonly": 1, "latch": 1, "portwidth": 1, "testability": 135, "undriven": 7, "unused": 49},
  "findings": {
   "combloop": {
@@ -150,22 +151,22 @@
   },
   "dftscore": {
    "cve2_controller": [
-    ["module", "ctrl_fsm_cs [0]", "cve2_controller.sv:111.14-111.25"]
+    ["module", "ctrl_fsm_cs [0]", "cve2_controller.sv:111.14-111.25", "score 11, rank 1 of 31, 12 of 12 flip-flop bits are off scan (dftclk 12, dftrst 0, dftx 0), controllability 0.38, observability 0.06"]
    ],
    "cve2_cs_registers": [
-    ["module", "mcountinhibit_q [0]", "cve2_cs_registers.sv:208.49-208.64"]
+    ["module", "mcountinhibit_q [0]", "cve2_cs_registers.sv:208.49-208.64", "score 28, rank 2 of 31, 15 of 15 flip-flop bits are off scan (dftclk 15, dftrst 0, dftx 12), controllability 0.95, observability 0.17"]
    ],
    "cve2_fetch_fifo": [
-    ["module", "valid_q [0]", "cve2_fetch_fifo.sv:46.40-46.47"]
+    ["module", "valid_q [0]", "cve2_fetch_fifo.sv:46.40-46.47", "score 33, rank 4 of 31, 133 of 133 flip-flop bits are off scan (dftclk 133, dftrst 0, dftx 0), controllability 0.97, observability 0.33"]
    ],
    "cve2_if_stage": [
-    ["module", "illegal_c_insn_id_o", "cve2_if_stage.sv:44.39-44.58"]
+    ["module", "illegal_c_insn_id_o", "cve2_if_stage.sv:44.39-44.58", "score 35, rank 5 of 31, 118 of 118 flip-flop bits are off scan (dftclk 118, dftrst 0, dftx 0), controllability 0.98, observability 0.41"]
    ],
    "cve2_multdiv_fast": [
-    ["module", "div_by_zero_q", "cve2_multdiv_fast.sv:80.31-80.44"]
+    ["module", "div_by_zero_q", "cve2_multdiv_fast.sv:80.31-80.44", "score 32, rank 3 of 31, 75 of 75 flip-flop bits are off scan (dftclk 75, dftrst 0, dftx 0), controllability 0.85, observability 0.42"]
    ],
    "cve2_top_tracing": [
-    ["design", "clk_i", "cve2_top_tracing.sv:17.40-17.45"]
+    ["design", "clk_i", "cve2_top_tracing.sv:17.40-17.45", "score 41, scan 0.01 (34 of 2480 bits), controllability 0.96, observability 0.65, modules 31"]
    ]
   },
   "dftx": {
@@ -191,179 +192,179 @@
   },
   "testability": {
    "cve2_alu": [
-    ["controllability", "adder_op_a_shift3", "cve2_alu.sv:51.16-51.33"],
-    ["observability", "bwlogic_and_result [0]", "cve2_alu.sv:366.16-366.34"],
-    ["observability", "bwlogic_or_result [0]", "cve2_alu.sv:365.16-365.33"],
-    ["observability", "instr_first_cycle_i", "cve2_alu.sv:17.29-17.48"],
-    ["controllability", "is_equal", "cve2_alu.sv:116.9-116.17"],
-    ["controllability", "is_equal_result_o", "cve2_alu.sv:33.29-33.46"]
+    ["controllability", "adder_op_a_shift3", "cve2_alu.sv:51.16-51.33", "3.6e-08, SCOAP 2 for a 0 and inf for a 1"],
+    ["observability", "bwlogic_and_result [0]", "cve2_alu.sv:366.16-366.34", "0.0007, SCOAP 20"],
+    ["observability", "bwlogic_or_result [0]", "cve2_alu.sv:365.16-365.33", "0.00072, SCOAP 20"],
+    ["observability", "instr_first_cycle_i", "cve2_alu.sv:17.29-17.48", "0.0088, SCOAP 470"],
+    ["controllability", "is_equal", "cve2_alu.sv:116.9-116.17", "7.8e-09, SCOAP 18 for a 0 and 545 for a 1"],
+    ["controllability", "is_equal_result_o", "cve2_alu.sv:33.29-33.46", "7.8e-09, SCOAP 18 for a 0 and 545 for a 1"]
    ],
    "cve2_clock_gate": [
-    ["controllability", "clk_en", "cve2_clock_gate.sv:28.9-28.15"],
-    ["observability", "clk_en", "cve2_clock_gate.sv:28.9-28.15"],
-    ["controllability", "clk_o", "cve2_clock_gate.sv:20.18-20.23"],
-    ["observability", "en_i", "cve2_clock_gate.sv:18.18-18.22"],
-    ["observability", "scan_cg_en_i", "cve2_clock_gate.sv:19.18-19.30"]
+    ["controllability", "clk_en", "cve2_clock_gate.sv:28.9-28.15", "0.81, SCOAP 7 for a 0 and 6 for a 1"],
+    ["observability", "clk_en", "cve2_clock_gate.sv:28.9-28.15", "0.5, SCOAP 2"],
+    ["controllability", "clk_o", "cve2_clock_gate.sv:20.18-20.23", "0.95, SCOAP 2 for a 0 and 8 for a 1"],
+    ["observability", "en_i", "cve2_clock_gate.sv:18.18-18.22", "0.12, SCOAP 8"],
+    ["observability", "scan_cg_en_i", "cve2_clock_gate.sv:19.18-19.30", "0.12, SCOAP 8"]
    ],
    "cve2_compressed_decoder": [
-    ["controllability", "illegal_instr_o", "cve2_compressed_decoder.sv:24.23-24.38"],
-    ["controllability", "instr_o [0]", "cve2_compressed_decoder.sv:22.23-22.30"],
-    ["controllability", "is_compressed_o", "cve2_compressed_decoder.sv:23.23-23.38"]
+    ["controllability", "illegal_instr_o", "cve2_compressed_decoder.sv:24.23-24.38", "0.58, SCOAP 2 for a 0 and 6 for a 1"],
+    ["controllability", "instr_o [0]", "cve2_compressed_decoder.sv:22.23-22.30", "0.89, SCOAP 3 for a 0 and 3 for a 1"],
+    ["controllability", "is_compressed_o", "cve2_compressed_decoder.sv:23.23-23.38", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ],
    "cve2_controller": [
-    ["observability", "csr_mstatus_tw_i", "cve2_controller.sv:91.33-91.49"],
-    ["controllability", "csr_restore_dret_id_o", "cve2_controller.sv:87.33-87.54"],
-    ["controllability", "csr_restore_mret_id_o", "cve2_controller.sv:86.33-86.54"],
-    ["observability", "ebrk_insn_i", "cve2_controller.sv:28.33-28.44"],
-    ["observability", "irqs_i [0]", "cve2_controller.sv:69.33-69.39"],
-    ["controllability", "pc_mux_o [2]", "cve2_controller.sv:51.33-51.41"]
+    ["observability", "csr_mstatus_tw_i", "cve2_controller.sv:91.33-91.49", "2.1e-05, SCOAP 135"],
+    ["controllability", "csr_restore_dret_id_o", "cve2_controller.sv:87.33-87.54", "0.00023, SCOAP 2 for a 0 and 145 for a 1"],
+    ["controllability", "csr_restore_mret_id_o", "cve2_controller.sv:86.33-86.54", "0.00029, SCOAP 2 for a 0 and 143 for a 1"],
+    ["observability", "ebrk_insn_i", "cve2_controller.sv:28.33-28.44", "5.9e-05, SCOAP 124"],
+    ["observability", "irqs_i [0]", "cve2_controller.sv:69.33-69.39", "4.2e-05, SCOAP 166"],
+    ["controllability", "pc_mux_o [2]", "cve2_controller.sv:51.33-51.41", "0.00023, SCOAP 2 for a 0 and 145 for a 1"]
    ],
    "cve2_core": [
-    ["controllability", "core_busy_o", "cve2_core.sv:128.40-128.51"],
-    ["controllability", "csr_addr [0]", "cve2_core.sv:219.16-219.24"],
-    ["observability", "ctrl_busy", "cve2_core.sv:171.16-171.25"],
-    ["observability", "if_busy", "cve2_core.sv:172.16-172.23"],
-    ["observability", "lsu_busy", "cve2_core.sv:173.16-173.24"],
-    ["controllability", "lsu_resp_err", "cve2_core.sv:238.16-238.28"]
+    ["controllability", "core_busy_o", "cve2_core.sv:128.40-128.51", "0.54, SCOAP 5 for a 0 and 2 for a 1"],
+    ["controllability", "csr_addr [0]", "cve2_core.sv:219.16-219.24", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["observability", "ctrl_busy", "cve2_core.sv:171.16-171.25", "0.25, SCOAP 4"],
+    ["observability", "if_busy", "cve2_core.sv:172.16-172.23", "0.25, SCOAP 4"],
+    ["observability", "lsu_busy", "cve2_core.sv:173.16-173.24", "0.25, SCOAP 4"],
+    ["controllability", "lsu_resp_err", "cve2_core.sv:238.16-238.28", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ],
    "cve2_counter": [
-    ["observability", "counter_inc_i", "cve2_counter.sv:16.23-16.36"],
-    ["observability", "counter_inc_i", "cve2_counter.sv:16.23-16.36"],
-    ["observability", "counter_inc_i", "cve2_counter.sv:16.23-16.36"],
-    ["observability", "counter_inc_i", "cve2_counter.sv:16.23-16.36"],
-    ["controllability", "counter_load [40]", "cve2_counter.sv:26.28-26.40"],
-    ["controllability", "counter_load [40]", "cve2_counter.sv:26.28-26.40"],
-    ["observability", "counter_upd [0]", "cve2_counter.sv:25.28-25.39"],
-    ["observability", "counter_upd [0]", "cve2_counter.sv:25.28-25.39"],
-    ["observability", "counter_val_i [0]", "cve2_counter.sv:19.23-19.36"],
-    ["observability", "counter_val_i [0]", "cve2_counter.sv:19.23-19.36"],
-    ["observability", "counter_we_i", "cve2_counter.sv:18.23-18.35"],
-    ["observability", "counter_we_i", "cve2_counter.sv:18.23-18.35"],
-    ["observability", "counter_we_i", "cve2_counter.sv:18.23-18.35"],
-    ["observability", "counter_we_i", "cve2_counter.sv:18.23-18.35"],
-    ["controllability", "g_counter_narrow.unused_counter_load [0]", ""],
-    ["controllability", "g_counter_narrow.unused_counter_load [0]", ""],
-    ["controllability", "we", "cve2_counter.sv:27.28-27.30"],
-    ["controllability", "we", "cve2_counter.sv:27.28-27.30"],
-    ["controllability", "we", "cve2_counter.sv:27.28-27.30"],
-    ["controllability", "we", "cve2_counter.sv:27.28-27.30"]
+    ["observability", "counter_inc_i", "cve2_counter.sv:16.23-16.36", "0.12, SCOAP 9"],
+    ["observability", "counter_inc_i", "cve2_counter.sv:16.23-16.36", "0.12, SCOAP 9"],
+    ["observability", "counter_inc_i", "cve2_counter.sv:16.23-16.36", "0.12, SCOAP 9"],
+    ["observability", "counter_inc_i", "cve2_counter.sv:16.23-16.36", "0.12, SCOAP 9"],
+    ["controllability", "counter_load [40]", "cve2_counter.sv:26.28-26.40", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "counter_load [40]", "cve2_counter.sv:26.28-26.40", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["observability", "counter_upd [0]", "cve2_counter.sv:25.28-25.39", "0.12, SCOAP 10"],
+    ["observability", "counter_upd [0]", "cve2_counter.sv:25.28-25.39", "0.12, SCOAP 10"],
+    ["observability", "counter_val_i [0]", "cve2_counter.sv:19.23-19.36", "0.38, SCOAP 10"],
+    ["observability", "counter_val_i [0]", "cve2_counter.sv:19.23-19.36", "0.38, SCOAP 10"],
+    ["observability", "counter_we_i", "cve2_counter.sv:18.23-18.35", "0.25, SCOAP 8"],
+    ["observability", "counter_we_i", "cve2_counter.sv:18.23-18.35", "0.25, SCOAP 8"],
+    ["observability", "counter_we_i", "cve2_counter.sv:18.23-18.35", "0.25, SCOAP 8"],
+    ["observability", "counter_we_i", "cve2_counter.sv:18.23-18.35", "0.25, SCOAP 8"],
+    ["controllability", "g_counter_narrow.unused_counter_load [0]", "", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "g_counter_narrow.unused_counter_load [0]", "", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "we", "cve2_counter.sv:27.28-27.30", "0.81, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "we", "cve2_counter.sv:27.28-27.30", "0.81, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "we", "cve2_counter.sv:27.28-27.30", "0.81, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "we", "cve2_counter.sv:27.28-27.30", "0.81, SCOAP 2 for a 0 and 2 for a 1"]
    ],
    "cve2_cs_registers": [
-    ["controllability", "gen_trigger_regs.tmatch_control_we", ""],
-    ["controllability", "gen_trigger_regs.trigger_match", ""],
-    ["observability", "mhpmcounter[0] [32]", "cve2_cs_registers.sv:214.16-214.27"],
-    ["observability", "mhpmevent[29] [0]", "cve2_cs_registers.sv:218.16-218.25"],
-    ["observability", "mhpmevent[30] [0]", "cve2_cs_registers.sv:218.16-218.25"],
-    ["controllability", "trigger_match_o", "cve2_cs_registers.sv:78.32-78.47"]
+    ["controllability", "gen_trigger_regs.tmatch_control_we", "", "0.00016, SCOAP 3 for a 0 and 29 for a 1"],
+    ["controllability", "gen_trigger_regs.trigger_match", "", "4e-09, SCOAP 2 for a 0 and 67 for a 1"],
+    ["observability", "mhpmcounter[0] [32]", "cve2_cs_registers.sv:214.16-214.27", "8.6e-05, SCOAP 114"],
+    ["observability", "mhpmevent[29] [0]", "cve2_cs_registers.sv:218.16-218.25", "8.7e-05, SCOAP 108"],
+    ["observability", "mhpmevent[30] [0]", "cve2_cs_registers.sv:218.16-218.25", "8.4e-05, SCOAP 111"],
+    ["controllability", "trigger_match_o", "cve2_cs_registers.sv:78.32-78.47", "4e-09, SCOAP 3 for a 0 and 68 for a 1"]
    ],
    "cve2_csr": [
-    ["observability", "wr_data_i", "cve2_csr.sv:20.28-20.37"],
-    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37"],
-    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37"],
-    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37"],
-    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37"],
-    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37"],
-    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37"],
-    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37"],
-    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35"],
-    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35"],
-    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35"],
-    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35"],
-    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35"],
-    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35"],
-    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35"],
-    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35"]
+    ["observability", "wr_data_i", "cve2_csr.sv:20.28-20.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37", "0.5, SCOAP 5"],
+    ["observability", "wr_data_i [0]", "cve2_csr.sv:20.28-20.37", "0.5, SCOAP 5"],
+    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35", "0.5, SCOAP 4"],
+    ["observability", "wr_en_i", "cve2_csr.sv:21.28-21.35", "0.5, SCOAP 4"]
    ],
    "cve2_decoder": [
-    ["controllability", "alu_multicycle_o", "cve2_decoder.sv:71.36-71.52"],
-    ["observability", "instr_alu [25]", "cve2_decoder.sv:110.16-110.25"],
-    ["observability", "instr_first_cycle_i", "cve2_decoder.sv:37.32-37.51"],
-    ["observability", "instr_rdata_alu_i [25]", "cve2_decoder.sv:39.32-39.49"],
-    ["controllability", "use_rs3_d", "cve2_decoder.sv:118.16-118.25"],
-    ["controllability", "use_rs3_q", "cve2_decoder.sv:119.16-119.25"]
+    ["controllability", "alu_multicycle_o", "cve2_decoder.sv:71.36-71.52", "6.3e-07, SCOAP 2 for a 0 and inf for a 1"],
+    ["observability", "instr_alu [25]", "cve2_decoder.sv:110.16-110.25", "0.0018, SCOAP 10"],
+    ["observability", "instr_first_cycle_i", "cve2_decoder.sv:37.32-37.51", "0.0039, SCOAP 9"],
+    ["observability", "instr_rdata_alu_i [25]", "cve2_decoder.sv:39.32-39.49", "0.0018, SCOAP 10"],
+    ["controllability", "use_rs3_d", "cve2_decoder.sv:118.16-118.25", "6.3e-07, SCOAP 2 for a 0 and inf for a 1"],
+    ["controllability", "use_rs3_q", "cve2_decoder.sv:119.16-119.25", "6.3e-07, SCOAP 2 for a 0 and inf for a 1"]
    ],
    "cve2_ex_block": [
-    ["observability", "alu_imd_val_d [0]", "cve2_ex_block.sv:59.16-59.29"],
-    ["observability", "alu_imd_val_d[0] [0]", "cve2_ex_block.sv:59.16-59.29"],
-    ["observability", "alu_imd_val_d[1] [0]", "cve2_ex_block.sv:59.16-59.29"],
-    ["controllability", "imd_val_d_o [32]", "cve2_ex_block.sv:37.33-37.44"],
-    ["controllability", "imd_val_d_o[0] [32]", "cve2_ex_block.sv:37.33-37.44"],
-    ["controllability", "multdiv_sel", "cve2_ex_block.sv:57.16-57.27"]
+    ["observability", "alu_imd_val_d [0]", "cve2_ex_block.sv:59.16-59.29", "0.25, SCOAP 4"],
+    ["observability", "alu_imd_val_d[0] [0]", "cve2_ex_block.sv:59.16-59.29", "0.25, SCOAP 4"],
+    ["observability", "alu_imd_val_d[1] [0]", "cve2_ex_block.sv:59.16-59.29", "0.25, SCOAP 4"],
+    ["controllability", "imd_val_d_o [32]", "cve2_ex_block.sv:37.33-37.44", "0.95, SCOAP 4 for a 0 and 4 for a 1"],
+    ["controllability", "imd_val_d_o[0] [32]", "cve2_ex_block.sv:37.33-37.44", "0.95, SCOAP 4 for a 0 and 4 for a 1"],
+    ["controllability", "multdiv_sel", "cve2_ex_block.sv:57.16-57.27", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ],
    "cve2_fetch_fifo": [
-    ["controllability", "busy_o [1]", "cve2_fetch_fifo.sv:24.31-24.37"],
-    ["observability", "entry_en [2]", "cve2_fetch_fifo.sv:49.29-49.37"],
-    ["observability", "err_q [2]", "cve2_fetch_fifo.sv:45.40-45.45"],
-    ["observability", "rdata_q [80]", "cve2_fetch_fifo.sv:44.40-44.47"],
-    ["controllability", "valid_d [2]", "cve2_fetch_fifo.sv:46.29-46.36"],
-    ["controllability", "valid_q [2]", "cve2_fetch_fifo.sv:46.40-46.47"]
+    ["controllability", "busy_o [1]", "cve2_fetch_fifo.sv:24.31-24.37", "0.17, SCOAP 4 for a 0 and 59 for a 1"],
+    ["observability", "entry_en [2]", "cve2_fetch_fifo.sv:49.29-49.37", "4.4e-05, SCOAP 152"],
+    ["observability", "err_q [2]", "cve2_fetch_fifo.sv:45.40-45.45", "4.4e-05, SCOAP 154"],
+    ["observability", "rdata_q [80]", "cve2_fetch_fifo.sv:44.40-44.47", "6.7e-06, SCOAP 180"],
+    ["controllability", "valid_d [2]", "cve2_fetch_fifo.sv:46.29-46.36", "0.17, SCOAP 3 for a 0 and 55 for a 1"],
+    ["controllability", "valid_q [2]", "cve2_fetch_fifo.sv:46.40-46.47", "0.17, SCOAP 4 for a 0 and 59 for a 1"]
    ],
    "cve2_id_stage": [
-    ["observability", "branch_jump_set_done_d", "cve2_id_stage.sv:193.40-193.62"],
-    ["observability", "branch_jump_set_done_q", "cve2_id_stage.sv:193.16-193.38"],
-    ["controllability", "jump_set", "cve2_id_stage.sv:196.16-196.24"],
-    ["observability", "jump_set_dec", "cve2_id_stage.sv:195.16-195.28"],
-    ["controllability", "jump_set_raw", "cve2_id_stage.sv:196.26-196.38"],
-    ["controllability", "stall_coproc", "cve2_id_stage.sv:275.9-275.21"]
+    ["observability", "branch_jump_set_done_d", "cve2_id_stage.sv:193.40-193.62", "0.0022, SCOAP 20"],
+    ["observability", "branch_jump_set_done_q", "cve2_id_stage.sv:193.16-193.38", "0.0022, SCOAP 16"],
+    ["controllability", "jump_set", "cve2_id_stage.sv:196.16-196.24", "0.013, SCOAP 3 for a 0 and 20 for a 1"],
+    ["observability", "jump_set_dec", "cve2_id_stage.sv:195.16-195.28", "0.002, SCOAP 19"],
+    ["controllability", "jump_set_raw", "cve2_id_stage.sv:196.26-196.38", "0.013, SCOAP 2 for a 0 and 14 for a 1"],
+    ["controllability", "stall_coproc", "cve2_id_stage.sv:275.9-275.21", "9.7e-14, SCOAP 2 for a 0 and inf for a 1"]
    ],
    "cve2_if_stage": [
-    ["controllability", "csr_mtvec_init_o", "cve2_if_stage.sv:67.39-67.55"],
-    ["observability", "dm_exception_addr_i [1]", "cve2_if_stage.sv:71.39-71.58"],
-    ["observability", "dm_halt_addr_i [1]", "cve2_if_stage.sv:70.39-70.53"],
-    ["controllability", "exc_pc [0]", "cve2_if_stage.sv:104.22-104.28"],
-    ["controllability", "fetch_addr_n [0]", "cve2_if_stage.sv:86.22-86.34"],
-    ["observability", "pmp_err_if_plus2_i", "cve2_if_stage.sv:49.39-49.57"]
+    ["controllability", "csr_mtvec_init_o", "cve2_if_stage.sv:67.39-67.55", "0.34, SCOAP 2 for a 0 and 6 for a 1"],
+    ["observability", "dm_exception_addr_i [1]", "cve2_if_stage.sv:71.39-71.58", "0.01, SCOAP 9"],
+    ["observability", "dm_halt_addr_i [1]", "cve2_if_stage.sv:70.39-70.53", "0.013, SCOAP 9"],
+    ["controllability", "exc_pc [0]", "cve2_if_stage.sv:104.22-104.28", "0.54, SCOAP 4 for a 0 and 5 for a 1"],
+    ["controllability", "fetch_addr_n [0]", "cve2_if_stage.sv:86.22-86.34", "0.6, SCOAP 5 for a 0 and 6 for a 1"],
+    ["observability", "pmp_err_if_plus2_i", "cve2_if_stage.sv:49.39-49.57", "0.016, SCOAP 16"]
    ],
    "cve2_load_store_unit": [
-    ["observability", "data_sign_ext_q", "cve2_load_store_unit.sv:76.17-76.32"],
-    ["controllability", "ls_fsm_cs [2]", "cve2_load_store_unit.sv:102.12-102.21"],
-    ["controllability", "ls_fsm_ns [2]", "cve2_load_store_unit.sv:102.23-102.32"],
-    ["observability", "lsu_sign_ext_i", "cve2_load_store_unit.sv:40.24-40.38"],
-    ["controllability", "rdata_update", "cve2_load_store_unit.sv:72.17-72.29"],
-    ["observability", "rdata_update", "cve2_load_store_unit.sv:72.17-72.29"]
+    ["observability", "data_sign_ext_q", "cve2_load_store_unit.sv:76.17-76.32", "0.031, SCOAP 38"],
+    ["controllability", "ls_fsm_cs [2]", "cve2_load_store_unit.sv:102.12-102.21", "0.16, SCOAP 4 for a 0 and 49 for a 1"],
+    ["controllability", "ls_fsm_ns [2]", "cve2_load_store_unit.sv:102.23-102.32", "0.16, SCOAP 6 for a 0 and 45 for a 1"],
+    ["observability", "lsu_sign_ext_i", "cve2_load_store_unit.sv:40.24-40.38", "0.01, SCOAP 58"],
+    ["controllability", "rdata_update", "cve2_load_store_unit.sv:72.17-72.29", "0.2, SCOAP 2 for a 0 and 45 for a 1"],
+    ["observability", "rdata_update", "cve2_load_store_unit.sv:72.17-72.29", "0.03, SCOAP 41"]
    ],
    "cve2_multdiv_fast": [
-    ["controllability", "alu_operand_a_o [0]", "cve2_multdiv_fast.sv:35.28-35.43"],
-    ["controllability", "alu_operand_b_o [0]", "cve2_multdiv_fast.sv:36.28-36.43"],
-    ["observability", "div_by_zero_d", "cve2_multdiv_fast.sv:80.16-80.29"],
-    ["observability", "div_by_zero_q", "cve2_multdiv_fast.sv:80.31-80.44"],
-    ["controllability", "mult_hold", "cve2_multdiv_fast.sv:78.16-78.25"],
-    ["observability", "op_quotient_d [0]", "cve2_multdiv_fast.sv:71.16-71.29"]
+    ["controllability", "alu_operand_a_o [0]", "cve2_multdiv_fast.sv:35.28-35.43", "6e-15, SCOAP inf for a 0 and 2 for a 1"],
+    ["controllability", "alu_operand_b_o [0]", "cve2_multdiv_fast.sv:36.28-36.43", "6e-15, SCOAP inf for a 0 and 2 for a 1"],
+    ["observability", "div_by_zero_d", "cve2_multdiv_fast.sv:80.16-80.29", "0.00014, SCOAP 84"],
+    ["observability", "div_by_zero_q", "cve2_multdiv_fast.sv:80.31-80.44", "0.00027, SCOAP 75"],
+    ["controllability", "mult_hold", "cve2_multdiv_fast.sv:78.16-78.25", "2.5e-54, SCOAP 2 for a 0 and inf for a 1"],
+    ["observability", "op_quotient_d [0]", "cve2_multdiv_fast.sv:71.16-71.29", "0.00062, SCOAP 59"]
    ],
    "cve2_prefetch_buffer": [
-    ["controllability", "branch_discard_q [1]", "cve2_prefetch_buffer.sv:49.60-49.76"],
-    ["controllability", "branch_discard_s [1]", "cve2_prefetch_buffer.sv:49.42-49.58"],
-    ["observability", "discard_req_d", "cve2_prefetch_buffer.sv:47.24-47.37"],
-    ["observability", "discard_req_q", "cve2_prefetch_buffer.sv:47.39-47.52"],
-    ["observability", "fifo_busy [1]", "cve2_prefetch_buffer.sv:62.24-62.33"],
-    ["controllability", "rdata_outstanding_q [1]", "cve2_prefetch_buffer.sv:48.66-48.85"]
+    ["controllability", "branch_discard_q [1]", "cve2_prefetch_buffer.sv:49.60-49.76", "0.31, SCOAP 4 for a 0 and 51 for a 1"],
+    ["controllability", "branch_discard_s [1]", "cve2_prefetch_buffer.sv:49.42-49.58", "0.31, SCOAP 2 for a 0 and 47 for a 1"],
+    ["observability", "discard_req_d", "cve2_prefetch_buffer.sv:47.24-47.37", "0.041, SCOAP 31"],
+    ["observability", "discard_req_q", "cve2_prefetch_buffer.sv:47.39-47.52", "0.0056, SCOAP 52"],
+    ["observability", "fifo_busy [1]", "cve2_prefetch_buffer.sv:62.24-62.33", "0.059, SCOAP 24"],
+    ["controllability", "rdata_outstanding_q [1]", "cve2_prefetch_buffer.sv:48.66-48.85", "0.43, SCOAP 4 for a 0 and 41 for a 1"]
    ],
    "cve2_register_file_ff": [
-    ["controllability", "rdata_a_o [0]", "cve2_register_file_ff.sv:28.32-28.41"],
-    ["controllability", "rdata_b_o [0]", "cve2_register_file_ff.sv:32.32-32.41"],
-    ["observability", "waddr_a_i [0]", "cve2_register_file_ff.sv:39.32-39.41"],
-    ["observability", "wdata_a_i [0]", "cve2_register_file_ff.sv:40.32-40.41"],
-    ["controllability", "we_a_dec [0]", "cve2_register_file_ff.sv:50.40-50.48"],
-    ["observability", "we_a_i", "cve2_register_file_ff.sv:41.32-41.38"]
+    ["controllability", "rdata_a_o [0]", "cve2_register_file_ff.sv:28.32-28.41", "1, SCOAP 193 for a 0 and 208 for a 1"],
+    ["controllability", "rdata_b_o [0]", "cve2_register_file_ff.sv:32.32-32.41", "1, SCOAP 193 for a 0 and 208 for a 1"],
+    ["observability", "waddr_a_i [0]", "cve2_register_file_ff.sv:39.32-39.41", "0.016, SCOAP 4170"],
+    ["observability", "wdata_a_i [0]", "cve2_register_file_ff.sv:40.32-40.41", "0.016, SCOAP 4171"],
+    ["controllability", "we_a_dec [0]", "cve2_register_file_ff.sv:50.40-50.48", "0.12, SCOAP 5 for a 0 and 10 for a 1"],
+    ["observability", "we_a_i", "cve2_register_file_ff.sv:41.32-41.38", "0.016, SCOAP 4170"]
    ],
    "cve2_top": [
-    ["controllability", "clock_en", "cve2_top.sv:142.32-142.40"],
-    ["observability", "core_busy_d", "cve2_top.sv:141.32-141.43"],
-    ["observability", "core_busy_q", "cve2_top.sv:141.45-141.56"],
-    ["controllability", "fetch_enable_d", "cve2_top.sv:143.32-143.46"],
-    ["controllability", "fetch_enable_q", "cve2_top.sv:143.48-143.62"],
-    ["observability", "irq_pending", "cve2_top.sv:144.32-144.43"]
+    ["controllability", "clock_en", "cve2_top.sv:142.32-142.40", "0.34, SCOAP 5 for a 0 and 9 for a 1"],
+    ["observability", "core_busy_d", "cve2_top.sv:141.32-141.43", "0.12, SCOAP 17"],
+    ["observability", "core_busy_q", "cve2_top.sv:141.45-141.56", "0.12, SCOAP 13"],
+    ["controllability", "fetch_enable_d", "cve2_top.sv:143.32-143.46", "0.00027, SCOAP 6 for a 0 and 2 for a 1"],
+    ["controllability", "fetch_enable_q", "cve2_top.sv:143.48-143.62", "0.00027, SCOAP 4 for a 0 and 6 for a 1"],
+    ["observability", "irq_pending", "cve2_top.sv:144.32-144.43", "0.12, SCOAP 16"]
    ],
    "cve2_tracer": [
-    ["controllability", "insn_is_compressed", "cve2_tracer.sv:90.16-90.34"]
+    ["controllability", "insn_is_compressed", "cve2_tracer.sv:90.16-90.34", "0.81, SCOAP 2 for a 0 and 4 for a 1"]
    ],
    "cve2_wb": [
-    ["observability", "instr_is_compressed_id_i", "cve2_wb.sv:22.36-22.60"],
-    ["observability", "lsu_resp_err_i", "cve2_wb.sv:40.36-40.50"],
-    ["observability", "lsu_resp_valid_i", "cve2_wb.sv:39.36-39.52"],
-    ["controllability", "perf_instr_ret_compressed_wb_o", "cve2_wb.sv:26.36-26.66"],
-    ["controllability", "perf_instr_ret_wb_o", "cve2_wb.sv:25.36-25.55"],
-    ["controllability", "rf_we_wb_o", "cve2_wb.sv:37.36-37.46"]
+    ["observability", "instr_is_compressed_id_i", "cve2_wb.sv:22.36-22.60", "0.19, SCOAP 8"],
+    ["observability", "lsu_resp_err_i", "cve2_wb.sv:40.36-40.50", "0.12, SCOAP 7"],
+    ["observability", "lsu_resp_valid_i", "cve2_wb.sv:39.36-39.52", "0.12, SCOAP 7"],
+    ["controllability", "perf_instr_ret_compressed_wb_o", "cve2_wb.sv:26.36-26.66", "0.45, SCOAP 2 for a 0 and 9 for a 1"],
+    ["controllability", "perf_instr_ret_wb_o", "cve2_wb.sv:25.36-25.55", "0.7, SCOAP 3 for a 0 and 7 for a 1"],
+    ["controllability", "rf_we_wb_o", "cve2_wb.sv:37.36-37.46", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ]
   },
   "undriven": {

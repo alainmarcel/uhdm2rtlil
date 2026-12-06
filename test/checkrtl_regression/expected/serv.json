@@ -5,26 +5,27 @@
  "violations": 261,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 92,
  "rules": {"dftscore": 6, "dftx": 3, "testability": 102, "unused": 30, "xctrl": 119, "xsource": 1},
  "findings": {
   "dftscore": {
    "serv_csr": [
-    ["module", "mcause31", "serv_csr.v:57.10-57.18"]
+    ["module", "mcause31", "serv_csr.v:57.10-57.18", "score 52, rank 1 of 21, 4 of 10 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 4), controllability 0.73, observability 0.16"]
    ],
    "serv_ctrl": [
-    ["module", "o_ibus_adr [0]", "serv_ctrl.v:38.22-38.32"]
+    ["module", "o_ibus_adr [0]", "serv_ctrl.v:38.22-38.32", "score 63, rank 3 of 21, all 34 flip-flop bits are ready for scan, controllability 0.17, observability 0.35"]
    ],
    "serv_rf_ram": [
-    ["module", "regzero", "serv_rf_ram.v:38.8-38.15"]
+    ["module", "regzero", "serv_rf_ram.v:38.8-38.15", "score 56, rank 2 of 21, 2 of 3 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 2), controllability 0.87, observability 0.71"]
    ],
    "serv_state": [
-    ["module", "ibus_cyc", "serv_state.v:74.14-74.22"]
+    ["module", "ibus_cyc", "serv_state.v:74.14-74.22", "score 73, rank 5 of 21, all 11 flip-flop bits are ready for scan, controllability 0.43, observability 0.51"]
    ],
    "servant": [
-    ["design", "wb_clk", "servant.v:4.14-4.20"]
+    ["design", "wb_clk", "servant.v:4.14-4.20", "score 92, scan 0.98 (281 of 287 bits), controllability 0.90, observability 0.82, modules 21"]
    ],
    "servant_timer": [
-    ["module", "mtime [0]", "servant_timer.v:16.22-16.27"]
+    ["module", "mtime [0]", "servant_timer.v:16.22-16.27", "score 70, rank 4 of 21, all 65 flip-flop bits are ready for scan, controllability 0.17, observability 0.65"]
    ]
   },
   "dftx": {
@@ -38,142 +39,142 @@
   },
   "testability": {
    "serv_alu": [
-    ["observability", "cmp_r", "serv_alu.v:34.16-34.21"],
-    ["observability", "i_bool_op [1]", "serv_alu.v:21.21-21.30"],
-    ["observability", "i_rd_sel [1]", "serv_alu.v:24.21-24.29"],
-    ["controllability", "op_b_sx", "serv_alu.v:41.9-41.16"],
-    ["controllability", "result_slt", "serv_alu.v:32.16-32.26"],
-    ["controllability", "rs1_sx", "serv_alu.v:40.9-40.15"]
+    ["observability", "cmp_r", "serv_alu.v:34.16-34.21", "0.12, SCOAP 12"],
+    ["observability", "i_bool_op [1]", "serv_alu.v:21.21-21.30", "0.031, SCOAP 18"],
+    ["observability", "i_rd_sel [1]", "serv_alu.v:24.21-24.29", "0.07, SCOAP 32"],
+    ["controllability", "op_b_sx", "serv_alu.v:41.9-41.16", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["controllability", "result_slt", "serv_alu.v:32.16-32.26", "0.77, SCOAP 2 for a 0 and 23 for a 1"],
+    ["controllability", "rs1_sx", "serv_alu.v:40.9-40.15", "0.81, SCOAP 2 for a 0 and 3 for a 1"]
    ],
    "serv_bufreg": [
-    ["controllability", "c", "serv_bufreg.v:38.16-38.17"],
-    ["controllability", "c_r", "serv_bufreg.v:40.20-40.23"],
-    ["observability", "clr_lsb", "serv_bufreg.v:42.21-42.28"],
-    ["observability", "i_clr_lsb", "serv_bufreg.v:24.22-24.31"],
-    ["observability", "i_sh_signed", "serv_bufreg.v:28.22-28.33"],
-    ["controllability", "o_q", "serv_bufreg.v:32.22-32.25"]
+    ["controllability", "c", "serv_bufreg.v:38.16-38.17", "0.31, SCOAP 17 for a 0 and 22 for a 1"],
+    ["controllability", "c_r", "serv_bufreg.v:40.20-40.23", "0.18, SCOAP 4 for a 0 and 26 for a 1"],
+    ["observability", "clr_lsb", "serv_bufreg.v:42.21-42.28", "0.078, SCOAP 18"],
+    ["observability", "i_clr_lsb", "serv_bufreg.v:24.22-24.31", "0.039, SCOAP 20"],
+    ["observability", "i_sh_signed", "serv_bufreg.v:28.22-28.33", "0.059, SCOAP 23"],
+    ["controllability", "o_q", "serv_bufreg.v:32.22-32.25", "0.75, SCOAP 2 for a 0 and 26 for a 1"]
    ],
    "serv_bufreg2": [
-    ["controllability", "byte_valid", "serv_bufreg2.v:47.9-47.19"],
-    ["observability", "byte_valid", "serv_bufreg2.v:47.9-47.19"],
-    ["controllability", "cnt_en", "serv_bufreg2.v:58.11-58.17"],
-    ["observability", "i_bytecnt [0]", "serv_bufreg2.v:20.23-20.32"],
-    ["observability", "i_cnt7", "serv_bufreg2.v:16.21-16.27"],
-    ["controllability", "shift_en", "serv_bufreg2.v:56.11-56.19"]
+    ["controllability", "byte_valid", "serv_bufreg2.v:47.9-47.19", "0.79, SCOAP 19 for a 0 and 6 for a 1"],
+    ["observability", "byte_valid", "serv_bufreg2.v:47.9-47.19", "0.062, SCOAP 8"],
+    ["controllability", "cnt_en", "serv_bufreg2.v:58.11-58.17", "0.9, SCOAP 2 for a 0 and 5 for a 1"],
+    ["observability", "i_bytecnt [0]", "serv_bufreg2.v:20.23-20.32", "0.016, SCOAP 12"],
+    ["observability", "i_cnt7", "serv_bufreg2.v:16.21-16.27", "0.061, SCOAP 24"],
+    ["controllability", "shift_en", "serv_bufreg2.v:56.11-56.19", "0.76, SCOAP 4 for a 0 and 9 for a 1"]
    ],
    "serv_csr": [
-    ["observability", "i_ebreak", "serv_csr.v:32.20-32.28"],
-    ["observability", "i_mem_cmd", "serv_csr.v:33.20-33.29"],
-    ["observability", "mcause3_0 [3]", "serv_csr.v:58.15-58.24"],
-    ["controllability", "o_new_irq", "serv_csr.v:29.20-29.29"],
-    ["controllability", "timer_irq", "serv_csr.v:90.10-90.19"],
-    ["controllability", "timer_irq_r", "serv_csr.v:64.10-64.21"]
+    ["observability", "i_ebreak", "serv_csr.v:32.20-32.28", "3e-06, SCOAP 76"],
+    ["observability", "i_mem_cmd", "serv_csr.v:33.20-33.29", "0.00026, SCOAP 46"],
+    ["observability", "mcause3_0 [3]", "serv_csr.v:58.15-58.24", "2.4e-05, SCOAP 63"],
+    ["controllability", "o_new_irq", "serv_csr.v:29.20-29.29", "0.032, SCOAP 3 for a 0 and 42 for a 1"],
+    ["controllability", "timer_irq", "serv_csr.v:90.10-90.19", "0.081, SCOAP 3 for a 0 and 31 for a 1"],
+    ["controllability", "timer_irq_r", "serv_csr.v:64.10-64.21", "0.081, SCOAP 6 for a 0 and 34 for a 1"]
    ],
    "serv_ctrl": [
-    ["observability", "i_csr_pc", "serv_ctrl.v:34.21-34.29"],
-    ["observability", "i_jump", "serv_ctrl.v:25.21-25.27"],
-    ["observability", "i_pc_rel", "serv_ctrl.v:28.21-28.29"],
-    ["controllability", "pc_plus_offset_cy", "serv_ctrl.v:45.15-45.32"],
-    ["controllability", "pc_plus_offset_cy_r", "serv_ctrl.v:46.14-46.33"],
-    ["controllability", "pc_plus_offset_cy_r_w", "serv_ctrl.v:47.15-47.36"]
+    ["observability", "i_csr_pc", "serv_ctrl.v:34.21-34.29", "0.047, SCOAP 13"],
+    ["observability", "i_jump", "serv_ctrl.v:25.21-25.27", "0.094, SCOAP 27"],
+    ["observability", "i_pc_rel", "serv_ctrl.v:28.21-28.29", "5.3e-05, SCOAP 213"],
+    ["controllability", "pc_plus_offset_cy", "serv_ctrl.v:45.15-45.32", "0.00072, SCOAP 17 for a 0 and 217 for a 1"],
+    ["controllability", "pc_plus_offset_cy_r", "serv_ctrl.v:46.14-46.33", "0.00038, SCOAP 4 for a 0 and 221 for a 1"],
+    ["controllability", "pc_plus_offset_cy_r_w", "serv_ctrl.v:47.15-47.36", "0.00038, SCOAP 4 for a 0 and 221 for a 1"]
    ],
    "serv_decode": [
-    ["controllability", "co_ctrl_mret", "serv_decode.v:146.9-146.21"],
-    ["controllability", "co_e_op", "serv_decode.v:149.9-149.16"],
-    ["observability", "csr_valid", "serv_decode.v:190.9-190.18"],
-    ["observability", "i_wb_rdt [22]", "serv_decode.v:14.22-14.30"],
-    ["controllability", "o_ctrl_mret", "serv_decode.v:40.21-40.32"],
-    ["observability", "op22", "serv_decode.v:75.15-75.19"]
+    ["controllability", "co_ctrl_mret", "serv_decode.v:146.9-146.21", "0.12, SCOAP 6 for a 0 and 29 for a 1"],
+    ["controllability", "co_e_op", "serv_decode.v:149.9-149.16", "0.12, SCOAP 7 for a 0 and 30 for a 1"],
+    ["observability", "csr_valid", "serv_decode.v:190.9-190.18", "0.22, SCOAP 18"],
+    ["observability", "i_wb_rdt [22]", "serv_decode.v:14.22-14.30", "0.027, SCOAP 33"],
+    ["controllability", "o_ctrl_mret", "serv_decode.v:40.21-40.32", "0.12, SCOAP 8 for a 0 and 31 for a 1"],
+    ["observability", "op22", "serv_decode.v:75.15-75.19", "0.055, SCOAP 30"]
    ],
    "serv_immdec": [
-    ["observability", "gen_immdec_w_eq_1.imm19_12_20 [2]", ""],
-    ["controllability", "gen_immdec_w_eq_1.imm7", ""],
-    ["controllability", "gen_immdec_w_eq_1.signbit", ""],
-    ["observability", "i_ctrl [1]", "serv_immdec.v:19.22-19.28"],
-    ["observability", "i_wb_rdt [12]", "serv_immdec.v:28.22-28.30"],
-    ["controllability", "o_imm", "serv_immdec.v:25.24-25.29"]
+    ["observability", "gen_immdec_w_eq_1.imm19_12_20 [2]", "", "7.1e-06, SCOAP 58"],
+    ["controllability", "gen_immdec_w_eq_1.imm7", "", "0.95, SCOAP 7 for a 0 and 7 for a 1"],
+    ["controllability", "gen_immdec_w_eq_1.signbit", "", "0.81, SCOAP 3 for a 0 and 7 for a 1"],
+    ["observability", "i_ctrl [1]", "serv_immdec.v:19.22-19.28", "7.3e-05, SCOAP 55"],
+    ["observability", "i_wb_rdt [12]", "serv_immdec.v:28.22-28.30", "7.1e-06, SCOAP 58"],
+    ["controllability", "o_imm", "serv_immdec.v:25.24-25.29", "0.95, SCOAP 5 for a 0 and 9 for a 1"]
    ],
    "serv_mem_if": [
-    ["controllability", "dat_valid", "serv_mem_if.v:34.9-34.18"],
-    ["observability", "i_bytecnt [0]", "serv_mem_if.v:17.22-17.31"],
-    ["observability", "i_signed", "serv_mem_if.v:21.21-21.29"],
-    ["controllability", "o_misalign", "serv_mem_if.v:19.22-19.32"],
-    ["controllability", "o_wb_sel [0]", "serv_mem_if.v:30.22-30.30"],
-    ["observability", "signbit", "serv_mem_if.v:32.8-32.15"]
+    ["controllability", "dat_valid", "serv_mem_if.v:34.9-34.18", "0.59, SCOAP 9 for a 0 and 4 for a 1"],
+    ["observability", "i_bytecnt [0]", "serv_mem_if.v:17.22-17.31", "0.047, SCOAP 13"],
+    ["observability", "i_signed", "serv_mem_if.v:21.21-21.29", "0.07, SCOAP 18"],
+    ["controllability", "o_misalign", "serv_mem_if.v:19.22-19.32", "1, SCOAP 6 for a 0 and 5 for a 1"],
+    ["controllability", "o_wb_sel [0]", "serv_mem_if.v:30.22-30.30", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["observability", "signbit", "serv_mem_if.v:32.8-32.15", "0.07, SCOAP 12"]
    ],
    "serv_rf_if": [
-    ["controllability", "gen_csr.rd", ""],
-    ["controllability", "gen_csr.sel_rs2", ""],
-    ["observability", "i_alu_rd", "serv_rf_if.v:43.21-43.29"],
-    ["observability", "i_csr_rd", "serv_rf_if.v:45.21-45.29"],
-    ["observability", "i_rs2_raddr [0]", "serv_rf_if.v:54.28-54.39"],
-    ["controllability", "o_rreg1 [2]", "serv_rf_if.v:22.31-22.38"]
+    ["controllability", "gen_csr.rd", "", "0.74, SCOAP 10 for a 0 and 2 for a 1"],
+    ["controllability", "gen_csr.sel_rs2", "", "0.54, SCOAP 3 for a 0 and 6 for a 1"],
+    ["observability", "i_alu_rd", "serv_rf_if.v:43.21-43.29", "0.07, SCOAP 12"],
+    ["observability", "i_csr_rd", "serv_rf_if.v:45.21-45.29", "0.07, SCOAP 12"],
+    ["observability", "i_rs2_raddr [0]", "serv_rf_if.v:54.28-54.39", "0.047, SCOAP 13"],
+    ["controllability", "o_rreg1 [2]", "serv_rf_if.v:22.31-22.38", "0.34, SCOAP 2 for a 0 and 8 for a 1"]
    ],
    "serv_rf_ram": [
-    ["observability", "i_ren", "serv_rf_ram.v:16.21-16.26"],
-    ["observability", "i_waddr [0]", "serv_rf_ram.v:12.36-12.43"],
-    ["observability", "memrd_memory_DATA [0]", ""],
-    ["controllability", "regzero", "serv_rf_ram.v:38.8-38.15"]
+    ["observability", "i_ren", "serv_rf_ram.v:16.21-16.26", "0.49, SCOAP 11"],
+    ["observability", "i_waddr [0]", "serv_rf_ram.v:12.36-12.43", "0.5, SCOAP 2"],
+    ["observability", "memrd_memory_DATA [0]", "", "0.49, SCOAP 11"],
+    ["controllability", "regzero", "serv_rf_ram.v:38.8-38.15", "0.12, SCOAP 5 for a 0 and 10 for a 1"]
    ],
    "serv_rf_ram_if": [
-    ["observability", "i_wen0", "serv_rf_ram_if.v:36.19-36.25"],
-    ["observability", "i_wen1", "serv_rf_ram_if.v:37.19-37.25"],
-    ["controllability", "o_raddr [3]", "serv_rf_ram_if.v:48.28-48.35"],
-    ["controllability", "o_waddr [1]", "serv_rf_ram_if.v:45.28-45.35"],
-    ["controllability", "rcnt [4]", "serv_rf_ram_if.v:58.20-58.24"],
-    ["observability", "wen0_r", "serv_rf_ram_if.v:70.15-70.21"]
+    ["observability", "i_wen0", "serv_rf_ram_if.v:36.19-36.25", "0.012, SCOAP 25"],
+    ["observability", "i_wen1", "serv_rf_ram_if.v:37.19-37.25", "0.012, SCOAP 25"],
+    ["controllability", "o_raddr [3]", "serv_rf_ram_if.v:48.28-48.35", "5.6e-06, SCOAP 3 for a 0 and 68 for a 1"],
+    ["controllability", "o_waddr [1]", "serv_rf_ram_if.v:45.28-45.35", "0.034, SCOAP 23 for a 0 and 9 for a 1"],
+    ["controllability", "rcnt [4]", "serv_rf_ram_if.v:58.20-58.24", "5.6e-06, SCOAP 3 for a 0 and 68 for a 1"],
+    ["observability", "wen0_r", "serv_rf_ram_if.v:70.15-70.21", "0.1, SCOAP 16"]
    ],
    "serv_state": [
-    ["observability", "i_sh_done", "serv_state.v:37.21-37.30"],
-    ["observability", "i_sh_right", "serv_state.v:47.21-47.31"],
-    ["observability", "i_shift_op", "serv_state.v:46.21-46.31"],
-    ["controllability", "last_init", "serv_state.v:98.9-98.18"],
-    ["controllability", "o_cnt_done", "serv_state.v:31.22-31.32"],
-    ["controllability", "o_dbus_cyc", "serv_state.v:58.22-58.32"]
+    ["observability", "i_sh_done", "serv_state.v:37.21-37.30", "2.7e-06, SCOAP 158"],
+    ["observability", "i_sh_right", "serv_state.v:47.21-47.31", "2.7e-06, SCOAP 157"],
+    ["observability", "i_shift_op", "serv_state.v:46.21-46.31", "4.1e-06, SCOAP 155"],
+    ["controllability", "last_init", "serv_state.v:98.9-98.18", "1.7e-10, SCOAP 4 for a 0 and 141 for a 1"],
+    ["controllability", "o_cnt_done", "serv_state.v:31.22-31.32", "6.5e-10, SCOAP 5 for a 0 and 131 for a 1"],
+    ["controllability", "o_dbus_cyc", "serv_state.v:58.22-58.32", "4.3e-05, SCOAP 3 for a 0 and 171 for a 1"]
    ],
    "servant_gpio": [
-    ["observability", "i_wb_cyc", "servant_gpio.v:5.15-5.23"],
-    ["observability", "i_wb_dat", "servant_gpio.v:3.15-3.23"],
-    ["observability", "i_wb_we", "servant_gpio.v:4.15-4.22"]
+    ["observability", "i_wb_cyc", "servant_gpio.v:5.15-5.23", "0.25, SCOAP 4"],
+    ["observability", "i_wb_dat", "servant_gpio.v:3.15-3.23", "0.25, SCOAP 5"],
+    ["observability", "i_wb_we", "servant_gpio.v:4.15-4.22", "0.25, SCOAP 4"]
    ],
    "servant_mux": [
-    ["observability", "i_rst", "servant_mux.v:10.22-10.27"],
-    ["observability", "i_wb_cpu_adr [31]", "servant_mux.v:11.23-11.35"],
-    ["observability", "i_wb_cpu_cyc", "servant_mux.v:15.22-15.34"],
-    ["controllability", "o_wb_cpu_ack", "servant_mux.v:17.22-17.34"],
-    ["controllability", "o_wb_cpu_rdt [1]", "servant_mux.v:16.23-16.35"],
-    ["controllability", "o_wb_gpio_cyc", "servant_mux.v:21.23-21.36"]
+    ["observability", "i_rst", "servant_mux.v:10.22-10.27", "0.5, SCOAP 2"],
+    ["observability", "i_wb_cpu_adr [31]", "servant_mux.v:11.23-11.35", "0.5, SCOAP 2"],
+    ["observability", "i_wb_cpu_cyc", "servant_mux.v:15.22-15.34", "0.5, SCOAP 2"],
+    ["controllability", "o_wb_cpu_ack", "servant_mux.v:17.22-17.34", "0.72, SCOAP 2 for a 0 and 7 for a 1"],
+    ["controllability", "o_wb_cpu_rdt [1]", "servant_mux.v:16.23-16.35", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["controllability", "o_wb_gpio_cyc", "servant_mux.v:21.23-21.36", "0.81, SCOAP 2 for a 0 and 4 for a 1"]
    ],
    "servant_ram": [
-    ["observability", "i_wb_dat [0]", "servant_ram.v:11.24-11.32"],
-    ["observability", "i_wb_sel [0]", "servant_ram.v:12.23-12.31"],
-    ["observability", "i_wb_we", "servant_ram.v:13.18-13.25"],
-    ["controllability", "o_wb_ack", "servant_ram.v:16.18-16.26"],
-    ["controllability", "we [0]", "servant_ram.v:18.17-18.19"]
+    ["observability", "i_wb_dat [0]", "servant_ram.v:11.24-11.32", "0.12, SCOAP 6"],
+    ["observability", "i_wb_sel [0]", "servant_ram.v:12.23-12.31", "0.12, SCOAP 5"],
+    ["observability", "i_wb_we", "servant_ram.v:13.18-13.25", "0.12, SCOAP 5"],
+    ["controllability", "o_wb_ack", "servant_ram.v:16.18-16.26", "0.72, SCOAP 4 for a 0 and 11 for a 1"],
+    ["controllability", "we [0]", "servant_ram.v:18.17-18.19", "0.54, SCOAP 2 for a 0 and 5 for a 1"]
    ],
    "servant_timer": [
-    ["observability", "i_wb_cyc", "servant_timer.v:11.21-11.29"],
-    ["observability", "i_wb_dat [0]", "servant_timer.v:9.22-9.30"],
-    ["observability", "i_wb_we", "servant_timer.v:10.21-10.28"],
-    ["controllability", "mtime [28]", "servant_timer.v:16.22-16.27"],
-    ["controllability", "mtimeslice [28]", "servant_timer.v:19.29-19.39"],
-    ["controllability", "o_wb_dat [28]", "servant_timer.v:12.22-12.30"]
+    ["observability", "i_wb_cyc", "servant_timer.v:11.21-11.29", "0.12, SCOAP 495"],
+    ["observability", "i_wb_dat [0]", "servant_timer.v:9.22-9.30", "0.12, SCOAP 505"],
+    ["observability", "i_wb_we", "servant_timer.v:10.21-10.28", "0.12, SCOAP 495"],
+    ["controllability", "mtime [28]", "servant_timer.v:16.22-16.27", "7.4e-05, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "mtimeslice [28]", "servant_timer.v:19.29-19.39", "7.4e-05, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "o_wb_dat [28]", "servant_timer.v:12.22-12.30", "7.4e-05, SCOAP 2 for a 0 and inf for a 1"]
    ],
    "servile_arbiter": [
-    ["observability", "i_wb_cpu_dbus_adr [0]", "servile_arbiter.v:11.23-11.40"],
-    ["observability", "i_wb_cpu_dbus_stb", "servile_arbiter.v:15.22-15.39"],
-    ["observability", "i_wb_cpu_dbus_we", "servile_arbiter.v:14.22-14.38"],
-    ["controllability", "o_wb_cpu_dbus_ack", "servile_arbiter.v:17.23-17.40"],
-    ["controllability", "o_wb_cpu_ibus_ack", "servile_arbiter.v:22.23-22.40"],
-    ["controllability", "o_wb_mem_stb", "servile_arbiter.v:28.23-28.35"]
+    ["observability", "i_wb_cpu_dbus_adr [0]", "servile_arbiter.v:11.23-11.40", "0.5, SCOAP 2"],
+    ["observability", "i_wb_cpu_dbus_stb", "servile_arbiter.v:15.22-15.39", "0.5, SCOAP 2"],
+    ["observability", "i_wb_cpu_dbus_we", "servile_arbiter.v:14.22-14.38", "0.5, SCOAP 3"],
+    ["controllability", "o_wb_cpu_dbus_ack", "servile_arbiter.v:17.23-17.40", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "o_wb_cpu_ibus_ack", "servile_arbiter.v:22.23-22.40", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["controllability", "o_wb_mem_stb", "servile_arbiter.v:28.23-28.35", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ],
    "servile_mux": [
-    ["controllability", "ext", "servile_mux.v:44.17-44.20"],
-    ["observability", "ext", "servile_mux.v:44.17-44.20"],
-    ["observability", "i_wb_mem_rdt [0]", "servile_mux.v:29.24-29.36"],
-    ["controllability", "o_wb_cpu_ack", "servile_mux.v:22.24-22.36"],
-    ["controllability", "o_wb_mem_stb", "servile_mux.v:28.24-28.36"],
-    ["observability", "sim_ack", "servile_mux.v:42.16-42.23"]
+    ["controllability", "ext", "servile_mux.v:44.17-44.20", "0.81, SCOAP 3 for a 0 and 2 for a 1"],
+    ["observability", "ext", "servile_mux.v:44.17-44.20", "0.5, SCOAP 3"],
+    ["observability", "i_wb_mem_rdt [0]", "servile_mux.v:29.24-29.36", "0.25, SCOAP 4"],
+    ["controllability", "o_wb_cpu_ack", "servile_mux.v:22.24-22.36", "0.81, SCOAP 5 for a 0 and 3 for a 1"],
+    ["controllability", "o_wb_mem_stb", "servile_mux.v:28.24-28.36", "0.54, SCOAP 3 for a 0 and 9 for a 1"],
+    ["observability", "sim_ack", "servile_mux.v:42.16-42.23", "0.25, SCOAP 4"]
    ]
   },
   "unused": {

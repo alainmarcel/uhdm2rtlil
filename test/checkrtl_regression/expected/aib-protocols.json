@@ -5,6 +5,7 @@
  "violations": 284,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 96,
  "rules": {"dead": 2, "dftscore": 6, "rststyle": 9, "testability": 57, "unused": 210},
  "findings": {
   "dead": {
@@ -15,22 +16,22 @@
   },
   "dftscore": {
    "level_delay": [
-    ["module", "count_eq_dlyval_reg", "level_delay.sv:52.17-52.36"]
+    ["module", "count_eq_dlyval_reg", "level_delay.sv:52.17-52.36", "score 54, rank 1 of 17, all 17 flip-flop bits are ready for scan, controllability 0.11, observability 0.04"]
    ],
    "lpif": [
-    ["design", "lclk", "lpif.sv:45.53-45.57"]
+    ["design", "lclk", "lpif.sv:45.53-45.57", "score 96, scan 1.00 (2090 of 2090 bits), controllability 0.95, observability 0.90, modules 17"]
    ],
    "lpif_lsm": [
-    ["module", "pl_wake_ack", "lpif_lsm.sv:47.23-47.34"]
+    ["module", "pl_wake_ack", "lpif_lsm.sv:47.23-47.34", "score 66, rank 3 of 17, all 95 flip-flop bits are ready for scan, controllability 0.33, observability 0.32"]
    ],
    "marker_gen": [
-    ["module", "user_marker [0]", "marker_gen.sv:27.22-27.33"]
+    ["module", "user_marker [0]", "marker_gen.sv:27.22-27.33", "score 72, rank 4 of 17, all 6 flip-flop bits are ready for scan, controllability 0.39, observability 0.50"]
    ],
    "strobe_gen": [
-    ["module", "count_reg [0]", "strobe_gen.sv:33.14-33.23"]
+    ["module", "count_reg [0]", "strobe_gen.sv:33.14-33.23", "score 65, rank 2 of 17, all 17 flip-flop bits are ready for scan, controllability 0.58, observability 0.01"]
    ],
    "syncfifo_reg": [
-    ["module", "memory[0] [0]", "syncfifo_reg.sv:274.26-274.32"]
+    ["module", "memory[0] [0]", "syncfifo_reg.sv:274.26-274.32", "score 83, rank 5 of 17, all 572 flip-flop bits are ready for scan, controllability 0.88, observability 0.44"]
    ]
   },
   "rststyle": {
@@ -58,83 +59,83 @@
   },
   "testability": {
    "level_delay": [
-    ["controllability", "count_eq_dlyval_reg", "level_delay.sv:52.17-52.36"],
-    ["observability", "count_reg [0]", "level_delay.sv:51.17-51.26"],
-    ["controllability", "count_reg [15]", "level_delay.sv:51.17-51.26"],
-    ["observability", "delay_value [0]", "level_delay.sv:41.34-41.45"],
-    ["controllability", "delayed_en", "level_delay.sv:39.4-39.14"],
-    ["observability", "enable", "level_delay.sv:41.26-41.32"]
+    ["controllability", "count_eq_dlyval_reg", "level_delay.sv:52.17-52.36", "0.00014, SCOAP 4 for a 0 and 87 for a 1"],
+    ["observability", "count_reg [0]", "level_delay.sv:51.17-51.26", "1.5e-05, SCOAP 86"],
+    ["controllability", "count_reg [15]", "level_delay.sv:51.17-51.26", "0.0005, SCOAP 4 for a 0 and 557056 for a 1"],
+    ["observability", "delay_value [0]", "level_delay.sv:41.34-41.45", "1.5e-05, SCOAP 22"],
+    ["controllability", "delayed_en", "level_delay.sv:39.4-39.14", "0.00027, SCOAP 7 for a 0 and 19 for a 1"],
+    ["observability", "enable", "level_delay.sv:41.26-41.32", "0.5, SCOAP 8"]
    ],
    "ll_auto_sync": [
-    ["observability", "delay_z_1st_strobe", "ll_auto_sync.sv:107.25-107.43"],
-    ["controllability", "delay_z_2nd_marker", "ll_auto_sync.sv:106.25-106.43"],
-    ["observability", "rx_online_holdoff", "ll_auto_sync.sv:47.49-47.66"],
-    ["controllability", "rxon_holdoff_hold_reg", "ll_auto_sync.sv:177.25-177.46"],
-    ["observability", "tx_online_delay_z", "ll_auto_sync.sv:65.25-65.42"],
-    ["controllability", "tx_online_delay_z_w_strobe", "ll_auto_sync.sv:56.9-56.35"]
+    ["observability", "delay_z_1st_strobe", "ll_auto_sync.sv:107.25-107.43", "0.042, SCOAP 20"],
+    ["controllability", "delay_z_2nd_marker", "ll_auto_sync.sv:106.25-106.43", "0.28, SCOAP 4 for a 0 and 33 for a 1"],
+    ["observability", "rx_online_holdoff", "ll_auto_sync.sv:47.49-47.66", "0.12, SCOAP 10"],
+    ["controllability", "rxon_holdoff_hold_reg", "ll_auto_sync.sv:177.25-177.46", "0.0037, SCOAP 8 for a 0 and 4 for a 1"],
+    ["observability", "tx_online_delay_z", "ll_auto_sync.sv:65.25-65.42", "0.12, SCOAP 12"],
+    ["controllability", "tx_online_delay_z_w_strobe", "ll_auto_sync.sv:56.9-56.35", "0.16, SCOAP 2 for a 0 and 35 for a 1"]
    ],
    "lpif_ctl": [
-    ["observability", "align_done", "lpif_ctl.sv:122.41-122.51"],
-    ["controllability", "ctl_phy_err", "lpif_ctl.sv:148.41-148.52"],
-    ["controllability", "ctl_state_ascii [49]", "lpif_ctl.sv:952.25-952.40"],
-    ["observability", "one_channel", "lpif_ctl.sv:197.41-197.52"],
-    ["observability", "phy_err", "lpif_ctl.sv:191.41-191.48"],
-    ["controllability", "protid_ascii [29]", "lpif_ctl.sv:897.25-897.37"]
+    ["observability", "align_done", "lpif_ctl.sv:122.41-122.51", "5.1e-06, SCOAP 88"],
+    ["controllability", "ctl_phy_err", "lpif_ctl.sv:148.41-148.52", "8.9e-05, SCOAP 2 for a 0 and 111 for a 1"],
+    ["controllability", "ctl_state_ascii [49]", "lpif_ctl.sv:952.25-952.40", "8.9e-05, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "one_channel", "lpif_ctl.sv:197.41-197.52", "5.9e-05, SCOAP 73"],
+    ["observability", "phy_err", "lpif_ctl.sv:191.41-191.48", "5.3e-06, SCOAP 102"],
+    ["controllability", "protid_ascii [29]", "lpif_ctl.sv:897.25-897.37", "0.00049, SCOAP 2 for a 0 and 2 for a 1"]
    ],
    "lpif_lpbk": [
-    ["observability", "data_in_f [0]", "lpif_lpbk.sv:36.53-36.62"],
-    ["observability", "dout [0]", "lpif_lpbk.sv:38.53-38.57"],
-    ["observability", "lpbk_en", "lpif_lpbk.sv:35.53-35.60"]
+    ["observability", "data_in_f [0]", "lpif_lpbk.sv:36.53-36.62", "0.5, SCOAP 5"],
+    ["observability", "dout [0]", "lpif_lpbk.sv:38.53-38.57", "0.5, SCOAP 5"],
+    ["observability", "lpbk_en", "lpif_lpbk.sv:35.53-35.60", "0.5, SCOAP 4"]
    ],
    "lpif_lsm": [
-    ["controllability", "d_lsm_state [16]", "lpif_lsm.sv:517.34-517.45"],
-    ["observability", "d_sb_ustrm_l2_req", "lpif_lsm.sv:269.24-269.41"],
-    ["observability", "d_state_req_sleep_l2", "lpif_lsm.sv:230.24-230.44"],
-    ["controllability", "lsm_cg_req", "lpif_lsm.sv:71.23-71.33"],
-    ["controllability", "lsm_cg_req_del", "lpif_lsm.sv:951.9-951.23"],
-    ["observability", "sb_ustrm_l2_req", "lpif_lsm.sv:295.24-295.39"]
+    ["controllability", "d_lsm_state [16]", "lpif_lsm.sv:517.34-517.45", "2e-11, SCOAP 2 for a 0 and 198 for a 1"],
+    ["observability", "d_sb_ustrm_l2_req", "lpif_lsm.sv:269.24-269.41", "3.1e-09, SCOAP 210"],
+    ["observability", "d_state_req_sleep_l2", "lpif_lsm.sv:230.24-230.44", "3.3e-09, SCOAP 263"],
+    ["controllability", "lsm_cg_req", "lpif_lsm.sv:71.23-71.33", "2e-11, SCOAP 2 for a 0 and 184 for a 1"],
+    ["controllability", "lsm_cg_req_del", "lpif_lsm.sv:951.9-951.23", "2e-11, SCOAP 4 for a 0 and 188 for a 1"],
+    ["observability", "sb_ustrm_l2_req", "lpif_lsm.sv:295.24-295.39", "3.1e-09, SCOAP 601"]
    ],
    "lpif_pipeline": [
-    ["controllability", "lp_prime_trans_valid", "lpif_pipeline.sv:65.53-65.73"],
-    ["controllability", "lp_prime_valid", "lpif_pipeline.sv:66.53-66.67"],
-    ["observability", "lp_valid", "lpif_pipeline.sv:45.53-45.61"]
+    ["controllability", "lp_prime_trans_valid", "lpif_pipeline.sv:65.53-65.73", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "lp_prime_valid", "lpif_pipeline.sv:66.53-66.67", "0.81, SCOAP 2 for a 0 and 3 for a 1"],
+    ["observability", "lp_valid", "lpif_pipeline.sv:45.53-45.61", "0.5, SCOAP 2"]
    ],
    "lpif_prot_neg": [
-    ["observability", "ctrl_dstrm_data [0]", "lpif_prot_neg.sv:54.54-54.69"],
-    ["observability", "device_prot [0]", "lpif_prot_neg.sv:272.15-272.26"],
-    ["observability", "host_prot [0]", "lpif_prot_neg.sv:271.15-271.24"],
-    ["controllability", "in_negotiation", "lpif_prot_neg.sv:82.15-82.29"],
-    ["controllability", "negotiation_link_up", "lpif_prot_neg.sv:48.54-48.73"],
-    ["controllability", "txrx_dstrm_data [2]", "lpif_prot_neg.sv:55.54-55.69"]
+    ["observability", "ctrl_dstrm_data [0]", "lpif_prot_neg.sv:54.54-54.69", "0.014, SCOAP 125"],
+    ["observability", "device_prot [0]", "lpif_prot_neg.sv:272.15-272.26", "0.055, SCOAP 78"],
+    ["observability", "host_prot [0]", "lpif_prot_neg.sv:271.15-271.24", "0.055, SCOAP 78"],
+    ["controllability", "in_negotiation", "lpif_prot_neg.sv:82.15-82.29", "0.1, SCOAP 124 for a 0 and 6 for a 1"],
+    ["controllability", "negotiation_link_up", "lpif_prot_neg.sv:48.54-48.73", "0.1, SCOAP 5 for a 0 and 123 for a 1"],
+    ["controllability", "txrx_dstrm_data [2]", "lpif_prot_neg.sv:55.54-55.69", "0.058, SCOAP 7 for a 0 and 126 for a 1"]
    ],
    "lpif_txrx": [
-    ["observability", "local_rate_f", "lpif_txrx.sv:1924.23-1924.35"],
-    ["observability", "local_rate_h", "lpif_txrx.sv:1925.23-1925.35"],
-    ["controllability", "lpif_tx_stb_intv [0]", "lpif_txrx.sv:110.41-110.57"],
-    ["controllability", "remote_rate_ascii [1]", "lpif_txrx.sv:1913.25-1913.42"],
-    ["observability", "tx_mrk_userbit [1]", "lpif_txrx.sv:122.41-122.55"],
-    ["controllability", "tx_mrk_userbit_vld", "lpif_txrx.sv:113.41-113.59"]
+    ["observability", "local_rate_f", "lpif_txrx.sv:1924.23-1924.35", "0.5, SCOAP 2"],
+    ["observability", "local_rate_h", "lpif_txrx.sv:1925.23-1925.35", "0.5, SCOAP 2"],
+    ["controllability", "lpif_tx_stb_intv [0]", "lpif_txrx.sv:110.41-110.57", "0.2, SCOAP 70 for a 0 and 70 for a 1"],
+    ["controllability", "remote_rate_ascii [1]", "lpif_txrx.sv:1913.25-1913.42", "0.13, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "tx_mrk_userbit [1]", "lpif_txrx.sv:122.41-122.55", "0.12, SCOAP 4"],
+    ["controllability", "tx_mrk_userbit_vld", "lpif_txrx.sv:113.41-113.59", "0.34, SCOAP 5 for a 0 and 2 for a 1"]
    ],
    "marker_gen": [
-    ["observability", "local_rate [0]", "marker_gen.sv:24.22-24.32"],
-    ["observability", "remote_rate [0]", "marker_gen.sv:25.22-25.33"],
-    ["observability", "state_reg [0]", "marker_gen.sv:34.13-34.22"],
-    ["controllability", "user_marker [2]", "marker_gen.sv:27.22-27.33"]
+    ["observability", "local_rate [0]", "marker_gen.sv:24.22-24.32", "0.5, SCOAP 4"],
+    ["observability", "remote_rate [0]", "marker_gen.sv:25.22-25.33", "0.5, SCOAP 4"],
+    ["observability", "state_reg [0]", "marker_gen.sv:34.13-34.22", "0.5, SCOAP 4"],
+    ["controllability", "user_marker [2]", "marker_gen.sv:27.22-27.33", "0.036, SCOAP 4 for a 0 and 20 for a 1"]
    ],
    "strobe_gen": [
-    ["controllability", "count_reg [15]", "strobe_gen.sv:33.14-33.23"],
-    ["observability", "interval [15]", "strobe_gen.sv:24.22-24.30"],
-    ["observability", "marker_dly_reg", "strobe_gen.sv:32.14-32.28"],
-    ["observability", "user_marker", "strobe_gen.sv:25.22-25.33"],
-    ["controllability", "user_strobe", "strobe_gen.sv:28.22-28.33"]
+    ["controllability", "count_reg [15]", "strobe_gen.sv:33.14-33.23", "0.39, SCOAP 4 for a 0 and 74 for a 1"],
+    ["observability", "interval [15]", "strobe_gen.sv:24.22-24.30", "0.00043, SCOAP 205"],
+    ["observability", "marker_dly_reg", "strobe_gen.sv:32.14-32.28", "0.0012, SCOAP 131"],
+    ["observability", "user_marker", "strobe_gen.sv:25.22-25.33", "0.0012, SCOAP 135"],
+    ["controllability", "user_strobe", "strobe_gen.sv:28.22-28.33", "0.12, SCOAP 2 for a 0 and 137 for a 1"]
    ],
    "syncfifo_reg": [
-    ["controllability", "full", "syncfifo_reg.sv:47.11-47.15"],
-    ["controllability", "full_reg", "syncfifo_reg.sv:214.5-214.13"],
-    ["controllability", "overflow_pulse", "syncfifo_reg.sv:47.38-47.52"],
-    ["observability", "rst_core_n", "syncfifo_reg.sv:49.24-49.34"],
-    ["observability", "write_addr_nxt", "syncfifo_reg.sv:95.33-95.47"],
-    ["observability", "write_addr_reg", "syncfifo_reg.sv:94.33-94.47"]
+    ["controllability", "full", "syncfifo_reg.sv:47.11-47.15", "0.56, SCOAP 4 for a 0 and 29 for a 1"],
+    ["controllability", "full_reg", "syncfifo_reg.sv:214.5-214.13", "0.56, SCOAP 4 for a 0 and 29 for a 1"],
+    ["controllability", "overflow_pulse", "syncfifo_reg.sv:47.38-47.52", "0.21, SCOAP 3 for a 0 and 34 for a 1"],
+    ["observability", "rst_core_n", "syncfifo_reg.sv:49.24-49.34", "0.038, SCOAP 3"],
+    ["observability", "write_addr_nxt", "syncfifo_reg.sv:95.33-95.47", "0.11, SCOAP 19"],
+    ["observability", "write_addr_reg", "syncfifo_reg.sv:94.33-94.47", "0.19, SCOAP 18"]
    ]
   },
   "unused": {

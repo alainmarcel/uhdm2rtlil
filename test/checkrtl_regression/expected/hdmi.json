@@ -5,6 +5,7 @@
  "violations": 117,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 97,
  "rules": {"cdc": 4, "depth": 2, "dftscore": 6, "dftx": 3, "oneclock": 2, "portwidth": 2, "stuck": 5, "testability": 61, "undriven": 3, "unused": 26, "xsource": 3},
  "findings": {
   "cdc": {
@@ -29,16 +30,16 @@
   },
   "dftscore": {
    "OSERDESE2": [
-    ["module", "clkdiv_q", "OSERDESE2.sv:44.7-44.22"],
-    ["module", "clkdiv_q", "OSERDESE2.sv:44.7-44.22"]
+    ["module", "clkdiv_q", "OSERDESE2.sv:44.7-44.22", "score 74, rank 1 of 14, all 11 flip-flop bits are ready for scan, controllability 0.64, observability 0.30"],
+    ["module", "clkdiv_q", "OSERDESE2.sv:44.7-44.22", "score 74, rank 2 of 14, all 11 flip-flop bits are ready for scan, controllability 0.64, observability 0.30"]
    ],
    "hdmi": [
-    ["design", "true_hdmi_output.video_guard", ""]
+    ["design", "true_hdmi_output.video_guard", "", "score 97, scan 0.97 (534 of 551 bits), controllability 1.00, observability 0.94, modules 14"]
    ],
    "tmds_channel": [
-    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31"],
-    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31"],
-    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31"]
+    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31", "score 74, rank 3 of 14, all 15 flip-flop bits are ready for scan, controllability 0.90, observability 0.07"],
+    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31", "score 75, rank 4 of 14, all 15 flip-flop bits are ready for scan, controllability 0.91, observability 0.07"],
+    ["module", "acc [0]", "tmds_channel.sv:22.20-22.31", "score 75, rank 5 of 14, all 15 flip-flop bits are ready for scan, controllability 0.92, observability 0.07"]
    ]
   },
   "dftx": {
@@ -79,81 +80,81 @@
   },
   "testability": {
    "OSERDESE2": [
-    ["observability", "D6", "OSERDESE2.sv:34.32-34.34"],
-    ["observability", "D6", "OSERDESE2.sv:34.32-34.34"],
-    ["observability", "D7", "OSERDESE2.sv:34.36-34.38"],
-    ["observability", "D7", "OSERDESE2.sv:34.36-34.38"],
-    ["controllability", "OFB", "OSERDESE2.sv:25.12-25.15"],
-    ["controllability", "OFB", "OSERDESE2.sv:25.12-25.15"],
-    ["controllability", "OQ", "OSERDESE2.sv:26.12-26.14"],
-    ["controllability", "OQ", "OSERDESE2.sv:26.12-26.14"],
-    ["observability", "sr [7]", "OSERDESE2.sv:43.13-43.23"],
-    ["observability", "sr [7]", "OSERDESE2.sv:43.13-43.23"],
-    ["controllability", "sr [9]", "OSERDESE2.sv:43.13-43.23"],
-    ["controllability", "sr [9]", "OSERDESE2.sv:43.13-43.23"]
+    ["observability", "D6", "OSERDESE2.sv:34.32-34.34", "2.9e-05, SCOAP 39"],
+    ["observability", "D6", "OSERDESE2.sv:34.32-34.34", "2.9e-05, SCOAP 39"],
+    ["observability", "D7", "OSERDESE2.sv:34.36-34.38", "5.4e-06, SCOAP 45"],
+    ["observability", "D7", "OSERDESE2.sv:34.36-34.38", "5.4e-06, SCOAP 45"],
+    ["controllability", "OFB", "OSERDESE2.sv:25.12-25.15", "0.47, SCOAP 3 for a 0 and 10 for a 1"],
+    ["controllability", "OFB", "OSERDESE2.sv:25.12-25.15", "0.47, SCOAP 3 for a 0 and 10 for a 1"],
+    ["controllability", "OQ", "OSERDESE2.sv:26.12-26.14", "0.47, SCOAP 3 for a 0 and 10 for a 1"],
+    ["controllability", "OQ", "OSERDESE2.sv:26.12-26.14", "0.47, SCOAP 3 for a 0 and 10 for a 1"],
+    ["observability", "sr [7]", "OSERDESE2.sv:43.13-43.23", "8.1e-06, SCOAP 42"],
+    ["observability", "sr [7]", "OSERDESE2.sv:43.13-43.23", "8.1e-06, SCOAP 42"],
+    ["controllability", "sr [9]", "OSERDESE2.sv:43.13-43.23", "0.39, SCOAP 3 for a 0 and 10 for a 1"],
+    ["controllability", "sr [9]", "OSERDESE2.sv:43.13-43.23", "0.39, SCOAP 3 for a 0 and 10 for a 1"]
    ],
    "audio_clock_regeneration_packet": [
-    ["observability", "clk_audio_counter [3]", "audio_clock_regeneration_packet.sv:23.37-23.84"],
-    ["observability", "clk_audio_counter_wrap_synchronizer_chain [0]", "audio_clock_regeneration_packet.sv:36.13-36.61"],
-    ["controllability", "cycle_time_stamp [15]", "audio_clock_regeneration_packet.sv:43.14-43.38"],
-    ["observability", "cycle_time_stamp_counter [0]", "audio_clock_regeneration_packet.sv:44.44-44.105"],
-    ["controllability", "cycle_time_stamp_counter [14]", "audio_clock_regeneration_packet.sv:44.44-44.105"],
-    ["controllability", "sub [8]", "audio_clock_regeneration_packet.sv:15.25-15.28"]
+    ["observability", "clk_audio_counter [3]", "audio_clock_regeneration_packet.sv:23.37-23.84", "0.0059, SCOAP inf"],
+    ["observability", "clk_audio_counter_wrap_synchronizer_chain [0]", "audio_clock_regeneration_packet.sv:36.13-36.61", "0.5, SCOAP inf"],
+    ["controllability", "cycle_time_stamp [15]", "audio_clock_regeneration_packet.sv:43.14-43.38", "1.9e-11, SCOAP inf for a 0 and inf for a 1"],
+    ["observability", "cycle_time_stamp_counter [0]", "audio_clock_regeneration_packet.sv:44.44-44.105", "0.5, SCOAP inf"],
+    ["controllability", "cycle_time_stamp_counter [14]", "audio_clock_regeneration_packet.sv:44.44-44.105", "1.9e-11, SCOAP inf for a 0 and inf for a 1"],
+    ["controllability", "sub [8]", "audio_clock_regeneration_packet.sv:15.25-15.28", "1.9e-11, SCOAP inf for a 0 and inf for a 1"]
    ],
    "audio_sample_packet": [
-    ["observability", "aligned_frame_counter[0] [0]", "audio_sample_packet.sv:78.13-78.34"],
-    ["observability", "aligned_frame_counter[1] [0]", "audio_sample_packet.sv:78.13-78.34"],
-    ["observability", "frame_counter [0]", "audio_sample_packet.sv:51.23-51.36"],
-    ["controllability", "header [20]", "audio_sample_packet.sv:58.25-58.31"],
-    ["controllability", "sub [50]", "audio_sample_packet.sv:59.25-59.28"],
-    ["controllability", "sub[0] [50]", "audio_sample_packet.sv:59.25-59.28"]
+    ["observability", "aligned_frame_counter[0] [0]", "audio_sample_packet.sv:78.13-78.34", "0.25, SCOAP 262"],
+    ["observability", "aligned_frame_counter[1] [0]", "audio_sample_packet.sv:78.13-78.34", "0.25, SCOAP 262"],
+    ["observability", "frame_counter [0]", "audio_sample_packet.sv:51.23-51.36", "0.12, SCOAP 294"],
+    ["controllability", "header [20]", "audio_sample_packet.sv:58.25-58.31", "0.02, SCOAP 2 for a 0 and 298 for a 1"],
+    ["controllability", "sub [50]", "audio_sample_packet.sv:59.25-59.28", "0.82, SCOAP 3 for a 0 and 3 for a 1"],
+    ["controllability", "sub[0] [50]", "audio_sample_packet.sv:59.25-59.28", "0.82, SCOAP 3 for a 0 and 3 for a 1"]
    ],
    "hdmi": [
-    ["controllability", "cx [9]", "hdmi.sv:81.34-81.36"],
-    ["controllability", "cy [9]", "hdmi.sv:82.35-82.37"],
-    ["observability", "true_hdmi_output.num_packets_alongside [0]", ""],
-    ["controllability", "true_hdmi_output.packet_enable", ""],
-    ["observability", "true_hdmi_output.video_guard", ""],
-    ["observability", "video_data_period", "hdmi.sv:229.7-229.28"]
+    ["controllability", "cx [9]", "hdmi.sv:81.34-81.36", "0.00027, SCOAP 3 for a 0 and 6656 for a 1"],
+    ["controllability", "cy [9]", "hdmi.sv:82.35-82.37", "0.00027, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "true_hdmi_output.num_packets_alongside [0]", "", "0.062, SCOAP inf"],
+    ["controllability", "true_hdmi_output.packet_enable", "", "2.5e-05, SCOAP 15 for a 0 and inf for a 1"],
+    ["observability", "true_hdmi_output.video_guard", "", "0.42, SCOAP 16"],
+    ["observability", "video_data_period", "hdmi.sv:229.7-229.28", "0.18, SCOAP 49"]
    ],
    "packet_assembler": [
-    ["controllability", "counter [4]", "packet_assembler.sv:11.24-11.31"],
-    ["controllability", "counter_t2 [5]", "packet_assembler.sv:23.12-23.22"],
-    ["controllability", "counter_t2_p1 [5]", "packet_assembler.sv:24.12-24.25"],
-    ["observability", "parity_next[0] [0]", "packet_assembler.sv:47.13-47.24"],
-    ["observability", "parity_next[1] [0]", "packet_assembler.sv:47.13-47.24"],
-    ["observability", "parity_next[4] [0]", "packet_assembler.sv:47.13-47.24"]
+    ["controllability", "counter [4]", "packet_assembler.sv:11.24-11.31", "7.2e-07, SCOAP 3 for a 0 and 128 for a 1"],
+    ["controllability", "counter_t2 [5]", "packet_assembler.sv:23.12-23.22", "7.2e-07, SCOAP 3 for a 0 and 128 for a 1"],
+    ["controllability", "counter_t2_p1 [5]", "packet_assembler.sv:24.12-24.25", "7.2e-07, SCOAP 3 for a 0 and 128 for a 1"],
+    ["observability", "parity_next[0] [0]", "packet_assembler.sv:47.13-47.24", "0.12, SCOAP 189"],
+    ["observability", "parity_next[1] [0]", "packet_assembler.sv:47.13-47.24", "0.12, SCOAP 189"],
+    ["observability", "parity_next[4] [0]", "packet_assembler.sv:47.13-47.24", "0.062, SCOAP 97"]
    ],
    "packet_picker": [
-    ["controllability", "auxiliary_video_information_info_frame_sent", "packet_picker.sv:148.7-148.57"],
-    ["observability", "auxiliary_video_information_info_frame_sent", "packet_picker.sv:148.7-148.57"],
-    ["controllability", "frame_counter [0]", "packet_picker.sv:116.13-116.33"],
-    ["observability", "packet_pixel_counter [0]", "packet_picker.sv:21.23-21.43"],
-    ["controllability", "source_product_description_info_frame_sent", "packet_picker.sv:149.7-149.56"],
-    ["observability", "source_product_description_info_frame_sent", "packet_picker.sv:149.7-149.56"]
+    ["controllability", "auxiliary_video_information_info_frame_sent", "packet_picker.sv:148.7-148.57", "0.017, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "auxiliary_video_information_info_frame_sent", "packet_picker.sv:148.7-148.57", "0.00015, SCOAP inf"],
+    ["controllability", "frame_counter [0]", "packet_picker.sv:116.13-116.33", "1.9e-11, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "packet_pixel_counter [0]", "packet_picker.sv:21.23-21.43", "0.00011, SCOAP 42"],
+    ["controllability", "source_product_description_info_frame_sent", "packet_picker.sv:149.7-149.56", "5.3e-05, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "source_product_description_info_frame_sent", "packet_picker.sv:149.7-149.56", "2.5e-07, SCOAP inf"]
    ],
    "serializer": [
-    ["observability", "internal_reset", "serializer.sv:26.19-26.40"]
+    ["observability", "internal_reset", "serializer.sv:26.19-26.40", "0.5, SCOAP 2"]
    ],
    "tmds_channel": [
-    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27"],
-    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27"],
-    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27"],
-    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27"],
-    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27"],
-    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27"],
-    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27"],
-    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27"],
-    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27"],
-    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27"],
-    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27"],
-    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27"],
-    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31"],
-    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31"],
-    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31"],
-    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16"],
-    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16"],
-    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16"]
+    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27", "0.0024, SCOAP 162734"],
+    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27", "0.0024, SCOAP 162734"],
+    ["observability", "N0q_m07 [0]", "tmds_channel.sv:31.20-31.27", "0.0024, SCOAP 162734"],
+    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27", "0.036, SCOAP 63669 for a 0 and 177702 for a 1"],
+    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27", "0.036, SCOAP 63669 for a 0 and 177702 for a 1"],
+    ["controllability", "N0q_m07 [4]", "tmds_channel.sv:31.20-31.27", "0.036, SCOAP 63669 for a 0 and 177702 for a 1"],
+    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27", "0.0024, SCOAP 162753"],
+    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27", "0.0024, SCOAP 162753"],
+    ["observability", "N1q_m07 [0]", "tmds_channel.sv:30.20-30.27", "0.0024, SCOAP 162753"],
+    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27", "0.059, SCOAP 31817 for a 0 and 103816 for a 1"],
+    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27", "0.059, SCOAP 31817 for a 0 and 103816 for a 1"],
+    ["controllability", "N1q_m07 [3]", "tmds_channel.sv:30.20-30.27", "0.059, SCOAP 31817 for a 0 and 103816 for a 1"],
+    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31", "0.3, SCOAP 5 for a 0 and 130887 for a 1"],
+    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31", "0.3, SCOAP 5 for a 0 and 130887 for a 1"],
+    ["controllability", "acc [0]", "tmds_channel.sv:22.20-22.31", "0.3, SCOAP 5 for a 0 and 130887 for a 1"],
+    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16", "0.0013, SCOAP 165856"],
+    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16", "0.0013, SCOAP 165856"],
+    ["observability", "q_m [0]", "tmds_channel.sv:24.13-24.16", "0.0013, SCOAP 165856"]
    ]
   },
   "undriven": {

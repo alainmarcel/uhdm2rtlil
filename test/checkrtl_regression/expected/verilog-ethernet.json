@@ -5,6 +5,7 @@
  "violations": 200,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 89,
  "rules": {"dead": 1, "dftscore": 6, "dftx": 13, "fsm": 2, "portwidth": 2, "stuck": 3, "testability": 101, "unused": 72},
  "findings": {
   "dead": {
@@ -14,22 +15,22 @@
   },
   "dftscore": {
    "arp_eth_tx": [
-    ["module", "arp_htype_reg [0]", "arp_eth_tx.v:132.12-132.33"]
+    ["module", "arp_htype_reg [0]", "arp_eth_tx.v:132.12-132.33", "score 77, rank 2 of 19, all 477 flip-flop bits are ready for scan, controllability 0.77, observability 0.30"]
    ],
    "axis_fifo": [
-    ["module", "depth_commit_reg [0]", "axis_fifo.v:211.20-211.40"]
+    ["module", "depth_commit_reg [0]", "axis_fifo.v:211.20-211.40", "score 77, rank 3 of 19, 74 of 202 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 74), controllability 0.94, observability 0.88"]
    ],
    "ip_eth_rx_64": [
-    ["module", "m_ip_payload_axis_tdata_reg [0]", "ip_eth_rx_64.v:602.12-602.39"]
+    ["module", "m_ip_payload_axis_tdata_reg [0]", "ip_eth_rx_64.v:602.12-602.39", "score 84, rank 5 of 19, 27 of 658 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 27), controllability 0.77, observability 0.67"]
    ],
    "ip_eth_tx_64": [
-    ["module", "m_eth_payload_axis_tdata_reg [0]", "ip_eth_tx_64.v:564.12-564.40"]
+    ["module", "m_eth_payload_axis_tdata_reg [0]", "ip_eth_tx_64.v:564.12-564.40", "score 72, rank 1 of 19, 99 of 596 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 99), controllability 0.88, observability 0.34"]
    ],
    "udp_complete_64": [
-    ["design", "s_select_ip_reg", "udp_complete_64.v:293.5-293.27"]
+    ["design", "s_select_ip_reg", "udp_complete_64.v:293.5-293.27", "score 89, scan 0.95 (5281 of 5536 bits), controllability 0.92, observability 0.71, modules 19"]
    ],
    "udp_ip_rx_64": [
-    ["module", "busy_reg", "udp_ip_rx_64.v:188.5-188.13"]
+    ["module", "busy_reg", "udp_ip_rx_64.v:188.5-188.13", "score 84, rank 4 of 19, 27 of 584 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 27), controllability 0.81, observability 0.63"]
    ]
   },
   "dftx": {
@@ -82,139 +83,139 @@
   },
   "testability": {
    "arbiter": [
-    ["observability", "acknowledge [0]", "arbiter.v:51.37-51.48"],
-    ["controllability", "grant [0]", "arbiter.v:53.37-53.42"],
-    ["controllability", "mask_next [0]", "arbiter.v:81.31-81.40"],
-    ["controllability", "mask_reg [0]", "arbiter.v:81.17-81.29"],
-    ["observability", "request_index", "arbiter.v:67.26-67.39"],
-    ["observability", "request_mask [0]", "arbiter.v:68.18-68.30"]
+    ["observability", "acknowledge [0]", "arbiter.v:51.37-51.48", "0.028, SCOAP 31"],
+    ["controllability", "grant [0]", "arbiter.v:53.37-53.42", "0.67, SCOAP 3 for a 0 and 11 for a 1"],
+    ["controllability", "mask_next [0]", "arbiter.v:81.31-81.40", "0.00094, SCOAP 5 for a 0 and inf for a 1"],
+    ["controllability", "mask_reg [0]", "arbiter.v:81.17-81.29", "0.0005, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "request_index", "arbiter.v:67.26-67.39", "0.35, SCOAP 10"],
+    ["observability", "request_mask [0]", "arbiter.v:68.18-68.30", "0.35, SCOAP 10"]
    ],
    "arp": [
-    ["observability", "arp_request_ip [0]", "arp.v:91.35-91.49"],
-    ["observability", "arp_request_retry_cnt_next [0]", "arp.v:261.45-261.71"],
-    ["controllability", "arp_response_valid_next", "arp.v:257.36-257.59"],
-    ["controllability", "cache_write_request_valid_next", "arp.v:222.43-222.73"],
-    ["controllability", "cache_write_request_valid_reg", "arp.v:222.5-222.41"],
-    ["observability", "subnet_mask [0]", "arp.v:103.35-103.46"]
+    ["observability", "arp_request_ip [0]", "arp.v:91.35-91.49", "6.5e-06, SCOAP 56"],
+    ["observability", "arp_request_retry_cnt_next [0]", "arp.v:261.45-261.71", "0.00027, SCOAP 175"],
+    ["controllability", "arp_response_valid_next", "arp.v:257.36-257.59", "0.016, SCOAP 5 for a 0 and 40 for a 1"],
+    ["controllability", "cache_write_request_valid_next", "arp.v:222.43-222.73", "6e-14, SCOAP 2 for a 0 and 58 for a 1"],
+    ["controllability", "cache_write_request_valid_reg", "arp.v:222.5-222.41", "3.1e-14, SCOAP 3 for a 0 and 61 for a 1"],
+    ["observability", "subnet_mask [0]", "arp.v:103.35-103.46", "2.2e-06, SCOAP 93"]
    ],
    "arp_cache": [
-    ["observability", "query_response_ready", "arp_cache.v:49.24-49.44"],
-    ["controllability", "query_response_valid", "arp_cache.v:48.24-48.44"],
-    ["controllability", "wr_ptr_next [8]", "arp_cache.v:78.67-78.78"],
-    ["controllability", "wr_ptr_reg [8]", "arp_cache.v:78.28-78.65"],
-    ["observability", "write_request_hash [0]", "arp_cache.v:94.13-94.31"],
-    ["observability", "write_request_valid", "arp_cache.v:56.24-56.43"]
+    ["observability", "query_response_ready", "arp_cache.v:49.24-49.44", "0.0011, SCOAP 119"],
+    ["controllability", "query_response_valid", "arp_cache.v:48.24-48.44", "0.023, SCOAP 3 for a 0 and 119 for a 1"],
+    ["controllability", "wr_ptr_next [8]", "arp_cache.v:78.67-78.78", "2.6e-22, SCOAP 3 for a 0 and 103 for a 1"],
+    ["controllability", "wr_ptr_reg [8]", "arp_cache.v:78.28-78.65", "1.3e-22, SCOAP 3 for a 0 and 106 for a 1"],
+    ["observability", "write_request_hash [0]", "arp_cache.v:94.13-94.31", "0.0011, SCOAP 112"],
+    ["observability", "write_request_valid", "arp_cache.v:56.24-56.43", "0.0011, SCOAP 107"]
    ],
    "arp_eth_rx": [
-    ["observability", "m_frame_ready", "arp_eth_rx.v:67.35-67.48"],
-    ["controllability", "m_frame_valid", "arp_eth_rx.v:66.35-66.48"],
-    ["controllability", "m_frame_valid_next", "arp_eth_rx.v:141.31-141.49"],
-    ["controllability", "m_frame_valid_reg", "arp_eth_rx.v:141.5-141.29"],
-    ["observability", "ptr_next [1]", "arp_eth_rx.v:136.34-136.42"],
-    ["observability", "s_eth_payload_axis_tuser", "arp_eth_rx.v:61.35-61.59"]
+    ["observability", "m_frame_ready", "arp_eth_rx.v:67.35-67.48", "7.5e-07, SCOAP 734"],
+    ["controllability", "m_frame_valid", "arp_eth_rx.v:66.35-66.48", "1.6e-05, SCOAP 3 for a 0 and 728 for a 1"],
+    ["controllability", "m_frame_valid_next", "arp_eth_rx.v:141.31-141.49", "3.1e-05, SCOAP 5 for a 0 and 726 for a 1"],
+    ["controllability", "m_frame_valid_reg", "arp_eth_rx.v:141.5-141.29", "1.6e-05, SCOAP 3 for a 0 and 728 for a 1"],
+    ["observability", "ptr_next [1]", "arp_eth_rx.v:136.34-136.42", "0.0045, SCOAP 78"],
+    ["observability", "s_eth_payload_axis_tuser", "arp_eth_rx.v:61.35-61.59", "4.3e-07, SCOAP 727"]
    ],
    "arp_eth_tx": [
-    ["observability", "arp_tpa_reg [0]", "arp_eth_tx.v:138.12-138.31"],
-    ["controllability", "m_eth_payload_axis_tlast_int", "arp_eth_tx.v:154.22-154.50"],
-    ["controllability", "m_eth_payload_axis_tuser_int", "arp_eth_tx.v:155.22-155.50"],
-    ["observability", "s_arp_spa [0]", "arp_eth_tx.v:60.35-60.44"],
-    ["observability", "s_arp_tpa [0]", "arp_eth_tx.v:62.35-62.44"],
-    ["controllability", "temp_m_eth_payload_axis_tvalid_reg", "arp_eth_tx.v:288.22-288.63"]
+    ["observability", "arp_tpa_reg [0]", "arp_eth_tx.v:138.12-138.31", "2e-05, SCOAP 169"],
+    ["controllability", "m_eth_payload_axis_tlast_int", "arp_eth_tx.v:154.22-154.50", "0.0011, SCOAP 2 for a 0 and 159 for a 1"],
+    ["controllability", "m_eth_payload_axis_tuser_int", "arp_eth_tx.v:155.22-155.50", "6.4e-15, SCOAP 2 for a 0 and inf for a 1"],
+    ["observability", "s_arp_spa [0]", "arp_eth_tx.v:60.35-60.44", "3.4e-05, SCOAP 160"],
+    ["observability", "s_arp_tpa [0]", "arp_eth_tx.v:62.35-62.44", "3e-06, SCOAP 198"],
+    ["controllability", "temp_m_eth_payload_axis_tvalid_reg", "arp_eth_tx.v:288.22-288.63", "0.02, SCOAP 3 for a 0 and 91 for a 1"]
    ],
    "axis_fifo": [
-    ["controllability", "drop_frame_reg", "axis_fifo.v:207.5-207.26"],
-    ["observability", "empty", "axis_fifo.v:201.6-201.11"],
-    ["observability", "m_axis_tready", "axis_fifo.v:115.35-115.48"],
-    ["controllability", "mark_frame_reg", "axis_fifo.v:208.5-208.26"],
-    ["observability", "mark_frame_reg", "axis_fifo.v:208.5-208.26"],
-    ["controllability", "rd_ptr_reg [8]", "axis_fifo.v:188.20-188.53"]
+    ["controllability", "drop_frame_reg", "axis_fifo.v:207.5-207.26", "5.6e-06, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "empty", "axis_fifo.v:201.6-201.11", "0.49, SCOAP 6"],
+    ["observability", "m_axis_tready", "axis_fifo.v:115.35-115.48", "0.5, SCOAP 2"],
+    ["controllability", "mark_frame_reg", "axis_fifo.v:208.5-208.26", "5.6e-06, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "mark_frame_reg", "axis_fifo.v:208.5-208.26", "0.25, SCOAP 15"],
+    ["controllability", "rd_ptr_reg [8]", "axis_fifo.v:188.20-188.53", "5.6e-06, SCOAP 3 for a 0 and 8192 for a 1"]
    ],
    "eth_arb_mux": [
-    ["observability", "current_s_tvalid", "eth_arb_mux.v:130.23-130.39"],
-    ["observability", "s_eth_payload_axis_tvalid [0]", "eth_arb_mux.v:65.42-65.67"],
-    ["controllability", "store_axis_int_to_temp", "eth_arb_mux.v:233.5-233.27"],
-    ["observability", "store_axis_int_to_temp", "eth_arb_mux.v:233.5-233.27"],
-    ["controllability", "temp_m_eth_payload_axis_tvalid_next", "eth_arb_mux.v:225.65-225.100"],
-    ["controllability", "temp_m_eth_payload_axis_tvalid_reg", "eth_arb_mux.v:225.22-225.63"]
+    ["observability", "current_s_tvalid", "eth_arb_mux.v:130.23-130.39", "0.12, SCOAP 19"],
+    ["observability", "s_eth_payload_axis_tvalid [0]", "eth_arb_mux.v:65.42-65.67", "0.12, SCOAP 13"],
+    ["controllability", "store_axis_int_to_temp", "eth_arb_mux.v:233.5-233.27", "0.14, SCOAP 2 for a 0 and 31 for a 1"],
+    ["observability", "store_axis_int_to_temp", "eth_arb_mux.v:233.5-233.27", "0.088, SCOAP 12"],
+    ["controllability", "temp_m_eth_payload_axis_tvalid_next", "eth_arb_mux.v:225.65-225.100", "0.044, SCOAP 5 for a 0 and 43 for a 1"],
+    ["controllability", "temp_m_eth_payload_axis_tvalid_reg", "eth_arb_mux.v:225.22-225.63", "0.024, SCOAP 3 for a 0 and 45 for a 1"]
    ],
    "ip_64": [
-    ["observability", "arp_response_mac [0]", "ip_64.v:78.24-78.40"],
-    ["observability", "arp_response_valid", "ip_64.v:75.24-75.42"],
-    ["controllability", "drop_packet_reg", "ip_64.v:259.5-259.20"],
-    ["observability", "outgoing_ip_hdr_ready", "ip_64.v:154.6-154.27"],
-    ["controllability", "outgoing_ip_hdr_valid_reg", "ip_64.v:153.5-153.30"],
-    ["controllability", "s_ip_hdr_ready", "ip_64.v:84.24-84.38"]
+    ["observability", "arp_response_mac [0]", "ip_64.v:78.24-78.40", "0.011, SCOAP 21"],
+    ["observability", "arp_response_valid", "ip_64.v:75.24-75.42", "0.022, SCOAP 19"],
+    ["controllability", "drop_packet_reg", "ip_64.v:259.5-259.20", "0.051, SCOAP 3 for a 0 and 22 for a 1"],
+    ["observability", "outgoing_ip_hdr_ready", "ip_64.v:154.6-154.27", "0.0038, SCOAP 29"],
+    ["controllability", "outgoing_ip_hdr_valid_reg", "ip_64.v:153.5-153.30", "0.064, SCOAP 3 for a 0 and 22 for a 1"],
+    ["controllability", "s_ip_hdr_ready", "ip_64.v:84.24-84.38", "0.089, SCOAP 3 for a 0 and 22 for a 1"]
    ],
    "ip_arb_mux": [
-    ["observability", "current_s_tvalid", "ip_arb_mux.v:182.23-182.39"],
-    ["observability", "s_ip_payload_axis_tvalid [0]", "ip_arb_mux.v:78.42-78.66"],
-    ["controllability", "store_axis_int_to_temp", "ip_arb_mux.v:324.5-324.27"],
-    ["observability", "store_axis_int_to_temp", "ip_arb_mux.v:324.5-324.27"],
-    ["controllability", "temp_m_ip_payload_axis_tvalid_next", "ip_arb_mux.v:316.64-316.98"],
-    ["controllability", "temp_m_ip_payload_axis_tvalid_reg", "ip_arb_mux.v:316.22-316.62"]
+    ["observability", "current_s_tvalid", "ip_arb_mux.v:182.23-182.39", "0.12, SCOAP 19"],
+    ["observability", "s_ip_payload_axis_tvalid [0]", "ip_arb_mux.v:78.42-78.66", "0.12, SCOAP 13"],
+    ["controllability", "store_axis_int_to_temp", "ip_arb_mux.v:324.5-324.27", "0.14, SCOAP 2 for a 0 and 31 for a 1"],
+    ["observability", "store_axis_int_to_temp", "ip_arb_mux.v:324.5-324.27", "0.088, SCOAP 12"],
+    ["controllability", "temp_m_ip_payload_axis_tvalid_next", "ip_arb_mux.v:316.64-316.98", "0.044, SCOAP 5 for a 0 and 43 for a 1"],
+    ["controllability", "temp_m_ip_payload_axis_tvalid_reg", "ip_arb_mux.v:316.22-316.62", "0.024, SCOAP 3 for a 0 and 45 for a 1"]
    ],
    "ip_complete_64": [
-    ["observability", "arp_rx_eth_payload_axis_tready", "ip_complete_64.v:189.6-189.36"],
-    ["controllability", "arp_rx_eth_payload_axis_tvalid", "ip_complete_64.v:188.6-188.36"],
-    ["observability", "ip_rx_eth_payload_axis_tready", "ip_complete_64.v:165.6-165.35"],
-    ["controllability", "ip_rx_eth_payload_axis_tvalid", "ip_complete_64.v:164.6-164.35"],
-    ["observability", "s_eth_hdr_valid", "ip_complete_64.v:47.24-47.39"],
-    ["controllability", "s_select_arp_reg", "ip_complete_64.v:213.5-213.28"]
+    ["observability", "arp_rx_eth_payload_axis_tready", "ip_complete_64.v:189.6-189.36", "2.5e-06, SCOAP 44"],
+    ["controllability", "arp_rx_eth_payload_axis_tvalid", "ip_complete_64.v:188.6-188.36", "3.3e-05, SCOAP 2 for a 0 and 38 for a 1"],
+    ["observability", "ip_rx_eth_payload_axis_tready", "ip_complete_64.v:165.6-165.35", "2.5e-06, SCOAP 44"],
+    ["controllability", "ip_rx_eth_payload_axis_tvalid", "ip_complete_64.v:164.6-164.35", "3.3e-05, SCOAP 2 for a 0 and 38 for a 1"],
+    ["observability", "s_eth_hdr_valid", "ip_complete_64.v:47.24-47.39", "1.5e-05, SCOAP 18"],
+    ["controllability", "s_select_arp_reg", "ip_complete_64.v:213.5-213.28", "6.3e-05, SCOAP 3 for a 0 and 36 for a 1"]
    ],
    "ip_eth_rx_64": [
-    ["controllability", "hdr_ptr_next [0]", "ip_eth_rx_64.v:142.31-142.43"],
-    ["controllability", "hdr_ptr_reg [0]", "ip_eth_rx_64.v:142.11-142.22"],
-    ["controllability", "hdr_sum_next [19]", "ip_eth_rx_64.v:148.33-148.45"],
-    ["observability", "s_eth_payload_axis_tkeep [4]", "ip_eth_rx_64.v:48.24-48.48"],
-    ["observability", "s_eth_payload_axis_tlast", "ip_eth_rx_64.v:51.24-51.48"],
-    ["observability", "save_eth_payload_axis_tlast_reg", "ip_eth_rx_64.v:183.5-183.36"]
+    ["controllability", "hdr_ptr_next [0]", "ip_eth_rx_64.v:142.31-142.43", "1.9e-27, SCOAP 11 for a 0 and inf for a 1"],
+    ["controllability", "hdr_ptr_reg [0]", "ip_eth_rx_64.v:142.11-142.22", "1.9e-27, SCOAP 13 for a 0 and inf for a 1"],
+    ["controllability", "hdr_sum_next [19]", "ip_eth_rx_64.v:148.33-148.45", "1.9e-27, SCOAP 11 for a 0 and 955 for a 1"],
+    ["observability", "s_eth_payload_axis_tkeep [4]", "ip_eth_rx_64.v:48.24-48.48", "6.2e-05, SCOAP 57"],
+    ["observability", "s_eth_payload_axis_tlast", "ip_eth_rx_64.v:51.24-51.48", "6.2e-05, SCOAP 57"],
+    ["observability", "save_eth_payload_axis_tlast_reg", "ip_eth_rx_64.v:183.5-183.36", "8.6e-08, SCOAP 100"]
    ],
    "ip_eth_tx_64": [
-    ["controllability", "hdr_ptr_next [0]", "ip_eth_tx_64.v:131.31-131.43"],
-    ["controllability", "hdr_ptr_reg [0]", "ip_eth_tx_64.v:131.11-131.22"],
-    ["controllability", "hdr_sum_temp [17]", "ip_eth_tx_64.v:137.12-137.24"],
-    ["observability", "s_ip_payload_axis_tkeep [4]", "ip_eth_tx_64.v:58.24-58.47"],
-    ["observability", "s_ip_payload_axis_tlast", "ip_eth_tx_64.v:61.24-61.47"],
-    ["observability", "s_ip_payload_axis_tuser", "ip_eth_tx_64.v:62.24-62.47"]
+    ["controllability", "hdr_ptr_next [0]", "ip_eth_tx_64.v:131.31-131.43", "4.7e-30, SCOAP 11 for a 0 and inf for a 1"],
+    ["controllability", "hdr_ptr_reg [0]", "ip_eth_tx_64.v:131.11-131.22", "4.7e-30, SCOAP 13 for a 0 and inf for a 1"],
+    ["controllability", "hdr_sum_temp [17]", "ip_eth_tx_64.v:137.12-137.24", "5.2e-86, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "s_ip_payload_axis_tkeep [4]", "ip_eth_tx_64.v:58.24-58.47", "1.4e-09, SCOAP 211"],
+    ["observability", "s_ip_payload_axis_tlast", "ip_eth_tx_64.v:61.24-61.47", "1.4e-09, SCOAP 211"],
+    ["observability", "s_ip_payload_axis_tuser", "ip_eth_tx_64.v:62.24-62.47", "1.4e-09, SCOAP 211"]
    ],
    "priority_encoder": [
-    ["observability", "input_padded [1]", "priority_encoder.v:51.14-51.26"],
-    ["observability", "input_unencoded [1]", "priority_encoder.v:41.37-41.52"],
-    ["controllability", "output_unencoded [0]", "priority_encoder.v:44.37-44.53"],
-    ["controllability", "output_valid", "priority_encoder.v:42.37-42.49"],
-    ["controllability", "stage_valid[0]", "priority_encoder.v:53.16-53.27"]
+    ["observability", "input_padded [1]", "priority_encoder.v:51.14-51.26", "0.5, SCOAP 2"],
+    ["observability", "input_unencoded [1]", "priority_encoder.v:41.37-41.52", "0.5, SCOAP 2"],
+    ["controllability", "output_unencoded [0]", "priority_encoder.v:44.37-44.53", "0.12, SCOAP 3 for a 0 and 3 for a 1"],
+    ["controllability", "output_valid", "priority_encoder.v:42.37-42.49", "0.81, SCOAP 3 for a 0 and 2 for a 1"],
+    ["controllability", "stage_valid[0]", "priority_encoder.v:53.16-53.27", "0.81, SCOAP 3 for a 0 and 2 for a 1"]
    ],
    "udp_checksum_gen_64": [
-    ["observability", "checksum_temp1_next [0]", "udp_checksum_gen_64.v:164.40-164.59"],
-    ["observability", "checksum_temp1_reg [0]", "udp_checksum_gen_64.v:164.12-164.38"],
-    ["observability", "checksum_temp2_next [0]", "udp_checksum_gen_64.v:165.40-165.59"],
-    ["controllability", "hdr_valid_reg", "udp_checksum_gen_64.v:184.5-184.22"],
-    ["controllability", "header_fifo_wr_ptr_next [3]", "udp_checksum_gen_64.v:264.91-264.114"],
-    ["controllability", "header_fifo_wr_ptr_reg [3]", "udp_checksum_gen_64.v:264.32-264.89"]
+    ["observability", "checksum_temp1_next [0]", "udp_checksum_gen_64.v:164.40-164.59", "3.6e-09, SCOAP 251"],
+    ["observability", "checksum_temp1_reg [0]", "udp_checksum_gen_64.v:164.12-164.38", "3.6e-09, SCOAP 249"],
+    ["observability", "checksum_temp2_next [0]", "udp_checksum_gen_64.v:165.40-165.59", "3.6e-09, SCOAP 251"],
+    ["controllability", "hdr_valid_reg", "udp_checksum_gen_64.v:184.5-184.22", "1.1e-05, SCOAP 3 for a 0 and 108 for a 1"],
+    ["controllability", "header_fifo_wr_ptr_next [3]", "udp_checksum_gen_64.v:264.91-264.114", "3.8e-11, SCOAP 5 for a 0 and 1005 for a 1"],
+    ["controllability", "header_fifo_wr_ptr_reg [3]", "udp_checksum_gen_64.v:264.32-264.89", "1.9e-11, SCOAP 3 for a 0 and 1008 for a 1"]
    ],
    "udp_complete_64": [
-    ["observability", "ip_rx_ip_payload_axis_tvalid", "udp_complete_64.v:224.6-224.34"],
-    ["controllability", "s_select_udp_reg", "udp_complete_64.v:292.5-292.28"],
-    ["observability", "udp_rx_ip_hdr_ready", "udp_complete_64.v:246.6-246.25"],
-    ["controllability", "udp_rx_ip_hdr_valid", "udp_complete_64.v:245.6-245.25"],
-    ["observability", "udp_rx_ip_payload_axis_tready", "udp_complete_64.v:268.6-268.35"],
-    ["controllability", "udp_rx_ip_payload_axis_tvalid", "udp_complete_64.v:265.6-265.35"]
+    ["observability", "ip_rx_ip_payload_axis_tvalid", "udp_complete_64.v:224.6-224.34", "0.21, SCOAP 5"],
+    ["controllability", "s_select_udp_reg", "udp_complete_64.v:292.5-292.28", "0.0096, SCOAP 3 for a 0 and 23 for a 1"],
+    ["observability", "udp_rx_ip_hdr_ready", "udp_complete_64.v:246.6-246.25", "0.002, SCOAP 13"],
+    ["controllability", "udp_rx_ip_hdr_valid", "udp_complete_64.v:245.6-245.25", "0.02, SCOAP 2 for a 0 and 11 for a 1"],
+    ["observability", "udp_rx_ip_payload_axis_tready", "udp_complete_64.v:268.6-268.35", "0.00073, SCOAP 27"],
+    ["controllability", "udp_rx_ip_payload_axis_tvalid", "udp_complete_64.v:265.6-265.35", "0.0052, SCOAP 2 for a 0 and 25 for a 1"]
    ],
    "udp_ip_rx_64": [
-    ["controllability", "error_payload_early_termination", "udp_ip_rx_64.v:104.24-104.55"],
-    ["controllability", "error_payload_early_termination_next", "udp_ip_rx_64.v:190.49-190.85"],
-    ["controllability", "error_payload_early_termination_reg", "udp_ip_rx_64.v:190.5-190.40"],
-    ["observability", "store_last_word", "udp_ip_rx_64.v:156.5-156.20"],
-    ["observability", "word_count_next [0]", "udp_ip_rx_64.v:158.36-158.51"],
-    ["observability", "word_count_reg [0]", "udp_ip_rx_64.v:158.12-158.26"]
+    ["controllability", "error_payload_early_termination", "udp_ip_rx_64.v:104.24-104.55", "1.8e-05, SCOAP 3 for a 0 and 881 for a 1"],
+    ["controllability", "error_payload_early_termination_next", "udp_ip_rx_64.v:190.49-190.85", "3.4e-05, SCOAP 2 for a 0 and 878 for a 1"],
+    ["controllability", "error_payload_early_termination_reg", "udp_ip_rx_64.v:190.5-190.40", "1.8e-05, SCOAP 3 for a 0 and 881 for a 1"],
+    ["observability", "store_last_word", "udp_ip_rx_64.v:156.5-156.20", "6.2e-07, SCOAP 132"],
+    ["observability", "word_count_next [0]", "udp_ip_rx_64.v:158.36-158.51", "5.5e-07, SCOAP 836"],
+    ["observability", "word_count_reg [0]", "udp_ip_rx_64.v:158.12-158.26", "5.5e-07, SCOAP 834"]
    ],
    "udp_ip_tx_64": [
-    ["controllability", "error_payload_early_termination", "udp_ip_tx_64.v:102.24-102.55"],
-    ["controllability", "error_payload_early_termination_next", "udp_ip_tx_64.v:186.49-186.85"],
-    ["controllability", "error_payload_early_termination_reg", "udp_ip_tx_64.v:186.5-186.40"],
-    ["observability", "last_word_data_reg [0]", "udp_ip_tx_64.v:156.12-156.30"],
-    ["observability", "last_word_keep_reg [0]", "udp_ip_tx_64.v:157.11-157.29"],
-    ["observability", "store_last_word", "udp_ip_tx_64.v:152.5-152.20"]
+    ["controllability", "error_payload_early_termination", "udp_ip_tx_64.v:102.24-102.55", "0.0015, SCOAP 3 for a 0 and 312 for a 1"],
+    ["controllability", "error_payload_early_termination_next", "udp_ip_tx_64.v:186.49-186.85", "0.0029, SCOAP 2 for a 0 and 309 for a 1"],
+    ["controllability", "error_payload_early_termination_reg", "udp_ip_tx_64.v:186.5-186.40", "0.0015, SCOAP 3 for a 0 and 312 for a 1"],
+    ["observability", "last_word_data_reg [0]", "udp_ip_tx_64.v:156.12-156.30", "4.4e-05, SCOAP 87"],
+    ["observability", "last_word_keep_reg [0]", "udp_ip_tx_64.v:157.11-157.29", "4.4e-05, SCOAP 87"],
+    ["observability", "store_last_word", "udp_ip_tx_64.v:152.5-152.20", "2.2e-05, SCOAP 89"]
    ]
   },
   "unused": {

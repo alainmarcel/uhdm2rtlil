@@ -5,18 +5,19 @@
  "violations": 577,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 75,
  "rules": {"dftscore": 4, "dftx": 26, "rdc": 64, "stuck": 3, "testability": 18, "unused": 127, "xctrl": 320, "xsource": 15},
  "findings": {
   "dftscore": {
    "DataCache": [
-    ["module", "loader_counter_value [0]", "VexRiscv.v:6836.23-6836.43"]
+    ["module", "loader_counter_value [0]", "VexRiscv.v:6836.23-6836.43", "score 65, rank 1 of 3, 145 of 418 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 145), controllability 0.97, observability 0.34"]
    ],
    "InstructionCache": [
-    ["module", "_zz_decodeStage_hit_data [0]", "VexRiscv.v:7621.23-7621.47"]
+    ["module", "_zz_decodeStage_hit_data [0]", "VexRiscv.v:7621.23-7621.47", "score 83, rank 3 of 3, 54 of 328 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 54), controllability 0.98, observability 0.69"]
    ],
    "VexRiscv": [
-    ["design", "DebugPlugin_debugUsed", "VexRiscv.v:1348.23-1348.44"],
-    ["module", "DebugPlugin_debugUsed", "VexRiscv.v:1348.23-1348.44"]
+    ["design", "DebugPlugin_debugUsed", "VexRiscv.v:1348.23-1348.44", "score 75, scan 0.86 (2518 of 2916 bits), controllability 0.90, observability 0.38, modules 3"],
+    ["module", "DebugPlugin_debugUsed", "VexRiscv.v:1348.23-1348.44", "score 76, rank 2 of 3, 199 of 2170 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 199), controllability 0.89, observability 0.35"]
    ]
   },
   "dftx": {
@@ -134,28 +135,28 @@
   },
   "testability": {
    "DataCache": [
-    ["observability", "_zz_stageA_dataColisions", "VexRiscv.v:6755.23-6755.47"],
-    ["observability", "stage0_dataColisions", "VexRiscv.v:6739.23-6739.43"],
-    ["controllability", "stageA_wayInvalidate", "VexRiscv.v:6752.23-6752.43"],
-    ["controllability", "stageB_wayInvalidate", "VexRiscv.v:6791.23-6791.43"],
-    ["controllability", "when_DataCache_l1026", "VexRiscv.v:6827.23-6827.43"],
-    ["observability", "when_DataCache_l777_3", "VexRiscv.v:6753.23-6753.44"]
+    ["observability", "_zz_stageA_dataColisions", "VexRiscv.v:6755.23-6755.47", "7.4e-09, SCOAP 343"],
+    ["observability", "stage0_dataColisions", "VexRiscv.v:6739.23-6739.43", "3.7e-09, SCOAP 343"],
+    ["controllability", "stageA_wayInvalidate", "VexRiscv.v:6752.23-6752.43", "1.9e-11, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "stageB_wayInvalidate", "VexRiscv.v:6791.23-6791.43", "6.9e-10, SCOAP 8 for a 0 and inf for a 1"],
+    ["controllability", "when_DataCache_l1026", "VexRiscv.v:6827.23-6827.43", "2e-09, SCOAP 12 for a 0 and 411 for a 1"],
+    ["observability", "when_DataCache_l777_3", "VexRiscv.v:6753.23-6753.44", "3.7e-09, SCOAP 341"]
    ],
    "InstructionCache": [
-    ["observability", "_zz_fetchStage_read_waysValues_0_tag_valid_2 [0]", "VexRiscv.v:7595.23-7595.67"],
-    ["controllability", "decodeStage_hit_hits_0", "VexRiscv.v:7618.23-7618.45"],
-    ["controllability", "decodeStage_hit_valid", "VexRiscv.v:7619.23-7619.44"],
-    ["observability", "fetchStage_read_waysValues_0_tag_address [0]", "VexRiscv.v:7594.23-7594.63"],
-    ["controllability", "io_cpu_decode_cacheMiss", "VexRiscv.v:7534.24-7534.47"],
-    ["observability", "memrd_ways_0_tags_DATA [0]", ""]
+    ["observability", "_zz_fetchStage_read_waysValues_0_tag_valid_2 [0]", "VexRiscv.v:7595.23-7595.67", "4.8e-07, SCOAP 288"],
+    ["controllability", "decodeStage_hit_hits_0", "VexRiscv.v:7618.23-7618.45", "1.1e-05, SCOAP 10 for a 0 and 291 for a 1"],
+    ["controllability", "decodeStage_hit_valid", "VexRiscv.v:7619.23-7619.44", "1.1e-05, SCOAP 11 for a 0 and 292 for a 1"],
+    ["observability", "fetchStage_read_waysValues_0_tag_address [0]", "VexRiscv.v:7594.23-7594.63", "4.8e-07, SCOAP 288"],
+    ["controllability", "io_cpu_decode_cacheMiss", "VexRiscv.v:7534.24-7534.47", "1.1e-05, SCOAP 293 for a 0 and 12 for a 1"],
+    ["observability", "memrd_ways_0_tags_DATA [0]", "", "2.4e-07, SCOAP 292"]
    ],
    "VexRiscv": [
-    ["controllability", "BranchPlugin_branchExceptionPort_payload_badAddr [0]", "VexRiscv.v:764.23-764.71"],
-    ["observability", "CsrPlugin_interrupt_code [3]", "VexRiscv.v:1292.23-1292.47"],
-    ["observability", "execute_to_memory_PC [1]", "VexRiscv.v:1392.23-1392.43"],
-    ["controllability", "memory_DivPlugin_div_counter_value [5]", "VexRiscv.v:1229.23-1229.57"],
-    ["controllability", "memory_DivPlugin_div_counter_valueNext [5]", "VexRiscv.v:1228.23-1228.61"],
-    ["observability", "memory_PC [1]", "VexRiscv.v:593.23-593.32"]
+    ["controllability", "BranchPlugin_branchExceptionPort_payload_badAddr [0]", "VexRiscv.v:764.23-764.71", "6.4e-73, SCOAP 12 for a 0 and inf for a 1"],
+    ["observability", "CsrPlugin_interrupt_code [3]", "VexRiscv.v:1292.23-1292.47", "1.2e-08, SCOAP 932"],
+    ["observability", "execute_to_memory_PC [1]", "VexRiscv.v:1392.23-1392.43", "1.1e-08, SCOAP 944"],
+    ["controllability", "memory_DivPlugin_div_counter_value [5]", "VexRiscv.v:1229.23-1229.57", "6.3e-73, SCOAP 3 for a 0 and 7136 for a 1"],
+    ["controllability", "memory_DivPlugin_div_counter_valueNext [5]", "VexRiscv.v:1228.23-1228.61", "6.3e-73, SCOAP 12 for a 0 and 7133 for a 1"],
+    ["observability", "memory_PC [1]", "VexRiscv.v:593.23-593.32", "1.1e-08, SCOAP 944"]
    ]
   },
   "unused": {

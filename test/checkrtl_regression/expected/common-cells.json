@@ -5,26 +5,27 @@
  "violations": 66,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 93,
  "rules": {"dftscore": 6, "reconv": 2, "rststyle": 6, "testability": 51, "unused": 1},
  "findings": {
   "dftscore": {
    "cc_cdc_4phase_dst": [
-    ["module", "ack_dst_q", "cc_cdc_4phase.sv:227.21-227.30"]
+    ["module", "ack_dst_q", "cc_cdc_4phase.sv:227.21-227.30", "score 88, rank 3 of 17, all 3 flip-flop bits are ready for scan, controllability 0.79, observability 0.71"]
    ],
    "cc_cdc_4phase_src": [
-    ["module", "data_src_q [0]", "cc_cdc_4phase.sv:125.22-125.32"]
+    ["module", "data_src_q [0]", "cc_cdc_4phase.sv:125.22-125.32", "score 89, rank 5 of 17, all 5 flip-flop bits are ready for scan, controllability 0.88, observability 0.70"]
    ],
    "cc_cdc_fifo_gray_clearable": [
-    ["design", "src_rst_ni", "cc_cdc_fifo_gray_clearable.sv:125.17-125.27"]
+    ["design", "src_rst_ni", "cc_cdc_fifo_gray_clearable.sv:125.17-125.27", "score 93, scan 1.00 (88 of 88 bits), controllability 0.91, observability 0.79, modules 17"]
    ],
    "cc_cdc_fifo_gray_src_data_clearable": [
-    ["module", "data_q [0]", "cc_cdc_fifo_gray_clearable.sv:536.36-536.42"]
+    ["module", "data_q [0]", "cc_cdc_fifo_gray_clearable.sv:536.36-536.42", "score 89, rank 4 of 17, all 8 flip-flop bits are ready for scan, controllability 0.94, observability 0.64"]
    ],
    "cc_cdc_reset_ctrlr_half": [
-    ["module", "receiver_phase_done_q", "cc_cdc_reset_ctrlr.sv:417.32-417.53"]
+    ["module", "receiver_phase_done_q", "cc_cdc_reset_ctrlr.sv:417.32-417.53", "score 84, rank 2 of 17, all 8 flip-flop bits are ready for scan, controllability 0.83, observability 0.52"]
    ],
    "cc_spill_register_flushable": [
-    ["module", "gen_spill_reg.b_full_q", ""]
+    ["module", "gen_spill_reg.b_full_q", "", "score 72, rank 1 of 17, all 4 flip-flop bits are ready for scan, controllability 0.53, observability 0.37"]
    ]
   },
   "reconv": {
@@ -51,77 +52,77 @@
   },
   "testability": {
    "cc_cdc_4phase_dst": [
-    ["controllability", "ack_dst_d", "cc_cdc_4phase.sv:227.10-227.19"],
-    ["controllability", "ack_dst_q", "cc_cdc_4phase.sv:227.21-227.30"],
-    ["controllability", "async_ack_o", "cc_cdc_4phase.sv:222.17-222.28"],
-    ["observability", "output_ready", "cc_cdc_4phase.sv:233.10-233.22"],
-    ["observability", "ready_i", "cc_cdc_4phase.sv:220.17-220.24"],
-    ["observability", "state_d [0]", "cc_cdc_4phase.sv:237.11-237.18"]
+    ["controllability", "ack_dst_d", "cc_cdc_4phase.sv:227.10-227.19", "0.39, SCOAP 2 for a 0 and 24 for a 1"],
+    ["controllability", "ack_dst_q", "cc_cdc_4phase.sv:227.21-227.30", "0.39, SCOAP 4 for a 0 and 28 for a 1"],
+    ["controllability", "async_ack_o", "cc_cdc_4phase.sv:222.17-222.28", "0.39, SCOAP 4 for a 0 and 28 for a 1"],
+    ["observability", "output_ready", "cc_cdc_4phase.sv:233.10-233.22", "0.071, SCOAP 19"],
+    ["observability", "ready_i", "cc_cdc_4phase.sv:220.17-220.24", "0.071, SCOAP 19"],
+    ["observability", "state_d [0]", "cc_cdc_4phase.sv:237.11-237.18", "0.5, SCOAP 6"]
    ],
    "cc_cdc_4phase_src": [
-    ["observability", "ack_synced", "cc_cdc_4phase.sv:127.10-127.20"],
-    ["observability", "data_i [0]", "cc_cdc_4phase.sv:114.17-114.23"],
-    ["controllability", "ready_o", "cc_cdc_4phase.sv:116.17-116.24"],
-    ["controllability", "state_d [1]", "cc_cdc_4phase.sv:130.11-130.18"],
-    ["controllability", "state_q [1]", "cc_cdc_4phase.sv:130.20-130.27"],
-    ["observability", "valid_i", "cc_cdc_4phase.sv:115.17-115.24"]
+    ["observability", "ack_synced", "cc_cdc_4phase.sv:127.10-127.20", "0.084, SCOAP 26"],
+    ["observability", "data_i [0]", "cc_cdc_4phase.sv:114.17-114.23", "0.26, SCOAP 15"],
+    ["controllability", "ready_o", "cc_cdc_4phase.sv:116.17-116.24", "0.13, SCOAP 2 for a 0 and 36 for a 1"],
+    ["controllability", "state_d [1]", "cc_cdc_4phase.sv:130.11-130.18", "0.56, SCOAP 6 for a 0 and 23 for a 1"],
+    ["controllability", "state_q [1]", "cc_cdc_4phase.sv:130.20-130.27", "0.56, SCOAP 4 for a 0 and 27 for a 1"],
+    ["observability", "valid_i", "cc_cdc_4phase.sv:115.17-115.24", "0.26, SCOAP 14"]
    ],
    "cc_cdc_fifo_gray_clearable_dst": [
-    ["observability", "dst_ready_i", "cc_cdc_fifo_gray_clearable.sv:336.17-336.28"],
-    ["observability", "dst_valid", "cc_cdc_fifo_gray_clearable.sv:351.9-351.18"],
-    ["controllability", "dst_valid_o", "cc_cdc_fifo_gray_clearable.sv:335.17-335.28"]
+    ["observability", "dst_ready_i", "cc_cdc_fifo_gray_clearable.sv:336.17-336.28", "0.5, SCOAP 3"],
+    ["observability", "dst_valid", "cc_cdc_fifo_gray_clearable.sv:351.9-351.18", "0.5, SCOAP 3"],
+    ["controllability", "dst_valid_o", "cc_cdc_fifo_gray_clearable.sv:335.17-335.28", "0.81, SCOAP 2 for a 0 and 4 for a 1"]
    ],
    "cc_cdc_fifo_gray_clearable_src": [
-    ["observability", "src_ready", "cc_cdc_fifo_gray_clearable.sv:259.9-259.18"],
-    ["controllability", "src_ready_o", "cc_cdc_fifo_gray_clearable.sv:244.17-244.28"],
-    ["observability", "src_valid_i", "cc_cdc_fifo_gray_clearable.sv:243.17-243.28"]
+    ["observability", "src_ready", "cc_cdc_fifo_gray_clearable.sv:259.9-259.18", "0.5, SCOAP 3"],
+    ["controllability", "src_ready_o", "cc_cdc_fifo_gray_clearable.sv:244.17-244.28", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["observability", "src_valid_i", "cc_cdc_fifo_gray_clearable.sv:243.17-243.28", "0.5, SCOAP 3"]
    ],
    "cc_cdc_fifo_gray_dst_data_clearable": [
-    ["observability", "dst_ridx_i [0]", "cc_cdc_fifo_gray_clearable.sv:674.31-674.41"],
-    ["observability", "dst_valid_i", "cc_cdc_fifo_gray_clearable.sv:672.17-672.28"]
+    ["observability", "dst_ridx_i [0]", "cc_cdc_fifo_gray_clearable.sv:674.31-674.41", "0.5, SCOAP 11"],
+    ["observability", "dst_valid_i", "cc_cdc_fifo_gray_clearable.sv:672.17-672.28", "0.5, SCOAP 3"]
    ],
    "cc_cdc_fifo_gray_dst_ptr_clearable": [
-    ["controllability", "async_rptr_o [0]", "cc_cdc_fifo_gray_clearable.sv:618.31-618.43"],
-    ["observability", "dst_ready_i", "cc_cdc_fifo_gray_clearable.sv:614.16-614.27"],
-    ["controllability", "dst_valid_o", "cc_cdc_fifo_gray_clearable.sv:615.16-615.27"],
-    ["observability", "rptr_d [0]", "cc_cdc_fifo_gray_clearable.sv:624.32-624.38"],
-    ["controllability", "rptr_q [0]", "cc_cdc_fifo_gray_clearable.sv:624.24-624.30"],
-    ["observability", "wptr_bin [0]", "cc_cdc_fifo_gray_clearable.sv:624.67-624.75"]
+    ["controllability", "async_rptr_o [0]", "cc_cdc_fifo_gray_clearable.sv:618.31-618.43", "0.63, SCOAP 4 for a 0 and 12 for a 1"],
+    ["observability", "dst_ready_i", "cc_cdc_fifo_gray_clearable.sv:614.16-614.27", "0.23, SCOAP 10"],
+    ["controllability", "dst_valid_o", "cc_cdc_fifo_gray_clearable.sv:615.16-615.27", "0.34, SCOAP 13 for a 0 and 4 for a 1"],
+    ["observability", "rptr_d [0]", "cc_cdc_fifo_gray_clearable.sv:624.32-624.38", "0.23, SCOAP 11"],
+    ["controllability", "rptr_q [0]", "cc_cdc_fifo_gray_clearable.sv:624.24-624.30", "0.63, SCOAP 4 for a 0 and 12 for a 1"],
+    ["observability", "wptr_bin [0]", "cc_cdc_fifo_gray_clearable.sv:624.67-624.75", "0.12, SCOAP 12"]
    ],
    "cc_cdc_fifo_gray_src_clearable": [
-    ["controllability", "src_write", "cc_cdc_fifo_gray_clearable.sv:434.9-434.18"]
+    ["controllability", "src_write", "cc_cdc_fifo_gray_clearable.sv:434.9-434.18", "0.81, SCOAP 2 for a 0 and 3 for a 1"]
    ],
    "cc_cdc_fifo_gray_src_data_clearable": [
-    ["controllability", "async_data_o [0]", "cc_cdc_fifo_gray_clearable.sv:533.35-533.47"],
-    ["controllability", "data_d [0]", "cc_cdc_fifo_gray_clearable.sv:536.28-536.34"],
-    ["observability", "data_d [0]", "cc_cdc_fifo_gray_clearable.sv:536.28-536.34"],
-    ["controllability", "data_q [0]", "cc_cdc_fifo_gray_clearable.sv:536.36-536.42"],
-    ["observability", "src_data_i", "cc_cdc_fifo_gray_clearable.sv:530.17-530.27"],
-    ["observability", "src_widx_i [0]", "cc_cdc_fifo_gray_clearable.sv:531.31-531.41"]
+    ["controllability", "async_data_o [0]", "cc_cdc_fifo_gray_clearable.sv:533.35-533.47", "0.94, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "data_d [0]", "cc_cdc_fifo_gray_clearable.sv:536.28-536.34", "0.93, SCOAP 6 for a 0 and 8 for a 1"],
+    ["observability", "data_d [0]", "cc_cdc_fifo_gray_clearable.sv:536.28-536.34", "0.5, SCOAP 5"],
+    ["controllability", "data_q [0]", "cc_cdc_fifo_gray_clearable.sv:536.36-536.42", "0.94, SCOAP 4 for a 0 and 13 for a 1"],
+    ["observability", "src_data_i", "cc_cdc_fifo_gray_clearable.sv:530.17-530.27", "0.35, SCOAP 17"],
+    ["observability", "src_widx_i [0]", "cc_cdc_fifo_gray_clearable.sv:531.31-531.41", "0.17, SCOAP 17"]
    ],
    "cc_cdc_fifo_gray_src_ptr_clearable": [
-    ["controllability", "async_wptr_o [0]", "cc_cdc_fifo_gray_clearable.sv:562.31-562.43"],
-    ["observability", "rptr_bin [0]", "cc_cdc_fifo_gray_clearable.sv:569.67-569.75"],
-    ["controllability", "src_ready_o", "cc_cdc_fifo_gray_clearable.sv:560.16-560.27"],
-    ["observability", "src_valid_i", "cc_cdc_fifo_gray_clearable.sv:559.16-559.27"],
-    ["observability", "wptr_d [0]", "cc_cdc_fifo_gray_clearable.sv:569.32-569.38"],
-    ["controllability", "wptr_q [0]", "cc_cdc_fifo_gray_clearable.sv:569.24-569.30"]
+    ["controllability", "async_wptr_o [0]", "cc_cdc_fifo_gray_clearable.sv:562.31-562.43", "0.63, SCOAP 4 for a 0 and 12 for a 1"],
+    ["observability", "rptr_bin [0]", "cc_cdc_fifo_gray_clearable.sv:569.67-569.75", "0.12, SCOAP 12"],
+    ["controllability", "src_ready_o", "cc_cdc_fifo_gray_clearable.sv:560.16-560.27", "0.34, SCOAP 13 for a 0 and 4 for a 1"],
+    ["observability", "src_valid_i", "cc_cdc_fifo_gray_clearable.sv:559.16-559.27", "0.23, SCOAP 10"],
+    ["observability", "wptr_d [0]", "cc_cdc_fifo_gray_clearable.sv:569.32-569.38", "0.23, SCOAP 11"],
+    ["controllability", "wptr_q [0]", "cc_cdc_fifo_gray_clearable.sv:569.24-569.30", "0.63, SCOAP 4 for a 0 and 12 for a 1"]
    ],
    "cc_cdc_reset_ctrlr_half": [
-    ["observability", "clear_ack_i", "cc_cdc_reset_ctrlr.sv:206.32-206.43"],
-    ["observability", "clear_i", "cc_cdc_reset_ctrlr.sv:202.32-202.39"],
-    ["controllability", "initiator_clear_out", "cc_cdc_reset_ctrlr.sv:265.30-265.49"],
-    ["controllability", "initiator_state_d [3]", "cc_cdc_reset_ctrlr.sv:256.21-256.38"],
-    ["controllability", "initiator_state_q [3]", "cc_cdc_reset_ctrlr.sv:256.40-256.57"],
-    ["observability", "isolate_ack_i", "cc_cdc_reset_ctrlr.sv:204.32-204.45"]
+    ["observability", "clear_ack_i", "cc_cdc_reset_ctrlr.sv:206.32-206.43", "0.037, SCOAP 48"],
+    ["observability", "clear_i", "cc_cdc_reset_ctrlr.sv:202.32-202.39", "0.038, SCOAP 45"],
+    ["controllability", "initiator_clear_out", "cc_cdc_reset_ctrlr.sv:265.30-265.49", "0.37, SCOAP 2 for a 0 and 39 for a 1"],
+    ["controllability", "initiator_state_d [3]", "cc_cdc_reset_ctrlr.sv:256.21-256.38", "0.085, SCOAP 6 for a 0 and 61 for a 1"],
+    ["controllability", "initiator_state_q [3]", "cc_cdc_reset_ctrlr.sv:256.40-256.57", "0.085, SCOAP 4 for a 0 and 65 for a 1"],
+    ["observability", "isolate_ack_i", "cc_cdc_reset_ctrlr.sv:204.32-204.45", "0.05, SCOAP 26"]
    ],
    "cc_spill_register_flushable": [
-    ["observability", "data_i", "cc_spill_register_flushable.sv:31.17-31.23"],
-    ["controllability", "gen_spill_reg.b_data_q", ""],
-    ["observability", "gen_spill_reg.b_data_q", ""],
-    ["controllability", "gen_spill_reg.b_full_q", ""],
-    ["observability", "ready_i", "cc_spill_register_flushable.sv:33.17-33.24"],
-    ["controllability", "ready_o", "cc_spill_register_flushable.sv:30.17-30.24"]
+    ["observability", "data_i", "cc_spill_register_flushable.sv:31.17-31.23", "0.12, SCOAP 21"],
+    ["controllability", "gen_spill_reg.b_data_q", "", "0.094, SCOAP 4 for a 0 and 30 for a 1"],
+    ["observability", "gen_spill_reg.b_data_q", "", "0.05, SCOAP 17"],
+    ["controllability", "gen_spill_reg.b_full_q", "", "0.29, SCOAP 4 for a 0 and 16 for a 1"],
+    ["observability", "ready_i", "cc_spill_register_flushable.sv:33.17-33.24", "0.071, SCOAP 20"],
+    ["controllability", "ready_o", "cc_spill_register_flushable.sv:30.17-30.24", "0.045, SCOAP 38 for a 0 and 6 for a 1"]
    ]
   },
   "unused": {

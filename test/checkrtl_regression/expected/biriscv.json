@@ -5,6 +5,7 @@
  "violations": 352,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 78,
  "rules": {"depth": 9, "dftscore": 6, "dftx": 7, "rststyle": 9, "testability": 160, "unused": 161},
  "findings": {
   "depth": {
@@ -36,22 +37,22 @@
   },
   "dftscore": {
    "biriscv_npc": [
-    ["module", "BRANCH_PREDICTION.btb_is_call_q[0]", "biriscv_npc.v:224.13-224.26"]
+    ["module", "BRANCH_PREDICTION.btb_is_call_q[0]", "biriscv_npc.v:224.13-224.26", "score 56, rank 4 of 36, all 3448 flip-flop bits are ready for scan, controllability 0.21, observability 0.04"]
    ],
    "biriscv_regfile": [
-    ["module", "REGFILE.reg_r10_q [0]", ""]
+    ["module", "REGFILE.reg_r10_q [0]", "", "score 57, rank 5 of 36, all 992 flip-flop bits are ready for scan, controllability 0.18, observability 0.08"]
    ],
    "dcache_axi": [
-    ["module", "resp_outstanding_q [0]", "dcache_axi.v:160.12-160.30"]
+    ["module", "resp_outstanding_q [0]", "dcache_axi.v:160.12-160.30", "score 48, rank 3 of 36, 10 of 10 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 10), controllability 0.99, observability 0.94"]
    ],
    "dcache_core_tag_ram": [
-    ["module", "ram_read0_q [0]", "dcache_core_tag_ram.v:52.12-52.23"]
+    ["module", "ram_read0_q [0]", "dcache_core_tag_ram.v:52.12-52.23", "score 45, rank 1 of 36, 21 of 21 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 21), controllability 1.00, observability 0.81"]
    ],
    "dcache_if_pmem": [
-    ["module", "dropped_q", "dcache_if_pmem.v:173.5-173.14"]
+    ["module", "dropped_q", "dcache_if_pmem.v:173.5-173.14", "score 48, rank 2 of 36, 2 of 2 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 2), controllability 0.97, observability 0.94"]
    ],
    "riscv_top": [
-    ["design", "clk_i", "riscv_top.v:60.22-60.27"]
+    ["design", "clk_i", "riscv_top.v:60.22-60.27", "score 78, scan 0.98 (8289 of 8431 bits), controllability 0.66, observability 0.51, modules 36"]
    ]
   },
   "dftx": {
@@ -104,224 +105,224 @@
   },
   "testability": {
    "biriscv_alu": [
-    ["observability", "alu_b_i [0]", "biriscv_alu.v:30.22-30.29"],
-    ["observability", "alu_op_i [0]", "biriscv_alu.v:28.22-28.30"],
-    ["controllability", "shift_left_4_r [0]", "biriscv_alu.v:54.17-54.31"],
-    ["controllability", "shift_left_8_r [0]", "biriscv_alu.v:55.17-55.31"],
-    ["controllability", "shift_right_fill_r [16]", "biriscv_alu.v:46.17-46.35"],
-    ["observability", "sub_res_w [0]", "biriscv_alu.v:57.17-57.26"]
+    ["observability", "alu_b_i [0]", "biriscv_alu.v:30.22-30.29", "0.051, SCOAP 8"],
+    ["observability", "alu_op_i [0]", "biriscv_alu.v:28.22-28.30", "0.5, SCOAP 2"],
+    ["controllability", "shift_left_4_r [0]", "biriscv_alu.v:54.17-54.31", "0.037, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "shift_left_8_r [0]", "biriscv_alu.v:55.17-55.31", "0.02, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "shift_right_fill_r [16]", "biriscv_alu.v:46.17-46.35", "0.034, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "sub_res_w [0]", "biriscv_alu.v:57.17-57.26", "0.048, SCOAP 6"]
    ],
    "biriscv_csr": [
-    ["controllability", "csr_result_e1_exception_o [3]", "biriscv_csr.v:65.22-65.47"],
-    ["observability", "csr_write_r", "biriscv_csr.v:109.13-109.24"],
-    ["observability", "data_r [0]", "biriscv_csr.v:114.13-114.19"],
-    ["controllability", "ebreak_w", "biriscv_csr.v:89.6-89.14"],
-    ["controllability", "ecall_w", "biriscv_csr.v:88.6-88.13"],
-    ["observability", "opcode_ra_idx_i [0]", "biriscv_csr.v:47.22-47.37"]
+    ["controllability", "csr_result_e1_exception_o [3]", "biriscv_csr.v:65.22-65.47", "4e-09, SCOAP 3 for a 0 and 70 for a 1"],
+    ["observability", "csr_write_r", "biriscv_csr.v:109.13-109.24", "4.8e-07, SCOAP 72"],
+    ["observability", "data_r [0]", "biriscv_csr.v:114.13-114.19", "0.00049, SCOAP 68"],
+    ["controllability", "ebreak_w", "biriscv_csr.v:89.6-89.14", "4e-09, SCOAP 2 for a 0 and 67 for a 1"],
+    ["controllability", "ecall_w", "biriscv_csr.v:88.6-88.13", "4e-09, SCOAP 2 for a 0 and 67 for a 1"],
+    ["observability", "opcode_ra_idx_i [0]", "biriscv_csr.v:47.22-47.37", "7.1e-07, SCOAP 85"]
    ],
    "biriscv_csr_regfile": [
-    ["controllability", "branch_r", "biriscv_csr_regfile.v:566.12-566.20"],
-    ["observability", "buffer_mip_w", "biriscv_csr_regfile.v:156.6-156.18"],
-    ["controllability", "csr_mip_next_q [0]", "biriscv_csr_regfile.v:223.13-223.27"],
-    ["observability", "csr_mip_next_q [7]", "biriscv_csr_regfile.v:223.13-223.27"],
-    ["controllability", "csr_mip_next_r [0]", "biriscv_csr_regfile.v:224.13-224.27"],
-    ["observability", "csr_mip_upd_q", "biriscv_csr_regfile.v:146.5-146.18"]
+    ["controllability", "branch_r", "biriscv_csr_regfile.v:566.12-566.20", "5.4e-10, SCOAP 2 for a 0 and 9 for a 1"],
+    ["observability", "buffer_mip_w", "biriscv_csr_regfile.v:156.6-156.18", "1.6e-07, SCOAP 49"],
+    ["controllability", "csr_mip_next_q [0]", "biriscv_csr_regfile.v:223.13-223.27", "2.2e-126, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "csr_mip_next_q [7]", "biriscv_csr_regfile.v:223.13-223.27", "3.3e-07, SCOAP 52"],
+    ["controllability", "csr_mip_next_r [0]", "biriscv_csr_regfile.v:224.13-224.27", "4.3e-123, SCOAP 5 for a 0 and inf for a 1"],
+    ["observability", "csr_mip_upd_q", "biriscv_csr_regfile.v:146.5-146.18", "1.6e-07, SCOAP 55"]
    ],
    "biriscv_decode": [
-    ["observability", "fetch_in_instr_i [0]", "biriscv_decode.v:42.22-42.38"]
+    ["observability", "fetch_in_instr_i [0]", "biriscv_decode.v:42.22-42.38", "0.25, SCOAP 4"]
    ],
    "biriscv_decoder": [
-    ["controllability", "div_o", "biriscv_decoder.v:39.35-39.40"],
-    ["observability", "enable_muldiv_i", "biriscv_decoder.v:31.35-31.50"],
-    ["observability", "fetch_fault_i", "biriscv_decoder.v:30.35-30.48"],
-    ["controllability", "lsu_o", "biriscv_decoder.v:36.35-36.40"],
-    ["controllability", "mul_o", "biriscv_decoder.v:38.35-38.40"],
-    ["observability", "opcode_i [15]", "biriscv_decoder.v:32.35-32.43"]
+    ["controllability", "div_o", "biriscv_decoder.v:39.35-39.40", "0.00027, SCOAP 2 for a 0 and 53 for a 1"],
+    ["observability", "enable_muldiv_i", "biriscv_decoder.v:31.35-31.50", "3.1e-05, SCOAP 52"],
+    ["observability", "fetch_fault_i", "biriscv_decoder.v:30.35-30.48", "0.52, SCOAP 55"],
+    ["controllability", "lsu_o", "biriscv_decoder.v:36.35-36.40", "0.072, SCOAP 35 for a 0 and 44 for a 1"],
+    ["controllability", "mul_o", "biriscv_decoder.v:38.35-38.40", "0.00027, SCOAP 2 for a 0 and 53 for a 1"],
+    ["observability", "opcode_i [15]", "biriscv_decoder.v:32.35-32.43", "1.8e-09, SCOAP 114"]
    ],
    "biriscv_divider": [
-    ["observability", "div_operation_w", "biriscv_divider.v:73.6-73.21"],
-    ["controllability", "inst_div_w", "biriscv_divider.v:62.6-62.16"],
-    ["controllability", "inst_divu_w", "biriscv_divider.v:63.6-63.17"],
-    ["controllability", "inst_rem_w", "biriscv_divider.v:64.6-64.16"],
-    ["observability", "opcode_opcode_i [0]", "biriscv_divider.v:32.22-32.37"],
-    ["observability", "opcode_valid_i", "biriscv_divider.v:31.22-31.36"]
+    ["observability", "div_operation_w", "biriscv_divider.v:73.6-73.21", "1e-09, SCOAP 236"],
+    ["controllability", "inst_div_w", "biriscv_divider.v:62.6-62.16", "0.00014, SCOAP 3 for a 0 and 50 for a 1"],
+    ["controllability", "inst_divu_w", "biriscv_divider.v:63.6-63.17", "0.00014, SCOAP 3 for a 0 and 50 for a 1"],
+    ["controllability", "inst_rem_w", "biriscv_divider.v:64.6-64.16", "0.00014, SCOAP 3 for a 0 and 50 for a 1"],
+    ["observability", "opcode_opcode_i [0]", "biriscv_divider.v:32.22-32.37", "1.4e-09, SCOAP 168"],
+    ["observability", "opcode_valid_i", "biriscv_divider.v:31.22-31.36", "5.8e-09, SCOAP 157"]
    ],
    "biriscv_exec": [
-    ["controllability", "branch_call_q", "biriscv_exec.v:364.12-364.25"],
-    ["controllability", "branch_is_ret_o", "biriscv_exec.v:48.22-48.37"],
-    ["controllability", "branch_ret_q", "biriscv_exec.v:365.12-365.24"],
-    ["observability", "opcode_ra_idx_i [0]", "biriscv_exec.v:36.22-36.37"],
-    ["observability", "opcode_rd_idx_i [0]", "biriscv_exec.v:35.22-35.37"],
-    ["observability", "shamt_r [0]", "biriscv_exec.v:71.13-71.20"]
+    ["controllability", "branch_call_q", "biriscv_exec.v:364.12-364.25", "0.56, SCOAP 3 for a 0 and 97 for a 1"],
+    ["controllability", "branch_is_ret_o", "biriscv_exec.v:48.22-48.37", "0.55, SCOAP 3 for a 0 and 141 for a 1"],
+    ["controllability", "branch_ret_q", "biriscv_exec.v:365.12-365.24", "0.55, SCOAP 3 for a 0 and 141 for a 1"],
+    ["observability", "opcode_ra_idx_i [0]", "biriscv_exec.v:36.22-36.37", "2.7e-09, SCOAP 140"],
+    ["observability", "opcode_rd_idx_i [0]", "biriscv_exec.v:35.22-35.37", "8.8e-05, SCOAP 96"],
+    ["observability", "shamt_r [0]", "biriscv_exec.v:71.13-71.20", "1.5e-05, SCOAP 99"]
    ],
    "biriscv_fetch": [
-    ["controllability", "active_q", "biriscv_fetch.v:74.13-74.21"],
-    ["observability", "branch_pc_q [0]", "biriscv_fetch.v:83.13-83.24"],
-    ["controllability", "fetch_pc_o [0]", "biriscv_fetch.v:59.22-59.32"],
-    ["observability", "next_pc_f_i [0]", "biriscv_fetch.v:50.22-50.33"],
-    ["observability", "skid_buffer_q [0]", "biriscv_fetch.v:274.13-274.26"],
-    ["controllability", "skid_buffer_q [64]", "biriscv_fetch.v:274.13-274.26"]
+    ["controllability", "active_q", "biriscv_fetch.v:74.13-74.21", "9.1e-05, SCOAP 3 for a 0 and 6 for a 1"],
+    ["observability", "branch_pc_q [0]", "biriscv_fetch.v:83.13-83.24", "0.012, SCOAP 24"],
+    ["controllability", "fetch_pc_o [0]", "biriscv_fetch.v:59.22-59.32", "6.9e-23, SCOAP 4 for a 0 and inf for a 1"],
+    ["observability", "next_pc_f_i [0]", "biriscv_fetch.v:50.22-50.33", "0.091, SCOAP 26"],
+    ["observability", "skid_buffer_q [0]", "biriscv_fetch.v:274.13-274.26", "0.13, SCOAP 16"],
+    ["controllability", "skid_buffer_q [64]", "biriscv_fetch.v:274.13-274.26", "9.6e-24, SCOAP 3 for a 0 and inf for a 1"]
    ],
    "biriscv_issue": [
-    ["controllability", "dual_issue_w", "biriscv_issue.v:197.13-197.25"],
-    ["controllability", "fetch0_accept_o", "biriscv_issue.v:111.22-111.37"],
-    ["observability", "fetch1_instr_exec_i", "biriscv_issue.v:62.22-62.41"],
-    ["observability", "issue_a_exec_w", "biriscv_issue.v:311.12-311.26"],
-    ["observability", "issue_b_exec_w", "biriscv_issue.v:324.12-324.26"],
-    ["controllability", "slot0_valid_r", "biriscv_issue.v:225.5-225.18"]
+    ["controllability", "dual_issue_w", "biriscv_issue.v:197.13-197.25", "2.5e-14, SCOAP 3 for a 0 and 1010 for a 1"],
+    ["controllability", "fetch0_accept_o", "biriscv_issue.v:111.22-111.37", "1.2e-09, SCOAP 3 for a 0 and 136 for a 1"],
+    ["observability", "fetch1_instr_exec_i", "biriscv_issue.v:62.22-62.41", "5.6e-09, SCOAP 507"],
+    ["observability", "issue_a_exec_w", "biriscv_issue.v:311.12-311.26", "1.4e-09, SCOAP 511"],
+    ["observability", "issue_b_exec_w", "biriscv_issue.v:324.12-324.26", "5.6e-09, SCOAP 507"],
+    ["controllability", "slot0_valid_r", "biriscv_issue.v:225.5-225.18", "2.3e-09, SCOAP 2 for a 0 and 130 for a 1"]
    ],
    "biriscv_lsu": [
-    ["observability", "mem_accept_i", "biriscv_lsu.v:51.22-51.34"],
-    ["controllability", "mem_flush_o", "biriscv_lsu.v:67.22-67.33"],
-    ["controllability", "mem_flush_q", "biriscv_lsu.v:91.14-91.25"],
-    ["controllability", "mem_invalidate_o", "biriscv_lsu.v:65.22-65.38"],
-    ["observability", "opcode_opcode_i [0]", "biriscv_lsu.v:42.22-42.37"],
-    ["observability", "opcode_rb_operand_i [0]", "biriscv_lsu.v:49.22-49.41"]
+    ["observability", "mem_accept_i", "biriscv_lsu.v:51.22-51.34", "0.0024, SCOAP 84"],
+    ["controllability", "mem_flush_o", "biriscv_lsu.v:67.22-67.33", "1.6e-06, SCOAP 3 for a 0 and 77 for a 1"],
+    ["controllability", "mem_flush_q", "biriscv_lsu.v:91.14-91.25", "1.6e-06, SCOAP 3 for a 0 and 77 for a 1"],
+    ["controllability", "mem_invalidate_o", "biriscv_lsu.v:65.22-65.38", "1.6e-06, SCOAP 3 for a 0 and 77 for a 1"],
+    ["observability", "opcode_opcode_i [0]", "biriscv_lsu.v:42.22-42.37", "0.0011, SCOAP 64"],
+    ["observability", "opcode_rb_operand_i [0]", "biriscv_lsu.v:49.22-49.41", "0.00026, SCOAP 73"]
    ],
    "biriscv_lsu_fifo": [
-    ["controllability", "accept_o", "biriscv_lsu.v:444.26-444.34"],
-    ["observability", "data_in_i [0]", "biriscv_lsu.v:438.26-438.35"],
-    ["controllability", "data_out_o [0]", "biriscv_lsu.v:443.26-443.36"],
-    ["observability", "rst_i", "biriscv_lsu.v:437.26-437.31"],
-    ["controllability", "valid_o", "biriscv_lsu.v:445.26-445.33"],
-    ["observability", "wr_ptr_q", "biriscv_lsu.v:458.19-458.27"]
+    ["controllability", "accept_o", "biriscv_lsu.v:444.26-444.34", "0.81, SCOAP 38 for a 0 and 4 for a 1"],
+    ["observability", "data_in_i [0]", "biriscv_lsu.v:438.26-438.35", "0.094, SCOAP 19"],
+    ["controllability", "data_out_o [0]", "biriscv_lsu.v:443.26-443.36", "0.92, SCOAP 8 for a 0 and 20 for a 1"],
+    ["observability", "rst_i", "biriscv_lsu.v:437.26-437.31", "0.031, SCOAP 6"],
+    ["controllability", "valid_o", "biriscv_lsu.v:445.26-445.33", "0.81, SCOAP 7 for a 0 and 18 for a 1"],
+    ["observability", "wr_ptr_q", "biriscv_lsu.v:458.19-458.27", "0.094, SCOAP 20"]
    ],
    "biriscv_multiplier": [
-    ["controllability", "mult_inst_w", "biriscv_multiplier.v:73.6-73.17"],
-    ["observability", "opcode_opcode_i [0]", "biriscv_multiplier.v:32.22-32.37"],
-    ["observability", "opcode_ra_operand_i [0]", "biriscv_multiplier.v:38.22-38.41"],
-    ["observability", "opcode_rb_operand_i [0]", "biriscv_multiplier.v:39.22-39.41"],
-    ["controllability", "operand_a_r [32]", "biriscv_multiplier.v:70.14-70.25"],
-    ["controllability", "operand_b_r [32]", "biriscv_multiplier.v:69.14-69.25"]
+    ["controllability", "mult_inst_w", "biriscv_multiplier.v:73.6-73.17", "0.0005, SCOAP 15 for a 0 and 51 for a 1"],
+    ["observability", "opcode_opcode_i [0]", "biriscv_multiplier.v:32.22-32.37", "4.8e-07, SCOAP 467"],
+    ["observability", "opcode_ra_operand_i [0]", "biriscv_multiplier.v:38.22-38.41", "1.9e-06, SCOAP 465"],
+    ["observability", "opcode_rb_operand_i [0]", "biriscv_multiplier.v:39.22-39.41", "1.9e-06, SCOAP 465"],
+    ["controllability", "operand_a_r [32]", "biriscv_multiplier.v:70.14-70.25", "0.00014, SCOAP 8 for a 0 and 53 for a 1"],
+    ["controllability", "operand_b_r [32]", "biriscv_multiplier.v:69.14-69.25", "7.4e-05, SCOAP 8 for a 0 and 56 for a 1"]
    ],
    "biriscv_npc": [
-    ["observability", "BRANCH_PREDICTION.bht_rd_entry_w [0]", ""],
-    ["observability", "BRANCH_PREDICTION.btb_upper_r", ""],
-    ["observability", "BRANCH_PREDICTION.btb_upper_w", ""],
-    ["controllability", "BRANCH_PREDICTION.ras_call_pred_w", ""],
-    ["controllability", "BRANCH_PREDICTION.ras_ret_pred_w", ""],
-    ["controllability", "next_taken_f_o [1]", "biriscv_npc.v:63.22-63.36"]
+    ["observability", "BRANCH_PREDICTION.bht_rd_entry_w [0]", "", "7.6e-06, SCOAP 247"],
+    ["observability", "BRANCH_PREDICTION.btb_upper_r", "", "7.6e-06, SCOAP 205"],
+    ["observability", "BRANCH_PREDICTION.btb_upper_w", "", "7.6e-06, SCOAP 205"],
+    ["controllability", "BRANCH_PREDICTION.ras_call_pred_w", "", "1.3e-17, SCOAP 5 for a 0 and 450 for a 1"],
+    ["controllability", "BRANCH_PREDICTION.ras_ret_pred_w", "", "1.3e-17, SCOAP 5 for a 0 and 450 for a 1"],
+    ["controllability", "next_taken_f_o [1]", "biriscv_npc.v:63.22-63.36", "9.2e-16, SCOAP 4 for a 0 and 337 for a 1"]
    ],
    "biriscv_npc_lfsr": [
-    ["observability", "alloc_i", "biriscv_npc.v:418.22-418.29"],
-    ["observability", "lfsr_q [12]", "biriscv_npc.v:427.12-427.18"]
+    ["observability", "alloc_i", "biriscv_npc.v:418.22-418.29", "0.5, SCOAP 3"],
+    ["observability", "lfsr_q [12]", "biriscv_npc.v:427.12-427.18", "1.5e-05, SCOAP 64"]
    ],
    "biriscv_pipe_ctrl": [
-    ["observability", "ctrl_wb_q [7]", "biriscv_pipe_ctrl.v:343.18-343.27"],
-    ["observability", "mem_exception_e2_i [0]", "biriscv_pipe_ctrl.v:83.22-83.40"],
-    ["observability", "mem_result_e2_i [0]", "biriscv_pipe_ctrl.v:82.22-82.37"],
-    ["controllability", "rd_e2_o [0]", "biriscv_pipe_ctrl.v:89.22-89.29"],
-    ["controllability", "rd_wb_o [0]", "biriscv_pipe_ctrl.v:99.22-99.29"],
-    ["controllability", "valid_wb_o", "biriscv_pipe_ctrl.v:97.22-97.32"]
+    ["observability", "ctrl_wb_q [7]", "biriscv_pipe_ctrl.v:343.18-343.27", "2.9e-07, SCOAP 289"],
+    ["observability", "mem_exception_e2_i [0]", "biriscv_pipe_ctrl.v:83.22-83.40", "1.2e-07, SCOAP 239"],
+    ["observability", "mem_result_e2_i [0]", "biriscv_pipe_ctrl.v:82.22-82.37", "3.1e-07, SCOAP 236"],
+    ["controllability", "rd_e2_o [0]", "biriscv_pipe_ctrl.v:89.22-89.29", "4.1e-08, SCOAP 4 for a 0 and 352 for a 1"],
+    ["controllability", "rd_wb_o [0]", "biriscv_pipe_ctrl.v:99.22-99.29", "7.3e-09, SCOAP 4 for a 0 and 452 for a 1"],
+    ["controllability", "valid_wb_o", "biriscv_pipe_ctrl.v:97.22-97.32", "0.0019, SCOAP 3 for a 0 and 161 for a 1"]
    ],
    "biriscv_regfile": [
-    ["controllability", "REGFILE.ra0_value_r [0]", ""],
-    ["controllability", "REGFILE.ra1_value_r [0]", ""],
-    ["controllability", "REGFILE.rb0_value_r [0]", ""],
-    ["observability", "rd0_i [0]", "biriscv_regfile.v:40.22-40.27"],
-    ["observability", "rd1_i [0]", "biriscv_regfile.v:41.22-41.27"],
-    ["observability", "rd1_value_i [0]", "biriscv_regfile.v:43.22-43.33"]
+    ["controllability", "REGFILE.ra0_value_r [0]", "", "0.13, SCOAP 10 for a 0 and 17 for a 1"],
+    ["controllability", "REGFILE.ra1_value_r [0]", "", "0.13, SCOAP 10 for a 0 and 17 for a 1"],
+    ["controllability", "REGFILE.rb0_value_r [0]", "", "0.13, SCOAP 10 for a 0 and 17 for a 1"],
+    ["observability", "rd0_i [0]", "biriscv_regfile.v:40.22-40.27", "0.00049, SCOAP 15"],
+    ["observability", "rd1_i [0]", "biriscv_regfile.v:41.22-41.27", "0.00047, SCOAP 17"],
+    ["observability", "rd1_value_i [0]", "biriscv_regfile.v:43.22-43.33", "0.00047, SCOAP 18"]
    ],
    "dcache_axi": [
-    ["observability", "req_cnt_q [0]", "dcache_axi.v:138.12-138.21"],
-    ["observability", "req_is_read_w", "dcache_axi.v:127.12-127.25"],
-    ["controllability", "req_last_w", "dcache_axi.v:149.6-149.16"],
-    ["observability", "req_last_w", "dcache_axi.v:149.6-149.16"],
-    ["controllability", "req_push_w", "dcache_axi.v:101.15-101.25"],
-    ["controllability", "res_push_w", "dcache_axi.v:155.6-155.16"]
+    ["observability", "req_cnt_q [0]", "dcache_axi.v:138.12-138.21", "2.4e-08, SCOAP 78"],
+    ["observability", "req_is_read_w", "dcache_axi.v:127.12-127.25", "0.025, SCOAP 26"],
+    ["controllability", "req_last_w", "dcache_axi.v:149.6-149.16", "5.7e-05, SCOAP 4 for a 0 and 45 for a 1"],
+    ["observability", "req_last_w", "dcache_axi.v:149.6-149.16", "0.0042, SCOAP 36"],
+    ["controllability", "req_push_w", "dcache_axi.v:101.15-101.25", "0.2, SCOAP 7 for a 0 and 2 for a 1"],
+    ["controllability", "res_push_w", "dcache_axi.v:155.6-155.16", "0.45, SCOAP 5 for a 0 and 11 for a 1"]
    ],
    "dcache_axi_axi": [
-    ["observability", "buf_q [0]", "dcache_axi_axi.v:147.12-147.17"],
-    ["controllability", "buf_q [36]", "dcache_axi_axi.v:147.12-147.17"],
-    ["controllability", "buf_valid_q", "dcache_axi_axi.v:138.5-138.16"],
-    ["observability", "outport_awready_i", "dcache_axi_axi.v:41.22-41.39"],
-    ["controllability", "outport_wlast_o", "dcache_axi_axi.v:71.22-71.37"],
-    ["observability", "req_cnt_q [0]", "dcache_axi_axi.v:116.12-116.21"]
+    ["observability", "buf_q [0]", "dcache_axi_axi.v:147.12-147.17", "0.0037, SCOAP 30"],
+    ["controllability", "buf_q [36]", "dcache_axi_axi.v:147.12-147.17", "0.038, SCOAP 3 for a 0 and 26 for a 1"],
+    ["controllability", "buf_valid_q", "dcache_axi_axi.v:138.5-138.16", "0.035, SCOAP 3 for a 0 and 29 for a 1"],
+    ["observability", "outport_awready_i", "dcache_axi_axi.v:41.22-41.39", "0.028, SCOAP 16"],
+    ["controllability", "outport_wlast_o", "dcache_axi_axi.v:71.22-71.37", "0.038, SCOAP 12 for a 0 and 23 for a 1"],
+    ["observability", "req_cnt_q [0]", "dcache_axi_axi.v:116.12-116.21", "0.0078, SCOAP 30"]
    ],
    "dcache_axi_fifo": [
-    ["controllability", "accept_o", "dcache_axi.v:259.26-259.34"],
-    ["observability", "data_in_i [0]", "dcache_axi.v:253.26-253.35"],
-    ["observability", "pop_i", "dcache_axi.v:255.26-255.31"],
-    ["observability", "push_i", "dcache_axi.v:254.26-254.32"],
-    ["controllability", "valid_o", "dcache_axi.v:260.26-260.33"]
+    ["controllability", "accept_o", "dcache_axi.v:259.26-259.34", "0.81, SCOAP 38 for a 0 and 4 for a 1"],
+    ["observability", "data_in_i [0]", "dcache_axi.v:253.26-253.35", "0.38, SCOAP 8"],
+    ["observability", "pop_i", "dcache_axi.v:255.26-255.31", "0.38, SCOAP 22"],
+    ["observability", "push_i", "dcache_axi.v:254.26-254.32", "0.38, SCOAP 7"],
+    ["controllability", "valid_o", "dcache_axi.v:260.26-260.33", "0.81, SCOAP 7 for a 0 and 18 for a 1"]
    ],
    "dcache_core": [
-    ["observability", "data1_data_out_m_w [0]", "dcache_core.v:562.13-562.31"],
-    ["controllability", "outport_addr_o [0]", "dcache_core.v:54.22-54.36"],
-    ["controllability", "pmem_addr_q [0]", "dcache_core.v:856.12-856.23"],
-    ["controllability", "pmem_addr_w [0]", "dcache_core.v:212.16-212.27"],
-    ["observability", "pmem_len_q [7]", "dcache_core.v:841.11-841.21"],
-    ["observability", "tag_hit_and_dirty_m_w", "dcache_core.v:221.16-221.37"]
+    ["observability", "data1_data_out_m_w [0]", "dcache_core.v:562.13-562.31", "0.0025, SCOAP 81"],
+    ["controllability", "outport_addr_o [0]", "dcache_core.v:54.22-54.36", "1e-09, SCOAP 141 for a 0 and inf for a 1"],
+    ["controllability", "pmem_addr_q [0]", "dcache_core.v:856.12-856.23", "6.2e-09, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "pmem_addr_w [0]", "dcache_core.v:212.16-212.27", "1e-09, SCOAP 141 for a 0 and inf for a 1"],
+    ["observability", "pmem_len_q [7]", "dcache_core.v:841.11-841.21", "0.00069, SCOAP 10842"],
+    ["observability", "tag_hit_and_dirty_m_w", "dcache_core.v:221.16-221.37", "0.00012, SCOAP 21613"]
    ],
    "dcache_core_data_ram": [
-    ["observability", "data0_i [0]", "dcache_core_data_ram.v:32.22-32.29"],
-    ["observability", "data1_i [0]", "dcache_core_data_ram.v:37.22-37.29"],
-    ["observability", "wr0_i [0]", "dcache_core_data_ram.v:33.22-33.27"]
+    ["observability", "data0_i [0]", "dcache_core_data_ram.v:32.22-32.29", "0.5, SCOAP 2"],
+    ["observability", "data1_i [0]", "dcache_core_data_ram.v:37.22-37.29", "0.5, SCOAP 2"],
+    ["observability", "wr0_i [0]", "dcache_core_data_ram.v:33.22-33.27", "0.5, SCOAP 1"]
    ],
    "dcache_core_tag_ram": [
-    ["observability", "addr1_i [0]", "dcache_core_tag_ram.v:34.22-34.29"],
-    ["observability", "data1_i [0]", "dcache_core_tag_ram.v:35.22-35.29"],
-    ["observability", "wr1_i", "dcache_core_tag_ram.v:36.22-36.27"]
+    ["observability", "addr1_i [0]", "dcache_core_tag_ram.v:34.22-34.29", "0.5, SCOAP 2"],
+    ["observability", "data1_i [0]", "dcache_core_tag_ram.v:35.22-35.29", "0.5, SCOAP 2"],
+    ["observability", "wr1_i", "dcache_core_tag_ram.v:36.22-36.27", "0.5, SCOAP 1"]
    ],
    "dcache_if_pmem": [
-    ["controllability", "drop_req_w", "dcache_if_pmem.v:85.15-85.25"],
-    ["observability", "mem_flush_i", "dcache_if_pmem.v:39.22-39.33"],
-    ["controllability", "outport_wr_o [0]", "dcache_if_pmem.v:51.22-51.34"],
-    ["observability", "req_w [64]", "dcache_if_pmem.v:81.15-81.20"],
-    ["observability", "request_pending_q", "dcache_if_pmem.v:146.6-146.23"],
-    ["controllability", "request_w", "dcache_if_pmem.v:86.15-86.24"]
+    ["controllability", "drop_req_w", "dcache_if_pmem.v:85.15-85.25", "0.54, SCOAP 5 for a 0 and 2 for a 1"],
+    ["observability", "mem_flush_i", "dcache_if_pmem.v:39.22-39.33", "0.25, SCOAP 4"],
+    ["controllability", "outport_wr_o [0]", "dcache_if_pmem.v:51.22-51.34", "0.47, SCOAP 4 for a 0 and 12 for a 1"],
+    ["observability", "req_w [64]", "dcache_if_pmem.v:81.15-81.20", "0.2, SCOAP 11"],
+    ["observability", "request_pending_q", "dcache_if_pmem.v:146.6-146.23", "0.1, SCOAP 12"],
+    ["controllability", "request_w", "dcache_if_pmem.v:86.15-86.24", "0.037, SCOAP 13 for a 0 and 3 for a 1"]
    ],
    "dcache_if_pmem_fifo": [
-    ["controllability", "accept_o", "dcache_if_pmem.v:212.26-212.34"],
-    ["controllability", "accept_o", "dcache_if_pmem.v:212.26-212.34"],
-    ["observability", "data_in_i [0]", "dcache_if_pmem.v:206.26-206.35"],
-    ["observability", "data_in_i [0]", "dcache_if_pmem.v:206.26-206.35"],
-    ["observability", "pop_i", "dcache_if_pmem.v:208.26-208.31"],
-    ["observability", "pop_i", "dcache_if_pmem.v:208.26-208.31"],
-    ["observability", "push_i", "dcache_if_pmem.v:207.26-207.32"],
-    ["observability", "push_i", "dcache_if_pmem.v:207.26-207.32"],
-    ["controllability", "valid_o", "dcache_if_pmem.v:213.26-213.33"],
-    ["controllability", "valid_o", "dcache_if_pmem.v:213.26-213.33"]
+    ["controllability", "accept_o", "dcache_if_pmem.v:212.26-212.34", "0.81, SCOAP 38 for a 0 and 4 for a 1"],
+    ["controllability", "accept_o", "dcache_if_pmem.v:212.26-212.34", "0.81, SCOAP 38 for a 0 and 4 for a 1"],
+    ["observability", "data_in_i [0]", "dcache_if_pmem.v:206.26-206.35", "0.38, SCOAP 8"],
+    ["observability", "data_in_i [0]", "dcache_if_pmem.v:206.26-206.35", "0.38, SCOAP 8"],
+    ["observability", "pop_i", "dcache_if_pmem.v:208.26-208.31", "0.38, SCOAP 22"],
+    ["observability", "pop_i", "dcache_if_pmem.v:208.26-208.31", "0.38, SCOAP 22"],
+    ["observability", "push_i", "dcache_if_pmem.v:207.26-207.32", "0.38, SCOAP 7"],
+    ["observability", "push_i", "dcache_if_pmem.v:207.26-207.32", "0.38, SCOAP 7"],
+    ["controllability", "valid_o", "dcache_if_pmem.v:213.26-213.33", "0.81, SCOAP 7 for a 0 and 18 for a 1"],
+    ["controllability", "valid_o", "dcache_if_pmem.v:213.26-213.33", "0.81, SCOAP 7 for a 0 and 18 for a 1"]
    ],
    "dcache_mux": [
-    ["controllability", "mem_cached_flush_o", "dcache_mux.v:65.22-65.40"],
-    ["controllability", "mem_cached_invalidate_o", "dcache_mux.v:63.22-63.45"],
-    ["observability", "pending_q [0]", "dcache_mux.v:112.11-112.20"],
-    ["observability", "pending_r [0]", "dcache_mux.v:111.11-111.20"],
-    ["controllability", "request_w", "dcache_mux.v:109.11-109.20"],
-    ["observability", "request_w", "dcache_mux.v:109.11-109.20"]
+    ["controllability", "mem_cached_flush_o", "dcache_mux.v:65.22-65.40", "0.55, SCOAP 3 for a 0 and 11 for a 1"],
+    ["controllability", "mem_cached_invalidate_o", "dcache_mux.v:63.22-63.45", "0.55, SCOAP 3 for a 0 and 11 for a 1"],
+    ["observability", "pending_q [0]", "dcache_mux.v:112.11-112.20", "0.031, SCOAP 18"],
+    ["observability", "pending_r [0]", "dcache_mux.v:111.11-111.20", "0.031, SCOAP 21"],
+    ["controllability", "request_w", "dcache_mux.v:109.11-109.20", "0.037, SCOAP 13 for a 0 and 2 for a 1"],
+    ["observability", "request_w", "dcache_mux.v:109.11-109.20", "0.12, SCOAP 18"]
    ],
    "dcache_pmem_mux": [
-    ["controllability", "inport0_accept_o", "dcache_pmem_mux.v:53.22-53.38"],
-    ["controllability", "inport0_ack_o", "dcache_pmem_mux.v:54.22-54.35"],
-    ["observability", "inport0_addr_i [0]", "dcache_pmem_mux.v:39.22-39.36"],
-    ["controllability", "inport0_error_o", "dcache_pmem_mux.v:55.22-55.37"],
-    ["observability", "inport0_len_i [0]", "dcache_pmem_mux.v:38.22-38.35"],
-    ["observability", "inport0_rd_i", "dcache_pmem_mux.v:37.22-37.34"]
+    ["controllability", "inport0_accept_o", "dcache_pmem_mux.v:53.22-53.38", "0.81, SCOAP 2 for a 0 and 4 for a 1"],
+    ["controllability", "inport0_ack_o", "dcache_pmem_mux.v:54.22-54.35", "0.81, SCOAP 2 for a 0 and 6 for a 1"],
+    ["observability", "inport0_addr_i [0]", "dcache_pmem_mux.v:39.22-39.36", "0.5, SCOAP 3"],
+    ["controllability", "inport0_error_o", "dcache_pmem_mux.v:55.22-55.37", "0.81, SCOAP 2 for a 0 and 6 for a 1"],
+    ["observability", "inport0_len_i [0]", "dcache_pmem_mux.v:38.22-38.35", "0.5, SCOAP 3"],
+    ["observability", "inport0_rd_i", "dcache_pmem_mux.v:37.22-37.34", "0.5, SCOAP 3"]
    ],
    "fetch_fifo": [
-    ["controllability", "info0_q[1] [0]", "biriscv_decode.v:332.22-332.29"],
-    ["controllability", "info1_q[1] [0]", "biriscv_decode.v:333.22-333.29"],
-    ["observability", "pop0_i", "biriscv_decode.v:312.29-312.35"],
-    ["observability", "pop1_i", "biriscv_decode.v:318.29-318.35"],
-    ["controllability", "pop2_w", "biriscv_decode.v:344.6-344.12"],
-    ["observability", "rst_i", "biriscv_decode.v:294.29-294.34"]
+    ["controllability", "info0_q[1] [0]", "biriscv_decode.v:332.22-332.29", "0.26, SCOAP 3 for a 0 and 27 for a 1"],
+    ["controllability", "info1_q[1] [0]", "biriscv_decode.v:333.22-333.29", "0.26, SCOAP 3 for a 0 and 27 for a 1"],
+    ["observability", "pop0_i", "biriscv_decode.v:312.29-312.35", "0.02, SCOAP 82"],
+    ["observability", "pop1_i", "biriscv_decode.v:318.29-318.35", "0.0094, SCOAP 84"],
+    ["controllability", "pop2_w", "biriscv_decode.v:344.6-344.12", "0.31, SCOAP 2 for a 0 and 53 for a 1"],
+    ["observability", "rst_i", "biriscv_decode.v:294.29-294.34", "0.019, SCOAP 6"]
    ],
    "icache": [
-    ["controllability", "axi_error_q", "icache.v:515.5-515.16"],
-    ["observability", "data1_data_out_w [0]", "icache.v:370.26-370.42"],
-    ["controllability", "req_error_o", "icache.v:59.22-59.33"],
-    ["controllability", "req_valid_o", "icache.v:58.22-58.33"],
-    ["observability", "tag0_addr_bits_w [0]", "icache.v:251.32-251.48"],
-    ["observability", "tag0_data_out_w [0]", "icache.v:237.29-237.44"]
+    ["controllability", "axi_error_q", "icache.v:515.5-515.16", "1.5e-05, SCOAP 3 for a 0 and 8 for a 1"],
+    ["observability", "data1_data_out_w [0]", "icache.v:370.26-370.42", "9.5e-07, SCOAP 81"],
+    ["controllability", "req_error_o", "icache.v:59.22-59.33", "1.5e-05, SCOAP 3 for a 0 and 8 for a 1"],
+    ["controllability", "req_valid_o", "icache.v:58.22-58.33", "9.4e-06, SCOAP 4 for a 0 and 7272 for a 1"],
+    ["observability", "tag0_addr_bits_w [0]", "icache.v:251.32-251.48", "9.5e-07, SCOAP 7274"],
+    ["observability", "tag0_data_out_w [0]", "icache.v:237.29-237.44", "9.5e-07, SCOAP 7274"]
    ],
    "icache_data_ram": [
-    ["observability", "data_i [0]", "icache_data_ram.v:32.22-32.28"],
-    ["observability", "wr_i", "icache_data_ram.v:33.22-33.26"]
+    ["observability", "data_i [0]", "icache_data_ram.v:32.22-32.28", "0.5, SCOAP 2"],
+    ["observability", "wr_i", "icache_data_ram.v:33.22-33.26", "0.5, SCOAP 1"]
    ],
    "icache_tag_ram": [
-    ["observability", "data_i [0]", "icache_tag_ram.v:32.22-32.28"],
-    ["observability", "wr_i", "icache_tag_ram.v:33.22-33.26"]
+    ["observability", "data_i [0]", "icache_tag_ram.v:32.22-32.28", "0.5, SCOAP 2"],
+    ["observability", "wr_i", "icache_tag_ram.v:33.22-33.26", "0.5, SCOAP 1"]
    ]
   },
   "unused": {

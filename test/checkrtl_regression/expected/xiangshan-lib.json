@@ -5,66 +5,67 @@
  "violations": 190,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 77,
  "rules": {"dftscore": 6, "testability": 32, "unused": 59, "xctrl": 93},
  "findings": {
   "dftscore": {
    "fpdiv_r64_block": [
-    ["module", "f_r_s_i [0]", "fpdiv_r64_block.sv:60.27-60.34"]
+    ["module", "f_r_s_i [0]", "fpdiv_r64_block.sv:60.27-60.34", "score 80, rank 5 of 6, no flip-flop, controllability 0.78, observability 0.42"]
    ],
    "fpdiv_scalar_r64": [
-    ["design", "iter_num_q [0]", "fpdiv_scalar_r64.sv:340.15-340.25"],
-    ["module", "iter_num_q [0]", "fpdiv_scalar_r64.sv:340.15-340.25"]
+    ["design", "iter_num_q [0]", "fpdiv_scalar_r64.sv:340.15-340.25", "score 77, scan 1.00 (338 of 338 bits), controllability 0.81, observability 0.29, modules 6"],
+    ["module", "iter_num_q [0]", "fpdiv_scalar_r64.sv:340.15-340.25", "score 76, rank 3 of 6, all 338 flip-flop bits are ready for scan, controllability 0.82, observability 0.24"]
    ],
    "lzc": [
-    ["module", "in_i [0]", "lzc.sv:36.32-36.36"],
-    ["module", "in_i [0]", "lzc.sv:36.32-36.36"]
+    ["module", "in_i [0]", "lzc.sv:36.32-36.36", "score 73, rank 1 of 6, no flip-flop, controllability 0.74, observability 0.16"],
+    ["module", "in_i [0]", "lzc.sv:36.32-36.36", "score 73, rank 2 of 6, no flip-flop, controllability 0.75, observability 0.16"]
    ],
    "r4_qds_v2_with_speculation": [
-    ["module", "rem_i [0]", "r4_qds_v2_with_speculation.sv:53.23-53.28"]
+    ["module", "rem_i [0]", "r4_qds_v2_with_speculation.sv:53.23-53.28", "score 79, rank 4 of 6, no flip-flop, controllability 0.99, observability 0.17"]
    ]
   },
   "testability": {
    "fpdiv_r64_block": [
-    ["observability", "adder_7b_for_s2_qds_in_s0_spec[0] [1]", "fpdiv_r64_block.sv:121.15-121.45"],
-    ["observability", "adder_7b_for_s2_qds_in_s0_spec[1] [1]", "fpdiv_r64_block.sv:121.15-121.45"],
-    ["observability", "adder_7b_for_s2_qds_in_s0_spec[2] [1]", "fpdiv_r64_block.sv:121.15-121.45"],
-    ["controllability", "nxt_f_r_c[2] [9]", "fpdiv_r64_block.sv:107.19-107.28"],
-    ["controllability", "nxt_f_r_c_spec_s1[1] [59]", "fpdiv_r64_block.sv:113.19-113.36"],
-    ["controllability", "nxt_f_r_c_spec_s2[1] [59]", "fpdiv_r64_block.sv:114.19-114.36"]
+    ["observability", "adder_7b_for_s2_qds_in_s0_spec[0] [1]", "fpdiv_r64_block.sv:121.15-121.45", "0.025, SCOAP 28"],
+    ["observability", "adder_7b_for_s2_qds_in_s0_spec[1] [1]", "fpdiv_r64_block.sv:121.15-121.45", "0.025, SCOAP 28"],
+    ["observability", "adder_7b_for_s2_qds_in_s0_spec[2] [1]", "fpdiv_r64_block.sv:121.15-121.45", "0.025, SCOAP 28"],
+    ["controllability", "nxt_f_r_c[2] [9]", "fpdiv_r64_block.sv:107.19-107.28", "0.26, SCOAP 14 for a 0 and 16 for a 1"],
+    ["controllability", "nxt_f_r_c_spec_s1[1] [59]", "fpdiv_r64_block.sv:113.19-113.36", "0.13, SCOAP 47 for a 0 and 9 for a 1"],
+    ["controllability", "nxt_f_r_c_spec_s2[1] [59]", "fpdiv_r64_block.sv:114.19-114.36", "0.03, SCOAP 47 for a 0 and 14 for a 1"]
    ],
    "fpdiv_scalar_r64": [
-    ["observability", "a_frac_lt_b_frac_l_shifted", "fpdiv_scalar_r64.sv:245.7-245.33"],
-    ["controllability", "opa_is_snan", "fpdiv_scalar_r64.sv:176.7-176.18"],
-    ["observability", "opa_l_shift_num_pre [0]", "fpdiv_scalar_r64.sv:227.33-227.52"],
-    ["observability", "opb_l_shift_num_pre [3]", "fpdiv_scalar_r64.sv:228.33-228.52"],
-    ["controllability", "quo_inc_res [52]", "fpdiv_scalar_r64.sv:364.25-364.36"],
-    ["controllability", "quo_rounded [52]", "fpdiv_scalar_r64.sv:372.25-372.36"]
+    ["observability", "a_frac_lt_b_frac_l_shifted", "fpdiv_scalar_r64.sv:245.7-245.33", "2.4e-05, SCOAP 433"],
+    ["controllability", "opa_is_snan", "fpdiv_scalar_r64.sv:176.7-176.18", "0.0011, SCOAP 7 for a 0 and 107 for a 1"],
+    ["observability", "opa_l_shift_num_pre [0]", "fpdiv_scalar_r64.sv:227.33-227.52", "9.5e-06, SCOAP 326"],
+    ["observability", "opb_l_shift_num_pre [3]", "fpdiv_scalar_r64.sv:228.33-228.52", "9.5e-06, SCOAP 157"],
+    ["controllability", "quo_inc_res [52]", "fpdiv_scalar_r64.sv:364.25-364.36", "2e-21, SCOAP 45 for a 0 and 2310 for a 1"],
+    ["controllability", "quo_rounded [52]", "fpdiv_scalar_r64.sv:372.25-372.36", "4.4e-22, SCOAP 48 for a 0 and 2382 for a 1"]
    ],
    "lzc": [
-    ["controllability", "cnt_o [4]", "lzc.sv:38.32-38.37"],
-    ["controllability", "cnt_o [5]", "lzc.sv:38.32-38.37"],
-    ["controllability", "empty_o", "lzc.sv:40.32-40.39"],
-    ["controllability", "empty_o", "lzc.sv:40.32-40.39"],
-    ["observability", "gen_lzc.in_tmp [23]", ""],
-    ["observability", "gen_lzc.in_tmp [28]", ""],
-    ["observability", "gen_lzc.index_nodes [270]", ""],
-    ["observability", "gen_lzc.index_nodes [30]", ""],
-    ["controllability", "gen_lzc.sel_nodes [0]", ""],
-    ["controllability", "gen_lzc.sel_nodes [0]", ""],
-    ["observability", "gen_lzc.sel_nodes [6]", ""],
-    ["observability", "in_i [23]", "lzc.sv:36.32-36.36"]
+    ["controllability", "cnt_o [4]", "lzc.sv:38.32-38.37", "0.00027, SCOAP 40 for a 0 and 111 for a 1"],
+    ["controllability", "cnt_o [5]", "lzc.sv:38.32-38.37", "7.8e-09, SCOAP 51 for a 0 and 201 for a 1"],
+    ["controllability", "empty_o", "lzc.sv:40.32-40.39", "1.5e-06, SCOAP 10 for a 0 and 124 for a 1"],
+    ["controllability", "empty_o", "lzc.sv:40.32-40.39", "6e-15, SCOAP 10 for a 0 and 270 for a 1"],
+    ["observability", "gen_lzc.in_tmp [23]", "", "1.2e-07, SCOAP 120"],
+    ["observability", "gen_lzc.in_tmp [28]", "", "1.9e-09, SCOAP 163"],
+    ["observability", "gen_lzc.index_nodes [270]", "", "2.8e-09, SCOAP 161"],
+    ["observability", "gen_lzc.index_nodes [30]", "", "6e-08, SCOAP 122"],
+    ["controllability", "gen_lzc.sel_nodes [0]", "", "1.5e-06, SCOAP 123 for a 0 and 9 for a 1"],
+    ["controllability", "gen_lzc.sel_nodes [0]", "", "6e-15, SCOAP 269 for a 0 and 9 for a 1"],
+    ["observability", "gen_lzc.sel_nodes [6]", "", "6e-08, SCOAP 121"],
+    ["observability", "in_i [23]", "lzc.sv:36.32-36.36", "1.9e-09, SCOAP 176"]
    ],
    "r4_qds_v2": [
-    ["observability", "qds_sign [0]", "r4_qds_v2.sv:79.15-79.23"],
-    ["controllability", "quo_dig_o [0]", "r4_qds_v2.sv:55.23-55.32"],
-    ["observability", "rem_i [5]", "r4_qds_v2.sv:54.23-54.28"]
+    ["observability", "qds_sign [0]", "r4_qds_v2.sv:79.15-79.23", "0.5, SCOAP 4"],
+    ["controllability", "quo_dig_o [0]", "r4_qds_v2.sv:55.23-55.32", "0.81, SCOAP 4 for a 0 and 7 for a 1"],
+    ["observability", "rem_i [5]", "r4_qds_v2.sv:54.23-54.28", "0.5, SCOAP 5"]
    ],
    "r4_qds_v2_with_speculation": [
-    ["controllability", "qds_sign [0]", "r4_qds_v2_with_speculation.sv:85.15-85.23"],
-    ["observability", "qds_sign_spec[0] [3]", "r4_qds_v2_with_speculation.sv:86.15-86.28"],
-    ["observability", "qds_sign_spec[1] [3]", "r4_qds_v2_with_speculation.sv:86.15-86.28"],
-    ["observability", "qds_sign_spec[2] [3]", "r4_qds_v2_with_speculation.sv:86.15-86.28"],
-    ["controllability", "quo_dig_o [0]", "r4_qds_v2_with_speculation.sv:59.23-59.32"]
+    ["controllability", "qds_sign [0]", "r4_qds_v2_with_speculation.sv:85.15-85.23", "0.79, SCOAP 14 for a 0 and 8 for a 1"],
+    ["observability", "qds_sign_spec[0] [3]", "r4_qds_v2_with_speculation.sv:86.15-86.28", "0.038, SCOAP 29"],
+    ["observability", "qds_sign_spec[1] [3]", "r4_qds_v2_with_speculation.sv:86.15-86.28", "0.038, SCOAP 29"],
+    ["observability", "qds_sign_spec[2] [3]", "r4_qds_v2_with_speculation.sv:86.15-86.28", "0.038, SCOAP 29"],
+    ["controllability", "quo_dig_o [0]", "r4_qds_v2_with_speculation.sv:59.23-59.32", "0.31, SCOAP 9 for a 0 and 29 for a 1"]
    ]
   },
   "unused": {

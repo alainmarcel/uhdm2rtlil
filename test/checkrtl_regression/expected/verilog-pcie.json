@@ -5,6 +5,7 @@
  "violations": 234,
  "waived": 0,
  "max_violations": 1000,
+ "dft_score": 76,
  "rules": {"dftlatch": 3, "dftscore": 6, "dftx": 45, "latch": 3, "portwidth": 1, "testability": 60, "unused": 116},
  "findings": {
   "dftlatch": {
@@ -16,18 +17,18 @@
   },
   "dftscore": {
    "pcie_tlp_fifo_raw": [
-    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29"],
-    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29"],
-    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29"]
+    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29", "score 68, rank 2 of 11, 824 of 2294 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 824), controllability 0.98, observability 0.46"],
+    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29", "score 78, rank 3 of 11, 412 of 1317 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 412), controllability 0.98, observability 0.75"],
+    ["module", "full_cur_ctrl_reg", "pcie_tlp_fifo_raw.v:195.5-195.29", "score 78, rank 4 of 11, 410 of 1313 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 410), controllability 0.98, observability 0.75"]
    ],
    "pcie_us_if": [
-    ["design", "genblk2.cfg_interrupt_msix_int_reg", ""]
+    ["design", "genblk2.cfg_interrupt_msix_int_reg", "", "score 76, scan 0.73 (7607 of 10490 bits), controllability 0.96, observability 0.65, modules 11"]
    ],
    "pcie_us_if_cq": [
-    ["module", "cq_data_int_reg [0]", "pcie_us_if_cq.v:171.26-171.45"]
+    ["module", "cq_data_int_reg [0]", "pcie_us_if_cq.v:171.26-171.45", "score 84, rank 5 of 11, all 691 flip-flop bits are ready for scan, controllability 0.98, observability 0.37"]
    ],
    "pcie_us_if_rq": [
-    ["module", "frame_reg", "pcie_us_if_rq.v:227.5-227.21"]
+    ["module", "frame_reg", "pcie_us_if_rq.v:227.5-227.21", "score 40, rank 1 of 11, 415 of 475 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 415), controllability 0.69, observability 0.67"]
    ]
   },
   "dftx": {
@@ -95,80 +96,80 @@
   },
   "testability": {
    "pcie_tlp_fifo": [
-    ["observability", "fifo_ctrl_tlp_sop [0]", "pcie_tlp_fifo.v:140.30-140.47"],
-    ["observability", "fifo_ctrl_tlp_strb [0]", "pcie_tlp_fifo.v:138.27-138.45"],
-    ["controllability", "genblk2.out_sel_data_seg_next[0] [1]", "pcie_tlp_fifo.v:249.76-249.97"],
-    ["controllability", "genblk2.out_sel_data_seg_next[1] [1]", "pcie_tlp_fifo.v:249.76-249.97"],
-    ["controllability", "genblk2.out_sel_seg_next[0] [1]", "pcie_tlp_fifo.v:250.71-250.87"],
-    ["observability", "memrd_out_sel_data_seg_reg_DATA [0]", ""]
+    ["observability", "fifo_ctrl_tlp_sop [0]", "pcie_tlp_fifo.v:140.30-140.47", "0.021, SCOAP 309"],
+    ["observability", "fifo_ctrl_tlp_strb [0]", "pcie_tlp_fifo.v:138.27-138.45", "0.021, SCOAP 444"],
+    ["controllability", "genblk2.out_sel_data_seg_next[0] [1]", "pcie_tlp_fifo.v:249.76-249.97", "2.5e-11, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "genblk2.out_sel_data_seg_next[1] [1]", "pcie_tlp_fifo.v:249.76-249.97", "1e-08, SCOAP 2 for a 0 and 2 for a 1"],
+    ["controllability", "genblk2.out_sel_seg_next[0] [1]", "pcie_tlp_fifo.v:250.71-250.87", "4e-16, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "memrd_out_sel_data_seg_reg_DATA [0]", "", "0.021, SCOAP 617"]
    ],
    "pcie_tlp_fifo_raw": [
-    ["observability", "in_tlp_valid", "pcie_tlp_fifo_raw.v:71.56-71.68"],
-    ["observability", "in_tlp_valid", "pcie_tlp_fifo_raw.v:71.56-71.68"],
-    ["observability", "memrd_seg_mem_eop_DATA_1", ""],
-    ["observability", "out_ctrl_read_seg_count [0]", "pcie_tlp_fifo_raw.v:102.56-102.79"],
-    ["observability", "out_read_en", "pcie_tlp_fifo_raw.v:91.56-91.67"],
-    ["observability", "out_read_en", "pcie_tlp_fifo_raw.v:91.56-91.67"],
-    ["observability", "out_read_seg_count [0]", "pcie_tlp_fifo_raw.v:92.56-92.74"],
-    ["controllability", "out_seg_offset [0]", "pcie_tlp_fifo_raw.v:89.56-89.70"],
-    ["controllability", "out_seg_offset [0]", "pcie_tlp_fifo_raw.v:89.56-89.70"],
-    ["controllability", "out_seg_offset_next [0]", "pcie_tlp_fifo_raw.v:210.49-210.68"],
-    ["controllability", "out_seg_offset_next [0]", "pcie_tlp_fifo_raw.v:210.49-210.68"],
-    ["controllability", "out_seg_offset_reg [0]", "pcie_tlp_fifo_raw.v:210.25-210.47"],
-    ["controllability", "out_seg_offset_reg [0]", "pcie_tlp_fifo_raw.v:210.25-210.47"],
-    ["controllability", "rd_ptr_ctrl_reg [7]", "pcie_tlp_fifo_raw.v:142.19-142.38"],
-    ["controllability", "rd_ptr_reg [7]", "pcie_tlp_fifo_raw.v:141.19-141.33"],
-    ["controllability", "seg_mem_wr_sel [0]", "pcie_tlp_fifo_raw.v:170.43-170.57"],
-    ["observability", "wr_ptr_next [6]", "pcie_tlp_fifo_raw.v:139.35-139.46"],
-    ["observability", "wr_ptr_next [6]", "pcie_tlp_fifo_raw.v:139.35-139.46"]
+    ["observability", "in_tlp_valid", "pcie_tlp_fifo_raw.v:71.56-71.68", "0.19, SCOAP 136"],
+    ["observability", "in_tlp_valid", "pcie_tlp_fifo_raw.v:71.56-71.68", "0.19, SCOAP 200"],
+    ["observability", "memrd_seg_mem_eop_DATA_1", "", "0.011, SCOAP 132"],
+    ["observability", "out_ctrl_read_seg_count [0]", "pcie_tlp_fifo_raw.v:102.56-102.79", "0.0059, SCOAP 145"],
+    ["observability", "out_read_en", "pcie_tlp_fifo_raw.v:91.56-91.67", "0.066, SCOAP 166"],
+    ["observability", "out_read_en", "pcie_tlp_fifo_raw.v:91.56-91.67", "0.066, SCOAP 230"],
+    ["observability", "out_read_seg_count [0]", "pcie_tlp_fifo_raw.v:92.56-92.74", "0.0095, SCOAP 71"],
+    ["controllability", "out_seg_offset [0]", "pcie_tlp_fifo_raw.v:89.56-89.70", "1.1e-29, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "out_seg_offset [0]", "pcie_tlp_fifo_raw.v:89.56-89.70", "1.1e-29, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "out_seg_offset_next [0]", "pcie_tlp_fifo_raw.v:210.49-210.68", "2.1e-29, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "out_seg_offset_next [0]", "pcie_tlp_fifo_raw.v:210.49-210.68", "2.1e-29, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "out_seg_offset_reg [0]", "pcie_tlp_fifo_raw.v:210.25-210.47", "1.1e-29, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "out_seg_offset_reg [0]", "pcie_tlp_fifo_raw.v:210.25-210.47", "1.1e-29, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "rd_ptr_ctrl_reg [7]", "pcie_tlp_fifo_raw.v:142.19-142.38", "1.9e-11, SCOAP 3 for a 0 and 5152 for a 1"],
+    ["controllability", "rd_ptr_reg [7]", "pcie_tlp_fifo_raw.v:141.19-141.33", "1.9e-11, SCOAP 3 for a 0 and 5248 for a 1"],
+    ["controllability", "seg_mem_wr_sel [0]", "pcie_tlp_fifo_raw.v:170.43-170.57", "8.9e-19, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "wr_ptr_next [6]", "pcie_tlp_fifo_raw.v:139.35-139.46", "0.22, SCOAP 49"],
+    ["observability", "wr_ptr_next [6]", "pcie_tlp_fifo_raw.v:139.35-139.46", "0.22, SCOAP 49"]
    ],
    "pcie_us_cfg": [
-    ["controllability", "cfg_mgmt_addr [0]", "pcie_us_cfg.v:59.34-59.47"],
-    ["controllability", "cfg_mgmt_addr_reg [0]", "pcie_us_cfg.v:77.11-77.36"],
-    ["observability", "cfg_mgmt_read_data [8]", "pcie_us_cfg.v:65.34-65.52"],
-    ["controllability", "cfg_mgmt_write", "pcie_us_cfg.v:61.34-61.48"],
-    ["observability", "func_cnt_next [0]", "pcie_us_cfg.v:87.32-87.45"],
-    ["observability", "func_cnt_reg [0]", "pcie_us_cfg.v:87.11-87.30"]
+    ["controllability", "cfg_mgmt_addr [0]", "pcie_us_cfg.v:59.34-59.47", "1.5e-15, SCOAP 3 for a 0 and inf for a 1"],
+    ["controllability", "cfg_mgmt_addr_reg [0]", "pcie_us_cfg.v:77.11-77.36", "1.5e-15, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "cfg_mgmt_read_data [8]", "pcie_us_cfg.v:65.34-65.52", "0.12, SCOAP 64"],
+    ["controllability", "cfg_mgmt_write", "pcie_us_cfg.v:61.34-61.48", "1.5e-15, SCOAP 3 for a 0 and inf for a 1"],
+    ["observability", "func_cnt_next [0]", "pcie_us_cfg.v:87.32-87.45", "0.062, SCOAP 56"],
+    ["observability", "func_cnt_reg [0]", "pcie_us_cfg.v:87.11-87.30", "0.062, SCOAP 54"]
    ],
    "pcie_us_if": [
-    ["observability", "cfg_interrupt_msix_fail", "pcie_us_if.v:195.58-195.81"],
-    ["controllability", "cfg_interrupt_msix_int", "pcie_us_if.v:191.58-191.80"],
-    ["observability", "cfg_interrupt_msix_sent", "pcie_us_if.v:194.58-194.81"],
-    ["controllability", "genblk2.tx_msix_wr_req_tlp_ready_reg", ""],
-    ["controllability", "tx_msix_wr_req_tlp_ready", "pcie_us_if.v:281.58-281.82"],
-    ["observability", "tx_msix_wr_req_tlp_valid", "pcie_us_if.v:278.58-278.82"]
+    ["observability", "cfg_interrupt_msix_fail", "pcie_us_if.v:195.58-195.81", "0.059, SCOAP 16"],
+    ["controllability", "cfg_interrupt_msix_int", "pcie_us_if.v:191.58-191.80", "0.77, SCOAP 2 for a 0 and 11 for a 1"],
+    ["observability", "cfg_interrupt_msix_sent", "pcie_us_if.v:194.58-194.81", "0.059, SCOAP 16"],
+    ["controllability", "genblk2.tx_msix_wr_req_tlp_ready_reg", "", "0.27, SCOAP 2 for a 0 and 17 for a 1"],
+    ["controllability", "tx_msix_wr_req_tlp_ready", "pcie_us_if.v:281.58-281.82", "0.27, SCOAP 2 for a 0 and 17 for a 1"],
+    ["observability", "tx_msix_wr_req_tlp_valid", "pcie_us_if.v:278.58-278.82", "0.36, SCOAP 10"]
    ],
    "pcie_us_if_cc": [
-    ["controllability", "m_axis_cc_tuser [0]", "pcie_us_if_cc.v:65.52-65.67"],
-    ["controllability", "m_axis_cc_tuser_next [0]", "pcie_us_if_cc.v:171.60-171.80"],
-    ["controllability", "m_axis_cc_tuser_reg [0]", "pcie_us_if_cc.v:171.35-171.58"],
-    ["observability", "tlp_split1_next", "pcie_us_if_cc.v:139.28-139.43"],
-    ["observability", "tlp_split2_next", "pcie_us_if_cc.v:140.28-140.43"],
-    ["observability", "tlp_split2_reg", "pcie_us_if_cc.v:140.5-140.26"]
+    ["controllability", "m_axis_cc_tuser [0]", "pcie_us_if_cc.v:65.52-65.67", "9.4e-38, SCOAP 6 for a 0 and inf for a 1"],
+    ["controllability", "m_axis_cc_tuser_next [0]", "pcie_us_if_cc.v:171.60-171.80", "5.5e-39, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "m_axis_cc_tuser_reg [0]", "pcie_us_if_cc.v:171.35-171.58", "9.4e-38, SCOAP 6 for a 0 and inf for a 1"],
+    ["observability", "tlp_split1_next", "pcie_us_if_cc.v:139.28-139.43", "0.011, SCOAP 275"],
+    ["observability", "tlp_split2_next", "pcie_us_if_cc.v:140.28-140.43", "0.005, SCOAP 216"],
+    ["observability", "tlp_split2_reg", "pcie_us_if_cc.v:140.5-140.26", "0.005, SCOAP 214"]
    ],
    "pcie_us_if_cq": [
-    ["observability", "cq_strb_eop_full [0]", "pcie_us_if_cq.v:183.29-183.45"],
-    ["observability", "cq_strb_eop_int_next [0]", "pcie_us_if_cq.v:175.51-175.71"],
-    ["observability", "cq_strb_eop_int_reg [0]", "pcie_us_if_cq.v:175.26-175.49"],
-    ["controllability", "rx_req_tlp_strb_next [0]", "pcie_us_if_cq.v:148.51-148.71"],
-    ["controllability", "rx_req_tlp_strb_reg [0]", "pcie_us_if_cq.v:148.26-148.49"],
-    ["controllability", "rx_req_tlp_valid_reg", "pcie_us_if_cq.v:152.29-152.53"]
+    ["observability", "cq_strb_eop_full [0]", "pcie_us_if_cq.v:183.29-183.45", "2.5e-05, SCOAP 229"],
+    ["observability", "cq_strb_eop_int_next [0]", "pcie_us_if_cq.v:175.51-175.71", "2.5e-05, SCOAP 231"],
+    ["observability", "cq_strb_eop_int_reg [0]", "pcie_us_if_cq.v:175.26-175.49", "2.5e-05, SCOAP 229"],
+    ["controllability", "rx_req_tlp_strb_next [0]", "pcie_us_if_cq.v:148.51-148.71", "0.21, SCOAP 3 for a 0 and 25 for a 1"],
+    ["controllability", "rx_req_tlp_strb_reg [0]", "pcie_us_if_cq.v:148.26-148.49", "0.21, SCOAP 5 for a 0 and 27 for a 1"],
+    ["controllability", "rx_req_tlp_valid_reg", "pcie_us_if_cq.v:152.29-152.53", "0.19, SCOAP 3 for a 0 and 24 for a 1"]
    ],
    "pcie_us_if_rc": [
-    ["observability", "rc_strb_eop_full [4]", "pcie_us_if_rc.v:186.29-186.45"],
-    ["observability", "rc_strb_eop_int_next [4]", "pcie_us_if_rc.v:179.51-179.71"],
-    ["controllability", "rc_strb_full [0]", "pcie_us_if_rc.v:184.29-184.41"],
-    ["controllability", "rc_strb_int_next [0]", "pcie_us_if_rc.v:177.47-177.63"],
-    ["controllability", "rc_strb_int_reg [0]", "pcie_us_if_rc.v:177.26-177.45"],
-    ["observability", "s_axis_rc_tuser [35]", "pcie_us_if_rc.v:65.52-65.67"]
+    ["observability", "rc_strb_eop_full [4]", "pcie_us_if_rc.v:186.29-186.45", "0.0042, SCOAP 94"],
+    ["observability", "rc_strb_eop_int_next [4]", "pcie_us_if_rc.v:179.51-179.71", "0.0042, SCOAP 96"],
+    ["controllability", "rc_strb_full [0]", "pcie_us_if_rc.v:184.29-184.41", "9.6e-05, SCOAP inf for a 0 and 7 for a 1"],
+    ["controllability", "rc_strb_int_next [0]", "pcie_us_if_rc.v:177.47-177.63", "9.6e-05, SCOAP inf for a 0 and 5 for a 1"],
+    ["controllability", "rc_strb_int_reg [0]", "pcie_us_if_rc.v:177.26-177.45", "9.6e-05, SCOAP inf for a 0 and 7 for a 1"],
+    ["observability", "s_axis_rc_tuser [35]", "pcie_us_if_rc.v:65.52-65.67", "0.0039, SCOAP 45"]
    ],
    "pcie_us_if_rq": [
-    ["controllability", "m_axis_rq_tuser [8]", "pcie_us_if_rq.v:71.58-71.73"],
-    ["controllability", "m_axis_rq_tuser_next [8]", "pcie_us_if_rq.v:273.60-273.80"],
-    ["controllability", "m_axis_rq_tuser_reg [8]", "pcie_us_if_rq.v:273.35-273.58"],
-    ["observability", "tlp_split1_next", "pcie_us_if_rq.v:230.28-230.43"],
-    ["observability", "tlp_split2_next", "pcie_us_if_rq.v:231.28-231.43"],
-    ["observability", "tlp_split2_reg", "pcie_us_if_rq.v:231.5-231.26"]
+    ["controllability", "m_axis_rq_tuser [8]", "pcie_us_if_rq.v:71.58-71.73", "1.2e-52, SCOAP 6 for a 0 and inf for a 1"],
+    ["controllability", "m_axis_rq_tuser_next [8]", "pcie_us_if_rq.v:273.60-273.80", "4.6e-54, SCOAP 4 for a 0 and inf for a 1"],
+    ["controllability", "m_axis_rq_tuser_reg [8]", "pcie_us_if_rq.v:273.35-273.58", "1.2e-52, SCOAP 6 for a 0 and inf for a 1"],
+    ["observability", "tlp_split1_next", "pcie_us_if_rq.v:230.28-230.43", "0.00041, SCOAP 4300"],
+    ["observability", "tlp_split2_next", "pcie_us_if_rq.v:231.28-231.43", "0.00036, SCOAP 6077"],
+    ["observability", "tlp_split2_reg", "pcie_us_if_rq.v:231.5-231.26", "0.00036, SCOAP 6075"]
    ]
   },
   "unused": {
