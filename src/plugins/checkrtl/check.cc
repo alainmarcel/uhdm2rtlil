@@ -433,7 +433,7 @@ static std::vector<std::string> merge_bit_names(const std::set<std::string> &nam
 
 void Reporter::print(const std::map<std::string, std::string> &rules, const DesignCdc *cdc, int max_listed) const
 {
-	log("\n==== checkrtl report ====\n");
+	log("\n==== %s report ====\n", tool_);
 	if (cdc != nullptr) {
 		log("\nClocks: %d domain%s, %s\n", int(cdc->num_domains()), cdc->num_domains() == 1 ? "" : "s", bits_str(cdc->register_bits()));
 		for (DomainId d : domains_by_name(*cdc, false)) {
@@ -549,7 +549,7 @@ void Reporter::print(const std::map<std::string, std::string> &rules, const Desi
 	log("  %-14s %10d %8d\n", "total", total_, waived_total);
 	if (!clean.empty())
 		log_wrapped("no violation of: " + clean, 2);
-	log("==== end of checkrtl report ====\n\n");
+	log("==== end of %s report ====\n\n", tool_);
 }
 
 int Reporter::count(const std::string &rule) const
@@ -652,6 +652,12 @@ const char *rule_severity(const std::string &rule)
 	return "warning";
 }
 
+std::string Reporter::severity(const std::string &rule) const
+{
+	auto it = severities_.find(rule);
+	return it == severities_.end() ? std::string(rule_severity(rule)) : it->second;
+}
+
 void Reporter::write_json(std::ostream &out, const DesignGraph &design, const std::map<std::string, std::string> &rules,
 			  const DesignCdc *cdc) const
 {
@@ -667,7 +673,7 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 	out << "],\n  \"summary\": {\"violations\": " << total_ << ", \"waived\": " << waived_total << ", \"rules\": [";
 	first_rule = true;
 	for (auto &rule : rules) {
-		out << (first_rule ? "\n" : ",\n") << "    {\"rule\": " << json_str(rule.first) << ", \"severity\": \"" << rule_severity(rule.first)
+		out << (first_rule ? "\n" : ",\n") << "    {\"rule\": " << json_str(rule.first) << ", \"severity\": \"" << severity(rule.first)
 		    << "\", \"description\": " << json_str(rule.second) << ", \"violations\": " << count(rule.first) << ", \"waived\": " << waived(rule.first) << "}";
 		first_rule = false;
 	}
@@ -727,7 +733,7 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 		if (w == nullptr) {
 			// On no signal of the design (an object of the constraints
 			// that does not exist): `array` names it.
-			out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"severity\": \"" << rule_severity(f.rule) << "\", \"kind\": " << json_str(f.kind)
+			out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"severity\": \"" << severity(f.rule) << "\", \"kind\": " << json_str(f.kind)
 			    << ", \"module\": " << json_str(f.module->name.unescape()) << ", \"wire\": \"\", \"object\": " << json_str(f.array)
 			    << ", \"waived\": " << (f.waived ? "true" : "false") << ", \"waiver\": " << json_str(f.waiver_reason)
 			    << ", \"text\": " << json_str(f.text) << "}";
@@ -735,7 +741,7 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 			continue;
 		}
 		const char *port = w->port_input && w->port_output ? "inout" : w->port_input ? "input" : w->port_output ? "output" : "";
-		out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"severity\": \"" << rule_severity(f.rule) << "\", \"kind\": " << json_str(f.kind)
+		out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"severity\": \"" << severity(f.rule) << "\", \"kind\": " << json_str(f.kind)
 		    << ", \"module\": " << json_str(f.module->name.unescape()) << ", \"wire\": " << json_str(w->name.unescape())
 		    << ", \"public\": " << (w->name.isPublic() ? "true" : "false") << ", \"width\": " << w->width
 		    << ", \"lo\": " << f.lo << ", \"hi\": " << f.hi << ", \"range\": " << json_str(wire_range_str(w, f.lo, f.hi))

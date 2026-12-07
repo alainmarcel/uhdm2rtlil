@@ -115,6 +115,13 @@ public:
 	// (-cdc-attr; empty: none).
 	void set_cdc_attr(const std::string &name) { cdc_attr_ = name; }
 
+	// For a command built on the checker with rules of its own: the name in
+	// the first and last line of the report (default `checkrtl`), and the
+	// severity of a rule the table of rule_severity() does not know.
+	void set_tool(const std::string &name) { tool_ = name; }
+	void set_severity(const std::string &rule, const std::string &severity) { severities_[rule] = severity; }
+	std::string severity(const std::string &rule) const;
+
 	void report(Finding finding);
 
 	// Findings that are not waived.
@@ -140,6 +147,8 @@ private:
 	std::vector<Finding> findings_;
 	std::vector<Waiver> waivers_;
 	std::string cdc_attr_ = "ASYNC_REG";
+	std::string tool_ = "checkrtl";
+	std::map<std::string, std::string> severities_;
 	std::map<std::string, int> counts_, waived_;
 	int total_ = 0;
 };
