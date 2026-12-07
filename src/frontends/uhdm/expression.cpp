@@ -19810,6 +19810,49 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
                         else if (ag->UhdmType() == uhdmmodport && ag->VpiParent())
                             iface_def_name = std::string(ag->VpiParent()->VpiDefName());
                     }
+                // An element of an interface-PORT array (`rx_if[i].get_ack()`
+                // in a generate loop -- tnoc's tnoc_vc_arbiter,
+                // tnoc_route_selector, tnoc_output_switch): the port is
+                // flattened into `\rx_if[0].<member>` wires, so there is no
+                // `\rx_if[0]` wire carrying the interface type, and the
+                // bit_select prefix is not a ref_obj.  The module's
+                // interface array of that name knows the type.
+                // Only where the element's member wires exist: a module
+                // DEFINITION reached only through its $paramod copies has none
+                // for a local interface array (tnoc_error_checker's
+                // `flit_if[1]`), and the inlined body would then abort on its
+                // first member read.
+                bool elem_has_wires = false;
+                if (iface_def_name.empty() && pe0[0]->UhdmType() == uhdmbit_select) {
+                    std::string wpre = RTLIL::escape_id(mc_prefix) + ".";
+                    for (auto w : module->wires())
+                        if (w->name.str().compare(0, wpre.size(), wpre) == 0) { elem_has_wires = true; break; }
+                }
+                if (iface_def_name.empty() && elem_has_wires) {
+                    std::string abase = std::string(pe0[0]->VpiName());
+                    auto def_of_array = [&](const UHDM::instance* in) -> std::string {
+                        auto mi = dynamic_cast<const UHDM::module_inst*>(in);
+                        if (!mi || !mi->Interface_arrays()) return "";
+                        for (auto ia : *mi->Interface_arrays()) {
+                            if (std::string(ia->VpiName()) != abase) continue;
+                            if (ia->Instances())
+                                for (auto ei : *ia->Instances())
+                                    if (!ei->VpiDefName().empty()) return std::string(ei->VpiDefName());
+                            // A definition-view array has no instances: its
+                            // full name is `<interface>.<modport>`.
+                            std::string fn = std::string(ia->VpiFullName());
+                            return fn.substr(0, fn.find('.'));
+                        }
+                        return "";
+                    };
+                    iface_def_name = def_of_array(current_instance);
+                    if (iface_def_name.empty())
+                        if (auto cmi = dynamic_cast<const UHDM::module_inst*>(current_instance))
+                            if (auto ei = find_elab_instance(cmi)) iface_def_name = def_of_array(ei);
+                    if (!iface_def_name.empty())
+                        uhdm_trace("    hier_path method prefix %s: interface %s from interface-port array %s\n",
+                                   mc_prefix.c_str(), iface_def_name.c_str(), abase.c_str());
+                }
                 if (iface_def_name.find("work@") == 0) iface_def_name = iface_def_name.substr(5);
                 if (!iface_def_name.empty() && uhdm_design->AllInterfaces()) {
                     for (auto ii : *uhdm_design->AllInterfaces()) {
