@@ -19642,6 +19642,18 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
             auto find_prefix_inst = [&]() -> const UHDM::instance* {
                 auto& pe = *uhdm_hier->Path_elems();
                 if (pe.size() < 2 || !current_instance) return nullptr;
+                // The prefix's own binding first.  An interface ARRAY
+                // element exists twice in the elaborated model: once in the
+                // interface_array's Instances() -- with NO Task_funcs -- and
+                // once as the instance the use site's bit_select is bound
+                // to, which carries the methods.  A lookup by name picks the
+                // former, and `flit_if[1].get_tail_flit_ack(0)` (tnoc's
+                // tnoc_error_checker) imported as nothing.
+                if (pe[0]->UhdmType() == uhdmbit_select || pe[0]->UhdmType() == uhdmref_obj)
+                    if (auto ag = any_cast<const ref_obj*>(pe[0])->Actual_group())
+                        if (auto aii = dynamic_cast<const UHDM::interface_inst*>(ag))
+                            if (aii->Task_funcs() && !aii->Task_funcs()->empty())
+                                return aii;
                 std::string base = std::string(pe[0]->VpiName());
                 if (pe[0]->UhdmType() == uhdmbit_select) {
                     auto bs = any_cast<const bit_select*>(pe[0]);
