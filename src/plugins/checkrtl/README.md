@@ -16,6 +16,19 @@ mapped netlist the flip-flops are cells of a library (`FDRE`, `SB_DFF`), whose
 clock pins it does not know: it then finds no clock domain, and prints a
 warning that says so rather than a report that reads like a clean design.
 
+## Which Yosys
+
+- **Yosys 0.71 or later.** The plugin uses the identifier interface of 0.71
+  (`kernel/twine.h`) and does not compile against 0.70 or earlier.
+- **The same Yosys it was built against.** A plugin runs only in the Yosys
+  whose headers it was compiled with; in another one, `checkrtl` prints both
+  version lines and stops with status 1. See
+  [The yosys the plugin is built for](docs/internals.md#the-yosys-the-plugin-is-built-for).
+- C++20, as Yosys itself requires since 0.70.
+
+The build of this repository compiles the plugin against the Yosys it pins in
+`third_party/yosys` and installs in `out/current/bin/yosys`.
+
 ## What it checks
 
 - **Structure**: undriven, unused and multiply driven signals, combinational
