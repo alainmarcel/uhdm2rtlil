@@ -15528,9 +15528,18 @@ RTLIL::SigSpec UhdmImporter::import_bit_select_inner(const bit_select* uhdm_bit,
     // diverged from the RTL from cycle 43 on (98 of 301 co-simulated cycles,
     // read_slang clean).  Renaming the genvar in the real file cures it, which
     // is how this was found.
+    //
+    // A LOOP VARIABLE being unrolled shadows it the same way.  tnoc's
+    // tbcm_selector::one_hot_to_binary reads `select[j] & j[i]` under
+    // `for (int j = 0; j < ENTRIES; ++j)`, and tnoc_port_contller_internal
+    // inlines it next to `for (genvar j = 0; j < 5; ++j)`: `j[i]` extracted
+    // bit i of the GENVAR's value (0) on every iteration, the one-hot to
+    // binary index folded to 0, and the output grant always selected
+    // channel 0 (tnoc_router `differs`, read_slang clean).
     bool fn_formal_shadows_param =
-        input_mapping && getCurrentFunctionContext() &&
-        input_mapping->count(signal_name) > 0;
+        (input_mapping && getCurrentFunctionContext() &&
+         input_mapping->count(signal_name) > 0) ||
+        loop_values.count(signal_name) > 0;
     if (!fn_formal_shadows_param)
     {
         const UHDM::parameter* param = nullptr;

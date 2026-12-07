@@ -1,0 +1,11 @@
+# The index is a wrong VALUE without the fix (every `j[i]` reads bit i of the
+# genvar `j`, i.e. 0, so idx is 0 for every select), not a wrong shape, and
+# read_verilog cannot parse the source: prove the one-hot to binary encoding.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top loopvar_bitsel_shadows_genvar
+proc
+opt
+sat -verify -set sel 4'b0001 -prove idx 2'b00
+sat -verify -set sel 4'b0010 -prove idx 2'b01
+sat -verify -set sel 4'b0100 -prove idx 2'b10
+sat -verify -set sel 4'b1000 -prove idx 2'b11
