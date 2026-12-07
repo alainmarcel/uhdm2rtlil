@@ -16128,6 +16128,34 @@ RTLIL::SigSpec UhdmImporter::import_bit_select_inner(const bit_select* uhdm_bit,
                 module ? (int)module->parameter_default_values.count(uid(RTLIL::escape_id(signal_name))) : -1);
             log_flush();
         }
+        // An element of an INTERFACE ARRAY passed to a child's interface
+        // port (`.sender_if(flit_if[4])`) while importing a module DEFINITION
+        // that is reached only through its $paramod copies: the definition
+        // view has no wires for the array's members, so there is nothing to
+        // connect.  The part-select actual of the same array
+        // (`.sender_if(flit_if[0:1])`) already degrades to an empty
+        // connection with a warning; a bit-select aborted the whole read
+        // (tnoc's tnoc_error_checker, every tnoc row that instantiates a
+        // router).  The $paramod copy, which is the one hierarchy keeps,
+        // connects the element normally.
+        if (uhdm_bit->VpiParent() && uhdm_bit->VpiParent()->UhdmType() == uhdmport) {
+            auto names_iface_array = [&](const UHDM::instance* in) {
+                auto mi = dynamic_cast<const UHDM::module_inst*>(in);
+                if (!mi || !mi->Interface_arrays()) return false;
+                for (auto ia : *mi->Interface_arrays())
+                    if (std::string(ia->VpiName()) == signal_name) return true;
+                return false;
+            };
+            auto cmi = dynamic_cast<const UHDM::module_inst*>(current_instance);
+            bool is_iface_array = names_iface_array(current_instance);
+            if (!is_iface_array && cmi)
+                if (auto ei = find_elab_instance(cmi)) is_iface_array = names_iface_array(ei);
+            if (is_iface_array) {
+                log_warning("Interface array '%s' has no wires in module %s: element actual left unconnected\n",
+                            signal_name.c_str(), module ? log_id(module->name) : "?");
+                return RTLIL::SigSpec();
+            }
+        }
         log_error("Could not find wire '%s' for bit select\n", signal_name.c_str());
     }
     

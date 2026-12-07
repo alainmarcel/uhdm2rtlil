@@ -1,0 +1,27 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 6
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. chk#(W=8).flit_if[0].flit [7:0]  [unconnected]  dut.sv:11.17-11.21
+        wire is neither driven nor used (8 bits)
+    2. chk#(W=8).flit_if[0].ready  [unconnected]  dut.sv:10.17-10.22
+        wire is neither driven nor used (1 bit)
+    3. chk#(W=8).flit_if[0].valid  [unconnected]  dut.sv:9.17-9.22
+        wire is neither driven nor used (1 bit)
+    4. chk#(W=8).flit_if[2].flit [7:0]  [unconnected]  dut.sv:11.17-11.21
+        wire is neither driven nor used (8 bits)
+    5. chk#(W=8).flit_if[2].ready  [unconnected]  dut.sv:10.17-10.22
+        wire is neither driven nor used (1 bit)
+    6. chk#(W=8).flit_if[2].valid  [unconnected]  dut.sv:9.17-9.22
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                  6        0
+  total                   6        0
+==== end of checkrtl report ====
