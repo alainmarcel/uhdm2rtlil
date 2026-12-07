@@ -1,0 +1,10 @@
+# Both readers compute the same function even when the connector's ports are
+# one bit too wide (hierarchy pads the connection), so the miter cannot see
+# this: assert the SHAPE.  Without the fix `hierarchy` has to resize 16 port
+# connections and leaves a `$auto$hierarchy` padding wire for each output.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+select -assert-none w:$auto$hierarchy*
+# one connector module per interface configuration: one-bit and two-bit valid
+select -assert-count 1 */w:receiver_if.valid */s:1 %i
+select -assert-count 1 */w:receiver_if.valid */s:2 %i

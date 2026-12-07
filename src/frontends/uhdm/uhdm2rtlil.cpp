@@ -2744,21 +2744,9 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
     // Update param_signature to include interface information if needed
     param_signature = build_interface_module_name(module_name, param_signature, uhdm_module);
     // An instance whose interface ports are connected to interfaces of other
-    // parameters than an earlier instance of the same signature is another
+    // parameters than an earlier instance of the same definition is another
     // module (see interface_config_signature).
-    {
-        std::string cfg = interface_config_signature(uhdm_module);
-        if (!cfg.empty()) {
-            auto& variants = iface_cfg_variants_[param_signature];
-            size_t idx = std::find(variants.begin(), variants.end(), cfg) - variants.begin();
-            if (idx == variants.size())
-                variants.push_back(cfg);
-            if (idx > 0) {
-                iface_cfg_suffix_[uhdm_module] = "$ifcfg" + std::to_string(idx);
-                param_signature += iface_cfg_suffix_[uhdm_module];
-            }
-        }
-    }
+    param_signature += iface_cfg_suffix(uhdm_module);
 
     // TYPE parameters are invisible to the scalar Param_assigns signature above,
     // so two instances differing ONLY in a type parameter collide: CVA6
@@ -4869,11 +4857,11 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
     
     // Update module name to include interface information if needed
     modname = build_interface_module_name(base_modname, modname, uhdm_module);
-    {
-        auto suffix = iface_cfg_suffix_.find(uhdm_module);
-        if (suffix != iface_cfg_suffix_.end())
-            modname += suffix->second;
-    }
+    // Computed here too: an instance inside a GENERATE scope reaches
+    // import_module through import_instance, never through
+    // import_module_hierarchy (tnoc_route_selector's
+    // `g_vc_merging[i].g_connector[j].u_connector`).
+    modname += iface_cfg_suffix(uhdm_module);
 
     // A `parameter type` instance shares its generic DefName but has
     // specialized (e.g. struct) port types — append a per-type-binding

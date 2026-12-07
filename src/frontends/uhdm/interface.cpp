@@ -1344,15 +1344,23 @@ std::string UhdmImporter::interface_config_signature(const module_inst* uhdm_mod
         return sig;
     for (auto port : *uhdm_module->Ports()) {
         const any* high = port->High_conn();
-        if (!high || high->UhdmType() != uhdmref_obj)
+        // `flit_if[STAGES]`, an element of an interface array, is a
+        // bit_select bound to that element's interface_inst.
+        if (!high)
             continue;
-        const any* actual = ((const ref_obj*)high)->Actual_group();
+        const any* actual = nullptr;
+        if (high->UhdmType() == uhdmref_obj || high->UhdmType() == uhdmbit_select)
+            actual = any_cast<const ref_obj*>(high)->Actual_group();
+        // The nearest declaration of the name is the actual; Surelog's
+        // binding is the fallback (see the same lookup in import_port).
+        if (auto byname = find_parent_iface_actual(uhdm_module, high))
+            actual = byname;
         if (!actual)
             continue;
         const any* inst = actual->UhdmType() == uhdmmodport ? actual->VpiParent() : actual;
         if (!inst || inst->UhdmType() != uhdminterface_inst)
             continue;
-        const interface_inst* iface = (const interface_inst*)inst;
+        const interface_inst* iface = chase_iface_port_copy((const interface_inst*)inst);
         sig += std::string(port->VpiName()) + ":" + std::string(iface->VpiDefName()) + "(";
         if (iface->Param_assigns())
             for (auto pa : *iface->Param_assigns()) {
@@ -1367,6 +1375,159 @@ std::string UhdmImporter::interface_config_signature(const module_inst* uhdm_mod
         sig += ")";
     }
     return sig;
+}
+
+// The interface instance an instance-port ACTUAL names, found BY NAME in the
+// scopes enclosing the child instance.  Surelog binds the actual of an
+// instance directly under a module, but leaves it unbound (no vpiActual) for
+// an instance inside a GENERATE scope whose actual is an element or a slice of
+// an interface array:
+//
+//     tnoc_flit_if #(PACKET_CONFIG, 1) vc_if[5*CHANNELS](types);
+//     for (genvar i ...) for (genvar j ...) begin : g_connector
+//       tnoc_flit_if_connector u_connector (routed_if[5*j+i], vc_if[CHANNELS*i+j]);
+//
+// and the child's own copy of the port interface then carries the interface's
+// DEFAULT parameters (CHANNELS = 2 here, not the 1 of the array), so a member
+// declared `logic [CHANNELS-1:0] valid` measured 2 bits against the parent's
+// 1-bit wire.  A slice resolves to its first element: the elements of one
+// array share their parameters.
+const UHDM::interface_inst* UhdmImporter::find_parent_iface_actual(
+        const UHDM::module_inst* child, const UHDM::any* high_conn) {
+    if (!child || !high_conn) return nullptr;
+    std::string name(high_conn->VpiName());
+    if (name.empty()) return nullptr;
+    int idx = -1;
+    const UHDM::expr* ix = nullptr;
+    if (high_conn->UhdmType() == uhdmbit_select)
+        ix = any_cast<const UHDM::bit_select*>(high_conn)->VpiIndex();
+    else if (high_conn->UhdmType() == uhdmpart_select)
+        ix = any_cast<const UHDM::part_select*>(high_conn)->Left_range();
+    else if (high_conn->UhdmType() == uhdmhier_path)
+        name = name.substr(0, name.find('.'));     // `in_i.Slave`: the modport named
+    else if (high_conn->UhdmType() != uhdmref_obj)
+        return nullptr;
+    if (ix) {
+        ExprEval eval;
+        bool invalid = false;
+        UHDM::expr* red = eval.reduceExpr(ix, invalid, child, ix->VpiParent(), true);
+        if (red && !invalid && red->UhdmType() == uhdmconstant) {
+            bool bad = false;
+            int64_t v = eval.get_value(bad, red);
+            if (!bad) idx = int(v);
+        }
+    }
+    auto scan = [&](const UHDM::VectorOfinterface_inst* ifs,
+                    const UHDM::VectorOfinterface_array* ias) -> const UHDM::interface_inst* {
+        std::string elem = idx >= 0 ? name + "[" + std::to_string(idx) + "]" : name;
+        if (ifs)
+            for (auto ii : *ifs)
+                if (std::string(ii->VpiName()) == elem) return ii;
+        if (ias)
+            for (auto ia : *ias) {
+                if (std::string(ia->VpiName()) != name || !ia->Instances()) continue;
+                const UHDM::interface_inst* first = nullptr;
+                for (auto e : *ia->Instances()) {
+                    auto ei = dynamic_cast<const UHDM::interface_inst*>(e);
+                    if (!ei) continue;
+                    if (!first) first = ei;
+                    if (std::string(ei->VpiName()) == elem) return ei;
+                }
+                if (first) return first;
+            }
+        // An array Surelog lists element by element (`flit_if[0]`, ...), and
+        // an index that did not fold: any element serves, they share their
+        // parameters.
+        if (ifs)
+            for (auto ii : *ifs)
+                if (std::string(ii->VpiName()).rfind(name + "[", 0) == 0) return ii;
+        return nullptr;
+    };
+    for (const UHDM::any* sc = child->VpiParent(); sc; sc = sc->VpiParent()) {
+        if (sc->UhdmType() == uhdmgen_scope) {
+            auto gs = any_cast<const UHDM::gen_scope*>(sc);
+            if (auto r = scan(gs->Interfaces(), gs->Interface_arrays())) return r;
+        } else if (sc->UhdmType() == uhdmmodule_inst) {
+            auto pm = any_cast<const UHDM::module_inst*>(sc);
+            // The actual is the enclosing module's own interface PORT -- looked
+            // at BEFORE the module's interfaces, which list that port's own
+            // default-parameter copy under the same name --
+            // (tnoc_if_transposer hands `receiver_if[5*i+j]`, an element of its
+            // port array, to a connector): what is connected to THAT port,
+            // one level up, holds the parameters.
+            if (pm->Ports())
+                for (auto pp : *pm->Ports()) {
+                    if (std::string(pp->VpiName()) != name) continue;
+                    const UHDM::any* ph = pp->High_conn();
+                    if (!ph) return nullptr;
+                    const UHDM::any* pa = nullptr;
+                    if (ph->UhdmType() == uhdmref_obj || ph->UhdmType() == uhdmbit_select)
+                        pa = any_cast<const UHDM::ref_obj*>(ph)->Actual_group();
+                    if (pa && pa->UhdmType() == uhdmmodport) pa = pa->VpiParent();
+                    if (pa && pa->UhdmType() == uhdminterface_inst)
+                        return any_cast<const UHDM::interface_inst*>(pa);
+                    return find_parent_iface_actual(pm, ph);
+                }
+            return scan(pm->Interfaces(), pm->Interface_arrays());
+        }
+    }
+    return nullptr;
+}
+
+// An interface instance that is only the enclosing module's COPY of one of its
+// own interface ports says nothing about the parameters: Surelog gives the copy
+// the interface's defaults unless it bound the port's actual.  Follow such a
+// copy up through the port to what is really connected, as far as it goes
+// (tnoc_if_transposer hands `receiver_if[5*i+j]`, an element of its own port
+// array, to a connector: the copy measured `tnoc_flit [FLITS-1:0] flit` at the
+// default two flits, 582 bits against the router's 291).
+const UHDM::interface_inst* UhdmImporter::chase_iface_port_copy(const UHDM::interface_inst* ai) {
+    for (int depth = 0; ai && depth < 32; depth++) {
+        auto pm = dynamic_cast<const UHDM::module_inst*>(ai->VpiParent());
+        if (!pm || !pm->Ports()) break;
+        std::string base(ai->VpiName());
+        base = base.substr(0, base.find('['));
+        const UHDM::interface_inst* up = nullptr;
+        for (auto pp : *pm->Ports()) {
+            if (std::string(pp->VpiName()) != base) continue;
+            const UHDM::any* ph = pp->High_conn();
+            if (!ph) break;
+            const UHDM::any* pa = nullptr;
+            if (ph->UhdmType() == uhdmref_obj || ph->UhdmType() == uhdmbit_select)
+                pa = any_cast<const UHDM::ref_obj*>(ph)->Actual_group();
+            if (pa && pa->UhdmType() == uhdmmodport) pa = pa->VpiParent();
+            if (pa && pa->UhdmType() == uhdminterface_inst)
+                up = any_cast<const UHDM::interface_inst*>(pa);
+            else
+                up = find_parent_iface_actual(pm, ph);
+            break;
+        }
+        if (!up || up == ai) break;
+        ai = up;
+    }
+    return ai;
+}
+
+// The `$ifcfgN` suffix naming the interface configuration of an instance, empty
+// for the first configuration seen of a definition.  The variants are numbered
+// per DEFINITION, not per parameter signature, so that the two callers --
+// import_module_hierarchy and import_module (reached from import_instance for
+// an instance in a generate scope), which spell the parameter part differently
+// -- give one instance one name.
+std::string UhdmImporter::iface_cfg_suffix(const module_inst* uhdm_module) {
+    auto known = iface_cfg_suffix_.find(uhdm_module);
+    if (known != iface_cfg_suffix_.end())
+        return known->second;
+    std::string cfg = interface_config_signature(uhdm_module);
+    if (cfg.empty())
+        return "";
+    auto& variants = iface_cfg_variants_[std::string(uhdm_module->VpiDefName())];
+    size_t idx = std::find(variants.begin(), variants.end(), cfg) - variants.begin();
+    if (idx == variants.size())
+        variants.push_back(cfg);
+    if (idx == 0)
+        return "";
+    return iface_cfg_suffix_[uhdm_module] = "$ifcfg" + std::to_string(idx);
 }
 
 // Create interface module with specific width

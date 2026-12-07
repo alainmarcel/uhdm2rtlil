@@ -413,14 +413,31 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                                             }
                                 }
                             }
+                            // The NEAREST declaration of the actual's name
+                            // is the actual (LRM 23.9), and Surelog's binding
+                            // does not always honour that:
+                            //  * unbound, for an element or slice of an
+                            //    interface array inside a generate scope;
+                            //  * bound to the CHILD's own port copy when the
+                            //    actual is named like one of the child's ports
+                            //    (`u_connector (receiver_if_xp, receiver_if)`);
+                            //  * bound to a same-named interface further OUT
+                            //    when the name is the enclosing module's own
+                            //    port array (tnoc_route_selector hands
+                            //    `receiver_if[i]` to u_demux, and the binding
+                            //    lands on tnoc_input_block's `receiver_if`).
+                            // So resolve by name first and keep the binding as
+                            // the fallback.
+                            if (auto byname = find_parent_iface_actual(mi, hc))
+                                ag = byname;
                             if (ag) {
                                 if (ag->UhdmType() == uhdminterface_inst)
-                                    return any_cast<const UHDM::interface_inst*>(ag);
+                                    return chase_iface_port_copy(any_cast<const UHDM::interface_inst*>(ag));
                                 if (ag->UhdmType() == uhdmmodport) {
                                     auto emp = any_cast<const UHDM::modport*>(ag);
                                     if (emp && emp->VpiParent() &&
                                         emp->VpiParent()->UhdmType() == uhdminterface_inst)
-                                        return any_cast<const UHDM::interface_inst*>(emp->VpiParent());
+                                        return chase_iface_port_copy(any_cast<const UHDM::interface_inst*>(emp->VpiParent()));
                                 }
                             }
                             break;
@@ -436,8 +453,24 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                     const UHDM::interface_inst* eii = eii_from(current_instance);
                     if (!eii) {
                         const UHDM::module_inst* elab = nullptr;
-                        for (auto t : *uhdm_design->TopModules())
-                            if (auto r = find(t)) { elab = r; break; }
+                        // The definition is imported under the PLAIN name,
+                        // which is the name of the instances in the first
+                        // interface configuration (iface_cfg_suffix): size the
+                        // ports from one of those.  Any instance of the
+                        // definition used to serve, found by a walk that also
+                        // skipped generate scopes -- so a connector used at
+                        // CHANNELS = 2 directly under a module sized the ports
+                        // of the CHANNELS = 1 instances inside generate loops
+                        // (tnoc_route_selector's g_connector).
+                        build_elab_index();
+                        auto eit = elab_insts_by_def_.find(def);
+                        if (eit != elab_insts_by_def_.end())
+                            for (auto ei : eit->second)
+                                if (ei != current_instance && ei->Ports() &&
+                                    iface_cfg_suffix(ei).empty()) { elab = ei; break; }
+                        if (!elab)
+                            for (auto t : *uhdm_design->TopModules())
+                                if (auto r = find(t)) { elab = r; break; }
                         eii = eii_from(elab);
                     }
                     // Don't swap a signal-carrying iface_inst for a signal-less
@@ -479,7 +512,12 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                     value = sig.as_const().as_int();
                     return true;
                 };
+                // Set when the last compute_signal_width() measured a vector
+                // whose bounds all evaluated in the connected instance: a
+                // ONE-bit result is then the member's width, not a failure.
+                bool width_from_iface_bounds = false;
                 auto compute_signal_width = [&](const UHDM::any* obj) -> int {
+                    width_from_iface_bounds = false;
                     const UHDM::scope* ctx = iface_inst
                         ? static_cast<const UHDM::scope*>(iface_inst)
                         : static_cast<const UHDM::scope*>(current_instance);
@@ -506,6 +544,28 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                         }
                         if (n_elem * elem_w > 0) return n_elem * elem_w;
                     }
+                    // A plain vector member, `logic [CHANNELS-1:0] valid`: its
+                    // typespec is SHARED by every instance of the interface
+                    // and its bounds name the interface's parameters, so they
+                    // must be evaluated in the connected instance (iface_bound)
+                    // -- get_width resolves names in the module being
+                    // imported, where `CHANNELS` is another parameter or the
+                    // interface's default.
+                    if (obj && iface_inst)
+                        if (auto ex = dynamic_cast<const UHDM::expr*>(obj))
+                            if (ex->Typespec())
+                                if (auto lt = dynamic_cast<const UHDM::logic_typespec*>(
+                                        ex->Typespec()->Actual_typespec()))
+                                    if (!lt->Elem_typespec() && lt->Ranges() && !lt->Ranges()->empty()) {
+                                        int total = 1;
+                                        for (auto r : *lt->Ranges()) {
+                                            int l = 0, rr = 0;
+                                            if (!iface_bound(r->Left_expr(), l) ||
+                                                !iface_bound(r->Right_expr(), rr)) { total = 0; break; }
+                                            total *= std::abs(l - rr) + 1;
+                                        }
+                                        if (total > 0) { width_from_iface_bounds = true; return total; }
+                                    }
                     int sw = get_width(const_cast<UHDM::any*>(obj), ctx);
                     return (sw > 0) ? sw : 1;
                 };
@@ -782,7 +842,7 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                         // cell port ... flit from 8 bits to 1 bits").  Measure
                         // the member on an ELABORATED instance of the same
                         // interface where it resolves.
-                        if (sig_w <= 1 && !found_struct_ts && uhdm_design &&
+                        if (sig_w <= 1 && !width_from_iface_bounds && !found_struct_ts && uhdm_design &&
                             uhdm_design->TopModules() && iface_inst) {
                             std::string want = std::string(iface_inst->VpiDefName());
                             int best = 0;
@@ -3907,7 +3967,16 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                                 // lazily on its first connection, so the instance
                                 // is the reliable test; the name_map walk below
                                 // covers a member-wire-only binding (a port).
-                                if (auto pi = find_iface_instance_by_name(rn0)) {
+                                // Walk the child's enclosing scopes first: the
+                                // name-and-path match of
+                                // find_iface_instance_by_name takes the FIRST
+                                // generate iteration when the interface is
+                                // declared one scope above the instance
+                                // (`g_input_block[4].g_local.u_connector` was
+                                // wired to `g_input_block[0].receiver_if`).
+                                const UHDM::instance* pi = find_parent_iface_actual(uhdm_inst, high_conn);
+                                if (!pi) pi = find_iface_instance_by_name(rn0);
+                                if (pi) {
                                     std::string pfn = std::string(pi->VpiFullName());
                                     if (pfn.compare(0, cfn.size() + 1, cfn + ".") != 0 &&
                                         pfn.compare(0, ip.size(), ip) == 0)

@@ -1335,6 +1335,9 @@ struct UhdmImporter {
     void import_interface_instances(const UHDM::module_inst* uhdm_module);
     bool module_has_interface_ports(const UHDM::module_inst* uhdm_module);
     std::string interface_config_signature(const UHDM::module_inst* uhdm_module);
+    std::string iface_cfg_suffix(const UHDM::module_inst* uhdm_module);
+    const UHDM::interface_inst* chase_iface_port_copy(const UHDM::interface_inst* ai);
+    const UHDM::interface_inst* find_parent_iface_actual(const UHDM::module_inst* child, const UHDM::any* high_conn);
     // Per (value-parameter signature): the interface configurations seen so
     // far.  The first keeps the plain module name, variant k is `...$ifcfg<k>`.
     std::map<std::string, std::vector<std::string>> iface_cfg_variants_;
