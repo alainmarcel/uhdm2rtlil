@@ -30,7 +30,7 @@
 | `dftscan` | Every register that cannot go in a scan chain as it is, one finding each, with why: its clock or its asynchronous set / reset. Only with `-rule` or `-testmode`. |
 | `dftscore` | The DFT score of the design (0 to 100) and its lowest modules: scan rule offences, average controllability and observability. Only with `-rule` or `-testmode`. |
 | `testability` | The least controllable and the least observable signals of every module. Only with `-rule testability`. |
-| `xctrl` | A register with no reset that decides what other registers capture. Only with `-rule xctrl`. |
+| `xctrl` | A register with no reset that decides what other registers capture, or what it captures itself. Only with `-rule xctrl`. |
 | `rstenable` | A register with no reset written in the block of registers that have one. Only with `-rule rstenable`. |
 | `clkgate` | A clock gated by an enable that no latch holds, or that the wrong latch holds. |
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |

@@ -1,33 +1,37 @@
 ==== checkrtl report ====
 
-Clocks: 1 domain, 7 flip-flop bits
-  clk                          7 flip-flop bits (7 on the clock itself)
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
 
 Resets: 1 asynchronous, 0 synchronous
   rst_n                        4 flip-flop bits (asynchronous, active low)
-  (no reset)                   3 flip-flop bits
+  (no reset)                   5 flip-flop bits
 
-Violations: 1
+Violations: 2
 
-  xctrl: a register with no reset that decides what other registers capture (only with -rule xctrl)
+  xctrl: a register with no reset that decides what other registers capture, or what it captures itself (only with -rule xctrl)
     1. xctrl.sel  [unreset_control]  xctrl.sv:3.9-3.12
         register has no reset and no power-up value, and it decides what 1 register bit captures (y
         is the first): until it is written it is X, and an `if` or a `case` on it takes a branch as
         if it were known
+    2. xctrl.vld  [unreset_self]  xctrl.sv:14.9-14.12
+        register has no reset and no power-up value, and its own value decides what it captures: it
+        is X at power-up, so is the condition, and it can stay X for ever. A 4-state simulation
+        locks up, a 2-state one hides it
 
 Summary
   rule           violations   waived
-  xctrl                   1        0
-  total                   1        0
+  xctrl                   2        0
+  total                   2        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 7 flip-flop bits
-  clk                          7 flip-flop bits (7 on the clock itself)
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
 
 Resets: 1 asynchronous, 0 synchronous
   rst_n                        4 flip-flop bits (asynchronous, active low)
-  (no reset)                   3 flip-flop bits
+  (no reset)                   5 flip-flop bits
 
 Violations: 1
 
@@ -42,23 +46,27 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
-Clocks: 1 domain, 7 flip-flop bits
-  clk                          7 flip-flop bits (7 on the clock itself)
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
 
 Resets: 1 asynchronous, 0 synchronous
   rst_n                        4 flip-flop bits (asynchronous, active low)
-  (no reset)                   3 flip-flop bits
+  (no reset)                   5 flip-flop bits
 
-Violations: 1
+Violations: 2
 
-  xctrl: a register with no reset that decides what other registers capture (only with -rule xctrl)
+  xctrl: a register with no reset that decides what other registers capture, or what it captures itself (only with -rule xctrl)
     1. xctrl.sel  [unreset_control]  xctrl.sv:3.9-3.12
         register has no reset and no power-up value, and it decides what 1 register bit captures (y
         is the first): until it is written it is X, and an `if` or a `case` on it takes a branch as
         if it were known
+    2. xctrl.vld  [unreset_self]  xctrl.sv:14.9-14.12
+        register has no reset and no power-up value, and its own value decides what it captures: it
+        is X at power-up, so is the condition, and it can stay X for ever. A 4-state simulation
+        locks up, a 2-state one hides it
 
 Summary
   rule           violations   waived
-  xctrl                   1        0
-  total                   1        0
+  xctrl                   2        0
+  total                   2        0
 ==== end of checkrtl report ====

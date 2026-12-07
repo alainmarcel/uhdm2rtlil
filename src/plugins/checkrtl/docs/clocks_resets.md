@@ -409,6 +409,20 @@ A register that captures a constant at every clock edge with no enable
 (`always_ff @(posedge clk) q <= '0`, a bit tied off) is left out: it is known
 after the first edge.
 
+A register can also be its own condition (kind `unreset_self`):
+
+```systemverilog
+assign stall = vld & we & ~rdy;
+always_ff @(posedge clk) if (!stall) vld <= nxt;   // no reset
+```
+
+`vld` is X at power-up, so `stall` is X, and `vld` keeps an X whatever `nxt`
+is: a 4-state simulator locks up and a 2-state one hides it. The rule reports
+a register with no reset whose own value reaches the condition or the enable
+of what it captures, through logic of its module. A register that only holds
+its value (`if (en) q <= d`, with `en` computed from other signals) is data
+and is not reported.
+
 ## Duplicate synchronizers (`cdcdup`)
 
 After Golson, *Synchronization and Metastability* (SNUG 2014), figure 9. One

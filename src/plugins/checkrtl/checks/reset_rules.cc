@@ -392,6 +392,7 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 				if (control != Elab::none)
 					todo.push_back(control);
 			std::set<uint32_t> found;
+			bool self = false; // its own value is one of the conditions
 			while (!todo.empty() && seen.size() < 2048) {
 				CombNode n = todo.back();
 				todo.pop_back();
@@ -401,6 +402,8 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 					for (uint32_t s : *regs)
 						if (s != r && unreset(s))
 							found.insert(s);
+						else if (s == r && unreset(r))
+							self = true;
 					continue;
 				}
 				for (auto &arc : cg.in(n))
@@ -411,6 +414,14 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 				auto it = decides.emplace(s, std::make_pair(r, size_t(0))).first;
 				it->second.second++;
 			}
+			// It decides what it captures itself (`if (!stall) vld <= nxt`
+			// with `stall` computed from `vld`): X at power-up, the
+			// condition is X, and it never takes a known value.
+			if (self)
+				e.add_finding("xctrl", "unreset_self", ci, reg.q,
+					      "register has no reset and no power-up value, and its own value decides what it captures: it is X at "
+					      "power-up, so is the condition, and it can stay X for ever. A 4-state simulation locks up, a 2-state "
+					      "one hides it");
 		}
 		for (auto &it : decides) {
 			const ModuleSeq::Reg &first = seq->regs()[it.second.first];
