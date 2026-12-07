@@ -14,6 +14,7 @@
 // checking only, never for synthesis or simulation of a design.
 
 #include "kernel/yosys.h"
+#include "version_guard.h"
 #include <dirent.h>
 #include <dlfcn.h>
 #include <fstream>
@@ -228,6 +229,7 @@ struct CheckRtlModelsPass : public Pass {
 
 	void execute(std::vector<std::string> args, RTLIL::Design *design) override
 	{
+		checkrtl_guard::require_matching_yosys("checkrtl_models");
 		std::vector<std::string> dirs;
 		std::map<std::string, std::string> one_clock;
 		bool builtin = true, list = false;

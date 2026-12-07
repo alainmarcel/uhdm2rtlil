@@ -318,6 +318,7 @@ set(CHECKRTL_SOURCES
     ${CHECKRTL_DIR}/checks/connspec.cc
     ${CHECKRTL_DIR}/checks/power.cc)
 set(CHECKRTL_HEADERS
+    ${CHECKRTL_DIR}/version_guard.h
     ${CHECKRTL_DIR}/check.h
     ${CHECKRTL_DIR}/conn_graph.h
     ${CHECKRTL_DIR}/liveness.h
@@ -346,6 +347,16 @@ add_custom_command(
     DEPENDS ${CHECKRTL_MODEL_FILES} ${CHECKRTL_DIR}/models_embed.cmake yosys
     COMMENT "Installing the checkrtl models"
 )
+# The version line of the yosys the plugin is built for: a command of the
+# plugin refuses to run in another one (version_guard.h).
+set(CHECKRTL_BUILT_FOR_INC ${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen/yosys_built_for.inc)
+add_custom_command(
+    OUTPUT ${CHECKRTL_BUILT_FOR_INC}
+    COMMAND ${CMAKE_COMMAND} -DYOSYS=${INSTALL_DIR}/bin/yosys -DOUT=${CHECKRTL_BUILT_FOR_INC}
+            -P ${CHECKRTL_DIR}/version_guard.cmake
+    DEPENDS ${CHECKRTL_DIR}/version_guard.cmake yosys ${INSTALL_DIR}/bin/yosys
+    COMMENT "Recording the yosys version for checkrtl"
+)
 # The optimization level: see UHDM2RTLIL_PLUGIN_OPT_FLAGS at the top.
 add_custom_command(
     OUTPUT ${CHECKRTL_SO}
@@ -353,7 +364,8 @@ add_custom_command(
             -I${CMAKE_CURRENT_BINARY_DIR}/checkrtl_gen
     COMMAND ${CMAKE_COMMAND} -E make_directory ${INSTALL_DIR}/share/yosys/plugins
     COMMAND ${CMAKE_COMMAND} -E copy ${CHECKRTL_SO} ${INSTALL_DIR}/share/yosys/plugins/checkrtl.so
-    DEPENDS ${CHECKRTL_SOURCES} ${CHECKRTL_HEADERS} ${CHECKRTL_MODELS_INC} yosys ${INSTALL_DIR}/bin/yosys
+    DEPENDS ${CHECKRTL_SOURCES} ${CHECKRTL_HEADERS} ${CHECKRTL_MODELS_INC} ${CHECKRTL_BUILT_FOR_INC}
+            yosys ${INSTALL_DIR}/bin/yosys
     COMMENT "Building checkrtl Yosys plugin"
 )
 add_custom_target(checkrtl ALL DEPENDS ${CHECKRTL_SO} ${CHECKRTL_MODELS_STAMP})

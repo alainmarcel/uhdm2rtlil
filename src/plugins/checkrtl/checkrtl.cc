@@ -15,6 +15,7 @@
 #include "constants.h"
 #include "sdc.h"
 #include "check.h"
+#include "version_guard.h"
 
 USING_YOSYS_NAMESPACE
 using namespace checkrtl;
@@ -247,6 +248,7 @@ struct CheckRtlPass : public Pass {
 
 	void execute(std::vector<std::string> args, RTLIL::Design *design) override
 	{
+		checkrtl_guard::require_matching_yosys("checkrtl");
 		auto checks = all_checks();
 		std::set<std::string> known, enabled;
 		std::map<std::string, std::string> descriptions;

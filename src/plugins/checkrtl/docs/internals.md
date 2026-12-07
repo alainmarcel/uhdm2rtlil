@@ -32,6 +32,7 @@
 | `checks/*.cc` | The other rule files, one per family of rules (`latch.cc`, `clock_rules.cc`, `reset_rules.cc`, `dft.cc`, `testability.cc` ...). |
 | `models.cc` | The second `Pass` of the plugin, `checkrtl_models`: the search for a model of each black box, the clocked shells of `-one-clock`. It holds no model text. |
 | `models/` | The models that come with the plugin, one file `<module>.sv` per block. The only copy in the sources. |
+| `version_guard.h`, `version_guard.cmake` | The check that the plugin runs in the yosys it was built for. |
 | `models_embed.cmake` | Build script: turns the files of `models/` into `models_builtin.inc`, the copies kept in the plugin. |
 | `LICENSE.models` | The licence of the files of `models/`. |
 | `tests/` | One subdirectory per rule; in it, per test, a `<name>.sv` or `.il` design, a `<name>.ys` script, and `<name>.expected`: the reports the script must produce. `run_tests.sh` runs them all and compares. A script containing `read_uhdm @UHDM@` also goes through Surelog and the UHDM frontend. |
@@ -126,6 +127,31 @@ cmake -DSRC=src/plugins/checkrtl/models -DOUT=<dir>/models_builtin.inc \
 yosys-config --build checkrtl.so src/plugins/checkrtl/*.cc \
       src/plugins/checkrtl/checks/*.cc -O2 -I<dir> -Isrc/plugins/checkrtl
 ```
+
+### The yosys the plugin is built for
+
+A plugin is compiled against the headers of one yosys. Built for another
+one it loads, answers `help`, and then crashes when a command runs, or reads
+the design wrongly. The build therefore records the version line of its
+yosys (`yosys -V`, in `checkrtl_gen/yosys_built_for.inc`, written by
+`version_guard.cmake`), and `checkrtl` and `checkrtl_models` compare it with
+the yosys they run in before they touch the design (`version_guard.h`). When
+the two differ the command prints both lines and yosys exits with status 1.
+
+The comparison is of the whole line, so the same sources built with another
+compiler also differ: `CHECKRTL_ANY_YOSYS=1` in the environment runs the
+plugin all the same. A plugin compiled by hand without
+`yosys_built_for.inc` has no check; to have it, add
+
+```
+cmake -DYOSYS=<yosys> -DOUT=<dir>/yosys_built_for.inc \
+      -P src/plugins/checkrtl/version_guard.cmake
+```
+
+before `yosys-config --build ... -I<dir>`.
+
+A tool that drives the plugin should still probe it with a run on a small
+design, not with `help`: a plugin older than this check has no guard.
 
 ### Optimization level
 
