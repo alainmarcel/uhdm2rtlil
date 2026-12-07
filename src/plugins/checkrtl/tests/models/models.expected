@@ -192,6 +192,33 @@ Summary
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
+Clocks: 2 domains, 5 flip-flop bits
+  clk_a                        1 flip-flop bit (1 on the clock itself)
+  clk_b                        4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  u_oddr.R                     2 flip-flop bits (synchronous, active high)
+  (no reset)                   3 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. ODDR#(SRTYPE=1398361667).r_q [0]  [single_flop]  checkrtl_models/ODDR.sv:34.15-34.18
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_oddr)
+        from a_q  oddr_stub_params.sv:18.9-18.12
+    2. ODDR#(SRTYPE=1398361667).s_q [0]  [single_flop]  checkrtl_models/ODDR.sv:34.20-34.23
+        register in clock clk_b captures a_q, from clock clk_a, with no synchronizer: its output is
+        used by logic (in instance u_oddr)
+        from a_q  oddr_stub_params.sv:18.9-18.12
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
 Clocks: 1 domain, 6 flip-flop bits
   clk                          6 flip-flop bits (6 on the clock itself)
 

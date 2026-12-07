@@ -117,6 +117,16 @@ back on the copies it holds, and `checkrtl_models -write <directory>` writes
 them out as files. `checkrtl_models -list` shows which files a given
 installation finds.
 
+To compile the plugin without the top-level CMake build, make the embedded
+copies of the models first: `models.cc` includes `models_builtin.inc`.
+
+```
+cmake -DSRC=src/plugins/checkrtl/models -DOUT=<dir>/models_builtin.inc \
+      -P src/plugins/checkrtl/models_embed.cmake
+yosys-config --build checkrtl.so src/plugins/checkrtl/*.cc \
+      src/plugins/checkrtl/checks/*.cc -O2 -I<dir> -Isrc/plugins/checkrtl
+```
+
 ### Optimization level
 
 `yosys-config --build`, which compiles the plugin, passes no optimization

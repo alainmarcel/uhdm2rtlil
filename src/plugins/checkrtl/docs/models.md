@@ -123,6 +123,11 @@ CHECKRTL_MODELS_PATH=/site/checkrtl_models:$HOME/checkrtl_models yosys ...
 
 One file `<module>.sv` (or `.v`) per black box, with the ports and the
 parameters of the block: an instance sets them as it does on the real one.
+A model need not repeat every parameter: one that the declaration of the
+block has (the stub of a vendor cell library, when the design read one) and
+the model does not, such as `MSGON` and `XON` of the Xilinx library, is
+ignored on the instances that set it, and the run says so. The ports are
+those of the model.
 The file may hold helper modules too. A model in a directory replaces the
 one of the same name that comes with the plugin. `checkrtl_models -write
 my_models` writes those there to start from.

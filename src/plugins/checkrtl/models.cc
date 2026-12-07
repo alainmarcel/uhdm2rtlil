@@ -373,6 +373,12 @@ struct CheckRtlModelsPass : public Pass {
 						}
 				if (origin.empty())
 					continue;
+				// The parameters of the declaration the design read: the
+				// model replaces it, and need not repeat them all.
+				std::vector<RTLIL::IdString> stub_parameters;
+				if (stub != nullptr)
+					for (auto id : stub->avail_parameters)
+						stub_parameters.push_back(id);
 				std::istringstream stream(text);
 				Frontend::frontend_call(design, &stream, origin, "verilog -sv -overwrite");
 				RTLIL::Module *model = design->module(RTLIL::escape_id(name));
@@ -380,6 +386,23 @@ struct CheckRtlModelsPass : public Pass {
 					log_cmd_error("checkrtl_models: %s does not define module %s.\n", origin, name);
 				model->set_bool_attribute(design->twines().add("\\checkrtl_model"));
 				log("  %-24s %s\n", name, shown);
+				// A parameter of the declaration that the model does not
+				// have changes nothing the model describes: the instances
+				// that set it would find no module to match, so it is
+				// dropped there.  One that neither has is left, and
+				// `hierarchy -check` reports it.
+				std::map<std::string, int> ignored;
+				for (auto id : stub_parameters) {
+					if (model->avail_parameters.count(id))
+						continue;
+					for (auto other : design->modules())
+						for (auto cell : other->cells())
+							if (cell->type == model->name && cell->parameters.erase(id))
+								ignored[design->twines().unescaped_str(id)]++;
+				}
+				for (auto &it : ignored)
+					log("  %-24s   parameter %s of its declaration is not in the model: ignored on %d instance%s\n", "", it.first,
+					    it.second, it.second == 1 ? "" : "s");
 				modeled++;
 				changed = true;
 			}

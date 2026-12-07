@@ -51,6 +51,15 @@ checkrtl_models -one-clock-file one-clock.txt -expect 1
 hierarchy -check -top t
 checkrtl -rule cdc -rule cdcbus -rule cdcdup -rule reconv -rule rdc -rule rstsync -rule rstglitch -rule rstclk -rule clkdata -rule clkgate -rule clkedge -rule looppath -cdc-attr none -expect cdc 2
 design -reset
+# --- oddr_stub_params: the declaration of ODDR the design read has parameters
+# the model does not (MSGON, XON): they are ignored on the instance, which
+# is given the model all the same.  Without that, hierarchy stops on
+# "does not have a parameter named 'XON'".
+read_verilog -sv oddr_stub_params.sv
+checkrtl_models -expect 1
+hierarchy -check -top t
+checkrtl -rule cdc -cdc-attr none -expect cdc 2
+design -reset
 # --- oddr_reset: the asynchronous reset of an ODDR computed from two registers
 read_verilog -sv stubs.sv oddr_reset.sv
 checkrtl_models -one-clock-file one-clock.txt -expect 1
