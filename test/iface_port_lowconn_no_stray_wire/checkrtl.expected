@@ -1,0 +1,25 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  portwidth: a signal connected to a wider port
+    1. dut.a_in.ready  [output]  dut.sv:7.19-7.24
+        1 bit wide, connected to the 2-bit output port u_a.receiver_if.ready: the upper 1 bit of the
+        port are lost
+    2. dut.a_in.valid  [input]  dut.sv:6.19-6.24
+        1 bit wide, connected to the 2-bit input port u_a.receiver_if.valid: extended by 1 bit
+    3. dut.a_out.ready  [input]  dut.sv:7.19-7.24
+        1 bit wide, connected to the 2-bit input port u_a.sender_if.ready: extended by 1 bit
+    4. dut.a_out.valid  [output]  dut.sv:6.19-6.24
+        1 bit wide, connected to the 2-bit output port u_a.sender_if.valid: the upper 1 bit of the
+        port are lost
+
+Summary
+  rule           violations   waived
+  portwidth               4        0
+  total                   4        0
+==== end of checkrtl report ====

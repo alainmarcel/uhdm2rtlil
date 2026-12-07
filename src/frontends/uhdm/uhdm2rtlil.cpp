@@ -8438,10 +8438,25 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                 case uhdmbit_select:
                     expr_port = true;
                     break;
-                case uhdmref_obj:
-                    expr_port = std::string(any_cast<const UHDM::ref_obj*>(lc)->VpiName()) !=
-                                std::string(p->VpiName());
+                case uhdmref_obj: {
+                    // An INTERFACE port's Low_conn is a NAMELESS ref_obj bound
+                    // to the modport / interface (array) -- not an expression.
+                    // Importing it fabricated an undriven 1-bit
+                    // `\unnamed_object` wire per interface port (102 in
+                    // tnoc_router, "Reference to unknown signal: ").
+                    auto lr = any_cast<const UHDM::ref_obj*>(lc);
+                    std::string ln = std::string(lr->VpiName());
+                    bool iface_bound = false;
+                    if (auto ag = lr->Actual_group())
+                        switch (ag->UhdmType()) {
+                            case uhdmmodport: case uhdminterface_inst:
+                            case uhdminterface_array: case uhdminterface_typespec:
+                                iface_bound = true; break;
+                            default: break;
+                        }
+                    expr_port = !ln.empty() && !iface_bound && ln != std::string(p->VpiName());
                     break;
+                }
                 default:
                     break;
             }
