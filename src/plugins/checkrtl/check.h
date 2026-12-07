@@ -71,6 +71,9 @@ struct Finding {
 	// For a finding about a path (cdc, rdc): where the launching register
 	// or memory is declared.  `wire` is the capturing end.
 	std::string source_src;
+	// For a finding of a rule on the elaborated design, on a register: where
+	// the register is written, the clocked block or the flip-flop cell.
+	std::string register_src;
 	// Set by the Reporter when a waiver covers the finding.
 	bool waived = false;
 	std::string waiver_reason;

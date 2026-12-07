@@ -177,6 +177,12 @@ one: the line `from <register>  <file>:<line>` says where the launching
 register or memory is declared (`source_src` in the JSON output; empty when
 the netlist carries no location for it).
 
+The JSON output has a third location, `register_src`, for the findings of the
+rules on clocks and resets whose signal is a register: where the register is
+written, the clocked block (`always_ff`) or the flip-flop cell. It is empty
+when the signal is not a register. Two tools that report the same crossing
+agree on that location more often than on the declaration.
+
 ### Phases
 
 The command always works in this order, and prints what each phase found.

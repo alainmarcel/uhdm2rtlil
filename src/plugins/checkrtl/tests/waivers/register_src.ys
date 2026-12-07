@@ -1,0 +1,12 @@
+read_verilog -sv waivers.sv
+hierarchy -check -top waivers
+# the JSON report says where the capturing register of a crossing is written:
+# the always_ff of line 22 for `leak`, declared on line 21
+checkrtl -rule cdc -json register_src.tmp.json -expect cdc 4
+exec -expect-return 0 -- grep -q '"wire": "leak".*"src": "waivers.sv:21\..*"register_src": "waivers.sv:22\.' register_src.tmp.json
+exec -expect-return 0 -- grep -q '"wire": "use2".*"register_src": "waivers.sv:30\.' register_src.tmp.json
+# the same once the blocks are flip-flop cells
+proc
+checkrtl -rule cdc -json register_src.tmp.json -expect cdc 4
+exec -expect-return 0 -- grep -q '"wire": "leak".*"register_src": "waivers.sv:22\.' register_src.tmp.json
+exec -- rm -f register_src.tmp.json

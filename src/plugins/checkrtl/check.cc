@@ -740,7 +740,7 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 		    << ", \"public\": " << (w->name.isPublic() ? "true" : "false") << ", \"width\": " << w->width
 		    << ", \"lo\": " << f.lo << ", \"hi\": " << f.hi << ", \"range\": " << json_str(wire_range_str(w, f.lo, f.hi))
 		    << ", \"array\": " << json_str(f.array) << ", \"elements\": " << f.elements << ", \"bits\": " << f.bits
-		    << ", \"port\": " << json_str(port) << ", \"src\": " << json_str(w->get_src_attribute()) << ", \"source_src\": " << json_str(f.source_src)
+		    << ", \"port\": " << json_str(port) << ", \"src\": " << json_str(w->get_src_attribute()) << ", \"source_src\": " << json_str(f.source_src) << ", \"register_src\": " << json_str(f.register_src)
 		    << ", \"attrs\": [";
 		bool first_attr = true;
 		for (auto &attr : w->attributes) {

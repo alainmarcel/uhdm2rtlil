@@ -13,12 +13,48 @@
 #include <algorithm>
 #include <map>
 
+#include "kernel/sigtools.h"
+
 #include "../check.h"
 
 YOSYS_NAMESPACE_BEGIN
 namespace checkrtl {
 
 namespace {
+
+// Where the registers of a module are written: for each bit a clocked block
+// assigns or a flip-flop cell drives, the location of that block or cell.
+struct RegisterSources {
+	SigMap sigmap;
+	dict<RTLIL::SigBit, int> of_bit;
+	std::vector<std::string> srcs;
+
+	explicit RegisterSources(RTLIL::Module *module) : sigmap(module)
+	{
+		auto add = [&](const RTLIL::SigSpec &sig, const std::string &src) {
+			if (src.empty())
+				return;
+			srcs.push_back(src.substr(0, src.find('|')));
+			for (auto &bit : sigmap(sig))
+				if (bit.wire != nullptr)
+					of_bit.emplace(bit, int(srcs.size()) - 1);
+		};
+		for (auto &it : module->processes)
+			for (auto sync : it.second->syncs)
+				if (sync->type != RTLIL::STa && sync->type != RTLIL::STi && sync->type != RTLIL::STg)
+					for (auto &action : sync->actions)
+						add(action.first, it.second->get_src_attribute());
+		for (auto cell : module->cells())
+			if (cell->hasPort(ID::Q) && cell->hasPort(ID::D))
+				add(cell->getPort(ID::Q), cell->get_src_attribute());
+	}
+
+	std::string of(RTLIL::Wire *wire, int offset) const
+	{
+		auto it = of_bit.find(sigmap(RTLIL::SigBit(wire, offset)));
+		return it == of_bit.end() ? std::string() : srcs[it->second];
+	}
+};
 
 struct DesignRuleCheck : Check {
 	std::string rule, description;
@@ -70,11 +106,15 @@ struct DesignRuleCheck : Check {
 		};
 		std::vector<Report> reports;
 		std::map<std::string, size_t> seen;
+		std::unique_ptr<RegisterSources> registers;
+		if (!groups.empty())
+			registers = std::make_unique<RegisterSources>(graph.module());
 		for (auto &group : groups) {
 			const DesignFinding &d = *group.first;
 			int bits = group.hi - group.lo + 1;
 			Finding f{rule, d.kind, graph.module(), group.wire, group.lo, group.hi, d.text, d.pins, "", 1, bits};
 			f.source_src = d.source_src;
+			f.register_src = registers->of(group.wire, group.lo);
 			std::string id = stringf("%s|%d|%d|%s|%s", group.wire->name.unescape(), group.lo, group.hi, d.kind, d.text);
 			auto it = seen.find(id);
 			if (it == seen.end()) {
