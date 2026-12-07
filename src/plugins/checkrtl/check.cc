@@ -635,6 +635,23 @@ std::string json_str(const std::string &s)
 
 } // namespace
 
+const char *rule_severity(const std::string &rule)
+{
+	// The design does not do what is written, or a simulator and the gates
+	// can disagree.
+	static const std::set<std::string> errors = {
+		"undriven", "multidriven", "combloop", "latch", "cdc", "rdc", "rstsync", "reconv", "cdcbus",
+		"cdcpulse", "clkgate", "looppath", "rstclk", "rstglitch", "tristate", "casepragma", "connspec",
+		"power", "sdc"};
+	// A measure, not a defect.
+	static const std::set<std::string> infos = {"testability", "dftscore"};
+	if (errors.count(rule))
+		return "error";
+	if (infos.count(rule))
+		return "info";
+	return "warning";
+}
+
 void Reporter::write_json(std::ostream &out, const DesignGraph &design, const std::map<std::string, std::string> &rules,
 			  const DesignCdc *cdc) const
 {
@@ -650,8 +667,8 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 	out << "],\n  \"summary\": {\"violations\": " << total_ << ", \"waived\": " << waived_total << ", \"rules\": [";
 	first_rule = true;
 	for (auto &rule : rules) {
-		out << (first_rule ? "\n" : ",\n") << "    {\"rule\": " << json_str(rule.first) << ", \"description\": " << json_str(rule.second)
-		    << ", \"violations\": " << count(rule.first) << ", \"waived\": " << waived(rule.first) << "}";
+		out << (first_rule ? "\n" : ",\n") << "    {\"rule\": " << json_str(rule.first) << ", \"severity\": \"" << rule_severity(rule.first)
+		    << "\", \"description\": " << json_str(rule.second) << ", \"violations\": " << count(rule.first) << ", \"waived\": " << waived(rule.first) << "}";
 		first_rule = false;
 	}
 	out << "\n  ]},\n";
@@ -710,7 +727,7 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 		if (w == nullptr) {
 			// On no signal of the design (an object of the constraints
 			// that does not exist): `array` names it.
-			out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"kind\": " << json_str(f.kind)
+			out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"severity\": \"" << rule_severity(f.rule) << "\", \"kind\": " << json_str(f.kind)
 			    << ", \"module\": " << json_str(f.module->name.unescape()) << ", \"wire\": \"\", \"object\": " << json_str(f.array)
 			    << ", \"waived\": " << (f.waived ? "true" : "false") << ", \"waiver\": " << json_str(f.waiver_reason)
 			    << ", \"text\": " << json_str(f.text) << "}";
@@ -718,7 +735,7 @@ void Reporter::write_json(std::ostream &out, const DesignGraph &design, const st
 			continue;
 		}
 		const char *port = w->port_input && w->port_output ? "inout" : w->port_input ? "input" : w->port_output ? "output" : "";
-		out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"kind\": " << json_str(f.kind)
+		out << (first ? "\n" : ",\n") << "    {\"rule\": " << json_str(f.rule) << ", \"severity\": \"" << rule_severity(f.rule) << "\", \"kind\": " << json_str(f.kind)
 		    << ", \"module\": " << json_str(f.module->name.unescape()) << ", \"wire\": " << json_str(w->name.unescape())
 		    << ", \"public\": " << (w->name.isPublic() ? "true" : "false") << ", \"width\": " << w->width
 		    << ", \"lo\": " << f.lo << ", \"hi\": " << f.hi << ", \"range\": " << json_str(wire_range_str(w, f.lo, f.hi))

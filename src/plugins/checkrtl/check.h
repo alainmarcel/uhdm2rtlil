@@ -141,6 +141,12 @@ private:
 	int total_ = 0;
 };
 
+// How serious a finding of a rule is, for a tool that sorts or filters them:
+// "error" (the design does not do what is written, or simulation and the
+// gates can disagree), "warning" (a likely mistake, or a risk), "info" (a
+// measure).  A rule the table does not know is a "warning".
+const char *rule_severity(const std::string &rule);
+
 // A module name a person can read: `$paramod\fifo\W=s32'0000...1000\D=...`
 // becomes `fifo#(W=8,D=16)`, and `$paramod$<hash>\fifo` becomes
 // `fifo#(<first 8 digits of the hash>)`.

@@ -156,6 +156,18 @@ counts, with the description of each rule), `clocks`, `resets` (name, `type`
 `findings`: one object per violation, waived or not, with rule, kind, module,
 wire, range, source location, the attributes of the wire, and the text.
 
+Each rule of `summary` and each finding has a `severity`, for a tool that
+sorts or filters the findings; the printed report does not use it.
+
+| Severity | Meaning | Rules |
+|---|---|---|
+| `error` | The design does not do what is written, or a simulator and the gates can disagree. | `undriven`, `multidriven`, `combloop`, `latch`, `cdc`, `rdc`, `rstsync`, `reconv`, `cdcbus`, `cdcpulse`, `clkgate`, `looppath`, `rstclk`, `rstglitch`, `tristate`, `casepragma`, `connspec`, `power`, `sdc` |
+| `warning` | A likely mistake, or a risk. | Every other rule |
+| `info` | A measure, not a defect. | `testability`, `dftscore` |
+
+`checkrtl` returns to Yosys normally whether there are findings or not; the
+script fails only with `-assert` or a wrong `-expect`.
+
 The location on the first line of a violation is where its signal is declared.
 A `cdc` or `rdc` violation sits on the capturing register, so it has a second
 one: the line `from <register>  <file>:<line>` says where the launching

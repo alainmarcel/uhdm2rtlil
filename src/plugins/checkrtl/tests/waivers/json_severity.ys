@@ -1,0 +1,10 @@
+read_verilog -sv waivers.sv
+hierarchy -check -top waivers
+# the JSON report gives the severity of each rule, in the summary and on each finding
+checkrtl -json json_severity.tmp.json -expect cdc 4 -expect unused 2 -expect undriven 1
+exec -expect-return 0 -- grep -q '{"rule": "cdc", "severity": "error", "description"' json_severity.tmp.json
+exec -expect-return 0 -- grep -q '{"rule": "unused", "severity": "warning", "description"' json_severity.tmp.json
+exec -expect-return 0 -- grep -q '{"rule": "undriven", "severity": "error", "kind"' json_severity.tmp.json
+exec -expect-return 0 -- grep -q '{"rule": "unused", "severity": "warning", "kind"' json_severity.tmp.json
+exec -expect-return 1 -- grep -q '"severity": "info"' json_severity.tmp.json
+exec -- rm -f json_severity.tmp.json
