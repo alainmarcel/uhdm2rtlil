@@ -3875,6 +3875,57 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                                 if (scoped != iface_name && scoped.find('.') != std::string::npos)
                                     iface_name = scoped;
                             }
+                            // An actual NAMED LIKE ONE OF THE CHILD'S OWN
+                            // PORTS (tnoc_router's `tnoc_flit_if_connector
+                            // u_connector (receiver_if_local, receiver_if)`,
+                            // `receiver_if` being a generate-scope interface
+                            // of the PARENT): Surelog can bind Actual_group()
+                            // to the child's port interface instance
+                            // (`...u_connector.receiver_if`).  Its members are
+                            // wires nobody drives, so the connection dangled
+                            // and every router input read ready = 0.  Resolve
+                            // the actual by name from this generate scope out.
+                            std::string cfn = std::string(uhdm_inst->VpiFullName());
+                            if (!cfn.empty() && ifn.compare(0, cfn.size() + 1, cfn + ".") == 0) {
+                                std::string rn0 = std::string(ref->VpiName());
+                                auto has_members = [&](const std::string& cand) {
+                                    auto probe = [&](const UHDM::any* v) {
+                                        std::string vn = std::string(v->VpiName());
+                                        return !vn.empty() && name_map.count(cand + "." + vn);
+                                    };
+                                    if (iface->Variables())
+                                        for (auto v : *iface->Variables()) if (probe(v)) return true;
+                                    if (iface->Nets())
+                                        for (auto n : *iface->Nets()) if (probe(n)) return true;
+                                    return false;
+                                };
+                                std::string scope = get_current_gen_scope();
+                                std::string found;
+                                // The parent's own interface instance of that
+                                // name, scoped relative to this module.  Member
+                                // wires of a generate-scope interface are created
+                                // lazily on its first connection, so the instance
+                                // is the reliable test; the name_map walk below
+                                // covers a member-wire-only binding (a port).
+                                if (auto pi = find_iface_instance_by_name(rn0)) {
+                                    std::string pfn = std::string(pi->VpiFullName());
+                                    if (pfn.compare(0, cfn.size() + 1, cfn + ".") != 0 &&
+                                        pfn.compare(0, ip.size(), ip) == 0)
+                                        found = pfn.substr(ip.size());
+                                }
+                                while (found.empty() && !rn0.empty()) {
+                                    std::string cand = scope.empty() ? rn0 : scope + "." + rn0;
+                                    if (has_members(cand)) { found = cand; break; }
+                                    if (scope.empty()) break;
+                                    size_t dot = scope.rfind('.');
+                                    scope = dot == std::string::npos ? "" : scope.substr(0, dot);
+                                }
+                                if (!found.empty()) {
+                                    uhdm_trace("    Port %s: actual %s was bound to the child's own port %s; using %s\n",
+                                        port_name.c_str(), rn0.c_str(), ifn.c_str(), found.c_str());
+                                    iface_name = found;
+                                }
+                            }
                         }
                         // A WHOLE interface ARRAY handed to a child from inside a
                         // GENERATE block: `matcher u_m (.register_if(register_if))`
