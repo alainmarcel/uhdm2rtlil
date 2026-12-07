@@ -4054,6 +4054,35 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                             }
                             continue;
                         }
+                        // An element of this module's own interface-PORT
+                        // array: tnoc's tnoc_input_fifo
+                        //   tnoc_flit_if.sender sender_if[CHANNELS]
+                        //   for (genvar i ...) tnoc_flit_if_fifo u_fifo (..., .sender_if(sender_if[i]));
+                        // A port is not an instance, so iface_inst_vars_ has
+                        // no entry and the actual fell to the generic import
+                        // -- a bit-select of the port's 1-bit placeholder
+                        // wire.  The child's sender_if.* floated, and the
+                        // last element connected `\sender_if 1'x`, which
+                        // `hierarchy -check` rejects (no port named
+                        // 'sender_if').  The element's member wires
+                        // `sender_if[i].<m>` are right here: bind the child's
+                        // `<port>.<m>` to them, as the own-port branch above
+                        // does for a scalar interface port.
+                        std::string prefix = elem + ".";
+                        int bound = 0;
+                        for (auto w : module->wires()) {
+                            std::string wn = RTLIL::unescape_id(w->name);
+                            if (wn.compare(0, prefix.size(), prefix) != 0) continue;
+                            std::string member = wn.substr(prefix.size());
+                            if (member.empty() || member.find('.') != std::string::npos) continue;
+                            cell->setPort(RTLIL::escape_id(port_name + "." + member), w);
+                            bound++;
+                        }
+                        if (bound > 0) {
+                            uhdm_trace("    Port %s bound to interface-port array element %s (%d members)\n",
+                                port_name.c_str(), elem.c_str(), bound);
+                            continue;
+                        }
                     }
                 }
 
