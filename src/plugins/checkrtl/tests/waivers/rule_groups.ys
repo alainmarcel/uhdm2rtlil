@@ -1,0 +1,9 @@
+read_verilog -sv waivers.sv
+hierarchy -check -top waivers
+# every rule the default runs: 4 cdc, 2 unused, 1 undriven
+checkrtl -expect cdc 4 -expect unused 2 -expect undriven 1
+# a group runs the rules of one area only
+checkrtl -rule clocks -expect cdc 4 -expect unused 0 -expect undriven 0
+checkrtl -rule structure -expect cdc 0 -expect unused 2 -expect undriven 1
+# a group and a rule
+checkrtl -rule clocks -rule undriven -expect cdc 4 -expect unused 0 -expect undriven 1

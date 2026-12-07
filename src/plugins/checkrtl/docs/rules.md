@@ -55,8 +55,11 @@ Options (`help checkrtl` prints the same list):
 
 | Option | Effect |
 |---|---|
-| `-rule <id>` | Run only this rule. Repeatable. Default: all rules. |
+| `-rule <id>` | Run only this rule. Repeatable, also with the groups below. Default: all rules. |
 | `-rule all` | Run every rule, including the ones marked "only with `-rule`" that the default leaves out. |
+| `-rule structure` | Run the rules on signals and logic: `undriven`, `initonly`, `unused`, `combloop`, `multidriven`, `latch`, `xsource`, `stuck`, `portwidth`, `tristate`, `depth`, `fsm`, `dead`, `casepragma`, `connspec`, `power`. |
+| `-rule clocks` | Run the rules on clocks, resets and crossings: `cdc`, `rdc`, `rstsync`, `clkdata`, `rstclk`, `rstglitch`, `rstmix`, `clkedge`, `clkgate`, `looppath`, `reconv`, `cdcbus`, `cdcdup`, and `sdc` with `-sdc`. |
+| `-rule dft` | Run the scan rules and the score: `dftclk`, `dftrst`, `dftx`, `dftlatch`, `dfttri`, `dftpulse`, `dftscan`, `dftscore`. |
 | `-public` | Report only wires with a public name (skip `$` wires). |
 | `-all` | Also report what the rules leave out by default; see below. |
 | `-connections <file.json>` | For `connspec`: the connections the design must or must not have. |

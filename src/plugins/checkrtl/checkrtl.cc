@@ -115,6 +115,22 @@ struct ModuleVariants {
 	}
 };
 
+// `-rule <group>`: the rules of one area, those the default runs.  `sdc`
+// joins `clocks` when a constraint file is given.
+const std::map<std::string, std::vector<std::string>> &rule_groups()
+{
+	static const std::map<std::string, std::vector<std::string>> groups = {
+		{"structure",
+		 {"undriven", "initonly", "unused", "combloop", "multidriven", "latch", "xsource", "stuck", "portwidth",
+		  "tristate", "depth", "fsm", "dead", "casepragma", "connspec", "power"}},
+		{"clocks",
+		 {"cdc", "rdc", "rstsync", "clkdata", "rstclk", "rstglitch", "rstmix", "clkedge", "clkgate", "looppath",
+		  "reconv", "cdcbus", "cdcdup"}},
+		{"dft", {"dftclk", "dftrst", "dftx", "dftlatch", "dfttri", "dftpulse", "dftscan", "dftscore"}},
+	};
+	return groups;
+}
+
 struct CheckRtlPass : public Pass {
 	CheckRtlPass() : Pass("checkrtl", "structural checks on RTLIL before synthesis") {}
 
@@ -139,6 +155,21 @@ struct CheckRtlPass : public Pass {
 		log("        Run only this rule.  May be given several times.  Default: all.\n");
 		log("        -rule all runs every rule, including those marked 'only with\n");
 		log("        -rule', which the default leaves out.\n");
+		log("\n");
+		log("    -rule structure | clocks | dft\n");
+		log("        Run the rules of one area.  May be given with other -rule options.\n");
+		for (auto &group : rule_groups()) {
+			std::string label = group.first, line;
+			for (auto &id : group.second) {
+				if (line.size() + id.size() > 56) {
+					log("        %-10s %s\n", label, line);
+					label.clear();
+					line.clear();
+				}
+				line += (line.empty() ? "" : " ") + id;
+			}
+			log("        %-10s %s\n", label, line);
+		}
 		log("\n");
 		log("    -public\n");
 		log("        Report only wires with a public name (no '$' wires).\n");
@@ -268,7 +299,7 @@ struct CheckRtlPass : public Pass {
 		std::vector<Waiver> waivers;
 		int threads = 1;
 		checkrtl_sdc::Sdc sdc;
-		bool testmode = false, all_rules = false;
+		bool testmode = false, all_rules = false, clocks_group = false;
 		int dftscore_modules = 5;
 		std::string cdc_attr = "ASYNC_REG";
 
@@ -284,6 +315,17 @@ struct CheckRtlPass : public Pass {
 				if (args[argidx + 1] == "all") {
 					// Every rule, those that only run when named included.
 					all_rules = true;
+					argidx++;
+					continue;
+				}
+				auto group = rule_groups().find(args[argidx + 1]);
+				if (group != rule_groups().end()) {
+					// The rules of one area that the default runs.
+					for (auto &id : group->second)
+						if (known.count(id))
+							enabled.insert(id);
+					if (group->first == "clocks")
+						clocks_group = true;
 					argidx++;
 					continue;
 				}
@@ -431,6 +473,10 @@ struct CheckRtlPass : public Pass {
 			break;
 		}
 		extra_args(args, argidx, design);
+
+		// A rule about a file that was not given has nothing to say.
+		if (clocks_group && sdc.loaded)
+			enabled.insert("sdc");
 
 		if (all_rules) {
 			enabled = known;
