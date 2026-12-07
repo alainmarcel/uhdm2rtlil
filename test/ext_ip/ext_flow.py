@@ -526,7 +526,16 @@ def _iface_port_wrapper(w, fam, mod, files, def_flags=(), inc_flags=(), src_byte
                                 "-top", mod, *files], surelog=True),
                        cwd=bw, timeout=_sl_timeout(src_bytes))
         (bw / "surelog.log").write_text(bout or "")
-        if brc == 0 and (bw / "slpp_all" / "surelog.uhdm").exists():
+        # The same test the main read uses: a NON-EMPTY database, whatever
+        # the exit code.  Surelog exits non-zero on a non-fatal [ERROR] --
+        # tnoc's `UH0738 Undefined task or function "is_last_header_flit"`
+        # (a generate-scope function called before its declaration) -- while
+        # still writing a complete database; requiring rc 0 skipped the
+        # bootstrap, so the generator fell back to --from-decl and emitted
+        # `.types(types_i.)`, and tnoc_router / tnoc_fabric read `elab-fail`
+        # on a wrapper syntax error without ever reaching the reader.
+        bu = bw / "slpp_all" / "surelog.uhdm"
+        if bu.exists() and bu.stat().st_size > 0:
             (bw / "boot.ys").write_text(
                 f"read_uhdm slpp_all/surelog.uhdm\nhierarchy -top {mod}\n"
                 f"write_rtlil -readable ../bare_hier.il\n")
