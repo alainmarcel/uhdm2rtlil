@@ -1772,6 +1772,7 @@ struct DesignCdc::Elab {
 	// description of a clock computed from register outputs -> its flops
 	std::map<std::string, ClockUse> clkdata_generated;
 	std::map<std::string, ClockUse> rstglitch_computed; // by the registers it is computed from
+	std::map<std::string, ClockUse> rstglitch_gated;    // by the register and the inputs it is computed from (-all)
 	struct RstSyncUse {
 		size_t bits = 0;
 		uint32_t instance = 0;

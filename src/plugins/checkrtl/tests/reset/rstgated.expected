@@ -1,0 +1,184 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 5 asynchronous, 0 synchronous
+  arst_n                       3 flip-flop bits (asynchronous, active low)
+  por_n                        1 flip-flop bit (asynchronous, active low)
+  {arst_n, test_mode}          1 flip-flop bit (asynchronous, active low)
+  {fb, fa}                     1 flip-flop bit (asynchronous, active low)
+  {por_n, arst_n}              1 flip-flop bit (asynchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 1
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rstgated.q [1]  [computed]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs fa,
+        fb: it can glitch, and a glitch resets them; this is the first of them. Register the reset,
+        or make it synchronous
+
+Summary
+  rule           violations   waived
+  rstglitch               1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 5 asynchronous, 0 synchronous
+  arst_n                       3 flip-flop bits (asynchronous, active low)
+  por_n                        1 flip-flop bit (asynchronous, active low)
+  {arst_n, test_mode}          1 flip-flop bit (asynchronous, active low)
+  {fb, fa}                     1 flip-flop bit (asynchronous, active low)
+  {por_n, arst_n}              1 flip-flop bit (asynchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 3
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rstgated.q [1]  [computed]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs fa,
+        fb: it can glitch, and a glitch resets them; this is the first of them. Register the reset,
+        or make it synchronous
+    2. rstgated.q [2]  [gated]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from rs [1], test_mode: logic
+        on an asynchronous reset glitches when two of its inputs change together, and a glitch
+        resets them; this is the first of them. Fine when all but one are held while the design runs
+        (a test bypass)
+    3. rstgated.q [3]  [gated]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from arst_n, por_n: logic on an
+        asynchronous reset glitches when two of its inputs change together, and a glitch resets
+        them; this is the first of them. Fine when all but one are held while the design runs (a
+        test bypass)
+
+Summary
+  rule           violations   waived
+  rstglitch               3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 4 asynchronous, 0 synchronous
+  arst_n                       4 flip-flop bits (asynchronous, active low)
+  por_n                        1 flip-flop bit (asynchronous, active low)
+  {fb, fa}                     1 flip-flop bit (asynchronous, active low)
+  {por_n, arst_n}              1 flip-flop bit (asynchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 2
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rstgated.q [1]  [computed]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs fa,
+        fb: it can glitch, and a glitch resets them; this is the first of them. Register the reset,
+        or make it synchronous
+    2. rstgated.q [3]  [gated]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from arst_n, por_n: logic on an
+        asynchronous reset glitches when two of its inputs change together, and a glitch resets
+        them; this is the first of them. Fine when all but one are held while the design runs (a
+        test bypass)
+
+Summary
+  rule           violations   waived
+  rstglitch               2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 5 asynchronous, 0 synchronous
+  arst_n                       3 flip-flop bits (asynchronous, active low)
+  por_n                        1 flip-flop bit (asynchronous, active low)
+  {arst_n, test_mode}          1 flip-flop bit (asynchronous, active low)
+  {fb, fa}                     1 flip-flop bit (asynchronous, active low)
+  {por_n, arst_n}              1 flip-flop bit (asynchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 1
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rstgated.q [1]  [computed]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs fa,
+        fb: it can glitch, and a glitch resets them; this is the first of them. Register the reset,
+        or make it synchronous
+
+Summary
+  rule           violations   waived
+  rstglitch               1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 5 asynchronous, 0 synchronous
+  arst_n                       3 flip-flop bits (asynchronous, active low)
+  por_n                        1 flip-flop bit (asynchronous, active low)
+  {arst_n, test_mode}          1 flip-flop bit (asynchronous, active low)
+  {fb, fa}                     1 flip-flop bit (asynchronous, active low)
+  {por_n, arst_n}              1 flip-flop bit (asynchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 3
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rstgated.q [1]  [computed]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs fa,
+        fb: it can glitch, and a glitch resets them; this is the first of them. Register the reset,
+        or make it synchronous
+    2. rstgated.q [2]  [gated]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from rs [1], test_mode: logic
+        on an asynchronous reset glitches when two of its inputs change together, and a glitch
+        resets them; this is the first of them. Fine when all but one are held while the design runs
+        (a test bypass)
+    3. rstgated.q [3]  [gated]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from arst_n, por_n: logic on an
+        asynchronous reset glitches when two of its inputs change together, and a glitch resets
+        them; this is the first of them. Fine when all but one are held while the design runs (a
+        test bypass)
+
+Summary
+  rule           violations   waived
+  rstglitch               3        0
+  total                   3        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself)
+
+Resets: 4 asynchronous, 0 synchronous
+  arst_n                       4 flip-flop bits (asynchronous, active low)
+  por_n                        1 flip-flop bit (asynchronous, active low)
+  {fb, fa}                     1 flip-flop bit (asynchronous, active low)
+  {por_n, arst_n}              1 flip-flop bit (asynchronous, active low)
+  (no reset)                   2 flip-flop bits
+
+Violations: 2
+
+  rstglitch: an asynchronous reset computed from two or more register outputs
+    1. rstgated.q [1]  [computed]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from the register outputs fa,
+        fb: it can glitch, and a glitch resets them; this is the first of them. Register the reset,
+        or make it synchronous
+    2. rstgated.q [3]  [gated]  rstgated.sv:6.24-6.25
+        1 flip-flop bit is asynchronously reset by a signal computed from arst_n, por_n: logic on an
+        asynchronous reset glitches when two of its inputs change together, and a glitch resets
+        them; this is the first of them. Fine when all but one are held while the design runs (a
+        test bypass)
+
+Summary
+  rule           violations   waived
+  rstglitch               2        0
+  total                   2        0
+==== end of checkrtl report ====

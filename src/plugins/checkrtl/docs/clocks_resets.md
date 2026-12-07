@@ -345,6 +345,15 @@ through the input ports of the module (a reset computed in the module above
 for a cell that only has the flops); a reset computed from registers inside
 an instance below is not seen.
 
+Synthesis tools read the rule more strictly: any logic but a buffer or an
+inverter on an asynchronous reset is reported (Vivado's LUTAR-1). `-all` adds
+that reading as kind `gated`: a reset computed from one register output and
+inputs of the design (`rst_n_sync | test_mode`), or from two or more inputs
+(`arst_n & por_n`). It is sound when all but one of them are held while the
+design runs. An input held by `-testmode` or by `set_case_analysis` is a
+constant and does not count, so `-testmode test_mode=0` leaves only the
+resets that really have two changing inputs.
+
 **`rstmix`**: the same net resets some flip-flops of a module when it is high
 and others when it is low (kind `polarity`): one group is in reset whenever
 the other is not. `-all` also reports a net that is the asynchronous reset of

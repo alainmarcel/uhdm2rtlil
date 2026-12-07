@@ -7,8 +7,11 @@
 // wide enough for a flip-flop to see, and a decode of registers that do not
 // switch at the same instant makes such pulses.  A reset that is one register
 // output (a reset synchronizer), or one register output combined with inputs,
-// has one changing input and does not glitch.  One finding per set of
-// registers, with the number of flip-flop bits it resets.
+// has one changing input and does not glitch as long as the inputs are held
+// (a test bypass).  One finding per set of registers, with the number of
+// flip-flop bits it resets.  With -all, a reset computed from one register
+// output and inputs of the design, or from two or more inputs, is reported
+// too (kind `gated`): any logic but a buffer or an inverter on the reset.
 //
 // `rstmix`: one reset signal used in two ways in a module.
 //
@@ -68,7 +71,7 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 				// input ports of the module (a reset made in the module
 				// above for a cell that only has the flops).
 				using At = std::pair<uint32_t, CombNode>;
-				std::set<At> sources, seen;
+				std::set<At> sources, inputs, seen;
 				std::vector<At> todo = {{ci, control}};
 				while (!todo.empty() && seen.size() < 4096) {
 					At at = todo.back();
@@ -87,8 +90,17 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 					for (auto &in : aseq->comb().in(n))
 						if (!in.async)
 							todo.push_back({at.first, in.to});
-					if (inst.parent < 0 || !aseq->comb().is_net(n))
+					if (!aseq->comb().is_net(n))
 						continue;
+					if (inst.parent < 0) {
+						// An input of the design.
+						for (BitId bit : ag.net_bits(NetId(n))) {
+							RTLIL::SigBit port_bit = ag.sigbit(bit);
+							if (port_bit.wire != nullptr && port_bit.wire->port_input && !port_bit.wire->port_output)
+								inputs.insert(at);
+						}
+						continue;
+					}
 					RTLIL::Cell *cell = e.dc.instances_[inst.parent].seq->insts()[inst.inst].cell;
 					for (BitId bit : ag.net_bits(NetId(n))) {
 						RTLIL::SigBit port_bit = ag.sigbit(bit);
@@ -103,17 +115,27 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 							todo.push_back({uint32_t(inst.parent), above});
 					}
 				}
-				if (sources.size() < 2)
+				// One register output, or none, combined with inputs of the
+				// design: left out unless everything is asked for.
+				bool gated = sources.size() < 2;
+				if (gated && (!e.report_all || sources.size() + inputs.size() < 2))
 					continue;
 				std::string from;
 				int shown = 0;
-				for (auto &source : sources)
+				auto name = [&](const At &source) {
 					if (++shown <= 4)
 						from += (from.empty() ? "" : ", ") +
 							e.qualified(source.first, reset_net_name(e.dc.instances_[source.first].seq->graph(), source.second));
-				if (sources.size() > 4)
-					from += stringf(" and %d more", int(sources.size()) - 4);
-				Elab::ClockUse &use = e.rstglitch_computed[from];
+				};
+				for (auto &source : sources)
+					name(source);
+				if (gated)
+					for (auto &input : inputs)
+						name(input);
+				size_t count = sources.size() + (gated ? inputs.size() : 0);
+				if (count > 4)
+					from += stringf(" and %d more", int(count) - 4);
+				Elab::ClockUse &use = (gated ? e.rstglitch_gated : e.rstglitch_computed)[from];
 				if (use.bits++ == 0) {
 					use.instance = ci;
 					use.bit = reg.q;
@@ -468,6 +490,13 @@ void reset_rules_finish(Elab &e)
 		e.add_finding("rstglitch", "computed", it.second.instance, it.second.bit,
 			      stringf("%d flip-flop bit%s asynchronously reset by a signal computed from the register outputs %s: it can glitch, "
 				      "and a glitch resets them; this is the first of them. Register the reset, or make it synchronous",
+				      int(it.second.bits), it.second.bits == 1 ? " is" : "s are", it.first),
+			      {"computed from " + it.first});
+	for (auto &it : e.rstglitch_gated)
+		e.add_finding("rstglitch", "gated", it.second.instance, it.second.bit,
+			      stringf("%d flip-flop bit%s asynchronously reset by a signal computed from %s: logic on an asynchronous reset "
+				      "glitches when two of its inputs change together, and a glitch resets them; this is the first of them. "
+				      "Fine when all but one are held while the design runs (a test bypass)",
 				      int(it.second.bits), it.second.bits == 1 ? " is" : "s are", it.first),
 			      {"computed from " + it.first});
 }

@@ -1,0 +1,16 @@
+# rstglitch: 1 by default (q[1], a clear from two registers).  With -all, 2
+# more of kind `gated`: q[2] (the synchronizer and test_mode) and q[3] (two
+# inputs).  With test_mode held at 0 the clear of q[2] is the synchronizer alone.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top rstgated
+checkrtl -rule rstglitch -expect rstglitch 1
+checkrtl -rule rstglitch -all -expect rstglitch 3
+checkrtl -rule rstglitch -all -testmode test_mode=0 -expect rstglitch 2
+design -reset
+# and through read_verilog
+read_verilog -sv rstgated.sv
+hierarchy -check -top rstgated
+checkrtl -rule rstglitch -expect rstglitch 1
+checkrtl -rule rstglitch -all -expect rstglitch 3
+checkrtl -rule rstglitch -all -testmode test_mode=0 -expect rstglitch 2
