@@ -1,0 +1,12 @@
+# An accumulator with no reset (issue 1923): the operands of what it captures
+# do not decide.  No finding, as read and after proc and opt_dff, on the
+# module of the issue (u_mul) and on each of its four forms (u_rows).
+read_uhdm @UHDM@
+hierarchy -check -top xctrlacc
+checkrtl -rule xctrl -expect xctrl 0
+design -reset
+read_verilog -sv xctrlacc.sv
+hierarchy -check -top xctrlacc
+checkrtl -rule xctrl -expect xctrl 0
+proc; opt_expr; opt_clean; opt_dff; opt_clean
+checkrtl -rule xctrl -expect xctrl 0

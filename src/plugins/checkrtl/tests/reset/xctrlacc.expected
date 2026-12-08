@@ -1,0 +1,46 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 246 flip-flop bits
+  clk                          246 flip-flop bits (246 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          6 flip-flop bits (synchronous, active high)
+  (no reset)                   240 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 246 flip-flop bits
+  clk                          246 flip-flop bits (246 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          6 flip-flop bits (synchronous, active high)
+  (no reset)                   240 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 245 flip-flop bits
+  clk                          245 flip-flop bits (245 on the clock itself)
+
+Resets: 0 asynchronous, 2 synchronous
+  rst                          6 flip-flop bits (synchronous, active high)
+  {u_rows.z_q [1], u_rows.z_q [0]} 14 flip-flop bits (synchronous, active low)
+  (no reset)                   225 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
