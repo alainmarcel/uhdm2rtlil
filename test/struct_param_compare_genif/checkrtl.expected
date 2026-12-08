@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. cfg#(Bank=1,InfoSel=0,BankW=1,PageW=3,+8 more).c  [unused]  dut.sv:18.37-18.38
+        input port is never used (1 bit)
+    2. cfg#(Bank=1,InfoSel=0,BankW=1,PageW=3,+8 more).o  [unused]  dut.sv:18.52-18.53
+        input port is never used (1 bit)
+    3. cfg#(Bank=1,InfoSel=0,BankW=1,PageW=3,+8 more).s  [unused]  dut.sv:18.67-18.68
+        input port is never used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                  3        0
+  total                   3        0
+==== end of checkrtl report ====

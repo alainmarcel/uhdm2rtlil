@@ -1,0 +1,9 @@
+# #1924: a generate-if comparing a struct localparam with a struct parameter
+# (or an element of an array of them) must select gen_creator / gen_owner /
+# gen_iso for pages 1..3 of u0 (Bank 0); u1 (Bank 1) matches none.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt
+select -assert-count 3 t:$and
+sat -set i 8'hff -set c 0 -set o 0 -set s 0 -prove q0 8'hf1 -prove q1 8'hff -verify
+sat -set i 8'hff -set c 1 -set o 0 -set s 1 -prove q0 8'hfb -prove q1 8'hff -verify
