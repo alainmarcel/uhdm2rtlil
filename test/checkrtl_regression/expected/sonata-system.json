@@ -2,11 +2,11 @@
  "core": "sonata-system",
  "status": "ok",
  "top": "hyperram",
- "violations": 290,
+ "violations": 293,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 85,
- "rules": {"cdc": 14, "cdcbus": 28, "dftscore": 6, "dftx": 6, "oneclock": 4, "rstenable": 6, "rststyle": 6, "stuck": 16, "testability": 113, "undriven": 3, "unused": 60, "xctrl": 28},
+ "rules": {"cdc": 14, "cdcbus": 28, "dftnoreset": 20, "dftscore": 6, "dftx": 6, "oneclock": 4, "rstenable": 6, "rststyle": 6, "stuck": 16, "testability": 113, "undriven": 3, "unused": 60, "xctrl": 11},
  "findings": {
   "cdc": {
    "hbmc_tl_port": [
@@ -76,6 +76,42 @@
     ["recombined", "rptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
     ["recombined", "rptr_wrap_cnt_q [2:0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
     ["recombined", "wptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:37.24-37.39"]
+   ]
+  },
+  "dftnoreset": {
+   "hbmc_tl_port": [
+    ["no_reset", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["no_reset", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
+    ["no_reset", "wr_notify_addr_o [19:2]", "hbmc_tl_port.sv:48.39-48.55"],
+    ["no_reset", "wr_notify_data_o [31:0]", "hbmc_tl_port.sv:47.39-47.55"],
+    ["no_reset", "wr_notify_mask_o [3:0]", "hbmc_tl_port.sv:46.39-46.55"]
+   ],
+   "hbmc_tl_top": [
+    ["no_reset", "ufifo_wr_seq [5:0]", "hbmc_tl_top.sv:514.24-514.36"]
+   ],
+   "hbmc_ufifo": [
+    ["no_reset", "fifo_wdata_first_half [15:0]", "hbmc_ufifo.sv:32.25-32.46"]
+   ],
+   "hyperram_rdbuf": [
+    ["no_reset", "base_addr [59:0]", "hyperram_rdbuf.sv:85.32-85.41"],
+    ["no_reset", "woffset [11:0]", "hyperram_rdbuf.sv:156.34-156.41"]
+   ],
+   "hyperram_wrbuf": [
+    ["no_reset", "base_addr_stored [17:0]", "hyperram_wrbuf.sv:93.19-93.35"],
+    ["no_reset", "burst_len_m1 [2:0]", "hyperram_wrbuf.sv:94.31-94.43"],
+    ["no_reset", "data_stored [31:0]", "hyperram_wrbuf.sv:100.17-100.28"],
+    ["no_reset", "exp_addr [17:0]", "hyperram_wrbuf.sv:96.19-96.27"],
+    ["no_reset", "strb_stored [3:0]", "hyperram_wrbuf.sv:99.17-99.28"],
+    ["no_reset", "wr_timer [4:0]", "hyperram_wrbuf.sv:92.20-92.28"]
+   ],
+   "prim_fifo_sync": [
+    ["no_reset", "gen_normal_fifo.storage [108:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [3:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [47:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [65:0]", ""]
+   ],
+   "prim_generic_ram_1p": [
+    ["no_reset", "rdata_o", "prim_generic_ram_1p.sv:24.28-24.35"]
    ]
   },
   "dftscore": {
@@ -402,38 +438,19 @@
   },
   "xctrl": {
    "hyperram_rdbuf": [
-    ["unreset_control", "base_addr [59:0]", "hyperram_rdbuf.sv:85.32-85.41"],
-    ["unreset_control", "woffset [0]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [10]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_self", "woffset [11:0]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [11]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [1]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [2]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [3]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [4]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [5]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [6]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [7]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [8]", "hyperram_rdbuf.sv:156.34-156.41"],
-    ["unreset_control", "woffset [9]", "hyperram_rdbuf.sv:156.34-156.41"]
+    ["unreset_control", "base_addr [59:0]", "hyperram_rdbuf.sv:85.32-85.41"]
    ],
    "hyperram_wrbuf": [
     ["unreset_control", "base_addr_stored [17:0]", "hyperram_wrbuf.sv:93.19-93.35"],
     ["unreset_self", "base_addr_stored [17:0]", "hyperram_wrbuf.sv:93.19-93.35"],
     ["unreset_control", "burst_len_m1 [2:0]", "hyperram_wrbuf.sv:94.31-94.43"],
     ["unreset_self", "burst_len_m1 [2:0]", "hyperram_wrbuf.sv:94.31-94.43"],
-    ["unreset_self", "data_stored [31:0]", "hyperram_wrbuf.sv:100.17-100.28"],
     ["unreset_control", "exp_addr [17:0]", "hyperram_wrbuf.sv:96.19-96.27"],
     ["unreset_self", "exp_addr [17:0]", "hyperram_wrbuf.sv:96.19-96.27"],
-    ["unreset_control", "strb_stored [0]", "hyperram_wrbuf.sv:99.17-99.28"],
+    ["unreset_control", "strb_stored [3:0]", "hyperram_wrbuf.sv:99.17-99.28"],
     ["unreset_self", "strb_stored [3:0]", "hyperram_wrbuf.sv:99.17-99.28"],
-    ["unreset_control", "strb_stored [3:1]", "hyperram_wrbuf.sv:99.17-99.28"],
     ["unreset_control", "wr_timer [4:0]", "hyperram_wrbuf.sv:92.20-92.28"],
     ["unreset_self", "wr_timer [4:0]", "hyperram_wrbuf.sv:92.20-92.28"]
-   ],
-   "prim_fifo_sync": [
-    ["unreset_self", "gen_normal_fifo.storage [3:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [47:0]", ""]
    ]
   }
  }

@@ -2,11 +2,11 @@
  "core": "adams-bridge",
  "status": "ok",
  "top": "abr_top",
- "violations": 846,
+ "violations": 847,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 87,
- "rules": {"dead": 2, "depth": 7, "dftscore": 6, "dftx": 2, "portwidth": 1, "rststyle": 112, "stuck": 16, "testability": 458, "unused": 242},
+ "rules": {"dead": 2, "depth": 7, "dftnoreset": 1, "dftscore": 6, "dftx": 2, "portwidth": 1, "rststyle": 112, "stuck": 16, "testability": 458, "unused": 242},
  "findings": {
   "dead": {
    "abr_prim_count": [
@@ -35,6 +35,11 @@
    ],
    "sigdecode_h": [
     ["path", "sigdecode_h_error", "sigdecode_h.sv:46.22-46.39"]
+   ]
+  },
+  "dftnoreset": {
+   "abr_seq": [
+    ["no_reset", "data_o_rom [88:0]", "abr_seq.sv:37.21-37.31"]
    ]
   },
   "dftscore": {

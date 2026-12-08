@@ -1,4 +1,608 @@
 {
  "core": "tnoc",
- "status": "check failed"
+ "status": "ok",
+ "top": "tnoc_fabric",
+ "violations": 472,
+ "waived": 0,
+ "max_violations": 1000,
+ "dft_score": 95,
+ "rules": {"dead": 24, "depth": 14, "dftnoreset": 26, "dftscore": 6, "dftx": 1, "rststyle": 20, "testability": 201, "undriven": 30, "unused": 144, "xctrl": 6},
+ "findings": {
+  "dead": {
+   "tnoc_router": [
+    ["instance", "g_input_block[0].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[0].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[0].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[1].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[1].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[1].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[2].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[2].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[2].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[3].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[3].receiver_if.flit [290:0]", ""],
+    ["instance", "g_input_block[3].receiver_if.flit [290:0]", ""],
+    ["instance", "sender_if_xm.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_xm.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_xm.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_xp.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_xp.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_xp.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_ym.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_ym.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_ym.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_yp.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_yp.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["instance", "sender_if_yp.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"]
+   ]
+  },
+  "depth": {
+   "tbcm_counter": [
+    ["path", "count [0]", "tbcm_counter.sv:22.21-22.26"]
+   ],
+   "tbcm_fifo": [
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["path", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"]
+   ]
+  },
+  "dftnoreset": {
+   "tbcm_fifo": [
+    ["no_reset", "g_ram.ram[0] [292:0]", "tbcm_fifo.sv:158.15-158.18"],
+    ["no_reset", "g_ram.ram[0] [292:0]", "tbcm_fifo.sv:158.15-158.18"],
+    ["no_reset", "g_ram.ram[1] [292:0]", "tbcm_fifo.sv:158.15-158.18"],
+    ["no_reset", "g_ram.ram[2] [292:0]", "tbcm_fifo.sv:158.15-158.18"]
+   ],
+   "tnoc_error_checker": [
+    ["no_reset", "error_header_fields_latched [115:0]", "tnoc_error_checker.sv:198.23-198.50"],
+    ["no_reset", "response_with_payload", "tnoc_error_checker.sv:144.9-144.30"],
+    ["no_reset", "route_latched [1:0]", "tnoc_error_checker.sv:35.15-35.28"]
+   ],
+   "tnoc_packet_serializer": [
+    ["no_reset", "packet_type_latched [7:0]", "tnoc_packet_serializer.sv:159.21-159.40"]
+   ],
+   "tnoc_route_selector": [
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[0].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""],
+    ["no_reset", "g_routing[1].route_latched [4:0]", ""]
+   ]
+  },
+  "dftscore": {
+   "tbcm_counter": [
+    ["module", "count [0]", "tbcm_counter.sv:22.21-22.26", "score 82, rank 4 of 93, all 2 flip-flop bits are ready for scan, controllability 0.74, observability 0.54"],
+    ["module", "count [0]", "tbcm_counter.sv:22.21-22.26", "score 83, rank 5 of 93, all 3 flip-flop bits are ready for scan, controllability 0.72, observability 0.59"]
+   ],
+   "tbcm_fifo": [
+    ["module", "out_data [0]", "tbcm_fifo.sv:41.29-41.37", "score 68, rank 1 of 93, 293 of 1175 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 293), controllability 1.00, observability 0.24"]
+   ],
+   "tbcm_round_robin_arbiter": [
+    ["module", "current_grant [0]", "tbcm_round_robin_arbiter.sv:15.25-15.38", "score 74, rank 2 of 93, all 6 flip-flop bits are ready for scan, controllability 0.55, observability 0.42"],
+    ["module", "current_grant [0]", "tbcm_round_robin_arbiter.sv:15.25-15.38", "score 81, rank 3 of 93, all 3 flip-flop bits are ready for scan, controllability 0.86, observability 0.39"]
+   ],
+   "tnoc_fabric": [
+    ["design", "i_clk", "tnoc_fabric.sv:13.25-13.30", "score 95, scan 0.94 (110454 of 117486 bits), controllability 1.00, observability 0.93, modules 93"]
+   ]
+  },
+  "dftx": {
+   "tbcm_fifo": [
+    ["assigned_x", "out_data [0]", "tbcm_fifo.sv:41.29-41.37"]
+   ]
+  },
+  "rststyle": {
+   "tbcm_fifo": [
+    ["polarity", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["polarity", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["polarity", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["polarity", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["polarity", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["polarity", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["polarity", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["sync_and_async", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["sync_and_async", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["sync_and_async", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["sync_and_async", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["sync_and_async", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["sync_and_async", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"],
+    ["sync_and_async", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41"]
+   ],
+   "tbcm_round_robin_arbiter": [
+    ["polarity", "busy", "tbcm_round_robin_arbiter.sv:12.25-12.29"],
+    ["polarity", "busy", "tbcm_round_robin_arbiter.sv:12.25-12.29"],
+    ["sync_and_async", "busy", "tbcm_round_robin_arbiter.sv:12.25-12.29"],
+    ["sync_and_async", "busy", "tbcm_round_robin_arbiter.sv:12.25-12.29"]
+   ],
+   "tnoc_error_checker": [
+    ["polarity", "error_route_busy [0]", "tnoc_error_checker.sv:36.15-36.31"],
+    ["sync_and_async", "error_route_busy [0]", "tnoc_error_checker.sv:36.15-36.31"]
+   ]
+  },
+  "testability": {
+   "tbcm_counter": [
+    ["controllability", "count [0]", "tbcm_counter.sv:22.21-22.26", "0.74, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "count [1]", "tbcm_counter.sv:22.21-22.26", "0.69, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "count [1]", "tbcm_counter.sv:22.21-22.26", "0.75, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "count_next [0]", "tbcm_counter.sv:23.21-23.31", "0.74, SCOAP 3 for a 0 and 9 for a 1"],
+    ["controllability", "count_next [1]", "tbcm_counter.sv:23.21-23.31", "0.69, SCOAP 3 for a 0 and 9 for a 1"],
+    ["controllability", "count_next [1]", "tbcm_counter.sv:23.21-23.31", "0.75, SCOAP 3 for a 0 and 9 for a 1"],
+    ["observability", "i_down", "tbcm_counter.sv:14.29-14.35", "0.062, SCOAP 11"],
+    ["observability", "i_down", "tbcm_counter.sv:14.29-14.35", "0.062, SCOAP 11"],
+    ["observability", "i_down", "tbcm_counter.sv:14.29-14.35", "0.062, SCOAP 11"],
+    ["observability", "i_set", "tbcm_counter.sv:11.29-11.34", "0.25, SCOAP 6"],
+    ["observability", "i_set", "tbcm_counter.sv:11.29-11.34", "0.25, SCOAP 6"],
+    ["observability", "i_set", "tbcm_counter.sv:11.29-11.34", "0.25, SCOAP 6"],
+    ["observability", "i_up", "tbcm_counter.sv:13.29-13.33", "0.062, SCOAP 11"],
+    ["observability", "i_up", "tbcm_counter.sv:13.29-13.33", "0.062, SCOAP 11"],
+    ["observability", "i_up", "tbcm_counter.sv:13.29-13.33", "0.062, SCOAP 11"],
+    ["controllability", "o_count [0]", "tbcm_counter.sv:15.29-15.36", "0.74, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "o_count [1]", "tbcm_counter.sv:15.29-15.36", "0.69, SCOAP 4 for a 0 and 13 for a 1"],
+    ["controllability", "o_count [1]", "tbcm_counter.sv:15.29-15.36", "0.75, SCOAP 4 for a 0 and 13 for a 1"]
+   ],
+   "tbcm_fifo": [
+    ["observability", "g_ram.ram[0] [0]", "tbcm_fifo.sv:158.15-158.18", "0.067, SCOAP 31"],
+    ["observability", "g_ram.ram[1] [0]", "tbcm_fifo.sv:158.15-158.18", "0.015, SCOAP 37"],
+    ["observability", "g_ram.ram[2] [0]", "tbcm_fifo.sv:158.15-158.18", "0.011, SCOAP 40"],
+    ["observability", "i_data [0]", "tbcm_fifo.sv:16.21-16.27", "0.47, SCOAP 9"],
+    ["observability", "i_data [0]", "tbcm_fifo.sv:16.21-16.27", "0.47, SCOAP 9"],
+    ["observability", "i_pop", "tbcm_fifo.sv:17.21-17.26", "0.44, SCOAP 11"],
+    ["observability", "i_pop", "tbcm_fifo.sv:17.21-17.26", "0.44, SCOAP 11"],
+    ["observability", "memrd_ram_DATA [0]", "", "0.067, SCOAP 29"],
+    ["observability", "memrd_ram_DATA [0]", "", "0.067, SCOAP 29"],
+    ["observability", "memrd_ram_DATA [0]", "", "0.08, SCOAP 30"],
+    ["controllability", "o_full", "tbcm_fifo.sv:14.21-14.27", "0.34, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "o_full", "tbcm_fifo.sv:14.21-14.27", "0.34, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "o_full", "tbcm_fifo.sv:14.21-14.27", "0.34, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "o_full", "tbcm_fifo.sv:14.21-14.27", "0.34, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "o_full", "tbcm_fifo.sv:14.21-14.27", "0.54, SCOAP 4 for a 0 and 15 for a 1"],
+    ["controllability", "o_full", "tbcm_fifo.sv:14.21-14.27", "0.54, SCOAP 4 for a 0 and 15 for a 1"],
+    ["controllability", "o_full", "tbcm_fifo.sv:14.21-14.27", "0.54, SCOAP 4 for a 0 and 15 for a 1"],
+    ["controllability", "pop", "tbcm_fifo.sv:31.29-31.32", "0.76, SCOAP 3 for a 0 and 12 for a 1"],
+    ["controllability", "pop", "tbcm_fifo.sv:31.29-31.32", "0.76, SCOAP 3 for a 0 and 12 for a 1"],
+    ["observability", "ram_read_data [0]", "tbcm_fifo.sv:40.29-40.42", "0.067, SCOAP 29"],
+    ["observability", "ram_read_data [0]", "tbcm_fifo.sv:40.29-40.42", "0.067, SCOAP 29"],
+    ["observability", "ram_read_data [0]", "tbcm_fifo.sv:40.29-40.42", "0.08, SCOAP 30"],
+    ["controllability", "read_from_ram", "tbcm_fifo.sv:38.29-38.42", "0.45, SCOAP 4 for a 0 and 16 for a 1"],
+    ["controllability", "read_from_ram", "tbcm_fifo.sv:38.29-38.42", "0.45, SCOAP 4 for a 0 and 16 for a 1"],
+    ["controllability", "read_from_ram", "tbcm_fifo.sv:38.29-38.42", "0.45, SCOAP 4 for a 0 and 16 for a 1"],
+    ["controllability", "read_from_ram", "tbcm_fifo.sv:38.29-38.42", "0.5, SCOAP 5 for a 0 and 17 for a 1"],
+    ["controllability", "read_from_ram", "tbcm_fifo.sv:38.29-38.42", "0.5, SCOAP 5 for a 0 and 17 for a 1"],
+    ["controllability", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41", "0.34, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41", "0.34, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41", "0.34, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41", "0.34, SCOAP 4 for a 0 and 17 for a 1"],
+    ["controllability", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41", "0.54, SCOAP 4 for a 0 and 15 for a 1"],
+    ["controllability", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41", "0.54, SCOAP 4 for a 0 and 15 for a 1"],
+    ["controllability", "status_flags [0]", "tbcm_fifo.sv:34.29-34.41", "0.54, SCOAP 4 for a 0 and 15 for a 1"],
+    ["observability", "word_count [0]", "tbcm_fifo.sv:32.29-32.39", "0.034, SCOAP 28"],
+    ["observability", "word_count [0]", "tbcm_fifo.sv:32.29-32.39", "0.087, SCOAP 16"],
+    ["observability", "word_count [0]", "tbcm_fifo.sv:32.29-32.39", "0.087, SCOAP 16"],
+    ["observability", "word_count [0]", "tbcm_fifo.sv:32.29-32.39", "0.21, SCOAP 16"],
+    ["observability", "word_count_next [0]", "tbcm_fifo.sv:33.29-33.44", "0.25, SCOAP 16"],
+    ["observability", "word_count_next [0]", "tbcm_fifo.sv:33.29-33.44", "0.25, SCOAP 16"],
+    ["observability", "write_pointer [0]", "tbcm_fifo.sv:37.29-37.42", "0.0013, SCOAP 75"],
+    ["observability", "write_to_ram", "tbcm_fifo.sv:36.29-36.41", "0.034, SCOAP 33"]
+   ],
+   "tbcm_round_robin_arbiter": [
+    ["observability", "busy", "tbcm_round_robin_arbiter.sv:12.25-12.29", "0.048, SCOAP 17"],
+    ["observability", "busy", "tbcm_round_robin_arbiter.sv:12.25-12.29", "0.19, SCOAP 11"],
+    ["controllability", "current_grant [0]", "tbcm_round_robin_arbiter.sv:15.25-15.38", "0.53, SCOAP 15 for a 0 and 4 for a 1"],
+    ["controllability", "current_grant [0]", "tbcm_round_robin_arbiter.sv:15.25-15.38", "0.9, SCOAP 15 for a 0 and 4 for a 1"],
+    ["observability", "grab_grant", "tbcm_round_robin_arbiter.sv:13.25-13.35", "0.18, SCOAP 32"],
+    ["controllability", "grant [0]", "tbcm_round_robin_arbiter.sv:14.25-14.30", "0.48, SCOAP 12 for a 0 and 40 for a 1"],
+    ["controllability", "grant [0]", "tbcm_round_robin_arbiter.sv:14.25-14.30", "0.78, SCOAP 11 for a 0 and 28 for a 1"],
+    ["observability", "i_free [0]", "tbcm_round_robin_arbiter.sv:10.33-10.39", "0.002, SCOAP 71"],
+    ["observability", "i_free [0]", "tbcm_round_robin_arbiter.sv:10.33-10.39", "0.02, SCOAP 47"],
+    ["observability", "i_request [0]", "tbcm_round_robin_arbiter.sv:8.33-8.42", "0.28, SCOAP 29"],
+    ["controllability", "o_grant [0]", "tbcm_round_robin_arbiter.sv:9.33-9.40", "0.48, SCOAP 12 for a 0 and 40 for a 1"],
+    ["controllability", "o_grant [0]", "tbcm_round_robin_arbiter.sv:9.33-9.40", "0.78, SCOAP 11 for a 0 and 28 for a 1"]
+   ],
+   "tnoc_error_checker": [
+    ["controllability", "byte_end [0]", "tnoc_error_checker.sv:266.17-266.25", "0.02, SCOAP 2 for a 0 and 2 for a 1"],
+    ["observability", "error_header_fields_latched [74]", "tnoc_error_checker.sv:198.23-198.50", "0.0039, SCOAP 392"],
+    ["observability", "error_packet_if[0].header [74]", "tnoc_packet_if.sv:18.23-18.29", "0.0039, SCOAP 392"],
+    ["controllability", "error_packet_if[1].payload [1]", "tnoc_packet_if.sv:22.23-22.30", "0.02, SCOAP 26 for a 0 and 393 for a 1"],
+    ["controllability", "error_packet_if[1].payload_last", "tnoc_packet_if.sv:21.23-21.35", "0.037, SCOAP 25 for a 0 and 378 for a 1"],
+    ["observability", "error_packet_if[1].payload_ready", "tnoc_packet_if.sv:20.23-20.36", "7.6e-05, SCOAP 342"]
+   ],
+   "tnoc_flit_if_demux": [
+    ["controllability", "g_control_signals.valid [1]", "", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["controllability", "g_control_signals.valid [4]", "", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["observability", "i_select [0]", "tnoc_flit_if_demux.sv:10.33-10.41", "0.002, SCOAP 38"],
+    ["observability", "i_select [0]", "tnoc_flit_if_demux.sv:10.33-10.41", "0.12, SCOAP 14"],
+    ["observability", "receiver_if.valid", "tnoc_flit_if.sv:23.25-23.30", "0.25, SCOAP 12"],
+    ["observability", "receiver_if.valid", "tnoc_flit_if.sv:23.25-23.30", "0.25, SCOAP 12"],
+    ["controllability", "sender_if[0].valid", "tnoc_flit_if.sv:23.25-23.30", "0.81, SCOAP 3 for a 0 and 21 for a 1"],
+    ["controllability", "sender_if[0].valid", "tnoc_flit_if.sv:23.25-23.30", "0.81, SCOAP 3 for a 0 and 45 for a 1"],
+    ["controllability", "sender_if[1].valid", "tnoc_flit_if.sv:23.25-23.30", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["controllability", "sender_if[1].valid", "tnoc_flit_if.sv:23.25-23.30", "0.81, SCOAP 3 for a 0 and 37 for a 1"]
+   ],
+   "tnoc_flit_if_fifo": [
+    ["controllability", "g_multi_channels.pop", "", "0.79, SCOAP 7 for a 0 and 11 for a 1"],
+    ["controllability", "g_multi_channels.pop", "", "0.79, SCOAP 7 for a 0 and 11 for a 1"],
+    ["observability", "g_multi_channels.pop_data [291]", "", "0.5, SCOAP 5"],
+    ["observability", "g_multi_channels.pop_data [291]", "", "0.5, SCOAP 5"],
+    ["controllability", "g_multi_channels.push", "", "0.81, SCOAP 5 for a 0 and 4 for a 1"],
+    ["controllability", "g_multi_channels.push", "", "0.81, SCOAP 5 for a 0 and 4 for a 1"],
+    ["observability", "sender_if.ready [0]", "tnoc_flit_if.sv:24.25-24.30", "0.22, SCOAP 12"],
+    ["observability", "sender_if.ready [0]", "tnoc_flit_if.sv:24.25-24.30", "0.22, SCOAP 12"],
+    ["controllability", "sender_if.valid [0]", "tnoc_flit_if.sv:23.25-23.30", "0.81, SCOAP 5 for a 0 and 6 for a 1"],
+    ["controllability", "sender_if.valid [0]", "tnoc_flit_if.sv:23.25-23.30", "0.81, SCOAP 5 for a 0 and 6 for a 1"]
+   ],
+   "tnoc_flit_if_mux": [
+    ["controllability", "g_control_signals.ready [1]", "", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["controllability", "g_control_signals.ready [4]", "", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["controllability", "g_control_signals.ready [8]", "", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["controllability", "g_control_signals.vc_ready [1]", "", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["controllability", "g_control_signals.vc_ready [4]", "", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["controllability", "g_control_signals.vc_ready [8]", "", "0.81, SCOAP 3 for a 0 and 13 for a 1"],
+    ["observability", "i_select [0]", "tnoc_flit_if_mux.sv:10.33-10.41", "0.002, SCOAP 38"],
+    ["observability", "i_select [0]", "tnoc_flit_if_mux.sv:10.33-10.41", "0.002, SCOAP 38"],
+    ["observability", "i_select [0]", "tnoc_flit_if_mux.sv:10.33-10.41", "0.12, SCOAP 14"],
+    ["controllability", "receiver_if[0].ready", "tnoc_flit_if.sv:24.25-24.30", "0.81, SCOAP 3 for a 0 and 21 for a 1"],
+    ["controllability", "receiver_if[0].ready", "tnoc_flit_if.sv:24.25-24.30", "0.81, SCOAP 3 for a 0 and 45 for a 1"],
+    ["controllability", "receiver_if[0].ready [0]", "tnoc_flit_if.sv:24.25-24.30", "0.81, SCOAP 3 for a 0 and 45 for a 1"],
+    ["observability", "sender_if.ready", "tnoc_flit_if.sv:24.25-24.30", "0.25, SCOAP 12"],
+    ["observability", "sender_if.ready", "tnoc_flit_if.sv:24.25-24.30", "0.25, SCOAP 12"],
+    ["observability", "sender_if.ready [0]", "tnoc_flit_if.sv:24.25-24.30", "0.25, SCOAP 12"],
+    ["observability", "sender_if.vc_ready", "tnoc_flit_if.sv:26.25-26.33", "0.25, SCOAP 12"],
+    ["observability", "sender_if.vc_ready", "tnoc_flit_if.sv:26.25-26.33", "0.25, SCOAP 12"],
+    ["observability", "sender_if.vc_ready [0]", "tnoc_flit_if.sv:26.25-26.33", "0.25, SCOAP 12"]
+   ],
+   "tnoc_output_switch": [
+    ["controllability", "o_output_free", "tnoc_output_switch.sv:14.27-14.40", "0.31, SCOAP 43 for a 0 and 10 for a 1"],
+    ["controllability", "o_output_free", "tnoc_output_switch.sv:14.27-14.40", "0.79, SCOAP 33 for a 0 and 10 for a 1"],
+    ["controllability", "port_ack [0]", "tnoc_output_switch.sv:16.15-16.23", "0.81, SCOAP 6 for a 0 and 7 for a 1"],
+    ["controllability", "port_ack [0]", "tnoc_output_switch.sv:16.15-16.23", "0.99, SCOAP 8 for a 0 and 7 for a 1"],
+    ["observability", "port_ack [0]", "tnoc_output_switch.sv:16.15-16.23", "0.1, SCOAP 35"],
+    ["observability", "port_ack [0]", "tnoc_output_switch.sv:16.15-16.23", "0.32, SCOAP 27"]
+   ],
+   "tnoc_packet_deserializer": [
+    ["controllability", "packet_if.header [86]", "tnoc_packet_if.sv:18.23-18.29", "0.0033, SCOAP 5 for a 0 and 27 for a 1"]
+   ],
+   "tnoc_packet_serializer": [
+    ["controllability", "current_flit_type", "tnoc_packet_serializer.sv:22.37-22.54", "0.92, SCOAP 4 for a 0 and 22 for a 1"],
+    ["controllability", "flit_if[1].flit [268]", "tnoc_flit_if.sv:25.25-25.29", "0.81, SCOAP 15 for a 0 and 15 for a 1"],
+    ["observability", "last_header_flit", "tnoc_packet_serializer.sv:23.37-23.53", "0.031, SCOAP 24"],
+    ["observability", "packet_if.payload [0]", "tnoc_packet_if.sv:22.23-22.30", "0.5, SCOAP 15"],
+    ["observability", "packet_type_latched [7]", "tnoc_packet_serializer.sv:159.21-159.40", "0.5, SCOAP 5"],
+    ["controllability", "select_flit [0]", "tnoc_packet_serializer.sv:21.37-21.48", "0.92, SCOAP 26 for a 0 and 8 for a 1"]
+   ],
+   "tnoc_port_contller_internal": [
+    ["controllability", "fifo_push", "tnoc_port_controller_internal.sv:93.15-93.24", "0.31, SCOAP 29 for a 0 and 11 for a 1"],
+    ["controllability", "grant [0]", "tnoc_port_controller_internal.sv:14.29-14.34", "0.54, SCOAP 5 for a 0 and 8 for a 1"],
+    ["observability", "i_vc_ready [0]", "tnoc_port_controller_internal.sv:8.37-8.47", "0.15, SCOAP 17"],
+    ["controllability", "port_control_if[0].grant [0]", "tnoc_port_control_if.sv:11.25-11.30", "0.54, SCOAP 7 for a 0 and 10 for a 1"],
+    ["observability", "port_control_if[0].request [0]", "tnoc_port_control_if.sv:10.25-10.32", "0.15, SCOAP 17"],
+    ["observability", "port_control_if[1].request [0]", "tnoc_port_control_if.sv:10.25-10.32", "0.15, SCOAP 17"]
+   ],
+   "tnoc_port_controller_local": [
+    ["controllability", "g_vc_arbiter[0].g.vc_request [0]", "", "0.54, SCOAP 4 for a 0 and 7 for a 1"],
+    ["controllability", "g_vc_arbiter[1].g.vc_request [0]", "", "0.54, SCOAP 4 for a 0 and 7 for a 1"],
+    ["controllability", "g_vc_arbiter[2].g.vc_request [0]", "", "0.54, SCOAP 4 for a 0 and 7 for a 1"],
+    ["observability", "i_vc_ready [0]", "tnoc_port_controller_local.sv:8.41-8.51", "0.25, SCOAP 6"],
+    ["observability", "port_control_if[0].request [0]", "tnoc_port_control_if.sv:10.25-10.32", "0.25, SCOAP 6"],
+    ["observability", "port_control_if[1].request [0]", "tnoc_port_control_if.sv:10.25-10.32", "0.25, SCOAP 6"]
+   ],
+   "tnoc_route_selector": [
+    ["controllability", "g_routing[0].route [0]", "", "0.011, SCOAP 24 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route [0]", "", "0.011, SCOAP 24 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route [0]", "", "0.011, SCOAP 24 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route [1]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route [1]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route [1]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route [2]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route [3]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route_latched [0]", "", "0.019, SCOAP 33 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route_latched [0]", "", "0.019, SCOAP 33 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route_latched [0]", "", "0.019, SCOAP 33 for a 0 and inf for a 1"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["observability", "g_routing[0].route_latched [0]", "", "0.5, SCOAP 4"],
+    ["controllability", "g_routing[0].route_latched [1]", "", "0.019, SCOAP 23 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route_latched [1]", "", "0.019, SCOAP 23 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route_latched [1]", "", "0.019, SCOAP 23 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route_latched [2]", "", "0.019, SCOAP 23 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[0].route_latched [3]", "", "0.019, SCOAP 23 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[1].route [0]", "", "0.011, SCOAP 24 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[1].route [0]", "", "0.011, SCOAP 24 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[1].route [0]", "", "0.011, SCOAP 24 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[1].route [1]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[1].route [1]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[1].route [1]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[1].route [2]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["controllability", "g_routing[1].route [3]", "", "0.011, SCOAP 14 for a 0 and inf for a 1"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 23"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 23"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 23"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 33"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 33"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 33"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 33"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 43"],
+    ["observability", "i_id_x [0]", "tnoc_route_selector.sv:13.37-13.43", "0.25, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.062, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.062, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.062, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.12, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.12, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.12, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.12, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.12, SCOAP 43"],
+    ["observability", "i_id_y [0]", "tnoc_route_selector.sv:14.37-14.43", "0.12, SCOAP 43"],
+    ["controllability", "port_control_if[2].end_of_packet [0]", "tnoc_port_control_if.sv:14.25-14.38", "0.12, SCOAP 17 for a 0 and 45 for a 1"],
+    ["controllability", "port_control_if[3].end_of_packet [0]", "tnoc_port_control_if.sv:14.25-14.38", "0.067, SCOAP 17 for a 0 and 55 for a 1"],
+    ["controllability", "port_control_if[4].end_of_packet [0]", "tnoc_port_control_if.sv:14.25-14.38", "0.067, SCOAP 17 for a 0 and 55 for a 1"]
+   ],
+   "tnoc_vc_mux": [
+    ["observability", "i_vc_grant [0]", "tnoc_vc_mux.sv:9.35-9.45", "0.5, SCOAP 2"],
+    ["controllability", "receiver_if[0].ready", "tnoc_flit_if.sv:24.25-24.30", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["observability", "receiver_if[0].valid", "tnoc_flit_if.sv:23.25-23.30", "0.5, SCOAP 3"],
+    ["controllability", "receiver_if[1].ready", "tnoc_flit_if.sv:24.25-24.30", "0.81, SCOAP 3 for a 0 and 4 for a 1"],
+    ["observability", "receiver_if[1].valid", "tnoc_flit_if.sv:23.25-23.30", "0.5, SCOAP 3"],
+    ["controllability", "sender_if.valid [0]", "tnoc_flit_if.sv:23.25-23.30", "0.81, SCOAP 3 for a 0 and 4 for a 1"]
+   ]
+  },
+  "undriven": {
+   "tnoc_flit_if_dummy_sender": [
+    ["undriven", "sender_if.flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"]
+   ],
+   "tnoc_flit_if_dummy_sender$ifcfg1": [
+    ["undriven", "sender_if.flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"]
+   ],
+   "tnoc_flit_if_dummy_sender_array": [
+    ["undriven", "sender_if[0].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["undriven", "sender_if[1].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["undriven", "sender_if[2].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["undriven", "sender_if[3].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["undriven", "sender_if[4].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"]
+   ],
+   "tnoc_input_block": [
+    ["undriven", "port_control_if[0].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["undriven", "port_control_if[0].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["undriven", "port_control_if[0].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["undriven", "port_control_if[0].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"],
+    ["undriven", "port_control_if[1].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["undriven", "port_control_if[1].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["undriven", "port_control_if[1].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["undriven", "port_control_if[1].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"],
+    ["undriven", "port_control_if[2].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["undriven", "port_control_if[2].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["undriven", "port_control_if[2].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["undriven", "port_control_if[2].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"],
+    ["undriven", "port_control_if[3].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["undriven", "port_control_if[3].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["undriven", "port_control_if[3].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["undriven", "port_control_if[3].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"],
+    ["undriven", "port_control_if[4].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["undriven", "port_control_if[4].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["undriven", "port_control_if[4].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["undriven", "port_control_if[4].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"]
+   ],
+   "tnoc_packet_deserializer": [
+    ["undriven", "flit_if[0].vc_ready", "tnoc_flit_if.sv:26.25-26.33"],
+    ["undriven", "flit_if[1].vc_ready", "tnoc_flit_if.sv:26.25-26.33"]
+   ],
+   "tnoc_packet_serializer": [
+    ["undriven", "flit_if[2].vc_ready", "tnoc_flit_if.sv:26.25-26.33"]
+   ]
+  },
+  "unused": {
+   "tbcm_fifo": [
+    ["unused", "o_almost_full", "tbcm_fifo.sv:13.21-13.34"],
+    ["unused", "o_empty", "tbcm_fifo.sv:12.21-12.28"],
+    ["unused", "word_count [2:0]", "tbcm_fifo.sv:32.29-32.39"],
+    ["unused", "word_count [2:0]", "tbcm_fifo.sv:32.29-32.39"],
+    ["unused", "write_to_ff", "tbcm_fifo.sv:35.29-35.40"],
+    ["unused", "write_to_ff", "tbcm_fifo.sv:35.29-35.40"]
+   ],
+   "tnoc_error_checker": [
+    ["unconnected", "error_packet_if[0].byte_length", ""],
+    ["unconnected", "error_packet_if[0].common_fields", ""],
+    ["unconnected", "error_packet_if[0].common_header", ""],
+    ["unused", "error_packet_if[0].payload [296:0]", "tnoc_packet_if.sv:22.23-22.30"],
+    ["unconnected", "error_packet_if[0].request_fields", ""],
+    ["unconnected", "error_packet_if[0].request_header", ""],
+    ["unconnected", "error_packet_if[0].request_payload", ""],
+    ["unconnected", "error_packet_if[0].response_fields", ""],
+    ["unconnected", "error_packet_if[0].response_header", ""],
+    ["unconnected", "error_packet_if[0].response_payload", ""],
+    ["unconnected", "u_utils.burst_length", ""],
+    ["unconnected", "u_utils.offset", ""]
+   ],
+   "tnoc_flit_if_connector": [
+    ["unused", "receiver_if.flit [581:291]", "tnoc_flit_if.sv:25.25-25.29"]
+   ],
+   "tnoc_flit_if_dummy_receiver": [
+    ["unused", "receiver_if.flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if.flit [581:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if.valid [1:0]", "tnoc_flit_if.sv:23.25-23.30"],
+    ["unused", "receiver_if.valid [1:0]", "tnoc_flit_if.sv:23.25-23.30"]
+   ],
+   "tnoc_flit_if_dummy_receiver_array": [
+    ["unused", "receiver_if[0].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if[0].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if[0].valid", "tnoc_flit_if.sv:23.25-23.30"],
+    ["unused", "receiver_if[0].valid [1:0]", "tnoc_flit_if.sv:23.25-23.30"],
+    ["unused", "receiver_if[1].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if[1].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if[1].valid", "tnoc_flit_if.sv:23.25-23.30"],
+    ["unused", "receiver_if[1].valid [1:0]", "tnoc_flit_if.sv:23.25-23.30"],
+    ["unused", "receiver_if[2].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if[2].valid [1:0]", "tnoc_flit_if.sv:23.25-23.30"],
+    ["unused", "receiver_if[3].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if[3].valid [1:0]", "tnoc_flit_if.sv:23.25-23.30"],
+    ["unused", "receiver_if[4].flit [290:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "receiver_if[4].valid [1:0]", "tnoc_flit_if.sv:23.25-23.30"]
+   ],
+   "tnoc_flit_if_dummy_sender": [
+    ["unused", "sender_if.ready [1:0]", "tnoc_flit_if.sv:24.25-24.30"],
+    ["unused", "sender_if.vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"]
+   ],
+   "tnoc_flit_if_dummy_sender$ifcfg1": [
+    ["unused", "sender_if.ready [1:0]", "tnoc_flit_if.sv:24.25-24.30"],
+    ["unused", "sender_if.vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"]
+   ],
+   "tnoc_flit_if_dummy_sender_array": [
+    ["unused", "sender_if[0].ready [1:0]", "tnoc_flit_if.sv:24.25-24.30"],
+    ["unused", "sender_if[0].vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if[1].ready [1:0]", "tnoc_flit_if.sv:24.25-24.30"],
+    ["unused", "sender_if[1].vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if[2].ready [1:0]", "tnoc_flit_if.sv:24.25-24.30"],
+    ["unused", "sender_if[2].vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if[3].ready [1:0]", "tnoc_flit_if.sv:24.25-24.30"],
+    ["unused", "sender_if[3].vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if[4].ready [1:0]", "tnoc_flit_if.sv:24.25-24.30"],
+    ["unused", "sender_if[4].vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"]
+   ],
+   "tnoc_flit_if_fifo": [
+    ["unused", "o_almost_full", "tnoc_flit_if_fifo.sv:17.33-17.46"],
+    ["unused", "o_almost_full", "tnoc_flit_if_fifo.sv:17.33-17.46"],
+    ["unused", "o_almost_full", "tnoc_flit_if_fifo.sv:17.33-17.46"],
+    ["unused", "o_almost_full", "tnoc_flit_if_fifo.sv:17.33-17.46"],
+    ["unused", "o_almost_full", "tnoc_flit_if_fifo.sv:17.33-17.46"],
+    ["unused", "o_almost_full", "tnoc_flit_if_fifo.sv:17.33-17.46"],
+    ["unused", "o_empty", "tnoc_flit_if_fifo.sv:16.33-16.40"],
+    ["unused", "o_empty", "tnoc_flit_if_fifo.sv:16.33-16.40"],
+    ["unused", "o_empty", "tnoc_flit_if_fifo.sv:16.33-16.40"],
+    ["unused", "o_empty", "tnoc_flit_if_fifo.sv:16.33-16.40"],
+    ["unused", "o_empty", "tnoc_flit_if_fifo.sv:16.33-16.40"],
+    ["unused", "o_empty", "tnoc_flit_if_fifo.sv:16.33-16.40"],
+    ["unused", "o_full", "tnoc_flit_if_fifo.sv:18.33-18.39"],
+    ["unused", "o_full", "tnoc_flit_if_fifo.sv:18.33-18.39"],
+    ["unused", "o_full", "tnoc_flit_if_fifo.sv:18.33-18.39"],
+    ["unused", "o_full", "tnoc_flit_if_fifo.sv:18.33-18.39"],
+    ["unused", "o_full", "tnoc_flit_if_fifo.sv:18.33-18.39"],
+    ["unused", "o_full", "tnoc_flit_if_fifo.sv:18.33-18.39"],
+    ["unused", "sender_if.vc_ready", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if.vc_ready", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if.vc_ready", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if.vc_ready", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if.vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "sender_if.vc_ready [1:0]", "tnoc_flit_if.sv:26.25-26.33"]
+   ],
+   "tnoc_input_block": [
+    ["unused", "port_control_if[0].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[1].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[2].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[3].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[4].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"]
+   ],
+   "tnoc_input_block_dummy": [
+    ["unused", "port_control_if[0].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[1].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[2].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[3].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[4].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"]
+   ],
+   "tnoc_output_block_dummy": [
+    ["unused", "port_control_if[0].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["unused", "port_control_if[0].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["unused", "port_control_if[0].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["unused", "port_control_if[0].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"],
+    ["unused", "port_control_if[1].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["unused", "port_control_if[1].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["unused", "port_control_if[1].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["unused", "port_control_if[1].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"],
+    ["unused", "port_control_if[2].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["unused", "port_control_if[2].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["unused", "port_control_if[2].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["unused", "port_control_if[2].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"],
+    ["unused", "port_control_if[3].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["unused", "port_control_if[3].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["unused", "port_control_if[3].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["unused", "port_control_if[3].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"],
+    ["unused", "port_control_if[4].end_of_packet [1:0]", "tnoc_port_control_if.sv:14.25-14.38"],
+    ["unused", "port_control_if[4].free [1:0]", "tnoc_port_control_if.sv:12.25-12.29"],
+    ["unused", "port_control_if[4].request [1:0]", "tnoc_port_control_if.sv:10.25-10.32"],
+    ["unused", "port_control_if[4].start_of_packet [1:0]", "tnoc_port_control_if.sv:13.25-13.40"]
+   ],
+   "tnoc_packet_deserializer": [
+    ["unused", "flit_if[0].flit [2:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "flit_if[1].flit [1:0]", "tnoc_flit_if.sv:25.25-25.29"],
+    ["unused", "i_clk", "tnoc_packet_deserializer.sv:10.25-10.30"],
+    ["unused", "i_rst_n", "tnoc_packet_deserializer.sv:11.25-11.32"]
+   ],
+   "tnoc_packet_serializer": [
+    ["unused", "flit_if[0].vc_ready", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "flit_if[1].vc_ready", "tnoc_flit_if.sv:26.25-26.33"],
+    ["unused", "packet_if.header [7:0]", "tnoc_packet_if.sv:18.23-18.29"],
+    ["unused", "sender_if.vc_ready", "tnoc_flit_if.sv:26.25-26.33"]
+   ],
+   "tnoc_route_selector": [
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[0].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unconnected", "g_routing[1].channel", ""],
+    ["unused", "port_control_if[0].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[0].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[0].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[1].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[1].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[1].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[2].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[2].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[2].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[3].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[3].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"],
+    ["unused", "port_control_if[3].grant [1:0]", "tnoc_port_control_if.sv:11.25-11.30"]
+   ],
+   "tnoc_vc_mux": [
+    ["unused", "i_vc_grant [1:0]", "tnoc_vc_mux.sv:9.35-9.45"]
+   ]
+  },
+  "xctrl": {
+   "tnoc_error_checker": [
+    ["unreset_control", "error_header_fields_latched [107:91]", "tnoc_error_checker.sv:198.23-198.50"],
+    ["unreset_control", "error_header_fields_latched [14:10]", "tnoc_error_checker.sv:198.23-198.50"],
+    ["unreset_control", "error_header_fields_latched [86:74]", "tnoc_error_checker.sv:198.23-198.50"],
+    ["unreset_control", "error_header_fields_latched [89:87]", "tnoc_error_checker.sv:198.23-198.50"],
+    ["unreset_control", "response_with_payload", "tnoc_error_checker.sv:144.9-144.30"],
+    ["unreset_control", "route_latched [1]", "tnoc_error_checker.sv:35.15-35.28"]
+   ]
+  }
+ }
 }

@@ -2,15 +2,21 @@
  "core": "verilog-ethernet",
  "status": "ok",
  "top": "udp_complete_64",
- "violations": 200,
+ "violations": 202,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 89,
- "rules": {"dead": 1, "dftscore": 6, "dftx": 13, "fsm": 2, "portwidth": 2, "stuck": 3, "testability": 101, "unused": 72},
+ "rules": {"dead": 1, "dftnoreset": 2, "dftscore": 6, "dftx": 13, "fsm": 2, "portwidth": 2, "stuck": 3, "testability": 101, "unused": 72},
  "findings": {
   "dead": {
    "arbiter": [
     ["instance", "masked_request_mask [1:0]", "arbiter.v:85.18-85.37"]
+   ]
+  },
+  "dftnoreset": {
+   "axis_fifo": [
+    ["no_reset", "m_axis_pipe_reg[0] [73:0]", "axis_fifo.v:195.17-195.32"],
+    ["no_reset", "m_axis_pipe_reg[1] [73:0]", "axis_fifo.v:195.17-195.32"]
    ]
   },
   "dftscore": {

@@ -2,11 +2,11 @@
  "core": "black-parrot-unicore",
  "status": "ok",
  "top": "bp_unicore",
- "violations": 1843,
+ "violations": 1811,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 83,
- "rules": {"clkedge": 1, "dead": 4, "depth": 29, "dftscore": 6, "dftx": 17, "portwidth": 3, "rstenable": 1, "testability": 1057, "undriven": 3, "unused": 597, "xctrl": 110, "xsource": 15},
+ "rules": {"clkedge": 1, "dead": 4, "depth": 29, "dftnoreset": 78, "dftscore": 6, "dftx": 17, "portwidth": 3, "rstenable": 1, "testability": 1057, "undriven": 3, "unused": 597, "xsource": 15},
  "findings": {
   "clkedge": {
    "bsg_dff_reset_half": [
@@ -76,6 +76,122 @@
    ],
    "bsg_mem_3r1w_sync_synth": [
     ["path", "nz.r0_addr_r [0]", ""]
+   ]
+  },
+  "dftnoreset": {
+   "bp_be_detector": [
+    ["no_reset", "dep_status_r [79:0]", "bp_be_detector.sv:75.28-75.40"]
+   ],
+   "bp_be_pipe_mem": [
+    ["no_reset", "is_fencei_mem1", "bp_be_pipe_mem.sv:151.9-151.23"],
+    ["no_reset", "is_fencei_mem2", "bp_be_pipe_mem.sv:151.25-151.39"],
+    ["no_reset", "is_req_mem1", "bp_be_pipe_mem.sv:150.9-150.20"],
+    ["no_reset", "is_req_mem2", "bp_be_pipe_mem.sv:150.22-150.33"],
+    ["no_reset", "is_store_mem1", "bp_be_pipe_mem.sv:152.9-152.22"],
+    ["no_reset", "is_store_mem2", "bp_be_pipe_mem.sv:152.24-152.37"]
+   ],
+   "bp_be_pipe_sys": [
+    ["no_reset", "retire_instr_r [31:0]", "bp_be_pipe_sys.sv:137.47-137.61"],
+    ["no_reset", "retire_ninstr_r [31:0]", "bp_be_pipe_sys.sv:137.30-137.45"],
+    ["no_reset", "retire_npc_r [38:0]", "bp_be_pipe_sys.sv:135.29-135.41"],
+    ["no_reset", "retire_nvaddr_r [38:0]", "bp_be_pipe_sys.sv:136.29-136.44"],
+    ["no_reset", "retire_pc_r [38:0]", "bp_be_pipe_sys.sv:135.43-135.54"],
+    ["no_reset", "retire_vaddr_r [38:0]", "bp_be_pipe_sys.sv:136.46-136.60"]
+   ],
+   "bp_fe_pc_gen": [
+    ["no_reset", "br_metadata_site [34:0]", "bp_fe_pc_gen.sv:238.31-238.47"]
+   ],
+   "bp_me_cce_to_cache": [
+    ["no_reset", "resp_data_r [511:0]", "bp_me_cce_to_cache.sv:266.61-266.72"]
+   ],
+   "bsg_cache": [
+    ["no_reset", "ld_data_v_r [511:0]", "bsg_cache.v:258.44-258.55"]
+   ],
+   "bsg_cache_dma": [
+    ["no_reset", "snoop_word_o [63:0]", "bsg_cache_dma.v:47.38-47.50"]
+   ],
+   "bsg_cache_sbuf_queue": [
+    ["no_reset", "el0_r [106:0]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
+    ["no_reset", "el1_r [106:0]", "bsg_cache_sbuf_queue.v:28.30-28.35"]
+   ],
+   "bsg_dff": [
+    ["no_reset", "data_r", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [203:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [2:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [336:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [3:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [3:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [46:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [479:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [4:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [63:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [65:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [66:0]", "bsg_dff.v:13.22-13.28"],
+    ["no_reset", "data_r [71:0]", "bsg_dff.v:13.22-13.28"]
+   ],
+   "bsg_dff_en": [
+    ["no_reset", "data_r", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [114:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [127:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [14:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [14:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [167:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [183:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [212:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [22:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [25:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [26:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [34:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [35:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [3:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [4:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [511:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [63:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [63:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [63:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [64:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [65:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [68:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [6:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [7:0]", "bsg_dff_en.v:18.23-18.29"],
+    ["no_reset", "data_r [95:0]", "bsg_dff_en.v:18.23-18.29"]
+   ],
+   "bsg_dff_reset_half": [
+    ["no_reset", "data_r_nr", "bsg_dff_reset_half.v:24.32-24.41"],
+    ["no_reset", "data_r_pr", "bsg_dff_reset_half.v:24.43-24.52"]
+   ],
+   "bsg_idiv_iterative_controller": [
+    ["no_reset", "add_neg_last", "bsg_idiv_iterative_controller.v:47.8-47.20"],
+    ["no_reset", "q_neg", "bsg_idiv_iterative_controller.v:44.8-44.13"],
+    ["no_reset", "r_neg", "bsg_idiv_iterative_controller.v:45.8-45.13"]
+   ],
+   "bsg_mem_1r1w_sync_synth": [
+    ["no_reset", "nz.r_addr_r [10:0]", ""],
+    ["no_reset", "nz.r_addr_r [5:0]", ""]
+   ],
+   "bsg_mem_1rw_sync_mask_write_bit_synth": [
+    ["no_reset", "nz.addr_r [5:0]", ""],
+    ["no_reset", "nz.addr_r [5:0]", ""],
+    ["no_reset", "nz.addr_r [5:0]", ""],
+    ["no_reset", "nz.addr_r [6:0]", ""],
+    ["no_reset", "nz.addr_r [6:0]", ""]
+   ],
+   "bsg_mem_1rw_sync_synth": [
+    ["no_reset", "nz.addr_r [8:0]", ""],
+    ["no_reset", "nz.addr_r [8:0]", ""],
+    ["no_reset", "nz.addr_r [9:0]", ""]
+   ],
+   "bsg_mem_2r1w_sync_synth": [
+    ["no_reset", "nz.r0_addr_r [4:0]", ""],
+    ["no_reset", "nz.r1_addr_r [4:0]", ""]
+   ],
+   "bsg_mem_3r1w_sync_synth": [
+    ["no_reset", "nz.r0_addr_r [4:0]", ""],
+    ["no_reset", "nz.r1_addr_r [4:0]", ""],
+    ["no_reset", "nz.r2_addr_r [4:0]", ""]
+   ],
+   "bsg_strobe": [
+    ["no_reset", "strobe_r_o", "bsg_strobe.v:38.20-38.30"]
    ]
   },
   "dftscore": {
@@ -2091,122 +2207,6 @@
     ["unused", "roundingMode_minMag", "HardFloat_rawFN.v:122.10-122.29"],
     ["unused", "roundingMode_minMag", "HardFloat_rawFN.v:122.10-122.29"],
     ["unused", "roundingMode_minMag", "HardFloat_rawFN.v:122.10-122.29"]
-   ]
-  },
-  "xctrl": {
-   "bp_me_cce_to_cache": [
-    ["unreset_control", "resp_data_r [0]", "bp_me_cce_to_cache.sv:266.61-266.72"],
-    ["unreset_self", "resp_data_r [511:0]", "bp_me_cce_to_cache.sv:266.61-266.72"],
-    ["unreset_control", "resp_data_r [511:1]", "bp_me_cce_to_cache.sv:266.61-266.72"]
-   ],
-   "bsg_cache_sbuf_queue": [
-    ["unreset_control", "el0_r [0]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [100]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [101]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [102]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [103]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [104]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [105]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [106]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [10]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [11]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [12]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [13]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [14]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [15]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [16]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [17]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [18]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [19]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [1]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [20]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [21]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [22]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [23]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [24]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [25]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [26]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [27]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [28]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [29]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [2]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [30]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [31]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [32]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [33]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [34]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [35]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [36]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [37]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [38]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [39]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [3]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [40]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [41]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [42]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [43]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [44]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [45]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [46]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [47]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [48]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [49]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [4]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [50]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [51]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [52]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [53]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [54]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [55]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [56]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [57]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [58]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [59]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [5]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [60]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [61]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [62]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [63]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [64]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [65]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [66]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [67]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [68]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [69]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [6]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [70]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [71]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [72]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [73]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [74]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [75]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [76]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [77]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [78]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [79]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [7]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [80]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [81]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [82]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [83]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [84]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [85]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [86]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [87]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [88]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [89]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [8]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [90]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [91]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [92]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [93]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [94]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [95]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [96]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [97]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [98]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [99]", "bsg_cache_sbuf_queue.v:28.23-28.28"],
-    ["unreset_control", "el0_r [9]", "bsg_cache_sbuf_queue.v:28.23-28.28"]
    ]
   },
   "xsource": {

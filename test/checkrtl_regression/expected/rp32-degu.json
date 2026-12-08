@@ -2,11 +2,11 @@
  "core": "rp32-degu",
  "status": "ok",
  "top": "r5p_degu_soc_top",
- "violations": 397,
+ "violations": 409,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 72,
- "rules": {"depth": 8, "dftscore": 6, "dftx": 46, "rststyle": 1, "stuck": 7, "testability": 99, "undriven": 1, "unused": 198, "xctrl": 5, "xsource": 26},
+ "rules": {"depth": 8, "dftnoreset": 16, "dftscore": 6, "dftx": 46, "rststyle": 1, "stuck": 7, "testability": 99, "undriven": 1, "unused": 198, "xctrl": 1, "xsource": 26},
  "findings": {
   "depth": {
    "r5p_degu": [
@@ -30,6 +30,32 @@
    ],
    "tcb_lite_lib_register_request": [
     ["path", "man.req [24]", "tcb_lite_if.sv:64.11-64.14"]
+   ]
+  },
+  "dftnoreset": {
+   "r5p_degu_soc_top": [
+    ["no_reset", "tcb_ifm.dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_ifm.dly[1].trn_tmp", ""],
+    ["no_reset", "tcb_ifu.dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_ifu.dly[1].trn_tmp", ""],
+    ["no_reset", "tcb_lsd[0].dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_lsd[0].dly[1].trn_tmp", ""],
+    ["no_reset", "tcb_lsd[1].dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_lsd[1].dly[1].trn_tmp", ""],
+    ["no_reset", "tcb_lsm.dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_lsm.dly[1].trn_tmp", ""],
+    ["no_reset", "tcb_lsu.dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_lsu.dly[1].trn_tmp", ""]
+   ],
+   "r5p_soc_memory": [
+    ["no_reset", "sub.rsp [34:3]", "tcb_lite_if.sv:65.11-65.14"],
+    ["no_reset", "sub.rsp [34:3]", "tcb_lite_if.sv:65.11-65.14"]
+   ],
+   "tcb_dev_uart_des": [
+    ["no_reset", "shf_dat [8:0]", "tcb_dev_uart_des.sv:55.25-55.32"]
+   ],
+   "tcb_lite_lib_register_request": [
+    ["no_reset", "man.req [75:0]", "tcb_lite_if.sv:64.11-64.14"]
    ]
   },
   "dftscore": {
@@ -500,10 +526,6 @@
   },
   "xctrl": {
    "r5p_degu_soc_top": [
-    ["unreset_control", "tcb_ifu.dly[1].req_tmp [39:38]", ""],
-    ["unreset_self", "tcb_ifu.dly[1].req_tmp [39:38]", ""],
-    ["unreset_control", "tcb_ifu.dly[1].req_tmp [72]", ""],
-    ["unreset_control", "tcb_lsd[0].dly[1].req_tmp [39:38]", ""],
     ["unreset_self", "tcb_lsd[0].dly[1].req_tmp [39:38]", ""]
    ]
   },

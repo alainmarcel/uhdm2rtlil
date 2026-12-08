@@ -2,11 +2,11 @@
  "core": "biriscv",
  "status": "ok",
  "top": "riscv_top",
- "violations": 352,
+ "violations": 357,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 78,
- "rules": {"depth": 9, "dftscore": 6, "dftx": 7, "rststyle": 9, "testability": 160, "unused": 161},
+ "rules": {"depth": 9, "dftnoreset": 5, "dftscore": 6, "dftx": 7, "rststyle": 9, "testability": 160, "unused": 161},
  "findings": {
   "depth": {
    "biriscv_exec": [
@@ -33,6 +33,21 @@
    ],
    "fetch_fifo": [
     ["path", "count_q [0]", "biriscv_decode.v:337.22-337.29"]
+   ]
+  },
+  "dftnoreset": {
+   "dcache_core_data_ram": [
+    ["no_reset", "ram_read0_q [31:0]", "dcache_core_data_ram.v:55.12-55.23"],
+    ["no_reset", "ram_read1_q [31:0]", "dcache_core_data_ram.v:56.12-56.23"]
+   ],
+   "dcache_core_tag_ram": [
+    ["no_reset", "ram_read0_q [20:0]", "dcache_core_tag_ram.v:52.12-52.23"]
+   ],
+   "icache_data_ram": [
+    ["no_reset", "ram_read_q [63:0]", "icache_data_ram.v:47.14-47.24"]
+   ],
+   "icache_tag_ram": [
+    ["no_reset", "ram_read_q [19:0]", "icache_tag_ram.v:47.14-47.24"]
    ]
   },
   "dftscore": {

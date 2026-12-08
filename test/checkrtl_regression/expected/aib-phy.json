@@ -2,11 +2,11 @@
  "core": "aib-phy",
  "status": "ok",
  "top": "aib_phy_top",
- "violations": 27737,
+ "violations": 27742,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 38,
- "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 40, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftrst": 55, "dftscan": 9451, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 8, "unused": 417, "xctrl": 7, "xsource": 5},
+ "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 40, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftnoreset": 10, "dftrst": 55, "dftscan": 9451, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 8, "unused": 417, "xctrl": 2, "xsource": 5},
  "findings": {
   "cdc": {
    "DFF": [
@@ -1874,6 +1874,30 @@
   "dftlatch": {
    "aibio_dqs_dcs_cbb": [
     ["data", "ck_in", "aibio_dqs_dcs_cbb.sv:39.5-39.10"]
+   ]
+  },
+  "dftnoreset": {
+   "aib_adapter": [
+    ["no_reset", "data_in_f_r [319:0]", "aib_adapter.v:169.16-169.27"],
+    ["no_reset", "data_in_r [79:0]", "aib_adapter.v:168.16-168.25"]
+   ],
+   "aib_bscan": [
+    ["no_reset", "rx_nreg", "aib_bscan.v:27.13-27.20"],
+    ["no_reset", "rx_reg", "aib_bscan.v:26.13-26.19"],
+    ["no_reset", "tx_reg [1:0]", "aib_bscan.v:25.13-25.19"]
+   ],
+   "aibio_adc_cbb": [
+    ["no_reset", "inp_int", "aibio_adc_cbb.sv:39.7-39.14"]
+   ],
+   "aibio_dll_top": [
+    ["no_reset", "clkp_posedge_cnt [31:0]", "aibio_dll_top.sv:90.9-90.25"]
+   ],
+   "aibio_lock_detector": [
+    ["no_reset", "flag_lock", "aibio_lock_detector.sv:29.7-29.16"],
+    ["no_reset", "time_diff_latch [63:0]", "aibio_lock_detector.sv:28.6-28.21"]
+   ],
+   "phase_adjust_fsm": [
+    ["no_reset", "phase_detect_ff", "phase_adjust_fsm.v:38.18-38.33"]
    ]
   },
   "dftrst": {
@@ -6843,15 +6867,8 @@
    ]
   },
   "xctrl": {
-   "aib_bscan": [
-    ["unreset_self", "rx_reg", "aib_bscan.v:26.13-26.19"],
-    ["unreset_control", "tx_reg [0]", "aib_bscan.v:25.13-25.19"],
-    ["unreset_self", "tx_reg [1:0]", "aib_bscan.v:25.13-25.19"],
-    ["unreset_control", "tx_reg [1]", "aib_bscan.v:25.13-25.19"]
-   ],
    "aibio_dll_top": [
-    ["unreset_control", "clkp_posedge_cnt [31:0]", "aibio_dll_top.sv:90.9-90.25"],
-    ["unreset_self", "clkp_posedge_cnt [31:0]", "aibio_dll_top.sv:90.9-90.25"]
+    ["unreset_control", "clkp_posedge_cnt [31:0]", "aibio_dll_top.sv:90.9-90.25"]
    ],
    "aibio_lock_detector": [
     ["unreset_control", "flag_lock", "aibio_lock_detector.sv:29.7-29.16"]

@@ -2,11 +2,11 @@
  "core": "caliptra-ss",
  "status": "ok",
  "top": "caliptra_ss_top_w_stub",
- "violations": 15660,
+ "violations": 15677,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 43,
- "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftrst": 7, "dftscan": 2929, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "oneclock": 1, "portwidth": 31, "rdc": 62, "reconv": 63, "rststyle": 429, "rstsync": 7, "stuck": 30, "testability": 4074, "undriven": 73, "unused": 3943, "xctrl": 20},
+ "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftnoreset": 63, "dftrst": 7, "dftscan": 2929, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "oneclock": 1, "portwidth": 19, "rdc": 62, "reconv": 63, "rststyle": 429, "rstsync": 7, "stuck": 30, "testability": 4066, "undriven": 76, "unused": 3934},
  "findings": {
   "cdc": {
    "abr_add_sub_mod": [
@@ -3153,6 +3153,95 @@
     ["internal", "wdt_error_t1_intr_serviced", "soc_ifc_top.sv:343.7-343.33"]
    ]
   },
+  "dftnoreset": {
+   "abr_seq": [
+    ["no_reset", "data_o_rom [88:0]", "abr_seq.sv:37.21-37.31"]
+   ],
+   "aes_clp_reg": [
+    ["no_reset", "field_storage [538:251]", "aes_clp_reg.sv:623.21-623.34"]
+   ],
+   "axi_sub_rd": [
+    ["no_reset", "txn_xfer_ctx[1] [42:0]", "axi_sub_rd.sv:120.26-120.38"]
+   ],
+   "caliptra_prim_fifo_async_simple": [
+    ["no_reset", "data_q [33:0]", "caliptra_prim_fifo_async_simple.sv:83.21-83.27"],
+    ["no_reset", "data_q [65:0]", "caliptra_prim_fifo_async_simple.sv:83.21-83.27"]
+   ],
+   "caliptra_prim_fifo_sync": [
+    ["no_reset", "gen_normal_fifo.storage [1023:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [105:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [110:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [1154:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [1192:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [128:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [128:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [134:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [16:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [19:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [2047:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [2047:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [2047:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [255:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [2591:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [367:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [383:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [390:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [39:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [4095:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [417:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [4:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [511:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [551:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [552:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [63:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [63:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [6:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [719:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [774:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [7:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [808:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [9:0]", ""]
+   ],
+   "csrng_state_db": [
+    ["no_reset", "internal_states_q [1253:0]", "csrng_state_db.sv:102.35-102.52"]
+   ],
+   "css_mcu0_rvjtag_tap": [
+    ["no_reset", "tdo", "css_mcu0_rvjtag_tap.v:24.21-24.24"]
+   ],
+   "mci_reg": [
+    ["no_reset", "field_storage [7924:7921]", "mci_reg.sv:6344.21-6344.34"]
+   ],
+   "prim_generic_ram_1p": [
+    ["no_reset", "rdata_o [127:0]", "prim_generic_ram_1p.sv:24.28-24.35"],
+    ["no_reset", "rdata_o [63:0]", "prim_generic_ram_1p.sv:24.28-24.35"]
+   ],
+   "rvjtag_tap": [
+    ["no_reset", "tdo", "rvjtag_tap.v:24.21-24.24"]
+   ],
+   "soc_ifc_reg": [
+    ["no_reset", "field_storage [1004:749]", "soc_ifc_reg.sv:2656.21-2656.34"],
+    ["no_reset", "field_storage [6010:6009]", "soc_ifc_reg.sv:2656.21-2656.34"]
+   ],
+   "usb_ocp_recovery_top": [
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1008.11-1008.24"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1008.28-1008.53"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1029.11-1029.24"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1029.28-1029.59"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1031.15-1031.40"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1032.15-1032.47"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1033.15-1033.43"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1034.15-1034.44"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1038.11-1038.24"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1040.14-1040.46"],
+    ["no_reset", "$past$$", "usb_ocp_recovery_top.sv:1041.15-1041.40"],
+    ["no_reset", "$past$$ [7:0]", "usb_ocp_recovery_top.sv:1030.15-1030.38"],
+    ["no_reset", "$past$$ [7:0]", "usb_ocp_recovery_top.sv:1030.15-1030.38"],
+    ["no_reset", "$past$$ [7:0]", "usb_ocp_recovery_top.sv:1039.15-1039.38"],
+    ["no_reset", "$past$$ [7:0]", "usb_ocp_recovery_top.sv:1039.15-1039.38"],
+    ["no_reset", "$past$$ [7:0]", "usb_ocp_recovery_top.sv:1042.37-1042.70"],
+    ["no_reset", "$past$$ [7:0]", "usb_ocp_recovery_top.sv:1042.37-1042.70"]
+   ]
+  },
   "dftrst": {
    "caliptra_ss_top": [
     ["internal", "caliptra_ss_otp_state_valid_d", "caliptra_ss_top.sv:1415.11-1415.40"]
@@ -3678,12 +3767,12 @@
     ["reset", "txn_err", "axi_sub_wr.sv:119.26-119.33"]
    ],
    "axi_to_ahb": [
-    ["reset", "active_ctx_q [14:0]", "axi_to_ahb.sv:241.24-241.36"],
-    ["reset", "beat_addr_q", "axi_to_ahb.sv:243.24-243.35"],
+    ["reset", "active_ctx_q [52:0]", "axi_to_ahb.sv:241.24-241.36"],
+    ["reset", "beat_addr_q [31:0]", "axi_to_ahb.sv:243.24-243.35"],
     ["reset", "beat_cnt_q [7:0]", "axi_to_ahb.sv:242.24-242.34"],
     ["reset", "fsm_q [2:0]", "axi_to_ahb.sv:238.17-238.22"],
     ["reset", "resp_accum_q [1:0]", "axi_to_ahb.sv:246.24-246.36"],
-    ["reset", "resp_id_q", "axi_to_ahb.sv:247.24-247.33"],
+    ["reset", "resp_id_q [7:0]", "axi_to_ahb.sv:247.24-247.33"],
     ["reset", "rr_last_was_write_q", "axi_to_ahb.sv:264.11-264.30"]
    ],
    "boot_flow_monitor": [
@@ -4396,22 +4485,22 @@
   },
   "dftscore": {
    "caliptra_ss_top_w_stub": [
-    ["design", "cptra_ss_clk_i", "caliptra_ss_top_w_stub.sv:34.17-34.31", "score 43, scan 0.09 (33088 of 350852 bits), controllability 0.83, observability 0.70, modules 1440"]
+    ["design", "cptra_ss_clk_i", "caliptra_ss_top_w_stub.sv:34.17-34.31", "score 43, scan 0.10 (34628 of 352696 bits), controllability 0.83, observability 0.70, modules 1439"]
    ],
    "doe_key_mem": [
-    ["module", "key_mem[0] [0]", "doe_key_mem.sv:76.17-76.24", "score 5, rank 3 of 1440, 2192 of 2192 flip-flop bits are off scan (dftclk 2192, dftrst 2192, dftx 0), controllability 0.09, observability 0.10"]
+    ["module", "key_mem[0] [0]", "doe_key_mem.sv:76.17-76.24", "score 5, rank 3 of 1439, 2192 of 2192 flip-flop bits are off scan (dftclk 2192, dftrst 2192, dftx 0), controllability 0.09, observability 0.10"]
    ],
    "ecc_ram_tdp_file": [
-    ["module", "mem[0] [0]", "ecc_ram_tdp_file.sv:48.29-48.32", "score 1, rank 1 of 1440, 25344 of 25344 flip-flop bits are off scan (dftclk 25344, dftrst 25344, dftx 0), controllability 0.03, observability 0.00"]
+    ["module", "mem[0] [0]", "ecc_ram_tdp_file.sv:48.29-48.32", "score 1, rank 1 of 1439, 25344 of 25344 flip-flop bits are off scan (dftclk 25344, dftrst 25344, dftx 0), controllability 0.03, observability 0.00"]
    ],
    "edge_detector": [
-    ["module", "check_in_progress", "edge_detector.sv:29.9-29.26", "score 7, rank 5 of 1440, 22 of 22 flip-flop bits are off scan (dftclk 0, dftrst 22, dftx 0), controllability 0.19, observability 0.09"]
+    ["module", "check_in_progress", "edge_detector.sv:29.9-29.26", "score 7, rank 5 of 1439, 22 of 22 flip-flop bits are off scan (dftclk 0, dftrst 22, dftx 0), controllability 0.19, observability 0.09"]
    ],
    "sib_mem": [
-    ["module", "rdata_o [0]", "sib_mem.sv:31.50-31.57", "score 4, rank 2 of 1440, 528 of 528 flip-flop bits are off scan (dftclk 528, dftrst 528, dftx 0), controllability 0.03, observability 0.12"]
+    ["module", "rdata_o [0]", "sib_mem.sv:31.50-31.57", "score 4, rank 2 of 1439, 528 of 528 flip-flop bits are off scan (dftclk 528, dftrst 528, dftx 0), controllability 0.03, observability 0.12"]
    ],
    "skencode": [
-    ["module", "buffer [0]", "skencode.sv:81.18-81.24", "score 6, rank 4 of 1440, 247 of 247 flip-flop bits are off scan (dftclk 247, dftrst 247, dftx 0), controllability 0.08, observability 0.16"]
+    ["module", "buffer [0]", "skencode.sv:81.18-81.24", "score 6, rank 4 of 1439, 247 of 247 flip-flop bits are off scan (dftclk 247, dftrst 247, dftx 0), controllability 0.08, observability 0.16"]
    ]
   },
   "dftx": {
@@ -4502,20 +4591,6 @@
     ["truncated", "Gen_dccm_enable.ld_sec_addr_hi_rff.dout", ""],
     ["truncated", "Gen_dccm_enable.ld_sec_addr_lo_rff.din", ""],
     ["truncated", "Gen_dccm_enable.ld_sec_addr_lo_rff.dout", ""]
-   ],
-   "ip_xxx_3511_hs_mem_compound_wrapper": [
-    ["truncated", "combo_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:248.16-248.32"],
-    ["truncated", "combo_ahb_hwdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:245.16-245.32"],
-    ["truncated", "combo_ahb_system_haddr [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:239.36-239.58"],
-    ["truncated", "dev0_mem_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:262.16-262.35"],
-    ["truncated", "dev0_mem_ahb_hwdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:259.16-259.35"],
-    ["truncated", "dev0_mem_ahb_system_haddr [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:253.39-253.64"],
-    ["truncated", "dev1_csr_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:276.16-276.35"],
-    ["truncated", "dev1_csr_ahb_hwdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:273.16-273.35"],
-    ["truncated", "dev1_csr_ahb_system_haddr [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:267.39-267.64"],
-    ["truncated", "dev1_mem_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:292.16-292.35"],
-    ["truncated", "dev1_mem_ahb_hwdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:289.16-289.35"],
-    ["truncated", "dev1_mem_ahb_system_haddr [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:283.39-283.64"]
    ],
    "kmac_app": [
     ["input", "u_appid_arb.data_i", ""]
@@ -6133,13 +6208,10 @@
     ["observability", "wsel [0]", "axi_adapter.sv:55.26-55.30", "0.026, SCOAP 40"]
    ],
    "axi_addr": [
-    ["controllability", "aligned_addr", "axi_addr.v:76.48-76.60", "0.8, SCOAP 6 for a 0 and 6 for a 1"],
     ["controllability", "aligned_addr [0]", "axi_addr.v:76.48-76.60", "0.92, SCOAP 6 for a 0 and 6 for a 1"],
     ["controllability", "aligned_addr [0]", "axi_addr.v:76.48-76.60", "0.92, SCOAP 6 for a 0 and 6 for a 1"],
     ["controllability", "aligned_addr [0]", "axi_addr.v:76.48-76.60", "0.92, SCOAP 6 for a 0 and 6 for a 1"],
     ["controllability", "aligned_addr [0]", "axi_addr.v:76.48-76.60", "0.92, SCOAP 6 for a 0 and 6 for a 1"],
-    ["controllability", "crossblk_addr", "axi_addr.v:76.33-76.46", "0.8, SCOAP 9 for a 0 and 9 for a 1"],
-    ["observability", "i_burst [0]", "axi_addr.v:60.49-60.56", "0.12, SCOAP 7"],
     ["observability", "i_burst [0]", "axi_addr.v:60.49-60.56", "0.12, SCOAP 7"],
     ["observability", "i_burst [0]", "axi_addr.v:60.49-60.56", "0.12, SCOAP 7"],
     ["observability", "i_burst [0]", "axi_addr.v:60.49-60.56", "0.12, SCOAP 7"],
@@ -6148,13 +6220,10 @@
     ["observability", "i_size [0]", "axi_addr.v:59.49-59.55", "0.19, SCOAP 7"],
     ["observability", "i_size [0]", "axi_addr.v:59.49-59.55", "0.19, SCOAP 7"],
     ["observability", "i_size [0]", "axi_addr.v:59.49-59.55", "0.19, SCOAP 7"],
-    ["observability", "i_size [0]", "axi_addr.v:59.49-59.55", "0.19, SCOAP 8"],
-    ["controllability", "increment", "axi_addr.v:75.44-75.53", "0.12, SCOAP 10 for a 0 and 10 for a 1"],
     ["controllability", "increment [0]", "axi_addr.v:75.44-75.53", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
     ["controllability", "increment [0]", "axi_addr.v:75.44-75.53", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
     ["controllability", "increment [0]", "axi_addr.v:75.44-75.53", "0.81, SCOAP 4 for a 0 and 6 for a 1"],
     ["controllability", "increment [4]", "axi_addr.v:75.44-75.53", "0.00028, SCOAP 4 for a 0 and inf for a 1"],
-    ["observability", "wrap_mask", "axi_addr.v:75.33-75.42", "0.19, SCOAP 13"],
     ["observability", "wrap_mask [0]", "axi_addr.v:75.33-75.42", "0.17, SCOAP 13"],
     ["observability", "wrap_mask [0]", "axi_addr.v:75.33-75.42", "0.17, SCOAP 13"],
     ["observability", "wrap_mask [0]", "axi_addr.v:75.33-75.42", "0.17, SCOAP 13"],
@@ -6275,12 +6344,12 @@
     ["controllability", "txn_final_beat", "axi_sub_wr.sv:120.26-120.40", "0.54, SCOAP 2 for a 0 and 7 for a 1"]
    ],
    "axi_to_ahb": [
-    ["observability", "aw_fifo_rdata [1]", "axi_to_ahb.sv:140.27-140.40", "2.5e-09, SCOAP 26"],
-    ["observability", "aw_head [1]", "axi_to_ahb.sv:223.24-223.31", "2.5e-09, SCOAP 26"],
+    ["observability", "aw_fifo_rdata [8]", "axi_to_ahb.sv:140.27-140.40", "2.5e-09, SCOAP 26"],
+    ["observability", "aw_head [8]", "axi_to_ahb.sv:223.24-223.31", "2.5e-09, SCOAP 26"],
     ["controllability", "b_resp_wdata [0]", "axi_to_ahb.sv:323.26-323.38", "4.1e-12, SCOAP 2 for a 0 and inf for a 1"],
     ["controllability", "grant_rd", "axi_to_ahb.sv:372.11-372.19", "1.7e-07, SCOAP 2 for a 0 and 5 for a 1"],
     ["observability", "grant_wr", "axi_to_ahb.sv:372.21-372.29", "1.3e-09, SCOAP 16"],
-    ["controllability", "r_resp_wdata [1]", "axi_to_ahb.sv:280.26-280.38", "7.7e-50, SCOAP 2 for a 0 and inf for a 1"]
+    ["controllability", "r_resp_wdata [32]", "axi_to_ahb.sv:280.26-280.38", "7.7e-50, SCOAP 2 for a 0 and inf for a 1"]
    ],
    "barrett_reduction": [
     ["observability", "r_est [12]", "barrett_reduction.sv:37.37-37.42", "0.25, SCOAP 16058"],
@@ -6593,9 +6662,9 @@
     ["controllability", "gen_normal_fifo.fifo_incr_wptr", "", "0.34, SCOAP 3 for a 0 and 34 for a 1"],
     ["controllability", "gen_normal_fifo.fifo_incr_wptr", "", "0.34, SCOAP 3 for a 0 and 34 for a 1"],
     ["controllability", "gen_normal_fifo.fifo_incr_wptr", "", "0.34, SCOAP 3 for a 0 and 34 for a 1"],
-    ["observability", "gen_normal_fifo.fifo_rptr", "", "0.12, SCOAP 3156"],
+    ["observability", "gen_normal_fifo.fifo_rptr", "", "0.12, SCOAP 10984"],
     ["observability", "gen_normal_fifo.fifo_rptr", "", "0.14, SCOAP 1100"],
-    ["observability", "gen_normal_fifo.fifo_rptr", "", "0.14, SCOAP 688"],
+    ["observability", "gen_normal_fifo.fifo_rptr", "", "0.14, SCOAP 2130"],
     ["observability", "gen_normal_fifo.fifo_rptr", "", "0.19, SCOAP 6659"],
     ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.12, SCOAP 1077474"],
     ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.12, SCOAP 12546"],
@@ -6606,13 +6675,13 @@
     ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.12, SCOAP 59330"],
     ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.12, SCOAP 61586"],
     ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.14, SCOAP 143446"],
-    ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.14, SCOAP 2127"],
+    ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.14, SCOAP 15087"],
+    ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.14, SCOAP 17517"],
     ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.14, SCOAP 538854"],
     ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.14, SCOAP 764902"],
-    ["observability", "gen_normal_fifo.fifo_rptr [0]", "", "0.14, SCOAP 912"],
-    ["observability", "gen_normal_fifo.fifo_wptr", "", "0.0061, SCOAP 3237"],
+    ["observability", "gen_normal_fifo.fifo_wptr", "", "0.0061, SCOAP 11103"],
     ["observability", "gen_normal_fifo.fifo_wptr", "", "0.0069, SCOAP 1171"],
-    ["observability", "gen_normal_fifo.fifo_wptr", "", "0.0069, SCOAP 757"],
+    ["observability", "gen_normal_fifo.fifo_wptr", "", "0.0069, SCOAP 2206"],
     ["observability", "gen_normal_fifo.fifo_wptr", "", "0.0092, SCOAP 6757"],
     ["observability", "gen_normal_fifo.fifo_wptr", "", "0.012, SCOAP 6754"],
     ["observability", "gen_normal_fifo.fifo_wptr", "", "0.012, SCOAP 958"],
@@ -6627,8 +6696,8 @@
     ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0044, SCOAP 765196"],
     ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0046, SCOAP 61762"],
     ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0051, SCOAP 143680"],
-    ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0062, SCOAP 1012"],
-    ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0062, SCOAP 2230"],
+    ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0062, SCOAP 15222"],
+    ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0062, SCOAP 17658"],
     ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.0079, SCOAP 539106"],
     ["observability", "gen_normal_fifo.fifo_wptr [0]", "", "0.011, SCOAP 156254"],
     ["controllability", "gen_normal_fifo.rdata_int [0]", "", "0.0038, SCOAP 260 for a 0 and 553 for a 1"],
@@ -6695,7 +6764,7 @@
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.016, SCOAP 59532"],
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.016, SCOAP 650"],
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.019, SCOAP 61762"],
-    ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.024, SCOAP 3237"],
+    ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.024, SCOAP 11103"],
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.031, SCOAP 38"],
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.031, SCOAP 38"],
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.031, SCOAP 38"],
@@ -6714,6 +6783,12 @@
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.062, SCOAP 36"],
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.062, SCOAP 36"],
     ["observability", "wdata_i [0]", "caliptra_prim_fifo_sync.sv:26.27-26.34", "0.19, SCOAP 7"],
+    ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
+    ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
+    ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
+    ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
+    ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
+    ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
     ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
     ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
     ["observability", "wvalid_i", "caliptra_prim_fifo_sync.sv:24.27-24.35", "0.12, SCOAP 33"],
@@ -6772,11 +6847,14 @@
     ["undriven", "dev0_csr_hrdata [31:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:303.16-303.31"],
     ["undriven", "dev0_csr_hresp [1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:305.15-305.29"],
     ["undriven", "dev0_mem_a [12:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:119.43-119.53"],
+    ["undriven", "dev0_mem_ahb_hrdata [31:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:262.16-262.35"],
     ["undriven", "dev0_mem_ahb_hresp [1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:264.15-264.33"],
     ["undriven", "dev0_mem_bsel [63:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:121.23-121.36"],
     ["undriven", "dev0_mem_d [63:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:117.23-117.33"],
+    ["undriven", "dev1_csr_ahb_hrdata [31:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:276.16-276.35"],
     ["undriven", "dev1_csr_ahb_hresp [1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:278.15-278.33"],
     ["undriven", "dev1_mem_a [12:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:129.43-129.53"],
+    ["undriven", "dev1_mem_ahb_hrdata [31:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:292.16-292.35"],
     ["undriven", "dev1_mem_ahb_hresp [1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:294.15-294.33"],
     ["undriven", "dev1_mem_bsel [63:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:131.23-131.36"],
     ["undriven", "dev1_mem_d [63:1]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:127.23-127.33"],
@@ -7282,32 +7360,26 @@
    "axi_to_ahb": [
     ["unused", "ahb_rd_beat_done", "axi_to_ahb.sv:362.11-362.27"],
     ["unused", "ahb_wr_beat_done", "axi_to_ahb.sv:363.11-363.27"],
-    ["unused", "axi_r.araddr [31:1]", "axi_if.sv:24.36-24.42"],
     ["unused", "axi_r.arcache [3:0]", "axi_if.sv:31.36-31.43"],
-    ["unused", "axi_r.arid [7:1]", "axi_if.sv:29.36-29.40"],
     ["unused", "axi_r.arlock", "axi_if.sv:30.36-30.42"],
     ["unused", "axi_r.arprot [2:0]", "axi_if.sv:32.36-32.42"],
     ["unused", "axi_r.arqos [3:0]", "axi_if.sv:33.36-33.41"],
     ["unused", "axi_r.arregion [3:0]", "axi_if.sv:34.36-34.44"],
     ["unused", "axi_r.aruser [31:0]", "axi_if.sv:28.36-28.42"],
-    ["unused", "axi_w.awaddr [31:1]", "axi_if.sv:48.36-48.42"],
     ["unused", "axi_w.awcache [3:0]", "axi_if.sv:55.36-55.43"],
-    ["unused", "axi_w.awid [7:1]", "axi_if.sv:53.36-53.40"],
     ["unused", "axi_w.awlock", "axi_if.sv:54.36-54.42"],
     ["unused", "axi_w.awprot [2:0]", "axi_if.sv:56.36-56.42"],
     ["unused", "axi_w.awqos [3:0]", "axi_if.sv:57.36-57.41"],
     ["unused", "axi_w.awregion [3:0]", "axi_if.sv:58.36-58.44"],
     ["unused", "axi_w.awuser [31:0]", "axi_if.sv:52.36-52.42"],
-    ["unused", "axi_w.wdata [31:2]", "axi_if.sv:63.36-63.41"],
-    ["unused", "axi_w.wlast", "axi_if.sv:68.36-68.41"],
-    ["unused", "axi_w.wstrb [3:0]", "axi_if.sv:64.36-64.41"],
     ["unused", "axi_w.wuser [31:0]", "axi_if.sv:65.36-65.41"],
     ["unused", "w_beat_last", "axi_to_ahb.sv:215.23-215.34"],
-    ["unused", "w_beat_strb [1:0]", "axi_to_ahb.sv:216.23-216.34"],
-    ["unconnected", "w_fifo_rdata", "axi_to_ahb.sv:182.26-182.38"],
+    ["unused", "w_beat_strb [3:0]", "axi_to_ahb.sv:216.23-216.34"],
+    ["unconnected", "w_fifo_rdata [35:0]", "axi_to_ahb.sv:182.26-182.38"],
+    ["unused", "w_fifo_rdata_pack [36:32]", "axi_to_ahb.sv:186.45-186.62"],
     ["unconnected", "w_fifo_rready", "axi_to_ahb.sv:181.42-181.55"],
     ["unconnected", "w_fifo_rvalid", "axi_to_ahb.sv:181.27-181.40"],
-    ["unconnected", "w_fifo_wdata", "axi_to_ahb.sv:180.26-180.38"],
+    ["unconnected", "w_fifo_wdata [35:0]", "axi_to_ahb.sv:180.26-180.38"],
     ["unconnected", "w_fifo_wready", "axi_to_ahb.sv:179.42-179.55"]
    ],
    "barrett_reduction": [
@@ -7449,6 +7521,7 @@
     ["unused", "full_o", "caliptra_prim_fifo_sync.sv:32.27-32.33"],
     ["unused", "full_o", "caliptra_prim_fifo_sync.sv:32.27-32.33"],
     ["unused", "full_o", "caliptra_prim_fifo_sync.sv:32.27-32.33"],
+    ["unused", "rdata_o [36:32]", "caliptra_prim_fifo_sync.sv:30.27-30.34"],
     ["unused", "rst_ni", "caliptra_prim_fifo_sync.sv:20.27-20.33"],
     ["unused", "rst_ni", "caliptra_prim_fifo_sync.sv:20.27-20.33"],
     ["unused", "rst_ni", "caliptra_prim_fifo_sync.sv:20.27-20.33"],
@@ -7942,37 +8015,12 @@
     ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arprot [2:0]", "axi_if.sv:32.36-32.42"],
     ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arqos [3:0]", "axi_if.sv:33.36-33.41"],
     ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arregion [3:0]", "axi_if.sv:34.36-34.44"],
-    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arsize [2:0]", "axi_if.sv:26.36-26.42"]
-   ]
-  },
-  "xctrl": {
-   "aes_clp_reg": [
-    ["unreset_self", "field_storage [538:251]", "aes_clp_reg.sv:623.21-623.34"]
-   ],
-   "caliptra_prim_fifo_sync": [
-    ["unreset_self", "gen_normal_fifo.storage [1023:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [1154:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [14:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [2047:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [2047:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [2047:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [255:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [2591:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [367:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [4095:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [511:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [5:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [63:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [63:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [719:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [9:0]", ""]
-   ],
-   "csrng_state_db": [
-    ["unreset_self", "internal_states_q [1253:0]", "csrng_state_db.sv:102.35-102.52"]
-   ],
-   "soc_ifc_reg": [
-    ["unreset_self", "field_storage [1004:749]", "soc_ifc_reg.sv:2656.21-2656.34"]
+    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arsize [2:0]", "axi_if.sv:26.36-26.42"],
+    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.aruser [31:0]", "axi_if.sv:28.36-28.42"],
+    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arvalid", "axi_if.sv:35.36-35.43"],
+    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.rid [7:3]", "axi_if.sv:41.36-41.39"],
+    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.rready", "axi_if.sv:45.36-45.42"],
+    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.ruser [31:0]", "axi_if.sv:42.36-42.41"]
    ]
   }
  }

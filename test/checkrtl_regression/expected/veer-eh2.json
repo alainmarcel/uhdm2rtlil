@@ -2,11 +2,11 @@
  "core": "veer-eh2",
  "status": "ok",
  "top": "eh2_veer_wrapper",
- "violations": 1689,
+ "violations": 1694,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 41,
- "rules": {"cdc": 12, "clkedge": 1, "dead": 50, "depth": 164, "dftrst": 2, "dftscan": 52, "dftscore": 6, "dftx": 4, "portwidth": 4, "rdc": 4, "reconv": 8, "rststyle": 2, "testability": 439, "undriven": 64, "unused": 873, "xsource": 4},
+ "rules": {"cdc": 12, "clkedge": 1, "dead": 50, "depth": 164, "dftnoreset": 5, "dftrst": 2, "dftscan": 52, "dftscore": 6, "dftx": 4, "portwidth": 4, "rdc": 4, "reconv": 8, "rststyle": 2, "testability": 439, "undriven": 64, "unused": 873, "xsource": 4},
  "findings": {
   "cdc": {
    "rvdff": [
@@ -273,6 +273,21 @@
     ["path", "dout [5]", "beh_lib.sv:25.31-25.35"],
     ["path", "dout [8]", "beh_lib.sv:25.31-25.35"],
     ["path", "dout [9]", "beh_lib.sv:25.31-25.35"]
+   ]
+  },
+  "dftnoreset": {
+   "eh2_ram": [
+    ["no_reset", "Q [38:0]", "mem_lib.sv:96.28-96.29"],
+    ["no_reset", "Q [38:0]", "mem_lib.sv:96.28-96.29"]
+   ],
+   "ram_be_128x104": [
+    ["no_reset", "Q [103:0]", "mem_lib.sv:67.29-67.30"]
+   ],
+   "ram_be_512x284": [
+    ["no_reset", "Q [283:0]", "mem_lib.sv:67.29-67.30"]
+   ],
+   "rvjtag_tap": [
+    ["no_reset", "tdo", "rvjtag_tap.v:24.21-24.24"]
    ]
   },
   "dftrst": {

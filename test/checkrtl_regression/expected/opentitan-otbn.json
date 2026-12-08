@@ -2,11 +2,11 @@
  "core": "opentitan-otbn",
  "status": "ok",
  "top": "otbn",
- "violations": 766,
+ "violations": 828,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 92,
- "rules": {"dead": 4, "depth": 63, "dftscore": 6, "dftx": 4, "rststyle": 10, "testability": 521, "unused": 119, "xctrl": 39},
+ "rules": {"dead": 4, "depth": 63, "dftnoreset": 96, "dftscore": 6, "dftx": 4, "rststyle": 10, "testability": 521, "unused": 119, "xctrl": 5},
  "findings": {
   "dead": {
    "tlul_fifo_sync": [
@@ -129,6 +129,132 @@
    "prim_trivium": [
     ["path", "state_idx_q [0]", "prim_trivium.sv:116.42-116.53"],
     ["path", "state_q [0]", "prim_trivium.sv:111.35-111.42"]
+   ]
+  },
+  "dftnoreset": {
+   "otbn_alu_bignum": [
+    ["no_reset", "mod_intg_q [311:0]", "otbn_alu_bignum.sv:434.32-434.42"]
+   ],
+   "otbn_controller": [
+    ["no_reset", "insn_bignum_rd_addr_a_q [4:0]", "otbn_controller.sv:332.15-332.38"],
+    ["no_reset", "insn_bignum_rd_addr_b_q [4:0]", "otbn_controller.sv:332.40-332.63"],
+    ["no_reset", "insn_bignum_wr_addr_q [4:0]", "otbn_controller.sv:332.65-332.86"],
+    ["no_reset", "insn_fetch_req_addr_last [13:0]", "otbn_controller.sv:209.29-209.53"],
+    ["no_reset", "lsu_addr_saved_q [14:0]", "otbn_controller.sv:251.75-251.91"]
+   ],
+   "otbn_core": [
+    ["no_reset", "sec_wipe_wdr_addr_q [4:0]", "otbn_core.sv:335.30-335.49"],
+    ["no_reset", "sec_wipe_wdr_urnd_q", "otbn_core.sv:332.30-332.49"]
+   ],
+   "otbn_instruction_fetch": [
+    ["no_reset", "insn_fetch_resp_addr_q [13:0]", "otbn_instruction_fetch.sv:85.29-85.51"],
+    ["no_reset", "insn_prefetch_addr [13:0]", "otbn_instruction_fetch.sv:83.29-83.47"]
+   ],
+   "otbn_kmac_if": [
+    ["no_reset", "ispr_kmac_data_s0_q [311:0]", "otbn_kmac_if.sv:180.25-180.44"],
+    ["no_reset", "ispr_kmac_data_s1_q [311:0]", "otbn_kmac_if.sv:181.25-181.44"]
+   ],
+   "otbn_lsu": [
+    ["no_reset", "lsu_word_select [2:0]", "otbn_lsu.sv:89.29-89.44"]
+   ],
+   "otbn_mac_bignum": [
+    ["no_reset", "acc_intg_q [311:0]", "otbn_mac_bignum.sv:159.34-159.44"],
+    ["no_reset", "c_intg_q [155:0]", "otbn_mac_bignum.sv:190.35-190.43"],
+    ["no_reset", "tmp_intg_q [77:0]", "otbn_mac_bignum.sv:230.35-230.45"]
+   ],
+   "otbn_mai": [
+    ["no_reset", "ispr_mai_in0_s0_q [311:0]", "otbn_mai.sv:191.44-191.61"],
+    ["no_reset", "ispr_mai_in0_s1_q [311:0]", "otbn_mai.sv:192.44-192.61"],
+    ["no_reset", "ispr_mai_in1_s0_q [311:0]", "otbn_mai.sv:193.44-193.61"],
+    ["no_reset", "ispr_mai_in1_s1_q [311:0]", "otbn_mai.sv:194.44-194.61"],
+    ["no_reset", "ispr_mai_res_s0_q [311:0]", "otbn_mai.sv:195.44-195.61"],
+    ["no_reset", "ispr_mai_res_s1_q [311:0]", "otbn_mai.sv:196.44-196.61"]
+   ],
+   "otbn_rf_base_ff": [
+    ["no_reset", "g_rf_flops[10].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[11].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[12].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[13].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[14].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[15].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[16].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[17].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[18].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[19].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[20].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[21].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[22].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[23].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[24].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[25].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[26].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[27].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[28].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[29].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[2].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[30].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[31].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[3].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[4].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[5].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[6].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[7].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[8].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[9].rf_reg_q [38:0]", ""]
+   ],
+   "otbn_rf_bignum_ff": [
+    ["no_reset", "rf[0] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[10] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[11] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[12] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[13] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[14] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[15] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[16] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[17] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[18] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[19] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[1] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[20] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[21] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[22] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[23] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[24] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[25] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[26] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[27] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[28] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[29] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[2] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[30] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[31] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[3] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[4] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[5] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[6] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[7] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[8] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[9] [311:0]", "otbn_rf_bignum_ff.sv:39.23-39.25"]
+   ],
+   "otbn_rnd": [
+    ["no_reset", "rnd_data_q [255:0]", "otbn_rnd.sv:112.20-112.30"],
+    ["no_reset", "rnd_err_q", "otbn_rnd.sv:114.20-114.29"],
+    ["no_reset", "rnd_fips_q", "otbn_rnd.sv:113.21-113.31"],
+    ["no_reset", "urnd_data_q [388:0]", "otbn_rnd.sv:129.36-129.47"]
+   ],
+   "prim_edn_req": [
+    ["no_reset", "gen_rep_chk.word_data_q [31:0]", ""]
+   ],
+   "prim_fifo_sync": [
+    ["no_reset", "gen_normal_fifo.storage [255:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [15:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [39:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [4:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [6:0]", ""]
+   ],
+   "prim_ram_1p": [
+    ["no_reset", "rdata_o [311:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [38:0]", "prim_ram_1p.sv:25.28-25.35"]
    ]
   },
   "dftscore": {
@@ -994,62 +1120,16 @@
    ]
   },
   "xctrl": {
-   "otbn_alu_bignum": [
-    ["unreset_control", "mod_intg_q [126]", "otbn_alu_bignum.sv:434.32-434.42"],
-    ["unreset_control", "mod_intg_q [148:127]", "otbn_alu_bignum.sv:434.32-434.42"],
-    ["unreset_control", "mod_intg_q [187:156]", "otbn_alu_bignum.sv:434.32-434.42"],
-    ["unreset_control", "mod_intg_q [226:195]", "otbn_alu_bignum.sv:434.32-434.42"],
-    ["unreset_control", "mod_intg_q [265:234]", "otbn_alu_bignum.sv:434.32-434.42"],
-    ["unreset_control", "mod_intg_q [304:273]", "otbn_alu_bignum.sv:434.32-434.42"],
-    ["unreset_self", "mod_intg_q [311:0]", "otbn_alu_bignum.sv:434.32-434.42"],
-    ["unreset_control", "mod_intg_q [31:0]", "otbn_alu_bignum.sv:434.32-434.42"]
-   ],
    "otbn_controller": [
     ["unreset_control", "insn_fetch_req_addr_last [1:0]", "otbn_controller.sv:209.29-209.53"],
     ["unreset_control", "lsu_addr_saved_q [4:0]", "otbn_controller.sv:251.75-251.91"]
-   ],
-   "otbn_core": [
-    ["unreset_control", "sec_wipe_wdr_addr_q [4:0]", "otbn_core.sv:335.30-335.49"]
    ],
    "otbn_instruction_fetch": [
     ["unreset_control", "insn_prefetch_addr [13:0]", "otbn_instruction_fetch.sv:83.29-83.47"],
     ["unreset_self", "insn_prefetch_addr [13:0]", "otbn_instruction_fetch.sv:83.29-83.47"]
    ],
-   "otbn_kmac_if": [
-    ["unreset_self", "ispr_kmac_data_s0_q [311:0]", "otbn_kmac_if.sv:180.25-180.44"],
-    ["unreset_self", "ispr_kmac_data_s1_q [311:0]", "otbn_kmac_if.sv:181.25-181.44"]
-   ],
-   "otbn_mac_bignum": [
-    ["unreset_control", "acc_intg_q [109:105]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_control", "acc_intg_q [147:117]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_control", "acc_intg_q [148]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_self", "acc_intg_q [148]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_control", "acc_intg_q [187:156]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_self", "acc_intg_q [187:156]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_control", "acc_intg_q [226:195]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_self", "acc_intg_q [226:195]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_control", "acc_intg_q [265:234]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_self", "acc_intg_q [265:234]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_control", "acc_intg_q [304:273]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_self", "acc_intg_q [304:273]", "otbn_mac_bignum.sv:159.34-159.44"],
-    ["unreset_control", "tmp_intg_q [0]", "otbn_mac_bignum.sv:230.35-230.45"],
-    ["unreset_self", "tmp_intg_q [31:0]", "otbn_mac_bignum.sv:230.35-230.45"],
-    ["unreset_control", "tmp_intg_q [31:5]", "otbn_mac_bignum.sv:230.35-230.45"],
-    ["unreset_control", "tmp_intg_q [4:1]", "otbn_mac_bignum.sv:230.35-230.45"],
-    ["unreset_control", "tmp_intg_q [70:39]", "otbn_mac_bignum.sv:230.35-230.45"],
-    ["unreset_self", "tmp_intg_q [70:39]", "otbn_mac_bignum.sv:230.35-230.45"]
-   ],
-   "otbn_mai": [
-    ["unreset_self", "ispr_mai_in0_s0_q [311:0]", "otbn_mai.sv:191.44-191.61"],
-    ["unreset_self", "ispr_mai_in0_s1_q [311:0]", "otbn_mai.sv:192.44-192.61"],
-    ["unreset_self", "ispr_mai_in1_s0_q [311:0]", "otbn_mai.sv:193.44-193.61"],
-    ["unreset_self", "ispr_mai_in1_s1_q [311:0]", "otbn_mai.sv:194.44-194.61"]
-   ],
    "prim_edn_req": [
     ["unreset_control", "gen_rep_chk.word_data_q [31:0]", ""]
-   ],
-   "prim_fifo_sync": [
-    ["unreset_self", "gen_normal_fifo.storage [255:0]", ""]
    ]
   }
  }

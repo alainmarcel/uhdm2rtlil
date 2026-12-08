@@ -2,11 +2,11 @@
  "core": "hazard3",
  "status": "ok",
  "top": "hazard3_cpu_1port",
- "violations": 324,
+ "violations": 326,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 79,
- "rules": {"cdc": 130, "depth": 3, "dftscore": 6, "dftx": 4, "oneclock": 1, "rstsync": 1, "stuck": 21, "testability": 71, "unused": 86, "xsource": 1},
+ "rules": {"cdc": 130, "depth": 3, "dftnoreset": 2, "dftscore": 6, "dftx": 4, "oneclock": 1, "rstsync": 1, "stuck": 21, "testability": 71, "unused": 86, "xsource": 1},
  "findings": {
   "cdc": {
    "hazard3_core": [
@@ -165,6 +165,12 @@
    ],
    "hazard3_regfile_1w2r": [
     ["path", "rdata1 [0]", "hazard3_regfile_1w2r.v:18.26-18.32"]
+   ]
+  },
+  "dftnoreset": {
+   "hazard3_regfile_1w2r": [
+    ["no_reset", "rdata1 [31:0]", "hazard3_regfile_1w2r.v:18.26-18.32"],
+    ["no_reset", "rdata2 [31:0]", "hazard3_regfile_1w2r.v:21.26-21.32"]
    ]
   },
   "dftscore": {

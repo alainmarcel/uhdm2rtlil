@@ -2,11 +2,11 @@
  "core": "openc910",
  "status": "ok",
  "top": "rv_integration_platform",
- "violations": 13712,
+ "violations": 13820,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 35,
- "rules": {"cdc": 35, "cdcdup": 2, "clkedge": 2, "dead": 21, "depth": 18, "dftclk": 6, "dftrst": 13, "dftscan": 8427, "dftscore": 6, "dftx": 237, "fsm": 2, "latch": 1, "multidriven": 2, "oneclock": 2, "rdc": 213, "reconv": 1, "rstenable": 9, "rststyle": 412, "stuck": 25, "testability": 2233, "unused": 1504, "xctrl": 102, "xsource": 439},
+ "rules": {"cdc": 35, "cdcdup": 2, "clkedge": 2, "dead": 21, "depth": 18, "dftclk": 6, "dftnoreset": 180, "dftrst": 13, "dftscan": 8427, "dftscore": 6, "dftx": 237, "fsm": 2, "latch": 1, "multidriven": 2, "oneclock": 2, "rdc": 213, "reconv": 1, "rstenable": 9, "rststyle": 412, "stuck": 25, "testability": 2233, "unused": 1504, "xctrl": 30, "xsource": 439},
  "findings": {
   "cdc": {
    "ct_had_bkpt": [
@@ -158,6 +158,284 @@
    ],
    "plic_kid_busif": [
     ["gated", "ip_bus_mtx_pready_flop", "plic_kid_busif.v:163.29-163.51"]
+   ]
+  },
+  "dftnoreset": {
+   "ct_biu_other_io_sync": [
+    ["no_reset", "biu_cp0_apb_base [39:0]", "ct_biu_other_io_sync.v:16.3-16.19"],
+    ["no_reset", "biu_cp0_rvba [39:0]", "ct_biu_other_io_sync.v:21.3-21.15"],
+    ["no_reset", "biu_csr_rdata [127:0]", "ct_biu_other_io_sync.v:27.3-27.16"],
+    ["no_reset", "biu_hpcp_time [63:0]", "ct_biu_other_io_sync.v:33.3-33.16"],
+    ["no_reset", "biu_pad_csr_wdata [79:0]", "ct_biu_other_io_sync.v:37.3-37.20"]
+   ],
+   "ct_biu_snoop_channel": [
+    ["no_reset", "cur_acaddr_buf0_acaddr [39:0]", "ct_biu_snoop_channel.v:92.18-92.40"],
+    ["no_reset", "cur_acaddr_buf0_acprot [2:0]", "ct_biu_snoop_channel.v:93.17-93.39"],
+    ["no_reset", "cur_acaddr_buf0_acsnoop [3:0]", "ct_biu_snoop_channel.v:94.17-94.40"],
+    ["no_reset", "cur_acaddr_buf1_acaddr [39:0]", "ct_biu_snoop_channel.v:96.18-96.40"],
+    ["no_reset", "cur_acaddr_buf1_acprot [2:0]", "ct_biu_snoop_channel.v:97.17-97.39"],
+    ["no_reset", "cur_acaddr_buf1_acsnoop [3:0]", "ct_biu_snoop_channel.v:98.17-98.40"]
+   ],
+   "ct_ciu_ctcq": [
+    ["no_reset", "bar_mid [1:0]", "ct_ciu_ctcq.v:202.17-202.24"],
+    ["no_reset", "ctcq_ebiu_araddr [39:0]", "ct_ciu_ctcq.v:27.3-27.19"],
+    ["no_reset", "ctcq_ebiu_arid [5:0]", "ct_ciu_ctcq.v:32.3-32.17"],
+    ["no_reset", "ctcq_ebiu_arsnoop [3:0]", "ct_ciu_ctcq.v:37.3-37.20"]
+   ],
+   "ct_ciu_ctcq_respq_entry": [
+    ["no_reset", "respq_dvm", "ct_ciu_ctcq_respq_entry.v:51.16-51.25"]
+   ],
+   "ct_ciu_snb_arb": [
+    ["no_reset", "sab_wcd_crt_entry_bus [534:0]", "ct_ciu_snb_arb.v:571.18-571.39"],
+    ["no_reset", "sab_wcd_crt_entry_sid_sel [23:0]", "ct_ciu_snb_arb.v:572.18-572.43"],
+    ["no_reset", "sab_wcd_crt_piu_sel [3:0]", "ct_ciu_snb_arb.v:574.17-574.36"]
+   ],
+   "ct_ciu_snb_sab_entry": [
+    ["no_reset", "snpl2_ini_sid [4:0]", "ct_ciu_snb_sab_entry.v:269.17-269.30"]
+   ],
+   "ct_f_spsram_1024x64": [
+    ["no_reset", "addr_holding [9:0]", "ct_f_spsram_1024x64.v:37.27-37.39"]
+   ],
+   "ct_f_spsram_128x16": [
+    ["no_reset", "addr_holding [6:0]", "ct_f_spsram_128x16.v:39.17-39.29"]
+   ],
+   "ct_f_spsram_2048x32": [
+    ["no_reset", "addr_holding [10:0]", "ct_f_spsram_2048x32.v:39.17-39.29"]
+   ],
+   "ct_f_spsram_256x196": [
+    ["no_reset", "addr_holding [7:0]", "ct_f_spsram_256x196.v:37.17-37.29"]
+   ],
+   "ct_f_spsram_256x23": [
+    ["no_reset", "addr_holding [7:0]", "ct_f_spsram_256x23.v:39.17-39.29"]
+   ],
+   "ct_f_spsram_256x84": [
+    ["no_reset", "addr_holding [7:0]", "ct_f_spsram_256x84.v:37.17-37.29"]
+   ],
+   "ct_f_spsram_512x144": [
+    ["no_reset", "addr_holding [8:0]", "ct_f_spsram_512x144.v:37.27-37.39"]
+   ],
+   "ct_f_spsram_512x22": [
+    ["no_reset", "addr_holding [8:0]", "ct_f_spsram_512x22.v:39.17-39.29"]
+   ],
+   "ct_f_spsram_512x44": [
+    ["no_reset", "addr_holding [8:0]", "ct_f_spsram_512x44.v:39.17-39.29"]
+   ],
+   "ct_f_spsram_512x52": [
+    ["no_reset", "addr_holding [8:0]", "ct_f_spsram_512x52.v:39.17-39.29"]
+   ],
+   "ct_f_spsram_512x54": [
+    ["no_reset", "addr_holding [8:0]", "ct_f_spsram_512x54.v:39.17-39.29"]
+   ],
+   "ct_f_spsram_512x59": [
+    ["no_reset", "addr_holding [8:0]", "ct_f_spsram_512x59.v:39.17-39.29"]
+   ],
+   "ct_f_spsram_512x7": [
+    ["no_reset", "addr_holding [8:0]", "ct_f_spsram_512x7.v:39.16-39.28"]
+   ],
+   "ct_f_spsram_512x96": [
+    ["no_reset", "addr_holding [8:0]", "ct_f_spsram_512x96.v:37.17-37.29"]
+   ],
+   "ct_f_spsram_8192x128": [
+    ["no_reset", "addr_holding [12:0]", "ct_f_spsram_8192x128.v:39.18-39.30"]
+   ],
+   "ct_had_ddc_dp": [
+    ["no_reset", "daddr_reg [63:0]", "ct_had_ddc_dp.v:49.17-49.26"],
+    ["no_reset", "ddata_reg [63:0]", "ct_had_ddc_dp.v:50.17-50.26"]
+   ],
+   "ct_had_pcfifo": [
+    ["no_reset", "pcfifo_din_0 [39:0]", "ct_had_pcfifo.v:49.17-49.29"],
+    ["no_reset", "pcfifo_din_1 [39:0]", "ct_had_pcfifo.v:50.17-50.29"],
+    ["no_reset", "pcfifo_din_2 [39:0]", "ct_had_pcfifo.v:51.17-51.29"]
+   ],
+   "ct_had_regs": [
+    ["no_reset", "x_regs_serial_data [63:0]", "ct_had_regs.v:118.3-118.21"]
+   ],
+   "ct_had_serial": [
+    ["no_reset", "serial_shifter [63:0]", "ct_had_serial.v:76.17-76.31"]
+   ],
+   "ct_idu_rf_prf_gated_preg": [
+    ["no_reset", "reg_dout [63:0]", "ct_idu_rf_prf_gated_preg.v:41.17-41.25"]
+   ],
+   "ct_idu_rf_prf_gated_vreg": [
+    ["no_reset", "reg_dout [63:0]", "ct_idu_rf_prf_gated_vreg.v:41.17-41.25"]
+   ],
+   "ct_l2c_tag": [
+    ["no_reset", "l2c_way0_tag_dout [23:0]", "ct_l2c_tag.v:81.3-81.20"],
+    ["no_reset", "l2c_way10_tag_dout [23:0]", "ct_l2c_tag.v:84.3-84.21"],
+    ["no_reset", "l2c_way11_tag_dout [23:0]", "ct_l2c_tag.v:87.3-87.21"],
+    ["no_reset", "l2c_way12_tag_dout [23:0]", "ct_l2c_tag.v:90.3-90.21"],
+    ["no_reset", "l2c_way13_tag_dout [23:0]", "ct_l2c_tag.v:93.3-93.21"],
+    ["no_reset", "l2c_way14_tag_dout [23:0]", "ct_l2c_tag.v:96.3-96.21"],
+    ["no_reset", "l2c_way15_tag_dout [23:0]", "ct_l2c_tag.v:99.3-99.21"],
+    ["no_reset", "l2c_way1_tag_dout [23:0]", "ct_l2c_tag.v:102.3-102.20"],
+    ["no_reset", "l2c_way2_tag_dout [23:0]", "ct_l2c_tag.v:105.3-105.20"],
+    ["no_reset", "l2c_way3_tag_dout [23:0]", "ct_l2c_tag.v:108.3-108.20"],
+    ["no_reset", "l2c_way4_tag_dout [23:0]", "ct_l2c_tag.v:111.3-111.20"],
+    ["no_reset", "l2c_way5_tag_dout [23:0]", "ct_l2c_tag.v:114.3-114.20"],
+    ["no_reset", "l2c_way6_tag_dout [23:0]", "ct_l2c_tag.v:117.3-117.20"],
+    ["no_reset", "l2c_way7_tag_dout [23:0]", "ct_l2c_tag.v:120.3-120.20"],
+    ["no_reset", "l2c_way8_tag_dout [23:0]", "ct_l2c_tag.v:123.3-123.20"],
+    ["no_reset", "l2c_way9_tag_dout [23:0]", "ct_l2c_tag.v:126.3-126.20"]
+   ],
+   "ct_l2c_tag_ecc": [
+    ["no_reset", "icc_dca_dirty_f [7:0]", "ct_l2c_tag_ecc.v:21.3-21.18"],
+    ["no_reset", "icc_dca_tag_f [23:0]", "ct_l2c_tag_ecc.v:22.3-22.16"]
+   ],
+   "ct_lsu_amr": [
+    ["no_reset", "amr_addr_tto4 [35:0]", "ct_lsu_amr.v:57.17-57.30"]
+   ],
+   "ct_lsu_ld_ag": [
+    ["no_reset", "ld_ag_base [63:0]", "ct_lsu_ld_ag.v:311.17-311.27"]
+   ],
+   "ct_lsu_ld_da": [
+    ["no_reset", "ld_da_dcache_data_bank0 [31:0]", "ct_lsu_ld_da.v:548.18-548.41"],
+    ["no_reset", "ld_da_dcache_data_bank1 [31:0]", "ct_lsu_ld_da.v:549.18-549.41"],
+    ["no_reset", "ld_da_dcache_data_bank2 [31:0]", "ct_lsu_ld_da.v:550.18-550.41"],
+    ["no_reset", "ld_da_dcache_data_bank3 [31:0]", "ct_lsu_ld_da.v:551.18-551.41"],
+    ["no_reset", "ld_da_dcache_data_bank4 [31:0]", "ct_lsu_ld_da.v:552.18-552.41"],
+    ["no_reset", "ld_da_dcache_data_bank5 [31:0]", "ct_lsu_ld_da.v:553.18-553.41"],
+    ["no_reset", "ld_da_dcache_data_bank6 [31:0]", "ct_lsu_ld_da.v:554.18-554.41"],
+    ["no_reset", "ld_da_dcache_data_bank7 [31:0]", "ct_lsu_ld_da.v:555.18-555.41"],
+    ["no_reset", "ld_da_tag_read [26:0]", "ct_lsu_ld_da.v:616.18-616.32"]
+   ],
+   "ct_lsu_sq": [
+    ["no_reset", "sq_pop_addr [39:0]", "ct_lsu_sq.v:93.3-93.14"],
+    ["no_reset", "sq_pop_atomic", "ct_lsu_sq.v:94.3-94.16"],
+    ["no_reset", "sq_pop_bytes_vld [15:0]", "ct_lsu_sq.v:95.3-95.19"],
+    ["no_reset", "sq_pop_icc", "ct_lsu_sq.v:96.3-96.13"],
+    ["no_reset", "sq_pop_inst_flush", "ct_lsu_sq.v:97.3-97.20"],
+    ["no_reset", "sq_pop_inst_mode [1:0]", "ct_lsu_sq.v:98.3-98.19"],
+    ["no_reset", "sq_pop_inst_size [2:0]", "ct_lsu_sq.v:99.3-99.19"],
+    ["no_reset", "sq_pop_inst_type [1:0]", "ct_lsu_sq.v:100.3-100.19"],
+    ["no_reset", "sq_pop_page_buf", "ct_lsu_sq.v:101.3-101.18"],
+    ["no_reset", "sq_pop_page_ca", "ct_lsu_sq.v:102.3-102.17"],
+    ["no_reset", "sq_pop_page_sec", "ct_lsu_sq.v:103.3-103.18"],
+    ["no_reset", "sq_pop_page_share", "ct_lsu_sq.v:104.3-104.20"],
+    ["no_reset", "sq_pop_page_so", "ct_lsu_sq.v:105.3-105.17"],
+    ["no_reset", "sq_pop_page_wa", "ct_lsu_sq.v:106.3-106.17"],
+    ["no_reset", "sq_pop_priv_mode [1:0]", "ct_lsu_sq.v:107.3-107.19"],
+    ["no_reset", "sq_pop_ptr [11:0]", "ct_lsu_sq.v:108.3-108.13"],
+    ["no_reset", "sq_pop_sync_fence", "ct_lsu_sq.v:109.3-109.20"],
+    ["no_reset", "sq_pop_wo_st", "ct_lsu_sq.v:110.3-110.15"]
+   ],
+   "ct_lsu_sq_entry": [
+    ["no_reset", "sq_entry_age_vec [11:0]", "ct_lsu_sq_entry.v:316.17-316.33"]
+   ],
+   "ct_lsu_st_ag": [
+    ["no_reset", "st_ag_base [63:0]", "ct_lsu_st_ag.v:310.17-310.27"]
+   ],
+   "ct_lsu_wmb": [
+    ["no_reset", "wmb_last_create_addr [39:0]", "ct_lsu_wmb.v:512.18-512.38"],
+    ["no_reset", "wmb_read_req_addr [39:0]", "ct_lsu_wmb.v:233.3-233.20"],
+    ["no_reset", "wmb_write_dcache_addr [39:0]", "ct_lsu_wmb.v:521.18-521.39"],
+    ["no_reset", "wmb_write_dcache_ptr [7:0]", "ct_lsu_wmb.v:525.17-525.37"],
+    ["no_reset", "wmb_write_req_addr [39:0]", "ct_lsu_wmb.v:254.3-254.21"]
+   ],
+   "ct_lsu_wmb_entry": [
+    ["no_reset", "wmb_entry_addr [39:0]", "ct_lsu_wmb_entry.v:401.18-401.32"],
+    ["no_reset", "wmb_entry_atomic", "ct_lsu_wmb_entry.v:402.18-402.34"],
+    ["no_reset", "wmb_entry_bkpta_data", "ct_lsu_wmb_entry.v:406.18-406.38"],
+    ["no_reset", "wmb_entry_bkptb_data", "ct_lsu_wmb_entry.v:407.18-407.38"],
+    ["no_reset", "wmb_entry_fence_mode [3:0]", "ct_lsu_wmb_entry.v:417.17-417.37"],
+    ["no_reset", "wmb_entry_icc", "ct_lsu_wmb_entry.v:418.18-418.31"],
+    ["no_reset", "wmb_entry_iid [6:0]", "ct_lsu_wmb_entry.v:419.17-419.30"],
+    ["no_reset", "wmb_entry_inst_flush", "ct_lsu_wmb_entry.v:420.18-420.38"],
+    ["no_reset", "wmb_entry_inst_is_dcache", "ct_lsu_wmb_entry.v:421.18-421.42"],
+    ["no_reset", "wmb_entry_inst_mode [1:0]", "ct_lsu_wmb_entry.v:422.17-422.36"],
+    ["no_reset", "wmb_entry_inst_size [2:0]", "ct_lsu_wmb_entry.v:423.17-423.36"],
+    ["no_reset", "wmb_entry_inst_type [1:0]", "ct_lsu_wmb_entry.v:424.17-424.36"],
+    ["no_reset", "wmb_entry_merge_en", "ct_lsu_wmb_entry.v:428.18-428.36"],
+    ["no_reset", "wmb_entry_page_buf", "ct_lsu_wmb_entry.v:429.18-429.36"],
+    ["no_reset", "wmb_entry_page_ca", "ct_lsu_wmb_entry.v:430.18-430.35"],
+    ["no_reset", "wmb_entry_page_sec", "ct_lsu_wmb_entry.v:431.18-431.36"],
+    ["no_reset", "wmb_entry_page_share", "ct_lsu_wmb_entry.v:432.18-432.38"],
+    ["no_reset", "wmb_entry_page_so", "ct_lsu_wmb_entry.v:433.18-433.35"],
+    ["no_reset", "wmb_entry_page_wa", "ct_lsu_wmb_entry.v:434.18-434.35"],
+    ["no_reset", "wmb_entry_priv_mode [1:0]", "ct_lsu_wmb_entry.v:435.17-435.36"],
+    ["no_reset", "wmb_entry_spec_fail", "ct_lsu_wmb_entry.v:442.18-442.37"],
+    ["no_reset", "wmb_entry_sync_fence", "ct_lsu_wmb_entry.v:443.18-443.38"],
+    ["no_reset", "wmb_entry_vstart_vld", "ct_lsu_wmb_entry.v:445.18-445.38"]
+   ],
+   "ct_mmu_dutlb_read": [
+    ["no_reset", "dutlb_pa_buf [27:0]", "ct_mmu_dutlb_read.v:261.17-261.29"]
+   ],
+   "ct_mmu_iutlb": [
+    ["no_reset", "iutlb_pa_buf [27:0]", "ct_mmu_iutlb.v:113.17-113.29"]
+   ],
+   "ct_mp_clk_top": [
+    ["no_reset", "apb_clk_en_f", "ct_mp_clk_top.v:73.16-73.28"],
+    ["no_reset", "axim_clk_en_f", "ct_mp_clk_top.v:21.3-21.16"]
+   ],
+   "ct_piu_other_io_sync": [
+    ["no_reset", "ciu_ibiu_csr_rdata [127:0]", "ct_piu_other_io_sync.v:19.3-19.21"],
+    ["no_reset", "cp0_csr_wdata [79:0]", "ct_piu_other_io_sync.v:126.18-126.31"]
+   ],
+   "ct_sysio_kid": [
+    ["no_reset", "sysio_had_dbg_mask_x", "ct_sysio_kid.v:35.3-35.23"],
+    ["no_reset", "sysio_piu_dbgrq_b", "ct_sysio_kid.v:36.3-36.20"]
+   ],
+   "ct_sysio_top": [
+    ["no_reset", "apb_base [12:0]", "ct_sysio_top.v:139.17-139.25"],
+    ["no_reset", "ccvr [63:0]", "ct_sysio_top.v:140.17-140.21"]
+   ],
+   "ct_vfmau_dp": [
+    ["no_reset", "ex1_func [8:0]", "ct_vfmau_dp.v:258.17-258.25"],
+    ["no_reset", "ex1_srcv0_slice0 [63:0]", "ct_vfmau_dp.v:259.17-259.33"],
+    ["no_reset", "ex1_srcv0_slice0_frac [51:0]", "ct_vfmau_dp.v:260.17-260.38"],
+    ["no_reset", "ex1_srcv1_slice0 [63:0]", "ct_vfmau_dp.v:261.17-261.33"],
+    ["no_reset", "ex1_srcv1_slice0_frac [51:0]", "ct_vfmau_dp.v:262.17-262.38"],
+    ["no_reset", "ex1_srcv2_slice0 [63:0]", "ct_vfmau_dp.v:263.17-263.33"]
+   ],
+   "ct_vfmau_mult1": [
+    ["no_reset", "mult1_ex5_abnorm_result [63:0]", "ct_vfmau_mult1.v:266.18-266.41"],
+    ["no_reset", "mult1_ex5_double", "ct_vfmau_mult1.v:267.18-267.34"],
+    ["no_reset", "mult1_ex5_expnt0_id", "ct_vfmau_mult1.v:268.18-268.37"],
+    ["no_reset", "mult1_ex5_expnt1_id", "ct_vfmau_mult1.v:269.18-269.37"],
+    ["no_reset", "mult1_ex5_expt0_result [4:0]", "ct_vfmau_mult1.v:270.17-270.39"],
+    ["no_reset", "mult1_ex5_expt1_result [4:0]", "ct_vfmau_mult1.v:271.17-271.39"],
+    ["no_reset", "mult1_ex5_fma_expnt0_p1", "ct_vfmau_mult1.v:272.18-272.41"],
+    ["no_reset", "mult1_ex5_fma_expnt0_result0 [10:0]", "ct_vfmau_mult1.v:273.18-273.46"],
+    ["no_reset", "mult1_ex5_fma_expnt0_result1 [10:0]", "ct_vfmau_mult1.v:274.18-274.46"],
+    ["no_reset", "mult1_ex5_fma_expnt1_p1", "ct_vfmau_mult1.v:275.18-275.41"],
+    ["no_reset", "mult1_ex5_fma_expnt1_result0 [10:0]", "ct_vfmau_mult1.v:276.18-276.46"],
+    ["no_reset", "mult1_ex5_fma_expnt1_result1 [10:0]", "ct_vfmau_mult1.v:277.18-277.46"],
+    ["no_reset", "mult1_ex5_fma_frac0_result [52:0]", "ct_vfmau_mult1.v:278.18-278.44"],
+    ["no_reset", "mult1_ex5_fma_frac1_result [52:0]", "ct_vfmau_mult1.v:279.18-279.44"],
+    ["no_reset", "mult1_ex5_fma_of", "ct_vfmau_mult1.v:280.18-280.34"],
+    ["no_reset", "mult1_ex5_fma_result_inf", "ct_vfmau_mult1.v:281.18-281.42"],
+    ["no_reset", "mult1_ex5_fma_rst0_sel", "ct_vfmau_mult1.v:282.18-282.40"],
+    ["no_reset", "mult1_ex5_fma_sign", "ct_vfmau_mult1.v:283.18-283.36"],
+    ["no_reset", "mult1_ex5_result_abnorm", "ct_vfmau_mult1.v:284.18-284.41"],
+    ["no_reset", "mult1_ex5_special_type [3:0]", "ct_vfmau_mult1.v:285.17-285.39"]
+   ],
+   "ct_vfmau_mult_compressor": [
+    ["no_reset", "c0_reg [79:0]", "ct_vfmau_mult_compressor.v:55.18-55.24"],
+    ["no_reset", "c1_reg [81:0]", "ct_vfmau_mult_compressor.v:56.18-56.24"],
+    ["no_reset", "c2_reg [67:0]", "ct_vfmau_mult_compressor.v:57.18-57.24"],
+    ["no_reset", "s0_reg [79:0]", "ct_vfmau_mult_compressor.v:58.18-58.24"],
+    ["no_reset", "s1_reg [81:0]", "ct_vfmau_mult_compressor.v:59.18-59.24"],
+    ["no_reset", "s2_reg [67:0]", "ct_vfmau_mult_compressor.v:60.18-60.24"]
+   ],
+   "ct_vfmau_mult_simd_half": [
+    ["no_reset", "mult_ex4_fma_expt [4:0]", "ct_vfmau_mult_simd_half.v:162.17-162.34"],
+    ["no_reset", "mult_ex4_fma_result [15:0]", "ct_vfmau_mult_simd_half.v:163.17-163.36"]
+   ],
+   "fpga_ram": [
+    ["no_reset", "PortADataOut", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [10:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [127:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [21:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [22:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [23:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [25:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [26:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [28:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [3:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [41:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [47:0]", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [7:0]", "fpga_ram.v:21.3-21.15"]
    ]
   },
   "dftrst": {
@@ -5348,84 +5626,12 @@
    ]
   },
   "xctrl": {
-   "ct_had_ddc_dp": [
-    ["unreset_control", "daddr_reg [0]", "ct_had_ddc_dp.v:49.17-49.26"],
-    ["unreset_self", "daddr_reg [63:0]", "ct_had_ddc_dp.v:49.17-49.26"],
-    ["unreset_control", "daddr_reg [63:1]", "ct_had_ddc_dp.v:49.17-49.26"]
-   ],
-   "ct_had_serial": [
-    ["unreset_control", "serial_shifter [0]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [10]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [11]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [12]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [13]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [14]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [15]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [16]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [17]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [18]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [19]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [1]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [20]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [21]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [22]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [23]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [24]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [25]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [26]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [27]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [28]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [29]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [2]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [30]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [31]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [32]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [33]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [34]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [35]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [36]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [37]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [38]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [39]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [3]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [40]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [41]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [42]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [43]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [44]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [45]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [46]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [47]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [48]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [49]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [4]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [50]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [51]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [52]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [53]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [54]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [55]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [56]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [57]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [58]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [59]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [5]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [60]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [61]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [62]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [63]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [6]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [7]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [8]", "ct_had_serial.v:76.17-76.31"],
-    ["unreset_control", "serial_shifter [9]", "ct_had_serial.v:76.17-76.31"]
-   ],
    "ct_lsu_amr": [
     ["unreset_control", "amr_addr_tto4 [35:0]", "ct_lsu_amr.v:57.17-57.30"]
    ],
    "ct_lsu_ld_ag": [
-    ["unreset_control", "ld_ag_base [0]", "ct_lsu_ld_ag.v:311.17-311.27"],
-    ["unreset_self", "ld_ag_base [63:0]", "ct_lsu_ld_ag.v:311.17-311.27"],
-    ["unreset_control", "ld_ag_base [63:1]", "ct_lsu_ld_ag.v:311.17-311.27"]
+    ["unreset_control", "ld_ag_base [63:0]", "ct_lsu_ld_ag.v:311.17-311.27"],
+    ["unreset_self", "ld_ag_base [63:0]", "ct_lsu_ld_ag.v:311.17-311.27"]
    ],
    "ct_lsu_sq": [
     ["unreset_control", "sq_pop_atomic", "ct_lsu_sq.v:94.3-94.16"],
@@ -5435,13 +5641,9 @@
     ["unreset_control", "sq_pop_ptr [11:0]", "ct_lsu_sq.v:108.3-108.13"],
     ["unreset_control", "sq_pop_sync_fence", "ct_lsu_sq.v:109.3-109.20"]
    ],
-   "ct_lsu_sq_entry": [
-    ["unreset_self", "sq_entry_age_vec [11:0]", "ct_lsu_sq_entry.v:316.17-316.33"]
-   ],
    "ct_lsu_st_ag": [
-    ["unreset_control", "st_ag_base [0]", "ct_lsu_st_ag.v:310.17-310.27"],
-    ["unreset_self", "st_ag_base [63:0]", "ct_lsu_st_ag.v:310.17-310.27"],
-    ["unreset_control", "st_ag_base [63:1]", "ct_lsu_st_ag.v:310.17-310.27"]
+    ["unreset_control", "st_ag_base [63:0]", "ct_lsu_st_ag.v:310.17-310.27"],
+    ["unreset_self", "st_ag_base [63:0]", "ct_lsu_st_ag.v:310.17-310.27"]
    ],
    "ct_lsu_wmb": [
     ["unreset_control", "wmb_write_dcache_ptr [7:0]", "ct_lsu_wmb.v:525.17-525.37"],
@@ -5465,10 +5667,6 @@
     ["unreset_control", "wmb_entry_page_so", "ct_lsu_wmb_entry.v:433.18-433.35"],
     ["unreset_control", "wmb_entry_priv_mode [1:0]", "ct_lsu_wmb_entry.v:435.17-435.36"],
     ["unreset_control", "wmb_entry_sync_fence", "ct_lsu_wmb_entry.v:443.18-443.38"]
-   ],
-   "ct_vfmau_dp": [
-    ["unreset_control", "ex1_func [0]", "ct_vfmau_dp.v:258.17-258.25"],
-    ["unreset_control", "ex1_func [7:5]", "ct_vfmau_dp.v:258.17-258.25"]
    ]
   },
   "xsource": {

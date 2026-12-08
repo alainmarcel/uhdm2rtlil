@@ -2,11 +2,11 @@
  "core": "pavona-egret",
  "status": "ok",
  "top": "top_egret",
- "violations": 13582,
+ "violations": 13685,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 42,
- "rules": {"cdc": 1647, "cdcbus": 274, "clkdata": 1, "dead": 90, "depth": 920, "dftclk": 18, "dftpulse": 1, "dftrst": 7, "dftscan": 3281, "dftscore": 6, "dftx": 81, "fsm": 5, "multidriven": 1, "oneclock": 9, "portwidth": 6, "rdc": 133, "reconv": 807, "rstenable": 5, "rststyle": 312, "rstsync": 7, "testability": 4817, "undriven": 1, "unused": 1087, "xctrl": 65, "xsource": 1},
+ "rules": {"cdc": 1647, "cdcbus": 274, "clkdata": 1, "dead": 90, "depth": 920, "dftclk": 18, "dftnoreset": 165, "dftpulse": 1, "dftrst": 7, "dftscan": 3281, "dftscore": 6, "dftx": 80, "fsm": 5, "multidriven": 1, "oneclock": 9, "portwidth": 6, "rdc": 133, "reconv": 807, "rstenable": 5, "rststyle": 312, "rstsync": 7, "testability": 4817, "undriven": 1, "unused": 1087, "xctrl": 5},
  "findings": {
   "cdc": {
    "adc_ctrl_reg_top": [
@@ -2971,6 +2971,223 @@
     ["gated", "usb_ref_val_q", "usbdev.sv:1266.24-1266.37"]
    ]
   },
+  "dftnoreset": {
+   "acc_alu_bignum": [
+    ["no_reset", "mod_intg_q [311:0]", "acc_alu_bignum.sv:402.32-402.42"]
+   ],
+   "acc_controller": [
+    ["no_reset", "insn_bignum_rd_addr_a_q [4:0]", "acc_controller.sv:361.15-361.38"],
+    ["no_reset", "insn_bignum_rd_addr_b_q [4:0]", "acc_controller.sv:361.40-361.63"],
+    ["no_reset", "insn_bignum_wr_addr_q [4:0]", "acc_controller.sv:361.65-361.86"],
+    ["no_reset", "insn_fetch_req_addr_last [14:0]", "acc_controller.sv:228.29-228.53"],
+    ["no_reset", "lsu_addr_saved_q [14:0]", "acc_controller.sv:280.75-280.91"]
+   ],
+   "acc_core": [
+    ["no_reset", "sec_wipe_wdr_addr_q [4:0]", "acc_core.sv:280.30-280.49"],
+    ["no_reset", "sec_wipe_wdr_urnd_q", "acc_core.sv:277.30-277.49"]
+   ],
+   "acc_instruction_fetch": [
+    ["no_reset", "insn_fetch_resp_addr_q [14:0]", "acc_instruction_fetch.sv:81.29-81.51"],
+    ["no_reset", "insn_prefetch_addr [14:0]", "acc_instruction_fetch.sv:79.29-79.47"]
+   ],
+   "acc_lsu": [
+    ["no_reset", "lsu_word_select [2:0]", "acc_lsu.sv:89.29-89.44"]
+   ],
+   "acc_mac_bignum": [
+    ["no_reset", "acc_intg_q [311:0]", "acc_mac_bignum.sv:78.23-78.33"]
+   ],
+   "acc_rf_base_ff": [
+    ["no_reset", "g_rf_flops[10].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[11].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[12].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[13].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[14].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[15].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[16].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[17].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[18].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[19].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[20].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[21].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[22].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[23].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[24].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[25].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[26].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[27].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[28].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[29].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[2].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[30].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[31].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[3].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[4].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[5].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[6].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[7].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[8].rf_reg_q [38:0]", ""],
+    ["no_reset", "g_rf_flops[9].rf_reg_q [38:0]", ""]
+   ],
+   "acc_rf_bignum_ff": [
+    ["no_reset", "rf[0] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[10] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[11] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[12] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[13] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[14] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[15] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[16] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[17] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[18] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[19] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[1] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[20] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[21] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[22] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[23] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[24] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[25] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[26] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[27] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[28] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[29] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[2] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[30] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[31] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[3] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[4] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[5] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[6] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[7] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[8] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"],
+    ["no_reset", "rf[9] [311:0]", "acc_rf_bignum_ff.sv:39.23-39.25"]
+   ],
+   "acc_rnd": [
+    ["no_reset", "rnd_data_q [255:0]", "acc_rnd.sv:66.20-66.30"],
+    ["no_reset", "rnd_err_q", "acc_rnd.sv:68.20-68.29"],
+    ["no_reset", "rnd_fips_q", "acc_rnd.sv:67.21-67.31"]
+   ],
+   "csrng_state_db": [
+    ["no_reset", "state_q [1253:0]", "csrng_state_db.sv:85.31-85.38"]
+   ],
+   "edn_core": [
+    ["no_reset", "csrng_hw_cmd_ack_q", "edn_core.sv:214.39-214.57"],
+    ["no_reset", "csrng_hw_cmd_ack_q", "edn_core.sv:214.39-214.57"]
+   ],
+   "flash_ctrl_lcmgr": [
+    ["no_reset", "prog_data [127:0]", "flash_ctrl_lcmgr.sv:605.38-605.47"],
+    ["no_reset", "rand_addr_key_o [127:0]", "flash_ctrl_lcmgr.sv:76.22-76.37"],
+    ["no_reset", "rand_data_key_o [127:0]", "flash_ctrl_lcmgr.sv:77.22-77.37"]
+   ],
+   "gpio": [
+    ["no_reset", "data_in_q [31:0]", "gpio.sv:74.22-74.31"]
+   ],
+   "ibex_lockstep": [
+    ["no_reset", "core_outputs_q [795:0]", "ibex_lockstep.sv:358.42-358.56"],
+    ["no_reset", "shadow_outputs_q [397:0]", "ibex_lockstep.sv:360.60-360.76"]
+   ],
+   "kmac_app": [
+    ["no_reset", "dynamic_keccak_strength_q [2:0]", "kmac_app.sv:210.31-210.56"],
+    ["no_reset", "dynamic_sha3_mode_q [1:0]", "kmac_app.sv:209.31-209.50"]
+   ],
+   "prim_edn_req": [
+    ["no_reset", "gen_rep_chk.word_data_q [31:0]", ""]
+   ],
+   "prim_fifo_async": [
+    ["no_reset", "storage[0] [106:0]", "prim_fifo_async.sv:47.25-47.32"],
+    ["no_reset", "storage[0] [63:0]", "prim_fifo_async.sv:47.25-47.32"]
+   ],
+   "prim_fifo_async_simple": [
+    ["no_reset", "data_q [33:0]", "prim_fifo_async_simple.sv:83.21-83.27"],
+    ["no_reset", "data_q [65:0]", "prim_fifo_async_simple.sv:83.21-83.27"]
+   ],
+   "prim_fifo_sync": [
+    ["no_reset", "gen_normal_fifo.storage [1023:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [1151:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [1154:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [11:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [11:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [127:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [135:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [151:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [155:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [15:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [19:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [19:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [1:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [201:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [2047:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [227:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [255:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [2591:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [25:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [31:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [31:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [39:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [3:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [415:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [43:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [511:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [623:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [63:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [67:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [719:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [79:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [7:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [7:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [7:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [95:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [9:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [103:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [128:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [13:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [13:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [15:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [15:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [31:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [390:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [39:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [39:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [417:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [4:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [4:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [50:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [6:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [6:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [93:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [93:0]", ""],
+    ["no_reset", "gen_singleton_fifo.storage [97:0]", ""]
+   ],
+   "prim_ram_1p": [
+    ["no_reset", "rdata_o [12:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [21:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [27:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [311:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [31:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [38:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [38:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [38:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [75:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [75:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [77:0]", "prim_ram_1p.sv:25.28-25.35"]
+   ],
+   "prim_ram_2p": [
+    ["no_reset", "a_rdata_o [35:0]", "prim_ram_2p.sv:25.28-25.37"],
+    ["no_reset", "b_rdata_o [35:0]", "prim_ram_2p.sv:33.28-33.37"]
+   ],
+   "prim_rom": [
+    ["no_reset", "rdata_o [38:0]", "prim_rom.sv:19.28-19.35"]
+   ],
+   "spi_p2s": [
+    ["no_reset", "out_shift [7:0]", "spi_p2s.sv:53.14-53.23"]
+   ],
+   "spi_tpm": [
+    ["no_reset", "sys_active_locality [4:0]", "spi_tpm.sv:349.27-349.46"]
+   ],
+   "tlul_sram_byte": [
+    ["no_reset", "gen_integ_handling.rsp_data [31:0]", ""]
+   ]
+  },
   "dftpulse": {
    "spi_device": [
     ["clock", "intercept_en", "spi_device.sv:277.9-277.21"]
@@ -4404,9 +4621,6 @@
    ],
    "otp_macro": [
     ["memory", "err_q [0]", "otp_macro.sv:225.16-225.21"]
-   ],
-   "prim_sha2_compression": [
-    ["assigned_x", "gen_multimode.hash_q [8]", ""]
    ],
    "rv_core_ibex": [
     ["memory", "gen_tlul_lockstep.gen_tl_i_single_cycle_delay.tl_i_main_core_q [8]", ""]
@@ -8677,97 +8891,16 @@
    ]
   },
   "xctrl": {
-   "acc_alu_bignum": [
-    ["unreset_self", "mod_intg_q [311:0]", "acc_alu_bignum.sv:402.32-402.42"]
-   ],
    "acc_controller": [
     ["unreset_control", "insn_fetch_req_addr_last [1:0]", "acc_controller.sv:228.29-228.53"],
     ["unreset_control", "lsu_addr_saved_q [4:0]", "acc_controller.sv:280.75-280.91"]
-   ],
-   "acc_core": [
-    ["unreset_control", "sec_wipe_wdr_addr_q [4:0]", "acc_core.sv:280.30-280.49"]
    ],
    "acc_instruction_fetch": [
     ["unreset_control", "insn_prefetch_addr [14:0]", "acc_instruction_fetch.sv:79.29-79.47"],
     ["unreset_self", "insn_prefetch_addr [14:0]", "acc_instruction_fetch.sv:79.29-79.47"]
    ],
-   "acc_mac_bignum": [
-    ["unreset_control", "acc_intg_q [0]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_control", "acc_intg_q [109:78]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_self", "acc_intg_q [109:78]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_control", "acc_intg_q [148:117]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_self", "acc_intg_q [148:117]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_control", "acc_intg_q [187:156]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_self", "acc_intg_q [187:156]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_control", "acc_intg_q [226:195]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_self", "acc_intg_q [226:195]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_control", "acc_intg_q [265:234]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_self", "acc_intg_q [265:234]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_control", "acc_intg_q [304:273]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_self", "acc_intg_q [304:273]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_self", "acc_intg_q [31:0]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_control", "acc_intg_q [31:1]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_control", "acc_intg_q [70:39]", "acc_mac_bignum.sv:78.23-78.33"],
-    ["unreset_self", "acc_intg_q [70:39]", "acc_mac_bignum.sv:78.23-78.33"]
-   ],
-   "csrng_state_db": [
-    ["unreset_self", "state_q [1253:0]", "csrng_state_db.sv:85.31-85.38"]
-   ],
-   "edn_core": [
-    ["unreset_self", "csrng_hw_cmd_ack_q", "edn_core.sv:214.39-214.57"],
-    ["unreset_self", "csrng_hw_cmd_ack_q", "edn_core.sv:214.39-214.57"]
-   ],
-   "flash_ctrl_lcmgr": [
-    ["unreset_self", "prog_data [127:0]", "flash_ctrl_lcmgr.sv:605.38-605.47"]
-   ],
    "prim_edn_req": [
     ["unreset_control", "gen_rep_chk.word_data_q [31:0]", ""]
-   ],
-   "prim_fifo_sync": [
-    ["unreset_self", "gen_normal_fifo.storage [1023:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [1151:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [1154:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [11:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [11:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [127:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [135:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [151:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [155:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [15:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [19:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [19:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [1:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [201:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [2047:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [227:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [255:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [2591:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [25:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [31:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [31:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [39:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [3:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [415:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [43:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [511:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [623:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [63:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [67:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [719:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [79:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [95:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [9:0]", ""]
-   ],
-   "spi_p2s": [
-    ["unreset_self", "out_shift [7:0]", "spi_p2s.sv:53.14-53.23"]
-   ]
-  },
-  "xsource": {
-   "prim_sha2_compression": [
-    ["assign", "gen_multimode.hash_d [511:8]", ""]
    ]
   }
  }

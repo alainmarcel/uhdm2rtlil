@@ -2,12 +2,22 @@
  "core": "rggen",
  "status": "ok",
  "top": "block_0",
- "violations": 1234,
+ "violations": 1238,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 96,
- "rules": {"dftscore": 6, "rststyle": 18, "testability": 588, "unused": 622},
+ "rules": {"dftnoreset": 4, "dftscore": 6, "rststyle": 18, "testability": 588, "unused": 622},
  "findings": {
+  "dftnoreset": {
+   "rggen_apb_adapter": [
+    ["no_reset", "apb_if.prdata [31:0]", "rggen_apb_if.sv:13.29-13.35"],
+    ["no_reset", "apb_if.pslverr", "rggen_apb_if.sv:14.29-14.36"]
+   ],
+   "rggen_external_register": [
+    ["no_reset", "bus_if.strobe [3:0]", "rggen_bus_if.sv:12.29-12.35"],
+    ["no_reset", "bus_if.write_data [31:0]", "rggen_bus_if.sv:11.29-11.39"]
+   ]
+  },
   "dftscore": {
    "block_0": [
     ["design", "i_clk", "block_0.sv:45.15-45.20", "score 96, scan 1.00 (913 of 913 bits), controllability 0.95, observability 0.88, modules 143"]

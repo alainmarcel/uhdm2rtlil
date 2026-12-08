@@ -2,12 +2,33 @@
  "core": "rp32-mouse",
  "status": "ok",
  "top": "r5p_mouse_soc_top",
- "violations": 277,
+ "violations": 287,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 70,
- "rules": {"dftscore": 6, "dftx": 22, "rststyle": 1, "stuck": 7, "testability": 76, "undriven": 2, "unused": 135, "xctrl": 2, "xsource": 26},
+ "rules": {"dftnoreset": 11, "dftscore": 6, "dftx": 22, "rststyle": 1, "stuck": 7, "testability": 76, "undriven": 2, "unused": 135, "xctrl": 1, "xsource": 26},
  "findings": {
+  "dftnoreset": {
+   "r5p_mouse_soc_top": [
+    ["no_reset", "tcb_cpu.dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_cpu.dly[1].trn_tmp", ""],
+    ["no_reset", "tcb_dmx[0].dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_dmx[0].dly[1].trn_tmp", ""],
+    ["no_reset", "tcb_dmx[1].dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_dmx[1].dly[1].trn_tmp", ""],
+    ["no_reset", "tcb_mem.dly[1].req_tmp [75:0]", ""],
+    ["no_reset", "tcb_mem.dly[1].trn_tmp", ""]
+   ],
+   "r5p_soc_memory": [
+    ["no_reset", "sub.rsp [34:3]", "tcb_lite_if.sv:65.11-65.14"]
+   ],
+   "tcb_dev_uart_des": [
+    ["no_reset", "shf_dat [8:0]", "tcb_dev_uart_des.sv:55.25-55.32"]
+   ],
+   "tcb_lite_lib_register_request": [
+    ["no_reset", "man.req [75:0]", "tcb_lite_if.sv:64.11-64.14"]
+   ]
+  },
   "dftscore": {
    "r5p_mouse": [
     ["module", "buf_adr [0]", "r5p_mouse.sv:213.29-213.36", "score 28, rank 1 of 17, 102 of 103 flip-flop bits are off scan (dftclk 0, dftrst 0, dftx 102), controllability 0.97, observability 0.13"]
@@ -347,7 +368,6 @@
   },
   "xctrl": {
    "r5p_mouse_soc_top": [
-    ["unreset_control", "tcb_dmx[0].dly[1].req_tmp [39:38]", ""],
     ["unreset_self", "tcb_dmx[0].dly[1].req_tmp [39:38]", ""]
    ]
   },

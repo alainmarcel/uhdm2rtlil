@@ -2,11 +2,11 @@
  "core": "veerwolf",
  "status": "ok",
  "top": "veerwolf_core",
- "violations": 1670,
+ "violations": 1688,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 91,
- "rules": {"dead": 47, "depth": 174, "dftscore": 6, "dftx": 4, "fsm": 1, "rststyle": 24, "stuck": 1, "testability": 581, "undriven": 49, "unused": 762, "xctrl": 18, "xsource": 3},
+ "rules": {"dead": 47, "depth": 174, "dftnoreset": 31, "dftscore": 6, "dftx": 4, "fsm": 1, "rststyle": 24, "stuck": 1, "testability": 581, "undriven": 49, "unused": 762, "xctrl": 5, "xsource": 3},
  "findings": {
   "dead": {
    "el2_dec_decode_ctl": [
@@ -251,6 +251,57 @@
     ["path", "dout [51]", "beh_lib.sv:25.31-25.35"],
     ["path", "dout [7]", "beh_lib.sv:25.31-25.35"],
     ["path", "dout [9]", "beh_lib.sv:25.31-25.35"]
+   ]
+  },
+  "dftnoreset": {
+   "axi2wb": [
+    ["no_reset", "hi_32b_w", "axi2wb.v:78.15-78.23"],
+    ["no_reset", "o_rdata [63:0]", "axi2wb.v:66.22-66.29"],
+    ["no_reset", "o_wb_dat [31:0]", "axi2wb.v:34.22-34.30"]
+   ],
+   "dpram64": [
+    ["no_reset", "dout [63:0]", "dpram64.v:33.25-33.29"]
+   ],
+   "ram_4096x39": [
+    ["no_reset", "Q [38:0]", "mem_lib.sv:35.28-35.29"]
+   ],
+   "ram_be_128x52": [
+    ["no_reset", "Q [51:0]", "mem_lib.sv:62.28-62.29"]
+   ],
+   "ram_be_512x142": [
+    ["no_reset", "Q [141:0]", "mem_lib.sv:62.29-62.30"]
+   ],
+   "simple_spi": [
+    ["no_reset", "clkcnt [11:0]", "simple_spi_top.v:239.14-239.20"],
+    ["no_reset", "dat_o [7:0]", "simple_spi_top.v:80.21-80.26"],
+    ["no_reset", "inta_o", "simple_spi_top.v:82.21-82.27"],
+    ["no_reset", "tcnt [1:0]", "simple_spi_top.v:322.13-322.17"]
+   ],
+   "veerwolf_syscon": [
+    ["no_reset", "irq_timer_cnt [31:0]", "veerwolf_syscon.v:61.17-61.30"],
+    ["no_reset", "irq_timer_en", "veerwolf_syscon.v:60.11-60.23"],
+    ["no_reset", "mtime [63:0]", "veerwolf_syscon.v:48.22-48.27"],
+    ["no_reset", "mtimecmp [63:0]", "veerwolf_syscon.v:49.22-49.30"],
+    ["no_reset", "nmi_int_r", "veerwolf_syscon.v:64.11-64.20"],
+    ["no_reset", "o_gpio [63:0]", "veerwolf_syscon.v:30.22-30.28"],
+    ["no_reset", "o_nmi_vec [31:0]", "veerwolf_syscon.v:36.22-36.31"],
+    ["no_reset", "o_timer_irq", "veerwolf_syscon.v:31.21-31.32"],
+    ["no_reset", "o_wb_ack", "veerwolf_syscon.v:46.21-46.29"],
+    ["no_reset", "o_wb_rdt [31:0]", "veerwolf_syscon.v:45.22-45.30"],
+    ["no_reset", "sw_irq3", "veerwolf_syscon.v:51.11-51.18"],
+    ["no_reset", "sw_irq3_edge", "veerwolf_syscon.v:52.11-52.23"],
+    ["no_reset", "sw_irq3_pol", "veerwolf_syscon.v:53.11-53.22"],
+    ["no_reset", "sw_irq3_timer", "veerwolf_syscon.v:54.11-54.24"],
+    ["no_reset", "sw_irq4", "veerwolf_syscon.v:55.11-55.18"],
+    ["no_reset", "sw_irq4_edge", "veerwolf_syscon.v:56.11-56.23"],
+    ["no_reset", "sw_irq4_pol", "veerwolf_syscon.v:57.11-57.22"],
+    ["no_reset", "sw_irq4_timer", "veerwolf_syscon.v:58.11-58.24"]
+   ],
+   "wb_mem_wrapper": [
+    ["no_reset", "o_wb_ack", "wb_mem_wrapper.v:38.23-38.31"]
+   ],
+   "wb_mux": [
+    ["no_reset", "wbm_err", "wb_mux.v:88.13-88.20"]
    ]
   },
   "dftscore": {
@@ -2035,28 +2086,13 @@
   },
   "xctrl": {
    "simple_spi": [
-    ["unreset_control", "clkcnt [11:0]", "simple_spi_top.v:239.14-239.20"],
     ["unreset_self", "clkcnt [11:0]", "simple_spi_top.v:239.14-239.20"],
-    ["unreset_control", "tcnt [0]", "simple_spi_top.v:322.13-322.17"],
-    ["unreset_self", "tcnt [1:0]", "simple_spi_top.v:322.13-322.17"],
-    ["unreset_control", "tcnt [1]", "simple_spi_top.v:322.13-322.17"]
+    ["unreset_self", "tcnt [1:0]", "simple_spi_top.v:322.13-322.17"]
    ],
    "veerwolf_syscon": [
     ["unreset_control", "irq_timer_cnt [31:0]", "veerwolf_syscon.v:61.17-61.30"],
-    ["unreset_control", "irq_timer_en", "veerwolf_syscon.v:60.11-60.23"],
-    ["unreset_control", "mtime [0]", "veerwolf_syscon.v:48.22-48.27"],
-    ["unreset_self", "mtime [63:0]", "veerwolf_syscon.v:48.22-48.27"],
-    ["unreset_control", "mtime [63:1]", "veerwolf_syscon.v:48.22-48.27"],
-    ["unreset_control", "mtimecmp [63:0]", "veerwolf_syscon.v:49.22-49.30"],
-    ["unreset_control", "o_wb_ack", "veerwolf_syscon.v:46.21-46.29"],
-    ["unreset_self", "o_wb_ack", "veerwolf_syscon.v:46.21-46.29"],
-    ["unreset_control", "sw_irq3_edge", "veerwolf_syscon.v:52.11-52.23"],
     ["unreset_control", "sw_irq3_timer", "veerwolf_syscon.v:54.11-54.24"],
-    ["unreset_control", "sw_irq4_edge", "veerwolf_syscon.v:56.11-56.23"],
     ["unreset_control", "sw_irq4_timer", "veerwolf_syscon.v:58.11-58.24"]
-   ],
-   "wb_mem_wrapper": [
-    ["unreset_self", "o_wb_ack", "wb_mem_wrapper.v:38.23-38.31"]
    ]
   },
   "xsource": {

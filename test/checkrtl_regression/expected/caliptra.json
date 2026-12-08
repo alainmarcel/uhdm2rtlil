@@ -2,11 +2,11 @@
  "core": "caliptra",
  "status": "ok",
  "top": "caliptra_top",
- "violations": 6089,
+ "violations": 6095,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 36,
- "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "portwidth": 2, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "unused": 1599, "xctrl": 3},
+ "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftnoreset": 9, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "portwidth": 2, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "unused": 1599},
  "findings": {
   "cdc": {
    "caliptra_prim_generic_flop": [
@@ -706,6 +706,27 @@
    "soc_ifc_top": [
     ["gated", "cptra_uncore_dmi_reg_din_access_f", "soc_ifc_top.sv:318.7-318.40"],
     ["gated", "wdt_error_t1_intr_serviced", "soc_ifc_top.sv:343.7-343.33"]
+   ]
+  },
+  "dftnoreset": {
+   "abr_seq": [
+    ["no_reset", "data_o_rom [88:0]", "abr_seq.sv:37.21-37.31"]
+   ],
+   "aes_clp_reg": [
+    ["no_reset", "field_storage [538:251]", "aes_clp_reg.sv:623.21-623.34"]
+   ],
+   "caliptra_prim_fifo_sync": [
+    ["no_reset", "gen_normal_fifo.storage [16:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [39:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [4:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [719:0]", ""]
+   ],
+   "rvjtag_tap": [
+    ["no_reset", "tdo", "rvjtag_tap.v:24.21-24.24"]
+   ],
+   "soc_ifc_reg": [
+    ["no_reset", "field_storage [1004:749]", "soc_ifc_reg.sv:2656.21-2656.34"],
+    ["no_reset", "field_storage [6010:6009]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ]
   },
   "dftrst": {
@@ -5187,17 +5208,6 @@
    "el2_veer": [
     ["unused", "dec_tlu_ifu_clk_override", "el2_veer.sv:814.11-814.35"],
     ["unused", "dma_axi_arburst_int [1:0]", "el2_veer.sv:612.34-612.53"]
-   ]
-  },
-  "xctrl": {
-   "aes_clp_reg": [
-    ["unreset_self", "field_storage [538:251]", "aes_clp_reg.sv:623.21-623.34"]
-   ],
-   "caliptra_prim_fifo_sync": [
-    ["unreset_self", "gen_normal_fifo.storage [719:0]", ""]
-   ],
-   "soc_ifc_reg": [
-    ["unreset_self", "field_storage [1004:749]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ]
   }
  }

@@ -2,11 +2,11 @@
  "core": "opentitan-rv-core-ibex",
  "status": "ok",
  "top": "rv_core_ibex",
- "violations": 1070,
+ "violations": 1074,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 50,
- "rules": {"cdc": 1, "dead": 2, "depth": 86, "dftclk": 1, "dftrst": 1, "dftscan": 394, "dftscore": 6, "dftx": 9, "rdc": 12, "rststyle": 10, "testability": 440, "undriven": 2, "unused": 102, "xctrl": 2, "xsource": 2},
+ "rules": {"cdc": 1, "dead": 2, "depth": 86, "dftclk": 1, "dftnoreset": 6, "dftrst": 1, "dftscan": 394, "dftscore": 6, "dftx": 9, "rdc": 12, "rststyle": 10, "testability": 440, "undriven": 2, "unused": 102, "xsource": 2},
  "findings": {
   "cdc": {
    "prim_flop": [
@@ -162,6 +162,20 @@
   "dftclk": {
    "ibex_cs_registers": [
     ["gated", "mcountinhibit_q [0]", "ibex_cs_registers.sv:304.64-304.79"]
+   ]
+  },
+  "dftnoreset": {
+   "ibex_lockstep": [
+    ["no_reset", "core_outputs_q [867:0]", "ibex_lockstep.sv:382.42-382.56"],
+    ["no_reset", "shadow_outputs_q [433:0]", "ibex_lockstep.sv:384.60-384.76"]
+   ],
+   "prim_fifo_sync": [
+    ["no_reset", "gen_normal_fifo.storage [1:0]", ""],
+    ["no_reset", "gen_normal_fifo.storage [81:0]", ""]
+   ],
+   "prim_ram_1p": [
+    ["no_reset", "rdata_o [27:0]", "prim_ram_1p.sv:25.28-25.35"],
+    ["no_reset", "rdata_o [77:0]", "prim_ram_1p.sv:25.28-25.35"]
    ]
   },
   "dftrst": {
@@ -1404,12 +1418,6 @@
    ],
    "tlul_lc_gate": [
     ["unconnected", "gen_lc_gating_muxes[0].lc_tx_test_false_strict", ""]
-   ]
-  },
-  "xctrl": {
-   "prim_fifo_sync": [
-    ["unreset_self", "gen_normal_fifo.storage [1:0]", ""],
-    ["unreset_self", "gen_normal_fifo.storage [81:0]", ""]
    ]
   },
   "xsource": {

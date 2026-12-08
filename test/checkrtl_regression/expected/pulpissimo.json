@@ -2,11 +2,11 @@
  "core": "pulpissimo",
  "status": "ok",
  "top": "fc_subsystem",
- "violations": 1341,
+ "violations": 1327,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 68,
- "rules": {"dead": 1, "depth": 26, "dftclk": 1, "dftlatch": 65, "dftscan": 149, "dftscore": 6, "dftx": 6, "multidriven": 1, "portwidth": 3, "rstenable": 2, "rststyle": 48, "stuck": 4, "testability": 466, "undriven": 19, "unused": 492, "xctrl": 50, "xsource": 2},
+ "rules": {"dead": 1, "depth": 26, "dftclk": 1, "dftlatch": 65, "dftnoreset": 32, "dftscan": 149, "dftscore": 6, "dftx": 6, "multidriven": 1, "portwidth": 3, "rstenable": 2, "rststyle": 48, "stuck": 4, "testability": 466, "undriven": 19, "unused": 492, "xctrl": 4, "xsource": 2},
  "findings": {
   "dead": {
    "pa_fpu_dp": [
@@ -159,6 +159,52 @@
     ["data", "MemContentxDP[7] [0]", "hwpe_ctrl_regfile_latch.sv:48.49-48.62"],
     ["data", "MemContentxDP[8] [0]", "hwpe_ctrl_regfile_latch.sv:48.49-48.62"],
     ["data", "MemContentxDP[9] [0]", "hwpe_ctrl_regfile_latch.sv:48.49-48.62"]
+   ]
+  },
+  "dftnoreset": {
+   "fpnew_divsqrt_th_32": [
+    ["no_reset", "held_result_q [31:0]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
+    ["no_reset", "held_status_q [4:0]", "fpnew_divsqrt_th_32.sv:247.36-247.49"]
+   ],
+   "hwpe_ctrl_regfile_latch": [
+    ["no_reset", "RAddrRegxDP [5:0]", "hwpe_ctrl_regfile_latch.sv:45.49-45.60"],
+    ["no_reset", "WDataIntxD [31:8]", "hwpe_ctrl_regfile_latch.sv:52.49-52.59"]
+   ],
+   "pa_fdsu_ctrl": [
+    ["no_reset", "fdsu_div", "pa_fdsu_ctrl.v:181.17-181.25"],
+    ["no_reset", "fdsu_expnt_rst [9:0]", "pa_fdsu_ctrl.v:182.17-182.31"],
+    ["no_reset", "fdsu_of", "pa_fdsu_ctrl.v:184.17-184.24"],
+    ["no_reset", "fdsu_of_rm_lfn", "pa_fdsu_ctrl.v:185.17-185.31"],
+    ["no_reset", "fdsu_potnt_of", "pa_fdsu_ctrl.v:186.17-186.30"],
+    ["no_reset", "fdsu_potnt_uf", "pa_fdsu_ctrl.v:187.17-187.30"],
+    ["no_reset", "fdsu_result_inf", "pa_fdsu_ctrl.v:188.17-188.32"],
+    ["no_reset", "fdsu_result_lfn", "pa_fdsu_ctrl.v:189.17-189.32"],
+    ["no_reset", "fdsu_result_sign", "pa_fdsu_ctrl.v:190.17-190.33"],
+    ["no_reset", "fdsu_rm [2:0]", "pa_fdsu_ctrl.v:191.17-191.24"],
+    ["no_reset", "fdsu_sqrt", "pa_fdsu_ctrl.v:192.17-192.26"],
+    ["no_reset", "fdsu_uf", "pa_fdsu_ctrl.v:193.17-193.24"],
+    ["no_reset", "fdsu_wb_freg [4:0]", "pa_fdsu_ctrl.v:194.17-194.29"],
+    ["no_reset", "fdsu_yy_rslt_denorm", "pa_fdsu_ctrl.v:81.3-81.22"]
+   ],
+   "pa_fdsu_round_single": [
+    ["no_reset", "fdsu_ex4_denorm_to_tiny_frac", "pa_fdsu_round_single.v:28.3-28.31"],
+    ["no_reset", "fdsu_ex4_nx", "pa_fdsu_round_single.v:29.3-29.14"],
+    ["no_reset", "fdsu_ex4_potnt_norm [1:0]", "pa_fdsu_round_single.v:30.3-30.22"],
+    ["no_reset", "fdsu_ex4_result_nor", "pa_fdsu_round_single.v:31.3-31.22"]
+   ],
+   "pa_fdsu_srt_single": [
+    ["no_reset", "fdsu_ex3_id_srt_skip", "pa_fdsu_srt_single.v:44.3-44.23"],
+    ["no_reset", "fdsu_ex3_rem_sign", "pa_fdsu_srt_single.v:45.3-45.20"],
+    ["no_reset", "fdsu_ex3_rem_zero", "pa_fdsu_srt_single.v:46.3-46.20"],
+    ["no_reset", "fdsu_ex3_result_denorm_round_add_num [23:0]", "pa_fdsu_srt_single.v:47.3-47.39"],
+    ["no_reset", "srt_divisor [25:0]", "pa_fdsu_srt_single.v:117.17-117.28"],
+    ["no_reset", "srt_remainder [31:0]", "pa_fdsu_srt_single.v:118.17-118.30"]
+   ],
+   "pa_fpu_dp": [
+    ["no_reset", "ex2_fflags [4:0]", "pa_fpu_dp.v:80.17-80.27"],
+    ["no_reset", "ex2_special_data [31:0]", "pa_fpu_dp.v:82.17-82.33"],
+    ["no_reset", "ex2_special_sel [6:0]", "pa_fpu_dp.v:83.17-83.32"],
+    ["no_reset", "ex2_special_sign [3:0]", "pa_fpu_dp.v:84.17-84.33"]
    ]
   },
   "dftscan": {
@@ -1760,59 +1806,11 @@
    ]
   },
   "xctrl": {
-   "fpnew_divsqrt_th_32": [
-    ["unreset_control", "held_result_q [0]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [10]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [11]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [12]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [13]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [14]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [15]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [16]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [17]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [18]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [19]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [1]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [20]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [21]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [22]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [23]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [24]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [25]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [26]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [27]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [28]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [29]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [2]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [30]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [31]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [3]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [4]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [5]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [6]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [7]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [8]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_result_q [9]", "fpnew_divsqrt_th_32.sv:246.36-246.49"],
-    ["unreset_control", "held_status_q [0]", "fpnew_divsqrt_th_32.sv:247.36-247.49"],
-    ["unreset_control", "held_status_q [1]", "fpnew_divsqrt_th_32.sv:247.36-247.49"],
-    ["unreset_control", "held_status_q [2]", "fpnew_divsqrt_th_32.sv:247.36-247.49"],
-    ["unreset_control", "held_status_q [3]", "fpnew_divsqrt_th_32.sv:247.36-247.49"],
-    ["unreset_control", "held_status_q [4]", "fpnew_divsqrt_th_32.sv:247.36-247.49"]
-   ],
    "pa_fdsu_srt_single": [
-    ["unreset_control", "fdsu_ex3_result_denorm_round_add_num [9:0]", "pa_fdsu_srt_single.v:47.3-47.39"],
     ["unreset_self", "fdsu_ex3_result_denorm_round_add_num [9:0]", "pa_fdsu_srt_single.v:47.3-47.39"],
-    ["unreset_control", "srt_divisor [19:0]", "pa_fdsu_srt_single.v:117.17-117.28"],
     ["unreset_control", "srt_divisor [23:20]", "pa_fdsu_srt_single.v:117.17-117.28"],
-    ["unreset_control", "srt_remainder [0]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_self", "srt_remainder [1:0]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [1]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [20:2]", "pa_fdsu_srt_single.v:118.17-118.30"],
     ["unreset_control", "srt_remainder [29:21]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_self", "srt_remainder [29:21]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [30]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [31]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_self", "srt_remainder [31]", "pa_fdsu_srt_single.v:118.17-118.30"]
+    ["unreset_self", "srt_remainder [29:21]", "pa_fdsu_srt_single.v:118.17-118.30"]
    ]
   },
   "xsource": {

@@ -66,5 +66,6 @@
  {"name": "register-interface", "title": "PULP register_interface, axi_to_reg_v2", "kind": "ext", "family": "register_interface", "module": "axi_to_reg_v2"},
  {"name": "verilog-ethernet", "title": "verilog-ethernet, udp_complete_64", "kind": "ext", "family": "verilog-ethernet", "module": "udp_complete_64"},
  {"name": "verilog-pcie", "title": "verilog-pcie, pcie_us_if", "kind": "ext", "family": "verilog-pcie", "module": "pcie_us_if"},
- {"name": "hdmi", "title": "hdl-util hdmi, hdmi", "kind": "ext", "family": "hdmi", "module": "hdmi"}
+ {"name": "hdmi", "title": "hdl-util hdmi, hdmi", "kind": "ext", "family": "hdmi", "module": "hdmi"},
+ {"name": "wireguard-fpga", "title": "WireGuard FPGA (chili-chips), top", "kind": "ext", "family": "wireguard-fpga", "module": "top"}
 ]

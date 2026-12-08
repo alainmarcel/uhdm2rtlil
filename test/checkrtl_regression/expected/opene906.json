@@ -2,11 +2,11 @@
  "core": "opene906",
  "status": "ok",
  "top": "soc",
- "violations": 2839,
+ "violations": 3024,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 79,
- "rules": {"cdc": 17, "cdcbus": 19, "clkedge": 2, "dead": 2, "depth": 60, "dftclk": 2, "dftlatch": 3, "dftrst": 2, "dftscan": 131, "dftscore": 6, "dftx": 247, "fsm": 3, "latch": 4, "reconv": 57, "rstenable": 2, "rststyle": 164, "rstsync": 1, "stuck": 7, "testability": 1108, "undriven": 2, "unused": 750, "xctrl": 195, "xsource": 55},
+ "rules": {"cdc": 17, "cdcbus": 19, "clkedge": 2, "dead": 2, "depth": 60, "dftclk": 2, "dftlatch": 3, "dftnoreset": 339, "dftrst": 2, "dftscan": 131, "dftscore": 6, "dftx": 247, "fsm": 3, "latch": 4, "reconv": 57, "rstenable": 2, "rststyle": 164, "rstsync": 1, "stuck": 7, "testability": 1108, "undriven": 2, "unused": 750, "xctrl": 41, "xsource": 55},
  "findings": {
   "cdc": {
    "pmu": [
@@ -257,6 +257,453 @@
    "pmu": [
     ["data", "next_state [0]", "pmu.v:84.17-84.27"],
     ["data", "pmu_apb_prdata [0]", "pmu.v:41.3-41.17"]
+   ]
+  },
+  "dftnoreset": {
+   "dahb_mem_ctrl": [
+    ["no_reset", "addr_holding [29:0]", "dahb_mem_ctrl.v:45.17-45.29"]
+   ],
+   "fpga_ram": [
+    ["no_reset", "PortADataOut", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut", "fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut", "fpga_ram.v:21.3-21.15"]
+   ],
+   "iahb_mem_ctrl": [
+    ["no_reset", "addr_holding [15:0]", "iahb_mem_ctrl.v:45.17-45.29"]
+   ],
+   "pa_clk_top": [
+    ["no_reset", "clk_en_f", "pa_clk_top.v:19.3-19.11"]
+   ],
+   "pa_f_spsram_1024x32": [
+    ["no_reset", "addr_holding [9:0]", "pa_f_spsram_1024x32.v:37.27-37.39"]
+   ],
+   "pa_f_spsram_2048x32": [
+    ["no_reset", "addr_holding [10:0]", "pa_f_spsram_2048x32.v:37.27-37.39"]
+   ],
+   "pa_f_spsram_256x4": [
+    ["no_reset", "addr_holding [7:0]", "pa_f_spsram_256x4.v:39.16-39.28"]
+   ],
+   "pa_f_spsram_256x40": [
+    ["no_reset", "addr_holding [7:0]", "pa_f_spsram_256x40.v:37.27-37.39"]
+   ],
+   "pa_f_spsram_256x41": [
+    ["no_reset", "addr_holding [7:0]", "pa_f_spsram_256x41.v:37.27-37.39"]
+   ],
+   "pa_f_spsram_512x16": [
+    ["no_reset", "addr_holding [8:0]", "pa_f_spsram_512x16.v:37.27-37.39"]
+   ],
+   "pa_fadd_single": [
+    ["no_reset", "ex2_act_s_raw", "pa_fadd_single.v:121.17-121.30"],
+    ["no_reset", "ex2_act_sub", "pa_fadd_single.v:122.17-122.28"],
+    ["no_reset", "ex2_addr_a [23:0]", "pa_fadd_single.v:123.17-123.27"],
+    ["no_reset", "ex2_addr_b [23:0]", "pa_fadd_single.v:124.17-124.27"],
+    ["no_reset", "ex2_both_dn", "pa_fadd_single.v:125.17-125.28"],
+    ["no_reset", "ex2_both_zero", "pa_fadd_single.v:126.17-126.30"],
+    ["no_reset", "ex2_cmp_special_vld", "pa_fadd_single.v:127.17-127.36"],
+    ["no_reset", "ex2_diff_less_2", "pa_fadd_single.v:128.17-128.32"],
+    ["no_reset", "ex2_e_mask_h [1:0]", "pa_fadd_single.v:129.17-129.29"],
+    ["no_reset", "ex2_e_onehot_pre [7:0]", "pa_fadd_single.v:130.17-130.33"],
+    ["no_reset", "ex2_grs [2:0]", "pa_fadd_single.v:132.17-132.24"],
+    ["no_reset", "ex2_op_cmp", "pa_fadd_single.v:133.17-133.27"],
+    ["no_reset", "ex2_op_feq", "pa_fadd_single.v:134.17-134.27"],
+    ["no_reset", "ex2_op_fle", "pa_fadd_single.v:135.17-135.27"],
+    ["no_reset", "ex2_op_flt", "pa_fadd_single.v:136.17-136.27"],
+    ["no_reset", "ex2_op_max", "pa_fadd_single.v:137.17-137.27"],
+    ["no_reset", "ex2_op_sel", "pa_fadd_single.v:138.17-138.27"],
+    ["no_reset", "ex2_r_0_sign", "pa_fadd_single.v:139.17-139.29"],
+    ["no_reset", "ex2_shift_no_limit", "pa_fadd_single.v:140.17-140.35"],
+    ["no_reset", "ex2_src0_e [7:0]", "pa_fadd_single.v:141.17-141.27"],
+    ["no_reset", "ex2_src0_f_position", "pa_fadd_single.v:142.17-142.36"],
+    ["no_reset", "ex2_src0_s", "pa_fadd_single.v:143.17-143.27"],
+    ["no_reset", "ex2_src1_s", "pa_fadd_single.v:144.17-144.27"],
+    ["no_reset", "ex2_src_chg", "pa_fadd_single.v:145.17-145.28"],
+    ["no_reset", "ex2_src_equal", "pa_fadd_single.v:146.17-146.30"],
+    ["no_reset", "ex3_act_s", "pa_fadd_single.v:147.17-147.26"],
+    ["no_reset", "ex3_act_sub", "pa_fadd_single.v:148.17-148.28"],
+    ["no_reset", "ex3_both_dn", "pa_fadd_single.v:149.17-149.28"],
+    ["no_reset", "ex3_both_zero", "pa_fadd_single.v:150.17-150.30"],
+    ["no_reset", "ex3_cmp_rst", "pa_fadd_single.v:151.17-151.28"],
+    ["no_reset", "ex3_data [27:0]", "pa_fadd_single.v:152.17-152.25"],
+    ["no_reset", "ex3_e_adjust [4:0]", "pa_fadd_single.v:153.17-153.29"],
+    ["no_reset", "ex3_op_cmp", "pa_fadd_single.v:154.17-154.27"],
+    ["no_reset", "ex3_op_sel", "pa_fadd_single.v:155.17-155.27"],
+    ["no_reset", "ex3_org_e [7:0]", "pa_fadd_single.v:156.17-156.26"],
+    ["no_reset", "ex3_r_0_sign", "pa_fadd_single.v:157.17-157.29"],
+    ["no_reset", "ex3_rslt_nv", "pa_fadd_single.v:162.17-162.28"],
+    ["no_reset", "ex3_rst_shift", "pa_fadd_single.v:163.17-163.30"],
+    ["no_reset", "ex3_shift_max", "pa_fadd_single.v:164.17-164.30"],
+    ["no_reset", "ex3_shift_one", "pa_fadd_single.v:165.17-165.30"],
+    ["no_reset", "ex3_src_equal", "pa_fadd_single.v:166.17-166.30"],
+    ["no_reset", "ex3_sub01xxx", "pa_fadd_single.v:167.17-167.29"]
+   ],
+   "pa_falu_ctrl": [
+    ["no_reset", "fadd_ex2_sel", "pa_falu_ctrl.v:47.3-47.15"],
+    ["no_reset", "fadd_ex3_sel", "pa_falu_ctrl.v:54.3-54.15"],
+    ["no_reset", "falu_preg_ex2 [4:0]", "pa_falu_ctrl.v:221.17-221.30"],
+    ["no_reset", "falu_preg_ex3 [4:0]", "pa_falu_ctrl.v:222.17-222.30"],
+    ["no_reset", "fcnvt_ex2_sel", "pa_falu_ctrl.v:223.17-223.30"],
+    ["no_reset", "fcnvt_ex3_sel", "pa_falu_ctrl.v:91.3-91.16"]
+   ],
+   "pa_fcnvt_single": [
+    ["no_reset", "ex2_dest_float", "pa_fcnvt_single.v:90.17-90.31"],
+    ["no_reset", "ex2_dest_si", "pa_fcnvt_single.v:91.17-91.28"],
+    ["no_reset", "ex2_exp [8:0]", "pa_fcnvt_single.v:92.17-92.24"],
+    ["no_reset", "ex2_frac [23:0]", "pa_fcnvt_single.v:93.17-93.25"],
+    ["no_reset", "ex2_fspu_vld", "pa_fcnvt_single.v:94.17-94.29"],
+    ["no_reset", "ex2_int_r [31:0]", "pa_fcnvt_single.v:95.17-95.26"],
+    ["no_reset", "ex2_sign", "pa_fcnvt_single.v:96.17-96.25"],
+    ["no_reset", "ex2_special_nv", "pa_fcnvt_single.v:97.17-97.31"],
+    ["no_reset", "ex2_special_vld", "pa_fcnvt_single.v:98.17-98.32"],
+    ["no_reset", "ex2_src_is_0", "pa_fcnvt_single.v:99.17-99.29"],
+    ["no_reset", "ex2_tail [24:0]", "pa_fcnvt_single.v:100.17-100.25"],
+    ["no_reset", "ex3_dest_float", "pa_fcnvt_single.v:101.17-101.31"],
+    ["no_reset", "ex3_expt [3:0]", "pa_fcnvt_single.v:102.17-102.25"],
+    ["no_reset", "ex3_fspu_vld", "pa_fcnvt_single.v:103.17-103.29"],
+    ["no_reset", "ex3_result [31:0]", "pa_fcnvt_single.v:104.17-104.27"],
+    ["no_reset", "ex3_special_vld", "pa_fcnvt_single.v:105.17-105.32"]
+   ],
+   "pa_fdsu_ctrl": [
+    ["no_reset", "fdsu_div", "pa_fdsu_ctrl.v:181.17-181.25"],
+    ["no_reset", "fdsu_expnt_rst [9:0]", "pa_fdsu_ctrl.v:182.17-182.31"],
+    ["no_reset", "fdsu_of", "pa_fdsu_ctrl.v:184.17-184.24"],
+    ["no_reset", "fdsu_of_rm_lfn", "pa_fdsu_ctrl.v:185.17-185.31"],
+    ["no_reset", "fdsu_potnt_of", "pa_fdsu_ctrl.v:186.17-186.30"],
+    ["no_reset", "fdsu_potnt_uf", "pa_fdsu_ctrl.v:187.17-187.30"],
+    ["no_reset", "fdsu_result_inf", "pa_fdsu_ctrl.v:188.17-188.32"],
+    ["no_reset", "fdsu_result_lfn", "pa_fdsu_ctrl.v:189.17-189.32"],
+    ["no_reset", "fdsu_result_sign", "pa_fdsu_ctrl.v:190.17-190.33"],
+    ["no_reset", "fdsu_rm [2:0]", "pa_fdsu_ctrl.v:191.17-191.24"],
+    ["no_reset", "fdsu_sqrt", "pa_fdsu_ctrl.v:192.17-192.26"],
+    ["no_reset", "fdsu_uf", "pa_fdsu_ctrl.v:193.17-193.24"],
+    ["no_reset", "fdsu_wb_freg [4:0]", "pa_fdsu_ctrl.v:194.17-194.29"],
+    ["no_reset", "fdsu_yy_rslt_denorm", "pa_fdsu_ctrl.v:81.3-81.22"]
+   ],
+   "pa_fdsu_round_single": [
+    ["no_reset", "fdsu_ex4_denorm_to_tiny_frac", "pa_fdsu_round_single.v:28.3-28.31"],
+    ["no_reset", "fdsu_ex4_nx", "pa_fdsu_round_single.v:29.3-29.14"],
+    ["no_reset", "fdsu_ex4_potnt_norm [1:0]", "pa_fdsu_round_single.v:30.3-30.22"],
+    ["no_reset", "fdsu_ex4_result_nor", "pa_fdsu_round_single.v:31.3-31.22"]
+   ],
+   "pa_fdsu_srt_single": [
+    ["no_reset", "fdsu_ex3_id_srt_skip", "pa_fdsu_srt_single.v:44.3-44.23"],
+    ["no_reset", "fdsu_ex3_rem_sign", "pa_fdsu_srt_single.v:45.3-45.20"],
+    ["no_reset", "fdsu_ex3_rem_zero", "pa_fdsu_srt_single.v:46.3-46.20"],
+    ["no_reset", "fdsu_ex3_result_denorm_round_add_num [23:0]", "pa_fdsu_srt_single.v:47.3-47.39"],
+    ["no_reset", "srt_divisor [25:0]", "pa_fdsu_srt_single.v:117.17-117.28"],
+    ["no_reset", "srt_remainder [31:0]", "pa_fdsu_srt_single.v:118.17-118.30"]
+   ],
+   "pa_fmau_dp": [
+    ["no_reset", "ex2_expnt_2 [9:0]", "pa_fmau_dp.v:101.17-101.28"],
+    ["no_reset", "ex2_mac", "pa_fmau_dp.v:102.17-102.24"],
+    ["no_reset", "ex2_mult_expnt [9:0]", "pa_fmau_dp.v:103.17-103.31"],
+    ["no_reset", "ex2_mult_sign", "pa_fmau_dp.v:104.17-104.30"],
+    ["no_reset", "ex2_special_cmplt", "pa_fmau_dp.v:43.3-43.20"],
+    ["no_reset", "ex2_src2_expnt_not_zero", "pa_fmau_dp.v:106.17-106.40"],
+    ["no_reset", "ex2_src2_sign", "pa_fmau_dp.v:107.17-107.30"],
+    ["no_reset", "ex3_mac", "pa_fmau_dp.v:108.17-108.24"],
+    ["no_reset", "ex3_mac_expnt [9:0]", "pa_fmau_dp.v:109.17-109.30"],
+    ["no_reset", "ex3_mult_expnt [9:0]", "pa_fmau_dp.v:110.17-110.31"],
+    ["no_reset", "ex3_mult_sign", "pa_fmau_dp.v:111.17-111.30"],
+    ["no_reset", "ex3_sub_vld", "pa_fmau_dp.v:112.17-112.28"]
+   ],
+   "pa_fmau_frac_add": [
+    ["no_reset", "ex3_adder_0 [52:0]", "pa_fmau_frac_add.v:67.17-67.28"],
+    ["no_reset", "ex3_adder_1 [52:0]", "pa_fmau_frac_add.v:68.17-68.28"],
+    ["no_reset", "ex3_mult_single_gs_bit [1:0]", "pa_fmau_frac_add.v:72.17-72.39"],
+    ["no_reset", "ex3_shift_limit_low [15:0]", "pa_fmau_frac_add.v:73.17-73.36"],
+    ["no_reset", "ex4_mac_expnt [9:0]", "pa_fmau_frac_add.v:74.17-74.30"],
+    ["no_reset", "ex4_mac_expnt_neg_max", "pa_fmau_frac_add.v:75.17-75.38"],
+    ["no_reset", "ex4_mac_frac_not_zero", "pa_fmau_frac_add.v:77.17-77.38"],
+    ["no_reset", "ex4_mac_frac_pre [52:0]", "pa_fmau_frac_add.v:78.17-78.33"],
+    ["no_reset", "ex4_mac_shift_32_bit", "pa_fmau_frac_add.v:81.17-81.37"],
+    ["no_reset", "ex4_mac_sign", "pa_fmau_frac_add.v:82.17-82.29"]
+   ],
+   "pa_fmau_frac_mult": [
+    ["no_reset", "ex2_partial_result_0 [47:0]", "pa_fmau_frac_mult.v:35.17-35.37"],
+    ["no_reset", "ex2_partial_result_1 [47:0]", "pa_fmau_frac_mult.v:36.17-36.37"]
+   ],
+   "pa_fmau_frac_shift": [
+    ["no_reset", "ex2_left_max [9:0]", "pa_fmau_frac_shift.v:47.17-47.29"],
+    ["no_reset", "ex2_mac_expnt_diff [9:0]", "pa_fmau_frac_shift.v:48.17-48.35"],
+    ["no_reset", "ex2_right_sel", "pa_fmau_frac_shift.v:49.17-49.30"]
+   ],
+   "pa_fpu_dp": [
+    ["no_reset", "ex2_fflags [4:0]", "pa_fpu_dp.v:169.17-169.27"],
+    ["no_reset", "ex2_freg [4:0]", "pa_fpu_dp.v:170.17-170.25"],
+    ["no_reset", "ex2_freg_vld", "pa_fpu_dp.v:171.17-171.29"],
+    ["no_reset", "ex2_rm [2:0]", "pa_fpu_dp.v:173.17-173.23"],
+    ["no_reset", "ex2_special_data [31:0]", "pa_fpu_dp.v:174.17-174.33"],
+    ["no_reset", "ex2_special_sel [6:0]", "pa_fpu_dp.v:175.17-175.32"],
+    ["no_reset", "ex2_special_sign [3:0]", "pa_fpu_dp.v:176.17-176.33"],
+    ["no_reset", "ex3_freg [4:0]", "pa_fpu_dp.v:177.17-177.25"],
+    ["no_reset", "ex3_rm [2:0]", "pa_fpu_dp.v:178.17-178.23"],
+    ["no_reset", "ex4_freg [4:0]", "pa_fpu_dp.v:179.17-179.25"],
+    ["no_reset", "ex4_rm [2:0]", "pa_fpu_dp.v:180.17-180.23"]
+   ],
+   "pa_fpu_frbus": [
+    ["no_reset", "fpu_wb_float_fflags [4:0]", "pa_fpu_frbus.v:103.17-103.36"]
+   ],
+   "pa_idu_dp": [
+    ["no_reset", "dp_ex1_ag_imm [31:0]", "pa_idu_dp.v:315.17-315.30"],
+    ["no_reset", "dp_ex1_ex_st_rs2_vld", "pa_idu_dp.v:316.17-316.37"],
+    ["no_reset", "dp_ex1_func [19:0]", "pa_idu_dp.v:317.17-317.28"],
+    ["no_reset", "dp_ex1_ipop_int_mask", "pa_idu_dp.v:318.17-318.37"],
+    ["no_reset", "dp_ex1_ipop_tail", "pa_idu_dp.v:319.17-319.33"],
+    ["no_reset", "dp_ex1_mie_en", "pa_idu_dp.v:321.17-321.30"],
+    ["no_reset", "dp_ex1_mul_high_sel", "pa_idu_dp.v:322.17-322.36"],
+    ["no_reset", "dp_ex1_offset_sel", "pa_idu_dp.v:323.17-323.34"],
+    ["no_reset", "dp_ex1_rd_pair", "pa_idu_dp.v:324.17-324.31"],
+    ["no_reset", "dp_ex1_rs2_mcause", "pa_idu_dp.v:325.17-325.34"],
+    ["no_reset", "dp_ex1_rs2_mepc", "pa_idu_dp.v:326.17-326.32"],
+    ["no_reset", "dp_ex1_smal_vld", "pa_idu_dp.v:327.17-327.32"],
+    ["no_reset", "dp_ex1_split", "pa_idu_dp.v:328.17-328.29"],
+    ["no_reset", "dp_ex1_src0 [31:0]", "pa_idu_dp.v:329.17-329.28"],
+    ["no_reset", "dp_ex1_src0_reg [5:0]", "pa_idu_dp.v:330.17-330.32"],
+    ["no_reset", "dp_ex1_src1 [31:0]", "pa_idu_dp.v:331.17-331.28"],
+    ["no_reset", "dp_ex1_src1_reg [5:0]", "pa_idu_dp.v:332.17-332.32"],
+    ["no_reset", "dp_ex1_src2 [31:0]", "pa_idu_dp.v:333.17-333.28"],
+    ["no_reset", "dp_ex1_src2_reg [5:0]", "pa_idu_dp.v:334.17-334.32"],
+    ["no_reset", "dp_ex1_src2_sel", "pa_idu_dp.v:335.17-335.32"],
+    ["no_reset", "dp_ex1_src3 [31:0]", "pa_idu_dp.v:336.17-336.28"]
+   ],
+   "pa_idu_id_fp": [
+    ["no_reset", "id_fp_ex1_dst_idx [4:0]", "pa_idu_id_fp.v:171.17-171.34"],
+    ["no_reset", "id_fp_ex1_dst_vld", "pa_idu_id_fp.v:172.17-172.34"],
+    ["no_reset", "id_fp_ex1_func [9:0]", "pa_idu_id_fp.v:173.17-173.31"],
+    ["no_reset", "id_fp_ex1_rm [2:0]", "pa_idu_id_fp.v:174.17-174.29"],
+    ["no_reset", "id_fp_ex1_src0 [31:0]", "pa_idu_id_fp.v:175.17-175.31"],
+    ["no_reset", "id_fp_ex1_src1 [31:0]", "pa_idu_id_fp.v:176.17-176.31"],
+    ["no_reset", "id_fp_ex1_src2 [31:0]", "pa_idu_id_fp.v:177.17-177.31"],
+    ["no_reset", "id_fp_ex1_unit_sel [2:0]", "pa_idu_id_fp.v:178.17-178.35"]
+   ],
+   "pa_idu_reg": [
+    ["no_reset", "x_reg_dout [31:0]", "pa_idu_reg.v:36.3-36.13"]
+   ],
+   "pa_idu_reg32": [
+    ["no_reset", "reg_dout [31:0]", "pa_idu_reg32.v:76.17-76.25"]
+   ],
+   "pa_idu_reg32_high": [
+    ["no_reset", "reg_dout [31:0]", "pa_idu_reg32_high.v:70.17-70.25"]
+   ],
+   "pa_idu_reg_sp": [
+    ["no_reset", "reg_dout [31:0]", "pa_idu_reg_sp.v:82.17-82.25"]
+   ],
+   "pa_ifu_ibuf_entry": [
+    ["no_reset", "entry_inst [15:0]", "pa_ifu_ibuf_entry.v:91.17-91.27"]
+   ],
+   "pa_ifu_ibuf_pop_entry": [
+    ["no_reset", "entry_inst [15:0]", "pa_ifu_ibuf_pop_entry.v:65.17-65.27"]
+   ],
+   "pa_iu_bju": [
+    ["no_reset", "bju_ex2_bht_pred [1:0]", "pa_iu_bju.v:192.17-192.33"],
+    ["no_reset", "bju_ex2_func_4_1 [3:0]", "pa_iu_bju.v:193.17-193.33"],
+    ["no_reset", "bju_ex2_inst_len", "pa_iu_bju.v:194.17-194.33"],
+    ["no_reset", "bju_ex2_not_pred_pc [31:0]", "pa_iu_bju.v:195.17-195.36"],
+    ["no_reset", "bju_ex2_src0 [31:0]", "pa_iu_bju.v:196.17-196.29"],
+    ["no_reset", "bju_ex2_src1 [31:0]", "pa_iu_bju.v:197.17-197.29"],
+    ["no_reset", "bju_pcgen_pc_31 [30:0]", "pa_iu_bju.v:199.17-199.32"]
+   ],
+   "pa_iu_ctrl": [
+    ["no_reset", "iu_ex2_ex1_dst_preg [5:0]", "pa_iu_ctrl.v:196.17-196.36"],
+    ["no_reset", "iu_ex2_ex1_ov_flag", "pa_iu_ctrl.v:197.17-197.35"],
+    ["no_reset", "iu_ex2_ex1_rslt [31:0]", "pa_iu_ctrl.v:198.17-198.32"],
+    ["no_reset", "iu_ex2_rd_pair", "pa_iu_ctrl.v:202.17-202.31"]
+   ],
+   "pa_iu_mul": [
+    ["no_reset", "mul_ex2_result_low", "pa_iu_mul.v:70.17-70.35"],
+    ["no_reset", "mul_ex2_wb_res_0 [67:0]", "pa_iu_mul.v:71.17-71.33"],
+    ["no_reset", "mul_ex2_wb_res_1 [67:0]", "pa_iu_mul.v:72.17-72.33"]
+   ],
+   "pa_lsu_ag": [
+    ["no_reset", "ag_expt_vec_ff [3:0]", "pa_lsu_ag.v:502.17-502.31"],
+    ["no_reset", "ag_lsi_dst_ff [5:0]", "pa_lsu_ag.v:503.17-503.30"],
+    ["no_reset", "ag_lsi_rst_ff [31:0]", "pa_lsu_ag.v:505.17-505.30"],
+    ["no_reset", "ag_mtval_ff [31:0]", "pa_lsu_ag.v:507.17-507.28"],
+    ["no_reset", "split_pmp_ld_inst", "pa_lsu_ag.v:519.17-519.34"],
+    ["no_reset", "split_pmp_mtval [31:0]", "pa_lsu_ag.v:520.17-520.32"]
+   ],
+   "pa_lsu_dc": [
+    ["no_reset", "dc_addr [31:0]", "pa_lsu_dc.v:327.17-327.24"],
+    ["no_reset", "dc_buf", "pa_lsu_dc.v:328.17-328.23"],
+    ["no_reset", "dc_bytes_vld [3:0]", "pa_lsu_dc.v:329.17-329.29"],
+    ["no_reset", "dc_ca", "pa_lsu_dc.v:330.17-330.22"],
+    ["no_reset", "dc_dest_reg [5:0]", "pa_lsu_dc.v:332.17-332.28"],
+    ["no_reset", "dc_fls", "pa_lsu_dc.v:334.17-334.23"],
+    ["no_reset", "dc_func [3:0]", "pa_lsu_dc.v:335.17-335.24"],
+    ["no_reset", "dc_mach_mode", "pa_lsu_dc.v:337.17-337.29"],
+    ["no_reset", "dc_ori_size [1:0]", "pa_lsu_dc.v:339.17-339.28"],
+    ["no_reset", "dc_pmp_deny", "pa_lsu_dc.v:340.17-340.28"],
+    ["no_reset", "dc_sign_ext", "pa_lsu_dc.v:341.17-341.28"],
+    ["no_reset", "dc_size [1:0]", "pa_lsu_dc.v:342.17-342.24"],
+    ["no_reset", "dc_split", "pa_lsu_dc.v:343.17-343.25"],
+    ["no_reset", "dc_split_first", "pa_lsu_dc.v:344.17-344.31"],
+    ["no_reset", "dc_split_last", "pa_lsu_dc.v:345.17-345.30"],
+    ["no_reset", "dc_src1_reg [5:0]", "pa_lsu_dc.v:347.17-347.28"],
+    ["no_reset", "dc_st_data_pre [31:0]", "pa_lsu_dc.v:348.17-348.31"],
+    ["no_reset", "dc_wdata_shift [2:0]", "pa_lsu_dc.v:349.17-349.31"]
+   ],
+   "pa_lsu_dtif": [
+    ["no_reset", "dt_addr_access_size_ff [1:0]", "pa_lsu_dtif.v:110.17-110.39"],
+    ["no_reset", "dt_addr_chk_last_ff", "pa_lsu_dtif.v:111.17-111.36"],
+    ["no_reset", "dt_addr_ff [31:0]", "pa_lsu_dtif.v:112.17-112.27"],
+    ["no_reset", "dt_addr_ldst_type_ff [1:0]", "pa_lsu_dtif.v:113.17-113.37"],
+    ["no_reset", "dt_bytes_vld_ff [7:0]", "pa_lsu_dtif.v:114.17-114.32"],
+    ["no_reset", "dt_data_access_size_ff [1:0]", "pa_lsu_dtif.v:116.17-116.39"],
+    ["no_reset", "dt_data_chk_last_ff", "pa_lsu_dtif.v:117.17-117.36"],
+    ["no_reset", "dt_data_ff [31:0]", "pa_lsu_dtif.v:118.17-118.27"],
+    ["no_reset", "dt_rdata_vld", "pa_lsu_dtif.v:120.17-120.29"]
+   ],
+   "pa_lsu_lfb": [
+    ["no_reset", "lfb_addr [31:0]", "pa_lsu_lfb.v:153.17-153.25"],
+    ["no_reset", "lfb_buf", "pa_lsu_lfb.v:154.17-154.24"],
+    ["no_reset", "lfb_ca", "pa_lsu_lfb.v:155.17-155.23"],
+    ["no_reset", "lfb_data [31:0]", "pa_lsu_lfb.v:158.17-158.25"],
+    ["no_reset", "lfb_ld", "pa_lsu_lfb.v:160.17-160.23"],
+    ["no_reset", "lfb_lock", "pa_lsu_lfb.v:161.17-161.25"],
+    ["no_reset", "lfb_lr", "pa_lsu_lfb.v:162.17-162.23"],
+    ["no_reset", "lfb_mach_mode", "pa_lsu_lfb.v:163.17-163.30"],
+    ["no_reset", "lfb_prot_ca", "pa_lsu_lfb.v:165.17-165.28"],
+    ["no_reset", "lfb_size [1:0]", "pa_lsu_lfb.v:166.17-166.25"]
+   ],
+   "pa_lsu_ncb": [
+    ["no_reset", "ncb_bytes_vld [3:0]", "pa_lsu_ncb.v:188.17-188.30"],
+    ["no_reset", "ncb_dest_reg [5:0]", "pa_lsu_ncb.v:189.17-189.29"],
+    ["no_reset", "ncb_fls", "pa_lsu_ncb.v:190.17-190.24"],
+    ["no_reset", "ncb_ld_inst", "pa_lsu_ncb.v:191.17-191.28"],
+    ["no_reset", "ncb_lock", "pa_lsu_ncb.v:192.17-192.25"],
+    ["no_reset", "ncb_lrsc", "pa_lsu_ncb.v:193.17-193.25"],
+    ["no_reset", "ncb_ori_size [1:0]", "pa_lsu_ncb.v:194.17-194.29"],
+    ["no_reset", "ncb_pmp_expt", "pa_lsu_ncb.v:195.17-195.29"],
+    ["no_reset", "ncb_prot [3:0]", "pa_lsu_ncb.v:196.17-196.25"],
+    ["no_reset", "ncb_sign_ext", "pa_lsu_ncb.v:197.17-197.29"],
+    ["no_reset", "ncb_size [1:0]", "pa_lsu_ncb.v:198.17-198.25"],
+    ["no_reset", "ncb_split", "pa_lsu_ncb.v:199.17-199.26"],
+    ["no_reset", "ncb_split_first", "pa_lsu_ncb.v:200.17-200.32"],
+    ["no_reset", "ncb_split_last", "pa_lsu_ncb.v:201.17-201.31"]
+   ],
+   "pa_lsu_rdl": [
+    ["no_reset", "dca_id [1:0]", "pa_lsu_rdl.v:137.17-137.23"],
+    ["no_reset", "dca_sel", "pa_lsu_rdl.v:138.17-138.24"],
+    ["no_reset", "dca_type [1:0]", "pa_lsu_rdl.v:139.17-139.25"],
+    ["no_reset", "pf_cache_hit_ff", "pa_lsu_rdl.v:140.17-140.32"],
+    ["no_reset", "replace_dirty", "pa_lsu_rdl.v:146.17-146.30"],
+    ["no_reset", "replace_fifo", "pa_lsu_rdl.v:147.17-147.29"],
+    ["no_reset", "replace_index [9:0]", "pa_lsu_rdl.v:148.17-148.30"],
+    ["no_reset", "replace_tag [21:0]", "pa_lsu_rdl.v:149.17-149.28"],
+    ["no_reset", "replace_vld", "pa_lsu_rdl.v:150.17-150.28"]
+   ],
+   "pa_lsu_stb_entry": [
+    ["no_reset", "stb_entry_addr [31:0]", "pa_lsu_stb_entry.v:174.17-174.31"],
+    ["no_reset", "stb_entry_attr [2:0]", "pa_lsu_stb_entry.v:175.17-175.31"],
+    ["no_reset", "stb_entry_bytes_vld [3:0]", "pa_lsu_stb_entry.v:176.17-176.36"],
+    ["no_reset", "stb_entry_data [31:0]", "pa_lsu_stb_entry.v:177.17-177.31"],
+    ["no_reset", "stb_entry_dca_type [1:0]", "pa_lsu_stb_entry.v:178.17-178.35"],
+    ["no_reset", "stb_entry_dirty", "pa_lsu_stb_entry.v:179.17-179.32"],
+    ["no_reset", "stb_entry_fls", "pa_lsu_stb_entry.v:180.17-180.30"],
+    ["no_reset", "stb_entry_lock", "pa_lsu_stb_entry.v:181.17-181.31"],
+    ["no_reset", "stb_entry_sc_inst", "pa_lsu_stb_entry.v:182.17-182.34"],
+    ["no_reset", "stb_entry_shift [2:0]", "pa_lsu_stb_entry.v:183.17-183.32"],
+    ["no_reset", "stb_entry_size [1:0]", "pa_lsu_stb_entry.v:184.17-184.31"],
+    ["no_reset", "stb_entry_split_first", "pa_lsu_stb_entry.v:185.17-185.38"],
+    ["no_reset", "stb_entry_src1_reg [4:0]", "pa_lsu_stb_entry.v:186.17-186.35"],
+    ["no_reset", "stb_entry_wb", "pa_lsu_stb_entry.v:188.17-188.29"]
+   ],
+   "pa_lsu_top": [
+    ["no_reset", "da_data [31:0]", "pa_lsu_top.v:351.17-351.24"],
+    ["no_reset", "da_dest_reg [5:0]", "pa_lsu_top.v:352.17-352.28"],
+    ["no_reset", "da_fls", "pa_lsu_top.v:353.17-353.23"],
+    ["no_reset", "da_fls_double", "pa_lsu_top.v:354.17-354.30"],
+    ["no_reset", "da_sc_inst", "pa_lsu_top.v:356.17-356.27"],
+    ["no_reset", "mb_bytes_vld [3:0]", "pa_lsu_top.v:359.17-359.29"],
+    ["no_reset", "mb_dest_reg [5:0]", "pa_lsu_top.v:362.17-362.28"],
+    ["no_reset", "mb_fls", "pa_lsu_top.v:363.17-363.23"],
+    ["no_reset", "mb_flw", "pa_lsu_top.v:364.17-364.23"],
+    ["no_reset", "mb_sign_ext", "pa_lsu_top.v:366.17-366.28"],
+    ["no_reset", "mb_size [1:0]", "pa_lsu_top.v:367.17-367.24"]
+   ],
+   "pa_lsu_vb_entry": [
+    ["no_reset", "vb_entry_addr [26:0]", "pa_lsu_vb_entry.v:80.18-80.31"],
+    ["no_reset", "vb_entry_data0 [63:0]", "pa_lsu_vb_entry.v:81.18-81.32"],
+    ["no_reset", "vb_entry_data1 [63:0]", "pa_lsu_vb_entry.v:82.18-82.32"],
+    ["no_reset", "vb_entry_data2 [63:0]", "pa_lsu_vb_entry.v:83.18-83.32"],
+    ["no_reset", "vb_entry_data3 [63:0]", "pa_lsu_vb_entry.v:84.18-84.32"],
+    ["no_reset", "vb_entry_dirty", "pa_lsu_vb_entry.v:85.18-85.32"]
+   ],
+   "pa_lsu_wb_entry": [
+    ["no_reset", "wb_entry_addr [31:0]", "pa_lsu_wb_entry.v:138.17-138.30"],
+    ["no_reset", "wb_entry_buf", "pa_lsu_wb_entry.v:140.17-140.29"],
+    ["no_reset", "wb_entry_ca", "pa_lsu_wb_entry.v:142.17-142.28"],
+    ["no_reset", "wb_entry_dest_preg [5:0]", "pa_lsu_wb_entry.v:143.17-143.35"],
+    ["no_reset", "wb_entry_fls", "pa_lsu_wb_entry.v:144.17-144.29"],
+    ["no_reset", "wb_entry_lock", "pa_lsu_wb_entry.v:145.17-145.30"],
+    ["no_reset", "wb_entry_mach_mode", "pa_lsu_wb_entry.v:146.17-146.35"],
+    ["no_reset", "wb_entry_pmp_deny", "pa_lsu_wb_entry.v:147.17-147.34"],
+    ["no_reset", "wb_entry_sc_fail", "pa_lsu_wb_entry.v:148.17-148.33"],
+    ["no_reset", "wb_entry_sc_inst", "pa_lsu_wb_entry.v:149.17-149.33"],
+    ["no_reset", "wb_entry_shift [2:0]", "pa_lsu_wb_entry.v:150.17-150.31"],
+    ["no_reset", "wb_entry_size [1:0]", "pa_lsu_wb_entry.v:151.17-151.30"],
+    ["no_reset", "wb_entry_so", "pa_lsu_wb_entry.v:152.17-152.28"],
+    ["no_reset", "wb_entry_split_first", "pa_lsu_wb_entry.v:153.17-153.37"],
+    ["no_reset", "wb_entry_src1_reg [5:0]", "pa_lsu_wb_entry.v:155.17-155.34"],
+    ["no_reset", "wb_entry_wdata [31:0]", "pa_lsu_wb_entry.v:157.17-157.31"]
+   ],
+   "pa_rtu_cbus": [
+    ["no_reset", "cbus_ex2_chgflw_vld", "pa_rtu_cbus.v:238.17-238.36"],
+    ["no_reset", "cbus_ex2_cur_pc [30:0]", "pa_rtu_cbus.v:239.17-239.32"],
+    ["no_reset", "cbus_ex2_dret", "pa_rtu_cbus.v:240.17-240.30"],
+    ["no_reset", "cbus_ex2_ebreak", "pa_rtu_cbus.v:241.17-241.32"],
+    ["no_reset", "cbus_ex2_halt_info [14:0]", "pa_rtu_cbus.v:244.17-244.35"],
+    ["no_reset", "cbus_ex2_inst_branch", "pa_rtu_cbus.v:245.17-245.37"],
+    ["no_reset", "cbus_ex2_inst_int", "pa_rtu_cbus.v:246.17-246.34"],
+    ["no_reset", "cbus_ex2_inst_tail_int", "pa_rtu_cbus.v:247.17-247.39"],
+    ["no_reset", "cbus_ex2_int_hv", "pa_rtu_cbus.v:250.17-250.32"],
+    ["no_reset", "cbus_ex2_int_lv [7:0]", "pa_rtu_cbus.v:251.17-251.32"],
+    ["no_reset", "cbus_ex2_ipop_int_mask", "pa_rtu_cbus.v:252.17-252.39"],
+    ["no_reset", "cbus_ex2_ipush_spec_inst", "pa_rtu_cbus.v:253.17-253.41"],
+    ["no_reset", "cbus_ex2_may_debug", "pa_rtu_cbus.v:254.17-254.35"],
+    ["no_reset", "cbus_ex2_mret", "pa_rtu_cbus.v:256.17-256.30"],
+    ["no_reset", "cbus_ex2_next_pc [30:0]", "pa_rtu_cbus.v:257.17-257.33"],
+    ["no_reset", "cbus_ex2_nmi", "pa_rtu_cbus.v:258.17-258.29"],
+    ["no_reset", "cbus_ex2_split_inst", "pa_rtu_cbus.v:262.17-262.36"],
+    ["no_reset", "cbus_ex2_tail_spec_inst", "pa_rtu_cbus.v:263.17-263.40"]
+   ],
+   "pa_rtu_rbus": [
+    ["no_reset", "rbus_wb_fgpr_flop_data [31:0]", "pa_rtu_rbus.v:147.17-147.39"],
+    ["no_reset", "rbus_wb_fgpr_flop_reg [4:0]", "pa_rtu_rbus.v:148.17-148.38"],
+    ["no_reset", "rbus_wb_wb0_data [31:0]", "pa_rtu_rbus.v:150.17-150.33"],
+    ["no_reset", "rbus_wb_wb0_fpu_vld", "pa_rtu_rbus.v:151.17-151.36"],
+    ["no_reset", "rbus_wb_wb0_preg [5:0]", "pa_rtu_rbus.v:152.17-152.33"]
+   ],
+   "pa_tcipif_behavior_bus": [
+    ["no_reset", "tcipif_xx_addr [15:0]", "pa_tcipif_behavior_bus.v:45.3-45.17"],
+    ["no_reset", "tcipif_xx_write", "pa_tcipif_behavior_bus.v:47.3-47.18"]
+   ],
+   "pmu": [
+    ["no_reset", "counter_load [31:0]", "pmu.v:78.17-78.29"]
+   ],
+   "smpu_top": [
+    ["no_reset", "prdata [31:0]", "smpu_top.v:24.3-24.9"]
+   ],
+   "soc_fpga_ram": [
+    ["no_reset", "PortADataOut [7:0]", "soc_fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [7:0]", "soc_fpga_ram.v:21.3-21.15"],
+    ["no_reset", "PortADataOut [7:0]", "soc_fpga_ram.v:21.3-21.15"]
+   ],
+   "tap2_sm": [
+    ["no_reset", "sm2_data_counter [7:0]", "tap2_sm.v:34.16-34.32"],
+    ["no_reset", "sm2_rs [1:0]", "tap2_sm.v:36.16-36.22"]
+   ],
+   "tdt_dtm_chain": [
+    ["no_reset", "chain_shifter [43:0]", "tdt_dtm_chain.v:51.25-51.38"]
+   ],
+   "tdt_dtm_ctrl": [
+    ["no_reset", "fsm2_data_counter [7:0]", "tdt_dtm_ctrl.v:51.23-51.40"],
+    ["no_reset", "fsm2_read_vld", "tdt_dtm_ctrl.v:53.23-53.36"],
+    ["no_reset", "fsm2_rs [1:0]", "tdt_dtm_ctrl.v:54.23-54.30"]
+   ],
+   "timer": [
+    ["no_reset", "prdata [31:0]", "timer.v:21.3-21.9"]
    ]
   },
   "dftrst": {
@@ -3544,158 +3991,11 @@
    ]
   },
   "xctrl": {
-   "pa_fadd_single": [
-    ["unreset_control", "ex2_act_s_raw", "pa_fadd_single.v:121.17-121.30"],
-    ["unreset_control", "ex2_act_sub", "pa_fadd_single.v:122.17-122.28"],
-    ["unreset_control", "ex2_addr_a [23:0]", "pa_fadd_single.v:123.17-123.27"],
-    ["unreset_control", "ex2_addr_b [23:0]", "pa_fadd_single.v:124.17-124.27"],
-    ["unreset_control", "ex2_both_zero", "pa_fadd_single.v:126.17-126.30"],
-    ["unreset_control", "ex2_cmp_special_vld", "pa_fadd_single.v:127.17-127.36"],
-    ["unreset_control", "ex2_diff_less_2", "pa_fadd_single.v:128.17-128.32"],
-    ["unreset_control", "ex2_e_mask_h [1:0]", "pa_fadd_single.v:129.17-129.29"],
-    ["unreset_control", "ex2_e_onehot_pre [7:0]", "pa_fadd_single.v:130.17-130.33"],
-    ["unreset_control", "ex2_grs [2:0]", "pa_fadd_single.v:132.17-132.24"],
-    ["unreset_control", "ex2_op_cmp", "pa_fadd_single.v:133.17-133.27"],
-    ["unreset_control", "ex2_op_feq", "pa_fadd_single.v:134.17-134.27"],
-    ["unreset_control", "ex2_op_fle", "pa_fadd_single.v:135.17-135.27"],
-    ["unreset_control", "ex2_op_flt", "pa_fadd_single.v:136.17-136.27"],
-    ["unreset_control", "ex2_op_max", "pa_fadd_single.v:137.17-137.27"],
-    ["unreset_control", "ex2_op_sel", "pa_fadd_single.v:138.17-138.27"],
-    ["unreset_control", "ex2_shift_no_limit", "pa_fadd_single.v:140.17-140.35"],
-    ["unreset_control", "ex2_src0_e [7:0]", "pa_fadd_single.v:141.17-141.27"],
-    ["unreset_control", "ex2_src0_f_position", "pa_fadd_single.v:142.17-142.36"],
-    ["unreset_control", "ex2_src0_s", "pa_fadd_single.v:143.17-143.27"],
-    ["unreset_control", "ex2_src1_s", "pa_fadd_single.v:144.17-144.27"],
-    ["unreset_control", "ex2_src_chg", "pa_fadd_single.v:145.17-145.28"],
-    ["unreset_control", "ex2_src_equal", "pa_fadd_single.v:146.17-146.30"]
-   ],
-   "pa_falu_ctrl": [
-    ["unreset_control", "fadd_ex2_sel", "pa_falu_ctrl.v:47.3-47.15"],
-    ["unreset_control", "fcnvt_ex2_sel", "pa_falu_ctrl.v:223.17-223.30"]
-   ],
-   "pa_fcnvt_single": [
-    ["unreset_control", "ex2_dest_float", "pa_fcnvt_single.v:90.17-90.31"],
-    ["unreset_control", "ex2_dest_si", "pa_fcnvt_single.v:91.17-91.28"],
-    ["unreset_control", "ex2_exp [8:0]", "pa_fcnvt_single.v:92.17-92.24"],
-    ["unreset_control", "ex2_frac [23:0]", "pa_fcnvt_single.v:93.17-93.25"],
-    ["unreset_control", "ex2_int_r [31:0]", "pa_fcnvt_single.v:95.17-95.26"],
-    ["unreset_control", "ex2_sign", "pa_fcnvt_single.v:96.17-96.25"],
-    ["unreset_control", "ex2_special_nv", "pa_fcnvt_single.v:97.17-97.31"],
-    ["unreset_control", "ex2_special_vld", "pa_fcnvt_single.v:98.17-98.32"],
-    ["unreset_control", "ex2_src_is_0", "pa_fcnvt_single.v:99.17-99.29"],
-    ["unreset_control", "ex2_tail [24:0]", "pa_fcnvt_single.v:100.17-100.25"]
-   ],
    "pa_fdsu_srt_single": [
-    ["unreset_control", "fdsu_ex3_result_denorm_round_add_num [9:0]", "pa_fdsu_srt_single.v:47.3-47.39"],
     ["unreset_self", "fdsu_ex3_result_denorm_round_add_num [9:0]", "pa_fdsu_srt_single.v:47.3-47.39"],
-    ["unreset_control", "srt_divisor [19:0]", "pa_fdsu_srt_single.v:117.17-117.28"],
     ["unreset_control", "srt_divisor [23:20]", "pa_fdsu_srt_single.v:117.17-117.28"],
-    ["unreset_control", "srt_remainder [0]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_self", "srt_remainder [1:0]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [1]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [20:2]", "pa_fdsu_srt_single.v:118.17-118.30"],
     ["unreset_control", "srt_remainder [29:21]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_self", "srt_remainder [29:21]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [30]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [31]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_self", "srt_remainder [31]", "pa_fdsu_srt_single.v:118.17-118.30"]
-   ],
-   "pa_fmau_dp": [
-    ["unreset_control", "ex2_expnt_2 [0]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [1]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [2]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [3]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [4]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [5]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [6]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [7]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [8]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_expnt_2 [9]", "pa_fmau_dp.v:101.17-101.28"],
-    ["unreset_control", "ex2_mac", "pa_fmau_dp.v:102.17-102.24"],
-    ["unreset_control", "ex2_mult_expnt [0]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [1]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [2]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [3]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [4]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [5]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [6]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [7]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [8]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_expnt [9]", "pa_fmau_dp.v:103.17-103.31"],
-    ["unreset_control", "ex2_mult_sign", "pa_fmau_dp.v:104.17-104.30"],
-    ["unreset_control", "ex2_src2_sign", "pa_fmau_dp.v:107.17-107.30"]
-   ],
-   "pa_fmau_frac_add": [
-    ["unreset_control", "ex3_adder_0 [52:0]", "pa_fmau_frac_add.v:67.17-67.28"],
-    ["unreset_control", "ex3_adder_1 [52:0]", "pa_fmau_frac_add.v:68.17-68.28"],
-    ["unreset_control", "ex3_shift_limit_low [15:0]", "pa_fmau_frac_add.v:73.17-73.36"]
-   ],
-   "pa_fpu_dp": [
-    ["unreset_control", "ex2_freg_vld", "pa_fpu_dp.v:171.17-171.29"],
-    ["unreset_control", "ex2_special_sel [6:0]", "pa_fpu_dp.v:175.17-175.32"]
-   ],
-   "pa_idu_dp": [
-    ["unreset_control", "dp_ex1_ex_st_rs2_vld", "pa_idu_dp.v:316.17-316.37"],
-    ["unreset_control", "dp_ex1_func [8]", "pa_idu_dp.v:317.17-317.28"],
-    ["unreset_control", "dp_ex1_src0_reg [5:0]", "pa_idu_dp.v:330.17-330.32"],
-    ["unreset_control", "dp_ex1_src1_reg [5:0]", "pa_idu_dp.v:332.17-332.32"],
-    ["unreset_control", "dp_ex1_src2_reg [5:0]", "pa_idu_dp.v:334.17-334.32"]
-   ],
-   "pa_idu_reg32": [
-    ["unreset_self", "reg_dout [31:0]", "pa_idu_reg32.v:76.17-76.25"]
-   ],
-   "pa_idu_reg32_high": [
-    ["unreset_self", "reg_dout [31:0]", "pa_idu_reg32_high.v:70.17-70.25"]
-   ],
-   "pa_idu_reg_sp": [
-    ["unreset_self", "reg_dout [31:0]", "pa_idu_reg_sp.v:82.17-82.25"]
-   ],
-   "pa_iu_bju": [
-    ["unreset_control", "bju_ex2_bht_pred [1]", "pa_iu_bju.v:192.17-192.33"],
-    ["unreset_control", "bju_ex2_func_4_1 [3:0]", "pa_iu_bju.v:193.17-193.33"],
-    ["unreset_control", "bju_ex2_src0 [31:0]", "pa_iu_bju.v:196.17-196.29"],
-    ["unreset_control", "bju_ex2_src1 [31:0]", "pa_iu_bju.v:197.17-197.29"],
-    ["unreset_control", "bju_pcgen_pc_31 [10:0]", "pa_iu_bju.v:199.17-199.32"],
-    ["unreset_control", "bju_pcgen_pc_31 [11]", "pa_iu_bju.v:199.17-199.32"],
-    ["unreset_self", "bju_pcgen_pc_31 [30:0]", "pa_iu_bju.v:199.17-199.32"],
-    ["unreset_control", "bju_pcgen_pc_31 [30:12]", "pa_iu_bju.v:199.17-199.32"]
-   ],
-   "pa_lsu_ag": [
-    ["unreset_self", "ag_expt_vec_ff [3:0]", "pa_lsu_ag.v:502.17-502.31"],
-    ["unreset_self", "ag_mtval_ff [31:0]", "pa_lsu_ag.v:507.17-507.28"],
-    ["unreset_control", "split_pmp_ld_inst", "pa_lsu_ag.v:519.17-519.34"],
-    ["unreset_control", "split_pmp_mtval [0]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [10]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [11]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [12]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [13]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [14]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [15]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [16]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [17]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [18]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [19]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [1]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [20]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [21]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [22]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [23]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [24]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [25]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [26]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [27]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [28]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [29]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [2]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [30]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [31]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [3]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [4]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [5]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [6]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [7]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [8]", "pa_lsu_ag.v:520.17-520.32"],
-    ["unreset_control", "split_pmp_mtval [9]", "pa_lsu_ag.v:520.17-520.32"]
+    ["unreset_self", "srt_remainder [29:21]", "pa_fdsu_srt_single.v:118.17-118.30"]
    ],
    "pa_lsu_dc": [
     ["unreset_control", "dc_addr [31:13]", "pa_lsu_dc.v:327.17-327.24"],
@@ -3732,19 +4032,6 @@
     ["unreset_control", "stb_entry_src1_reg [4:0]", "pa_lsu_stb_entry.v:186.17-186.35"],
     ["unreset_control", "stb_entry_wb", "pa_lsu_stb_entry.v:188.17-188.29"]
    ],
-   "pa_lsu_top": [
-    ["unreset_control", "mb_bytes_vld [3:0]", "pa_lsu_top.v:359.17-359.29"],
-    ["unreset_control", "mb_dest_reg [0]", "pa_lsu_top.v:362.17-362.28"],
-    ["unreset_control", "mb_dest_reg [1]", "pa_lsu_top.v:362.17-362.28"],
-    ["unreset_control", "mb_dest_reg [2]", "pa_lsu_top.v:362.17-362.28"],
-    ["unreset_control", "mb_dest_reg [3]", "pa_lsu_top.v:362.17-362.28"],
-    ["unreset_control", "mb_dest_reg [4]", "pa_lsu_top.v:362.17-362.28"],
-    ["unreset_control", "mb_dest_reg [5]", "pa_lsu_top.v:362.17-362.28"],
-    ["unreset_control", "mb_fls", "pa_lsu_top.v:363.17-363.23"],
-    ["unreset_control", "mb_flw", "pa_lsu_top.v:364.17-364.23"],
-    ["unreset_control", "mb_sign_ext", "pa_lsu_top.v:366.17-366.28"],
-    ["unreset_control", "mb_size [1:0]", "pa_lsu_top.v:367.17-367.24"]
-   ],
    "pa_lsu_vb_entry": [
     ["unreset_control", "vb_entry_addr [26:0]", "pa_lsu_vb_entry.v:80.18-80.31"],
     ["unreset_control", "vb_entry_dirty", "pa_lsu_vb_entry.v:85.18-85.32"]
@@ -3762,32 +4049,8 @@
     ["unreset_control", "cbus_ex2_inst_int", "pa_rtu_cbus.v:246.17-246.34"],
     ["unreset_control", "cbus_ex2_ipush_spec_inst", "pa_rtu_cbus.v:253.17-253.41"]
    ],
-   "tap2_sm": [
-    ["unreset_control", "sm2_data_counter [0]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_control", "sm2_data_counter [1]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_control", "sm2_data_counter [2]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_control", "sm2_data_counter [3]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_control", "sm2_data_counter [4]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_control", "sm2_data_counter [5]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_control", "sm2_data_counter [6]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_self", "sm2_data_counter [7:0]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_control", "sm2_data_counter [7]", "tap2_sm.v:34.16-34.32"],
-    ["unreset_control", "sm2_rs [1:0]", "tap2_sm.v:36.16-36.22"]
-   ],
-   "tdt_dtm_chain": [
-    ["unreset_control", "chain_shifter [0]", "tdt_dtm_chain.v:51.25-51.38"]
-   ],
    "tdt_dtm_ctrl": [
-    ["unreset_control", "fsm2_data_counter [0]", "tdt_dtm_ctrl.v:51.23-51.40"],
-    ["unreset_control", "fsm2_data_counter [1]", "tdt_dtm_ctrl.v:51.23-51.40"],
-    ["unreset_control", "fsm2_data_counter [2]", "tdt_dtm_ctrl.v:51.23-51.40"],
-    ["unreset_control", "fsm2_data_counter [3]", "tdt_dtm_ctrl.v:51.23-51.40"],
-    ["unreset_control", "fsm2_data_counter [4]", "tdt_dtm_ctrl.v:51.23-51.40"],
-    ["unreset_control", "fsm2_data_counter [5]", "tdt_dtm_ctrl.v:51.23-51.40"],
-    ["unreset_control", "fsm2_data_counter [6]", "tdt_dtm_ctrl.v:51.23-51.40"],
-    ["unreset_self", "fsm2_data_counter [7:0]", "tdt_dtm_ctrl.v:51.23-51.40"],
-    ["unreset_control", "fsm2_read_vld", "tdt_dtm_ctrl.v:53.23-53.36"],
-    ["unreset_control", "fsm2_rs [1:0]", "tdt_dtm_ctrl.v:54.23-54.30"]
+    ["unreset_control", "fsm2_read_vld", "tdt_dtm_ctrl.v:53.23-53.36"]
    ]
   },
   "xsource": {

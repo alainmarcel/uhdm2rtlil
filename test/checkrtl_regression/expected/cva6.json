@@ -2,11 +2,11 @@
  "core": "cva6",
  "status": "ok",
  "top": "cva6",
- "violations": 1659,
+ "violations": 1592,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 90,
- "rules": {"dead": 2, "depth": 71, "dftlatch": 4, "dftscore": 6, "dftx": 18, "fsm": 1, "rstenable": 2, "rststyle": 40, "stuck": 11, "testability": 640, "undriven": 21, "unused": 742, "xctrl": 71, "xsource": 30},
+ "rules": {"dead": 2, "depth": 71, "dftlatch": 4, "dftnoreset": 4, "dftscore": 6, "dftx": 18, "fsm": 1, "rstenable": 2, "rststyle": 40, "stuck": 11, "testability": 640, "undriven": 21, "unused": 742, "xsource": 30},
  "findings": {
   "dead": {
    "ct_vfdsu_ctrl": [
@@ -175,6 +175,18 @@
    ],
    "cva6_fifo_v3": [
     ["data", "first_word_n", "cva6_fifo_v3.sv:54.9-54.21"]
+   ]
+  },
+  "dftnoreset": {
+   "fpnew_divsqrt_th_64_multi": [
+    ["no_reset", "held_result_q [63:0]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
+    ["no_reset", "held_status_q [4:0]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"]
+   ],
+   "issue_read_operands$typaram_1_1_1_1_438_438_32_1_1_3860_207_2_64_64_64_1_1_1_1_1_1_32_67_1_1_1_1_1_1_2_3_1_1_1_1_32_64_1_4_1_99_1_1_197_1_68_1_1_1_3_10_128_2_2_1_64_64_6": [
+    ["no_reset", "orig_instr_aes_bits [5:0]", "issue_read_operands.sv:137.24-137.43"]
+   ],
+   "tc_sram": [
+    ["no_reset", "rdata_q [63:0]", "tc_sram.sv:108.38-108.45"]
    ]
   },
   "dftscore": {
@@ -2042,81 +2054,6 @@
     ["unused", "wbuffer_check_mux [160:0]", "wt_dcache_wbuffer.sv:199.13-199.30"],
     ["unused", "wbuffer_dirty_mux [96:0]", "wt_dcache_wbuffer.sv:199.32-199.49"],
     ["unused", "wr_paddr [55:12]", "wt_dcache_wbuffer.sv:184.28-184.36"]
-   ]
-  },
-  "xctrl": {
-   "fpnew_divsqrt_th_64_multi": [
-    ["unreset_control", "held_result_q [0]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [10]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [11]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [12]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [13]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [14]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [15]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [16]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [17]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [18]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [19]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [1]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [20]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [21]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [22]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [23]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [24]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [25]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [26]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [27]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [28]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [29]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [2]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [30]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [31]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [32]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [33]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [34]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [35]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [36]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [37]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [38]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [39]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [3]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [40]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [41]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [42]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [43]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [44]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [45]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [46]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [47]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [48]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [49]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [4]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [50]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [51]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [52]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [53]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [54]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [55]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [56]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [57]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [58]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [59]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [5]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [60]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [61]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [62]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_self", "held_result_q [63:0]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [63]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [6]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [7]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [8]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_result_q [9]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
-    ["unreset_control", "held_status_q [0]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
-    ["unreset_control", "held_status_q [1]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
-    ["unreset_control", "held_status_q [2]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
-    ["unreset_control", "held_status_q [3]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
-    ["unreset_self", "held_status_q [4:0]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
-    ["unreset_control", "held_status_q [4]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"]
    ]
   },
   "xsource": {

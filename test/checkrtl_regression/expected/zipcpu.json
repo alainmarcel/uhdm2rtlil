@@ -2,12 +2,123 @@
  "core": "zipcpu",
  "status": "ok",
  "top": "zipsystem",
- "violations": 294,
+ "violations": 328,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 81,
- "rules": {"dftscore": 6, "dftx": 5, "rstenable": 13, "rststyle": 3, "stuck": 10, "testability": 155, "unused": 29, "xctrl": 73},
+ "rules": {"dftnoreset": 83, "dftscore": 6, "dftx": 5, "rstenable": 13, "rststyle": 3, "stuck": 10, "testability": 155, "unused": 29, "xctrl": 24},
  "findings": {
+  "dftnoreset": {
+   "busdelay": [
+    ["no_reset", "SKIDBUFFER.r_addr [6:0]", ""],
+    ["no_reset", "SKIDBUFFER.r_data [31:0]", ""],
+    ["no_reset", "SKIDBUFFER.r_sel [3:0]", ""],
+    ["no_reset", "SKIDBUFFER.r_we", ""]
+   ],
+   "cpuops": [
+    ["no_reset", "c", "cpuops.v:76.6-76.7"],
+    ["no_reset", "keep_sgn_on_ovfl", "cpuops.v:76.29-76.45"],
+    ["no_reset", "o_c [31:0]", "cpuops.v:52.21-52.24"],
+    ["no_reset", "pre_sign", "cpuops.v:76.9-76.17"],
+    ["no_reset", "set_ovfl", "cpuops.v:76.19-76.27"]
+   ],
+   "dcache": [
+    ["no_reset", "c_waddr [7:0]", "dcache.v:188.17-188.24"],
+    ["no_reset", "c_wdata [31:0]", "dcache.v:186.22-186.29"],
+    ["no_reset", "cached_iword [31:0]", "dcache.v:177.23-177.35"],
+    ["no_reset", "cached_rword [31:0]", "dcache.v:177.37-177.49"],
+    ["no_reset", "gie", "dcache.v:218.8-218.11"],
+    ["no_reset", "in_cache", "dcache.v:215.21-215.29"],
+    ["no_reset", "last_tag [26:0]", "dcache.v:190.20-190.28"],
+    ["no_reset", "o_wb_we", "dcache.v:139.15-139.22"],
+    ["no_reset", "o_wreg [4:0]", "dcache.v:132.27-132.33"],
+    ["no_reset", "r_itag [26:0]", "dcache.v:216.20-216.26"],
+    ["no_reset", "r_iv", "dcache.v:215.15-215.19"],
+    ["no_reset", "wr_addr [7:0]", "dcache.v:176.17-176.24"]
+   ],
+   "div": [
+    ["no_reset", "r_dividend [62:0]", "div.v:122.19-122.29"],
+    ["no_reset", "zero_divisor", "div.v:128.8-128.20"]
+   ],
+   "idecode": [
+    ["no_reset", "o_ALU", "idecode.v:75.15-75.20"],
+    ["no_reset", "o_M", "idecode.v:75.22-75.25"],
+    ["no_reset", "o_break", "idecode.v:75.39-75.46"],
+    ["no_reset", "o_cond [3:0]", "idecode.v:72.20-72.26"],
+    ["no_reset", "o_op [3:0]", "idecode.v:74.20-74.24"],
+    ["no_reset", "o_rA", "idecode.v:77.21-77.25"],
+    ["no_reset", "o_rB", "idecode.v:77.27-77.31"],
+    ["no_reset", "o_wF", "idecode.v:73.15-73.19"],
+    ["no_reset", "o_wR", "idecode.v:77.15-77.19"],
+    ["no_reset", "o_zI", "idecode.v:71.15-71.19"],
+    ["no_reset", "r_I [22:0]", "idecode.v:117.13-117.16"],
+    ["no_reset", "r_nxt_half [14:0]", "idecode.v:115.13-115.23"]
+   ],
+   "mpyop": [
+    ["no_reset", "MPN2.MPY3CK.r_hi", ""],
+    ["no_reset", "MPN2.MPY3CK.r_mpy_a_input [31:0]", ""],
+    ["no_reset", "MPN2.MPY3CK.r_mpy_b_input [31:0]", ""],
+    ["no_reset", "MPN2.MPY3CK.r_sgn [1:0]", ""],
+    ["no_reset", "MPN2.MPY3CK.r_smpy_result [63:0]", ""],
+    ["no_reset", "MPN2.MPY3CK.r_umpy_result [63:0]", ""]
+   ],
+   "pfcache": [
+    ["no_reset", "isrc", "pfcache.v:157.8-157.12"],
+    ["no_reset", "last_tag_lookup [29:3]", "pfcache.v:147.31-147.46"],
+    ["no_reset", "pc_tag_lookup [29:3]", "pfcache.v:147.16-147.29"],
+    ["no_reset", "r_last_cache [31:0]", "pfcache.v:155.29-155.41"],
+    ["no_reset", "r_pc_cache [31:0]", "pfcache.v:155.17-155.27"],
+    ["no_reset", "saddr [4:0]", "pfcache.v:161.20-161.25"]
+   ],
+   "zipcore": [
+    ["no_reset", "BUSLOCK.r_lock_pc [31:0]", ""],
+    ["no_reset", "FWD_OPERATION.r_op_opn [3:0]", ""],
+    ["no_reset", "GEN_DEBUG_PORT.dbg_mem_we", ""],
+    ["no_reset", "GEN_DEBUG_PORT.r_debug [31:0]", ""],
+    ["no_reset", "SETDBG.r_dbg_reg [31:0]", ""],
+    ["no_reset", "SET_OP_PC.r_op_pc [31:1]", ""],
+    ["no_reset", "SET_USER_PC.r_upc [31:0]", ""],
+    ["no_reset", "alu_reg [4:0]", "zipcore.v:302.12-302.19"],
+    ["no_reset", "dbg_val [31:0]", "zipcore.v:330.13-330.20"],
+    ["no_reset", "flags [3:0]", "zipcore.v:170.12-170.17"],
+    ["no_reset", "iflags [3:0]", "zipcore.v:170.19-170.25"],
+    ["no_reset", "o_dbg_cc [2:0]", "zipcore.v:82.20-82.28"],
+    ["no_reset", "op_wF", "zipcore.v:272.7-272.12"]
+   ],
+   "zipdma_ctrl": [
+    ["no_reset", "o_data [31:0]", "zipdma_ctrl.v:66.31-66.37"],
+    ["no_reset", "r_busy", "zipdma_ctrl.v:93.39-93.45"]
+   ],
+   "zipdma_mm2s": [
+    ["no_reset", "r_addr [31:0]", "zipdma_mm2s.v:132.26-132.32"],
+    ["no_reset", "r_inc", "zipdma_mm2s.v:129.8-129.13"],
+    ["no_reset", "r_size [1:0]", "zipdma_mm2s.v:130.13-130.19"],
+    ["no_reset", "r_transferlen [10:0]", "zipdma_mm2s.v:131.19-131.32"],
+    ["no_reset", "rdack_len [10:0]", "zipdma_mm2s.v:124.30-124.39"],
+    ["no_reset", "rdack_size [2:0]", "zipdma_mm2s.v:108.41-108.51"],
+    ["no_reset", "rdack_subaddr [1:0]", "zipdma_mm2s.v:113.27-113.40"]
+   ],
+   "zipdma_s2mm": [
+    ["no_reset", "r_inc", "zipdma_s2mm.v:101.9-101.14"],
+    ["no_reset", "r_size [1:0]", "zipdma_s2mm.v:102.14-102.20"]
+   ],
+   "zipjiffies": [
+    ["no_reset", "int_when [31:0]", "zipjiffies.v:96.18-96.26"],
+    ["no_reset", "new_when [31:0]", "zipjiffies.v:96.28-96.36"],
+    ["no_reset", "till_wb [31:0]", "zipjiffies.v:97.24-97.31"],
+    ["no_reset", "till_when [31:0]", "zipjiffies.v:97.34-97.43"]
+   ],
+   "zipsystem": [
+    ["no_reset", "ack_idx [2:0]", "zipsystem.v:537.25-537.32"],
+    ["no_reset", "cmd_waddr [4:0]", "zipsystem.v:457.13-457.22"],
+    ["no_reset", "cmd_wdata [31:0]", "zipsystem.v:458.22-458.31"],
+    ["no_reset", "dbg_cpu_status [31:0]", "zipsystem.v:1771.22-1771.36"],
+    ["no_reset", "dbg_odata [31:0]", "zipsystem.v:444.23-444.32"],
+    ["no_reset", "dbg_pre_addr [1:0]", "zipsystem.v:1770.13-1770.25"],
+    ["no_reset", "sys_ack", "zipsystem.v:431.8-431.15"],
+    ["no_reset", "sys_idata [31:0]", "zipsystem.v:430.22-430.31"]
+   ]
+  },
   "dftscore": {
    "zipcounter": [
     ["module", "o_int", "zipcounter.v:73.16-73.21", "score 66, rank 4 of 29, all 34 flip-flop bits are ready for scan, controllability 0.48, observability 0.15"]
@@ -345,67 +456,31 @@
   },
   "xctrl": {
    "dcache": [
-    ["unreset_control", "c_waddr [2:0]", "dcache.v:188.17-188.24"],
-    ["unreset_control", "cached_iword [31:0]", "dcache.v:177.23-177.35"],
-    ["unreset_control", "cached_rword [31:0]", "dcache.v:177.37-177.49"],
-    ["unreset_control", "in_cache", "dcache.v:215.21-215.29"],
-    ["unreset_control", "last_tag [26:5]", "dcache.v:190.20-190.28"],
     ["unreset_control", "last_tag [4:0]", "dcache.v:190.20-190.28"],
     ["unreset_control", "o_wb_we", "dcache.v:139.15-139.22"],
     ["unreset_control", "r_itag [26:0]", "dcache.v:216.20-216.26"],
-    ["unreset_control", "r_iv", "dcache.v:215.15-215.19"],
-    ["unreset_control", "wr_addr [0]", "dcache.v:176.17-176.24"],
-    ["unreset_control", "wr_addr [1]", "dcache.v:176.17-176.24"],
-    ["unreset_control", "wr_addr [2]", "dcache.v:176.17-176.24"],
-    ["unreset_control", "wr_addr [3]", "dcache.v:176.17-176.24"],
-    ["unreset_control", "wr_addr [4]", "dcache.v:176.17-176.24"],
-    ["unreset_control", "wr_addr [5]", "dcache.v:176.17-176.24"],
-    ["unreset_control", "wr_addr [6]", "dcache.v:176.17-176.24"],
-    ["unreset_self", "wr_addr [7:0]", "dcache.v:176.17-176.24"]
+    ["unreset_control", "r_iv", "dcache.v:215.15-215.19"]
    ],
    "div": [
-    ["unreset_control", "r_dividend [31]", "div.v:122.19-122.29"],
-    ["unreset_control", "r_dividend [32]", "div.v:122.19-122.29"],
+    ["unreset_control", "r_dividend [62:31]", "div.v:122.19-122.29"],
     ["unreset_self", "r_dividend [62:31]", "div.v:122.19-122.29"],
-    ["unreset_control", "r_dividend [62:33]", "div.v:122.19-122.29"],
     ["unreset_control", "zero_divisor", "div.v:128.8-128.20"]
    ],
    "idecode": [
-    ["unreset_control", "o_op [0]", "idecode.v:74.20-74.24"],
-    ["unreset_control", "r_nxt_half [0]", "idecode.v:115.13-115.23"],
     ["unreset_control", "r_nxt_half [10:9]", "idecode.v:115.13-115.23"],
-    ["unreset_control", "r_nxt_half [11]", "idecode.v:115.13-115.23"],
-    ["unreset_control", "r_nxt_half [14:12]", "idecode.v:115.13-115.23"],
-    ["unreset_control", "r_nxt_half [1]", "idecode.v:115.13-115.23"],
-    ["unreset_control", "r_nxt_half [2]", "idecode.v:115.13-115.23"],
-    ["unreset_control", "r_nxt_half [5:3]", "idecode.v:115.13-115.23"],
     ["unreset_control", "r_nxt_half [6]", "idecode.v:115.13-115.23"],
     ["unreset_control", "r_nxt_half [7]", "idecode.v:115.13-115.23"],
     ["unreset_control", "r_nxt_half [8]", "idecode.v:115.13-115.23"]
    ],
-   "mpyop": [
-    ["unreset_control", "MPN2.MPY3CK.r_mpy_a_input [31:0]", ""],
-    ["unreset_control", "MPN2.MPY3CK.r_mpy_b_input [31:0]", ""]
-   ],
    "pfcache": [
-    ["unreset_control", "isrc", "pfcache.v:157.8-157.12"],
-    ["unreset_control", "last_tag_lookup [29:3]", "pfcache.v:147.31-147.46"],
-    ["unreset_control", "pc_tag_lookup [29:3]", "pfcache.v:147.16-147.29"]
+    ["unreset_control", "isrc", "pfcache.v:157.8-157.12"]
    ],
    "zipcore": [
-    ["unreset_control", "SET_OP_PC.r_op_pc [31:1]", ""],
     ["unreset_control", "alu_reg [0]", "zipcore.v:302.12-302.19"],
-    ["unreset_control", "alu_reg [1]", "zipcore.v:302.12-302.19"],
     ["unreset_self", "alu_reg [3:0]", "zipcore.v:302.12-302.19"],
-    ["unreset_control", "alu_reg [3:2]", "zipcore.v:302.12-302.19"],
+    ["unreset_control", "alu_reg [3:1]", "zipcore.v:302.12-302.19"],
     ["unreset_control", "alu_reg [4]", "zipcore.v:302.12-302.19"],
-    ["unreset_control", "dbg_val [10]", "zipcore.v:330.13-330.20"],
-    ["unreset_control", "dbg_val [11]", "zipcore.v:330.13-330.20"],
     ["unreset_control", "dbg_val [5]", "zipcore.v:330.13-330.20"],
-    ["unreset_control", "dbg_val [7]", "zipcore.v:330.13-330.20"],
-    ["unreset_control", "dbg_val [8]", "zipcore.v:330.13-330.20"],
-    ["unreset_control", "flags [3:0]", "zipcore.v:170.12-170.17"],
-    ["unreset_control", "iflags [3:0]", "zipcore.v:170.19-170.25"],
     ["unreset_control", "op_wF", "zipcore.v:272.7-272.12"],
     ["unreset_self", "op_wF", "zipcore.v:272.7-272.12"]
    ],
@@ -413,31 +488,12 @@
     ["unreset_control", "r_busy", "zipdma_ctrl.v:93.39-93.45"]
    ],
    "zipdma_mm2s": [
-    ["unreset_control", "r_addr [1:0]", "zipdma_mm2s.v:132.26-132.32"],
-    ["unreset_control", "r_inc", "zipdma_mm2s.v:129.8-129.13"],
-    ["unreset_control", "r_size [1:0]", "zipdma_mm2s.v:130.13-130.19"],
-    ["unreset_control", "r_transferlen [10:0]", "zipdma_mm2s.v:131.19-131.32"],
-    ["unreset_control", "rdack_len [10:0]", "zipdma_mm2s.v:124.30-124.39"],
     ["unreset_self", "rdack_len [10:0]", "zipdma_mm2s.v:124.30-124.39"],
-    ["unreset_control", "rdack_size [0]", "zipdma_mm2s.v:108.41-108.51"],
-    ["unreset_control", "rdack_size [1]", "zipdma_mm2s.v:108.41-108.51"],
-    ["unreset_self", "rdack_size [2:0]", "zipdma_mm2s.v:108.41-108.51"],
-    ["unreset_control", "rdack_size [2]", "zipdma_mm2s.v:108.41-108.51"],
-    ["unreset_control", "rdack_subaddr [0]", "zipdma_mm2s.v:113.27-113.40"],
-    ["unreset_self", "rdack_subaddr [1:0]", "zipdma_mm2s.v:113.27-113.40"]
-   ],
-   "zipdma_s2mm": [
-    ["unreset_control", "r_inc", "zipdma_s2mm.v:101.9-101.14"],
-    ["unreset_control", "r_size [1:0]", "zipdma_s2mm.v:102.14-102.20"]
+    ["unreset_self", "rdack_size [2:0]", "zipdma_mm2s.v:108.41-108.51"]
    ],
    "zipjiffies": [
     ["unreset_control", "int_when [31:0]", "zipjiffies.v:96.18-96.26"],
-    ["unreset_control", "till_wb [31:0]", "zipjiffies.v:97.24-97.31"],
-    ["unreset_control", "till_when [31]", "zipjiffies.v:97.34-97.43"]
-   ],
-   "zipsystem": [
-    ["unreset_control", "ack_idx [2:0]", "zipsystem.v:537.25-537.32"],
-    ["unreset_control", "dbg_pre_addr [1:0]", "zipsystem.v:1770.13-1770.25"]
+    ["unreset_control", "till_wb [31:0]", "zipjiffies.v:97.24-97.31"]
    ]
   }
  }

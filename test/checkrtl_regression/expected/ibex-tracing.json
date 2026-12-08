@@ -2,11 +2,11 @@
  "core": "ibex-tracing",
  "status": "ok",
  "top": "ibex_top_tracing",
- "violations": 503,
+ "violations": 437,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 40,
- "rules": {"combloop": 1, "depth": 22, "dftclk": 1, "dftscan": 159, "dftscore": 6, "dftx": 8, "initonly": 1, "stuck": 5, "testability": 132, "undriven": 1, "unused": 53, "xctrl": 94, "xsource": 20},
+ "rules": {"combloop": 1, "depth": 22, "dftclk": 1, "dftnoreset": 18, "dftscan": 159, "dftscore": 6, "dftx": 8, "initonly": 1, "stuck": 5, "testability": 132, "undriven": 1, "unused": 53, "xctrl": 10, "xsource": 20},
  "findings": {
   "combloop": {
    "ibex_tracer": [
@@ -68,6 +68,36 @@
   "dftclk": {
    "ibex_core": [
     ["gated", "rvfi_intr_q", "ibex_core.sv:1266.16-1266.27"]
+   ]
+  },
+  "dftnoreset": {
+   "ibex_compressed_decoder": [
+    ["no_reset", "cm_rlist_q [4:0]", "ibex_compressed_decoder.sv:193.27-193.37"],
+    ["no_reset", "cm_sp_offset_q [4:0]", "ibex_compressed_decoder.sv:194.31-194.45"]
+   ],
+   "ibex_fetch_fifo": [
+    ["no_reset", "err_q [2:0]", "ibex_fetch_fifo.sv:45.40-45.45"],
+    ["no_reset", "instr_addr_q [30:0]", "ibex_fetch_fifo.sv:60.43-60.55"],
+    ["no_reset", "rdata_q [95:0]", "ibex_fetch_fifo.sv:44.40-44.47"]
+   ],
+   "ibex_if_stage": [
+    ["no_reset", "illegal_c_insn_id_o", "ibex_if_stage.sv:84.39-84.58"],
+    ["no_reset", "instr_expanded_id_o [15:0]", "ibex_if_stage.sv:78.39-78.58"],
+    ["no_reset", "instr_fetch_err_o", "ibex_if_stage.sv:82.39-82.56"],
+    ["no_reset", "instr_fetch_err_plus2_o", "ibex_if_stage.sv:83.39-83.62"],
+    ["no_reset", "instr_gets_expanded_id_o [1:0]", "ibex_if_stage.sv:75.39-75.63"],
+    ["no_reset", "instr_is_compressed_id_o", "ibex_if_stage.sv:73.39-73.63"],
+    ["no_reset", "instr_rdata_alu_id_o [31:0]", "ibex_if_stage.sv:68.39-68.59"],
+    ["no_reset", "instr_rdata_c_id_o [15:0]", "ibex_if_stage.sv:70.39-70.57"],
+    ["no_reset", "instr_rdata_id_o [31:0]", "ibex_if_stage.sv:67.39-67.55"],
+    ["no_reset", "pc_id_o [31:0]", "ibex_if_stage.sv:88.39-88.46"]
+   ],
+   "ibex_prefetch_buffer": [
+    ["no_reset", "fetch_addr_q [31:0]", "ibex_prefetch_buffer.sv:53.38-53.50"],
+    ["no_reset", "stored_addr_q [31:0]", "ibex_prefetch_buffer.sv:51.39-51.52"]
+   ],
+   "ibex_tracer": [
+    ["no_reset", "file_handle [31:0]", "ibex_tracer.sv:86.16-86.27"]
    ]
   },
   "dftscan": {
@@ -565,106 +595,20 @@
   },
   "xctrl": {
    "ibex_compressed_decoder": [
-    ["unreset_control", "cm_rlist_q [0]", "ibex_compressed_decoder.sv:193.27-193.37"],
-    ["unreset_control", "cm_rlist_q [1]", "ibex_compressed_decoder.sv:193.27-193.37"],
-    ["unreset_control", "cm_rlist_q [2]", "ibex_compressed_decoder.sv:193.27-193.37"],
-    ["unreset_control", "cm_rlist_q [3]", "ibex_compressed_decoder.sv:193.27-193.37"],
-    ["unreset_self", "cm_rlist_q [4:0]", "ibex_compressed_decoder.sv:193.27-193.37"],
-    ["unreset_control", "cm_rlist_q [4]", "ibex_compressed_decoder.sv:193.27-193.37"],
-    ["unreset_control", "cm_sp_offset_q [0]", "ibex_compressed_decoder.sv:194.31-194.45"],
-    ["unreset_control", "cm_sp_offset_q [1]", "ibex_compressed_decoder.sv:194.31-194.45"],
-    ["unreset_control", "cm_sp_offset_q [2]", "ibex_compressed_decoder.sv:194.31-194.45"],
-    ["unreset_control", "cm_sp_offset_q [3]", "ibex_compressed_decoder.sv:194.31-194.45"],
-    ["unreset_self", "cm_sp_offset_q [4:0]", "ibex_compressed_decoder.sv:194.31-194.45"]
+    ["unreset_control", "cm_rlist_q [4:0]", "ibex_compressed_decoder.sv:193.27-193.37"]
    ],
    "ibex_fetch_fifo": [
     ["unreset_control", "err_q [0]", "ibex_fetch_fifo.sv:45.40-45.45"],
     ["unreset_self", "err_q [0]", "ibex_fetch_fifo.sv:45.40-45.45"],
-    ["unreset_control", "err_q [1]", "ibex_fetch_fifo.sv:45.40-45.45"],
-    ["unreset_control", "err_q [2]", "ibex_fetch_fifo.sv:45.40-45.45"],
     ["unreset_control", "instr_addr_q [0]", "ibex_fetch_fifo.sv:60.43-60.55"],
-    ["unreset_self", "instr_addr_q [30:0]", "ibex_fetch_fifo.sv:60.43-60.55"],
-    ["unreset_control", "instr_addr_q [30:1]", "ibex_fetch_fifo.sv:60.43-60.55"],
+    ["unreset_self", "instr_addr_q [0]", "ibex_fetch_fifo.sv:60.43-60.55"],
     ["unreset_control", "rdata_q [17:16]", "ibex_fetch_fifo.sv:44.40-44.47"],
     ["unreset_self", "rdata_q [17:16]", "ibex_fetch_fifo.sv:44.40-44.47"],
     ["unreset_control", "rdata_q [1:0]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_self", "rdata_q [1:0]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [32]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [33]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [34]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [35]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [36]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [37]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [38]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [39]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [40]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [41]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [42]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [43]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [44]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [45]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [46]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [47]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [48]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [49]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [50]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [51]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [52]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [53]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [54]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [55]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [56]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [57]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [58]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [59]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [60]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [61]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [62]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [63]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [64]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [65]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [66]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [67]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [68]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [69]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [70]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [71]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [72]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [73]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [74]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [75]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [76]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [77]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [78]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [79]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [80]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [81]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [82]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [83]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [84]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [85]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [86]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [87]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [88]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [89]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [90]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [91]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [92]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [93]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [94]", "ibex_fetch_fifo.sv:44.40-44.47"],
-    ["unreset_control", "rdata_q [95]", "ibex_fetch_fifo.sv:44.40-44.47"]
-   ],
-   "ibex_prefetch_buffer": [
-    ["unreset_control", "fetch_addr_q [0]", "ibex_prefetch_buffer.sv:53.38-53.50"],
-    ["unreset_control", "fetch_addr_q [1]", "ibex_prefetch_buffer.sv:53.38-53.50"],
-    ["unreset_control", "fetch_addr_q [31:2]", "ibex_prefetch_buffer.sv:53.38-53.50"],
-    ["unreset_self", "fetch_addr_q [31:2]", "ibex_prefetch_buffer.sv:53.38-53.50"],
-    ["unreset_self", "stored_addr_q [31:0]", "ibex_prefetch_buffer.sv:51.39-51.52"]
+    ["unreset_self", "rdata_q [1:0]", "ibex_fetch_fifo.sv:44.40-44.47"]
    ],
    "ibex_tracer": [
-    ["unreset_control", "file_handle [0]", "ibex_tracer.sv:86.16-86.27"],
-    ["unreset_self", "file_handle [31:0]", "ibex_tracer.sv:86.16-86.27"],
-    ["unreset_control", "file_handle [31:1]", "ibex_tracer.sv:86.16-86.27"]
+    ["unreset_self", "file_handle [31:0]", "ibex_tracer.sv:86.16-86.27"]
    ]
   },
   "xsource": {
