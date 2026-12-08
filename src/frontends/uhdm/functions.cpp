@@ -1441,6 +1441,69 @@ RTLIL::Const UhdmImporter::evaluate_single_operand(const any* operand,
                         val = evaluate_single_operand((*arr->Operands())[k], local_vars);
                 }
             }
+            // `P[j]` over a PACKED parameter (`parameter logic [W-1:0] P =
+            // 31'h10000001`, or an untyped one): one bit of its value.  Only
+            // the unpacked array literal was handled above, so the bit read
+            // as 0 and verilog-ethernet's lfsr_mask() -- `if (LFSR_POLY[j])`
+            // in its Fibonacci loop -- dropped every tap (wireguard-fpga
+            // lfsr, 298 diverging co-sim cycles).  The value is the one the
+            // whole-parameter read uses (vpiRefObj above).
+            bool unpacked_param = false;
+            if (param && param->Typespec() && param->Typespec()->Actual_typespec() &&
+                param->Typespec()->Actual_typespec()->UhdmType() == uhdmarray_typespec)
+                unpacked_param = true;
+            if (param && val.size() == 0 && !unpacked_param) {
+                RTLIL::Const whole;
+                RTLIL::IdString vpid = uid(RTLIL::escape_id(nm));
+                if (module && module->parameter_default_values.count(vpid) &&
+                    module->parameter_default_values.at(vpid).size() > 0)
+                    whole = module->parameter_default_values.at(vpid);
+                else if (!param->VpiValue().empty()) {
+                    std::string vs = std::string(param->VpiValue());
+                    size_t cp = vs.find(':');
+                    if (cp != std::string::npos) {
+                        std::string ty = vs.substr(0, cp), vv = vs.substr(cp + 1);
+                        if (ty == "BIN")
+                            whole = RTLIL::Const::from_string(vv);
+                        else if (ty == "HEX") {
+                            std::string bits;
+                            for (char ch : vv) {
+                                int d = isdigit((unsigned char)ch) ? ch - '0'
+                                      : (tolower((unsigned char)ch) - 'a' + 10);
+                                for (int b = 3; b >= 0; b--)
+                                    bits += ((d >> b) & 1) ? '1' : '0';
+                            }
+                            whole = RTLIL::Const::from_string(bits);
+                        } else {
+                            try { whole = RTLIL::Const((int64_t)std::stoll(vv), 64); }
+                            catch (...) {}
+                        }
+                    }
+                }
+                if (whole.size() > 0) {
+                    int idx = evaluate_single_operand(bs->VpiIndex(), local_vars).as_int();
+                    // SV index -> RTLIL bit through the packed range.
+                    const UHDM::range* pr = nullptr;
+                    if (param->Ranges() && !param->Ranges()->empty())
+                        pr = param->Ranges()->at(0);
+                    else if (param->Typespec() && param->Typespec()->Actual_typespec() &&
+                             param->Typespec()->Actual_typespec()->UhdmType() == uhdmlogic_typespec) {
+                        auto lt = any_cast<const UHDM::logic_typespec*>(
+                            param->Typespec()->Actual_typespec());
+                        if (lt->Ranges() && lt->Ranges()->size() == 1)
+                            pr = lt->Ranges()->at(0);
+                    }
+                    if (pr && pr->Left_expr() && pr->Right_expr()) {
+                        int l = evaluate_single_operand(pr->Left_expr(), local_vars).as_int();
+                        int r = evaluate_single_operand(pr->Right_expr(), local_vars).as_int();
+                        idx = (l <= r) ? r - idx : idx - r;
+                    }
+                    if (idx >= 0 && idx < whole.size())
+                        val = RTLIL::Const(std::vector<RTLIL::State>{whole[idx]});
+                    else
+                        val = RTLIL::Const(RTLIL::State::Sx, 1);
+                }
+            }
         } else if (!local_vars.count(nm) &&
                    !(bs->Actual_group() && bs->Actual_group()->VpiType() == vpiParameter) &&
                    !(module && module->parameter_default_values.count(uid(RTLIL::escape_id(nm))))) {

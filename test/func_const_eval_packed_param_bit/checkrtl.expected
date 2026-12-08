@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.gen[0].m [31:0]  [unused]
+        wire is driven but never used (32 bits); driven by: constant in connect \gen[0].m = 28
+    2. dut.gen[0].mq [31:0]  [unused]
+        wire is driven but never used (32 bits); driven by: constant in connect \gen[0].mq = 7
+    3. dut.gen[0].mr [31:0]  [unused]
+        wire is driven but never used (32 bits); driven by: constant in connect \gen[0].mr = 1
+
+Summary
+  rule           violations   waived
+  unused                  3        0
+  total                   3        0
+==== end of checkrtl report ====

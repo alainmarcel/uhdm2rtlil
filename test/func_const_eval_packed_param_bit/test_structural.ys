@@ -1,0 +1,6 @@
+# The folded values: P taps {28} -> 28+1; Q bits {2,5} -> 7+1; R = [0:7]
+# 8'b01000000 has SV index 1 set -> 1+1.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; opt
+sat -prove o 29 -prove oq 8 -prove orr 2 -verify
