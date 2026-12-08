@@ -727,8 +727,12 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
                         // The matched net's own typespec (net base carries it for
                         // logic_net AND struct_net) works even when interface_type
                         // didn't resolve, as for array modport ports.
-                        if (auto net_w = dynamic_cast<const UHDM::net*>(width_obj)) {
-                            if (auto wrt = net_w->Typespec())
+                        // A VARIABLE too: a struct with an ENUM member is a
+                        // struct_var, not a struct_net (wireguard-fpga's
+                        // dpe_tuser_t bound to axis_if's `user_t tuser`), and
+                        // without its struct `inp.tuser.bypass_all` read 1'x.
+                        if (auto ex_w = dynamic_cast<const UHDM::expr*>(width_obj)) {
+                            if (auto wrt = ex_w->Typespec())
                                 if (auto ats = wrt->Actual_typespec())
                                     if (ats->UhdmType() == uhdmstruct_typespec ||
                                         ats->UhdmType() == uhdmunion_typespec)

@@ -1,0 +1,6 @@
+# bs set: f = 1, ba forced, dst = ACPU; neither set: pass-through.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt
+sat -set i 8'b01_101_110 -prove f 1 -prove o 8'b11_101_011 -verify
+sat -set i 8'b00_101_110 -prove f 0 -prove o 8'b00_101_110 -verify
