@@ -6837,6 +6837,33 @@ bool UhdmImporter::emit_initial_meminit_writes(const any* stmt) {
                 loop_values = saved_lv;
                 return ok;
             }
+            case vpiIf:
+            case vpiIfElse: {
+                // A memory initialiser behind a PARAMETER guard (eduBOS5's
+                // register file, issue #1922):
+                //     initial if (!SKIP_INIT) for (int i = 0; i < 32; i++) rf[i] = '0;
+                // The condition is a compile-time constant, so only the taken
+                // branch is scanned.  Declining sent the block to the comb
+                // path, which imported every `rf[i]` as a READ (33 $memrd) and
+                // drove those read wires from a process: no $meminit, 32
+                // multiply driven nets.
+                const expr* ce = nullptr;
+                const any* then_s = nullptr;
+                const any* else_s = nullptr;
+                if (auto ie = any_cast<const if_else*>(s)) {
+                    ce = dynamic_cast<const expr*>(ie->VpiCondition());
+                    then_s = ie->VpiStmt();
+                    else_s = ie->VpiElseStmt();
+                } else if (auto is = any_cast<const if_stmt*>(s)) {
+                    ce = dynamic_cast<const expr*>(is->VpiCondition());
+                    then_s = is->VpiStmt();
+                }
+                if (!ce) return false;
+                RTLIL::SigSpec cv = import_expression(ce);
+                if (!cv.is_fully_const() || !cv.is_fully_def()) return false;
+                const any* taken = cv.as_const().as_bool() ? then_s : else_s;
+                return taken ? scan(taken) : true;
+            }
             default:
                 return false;
         }
