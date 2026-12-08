@@ -20027,6 +20027,11 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
                         for (auto& sv : saved) imp->name_map[sv.first] = sv.second;
                     }
                 } member_map{this, {}, {}};
+                struct MemberIface {
+                    const UHDM::interface_inst*& slot; const UHDM::interface_inst* saved;
+                    void set(const UHDM::interface_inst* v) { slot = v; }
+                    ~MemberIface() { slot = saved; }
+                } member_iface_guard{method_member_iface_, method_member_iface_};
                 {
                     const UHDM::interface_inst* src = mc_iface_def;
                     if (!src && method_call_inst_)
@@ -20046,6 +20051,7 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
                         else member_map.added.push_back(m);
                         name_map[m] = w;
                     };
+                    if (src && !pfx.empty() && !prefix_inst) member_iface_guard.set(src);
                     if (src && !pfx.empty()) {
                         if (src->Variables()) for (auto v : *src->Variables()) map_member(std::string(v->VpiName()));
                         if (src->Nets()) for (auto n : *src->Nets()) map_member(std::string(n->VpiName()));
@@ -24565,6 +24571,22 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
                     base_uhdm_obj = pair.first;
                     break;
                 }
+            }
+            // A member of the interface whose method is being inlined through
+            // a port: tnoc_packet_if::pack_payload reads `payload.data`, and
+            // `payload` is mapped to the caller's `\packet_if.payload` wire,
+            // which wire_map does not know.  Without its struct type every
+            // such read was a 1-bit unknown -- the serializer's payload flit
+            // carried constant zeros.  Take the member's declaration from the
+            // interface itself.
+            if (!base_uhdm_obj && method_member_iface_) {
+                auto pick = [&](const auto* vec) {
+                    if (!vec || base_uhdm_obj) return;
+                    for (auto o : *vec)
+                        if (std::string(o->VpiName()) == base_name) { base_uhdm_obj = o; break; }
+                };
+                pick(method_member_iface_->Variables());
+                pick(method_member_iface_->Nets());
             }
             
             if (base_uhdm_obj) {

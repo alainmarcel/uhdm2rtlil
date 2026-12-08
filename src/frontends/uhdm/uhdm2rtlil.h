@@ -486,6 +486,10 @@ struct UhdmImporter {
     // being inlined for: its parameters (DATA_TYPE, WIDTH, ENTRIES) win over
     // the caller's and over the interface definition's defaults while set.
     const UHDM::instance* method_call_inst_ = nullptr;
+    // The interface whose method is being inlined through a PORT
+    // (`packet_if.pack_payload(...)`): its members are mapped to the port's
+    // `<port>.<member>` wires, which have no entry in wire_map.
+    const UHDM::interface_inst* method_member_iface_ = nullptr;
 
     // Module DEFINITION name (work@ stripped) -> first-seen ELABORATED instance
     // of that def in the TopModules hierarchy.  AllModules defs carry only
