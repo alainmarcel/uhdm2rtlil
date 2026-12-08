@@ -14209,7 +14209,12 @@ const UHDM::any* UhdmImporter::find_enclosing_tf_decl(const UHDM::any* node,
             if (tf->Io_decls())
                 for (auto io : *tf->Io_decls())
                     if (io->VpiName() == name) return io;
-            return scan_vars(tf->Variables());
+            if (auto v = scan_vars(tf->Variables())) return v;
+            // The function's own name is its implicit RETURN variable
+            // (`f[i] = ...` on a `w64_t [7:0] f(...)`, issue #1925).
+            if (auto fn = dynamic_cast<const UHDM::function*>(tf))
+                if (fn->VpiName() == name && fn->Return()) return fn->Return();
+            return nullptr;
         } else if (dynamic_cast<const UHDM::instance*>(p)) {
             return nullptr;
         }
@@ -14882,12 +14887,47 @@ void UhdmImporter::inline_func_body_comb(const any* stmt, RTLIL::Process* proc,
                         RTLIL::SigSpec ix =
                             import_expression(bs->VpiIndex(), &func_mapping);
                         expression_context_width = saved_ictx;
+                        // An ELEMENT of a packed array of a typedef
+                        // (`function w64_t [7:0] f; f[i] = <64 bits>`,
+                        // prim_sha2_pkg::compress_multi_256, issue #1925):
+                        // take the element geometry from the declaration.
+                        // Writing BIT i kept bit 0 of each right-hand side
+                        // and left 504 of the 512 result bits at x.
+                        int ew = 1, olo = 0, ohi = 0;
+                        bool packed_d = true;
+                        auto fm = func_mapping.find(base);
+                        if (fm != func_mapping.end() && fm->second.size() > 1)
+                            if (const UHDM::any* decl = find_enclosing_tf_decl(bs, base)) {
+                                int e = 0;
+                                if (bitselect_outer_dim(decl, fm->second.size(), e, olo,
+                                                        &ohi, &packed_d) && e > 1)
+                                    ew = e;
+                            }
+                        int nel = ew > 1 ? (int)fm->second.size() / ew : 0;
                         if (ix.is_fully_const()) {
-                            sel_off = ix.as_const().as_int();
-                            sel_w = 1;
-                        } else if (!ix.empty()) {
+                            int i = ix.as_const().as_int();
+                            if (ew > 1) {
+                                int k = i - olo;
+                                // A packed ASCENDING range puts index lo at the top.
+                                if (packed_d && ohi == -1) k = nel - 1 - k;
+                                if (k >= 0 && k < nel) { sel_off = k * ew; sel_w = ew; }
+                            } else {
+                                sel_off = i;
+                                sel_w = 1;
+                            }
+                        } else if (!ix.empty() && ew == 1) {
                             dyn_off = ix;
                             dyn_w = 1;
+                        } else if (!ix.empty() && olo == 0 && !(packed_d && ohi == -1)) {
+                            // Runtime element index on a [N-1:0] array: the
+                            // element's low bit is ix * ew.
+                            int iw = std::max(GetSize(ix), 32);
+                            RTLIL::SigSpec ixw = ix; ixw.extend_u0(iw, false);
+                            RTLIL::Wire* off = module->addWire(NEW_ID, iw);
+                            module->addMul(NEW_ID, ixw,
+                                RTLIL::SigSpec(RTLIL::Const(ew, iw)), off);
+                            dyn_off = RTLIL::SigSpec(off);
+                            dyn_w = ew;
                         }
                     }
                     auto fit = base.empty() ? func_mapping.end()
