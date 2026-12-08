@@ -1,0 +1,40 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 144 flip-flop bits
+  clk                          144 flip-flop bits (144 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   144 flip-flop bits
+
+Violations: 7
+
+  undriven: a signal that is read but has no driver
+    1. dut.beat_buf[0] [16:0]  [undriven]  dut.sv:13.14-13.22
+        wire has no driver (17 bits); used by: process assignment value in clocked process
+        $proc$dut.sv:14$N
+    2. dut.beat_buf[1] [16:0]  [undriven]  dut.sv:13.14-13.22
+        wire has no driver (17 bits); used by: process assignment value in clocked process
+        $proc$dut.sv:14$N
+    3. dut.beat_buf[1] [144:25]  [undriven]  dut.sv:13.14-13.22
+        wire has no driver (120 bits); used by: process assignment value in clocked process
+        $proc$dut.sv:14$N
+    4. dut.beat_buf[2] [32:0]  [undriven]  dut.sv:13.14-13.22
+        wire has no driver (33 bits) [same net as \q [0]]; used by: process assignment value in
+        clocked process $proc$dut.sv:14$N
+    5. dut.beat_buf[2] [144:41]  [undriven]  dut.sv:13.14-13.22
+        wire has no driver (104 bits) [same net as \q [41]]; used by: process assignment value in
+        clocked process $proc$dut.sv:14$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.beat_buf[0] [144:17]  [unused]  dut.sv:13.14-13.22
+        wire is driven but never used (128 bits); driven by: process assignment target in clocked
+        process $proc$dut.sv:14$N
+    2. dut.beat_buf[3] [144:0]  [unconnected]  dut.sv:13.14-13.22
+        wire is neither driven nor used (145 bits)
+
+Summary
+  rule           violations   waived
+  undriven                5        0
+  unused                  2        0
+  total                   7        0
+==== end of checkrtl report ====

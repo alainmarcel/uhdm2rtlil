@@ -4623,6 +4623,23 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                     comb_signal_temp_map.clear();
                     for (const auto& [sig_name, temp_wire] : signal_temp_wires)
                         comb_signal_temp_map[sig_name] = temp_wire;
+                    // A field write `arr[k].f <= ...` keys its temp by the
+                    // written slice (`arr[k][144:17]`) although the temp spans
+                    // the WHOLE element.  Register it under the element's name
+                    // too, or find_own_temp_wire("arr[k]") misses it, the
+                    // element write lands on the register, and the always_ff
+                    // assignment becomes a continuous connection
+                    // (wireguard-fpga lkup_egress beat_buf).
+                    for (const auto& [sig_name, temp_wire] : signal_temp_wires) {
+                        auto sp = signal_specs.find(sig_name);
+                        if (sp == signal_specs.end() || !sp->second.is_wire()) continue;
+                        RTLIL::Wire* bw = sp->second.as_wire();
+                        if (bw->width != temp_wire->width) continue;
+                        std::string bn = bw->name.str();
+                        if (!bn.empty() && bn[0] == '\\') bn = bn.substr(1);
+                        if (!comb_signal_temp_map.count(bn))
+                            comb_signal_temp_map[bn] = temp_wire;
+                    }
 
                     // Add hold defaults: $0\x = \x (ensures registers hold value when not assigned)
                     for (const auto& [sig_name, temp_wire] : signal_temp_wires) {

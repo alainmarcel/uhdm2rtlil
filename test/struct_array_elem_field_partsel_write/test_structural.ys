@@ -1,0 +1,6 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt
+# element 1's data byte 0 holds v the cycle after b, and o reads it from the
+# data field (bit 17 up), not from the element's low bits
+sat -seq 2 -set-init-zero -set-at 1 b 1 -set-at 1 v 8'h5a -prove-skip 1 -prove o 8'h5a -verify

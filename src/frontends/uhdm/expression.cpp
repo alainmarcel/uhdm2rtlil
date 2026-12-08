@@ -20607,21 +20607,47 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
         // With one such process per generate iteration, all four drove all 40
         // bits and flatten reported conflicting drivers on
         // `cam_array[3].cam_ff.din`.
+        // Also `arr[k].field[base +: w]` (indexed tail) and an UNPACKED array
+        // stored as per-element wires `\arr[k]` (no flat `\arr`): wireguard-
+        // fpga lkup_egress writes `beat_buf[TTL_BEAT].data[8*22%16 +: 8]` in
+        // an always_ff next to whole-element writes.  Unresolved, the select
+        // read as a fabricated 1-bit wire, the always_ff temp of the WHOLE
+        // element `$0\beat_buf[1]` was sized from it (1 bit instead of 145)
+        // and the next element-field write extracted past its end (a yosys
+        // assertion that killed the read of the SoC).
         if (pe3[0]->UhdmType() == uhdmbit_select &&
             pe3[1]->UhdmType() == uhdmref_obj &&
-            pe3[2]->UhdmType() == uhdmpart_select) {
+            (pe3[2]->UhdmType() == uhdmpart_select ||
+             pe3[2]->UhdmType() == uhdmindexed_part_select)) {
             const bit_select* esel = any_cast<const bit_select*>(pe3[0]);
-            const part_select* ps = any_cast<const part_select*>(pe3[2]);
+            const part_select* ps = pe3[2]->UhdmType() == uhdmpart_select
+                                        ? any_cast<const part_select*>(pe3[2]) : nullptr;
+            const indexed_part_select* ips = pe3[2]->UhdmType() == uhdmindexed_part_select
+                                        ? any_cast<const indexed_part_select*>(pe3[2]) : nullptr;
             std::string base_name = std::string(esel->VpiName());
             std::string field_name =
                 std::string(any_cast<const ref_obj*>(pe3[1])->VpiName());
             RTLIL::Wire* base_wire = name_map.count(base_name)
                                          ? name_map[base_name]
                                          : module->wire(RTLIL::escape_id(base_name));
+            // Per-element storage: `\arr[k]` for a constant k.
+            RTLIL::Wire* elem_wire = nullptr;
+            int idx0 = -1;
+            if (!base_wire && esel->VpiIndex()) {
+                RTLIL::SigSpec is0 = import_expression(esel->VpiIndex());
+                if (is0.is_fully_const()) {
+                    idx0 = is0.as_const().as_int();
+                    std::string en = base_name + "[" + std::to_string(idx0) + "]";
+                    std::string gs = get_current_gen_scope();
+                    if (!gs.empty() && name_map.count(gs + "." + en)) elem_wire = name_map[gs + "." + en];
+                    if (!elem_wire && name_map.count(en)) elem_wire = name_map[en];
+                    if (!elem_wire) elem_wire = module->wire(RTLIL::escape_id(en));
+                }
+            }
             // Element struct typespec: the base is a packed array whose
             // Elem_typespec is the struct.
             const UHDM::struct_typespec* est = nullptr;
-            if (base_wire) {
+            if (base_wire || elem_wire) {
                 const UHDM::ref_typespec* rts = nullptr;
                 if (auto ag = esel->Actual_group()) {
                     if (auto v = dynamic_cast<const UHDM::variables*>(ag))
@@ -20650,6 +20676,22 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
                 // (packed_array_typespec, or a logic_typespec carrying an
                 // Elem_typespec), so descend the element chain until a struct
                 // turns up rather than matching one shape.
+                // An UNPACKED struct array is an array_var (array_net for an
+                // all-logic struct) whose own typespec is a bare
+                // array_typespec: the element struct is on its first element.
+                if (auto ag = esel->Actual_group()) {
+                    const UHDM::ref_typespec* ets = nullptr;
+                    if (auto av = dynamic_cast<const UHDM::array_var*>(ag)) {
+                        if (av->Variables() && !av->Variables()->empty())
+                            ets = (*av->Variables())[0]->Typespec();
+                    } else if (auto an = dynamic_cast<const UHDM::array_net*>(ag)) {
+                        if (an->Nets() && !an->Nets()->empty())
+                            ets = (*an->Nets())[0]->Typespec();
+                    }
+                    if (ets && ets->Actual_typespec() &&
+                        ets->Actual_typespec()->UhdmType() == uhdmstruct_typespec)
+                        rts = ets;
+                }
                 const UHDM::typespec* at = rts ? rts->Actual_typespec() : nullptr;
                 for (int guard = 0; at && guard < 4; guard++) {
                     if (at->UhdmType() == uhdmstruct_typespec) {
@@ -20674,8 +20716,8 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
             if (mode_debug)
                 uhdm_trace("    hier_path elem-field part-select probe: base=%s est=%s idx=%d\n",
                     base_name.c_str(), est ? "yes" : "no", idx);
-            if (base_wire && est && est->Members() && idx >= 0 &&
-                ps->Left_range() && ps->Right_range()) {
+            if ((base_wire || elem_wire) && est && est->Members() && idx >= 0 &&
+                (ips || (ps->Left_range() && ps->Right_range()))) {
                 // The part-select's OWN name is the member it slices; when it
                 // differs from the ref_obj's, the path is NESTED
                 // (`commit_instr_i[0].ex.cause[4:0]` — CVA6 commit_stage) and
@@ -20683,21 +20725,38 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
                 // the outer member's offset read `ex`'s low bits instead of
                 // `cause`'s, 65 bits away, and csr_wdata_o[4:0] was wrong.
                 std::string mp = field_name;
-                std::string sel_name = std::string(ps->VpiName());
+                std::string sel_name = ps ? std::string(ps->VpiName()) : std::string();
                 if (!sel_name.empty() && sel_name != field_name)
                     mp += "." + sel_name;
                 int mem_off = 0, mem_w = 0;
                 bool found = calculate_struct_member_offset(
                     est, mp, dynamic_cast<const UHDM::scope*>(inst), mem_off, mem_w);
-                RTLIL::SigSpec ls = import_expression(ps->Left_range());
-                RTLIL::SigSpec rs = import_expression(ps->Right_range());
+                RTLIL::SigSpec ls, rs;
+                if (ps) {
+                    ls = import_expression(ps->Left_range());
+                    rs = import_expression(ps->Right_range());
+                } else {
+                    RTLIL::SigSpec b = import_expression(any_cast<const expr*>(ips->Base_expr()));
+                    RTLIL::SigSpec wd = import_expression(any_cast<const expr*>(ips->Width_expr()));
+                    if (b.is_fully_const() && wd.is_fully_const() && wd.as_const().as_int() > 0) {
+                        int bb = b.as_const().as_int(), ww = wd.as_const().as_int();
+                        int lo0 = ips->VpiIndexedPartSelectType() == 2 ? bb - ww + 1 : bb;
+                        ls = RTLIL::SigSpec(RTLIL::Const(lo0 + ww - 1, 32));
+                        rs = RTLIL::SigSpec(RTLIL::Const(lo0, 32));
+                    }
+                }
                 int elem_w = get_width_from_typespec(est, inst);
-                if (found && elem_w > 0 && ls.is_fully_const() && rs.is_fully_const()) {
+                if (elem_wire && elem_w > 0 && elem_wire->width != elem_w) elem_w = 0;
+                RTLIL::Wire* tgt_wire = base_wire ? base_wire : elem_wire;
+                int elem_base = base_wire ? idx * elem_w : 0;
+                if (found && elem_w > 0 && !ls.empty() && !rs.empty() &&
+                    ls.is_fully_const() && rs.is_fully_const()) {
                     int hi = ls.as_const().as_int(), lo = rs.as_const().as_int();
                     if (hi < lo) std::swap(hi, lo);
-                    int off = idx * elem_w + mem_off + lo;
+                    int off = elem_base + mem_off + lo;
                     int w = hi - lo + 1;
-                    if (off >= 0 && w > 0 && off + w <= base_wire->width) {
+                    if (off >= 0 && w > 0 && off + w <= tgt_wire->width) {
+                        RTLIL::Wire* base_wire = tgt_wire;
                         if (mode_debug)
                             uhdm_trace("    hier_path %s[%d].%s[%d:%d] -> %s[%d +: %d]\n",
                                 base_name.c_str(), idx, field_name.c_str(), hi, lo,
@@ -23331,6 +23390,18 @@ RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const 
                                                 st = any_cast<const UHDM::struct_typespec*>(ats);
                                 }
                             }
+                        } else if (auto an = dynamic_cast<const UHDM::array_net*>(bs->Actual_group())) {
+                            // An ALL-LOGIC struct array is an array_net; its
+                            // element nets carry the struct typespec.  Without
+                            // this the field offset defaulted to 0 and
+                            // `beat_buf[k].data[0 +: 8]` read the element's LOW
+                            // bits (keep/last) instead of data's (wireguard-fpga
+                            // lkup_egress).
+                            if (an->Nets() && !an->Nets()->empty())
+                                if (auto rts = (*an->Nets())[0]->Typespec())
+                                    if (auto ats = rts->Actual_typespec())
+                                        if (ats->UhdmType() == uhdmstruct_typespec)
+                                            st = any_cast<const UHDM::struct_typespec*>(ats);
                         }
                         if (st && st->Members() && !field_name.empty()) {
                             int off = 0;
