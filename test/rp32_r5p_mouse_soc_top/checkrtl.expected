@@ -155,33 +155,33 @@ Violations: 170
         input port is never used (2 bits)
    52. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.vld  [unused]  tcb_lite_if.sv:60.11-60.14
         input port is never used (1 bit)
-   53. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
+   53. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
         output port is not read by any instance of the module (1 bit) [same net as
         $auto$rtlil.cc:Not$N]; driven by: port Y[0] of cell
         $not$tcb_lite_lib_decoder.sv:77$N ($not)
-   54. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+   54. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.clk  [unused]  tcb_lite_if.sv:26.18-26.21
         input port is never used (1 bit)
-   55. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+   55. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
-   56. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
+   56. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
         input port is never used (1 bit)
-   57. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
+   57. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
         input port is never used (38 bits)
-   58. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req [75:70]  [unused]  tcb_lite_if.sv:64.11-64.14
+   58. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.req [75:70]  [unused]  tcb_lite_if.sv:64.11-64.14
         input port is never used (6 bits)
-   59. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req_dly [75:0]  [unused]
+   59. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.req_dly [75:0]  [unused]
         input port is never used (76 bits)
-   60. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.rsp [34:0]  [unused]  tcb_lite_if.sv:65.11-65.14
+   60. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.rsp [34:0]  [unused]  tcb_lite_if.sv:65.11-65.14
         input port is never used (35 bits)
-   61. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.rst  [unused]  tcb_lite_if.sv:27.18-27.21
+   61. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.rst  [unused]  tcb_lite_if.sv:27.18-27.21
         input port is never used (1 bit)
-   62. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.stl  [unused]  tcb_lite_if.sv:73.11-73.14
+   62. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.stl  [unused]  tcb_lite_if.sv:73.11-73.14
         input port is never used (1 bit)
-   63. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.trn  [unused]  tcb_lite_if.sv:72.11-72.14
+   63. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.trn  [unused]  tcb_lite_if.sv:72.11-72.14
         input port is never used (1 bit)
-   64. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
+   64. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.trn_dly  [unused]  tcb_lite_if.sv:91.11-91.18
         input port is never used (1 bit)
-   65. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.vld  [unused]  tcb_lite_if.sv:60.11-60.14
+   65. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.vld  [unused]  tcb_lite_if.sv:60.11-60.14
         input port is never used (1 bit)
    66. tcb_lite_lib_demultiplexer#(IFN=2).man[0].clk  [unused]
         input port is never used (1 bit)

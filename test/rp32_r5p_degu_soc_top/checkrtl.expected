@@ -61,7 +61,7 @@ Violations: 240
         the register only ever gets the constant 5'b00000
 
   undriven: a signal that is read but has no driver
-    1. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [35:32]  [undriven]
+    1. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [35:32]  [undriven]  tcb_lite_if.sv:64.11-64.14
         output port has no driver (4 bits); used by: port A[32] of cell
         $auto$process.cpp:thread_comb_if$N ($mux); port B[32] of cell
         $auto$process.cpp:thread_comb_if$N ($mux); port B[32] of cell
@@ -123,7 +123,7 @@ Violations: 240
         connect \mal = 1'0
    25. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).rdy  [unused]  r5p_lsu.sv:45.29-45.32
         output port is not read by any instance of the module (1 bit) [same net as \tcb.rdy]
-   26. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.clk  [unused]
+   26. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.clk  [unused]  tcb_lite_if.sv:26.18-26.21
         input port is never used (1 bit)
    27. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
@@ -131,9 +131,9 @@ Violations: 240
         input port is never used (1 bit) [same net as \rdy]
    29. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req_dly [151:0]  [unused]
         input port is never used (152 bits)
-   30. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.rsp [2:0]  [unused]
+   30. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.rsp [2:0]  [unused]  tcb_lite_if.sv:65.11-65.14
         input port is never used (3 bits)
-   31. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.rst  [unused]
+   31. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.rst  [unused]  tcb_lite_if.sv:27.18-27.21
         input port is never used (1 bit)
    32. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.stl  [unused]  tcb_lite_if.sv:73.11-73.14
         input port is never used (1 bit)
@@ -272,17 +272,17 @@ Violations: 240
         input port is never used (2 bits)
    95. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=16385).mon.vld  [unused]  tcb_lite_if.sv:60.11-60.14
         input port is never used (1 bit)
-   96. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
+   96. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.err  [unused]  tcb_lite_lib_decoder.sv:34.28-34.31
         output port is not read by any instance of the module (1 bit) [same net as
         $auto$rtlil.cc:Not$N]; driven by: port Y[0] of cell
         $not$tcb_lite_lib_decoder.sv:77$N ($not)
-   97. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.clk  [unused]  tcb_lite_if.sv:26.18-26.21
+   97. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.clk  [unused]  tcb_lite_if.sv:26.18-26.21
         input port is never used (1 bit)
-   98. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.idl  [unused]  tcb_lite_if.sv:74.11-74.14
+   98. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.idl  [unused]  tcb_lite_if.sv:74.11-74.14
         input port is never used (1 bit)
-   99. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
+   99. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.rdy  [unused]  tcb_lite_if.sv:61.11-61.14
         input port is never used (1 bit)
-  100. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...).mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
+  100. tcb_lite_lib_decoder#(ADR=32,IFN=2,DAM=32'bxxxxxxxxxxxxxxxx...)$ifcfg1.mon.req [37:0]  [unused]  tcb_lite_if.sv:64.11-64.14
         input port is never used (38 bits)
        ... and 98 more (-max-violations 100; the JSON file has them all)
 
@@ -318,7 +318,7 @@ Violations: 240
         it is assigned the constant `x`
    15. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).rdt [31:0]  [assign]  r5p_lsu.sv:43.29-43.32
         a procedural assignment gives it `x` on some path
-   16. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [74:73]  [assign]
+   16. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).tcb.req [74:73]  [assign]  tcb_lite_if.sv:64.11-64.14
         a procedural assignment gives it `x` on some path
    17. r5p_wbu#(XLEN=32).dat [31:0]  [assign]  r5p_wbu.sv:39.27-39.30
         a procedural assignment gives it `x` on some path
