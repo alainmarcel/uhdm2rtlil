@@ -357,6 +357,8 @@ public:
 	std::vector<ConnSpec> conn_specs;
 	// The `depth` rule reports combinational paths longer than this.
 	int max_depth = 40;
+	// `xctrl`: the registers the design declares as data (-data <pattern>).
+	std::vector<std::string> data_patterns;
 	bool testmode = false; // -testmode was given: constants are those of test
 	int dftscore_modules = 5; // `dftscore`: how many of the worst modules to list
 	// Per module, the registers the scan rules object to: dftclk, dftrst, dftx.

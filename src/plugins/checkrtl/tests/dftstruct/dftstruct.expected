@@ -63,12 +63,22 @@ Resets: 1 asynchronous, 0 synchronous
   rst_n                        2 flip-flop bits (asynchronous, active low)
   (no reset)                   3 flip-flop bits
 
-Violations: 4
+Violations: 6
 
   dftlatch: a latch that holds data: not a scan cell (only with -rule or -testmode)
     1. dftstruct.hold [0]  [data]  dftstruct.sv:6.84-6.88
         latch (4 bits) that holds data: it is not a scan cell, and what it holds at capture is
         unknown unless test mode makes it transparent
+
+  dftnoreset: a register with no reset and no power-up value, data registers included: unknown until it is written (only with -rule or -testmode)
+    1. dftstruct.q_gate  [no_reset]  dftstruct.sv:6.39-6.45
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    2. dftstruct.q_lat  [no_reset]  dftstruct.sv:6.32-6.37
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
 
   dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
     1. dftstruct.q_clean  [design]  dftstruct.sv:6.56-6.63
@@ -88,9 +98,10 @@ Violations: 4
 Summary
   rule           violations   waived
   dftlatch                1        0
+  dftnoreset              2        0
   dftscore                2        0
   dfttri                  1        0
-  total                   4        0
+  total                   6        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 

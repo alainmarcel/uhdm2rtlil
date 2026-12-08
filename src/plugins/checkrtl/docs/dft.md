@@ -139,6 +139,14 @@ structures the classical scan design rules ask about (Williams and Parker,
 - `dftpulse` stops at registers and at latches, so the latch of a clock
   gate, which is clocked by the clock it gates, is not a second path.
 
+`dftnoreset` lists every register with no reset and no power-up value. In
+functional mode a data register may well have none (rule `xctrl` leaves
+those alone); in test nothing is known of such a register before the scan
+chains are loaded, and never when it is not on a chain, so what it feeds is
+X in the patterns. All of them are listed, the ones declared as data with
+`(* checkrtl_data *)` or `-data` included. A register that captures a
+constant at every clock edge is left out.
+
 With `-testmode` the constant is applied first: an enable forced off, or a
 path cut by a bypass, does not count.
 

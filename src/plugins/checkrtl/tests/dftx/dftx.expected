@@ -67,7 +67,37 @@ Clocks: 1 domain, 27 flip-flop bits
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   27 flip-flop bits
 
-Violations: 9
+Violations: 16
+
+  dftnoreset: a register with no reset and no power-up value, data registers included: unknown until it is written (only with -rule or -testmode)
+    1. dftx.q_bb [3:0]  [no_reset]  dftx.sv:12.69-12.73
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    2. dftx.q_bb_tm [3:0]  [no_reset]  dftx.sv:12.75-12.82
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    3. dftx.q_mem [7:0]  [no_reset]  dftx.sv:12.33-12.38
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    4. dftx.q_mem_tm [7:0]  [no_reset]  dftx.sv:12.40-12.48
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    5. dftx.q_ok  [no_reset]  dftx.sv:13.39-13.43
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    6. dftx.q_und  [no_reset]  dftx.sv:13.27-13.32
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    7. dftx.q_x  [no_reset]  dftx.sv:13.34-13.37
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
 
   dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
     1. dftx.q_bb [0]  [design]  dftx.sv:12.69-12.73
@@ -114,11 +144,12 @@ Violations: 9
 
 Summary
   rule           violations   waived
+  dftnoreset              7        0
   dftscore                3        0
   dftx                    4        0
   undriven                1        0
   xsource                 1        0
-  total                   9        0
+  total                  16        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -128,7 +159,37 @@ Clocks: 1 domain, 27 flip-flop bits
 Resets: 0 asynchronous, 0 synchronous
   (no reset)                   27 flip-flop bits
 
-Violations: 16
+Violations: 23
+
+  dftnoreset: a register with no reset and no power-up value, data registers included: unknown until it is written (only with -rule or -testmode)
+    1. dftx.q_bb [3:0]  [no_reset]  dftx.sv:12.69-12.73
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    2. dftx.q_bb_tm [3:0]  [no_reset]  dftx.sv:12.75-12.82
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    3. dftx.q_mem [7:0]  [no_reset]  dftx.sv:12.33-12.38
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    4. dftx.q_mem_tm [7:0]  [no_reset]  dftx.sv:12.40-12.48
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    5. dftx.q_ok  [no_reset]  dftx.sv:13.39-13.43
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    6. dftx.q_und  [no_reset]  dftx.sv:13.27-13.32
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    7. dftx.q_x  [no_reset]  dftx.sv:13.34-13.37
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
 
   dftscore: the DFT score of the design and its lowest modules: scan rule offences, average controllability and observability (only with -rule or -testmode)
     1. dftx.q_bb [0]  [design]  dftx.sv:12.69-12.73
@@ -205,12 +266,13 @@ Violations: 16
 
 Summary
   rule           violations   waived
+  dftnoreset              7        0
   dftscore                3        0
   dftx                    4        0
   testability             7        0
   undriven                1        0
   xsource                 1        0
-  total                  16        0
+  total                  23        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 

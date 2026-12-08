@@ -1,0 +1,24 @@
+# Control registers are reset, data registers are not (issue 1916).
+# 2 findings: `sel_q` and `tap_q` decide a reset register that captures with
+# no reset enable.  Not reported: `op_q` (it decides `res`, which has no
+# reset, and `st`, under the reset `vld_q`), `a_q` and `b_q` (operands),
+# `cfg_q` (declared as data).  -data names `tap_q` too: 1 finding.  -all
+# reports every unreset register that decides another (`op_q` too, as two
+# findings); `cfg_q` is declared and stays out.
+# With the scan rules, every register with no reset is listed: dftnoreset.
+read_uhdm @UHDM@
+hierarchy -check -top xctrldata
+checkrtl -rule xctrl -expect xctrl 2
+checkrtl -rule xctrl -data tap_q -expect xctrl 1
+checkrtl -rule xctrl -data xctrldata.t?p_q -data nothing -expect xctrl 1
+checkrtl -rule xctrl -all -expect xctrl 4
+checkrtl -rule dftnoreset -expect dftnoreset 7
+checkrtl -expect xctrl 0 -expect dftnoreset 0
+design -reset
+# through read_verilog, and after proc and opt_dff (flip-flop cells with enables)
+read_verilog -sv xctrldata.sv
+hierarchy -check -top xctrldata
+checkrtl -rule xctrl -expect xctrl 2
+proc; opt_expr; opt_clean; opt_dff; opt_clean
+checkrtl -rule xctrl -expect xctrl 2
+checkrtl -rule xctrl -data tap_q -expect xctrl 1

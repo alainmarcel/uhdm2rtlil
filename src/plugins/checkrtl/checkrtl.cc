@@ -126,7 +126,7 @@ const std::map<std::string, std::vector<std::string>> &rule_groups()
 		{"clocks",
 		 {"cdc", "rdc", "rstsync", "clkdata", "rstclk", "rstglitch", "rstmix", "clkedge", "clkgate", "looppath",
 		  "reconv", "cdcbus", "cdcdup"}},
-		{"dft", {"dftclk", "dftrst", "dftx", "dftlatch", "dfttri", "dftpulse", "dftscan", "dftscore"}},
+		{"dft", {"dftclk", "dftrst", "dftx", "dftlatch", "dfttri", "dftpulse", "dftnoreset", "dftscan", "dftscore"}},
 	};
 	return groups;
 }
@@ -213,11 +213,19 @@ struct CheckRtlPass : public Pass {
 		log("        captures one register of another clock, with no logic, and has\n");
 		log("        it is recorded as waived instead of reported by 'cdc'.\n");
 		log("\n");
+		log("    -data <pattern>\n");
+		log("        Registers that are data: they have no reset on purpose, and what\n");
+		log("        they hold is not looked at before a reset signal says it is\n");
+		log("        good.  'xctrl' does not report them as unreset_control.  A shell\n");
+		log("        pattern on the register (tdata_q, *_data_q), its module\n");
+		log("        (axis_register), module.register or its design name (u_a.q);\n");
+		log("        may be repeated.  In the RTL: (* checkrtl_data *) on the register.\n");
+		log("\n");
 		log("    -testmode <port>[=0|1]\n");
 		log("        A pin held at a value during scan test (default 1); may be\n");
 		log("        repeated.  Propagated as a constant, and turns on the rules\n");
 		log("        'dftclk', 'dftrst', 'dftx', 'dftlatch', 'dfttri', 'dftpulse',\n");
-		log("        'dftscan' and 'dftscore'.  It is an error to hold a signal at\n");
+		log("        'dftnoreset', 'dftscan' and 'dftscore'.  It is an error to hold a signal at\n");
 		log("        another value than a 'set_case_analysis' of the -sdc file does:\n");
 		log("        those are two modes, to check in two runs.\n");
 		log("\n");
@@ -302,6 +310,7 @@ struct CheckRtlPass : public Pass {
 		bool testmode = false, all_rules = false, clocks_group = false;
 		int dftscore_modules = 5;
 		std::string cdc_attr = "ASYNC_REG";
+		std::vector<std::string> data_patterns;
 
 		auto rule_arg = [&](const std::string &id) {
 			if (!known.count(id))
@@ -392,6 +401,10 @@ struct CheckRtlPass : public Pass {
 						sync_modules.clock_generators.push_back(list.substr(pos, end - pos));
 					pos = end + 1;
 				}
+				continue;
+			}
+			if (args[argidx] == "-data" && argidx + 1 < args.size()) {
+				data_patterns.push_back(args[++argidx]);
 				continue;
 			}
 			if (args[argidx] == "-cdc-attr" && argidx + 1 < args.size()) {
@@ -501,6 +514,7 @@ struct CheckRtlPass : public Pass {
 				enabled.erase("dftlatch");
 				enabled.erase("dfttri");
 				enabled.erase("dftpulse");
+				enabled.erase("dftnoreset");
 			}
 			// A rule about a file that was not given has nothing to say.
 			if (!sdc.loaded)
@@ -651,6 +665,7 @@ struct CheckRtlPass : public Pass {
 		// ---- Phase 4: the checks ---------------------------------------
 		log("\nPhase 4: checks.\n");
 		cdc.max_depth = options.max_depth;
+		cdc.data_patterns = data_patterns;
 		cdc.testmode = testmode;
 		cdc.dftscore_modules = dftscore_modules;
 		cdc.conn_specs = conn_specs;

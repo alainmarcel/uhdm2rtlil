@@ -314,7 +314,27 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 	// `if` or a `case` on an X takes one branch as if the value were known:
 	// the simulation goes on with a definite value where the silicon has an
 	// unknown one, and the X that would have shown the problem is gone.
-	if (e.wants("xctrl")) {
+	//
+	// Kind `unreset_control` is about a register that takes the X.  A design
+	// that resets its control registers and not its data registers has
+	// thousands of unreset registers that select what another data register
+	// captures (the operation of an ALU, the data held in a skid buffer): the
+	// X stays in data that a reset `valid` qualifies.  So the register it
+	// decides must be one that is reset (a state, a flag), and one that does
+	// not capture under an enable computed from reset registers alone
+	// (`if (vld_q) state <= op_q ? A : B;`: nothing is captured before `vld_q`
+	// says the data is good).  -all reports the others too.  A register the
+	// design declares as data, with (* checkrtl_data *) or `-data <pattern>`,
+	// is not reported.
+	//
+	// What decides: the conditions of the block that writes the register and
+	// the selects of the multiplexers its data goes through.  The operands of
+	// what it captures (`acc <= acc + a_q`) do not decide.
+	//
+	// `dftnoreset`: every register with no reset and no power-up value, the
+	// data registers included.  In test nothing is known of it before the
+	// scan chains are loaded, and never when it is not on a chain.
+	if (e.wants("xctrl") || e.wants("dftnoreset")) {
 		std::set<RTLIL::SigBit> captures_constant;
 		for (auto cell : g.module()->cells())
 			if (cell->is_builtin_ff() && cell->hasPort(ID::D) && cell->hasPort(ID::Q) && !cell->hasPort(ID::EN) &&
@@ -367,26 +387,193 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 				return false;
 			return true;
 		};
+		if (e.wants("dftnoreset"))
+			for (uint32_t r = 0; r < seq->regs().size(); r++)
+				if (unreset(r))
+					e.add_finding("dftnoreset", "no_reset", ci, seq->regs()[r].q,
+						      "register has no reset and no power-up value: it is unknown until it is first written. In test "
+						      "that is until the scan chains are loaded, and for ever when it is not on a chain: what it feeds "
+						      "is then X in the patterns");
+		if (e.wants("xctrl")) {
+		// The registers a net is computed from: is one of them reset, is one
+		// of them not?  An enable is `clean` when it comes from reset
+		// registers (and inputs) alone: it is known from the reset on.
+		std::map<CombNode, int> cones; // 1: a reset register, 2: an unreset one, 4: too large to tell
+		auto cone = [&](CombNode start) {
+			auto memo = cones.find(start);
+			if (memo != cones.end())
+				return memo->second;
+			int what = 0;
+			std::vector<CombNode> todo = {start};
+			std::set<CombNode> seen;
+			while (!todo.empty()) {
+				CombNode n = todo.back();
+				todo.pop_back();
+				if (!seen.insert(n).second)
+					continue;
+				if (seen.size() > 2048) {
+					what |= 4;
+					break;
+				}
+				if (const std::vector<uint32_t> *regs = seq->regs_driving(n)) {
+					for (uint32_t s : *regs)
+						what |= unreset(s) ? 2 : 1;
+					continue;
+				}
+				for (auto &arc : cg.in(n))
+					if (!arc.async)
+						todo.push_back(arc.to);
+			}
+			return cones[start] = what;
+		};
+		auto clean = [&](const RTLIL::SigSpec &sig) {
+			bool any = false;
+			for (auto bit : sig) {
+				if (bit.wire == nullptr)
+					continue;
+				if (cone(seq->net_of(bit)) != 1)
+					return false;
+				any = true;
+			}
+			return any;
+		};
+		// The register captures only under an enable that is known from the
+		// reset on: what decides it is not looked at before that enable says so.
+		std::map<RTLIL::Process *, std::map<RTLIL::SigBit, bool>> by_process; // target bit -> every capture is qualified
+		auto qualified = [&](uint32_t r) {
+			const ModuleSeq::Reg &reg = seq->regs()[r];
+			RTLIL::SigBit q = g.sigbit(reg.q);
+			RTLIL::Process *proc = nullptr;
+			for (auto &pin : g.drivers(reg.q))
+				if (pin.role == PinRole::ProcAssignLhs)
+					proc = g.node(pin.node).process;
+			if (proc == nullptr) {
+				// A flip-flop cell: its load enables.
+				for (size_t i = 0; i < reg.enables && i < reg.controls.size(); i++)
+					if (reg.controls[i] != Elab::none && cone(reg.controls[i]) == 1)
+						return true;
+				return false;
+			}
+			auto memo = by_process.find(proc);
+			if (memo == by_process.end()) {
+				memo = by_process.emplace(proc, std::map<RTLIL::SigBit, bool>()).first;
+				// What each register of the block is updated from.
+				std::map<RTLIL::SigBit, RTLIL::SigBit> next_of; // `$0\q` bit -> `\q` bit
+				for (auto sync : proc->syncs)
+					if (sync->type == RTLIL::SyncType::STp || sync->type == RTLIL::SyncType::STn)
+						for (auto &action : sync->actions)
+							for (int i = 0; i < action.first.size() && i < action.second.size(); i++)
+								if (action.first[i].wire != nullptr && action.second[i].wire != nullptr)
+									next_of[action.second[i]] = action.first[i];
+				// `guarded`: a switch above is on a clean signal.  `plain`:
+				// no switch above depends on an unreset register.
+				std::function<void(const RTLIL::CaseRule *, bool, bool)> walk = [&](const RTLIL::CaseRule *cs, bool guarded, bool plain) {
+					for (auto &action : cs->actions)
+						for (int i = 0; i < action.first.size() && i < action.second.size(); i++) {
+							auto target = next_of.find(action.first[i]);
+							if (target == next_of.end())
+								continue;
+							RTLIL::SigBit value = action.second[i];
+							// It keeps its value: not a capture.
+							if (value == target->second || value == action.first[i])
+								continue;
+							// A constant on a path no unreset register decides: its reset.
+							bool fine = guarded || (value.wire == nullptr && plain);
+							auto state = memo->second.emplace(target->second, true).first;
+							state->second = state->second && fine;
+						}
+					for (auto sw : cs->switches) {
+						bool sw_clean = clean(sw->signal), sw_plain = true;
+						for (auto bit : sw->signal)
+							if (bit.wire != nullptr && (cone(seq->net_of(bit)) & 6) != 0)
+								sw_plain = false;
+						for (auto sub : sw->cases)
+							walk(sub, guarded || sw_clean, plain && sw_plain);
+					}
+				};
+				walk(&proc->root_case, false, true);
+			}
+			auto state = memo->second.find(q);
+			return state != memo->second.end() && state->second;
+		};
+		// The design says the register is data: (* checkrtl_data *), or -data.
+		auto declared_data = [&](uint32_t r) {
+			RTLIL::Wire *wire = g.sigbit(seq->regs()[r].q).wire;
+			if (wire == nullptr)
+				return false;
+			for (auto &attr : wire->attributes)
+				if (wire->module->twines().unescaped_str(attr.first) == "checkrtl_data" &&
+				    ((attr.second.flags & RTLIL::CONST_FLAG_STRING) != 0 || attr.second.as_bool()))
+					return true;
+			if (e.dc.data_patterns.empty() || !wire->name.isPublic())
+				return false;
+			std::string name = wire->name.unescape(), module = module_base_name(g.module());
+			const std::string &path = e.dc.instances_[ci].path;
+			for (auto &pattern : e.dc.data_patterns)
+				if (patmatch(pattern.c_str(), name.c_str()) || patmatch(pattern.c_str(), module.c_str()) ||
+				    patmatch(pattern.c_str(), (module + "." + name).c_str()) ||
+				    patmatch(pattern.c_str(), (path.empty() ? name : path + "." + name).c_str()))
+					return true;
+			return false;
+		};
+		// Does `from` decide what `to` is (the select of a multiplexer, the
+		// condition of a block), or is `to` computed from it?  A process only
+		// moves values, which is a copy arc: any other dependency through
+		// one is a condition.
+		auto is_condition = [&](CombNode from, CombNode to) {
+			if (!cg.is_net(to))
+				return true;
+			bool by_cell = false;
+			for (BitId bit : g.net_bits(NetId(to)))
+				for (auto &pin : g.drivers(bit)) {
+					const Node &node = g.node(pin.node);
+					if (node.kind != NodeKind::Cell)
+						continue;
+					by_cell = true;
+					RTLIL::Cell *cell = node.cell;
+					if (!cell->type.in(ID($mux), ID($pmux), ID($bmux), ID($demux)))
+						continue;
+					for (auto select : cell->getPort(ID::S))
+						if (select.wire != nullptr && seq->net_of(select) == from)
+							return true;
+				}
+			return !by_cell;
+		};
 		std::map<uint32_t, std::pair<uint32_t, size_t>> decides; // unreset register -> (first register it decides, how many)
 		for (uint32_t r = 0; r < seq->regs().size(); r++) {
 			const ModuleSeq::Reg &reg = seq->regs()[r];
 			if (reg.d == Elab::none)
 				continue;
-			// The conditions of what it captures, then back to registers.
-			std::vector<CombNode> todo;
-			std::set<CombNode> seen;
-			CombNode cur = reg.d;
-			for (int steps = 0; steps < 256 && cur != Elab::none; steps++) {
-				CombNode next = Elab::none;
+			// What it captures, back to the registers: the conditions on the
+			// way, and the selects of the multiplexers the data goes through.
+			std::vector<CombNode> todo, data = {reg.d};
+			std::set<CombNode> seen, walked;
+			while (!data.empty() && walked.size() < 2048) {
+				CombNode cur = data.back();
+				data.pop_back();
+				if (!walked.insert(cur).second)
+					continue;
+				if (cur != reg.d && seq->regs_driving(cur) != nullptr)
+					continue;
 				for (auto &arc : cg.in(cur)) {
 					if (arc.async)
 						continue;
-					if (!arc.copy)
-						todo.push_back(arc.to);
-					else if (arc.to != CombNode(g.net(reg.q)))
-						next = arc.to;
+					if (arc.copy) {
+						if (arc.to != CombNode(g.net(reg.q)))
+							data.push_back(arc.to);
+						continue;
+					}
+					// A helper node stands for a cell or a process: its inputs.
+					std::vector<CombNode> sources;
+					if (cg.is_net(arc.to))
+						sources.push_back(arc.to);
+					else
+						for (auto &in : cg.in(arc.to))
+							if (!in.async)
+								sources.push_back(in.to);
+					for (CombNode source : sources)
+						(is_condition(source, cur) ? todo : data).push_back(source);
 				}
-				cur = next;
 			}
 			for (CombNode control : reg.controls)
 				if (control != Elab::none)
@@ -410,10 +597,13 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 					if (!arc.async)
 						todo.push_back(arc.to);
 			}
-			for (uint32_t s : found) {
-				auto it = decides.emplace(s, std::make_pair(r, size_t(0))).first;
-				it->second.second++;
-			}
+			// The X is taken by a register that is reset and that captures
+			// with no enable known from the reset on.
+			if (!found.empty() && (e.report_all || (!unreset(r) && !qualified(r))))
+				for (uint32_t s : found) {
+					auto it = decides.emplace(s, std::make_pair(r, size_t(0))).first;
+					it->second.second++;
+				}
 			// It decides what it captures itself (`if (!stall) vld <= nxt`
 			// with `stall` computed from `vld`): X at power-up, the
 			// condition is X, and it never takes a known value.
@@ -424,12 +614,15 @@ void reset_rules_instance(Elab &e, uint32_t ci)
 					      "one hides it");
 		}
 		for (auto &it : decides) {
+			if (declared_data(it.first))
+				continue;
 			const ModuleSeq::Reg &first = seq->regs()[it.second.first];
 			e.add_finding("xctrl", "unreset_control", ci, seq->regs()[it.first].q,
 				      stringf("register has no reset and no power-up value, and it decides what %d register bit%s capture%s (%s is the "
 					      "first): until it is written it is X, and an `if` or a `case` on it takes a branch as if it were known",
 					      int(it.second.second), it.second.second == 1 ? "" : "s", it.second.second == 1 ? "s" : "",
 					      Elab::bit_name(g.sigbit(first.q))));
+		}
 		}
 	}
 

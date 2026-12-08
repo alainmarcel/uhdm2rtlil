@@ -27,10 +27,11 @@
 | `dftlatch` | A latch that holds data: not a scan cell. Only with `-rule` or `-testmode`. |
 | `dfttri` | A tri-state driver whose enable depends on registers: contention while a scan chain shifts. Only with `-rule` or `-testmode`. |
 | `dftpulse` | A clock or an asynchronous reset in whose logic a signal arrives by more than one path: a pulse generator. Only with `-rule` or `-testmode`. |
+| `dftnoreset` | A register with no reset and no power-up value, data registers included: unknown until it is written. Only with `-rule` or `-testmode`. |
 | `dftscan` | Every register that cannot go in a scan chain as it is, one finding each, with why: its clock or its asynchronous set / reset. Only with `-rule` or `-testmode`. |
 | `dftscore` | The DFT score of the design (0 to 100) and its lowest modules: scan rule offences, average controllability and observability. Only with `-rule` or `-testmode`. |
 | `testability` | The least controllable and the least observable signals of every module. Only with `-rule testability`. |
-| `xctrl` | A register with no reset that decides what other registers capture, or what it captures itself. Only with `-rule xctrl`. |
+| `xctrl` | A register with no reset that decides what a reset register captures, or what it captures itself. Only with `-rule xctrl`. |
 | `rstenable` | A register with no reset written in the block of registers that have one. Only with `-rule rstenable`. |
 | `clkgate` | A clock gated by an enable that no latch holds, or that the wrong latch holds. |
 | `looppath` | A clock or an asynchronous reset that goes through a combinational loop. |
@@ -59,15 +60,16 @@ Options (`help checkrtl` prints the same list):
 | `-rule all` | Run every rule, including the ones marked "only with `-rule`" that the default leaves out. |
 | `-rule structure` | Run the rules on signals and logic: `undriven`, `initonly`, `unused`, `combloop`, `multidriven`, `latch`, `xsource`, `stuck`, `portwidth`, `tristate`, `depth`, `fsm`, `dead`, `casepragma`, `connspec`, `power`. |
 | `-rule clocks` | Run the rules on clocks, resets and crossings: `cdc`, `rdc`, `rstsync`, `clkdata`, `rstclk`, `rstglitch`, `rstmix`, `clkedge`, `clkgate`, `looppath`, `reconv`, `cdcbus`, `cdcdup`, and `sdc` with `-sdc`. |
-| `-rule dft` | Run the scan rules and the score: `dftclk`, `dftrst`, `dftx`, `dftlatch`, `dfttri`, `dftpulse`, `dftscan`, `dftscore`. |
+| `-rule dft` | Run the scan rules and the score: `dftclk`, `dftrst`, `dftx`, `dftlatch`, `dfttri`, `dftpulse`, `dftnoreset`, `dftscan`, `dftscore`. |
 | `-public` | Report only wires with a public name (skip `$` wires). |
 | `-all` | Also report what the rules leave out by default; see below. |
 | `-connections <file.json>` | For `connspec`: the connections the design must or must not have. |
 | `-power <file.json>` | For `power`: the power domains and the isolation cell modules. |
 | `-clock-buffers <list>` | The black box cells a clock goes through (default: the buffers of the common FPGA libraries). See [Clocks](clocks_resets.md#clocks-through-vendor-buffers). |
 | `-clock-generators <list>` | The black box cells that make clocks (default: the PLLs and clock managers of the common FPGA libraries). See [Clocks](clocks_resets.md#clocks-made-by-a-pll). |
+| `-data <pattern>` | Registers that are data: no reset on purpose. `xctrl` does not report them as `unreset_control`. A shell pattern on the register, its module, `module.register` or its design name; may be repeated. In the RTL: `(* checkrtl_data *)`. See [Unreset control registers](clocks_resets.md#unreset-control-registers-xctrl). |
 | `-cdc-attr <name>` | The attribute that marks a register as an intended clock crossing (default `ASYNC_REG`; `none` for none). See [Clock domain crossings](clocks_resets.md#clock-domain-crossings). |
-| `-testmode <port>[=0\|1]` | A pin held at a value during test (default 1); may be repeated. Propagated as a constant, like `set_case_analysis`, and turns on the scan rules (`dftclk`, `dftrst`, `dftx`, `dftlatch`, `dfttri`, `dftpulse`, `dftscan`) and `dftscore`. |
+| `-testmode <port>[=0\|1]` | A pin held at a value during test (default 1); may be repeated. Propagated as a constant, like `set_case_analysis`, and turns on the scan rules (`dftclk`, `dftrst`, `dftx`, `dftlatch`, `dfttri`, `dftpulse`, `dftnoreset`, `dftscan`) and `dftscore`. |
 | `-dftscore-modules <n>` | For `dftscore`: list the `<n>` lowest modules (default 5). |
 | `-testability-measure entropy\|scoap` | For `testability`: what the signals are ranked by (default `entropy`). |
 | `-testability-points <n>` | For `testability`: report the `<n>` lowest signals of each module for each measure (default 3). |

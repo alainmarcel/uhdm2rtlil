@@ -113,7 +113,7 @@ Resets: 2 asynchronous, 0 synchronous
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   (no reset)                   7 flip-flop bits
 
-Violations: 17
+Violations: 24
 
   dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. div_clk.q  [generated]  dft.sv:3.57-3.58
@@ -129,6 +129,36 @@ Violations: 17
         mode: a tester cannot clock them from a pin, so they cannot go in a scan chain; this is the
         first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
         instance u4)
+
+  dftnoreset: a register with no reset and no power-up value, data registers included: unknown until it is written (only with -rule or -testmode)
+    1. div_clk.q  [no_reset]  dft.sv:3.57-3.58
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u0)
+    2. div_clk_tm.q  [no_reset]  dft.sv:8.64-8.65
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u1)
+    3. gate_clk.q  [no_reset]  dft.sv:19.55-19.56
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u2)
+    4. gate_clk_tm.q  [no_reset]  dft.sv:25.62-25.63
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u3)
+    5. off_clk.q  [no_reset]  dft.sv:30.54-30.55
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u4)
+    6. pol_clk_tm.pol_q  [no_reset]  dft.sv:50.9-50.14
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u8)
+    7. pol_clk_tm.q  [no_reset]  dft.sv:49.62-49.63
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u8)
 
   dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. soft_rst.q  [gated]  dft.sv:45.63-45.64
@@ -191,11 +221,12 @@ Violations: 17
 Summary
   rule           violations   waived
   dftclk                  3        0
+  dftnoreset              7        0
   dftrst                  2        0
   dftscan                 5        0
   dftscore                6        0
   unused                  1        0
-  total                  17        0
+  total                  24        0
 ==== end of checkrtl report ====
 ==== checkrtl report ====
 
@@ -275,7 +306,7 @@ Resets: 2 asynchronous, 0 synchronous
   {rst_n, clr}                 1 flip-flop bit (asynchronous, active low)
   (no reset)                   7 flip-flop bits
 
-Violations: 17
+Violations: 24
 
   dftclk: a flip-flop clock that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. div_clk.q  [generated]  dft.sv:3.57-3.58
@@ -291,6 +322,36 @@ Violations: 17
         mode: a tester cannot clock them from a pin, so they cannot go in a scan chain; this is the
         first of them. Give it a bypass in test mode, and name the test mode pin with -testmode (in
         instance u4)
+
+  dftnoreset: a register with no reset and no power-up value, data registers included: unknown until it is written (only with -rule or -testmode)
+    1. div_clk.q  [no_reset]  dft.sv:3.57-3.58
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u0)
+    2. div_clk_tm.q  [no_reset]  dft.sv:8.64-8.65
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u1)
+    3. gate_clk.q  [no_reset]  dft.sv:19.55-19.56
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u2)
+    4. gate_clk_tm.q  [no_reset]  dft.sv:25.62-25.63
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u3)
+    5. off_clk.q  [no_reset]  dft.sv:30.54-30.55
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u4)
+    6. pol_clk_tm.pol_q  [no_reset]  dft.sv:50.9-50.14
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u8)
+    7. pol_clk_tm.q  [no_reset]  dft.sv:49.62-49.63
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns (in instance u8)
 
   dftrst: an asynchronous reset that is not one input of the design in test mode: generated, gated or internal (only with -rule or -testmode)
     1. soft_rst.q  [gated]  dft.sv:45.63-45.64
@@ -353,9 +414,10 @@ Violations: 17
 Summary
   rule           violations   waived
   dftclk                  3        0
+  dftnoreset              7        0
   dftrst                  2        0
   dftscan                 5        0
   dftscore                6        0
   unused                  1        0
-  total                  17        0
+  total                  24        0
 ==== end of checkrtl report ====

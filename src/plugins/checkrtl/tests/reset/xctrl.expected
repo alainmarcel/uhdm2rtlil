@@ -9,7 +9,7 @@ Resets: 1 asynchronous, 0 synchronous
 
 Violations: 2
 
-  xctrl: a register with no reset that decides what other registers capture, or what it captures itself (only with -rule xctrl)
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
     1. xctrl.sel  [unreset_control]  xctrl.sv:3.9-3.12
         register has no reset and no power-up value, and it decides what 1 register bit captures (y
         is the first): until it is written it is X, and an `if` or a `case` on it takes a branch as
@@ -55,7 +55,7 @@ Resets: 1 asynchronous, 0 synchronous
 
 Violations: 2
 
-  xctrl: a register with no reset that decides what other registers capture, or what it captures itself (only with -rule xctrl)
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
     1. xctrl.sel  [unreset_control]  xctrl.sv:3.9-3.12
         register has no reset and no power-up value, and it decides what 1 register bit captures (y
         is the first): until it is written it is X, and an `if` or a `case` on it takes a branch as

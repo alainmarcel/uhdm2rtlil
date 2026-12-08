@@ -1,0 +1,239 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 2
+
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
+    1. xctrldata.sel_q  [unreset_control]  xctrldata.sv:28.9-28.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture
+        (lvl [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+    2. xctrldata.tap_q  [unreset_control]  xctrldata.sv:40.9-40.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture (tp
+        [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a branch
+        as if it were known
+
+Summary
+  rule           violations   waived
+  xctrl                   2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 1
+
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
+    1. xctrldata.sel_q  [unreset_control]  xctrldata.sv:28.9-28.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture
+        (lvl [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+
+Summary
+  rule           violations   waived
+  xctrl                   1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 1
+
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
+    1. xctrldata.sel_q  [unreset_control]  xctrldata.sv:28.9-28.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture
+        (lvl [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+
+Summary
+  rule           violations   waived
+  xctrl                   1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 4
+
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
+    1. xctrldata.op_q [0]  [unreset_control]  xctrldata.sv:8.15-8.19
+        register has no reset and no power-up value, and it decides what 10 register bits capture
+        (st [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+    2. xctrldata.op_q [1]  [unreset_control]  xctrldata.sv:8.15-8.19
+        register has no reset and no power-up value, and it decides what 8 register bits capture
+        (res [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+    3. xctrldata.sel_q  [unreset_control]  xctrldata.sv:28.9-28.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture
+        (lvl [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+    4. xctrldata.tap_q  [unreset_control]  xctrldata.sv:40.9-40.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture (tp
+        [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a branch
+        as if it were known
+
+Summary
+  rule           violations   waived
+  xctrl                   4        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 7
+
+  dftnoreset: a register with no reset and no power-up value, data registers included: unknown until it is written (only with -rule or -testmode)
+    1. xctrldata.a_q [7:0]  [no_reset]  xctrldata.sv:7.15-7.18
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    2. xctrldata.b_q [7:0]  [no_reset]  xctrldata.sv:7.20-7.23
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    3. xctrldata.cfg_q  [no_reset]  xctrldata.sv:34.29-34.34
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    4. xctrldata.op_q [1:0]  [no_reset]  xctrldata.sv:8.15-8.19
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    5. xctrldata.res [7:0]  [no_reset]  xctrldata.sv:5.38-5.41
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    6. xctrldata.sel_q  [no_reset]  xctrldata.sv:28.9-28.14
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+    7. xctrldata.tap_q  [no_reset]  xctrldata.sv:40.9-40.14
+        register has no reset and no power-up value: it is unknown until it is first written. In
+        test that is until the scan chains are loaded, and for ever when it is not on a chain: what
+        it feeds is then X in the patterns
+
+Summary
+  rule           violations   waived
+  dftnoreset              7        0
+  total                   7        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 2
+
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
+    1. xctrldata.sel_q  [unreset_control]  xctrldata.sv:28.9-28.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture
+        (lvl [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+    2. xctrldata.tap_q  [unreset_control]  xctrldata.sv:40.9-40.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture (tp
+        [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a branch
+        as if it were known
+
+Summary
+  rule           violations   waived
+  xctrl                   2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 2
+
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
+    1. xctrldata.sel_q  [unreset_control]  xctrldata.sv:28.9-28.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture
+        (lvl [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+    2. xctrldata.tap_q  [unreset_control]  xctrldata.sv:40.9-40.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture (tp
+        [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a branch
+        as if it were known
+
+Summary
+  rule           violations   waived
+  xctrl                   2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 1 domain, 47 flip-flop bits
+  clk                          47 flip-flop bits (47 on the clock itself)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          18 flip-flop bits (synchronous, active high)
+  (no reset)                   29 flip-flop bits
+
+Violations: 1
+
+  xctrl: a register with no reset that decides what a reset register captures, or what it captures itself (only with -rule xctrl)
+    1. xctrldata.sel_q  [unreset_control]  xctrldata.sv:28.9-28.14
+        register has no reset and no power-up value, and it decides what 2 register bits capture
+        (lvl [0] is the first): until it is written it is X, and an `if` or a `case` on it takes a
+        branch as if it were known
+
+Summary
+  rule           violations   waived
+  xctrl                   1        0
+  total                   1        0
+==== end of checkrtl report ====

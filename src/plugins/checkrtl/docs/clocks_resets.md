@@ -405,6 +405,40 @@ goes on with a definite value where the silicon has an unknown one. The rule
 reports such a register (kind `unreset_control`) with the number of register
 bits it decides, within its module. It cannot know that the register is
 always written before it is used, which is why it is not a default rule.
+
+What decides is a condition of the block that writes the register, or the
+select of a multiplexer its data goes through. The operands of what it
+captures (`acc <= acc + a_q`) do not decide.
+
+Many designs reset their control registers and not their data registers, on
+purpose: the X is allowed in data until a reset `valid` says the data is
+good. There an unreset register that selects what another data register
+captures (the operation of an ALU, the data held in a skid buffer) is not a
+problem, and there are thousands of them. So the rule reports an unreset
+register only when the X is taken by control:
+
+- the register it decides has a reset (or a power-up value): a state, a flag;
+- and that register does not capture under an enable computed from reset
+  registers and inputs alone. In `if (vld_q) state <= op_q ? A : B;`, with
+  `vld_q` reset, nothing is captured before `vld_q` says so: `op_q` is not
+  reported. The enable is the `if` above the assignment in the clocked
+  block, or the enable pin of a flip-flop cell after `proc` and `opt_dff`.
+
+`-all` reports every unreset register that decides another, as before.
+
+A design can also declare its data registers, which the rule then leaves
+out of `unreset_control` whatever they decide:
+
+```systemverilog
+(* checkrtl_data *) logic [7:0] tdata_q;
+```
+
+or, for code that cannot be annotated, `-data <pattern>` (may be repeated):
+a shell pattern on the register (`*_tdata_reg`), its module (`axis_register`),
+`module.register`, or its design name (`u_rx.u_skid.tdata_q`).
+
+With the scan rules every register with no reset is listed, data or not:
+see [`dftnoreset`](dft.md).
 A register that captures a constant at every clock edge with no enable
 (`always_ff @(posedge clk) q <= '0`, a bit tied off) is left out: it is known
 after the first edge.
