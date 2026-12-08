@@ -2170,6 +2170,8 @@ struct UhdmImporter {
 
     // Width extraction helpers
     int get_width_from_typespec(const UHDM::any* typespec, const UHDM::scope* inst = nullptr);
+    void retype_source_blackbox_cell(RTLIL::Cell* cell, const UHDM::module_inst* inst,
+                                     std::string base_name);
     RTLIL::SigSpec unpopulated_dyn_array_read(const UHDM::any* target);
     const UHDM::module_inst* declaring_instance_of_typeparam_default(
         const UHDM::any* typespec);

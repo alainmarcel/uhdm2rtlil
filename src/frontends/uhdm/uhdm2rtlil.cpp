@@ -3174,6 +3174,8 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                     cell_id,
                     RTLIL::escape_id(cell_type)
                 );
+                retype_source_blackbox_cell(cell, uhdm_module,
+                                            std::string(uhdm_module->VpiDefName()));
                 
                 // Import port connections
                 if (uhdm_module->Ports()) {

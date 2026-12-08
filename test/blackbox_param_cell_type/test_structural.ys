@@ -1,0 +1,12 @@
+# Source blackbox instances keep their base type and carry the override as a
+# cell parameter of the declared width.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+select -assert-count 0 t:$paramod*
+select -assert-count 2 t:LUT1
+select -assert-count 1 t:LUT2
+select -assert-count 1 t:LUT1 r:INIT=2'b01 %i
+select -assert-count 1 t:LUT1 r:INIT=2'b10 %i
+select -assert-count 1 t:LUT2 r:INIT=4'b0111 %i
+select -assert-count 1 t:PLL r:MULT=4 %i
+select -assert-count 1 t:PLL r:BANDWIDTH=HIGH %i

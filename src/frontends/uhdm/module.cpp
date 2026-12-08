@@ -3871,6 +3871,7 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
 
     uhdm_trace("UHDM: Creating cell '%s' of type '%s'\n", inst_name.c_str(), ustr(module_id).c_str());
     RTLIL::Cell* cell = module->addCell(new_id(inst_name), module_id);
+    retype_source_blackbox_cell(cell, uhdm_inst, base_module_name);
     
     // Add source attribute to cell
     add_src_attribute(cell->attributes, uhdm_inst);
@@ -7415,6 +7416,92 @@ void UhdmImporter::import_gen_scope(const gen_scope* uhdm_scope) {
     uhdm_trace("UHDM: Popped scope '%s', stack depth: %zu\n", 
         scope_name.c_str(), gen_scope_stack.size());
     current_scope = nullptr;
+}
+
+
+// An instance of a module declared `(* blackbox *)` in the SOURCE keeps the
+// base type, with its overrides as CELL parameters, as read_verilog and
+// read_slang do (`LUT1 #(.INIT(2'h1)) u (...)`).  A
+// `$paramod\LUT1\INIT=s32'...` type names a module that exists only inside
+// this design: write_verilog then instantiates a module no other tool has,
+// and the vendor primitive the stub stands for (wireguard-fpga's Xilinx
+// LUT1 / BUFG / ODDR stubs in bb.sv) cannot be bound to a model -- the
+// SoC's co-sim netlist did not build.  The blackbox attribute is set at this
+// point only from the source: the body-less detection runs after the
+// hierarchy walk.
+void UhdmImporter::retype_source_blackbox_cell(RTLIL::Cell* cell,
+                                               const module_inst* inst,
+                                               std::string base_name)
+{
+    if (!cell || !inst) return;
+    if (base_name.rfind("work@", 0) == 0) base_name = base_name.substr(5);
+    RTLIL::IdString base_id = uid(RTLIL::escape_id(base_name));
+    if (cell->type == base_id) return;
+    RTLIL::Module* base_mod = design->module(base_id);
+    RTLIL::Module* inst_mod = design->module(cell->type);
+    if (!base_mod) {
+        // A black box whose definition was never imported under its own
+        // name (PLLE2_BASE: string-valued defaults, see
+        // string_default_never_elaborated): the interface is the
+        // specialisation's, which a black box shares with its base.
+        if (!inst_mod || !inst_mod->get_bool_attribute(ID::blackbox)) return;
+        base_mod = design->addModule(base_id);
+        base_mod->attributes = inst_mod->attributes;
+        for (auto w : inst_mod->wires()) {
+            if (!w->port_id) continue;
+            RTLIL::Wire* nw = base_mod->addWire(w->name, w->width);
+            nw->port_id = w->port_id;
+            nw->port_input = w->port_input;
+            nw->port_output = w->port_output;
+            nw->start_offset = w->start_offset;
+            nw->upto = w->upto;
+            nw->is_signed = w->is_signed;
+            nw->attributes = w->attributes;
+        }
+        base_mod->avail_parameters = inst_mod->avail_parameters;
+        base_mod->parameter_default_values = inst_mod->parameter_default_values;
+        base_mod->fixup_ports();
+    }
+    if (!base_mod->get_bool_attribute(ID::blackbox) &&
+        !(inst_mod && inst_mod->get_bool_attribute(ID::blackbox)))
+        return;
+    cell->type = base_id;
+    if (!inst->Param_assigns()) return;
+    for (auto pa : *inst->Param_assigns()) {
+        auto lhs = pa->Lhs();
+        if (!lhs || !pa->Rhs()) continue;
+        // Only the overrides, as read_verilog writes them: the elaborated
+        // instance lists every parameter, defaults included.
+        if (!pa->VpiOverriden()) continue;
+        auto lp = dynamic_cast<const parameter*>(lhs);
+        if (lp && lp->VpiLocalParam()) continue;
+        auto rhs = dynamic_cast<const expr*>(pa->Rhs());
+        if (!rhs) continue;
+        RTLIL::SigSpec v = import_expression(rhs);
+        if (v.empty() || !v.is_fully_const()) continue;
+        RTLIL::Const pc = v.as_const();
+        if (auto c = dynamic_cast<const constant*>(rhs))
+            if (std::string(c->VpiValue()).rfind("STRING:", 0) == 0) {
+                cell->setParam(uid(RTLIL::escape_id(std::string(lhs->VpiName()))),
+                               RTLIL::Const(std::string(c->VpiValue()).substr(7)));
+                continue;
+            }
+        // Sized like the override (`.INIT(2'b01)` -> 2'h1), as read_verilog
+        // does for a parameter declared `[1:0]`.  Surelog gives that
+        // parameter an int typespec, so the constant's own size is the
+        // reliable width.
+        int w = 0;
+        if (auto c = dynamic_cast<const constant*>(rhs))
+            if (c->VpiSize() > 0) w = c->VpiSize();
+        {
+            if (w > 0 && w != (int)pc.size()) {
+                RTLIL::SigSpec ps(pc);
+                ps.extend_u0(w, (pc.flags & RTLIL::CONST_FLAG_SIGNED) != 0);
+                pc = ps.as_const();
+            }
+        }
+        cell->setParam(uid(RTLIL::escape_id(std::string(lhs->VpiName()))), pc);
+    }
 }
 
 YOSYS_NAMESPACE_END
