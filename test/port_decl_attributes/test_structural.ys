@@ -1,7 +1,10 @@
 read_uhdm slpp_all/surelog.uhdm
 hierarchy -check -top dut
-select -assert-count 1 w:a a:mark_in %i
-select -assert-count 1 w:y a:mark_out=x %i
-select -assert-count 1 w:t a:mark_wire %i
-select -assert-count 0 w:b a:mark_in %i
-select -assert-count 0 w:b a:mark_out %i
+select -assert-count 1 dut/w:a dut/a:mark_in %i
+select -assert-count 1 dut/w:y dut/a:mark_out=x %i
+select -assert-count 1 dut/w:t dut/a:mark_wire %i
+select -assert-count 0 dut/w:b dut/a:mark_in %i
+select -assert-count 0 dut/w:b dut/a:mark_out %i
+select -assert-count 1 ansi_child/w:a ansi_child/a:mark_ain %i
+select -assert-count 1 ansi_child/w:y ansi_child/a:mark_aout=x %i
+select -assert-count 0 ansi_child/w:b ansi_child/a:mark_ain %i
