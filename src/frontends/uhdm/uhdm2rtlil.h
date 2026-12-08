@@ -490,6 +490,13 @@ struct UhdmImporter {
     // (`packet_if.pack_payload(...)`): its members are mapped to the port's
     // `<port>.<member>` wires, which have no entry in wire_map.
     const UHDM::interface_inst* method_member_iface_ = nullptr;
+    // `$bits` calls whose argument is being MEASURED right
+    // now.  Surelog substitutes a parameter's whole expression into every use,
+    // so the range of a member can contain a query of that same member
+    // (`KEEP_WIDTH = ... $bits(m_axis.tkeep) ...`, `axis_if #(.KEEP_W(KEEP_WIDTH))
+    // inner`, `logic [KEEP_W-1:0] tkeep`): re-entering the measurement looped
+    // until the stack overflowed (issue #1921).
+    pool<const UHDM::any*> type_query_active_;
 
     // Module DEFINITION name (work@ stripped) -> first-seen ELABORATED instance
     // of that def in the TopModules hierarchy.  AllModules defs carry only

@@ -6494,6 +6494,42 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                 
                 std::string func_name = std::string(func_call->VpiName());
                 
+                // `$bits(x)` RE-ENTERED while it is still measuring x: a cycle
+                // through a substituted parameter expression (issue #1921,
+                // wireguard-fpga axis_async_fifo_adapter):
+                //   localparam KEEP_WIDTH = ... $bits(m_axis.tkeep) ...;
+                //   axis_if #(.KEEP_W(KEEP_WIDTH)) pre_fifo_axis (...);
+                // with `logic [KEEP_W-1:0] tkeep` in axis_if.  Surelog
+                // substitutes KEEP_WIDTH's expression into KEEP_W, and binds
+                // m_axis.tkeep to the inner instance's member, so measuring the
+                // argument re-enters this very call and looped until the stack
+                // overflowed.  Answer from the port's already-created member
+                // wire when there is one, else stop the cycle at 0.
+                if (func_name == "$bits" && type_query_active_.count(func_call)) {
+                    int w = 0;
+                    if (func_call->Tf_call_args() && !func_call->Tf_call_args()->empty()) {
+                        auto a0 = func_call->Tf_call_args()->at(0);
+                        std::string an = a0 ? std::string(a0->VpiName()) : std::string();
+                        if (!an.empty()) {
+                            RTLIL::Wire* aw = name_map.count(an) ? name_map[an]
+                                                                 : module->wire(RTLIL::escape_id(an));
+                            if (aw) w = aw->width;
+                        }
+                    }
+                    log_warning("%s: $bits(%s) depends on itself through a parameter; "
+                                "using %d\n", get_src_attribute(func_call).c_str(),
+                                func_call->Tf_call_args() && !func_call->Tf_call_args()->empty()
+                                    ? std::string((*func_call->Tf_call_args())[0]->VpiName()).c_str() : "",
+                                w);
+                    return RTLIL::SigSpec(RTLIL::Const(w, 32));
+                }
+                struct TypeQueryGuard {
+                    pool<const UHDM::any*>& set; const UHDM::any* key;
+                    ~TypeQueryGuard() { if (key) set.erase(key); }
+                } type_query_guard{type_query_active_,
+                                   func_name == "$bits" ? func_call : nullptr};
+                if (type_query_guard.key) type_query_active_.insert(func_call);
+
                 // Get the arguments
                 std::vector<RTLIL::SigSpec> args;
                 // `$clog2`, `$bits` and friends need a CONSTANT argument; an
@@ -6708,6 +6744,7 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                     int unpacked_dim_count = 0;  // populated for array_net path
 
                     auto first_arg = func_call->Tf_call_args()->at(0);
+
 
                     // `$bits(arr[idx].field)` on an unpacked array of packed
                     // structs: the MEMBER's width — the generic path below
