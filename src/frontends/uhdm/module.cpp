@@ -3519,6 +3519,131 @@ void UhdmImporter::mark_port_resized(RTLIL::Cell* cell, const std::string& port,
                                                 : cur + " " + pfx + std::to_string(actual_w));
 }
 
+// An assignment pattern as a port actual takes the type of the FORMAL (LRM
+// 10.9 / 23.3.2.2): `.data_i('{default: '0})` on `input logic [DW-1:0]
+// data_i [N]` fills all N elements.  Imported self-determined it measured ONE
+// element (DW bits), `hierarchy` zero-padded the rest, and the cell was
+// marked `uhdm_port_resized` -- and with a non-zero fill (`'{default: '1}`,
+// `'{default: 8'hA5}`) every element but one read 0 (#1926, OpenTitan
+// prim_arbiter_* data inputs tied off this way).  Only the pure `default:`
+// shape is handled; an unsized fill covers every bit, a sized value is cast
+// to the element width and replicated.
+const UHDM::any* UhdmImporter::definition_view_port_actual(const UHDM::module_inst* inst,
+                                                         const std::string& port_name) {
+    if (!inst || !uhdm_design || !uhdm_design->AllModules()) return nullptr;
+    std::string inst_nm = std::string(inst->VpiName());
+    // The enclosing MODULE's definition: a generate-scope instance's parent
+    // is the scope, so walk up past it.
+    std::string par_def;
+    for (const UHDM::any* p = inst->VpiParent(); p; p = p->VpiParent())
+        if (p->UhdmType() == uhdmmodule_inst) { par_def = std::string(p->VpiDefName()); break; }
+    if (par_def.empty()) return nullptr;
+    // An instance inside a generate construct is not in Ref_modules(): the
+    // definition keeps it under gen_for / gen_if / named_begin statements.
+    // A name found more than once (`if (C) a u(..); else b u(..);`) is
+    // ambiguous here, so give up on it.
+    std::vector<const UHDM::ref_module*> hits;
+    std::function<void(const UHDM::any*)> walk = [&](const UHDM::any* s) {
+        if (!s) return;
+        switch (s->UhdmType()) {
+        case uhdmref_module:
+            if (std::string(s->VpiName()) == inst_nm)
+                hits.push_back(any_cast<const UHDM::ref_module*>(s));
+            break;
+        case uhdmgen_for: walk(any_cast<const UHDM::gen_for*>(s)->VpiStmt()); break;
+        case uhdmgen_if: walk(any_cast<const UHDM::gen_if*>(s)->VpiStmt()); break;
+        case uhdmgen_if_else: {
+            auto g = any_cast<const UHDM::gen_if_else*>(s);
+            walk(g->VpiStmt()); walk(g->VpiElseStmt());
+            break;
+        }
+        case uhdmgen_case:
+            if (auto items = any_cast<const UHDM::gen_case*>(s)->Case_items())
+                for (auto ci : *items) walk(ci->Stmt());
+            break;
+        case uhdmnamed_begin:
+            if (auto st = any_cast<const UHDM::named_begin*>(s)->Stmts())
+                for (auto x : *st) walk(x);
+            break;
+        case uhdmbegin:
+            if (auto st = any_cast<const UHDM::begin*>(s)->Stmts())
+                for (auto x : *st) walk(x);
+            break;
+        default: break;
+        }
+    };
+    for (auto m : *uhdm_design->AllModules()) {
+        if (std::string(m->VpiDefName()) != par_def) continue;
+        if (m->Ref_modules())
+            for (auto rm : *m->Ref_modules())
+                if (std::string(rm->VpiName()) == inst_nm) hits.push_back(rm);
+        if (m->Gen_stmts())
+            for (auto g : *m->Gen_stmts()) walk(g);
+        break;
+    }
+    if (hits.size() != 1 || !hits[0]->Ports()) return nullptr;
+    for (auto dp : *hits[0]->Ports())
+        if (std::string(dp->VpiName()) == port_name && dp->High_conn())
+            return dp->High_conn();
+    return nullptr;
+}
+
+RTLIL::SigSpec UhdmImporter::port_default_pattern_actual(const UHDM::port* port, int port_w,
+                                                         const UHDM::module_inst* inst) {
+    if (!port || port_w <= 0) return {};
+    const UHDM::any* hc = port->High_conn();
+    // Surelog's elaboration folds the pattern to ONE element-sized constant
+    // (`'{default: 8'hA5}` arrives as `8'd255`, value and width both wrong);
+    // the definition view keeps the pattern as written.
+    if (hc && hc->UhdmType() == uhdmconstant && inst)
+        if (auto dv = definition_view_port_actual(inst, std::string(port->VpiName())))
+            hc = dv;
+    auto op = dynamic_cast<const UHDM::operation*>(hc);
+    if (!op || op->VpiOpType() != vpiAssignmentPatternOp || !op->Operands() ||
+        op->Operands()->size() != 1)
+        return {};
+    auto operand = (*op->Operands())[0];
+    if (operand->UhdmType() != uhdmtagged_pattern) return {};
+    auto tp = any_cast<const UHDM::tagged_pattern*>(operand);
+    if (!tp->Typespec() || !tp->Pattern()) return {};
+    std::string tn = std::string(tp->Typespec()->VpiName());
+    if (tn.empty())
+        if (auto a = tp->Typespec()->Actual_typespec()) tn = std::string(a->VpiName());
+    if (tn != "default") return {};
+    auto pat = dynamic_cast<const UHDM::expr*>(tp->Pattern());
+    if (!pat) return {};
+    // The formal must be an unpacked array: its declaration is the
+    // elaborated low_conn's actual.
+    const UHDM::any* decl = port->Low_conn();
+    if (auto r = dynamic_cast<const UHDM::ref_obj*>(decl)) decl = r->Actual_group();
+    int n = 0, ew = 0;
+    bool asc = false;
+    if (!decl || (decl->UhdmType() != uhdmarray_net && decl->UhdmType() != uhdmarray_var) ||
+        !unpacked_decl_geometry(decl, n, ew, asc) || n * ew != port_w)
+        return {};
+    auto pc = dynamic_cast<const UHDM::constant*>(pat);
+    bool fill = pc && pc->VpiSize() == -1;
+    int saved_ctx = expression_context_width;
+    expression_context_width = fill ? port_w : ew;
+    RTLIL::SigSpec v = import_expression(pat);
+    expression_context_width = saved_ctx;
+    if (v.empty()) return {};
+    if (fill && v.size() == 1)
+        return RTLIL::SigSpec(v[0], port_w);
+    if (v.size() != ew) {
+        bool sgn = v.is_wire() && v.as_wire()->is_signed;
+        if (pc && pc->Typespec() && pc->Typespec()->Actual_typespec())
+            if (auto lt = dynamic_cast<const UHDM::logic_typespec*>(pc->Typespec()->Actual_typespec()))
+                sgn = lt->VpiSigned();
+        v.extend_u0(ew, sgn);
+    }
+    RTLIL::SigSpec out;
+    for (int i = 0; i < n; i++) out.append(v);
+    uhdm_trace("    Port %s: '{default: ...} filled %d elements of %d bits\n",
+        std::string(port->VpiName()).c_str(), n, ew);
+    return out;
+}
+
 void UhdmImporter::mark_implicit_port_resizes() {
     RTLIL::IdString marked = uid("\\uhdm_ports_marked");
     for (auto* mod : design->modules()) {
@@ -4447,7 +4572,11 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                                     if (RTLIL::Wire* pw = tm->wire(RTLIL::escape_id(port_name)))
                                         fill_w = pw->width;
                         expression_context_width = fill_w;
-                        actual_sig = import_expression(any_cast<const expr*>(high_conn));
+                        if (RTLIL::Module* tm = design->module(cell->type))
+                            if (RTLIL::Wire* pw = tm->wire(RTLIL::escape_id(port_name)))
+                                actual_sig = port_default_pattern_actual(port, pw->width, uhdm_inst);
+                        if (actual_sig.empty())
+                            actual_sig = import_expression(any_cast<const expr*>(high_conn));
                         expression_context_width = saved_ctx_pc;
                         if (fill_w > 0)
                             uhdm_trace("    Port %s: fill literal sized to the formal (%d bits)\n",

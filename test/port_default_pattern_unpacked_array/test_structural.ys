@@ -1,0 +1,8 @@
+# Nothing is resized, and every element carries the fill: select the LAST
+# element (a[3]), which hierarchy's zero padding used to leave at 0.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+select -assert-none a:uhdm_port_resized
+proc; flatten; opt
+sat -set a 4'b1000 -prove o0 8'h00 -prove o1 8'hff -prove o2 8'ha5 -prove o3 8'h3c -verify
+sat -set a 4'b0001 -prove o0 8'h00 -prove o1 8'hff -prove o2 8'ha5 -prove o3 8'h3c -verify

@@ -1202,6 +1202,14 @@ struct UhdmImporter {
     // `(* uhdm_ports_marked = 1 *)`, so the checker can tell "imported here,
     // nothing resized" from "read by another frontend".
     void mark_port_resized(RTLIL::Cell* cell, const std::string& port, int actual_w);
+    // `.data_i('{default: V})` on an unpacked-array formal: every element
+    // gets V at the element width (#1926).  Empty when not that shape.
+    RTLIL::SigSpec port_default_pattern_actual(const UHDM::port* port, int port_w,
+                                               const UHDM::module_inst* inst = nullptr);
+    // The actual of `port_name` on instance `inst` as written in its parent's
+    // DEFINITION (AllModules) view, or nullptr.
+    const UHDM::any* definition_view_port_actual(const UHDM::module_inst* inst,
+                                                 const std::string& port_name);
     void mark_implicit_port_resizes();
     // Modules present before this read_uhdm started (set by import_design).
     pool<RTLIL::Module*> preexisting_modules_;

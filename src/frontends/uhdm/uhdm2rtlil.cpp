@@ -3610,6 +3610,10 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                                 }
                             }
                             if (conn.empty())
+                                if (RTLIL::Module* tm = design->module(cell->type))
+                                    if (RTLIL::Wire* pw = tm->wire(RTLIL::escape_id(port_name)))
+                                        conn = port_default_pattern_actual(port, pw->width, uhdm_module);
+                            if (conn.empty())
                                 conn = import_expression(high_conn);
 
                             // Interface-signal connection (`.clk(sub.clk)`):
