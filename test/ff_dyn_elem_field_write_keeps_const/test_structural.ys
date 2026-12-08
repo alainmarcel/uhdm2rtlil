@@ -1,0 +1,7 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; opt_clean
+check -assert
+flatten; opt
+# a and c in the same cycle, c selecting element 3: element 0 still takes d
+sat -seq 2 -set-init-zero -set-at 1 a 1 -set-at 1 c 1 -set-at 1 b 0 -set-at 1 in_beat 3 -set-at 1 k 16'h0 -set-at 1 l 0 -set-at 1 d 128'h0123456789abcdef0123456789abcdef -set-at 2 rd 0 -prove-skip 1 -prove q 145'h2468acf13579bde02468acf13579bde0000 -verify

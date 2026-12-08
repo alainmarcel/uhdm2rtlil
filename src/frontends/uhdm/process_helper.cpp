@@ -1412,7 +1412,17 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                                          i++) {
                                         AssignedSignal es;
                                         es.name = base + "[" + std::to_string(i) + "]";
-                                        es.lhs_expr = sig.lhs_expr;
+                                        // The ELEMENT wire, looked up by name.
+                                        // Carrying the original `arr[idx].f`
+                                        // expression re-imported it at temp
+                                        // creation: a RUNTIME idx yields a read
+                                        // mux wire, the temp was keyed to that,
+                                        // no `$0\arr[k]` existed, and the write
+                                        // landed on the register itself -- one
+                                        // combinational loop per bit
+                                        // (wireguard-fpga lkup_egress beat_buf:
+                                        // 4881 loops in the SoC).
+                                        es.lhs_expr = nullptr;
                                         es.is_part_select = false;
                                         signals.push_back(es);
                                     }

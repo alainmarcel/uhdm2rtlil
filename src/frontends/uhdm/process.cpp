@@ -19110,13 +19110,37 @@ bool UhdmImporter::emit_dynamic_array_elem_field_write(
                 cand = rhs;
             }
             RTLIL::SigSpec nv = cand;
+            RTLIL::Wire* sel = nullptr;
             if (!eidx_const) {
-                RTLIL::Wire* sel = module->addWire(NEW_ID, 1);
+                sel = module->addWire(NEW_ID, 1);
                 module->addEq(NEW_ID, eidx,
                               RTLIL::SigSpec(RTLIL::Const(k, GetSize(eidx))), sel);
                 RTLIL::Wire* mx = module->addWire(NEW_ID, tgt_w);
                 module->addMux(NEW_ID, cur_slice, cand, RTLIL::SigSpec(sel), mx);
                 nv = RTLIL::SigSpec(mx);
+            }
+            // NONBLOCKING runtime-index write in a case rule: the hold arm of
+            // the mux above is the REGISTER, so for every element the index
+            // does not select it re-asserted the old value OVER the earlier
+            // writes of the same block (`beat_buf[0].data <= d; ...
+            // beat_buf[in_beat].data <= x;` lost element 0's write whenever
+            // in_beat != 0 -- wireguard-fpga lkup_egress).  Make it a
+            // conditional write instead, `switch (idx == k) case 1: tgt = new`,
+            // so proc keeps whatever an earlier statement assigned.
+            if (sel && nb_mode && case_rule && !proc) {
+                RTLIL::Wire* tw = find_own_temp_wire(ename);
+                RTLIL::SigSpec tgt =
+                    (tw && tw->width == ew->width ? RTLIL::SigSpec(tw)
+                                                  : map_to_temp_wire(RTLIL::SigSpec(ew)))
+                        .extract(tgt_off, tgt_w);
+                RTLIL::SwitchRule* sw = new RTLIL::SwitchRule;
+                sw->signal = RTLIL::SigSpec(sel);
+                RTLIL::CaseRule* cr = new RTLIL::CaseRule;
+                cr->compare.push_back(RTLIL::SigSpec(RTLIL::State::S1));
+                cr->actions.push_back(RTLIL::SigSig(tgt, cand));
+                sw->cases.push_back(cr);
+                case_rule->switches.push_back(sw);
+                continue;
             }
             if (proc) {
                 emit_comb_assign(RTLIL::SigSpec(ew).extract(tgt_off, tgt_w),
