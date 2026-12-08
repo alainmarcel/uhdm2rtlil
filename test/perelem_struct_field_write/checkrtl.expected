@@ -6,21 +6,23 @@ Clocks: 1 domain, 80 flip-flop bits
 Resets: 1 asynchronous, 0 synchronous
   rst_n                        80 flip-flop bits (asynchronous, active low)
 
-Violations: 3
+Violations: 4
 
   stuck: a register that only ever gets one constant, or its own value
-    1. perelem_struct_field_write.arr[1] [19]  [constant]  dut.sv:22.7-22.10
+    1. perelem_struct_field_write.arr[0] [17]  [constant]  dut.sv:22.7-22.10
         the register only ever gets the constant 1'b0
-    2. perelem_struct_field_write.arr[2] [19]  [constant]  dut.sv:22.7-22.10
-        the register only ever gets the constant 1'b0
-    3. perelem_struct_field_write.arr[3] [19]  [constant]  dut.sv:22.7-22.10
-        the register only ever gets the constant 1'b0
+    2. perelem_struct_field_write.arr[1] [19:17]  [constant]  dut.sv:22.7-22.10
+        the register only ever gets the constant 2'b00, for 2 bits in 2 places: arr[1] [17], arr[1]
+        [19]
+    3. perelem_struct_field_write.arr[2] [19:17]  [constant]  dut.sv:22.7-22.10
+        the register only ever gets the constant 2'b00, for 2 bits in 2 places: arr[2] [17], arr[2]
+        [19]
+    4. perelem_struct_field_write.arr[3] [19:17]  [constant]  dut.sv:22.7-22.10
+        the register only ever gets the constant 2'b00, for 2 bits in 2 places: arr[3] [17], arr[3]
+        [19]
 
 Summary
   rule           violations   waived
-  stuck                   3        0
-  total                   3        0
-  no violation of: cdc, cdcbus, clkdata, clkgate, combloop, connspec, dead, depth, fsm, initonly,
-  latch, looppath, multidriven, portwidth, power, rdc, reconv, rstsync, tristate, undriven, unused,
-  xsource
+  stuck                   4        0
+  total                   4        0
 ==== end of checkrtl report ====
