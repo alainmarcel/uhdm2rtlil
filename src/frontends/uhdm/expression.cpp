@@ -8676,13 +8676,15 @@ static const UHDM::typespec* assignment_lhs_typespec(const UHDM::operation* uhdm
     else if (parent->UhdmType() == uhdmparam_assign)
         lhs = any_cast<const UHDM::param_assign*>(parent)->Lhs();
     if (!lhs) return nullptr;
+    // `arr[k] = '{...}` on a PACKED array of structs: the target is one
+    // ELEMENT, so a packed_array/array typespec found on the whole net must be
+    // descended to its element type below.  Tested BEFORE the ref_obj descent:
+    // a bit_select IS a ref_obj, and descending first turned `p[0]` into the
+    // whole array, so this was never true for a bit_select at all.
+    const bool elem_sel = dynamic_cast<const UHDM::bit_select*>(lhs) != nullptr;
     // A ref_obj LHS points at the declaration that carries the typespec.
     if (auto r = dynamic_cast<const UHDM::ref_obj*>(lhs))
         if (auto ag = r->Actual_group()) lhs = ag;
-    // `arr[k] = '{...}` on a PACKED array of structs: the target is one
-    // ELEMENT, so a packed_array/array typespec found on the whole net must be
-    // descended to its element type below.
-    const bool elem_sel = dynamic_cast<const UHDM::bit_select*>(lhs) != nullptr;
     // An ELEMENT write into an unpacked array (`resp_o[1] <= '{err:..,..}`
     // on a type-param'd struct array — the pattern-write sibling of
     // typaram_struct_array_elem_read): the element struct lives on the
@@ -8699,6 +8701,20 @@ static const UHDM::typespec* assignment_lhs_typespec(const UHDM::operation* uhdm
                 if (v0->Typespec())
                     return v0->Typespec()->Actual_typespec();
     }
+    // The same element write into an unpacked array of ALL-LOGIC structs,
+    // which Surelog represents as an array_net (the element struct_net is
+    // Nets()[0]).  Without it `pick[k] = '{hit: .., idx: .., act: ..}` found
+    // no struct, was packed as an ARRAY pattern under the array's ascending
+    // `[0:N-1]` range -- first field at the LSB, the struct reversed -- and
+    // wireguard-fpga lkup_route_mem's priority tree read every `.hit` from
+    // the wrong bit (279 diverging co-sim cycles).
+    if (elem_sel)
+        if (auto an = dynamic_cast<const UHDM::array_net*>(lhs)) {
+            if (an->Nets() && !an->Nets()->empty())
+                if (auto n0 = dynamic_cast<const UHDM::nets*>((*an->Nets())[0]))
+                    if (n0->Typespec())
+                        return n0->Typespec()->Actual_typespec();
+        }
     const UHDM::ref_typespec* rt = nullptr;
     if (auto pm = dynamic_cast<const UHDM::parameter*>(lhs)) rt = pm->Typespec();
     else if (auto sv = dynamic_cast<const UHDM::struct_var*>(lhs)) rt = sv->Typespec();

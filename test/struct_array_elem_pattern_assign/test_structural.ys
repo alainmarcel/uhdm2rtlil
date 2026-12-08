@@ -1,0 +1,7 @@
+# The struct keeps its first member at the MSB; the priority tree picks the
+# lowest hitting leaf.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; opt
+sat -set x 1 -set y 3'b010 -prove o_named 6'b101010 -prove o_pos 6'b110010 -prove o_comb 6'b111010 -verify
+sat -set hv 4'b0100 -set acts 12'o7531 -prove hit 1 -prove idx 2 -prove act 3'o5 -verify
