@@ -490,6 +490,20 @@ int UhdmImporter::const_cond_value(const any* cond) {
                             if (std::string(p->VpiName()) == bn &&
                                 p->UhdmType() == uhdmparameter) { base_is_param = true; break; }
                 }
+                // An element index that is not a constant yet -- the variable
+                // of an enclosing `for` the unroll has not bound
+                // (`for (int k...) if (Info[k].a)`, otp_ctrl) -- cannot fold
+                // here, and importing it anyway fabricates a 1-bit wire named
+                // after the loop variable plus the `$eq`/`$mux` cells that
+                // select on it (#1927).
+                if (base_is_param)
+                    for (auto pe : *hp->Path_elems())
+                        if (pe->UhdmType() == uhdmbit_select &&
+                            offset_is_dynamic(
+                                any_cast<const bit_select*>(pe)->VpiIndex())) {
+                            base_is_param = false;
+                            break;
+                        }
                 if (base_is_param) {
                     bool saved = force_const_fold;
                     force_const_fold = true;

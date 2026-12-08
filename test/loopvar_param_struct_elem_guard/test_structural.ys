@@ -1,0 +1,8 @@
+# No wire named after the loop variable, and the guards select the right
+# elements: Info[3] and Info[0] have a=1, Info[2] and Info[0] have b=1.
+read_uhdm slpp_all/surelog.uhdm
+select -assert-count 0 w:k
+hierarchy -check -top dut
+proc; opt_clean
+check -assert
+sat -set en1 1 -set en2 1 -set d 8'b10011001 -prove x 8'b11011011 -prove y 8'b10001000 -verify
