@@ -341,9 +341,9 @@
    "top": "top_earlgrey",
    "elab_s": 14.3,
    "elab_mb": 1719,
-   "check_s": 109.2,
-   "check_mb": 3709,
-   "violations": 5432,
+   "check_s": 101.8,
+   "check_mb": 3706,
+   "violations": 5429,
    "waived": 1149,
    "rules": {
     "cdc": 260,
@@ -360,7 +360,7 @@
     "dftx": 45,
     "fsm": 2,
     "oneclock": 12,
-    "portwidth": 5,
+    "portwidth": 2,
     "rdc": 38,
     "reconv": 52,
     "rststyle": 165,
@@ -376,10 +376,10 @@
    "ff_bits": 77900,
    "clock_domains": 6,
    "instances": 7891,
-   "checkrtl_s": 94.4,
-   "peak_mb": 3709,
+   "checkrtl_s": 86.7,
+   "peak_mb": 3706,
    "date": "2026-12-08",
-   "commit": "e35032775"
+   "commit": "03292d8f0"
   },
   {
    "name": "black-parrot-unicore",
@@ -467,9 +467,9 @@
    "top": "top_egret",
    "elab_s": 63.3,
    "elab_mb": 5302,
-   "check_s": 430.0,
-   "check_mb": 9972,
-   "violations": 13685,
+   "check_s": 437.2,
+   "check_mb": 10202,
+   "violations": 13678,
    "waived": 0,
    "rules": {
     "cdc": 1647,
@@ -485,9 +485,7 @@
     "dftscore": 6,
     "dftx": 80,
     "fsm": 5,
-    "multidriven": 1,
     "oneclock": 9,
-    "portwidth": 6,
     "rdc": 133,
     "reconv": 807,
     "rstenable": 5,
@@ -503,10 +501,10 @@
    "ff_bits": 149451,
    "clock_domains": 4,
    "instances": 29508,
-   "checkrtl_s": 206.4,
-   "peak_mb": 9972,
+   "checkrtl_s": 215.7,
+   "peak_mb": 10202,
    "date": "2026-12-08",
-   "commit": "e35032775"
+   "commit": "03292d8f0"
   },
   {
    "name": "pavona-dragonfly",
@@ -516,9 +514,9 @@
    "top": "top_dragonfly",
    "elab_s": 80.7,
    "elab_mb": 6243,
-   "check_s": 589.3,
-   "check_mb": 10885,
-   "violations": 11765,
+   "check_s": 590.1,
+   "check_mb": 11573,
+   "violations": 11758,
    "waived": 0,
    "rules": {
     "cdc": 1019,
@@ -533,9 +531,7 @@
     "dftscore": 6,
     "dftx": 60,
     "fsm": 6,
-    "multidriven": 1,
     "oneclock": 4,
-    "portwidth": 6,
     "rdc": 92,
     "reconv": 586,
     "rstenable": 3,
@@ -551,10 +547,10 @@
    "ff_bits": 176385,
    "clock_domains": 3,
    "instances": 31253,
-   "checkrtl_s": 213.6,
-   "peak_mb": 10885,
+   "checkrtl_s": 220.3,
+   "peak_mb": 11573,
    "date": "2026-12-08",
-   "commit": "e35032775"
+   "commit": "03292d8f0"
   },
   {
    "name": "earlgrey",
@@ -562,11 +558,11 @@
    "status": "ok",
    "detail": "",
    "top": "top_earlgrey",
-   "elab_s": 79.0,
-   "elab_mb": 5516,
-   "check_s": 756.5,
-   "check_mb": 9685,
-   "violations": 14121,
+   "elab_s": 79.3,
+   "elab_mb": 5514,
+   "check_s": 761.7,
+   "check_mb": 9356,
+   "violations": 14112,
    "waived": 0,
    "rules": {
     "cdc": 1711,
@@ -582,9 +578,8 @@
     "dftscore": 6,
     "dftx": 57,
     "fsm": 5,
-    "multidriven": 1,
     "oneclock": 11,
-    "portwidth": 10,
+    "portwidth": 2,
     "rdc": 129,
     "reconv": 1082,
     "rstenable": 5,
@@ -600,10 +595,10 @@
    "ff_bits": 154181,
    "clock_domains": 4,
    "instances": 32752,
-   "checkrtl_s": 217.8,
-   "peak_mb": 9685,
+   "checkrtl_s": 218.5,
+   "peak_mb": 9356,
    "date": "2026-12-08",
-   "commit": "e35032775"
+   "commit": "03292d8f0"
   },
   {
    "name": "opentitan-otbn",
@@ -614,7 +609,7 @@
    "elab_s": 9.5,
    "elab_mb": 951,
    "check_s": 9.5,
-   "check_mb": 1209,
+   "check_mb": 1218,
    "violations": 828,
    "waived": 0,
    "rules": {
@@ -633,10 +628,10 @@
    "ff_bits": 21903,
    "clock_domains": 3,
    "instances": 6445,
-   "checkrtl_s": 3.4,
-   "peak_mb": 1209,
+   "checkrtl_s": 3.3,
+   "peak_mb": 1218,
    "date": "2026-12-08",
-   "commit": "e35032775"
+   "commit": "03292d8f0"
   },
   {
    "name": "opentitan-rv-core-ibex",
@@ -646,8 +641,8 @@
    "top": "rv_core_ibex",
    "elab_s": 8.2,
    "elab_mb": 902,
-   "check_s": 5.9,
-   "check_mb": 555,
+   "check_s": 5.8,
+   "check_mb": 549,
    "violations": 1074,
    "waived": 0,
    "rules": {
@@ -675,7 +670,7 @@
    "checkrtl_s": 1.0,
    "peak_mb": 902,
    "date": "2026-12-08",
-   "commit": "e35032775"
+   "commit": "03292d8f0"
   },
   {
    "name": "caliptra-ss",
@@ -2028,7 +2023,7 @@
    "elab_s": 2.0,
    "elab_mb": 239,
    "check_s": 0.2,
-   "check_mb": 79,
+   "check_mb": 78,
    "violations": 293,
    "waived": 0,
    "rules": {
@@ -2054,7 +2049,7 @@
    "checkrtl_s": 0.0,
    "peak_mb": 239,
    "date": "2026-12-08",
-   "commit": "e35032775"
+   "commit": "03292d8f0"
   },
   {
    "name": "nvdla",

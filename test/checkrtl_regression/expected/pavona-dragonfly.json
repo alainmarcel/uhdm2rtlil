@@ -2,11 +2,11 @@
  "core": "pavona-dragonfly",
  "status": "ok",
  "top": "top_dragonfly",
- "violations": 11765,
+ "violations": 11758,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 42,
- "rules": {"cdc": 1019, "cdcbus": 245, "dead": 64, "depth": 1065, "dftclk": 9, "dftnoreset": 157, "dftpulse": 1, "dftrst": 6, "dftscan": 2667, "dftscore": 6, "dftx": 60, "fsm": 6, "multidriven": 1, "oneclock": 4, "portwidth": 6, "rdc": 92, "reconv": 586, "rstenable": 3, "rststyle": 206, "rstsync": 4, "testability": 4512, "undriven": 1, "unused": 1039, "xctrl": 6},
+ "rules": {"cdc": 1019, "cdcbus": 245, "dead": 64, "depth": 1065, "dftclk": 9, "dftnoreset": 157, "dftpulse": 1, "dftrst": 6, "dftscan": 2667, "dftscore": 6, "dftx": 60, "fsm": 6, "oneclock": 4, "rdc": 92, "reconv": 586, "rstenable": 3, "rststyle": 206, "rstsync": 4, "testability": 4512, "undriven": 1, "unused": 1039, "xctrl": 6},
  "findings": {
   "cdc": {
    "alert_handler_reg_top": [
@@ -4514,11 +4514,6 @@
     ["deadlock", "st_q [1:0]", "spid_upload.sv:160.8-160.12"]
    ]
   },
-  "multidriven": {
-   "otp_ctrl": [
-    ["multidriven", "k", ""]
-   ]
-  },
   "oneclock": {
    "lc_ctrl_kmac_if": [
     ["module", "kmac_fsm_err_q", "lc_ctrl_kmac_if.sv:110.25-110.39"]
@@ -4529,24 +4524,6 @@
    ],
    "pwrmgr_cdc": [
     ["module", "pwrup_cause_o [0]", "pwrmgr_cdc.sv:48.24-48.37"]
-   ]
-  },
-  "portwidth": {
-   "csrng_core": [
-    ["input", "u_prim_arbiter_ppc_acmd.data_i", ""]
-   ],
-   "edn_core": [
-    ["input", "u_prim_arbiter_ppc_packer_arb.data_i", ""]
-   ],
-   "kmac_app": [
-    ["input", "u_appid_arb.data_i", ""]
-   ],
-   "otp_ctrl": [
-    ["input", "u_edn_arb.data_i", ""],
-    ["input", "u_part_sel_idx.data_i", ""]
-   ],
-   "otp_ctrl_dai": [
-    ["input", "u_part_sel_idx.data_i", ""]
    ]
   },
   "rdc": {
