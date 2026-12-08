@@ -2,11 +2,11 @@
  "core": "black-parrot-unicore",
  "status": "ok",
  "top": "bp_unicore",
- "violations": 1842,
+ "violations": 1843,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 83,
- "rules": {"clkedge": 1, "dead": 4, "depth": 29, "dftscore": 6, "dftx": 17, "portwidth": 3, "rstenable": 1, "testability": 1057, "undriven": 3, "unused": 597, "xctrl": 109, "xsource": 15},
+ "rules": {"clkedge": 1, "dead": 4, "depth": 29, "dftscore": 6, "dftx": 17, "portwidth": 3, "rstenable": 1, "testability": 1057, "undriven": 3, "unused": 597, "xctrl": 110, "xsource": 15},
  "findings": {
   "clkedge": {
    "bsg_dff_reset_half": [
@@ -2096,6 +2096,7 @@
   "xctrl": {
    "bp_me_cce_to_cache": [
     ["unreset_control", "resp_data_r [0]", "bp_me_cce_to_cache.sv:266.61-266.72"],
+    ["unreset_self", "resp_data_r [511:0]", "bp_me_cce_to_cache.sv:266.61-266.72"],
     ["unreset_control", "resp_data_r [511:1]", "bp_me_cce_to_cache.sv:266.61-266.72"]
    ],
    "bsg_cache_sbuf_queue": [

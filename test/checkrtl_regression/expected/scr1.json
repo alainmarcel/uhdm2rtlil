@@ -2,11 +2,11 @@
  "core": "scr1",
  "status": "ok",
  "top": "scr1_top_ahb",
- "violations": 581,
+ "violations": 593,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 43,
- "rules": {"cdc": 2, "clkedge": 2, "depth": 18, "dftclk": 1, "dftrst": 2, "dftscan": 158, "dftscore": 6, "dftx": 4, "oneclock": 1, "rststyle": 7, "rstsync": 1, "testability": 171, "unused": 25, "xctrl": 179, "xsource": 4},
+ "rules": {"cdc": 2, "clkedge": 2, "depth": 18, "dftclk": 1, "dftrst": 2, "dftscan": 158, "dftscore": 6, "dftx": 4, "oneclock": 1, "rststyle": 7, "rstsync": 1, "testability": 171, "unused": 25, "xctrl": 191, "xsource": 4},
  "findings": {
   "cdc": {
    "scr1_tapc": [
@@ -647,6 +647,7 @@
   "xctrl": {
    "scr1_dm": [
     ["unreset_control", "abs_autoexec_ff", "scr1_dm.sv:335.51-335.66"],
+    ["unreset_self", "abs_autoexec_ff", "scr1_dm.sv:335.51-335.66"],
     ["unreset_control", "abs_cmd_postexec_ff", "scr1_dm.sv:287.51-287.70"],
     ["unreset_control", "abs_cmd_regno_ff [0]", "scr1_dm.sv:290.51-290.67"],
     ["unreset_control", "abs_cmd_regno_ff [11:5]", "scr1_dm.sv:290.51-290.67"],
@@ -656,18 +657,23 @@
     ["unreset_control", "abs_cmd_size_ff [1:0]", "scr1_dm.sv:291.51-291.66"],
     ["unreset_control", "abs_cmd_wr_ff", "scr1_dm.sv:285.51-285.64"],
     ["unreset_control", "abs_command_ff [11:0]", "scr1_dm.sv:331.43-331.57"],
+    ["unreset_self", "abs_command_ff [31:0]", "scr1_dm.sv:331.43-331.57"],
     ["unreset_control", "abs_command_ff [31:12]", "scr1_dm.sv:331.43-331.57"],
+    ["unreset_self", "abs_data1_ff [31:0]", "scr1_dm.sv:350.43-350.55"],
     ["unreset_control", "abs_err_acc_busy_ff", "scr1_dm.sv:362.51-362.70"],
     ["unreset_control", "abs_err_exc_ff", "scr1_dm.sv:358.51-358.65"],
     ["unreset_control", "abs_exec_instr_ff [31:0]", "scr1_dm.sv:381.43-381.60"],
     ["unreset_control", "abs_fsm_ff [3:0]", "scr1_dm.sv:313.51-313.61"],
+    ["unreset_self", "abs_fsm_ff [3:0]", "scr1_dm.sv:313.51-313.61"],
     ["unreset_control", "abs_progbuf0_ff [31:0]", "scr1_dm.sv:339.43-339.58"],
     ["unreset_control", "abs_progbuf1_ff [31:0]", "scr1_dm.sv:340.43-340.58"],
     ["unreset_control", "abs_progbuf2_ff [31:0]", "scr1_dm.sv:341.43-341.58"],
     ["unreset_control", "abs_progbuf3_ff [31:0]", "scr1_dm.sv:342.43-342.58"],
     ["unreset_control", "abs_progbuf4_ff [31:0]", "scr1_dm.sv:343.43-343.58"],
     ["unreset_control", "abs_progbuf5_ff [31:0]", "scr1_dm.sv:344.43-344.58"],
-    ["unreset_control", "abstractcs_cmderr_ff [2:0]", "scr1_dm.sv:365.51-365.71"]
+    ["unreset_control", "abstractcs_cmderr_ff [2:0]", "scr1_dm.sv:365.51-365.71"],
+    ["unreset_self", "abstractcs_cmderr_ff [2:0]", "scr1_dm.sv:365.51-365.71"],
+    ["unreset_self", "hart_pbuf_ebreak_ff", "scr1_dm.sv:407.51-407.70"]
    ],
    "scr1_dmem_ahb": [
     ["unreset_control", "req_fifo_r [0]", "scr1_dmem_ahb.sv:208.45-208.55"],
@@ -711,6 +717,7 @@
    "scr1_pipe_ialu": [
     ["unreset_control", "div_dvdnd_lo_ff [30:0]", "scr1_pipe_ialu.sv:168.37-168.52"],
     ["unreset_control", "div_dvdnd_lo_ff [31]", "scr1_pipe_ialu.sv:168.37-168.52"],
+    ["unreset_self", "div_dvdnd_lo_ff [31]", "scr1_pipe_ialu.sv:168.37-168.52"],
     ["unreset_control", "mdu_iter_cnt [0]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_iter_cnt [10]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_iter_cnt [11]", "scr1_pipe_ialu.sv:179.37-179.49"],
@@ -735,6 +742,7 @@
     ["unreset_control", "mdu_iter_cnt [29]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_iter_cnt [2]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_iter_cnt [30]", "scr1_pipe_ialu.sv:179.37-179.49"],
+    ["unreset_self", "mdu_iter_cnt [31:0]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_iter_cnt [31]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_iter_cnt [3]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_iter_cnt [4]", "scr1_pipe_ialu.sv:179.37-179.49"],
@@ -744,7 +752,9 @@
     ["unreset_control", "mdu_iter_cnt [8]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_iter_cnt [9]", "scr1_pipe_ialu.sv:179.37-179.49"],
     ["unreset_control", "mdu_res_c_ff", "scr1_pipe_ialu.sv:184.45-184.57"],
+    ["unreset_self", "mdu_res_c_ff", "scr1_pipe_ialu.sv:184.45-184.57"],
     ["unreset_control", "mdu_res_hi_ff [31:0]", "scr1_pipe_ialu.sv:186.37-186.50"],
+    ["unreset_self", "mdu_res_hi_ff [31:0]", "scr1_pipe_ialu.sv:186.37-186.50"],
     ["unreset_control", "mdu_res_lo_ff [0]", "scr1_pipe_ialu.sv:188.37-188.50"],
     ["unreset_control", "mdu_res_lo_ff [10]", "scr1_pipe_ialu.sv:188.37-188.50"],
     ["unreset_control", "mdu_res_lo_ff [11]", "scr1_pipe_ialu.sv:188.37-188.50"],
@@ -769,6 +779,7 @@
     ["unreset_control", "mdu_res_lo_ff [29]", "scr1_pipe_ialu.sv:188.37-188.50"],
     ["unreset_control", "mdu_res_lo_ff [2]", "scr1_pipe_ialu.sv:188.37-188.50"],
     ["unreset_control", "mdu_res_lo_ff [30]", "scr1_pipe_ialu.sv:188.37-188.50"],
+    ["unreset_self", "mdu_res_lo_ff [31:0]", "scr1_pipe_ialu.sv:188.37-188.50"],
     ["unreset_control", "mdu_res_lo_ff [3]", "scr1_pipe_ialu.sv:188.37-188.50"],
     ["unreset_control", "mdu_res_lo_ff [4]", "scr1_pipe_ialu.sv:188.37-188.50"],
     ["unreset_control", "mdu_res_lo_ff [5]", "scr1_pipe_ialu.sv:188.37-188.50"],
@@ -826,6 +837,7 @@
     ["unreset_control", "csr_tdata2_ff [60]", "scr1_pipe_tdu.sv:157.49-157.62"],
     ["unreset_control", "csr_tdata2_ff [61]", "scr1_pipe_tdu.sv:157.49-157.62"],
     ["unreset_control", "csr_tdata2_ff [62]", "scr1_pipe_tdu.sv:157.49-157.62"],
+    ["unreset_self", "csr_tdata2_ff [63:0]", "scr1_pipe_tdu.sv:157.49-157.62"],
     ["unreset_control", "csr_tdata2_ff [63]", "scr1_pipe_tdu.sv:157.49-157.62"],
     ["unreset_control", "csr_tdata2_ff [6]", "scr1_pipe_tdu.sv:157.49-157.62"],
     ["unreset_control", "csr_tdata2_ff [7]", "scr1_pipe_tdu.sv:157.49-157.62"],

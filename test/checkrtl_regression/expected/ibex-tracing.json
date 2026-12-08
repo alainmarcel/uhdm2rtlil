@@ -2,11 +2,11 @@
  "core": "ibex-tracing",
  "status": "ok",
  "top": "ibex_top_tracing",
- "violations": 494,
+ "violations": 503,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 40,
- "rules": {"combloop": 1, "depth": 22, "dftclk": 1, "dftscan": 159, "dftscore": 6, "dftx": 8, "initonly": 1, "stuck": 5, "testability": 132, "undriven": 1, "unused": 53, "xctrl": 85, "xsource": 20},
+ "rules": {"combloop": 1, "depth": 22, "dftclk": 1, "dftscan": 159, "dftscore": 6, "dftx": 8, "initonly": 1, "stuck": 5, "testability": 132, "undriven": 1, "unused": 53, "xctrl": 94, "xsource": 20},
  "findings": {
   "combloop": {
    "ibex_tracer": [
@@ -569,20 +569,26 @@
     ["unreset_control", "cm_rlist_q [1]", "ibex_compressed_decoder.sv:193.27-193.37"],
     ["unreset_control", "cm_rlist_q [2]", "ibex_compressed_decoder.sv:193.27-193.37"],
     ["unreset_control", "cm_rlist_q [3]", "ibex_compressed_decoder.sv:193.27-193.37"],
+    ["unreset_self", "cm_rlist_q [4:0]", "ibex_compressed_decoder.sv:193.27-193.37"],
     ["unreset_control", "cm_rlist_q [4]", "ibex_compressed_decoder.sv:193.27-193.37"],
     ["unreset_control", "cm_sp_offset_q [0]", "ibex_compressed_decoder.sv:194.31-194.45"],
     ["unreset_control", "cm_sp_offset_q [1]", "ibex_compressed_decoder.sv:194.31-194.45"],
     ["unreset_control", "cm_sp_offset_q [2]", "ibex_compressed_decoder.sv:194.31-194.45"],
-    ["unreset_control", "cm_sp_offset_q [3]", "ibex_compressed_decoder.sv:194.31-194.45"]
+    ["unreset_control", "cm_sp_offset_q [3]", "ibex_compressed_decoder.sv:194.31-194.45"],
+    ["unreset_self", "cm_sp_offset_q [4:0]", "ibex_compressed_decoder.sv:194.31-194.45"]
    ],
    "ibex_fetch_fifo": [
     ["unreset_control", "err_q [0]", "ibex_fetch_fifo.sv:45.40-45.45"],
+    ["unreset_self", "err_q [0]", "ibex_fetch_fifo.sv:45.40-45.45"],
     ["unreset_control", "err_q [1]", "ibex_fetch_fifo.sv:45.40-45.45"],
     ["unreset_control", "err_q [2]", "ibex_fetch_fifo.sv:45.40-45.45"],
     ["unreset_control", "instr_addr_q [0]", "ibex_fetch_fifo.sv:60.43-60.55"],
+    ["unreset_self", "instr_addr_q [30:0]", "ibex_fetch_fifo.sv:60.43-60.55"],
     ["unreset_control", "instr_addr_q [30:1]", "ibex_fetch_fifo.sv:60.43-60.55"],
     ["unreset_control", "rdata_q [17:16]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_self", "rdata_q [17:16]", "ibex_fetch_fifo.sv:44.40-44.47"],
     ["unreset_control", "rdata_q [1:0]", "ibex_fetch_fifo.sv:44.40-44.47"],
+    ["unreset_self", "rdata_q [1:0]", "ibex_fetch_fifo.sv:44.40-44.47"],
     ["unreset_control", "rdata_q [32]", "ibex_fetch_fifo.sv:44.40-44.47"],
     ["unreset_control", "rdata_q [33]", "ibex_fetch_fifo.sv:44.40-44.47"],
     ["unreset_control", "rdata_q [34]", "ibex_fetch_fifo.sv:44.40-44.47"],
@@ -651,10 +657,13 @@
    "ibex_prefetch_buffer": [
     ["unreset_control", "fetch_addr_q [0]", "ibex_prefetch_buffer.sv:53.38-53.50"],
     ["unreset_control", "fetch_addr_q [1]", "ibex_prefetch_buffer.sv:53.38-53.50"],
-    ["unreset_control", "fetch_addr_q [31:2]", "ibex_prefetch_buffer.sv:53.38-53.50"]
+    ["unreset_control", "fetch_addr_q [31:2]", "ibex_prefetch_buffer.sv:53.38-53.50"],
+    ["unreset_self", "fetch_addr_q [31:2]", "ibex_prefetch_buffer.sv:53.38-53.50"],
+    ["unreset_self", "stored_addr_q [31:0]", "ibex_prefetch_buffer.sv:51.39-51.52"]
    ],
    "ibex_tracer": [
     ["unreset_control", "file_handle [0]", "ibex_tracer.sv:86.16-86.27"],
+    ["unreset_self", "file_handle [31:0]", "ibex_tracer.sv:86.16-86.27"],
     ["unreset_control", "file_handle [31:1]", "ibex_tracer.sv:86.16-86.27"]
    ]
   },

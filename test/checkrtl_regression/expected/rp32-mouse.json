@@ -2,11 +2,11 @@
  "core": "rp32-mouse",
  "status": "ok",
  "top": "r5p_mouse_soc_top",
- "violations": 276,
+ "violations": 277,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 70,
- "rules": {"dftscore": 6, "dftx": 22, "rststyle": 1, "stuck": 7, "testability": 76, "undriven": 2, "unused": 135, "xctrl": 1, "xsource": 26},
+ "rules": {"dftscore": 6, "dftx": 22, "rststyle": 1, "stuck": 7, "testability": 76, "undriven": 2, "unused": 135, "xctrl": 2, "xsource": 26},
  "findings": {
   "dftscore": {
    "r5p_mouse": [
@@ -347,7 +347,8 @@
   },
   "xctrl": {
    "r5p_mouse_soc_top": [
-    ["unreset_control", "tcb_dmx[0].dly[1].req_tmp [39:38]", ""]
+    ["unreset_control", "tcb_dmx[0].dly[1].req_tmp [39:38]", ""],
+    ["unreset_self", "tcb_dmx[0].dly[1].req_tmp [39:38]", ""]
    ]
   },
   "xsource": {

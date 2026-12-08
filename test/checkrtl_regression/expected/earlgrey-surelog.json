@@ -2,11 +2,11 @@
  "core": "earlgrey-surelog",
  "status": "ok",
  "top": "top_earlgrey",
- "violations": 5980,
+ "violations": 6011,
  "waived": 1149,
  "max_violations": 1000,
  "dft_score": 42,
- "rules": {"cdc": 933, "cdcbus": 514, "clkgate": 2, "dead": 45, "depth": 191, "dftclk": 18, "dftpulse": 2, "dftrst": 2, "dftscan": 1583, "dftscore": 6, "dftx": 45, "fsm": 2, "oneclock": 12, "portwidth": 5, "rdc": 38, "reconv": 89, "rststyle": 165, "rstsync": 4, "stuck": 2, "testability": 2415, "unused": 382, "xctrl": 672, "xsource": 2},
+ "rules": {"cdc": 933, "cdcbus": 514, "clkgate": 2, "dead": 45, "depth": 191, "dftclk": 18, "dftpulse": 2, "dftrst": 2, "dftscan": 1583, "dftscore": 6, "dftx": 45, "fsm": 2, "oneclock": 12, "portwidth": 5, "rdc": 38, "reconv": 89, "rststyle": 165, "rstsync": 4, "stuck": 2, "testability": 2415, "unused": 382, "xctrl": 703, "xsource": 2},
  "findings": {
   "cdc": {
    "alert_handler_accu": [
@@ -6055,6 +6055,7 @@
     ["unreset_control", "key_full_q [252:248]", "aes_cipher_core.sv:167.39-167.49"],
     ["unreset_control", "key_full_q [253]", "aes_cipher_core.sv:167.39-167.49"],
     ["unreset_control", "key_full_q [254]", "aes_cipher_core.sv:167.39-167.49"],
+    ["unreset_self", "key_full_q [255:224]", "aes_cipher_core.sv:167.39-167.49"],
     ["unreset_control", "key_full_q [255]", "aes_cipher_core.sv:167.39-167.49"],
     ["unreset_control", "key_full_q [25]", "aes_cipher_core.sv:167.39-167.49"],
     ["unreset_control", "key_full_q [26]", "aes_cipher_core.sv:167.39-167.49"],
@@ -6139,6 +6140,7 @@
     ["unreset_control", "state_q [103:96]", "aes_cipher_core.sv:149.39-149.46"],
     ["unreset_control", "state_q [111:104]", "aes_cipher_core.sv:149.39-149.46"],
     ["unreset_control", "state_q [119:112]", "aes_cipher_core.sv:149.39-149.46"],
+    ["unreset_self", "state_q [127:0]", "aes_cipher_core.sv:149.39-149.46"],
     ["unreset_control", "state_q [127:120]", "aes_cipher_core.sv:149.39-149.46"],
     ["unreset_control", "state_q [15:9]", "aes_cipher_core.sv:149.39-149.46"],
     ["unreset_control", "state_q [16]", "aes_cipher_core.sv:149.39-149.46"],
@@ -6414,9 +6416,14 @@
     ["unreset_control", "iv_q [99]", "aes_core.sv:81.32-81.36"],
     ["unreset_control", "iv_q [9]", "aes_core.sv:81.32-81.36"]
    ],
+   "csrng_state_db": [
+    ["unreset_self", "internal_states_q [1253:0]", "csrng_state_db.sv:95.35-95.52"]
+   ],
    "flash_ctrl_lcmgr": [
     ["unreset_control", "prog_data [63:0]", "flash_ctrl_lcmgr.sv:452.43-452.52"],
+    ["unreset_self", "prog_data [63:0]", "flash_ctrl_lcmgr.sv:452.43-452.52"],
     ["unreset_control", "seeds_q [0]", "flash_ctrl_lcmgr.sv:86.53-86.60"],
+    ["unreset_self", "seeds_q [511:0]", "flash_ctrl_lcmgr.sv:86.53-86.60"],
     ["unreset_control", "seeds_q [511:1]", "flash_ctrl_lcmgr.sv:86.53-86.60"]
    ],
    "ibex_icache": [
@@ -6554,10 +6561,12 @@
     ["unreset_control", "fill_data_q[3] [63]", "ibex_icache.sv:160.40-160.51"],
     ["unreset_control", "fill_in_ic1 [3:0]", "ibex_icache.sv:133.40-133.51"],
     ["unreset_control", "inval_index_q [0]", "ibex_icache.sv:193.55-193.68"],
+    ["unreset_self", "inval_index_q [7:0]", "ibex_icache.sv:193.55-193.68"],
     ["unreset_control", "inval_index_q [7:1]", "ibex_icache.sv:193.55-193.68"],
     ["unreset_control", "lookup_addr_ic1 [20:0]", "ibex_icache.sv:112.40-112.55"],
     ["unreset_control", "output_addr_q [0]", "ibex_icache.sv:180.55-180.68"],
     ["unreset_control", "output_addr_q [1]", "ibex_icache.sv:180.55-180.68"],
+    ["unreset_self", "output_addr_q [30:0]", "ibex_icache.sv:180.55-180.68"],
     ["unreset_control", "output_addr_q [30:2]", "ibex_icache.sv:180.55-180.68"],
     ["unreset_control", "prefetch_addr_q [0]", "ibex_icache.sv:82.57-82.72"],
     ["unreset_control", "prefetch_addr_q [10:3]", "ibex_icache.sv:82.57-82.72"],
@@ -6583,16 +6592,46 @@
     ["unreset_control", "prefetch_addr_q [29]", "ibex_icache.sv:82.57-82.72"],
     ["unreset_control", "prefetch_addr_q [2]", "ibex_icache.sv:82.57-82.72"],
     ["unreset_control", "prefetch_addr_q [30]", "ibex_icache.sv:82.57-82.72"],
+    ["unreset_self", "prefetch_addr_q [31:3]", "ibex_icache.sv:82.57-82.72"],
     ["unreset_control", "prefetch_addr_q [31]", "ibex_icache.sv:82.57-82.72"],
     ["unreset_control", "skid_data_q [1:0]", "ibex_icache.sv:175.53-175.64"],
+    ["unreset_self", "skid_data_q [1:0]", "ibex_icache.sv:175.53-175.64"],
     ["unreset_control", "skid_err_q", "ibex_icache.sv:176.40-176.50"]
    ],
    "ibex_wb_stage": [
     ["unreset_control", "g_writeback_stage.wb_instr_type_q [1:0]", ""]
    ],
+   "keymgr_ctrl": [
+    ["unreset_self", "key_state_q [511:0]", "keymgr_ctrl.sv:73.59-73.70"]
+   ],
+   "keymgr_sideload_key": [
+    ["unreset_self", "key_q [511:0]", "keymgr_sideload_key.sv:24.36-24.41"]
+   ],
    "otbn_loop_controller": [
     ["unreset_control", "current_loop_q [0]", "otbn_loop_controller.sv:41.15-41.29"],
+    ["unreset_self", "current_loop_q [44:0]", "otbn_loop_controller.sv:41.15-41.29"],
     ["unreset_control", "current_loop_q [44:1]", "otbn_loop_controller.sv:41.15-41.29"]
+   ],
+   "prim_fifo_sync": [
+    ["unreset_self", "gen_normal_fifo.storage [127:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [133:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [141:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [199:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [1:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [201:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [209:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [255:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [25:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [415:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [511:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [575:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [63:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [65:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [719:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [769:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [9:0]", ""]
    ]
   },
   "xsource": {

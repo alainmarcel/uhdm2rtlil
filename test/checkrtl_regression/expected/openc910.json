@@ -2,11 +2,11 @@
  "core": "openc910",
  "status": "ok",
  "top": "rv_integration_platform",
- "violations": 13707,
+ "violations": 13712,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 35,
- "rules": {"cdc": 35, "cdcdup": 2, "clkedge": 2, "dead": 21, "depth": 18, "dftclk": 6, "dftrst": 13, "dftscan": 8427, "dftscore": 6, "dftx": 237, "fsm": 2, "latch": 1, "multidriven": 2, "oneclock": 2, "rdc": 213, "reconv": 1, "rstenable": 9, "rststyle": 412, "stuck": 25, "testability": 2233, "unused": 1504, "xctrl": 97, "xsource": 439},
+ "rules": {"cdc": 35, "cdcdup": 2, "clkedge": 2, "dead": 21, "depth": 18, "dftclk": 6, "dftrst": 13, "dftscan": 8427, "dftscore": 6, "dftx": 237, "fsm": 2, "latch": 1, "multidriven": 2, "oneclock": 2, "rdc": 213, "reconv": 1, "rstenable": 9, "rststyle": 412, "stuck": 25, "testability": 2233, "unused": 1504, "xctrl": 102, "xsource": 439},
  "findings": {
   "cdc": {
    "ct_had_bkpt": [
@@ -5350,6 +5350,7 @@
   "xctrl": {
    "ct_had_ddc_dp": [
     ["unreset_control", "daddr_reg [0]", "ct_had_ddc_dp.v:49.17-49.26"],
+    ["unreset_self", "daddr_reg [63:0]", "ct_had_ddc_dp.v:49.17-49.26"],
     ["unreset_control", "daddr_reg [63:1]", "ct_had_ddc_dp.v:49.17-49.26"]
    ],
    "ct_had_serial": [
@@ -5423,6 +5424,7 @@
    ],
    "ct_lsu_ld_ag": [
     ["unreset_control", "ld_ag_base [0]", "ct_lsu_ld_ag.v:311.17-311.27"],
+    ["unreset_self", "ld_ag_base [63:0]", "ct_lsu_ld_ag.v:311.17-311.27"],
     ["unreset_control", "ld_ag_base [63:1]", "ct_lsu_ld_ag.v:311.17-311.27"]
    ],
    "ct_lsu_sq": [
@@ -5433,12 +5435,17 @@
     ["unreset_control", "sq_pop_ptr [11:0]", "ct_lsu_sq.v:108.3-108.13"],
     ["unreset_control", "sq_pop_sync_fence", "ct_lsu_sq.v:109.3-109.20"]
    ],
+   "ct_lsu_sq_entry": [
+    ["unreset_self", "sq_entry_age_vec [11:0]", "ct_lsu_sq_entry.v:316.17-316.33"]
+   ],
    "ct_lsu_st_ag": [
     ["unreset_control", "st_ag_base [0]", "ct_lsu_st_ag.v:310.17-310.27"],
+    ["unreset_self", "st_ag_base [63:0]", "ct_lsu_st_ag.v:310.17-310.27"],
     ["unreset_control", "st_ag_base [63:1]", "ct_lsu_st_ag.v:310.17-310.27"]
    ],
    "ct_lsu_wmb": [
     ["unreset_control", "wmb_write_dcache_ptr [7:0]", "ct_lsu_wmb.v:525.17-525.37"],
+    ["unreset_self", "wmb_write_dcache_ptr [7:0]", "ct_lsu_wmb.v:525.17-525.37"],
     ["unreset_control", "wmb_write_req_addr [5:4]", "ct_lsu_wmb.v:254.3-254.21"]
    ],
    "ct_lsu_wmb_entry": [

@@ -2,70 +2,70 @@
 
 Written by `test/checkrtl_regression.py --update`; do not edit. The same data, with the details of each failure, is in `results.json`.
 
-`checkrtl -rule all -mt max`, 32 threads, 121 GB, runs of 2026-12-06. Times in seconds of wall clock (Surelog for the elaboration; `read_uhdm`, `hierarchy` and `checkrtl` for the check), memory as the peak resident size in MB.
+`checkrtl -rule all -mt max`, 32 threads, 121 GB, runs of 2026-12-07. Times in seconds of wall clock (Surelog for the elaboration; `read_uhdm`, `hierarchy` and `checkrtl` for the check), memory as the peak resident size in MB.
 
 | core | design | top | status | flip-flop bits | DFT score | violations | waived | elab s | elab MB | check s | check MB |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ibex | Ibex, ibex_top | `ibex_top` | ok | 2,050 | 38 | 367 | 0 | 2 | 361 | 0 | 128 |
-| ibex-tracing | Ibex, ibex_top_tracing | `ibex_top_tracing` | ok | 3,552 | 40 | 494 | 0 | 3 | 402 | 2 | 303 |
-| rp32-degu | rp32, r5p_degu_soc_top | `r5p_degu_soc_top` | ok | 1,123 | 72 | 395 | 0 | 1 | 144 | 0 | 94 |
-| rp32-mouse | rp32, r5p_mouse_soc_top | `r5p_mouse_soc_top` | ok | 960 | 70 | 276 | 0 | 1 | 89 | 0 | 65 |
-| rp32-vfriendly | rp32, soc_vfriendly | `r5p_degu_soc_top` | ok | 1,123 | 72 | 395 | 0 | 1 | 144 | 0 | 94 |
-| cva6 | CVA6, cv64a6_imafdc_sv39 | `cva6` | ok | 176,483 | 90 | 1,657 | 0 | 8 | 1,239 | 53 | 3,507 |
-| cva6-hpdcache | CVA6, cv64a6_imafdc_sv39_hpdcache | `cva6` | ok | 88,346 | 89 | 1,931 | 0 | 8 | 1,238 | 54 | 3,307 |
-| cva6-hext | CVA6, cv64a6_imafdch_sv39 | `cva6` | ok | 178,274 | 90 | 1,519 | 0 | 8 | 1,238 | 54 | 3,538 |
+| ibex | Ibex, ibex_top | `ibex_top` | ok | 2,050 | 38 | 375 | 0 | 2 | 361 | 0 | 128 |
+| ibex-tracing | Ibex, ibex_top_tracing | `ibex_top_tracing` | ok | 3,552 | 40 | 503 | 0 | 3 | 402 | 2 | 303 |
+| rp32-degu | rp32, r5p_degu_soc_top | `r5p_degu_soc_top` | ok | 1,123 | 72 | 397 | 0 | 1 | 144 | 0 | 94 |
+| rp32-mouse | rp32, r5p_mouse_soc_top | `r5p_mouse_soc_top` | ok | 960 | 70 | 277 | 0 | 1 | 89 | 0 | 65 |
+| rp32-vfriendly | rp32, soc_vfriendly | `r5p_degu_soc_top` | ok | 1,123 | 72 | 397 | 0 | 1 | 144 | 0 | 94 |
+| cva6 | CVA6, cv64a6_imafdc_sv39 | `cva6` | ok | 176,483 | 90 | 1,659 | 0 | 8 | 1,239 | 53 | 3,507 |
+| cva6-hpdcache | CVA6, cv64a6_imafdc_sv39_hpdcache | `cva6` | ok | 88,346 | 89 | 1,933 | 0 | 8 | 1,238 | 54 | 3,307 |
+| cva6-hext | CVA6, cv64a6_imafdch_sv39 | `cva6` | ok | 178,274 | 90 | 1,521 | 0 | 8 | 1,238 | 54 | 3,538 |
 | cva6-rv32 | CVA6, cv32a6_imac_sv32 | `cva6` | ok | 44,457 | 89 | 1,453 | 0 | 8 | 1,521 | 40 | 2,832 |
-| earlgrey-surelog | OpenTitan Earlgrey (Surelog submodule copy), with its SDC and waivers | `top_earlgrey` | ok | 77,900 | 42 | 5,980 | 1,149 | 14 | 1,719 | 109 | 3,717 |
-| black-parrot-unicore | BlackParrot (Surelog submodule copy), bp_unicore | `bp_unicore` | ok | 15,232 | 83 | 1,842 | 0 | 47 | 7,653 | 66 | 6,084 |
-| caliptra | Caliptra, caliptra_top | `caliptra_top` | ok | 204,838 | 36 | 6,094 | 0 | 24 | 3,283 | 424 | 17,376 |
-| pavona-egret | Pavona, top_egret | `top_egret` | ok | 149,451 | 42 | 13,531 | 0 | 64 | 5,303 | 424 | 10,142 |
-| pavona-dragonfly | Pavona, top_dragonfly | `top_dragonfly` | ok | 176,385 | 42 | 11,619 | 0 | 82 | 6,331 | 593 | 11,459 |
-| earlgrey | OpenTitan Earlgrey (lowRISC/opentitan) | `top_earlgrey` | ok | 154,181 | 42 | 13,963 | 0 | 80 | 5,516 | 748 | 11,334 |
-| opentitan-otbn | OpenTitan IP, otbn | `otbn` | ok | 21,903 | 92 | 750 | 0 | 9 | 950 | 9 | 1,215 |
-| opentitan-rv-core-ibex | OpenTitan IP, rv_core_ibex | `rv_core_ibex` | ok | 13,053 | 50 | 1,068 | 0 | 8 | 902 | 6 | 549 |
-| caliptra-ss | Caliptra Subsystem, caliptra_ss_top_w_stub | `caliptra_ss_top_w_stub` | ok | 350,852 | 43 | 15,620 | 0 | 66 | 5,844 | 990 | 27,987 |
+| earlgrey-surelog | OpenTitan Earlgrey (Surelog submodule copy), with its SDC and waivers | `top_earlgrey` | ok | 77,900 | 42 | 6,011 | 1,149 | 14 | 1,719 | 109 | 3,717 |
+| black-parrot-unicore | BlackParrot (Surelog submodule copy), bp_unicore | `bp_unicore` | ok | 15,232 | 83 | 1,843 | 0 | 47 | 7,653 | 66 | 6,084 |
+| caliptra | Caliptra, caliptra_top | `caliptra_top` | ok | 204,838 | 36 | 6,089 | 0 | 24 | 3,283 | 424 | 17,376 |
+| pavona-egret | Pavona, top_egret | `top_egret` | ok | 149,451 | 42 | 13,582 | 0 | 64 | 5,303 | 424 | 10,142 |
+| pavona-dragonfly | Pavona, top_dragonfly | `top_dragonfly` | ok | 176,385 | 42 | 11,667 | 0 | 82 | 6,331 | 593 | 11,459 |
+| earlgrey | OpenTitan Earlgrey (lowRISC/opentitan) | `top_earlgrey` | ok | 154,181 | 42 | 14,020 | 0 | 80 | 5,516 | 748 | 11,334 |
+| opentitan-otbn | OpenTitan IP, otbn | `otbn` | ok | 21,903 | 92 | 766 | 0 | 9 | 950 | 9 | 1,215 |
+| opentitan-rv-core-ibex | OpenTitan IP, rv_core_ibex | `rv_core_ibex` | ok | 13,053 | 50 | 1,070 | 0 | 8 | 902 | 6 | 549 |
+| caliptra-ss | Caliptra Subsystem, caliptra_ss_top_w_stub | `caliptra_ss_top_w_stub` | ok | 350,852 | 43 | 15,660 | 0 | 66 | 5,844 | 990 | 27,987 |
 | adams-bridge | Adams Bridge, abr_top | `abr_top` | ok | 40,700 | 87 | 846 | 0 | 5 | 530 | 207 | 6,313 |
-| black-parrot | BlackParrot, bp_processor | `bp_processor` | ok | 32,920 | 73 | 3,402 | 0 | 72 | 11,100 | 212 | 8,613 |
-| scr1 | Syntacore SCR1, scr1_top_ahb | `scr1_top_ahb` | ok | 2,887 | 43 | 581 | 0 | 1 | 216 | 0 | 90 |
+| black-parrot | BlackParrot, bp_processor | `bp_processor` | ok | 32,920 | 73 | 3,403 | 0 | 72 | 11,100 | 212 | 8,613 |
+| scr1 | Syntacore SCR1, scr1_top_ahb | `scr1_top_ahb` | ok | 2,887 | 43 | 593 | 0 | 1 | 216 | 0 | 90 |
 | veer-eh1 | VeeR EH1, veer_wrapper | `veer_wrapper` | ok | 15,512 | 42 | 1,020 | 0 | 5 | 525 | 4 | 368 |
 | veer-eh2 | VeeR EH2, eh2_veer_wrapper | `eh2_veer_wrapper` | ok | 33,720 | 41 | 1,689 | 0 | 11 | 1,123 | 17 | 1,028 |
 | veer-el2 | VeeR EL2, el2_veer_wrapper | `el2_veer_wrapper` | ok | 22,892 | 42 | 1,228 | 0 | 8 | 1,322 | 11 | 2,732 |
-| veerwolf | VeeRwolf, veerwolf_core | `veerwolf_core` | ok | 26,134 | 91 | 1,665 | 0 | 8 | 873 | 7 | 1,016 |
+| veerwolf | VeeRwolf, veerwolf_core | `veerwolf_core` | ok | 26,134 | 91 | 1,670 | 0 | 8 | 873 | 7 | 1,016 |
 | rsd | RSD, Main | `Main` | check failed | - | - | - | - | 60 | 10,478 | 170 | 9,233 |
 | cve2 | CVE2, cve2_top_tracing | `cve2_top_tracing` | ok | 2,480 | 41 | 289 | 0 | 2 | 208 | 2 | 211 |
 | cv32e40p | CV32E40P, cv32e40p_top | `cv32e40p_top` | ok | 2,613 | 34 | 425 | 0 | 3 | 391 | 1 | 139 |
-| cv32e40x | CV32E40X, cv32e40x_core | `cv32e40x_core` | ok | 3,069 | 38 | 599 | 0 | 2 | 242 | 1 | 171 |
-| cv32e40s | CV32E40S, cv32e40s_core | `cv32e40s_core` | ok | 3,495 | 42 | 773 | 0 | 3 | 293 | 2 | 241 |
+| cv32e40x | CV32E40X, cv32e40x_core | `cv32e40x_core` | ok | 3,069 | 38 | 580 | 0 | 2 | 242 | 1 | 171 |
+| cv32e40s | CV32E40S, cv32e40s_core | `cv32e40s_core` | ok | 3,495 | 43 | 763 | 0 | 3 | 293 | 2 | 241 |
 | cv32e41p | CV32E41P, cv32e41p_core | `cv32e41p_core` | ok | 2,619 | 35 | 413 | 0 | 2 | 218 | 1 | 139 |
 | core-v-mcu | CORE-V MCU, udma_subsystem | `udma_subsystem` | ok | 9,690 | 39 | 1,697 | 0 | 2 | 227 | 1 | 141 |
-| cvw | CORE-V Wally, wallypipelinedsoc | `wallypipelinedsoc_cfg` | ok | 19,782 | 85 | 1,768 | 0 | 8 | 536 | 5 | 590 |
-| cvfpu | CVFPU, fpnew_top | `fpnew_top` | ok | 4,086 | 68 | 829 | 0 | 4 | 397 | 6 | 805 |
-| openc910 | OpenC910, rv_integration_platform | `rv_integration_platform` | ok | 262,631 | 35 | 13,707 | 0 | 36 | 5,003 | 40 | 3,100 |
-| opene906 | OpenE906, soc | `soc` | ok | 15,887 | 79 | 2,822 | 0 | 6 | 1,229 | 4 | 534 |
-| boom | BOOM, ExampleRocketSystem | `ExampleRocketSystem` | ok | 376,658 | 86 | 112,242 | 0 | 174 | 11,878 | 152 | 3,525 |
-| rocket-chip | Rocket Chip, ExampleRocketSystem | `ExampleRocketSystem` | ok | 59,410 | 74 | 29,022 | 0 | 24 | 2,759 | 19 | 893 |
-| gemmini | Gemmini, ExampleRocketSystem | `ExampleRocketSystem` | ok | 412,510 | 66 | 57,794 | 0 | 41 | 5,547 | 37 | 2,643 |
-| xiangshan | XiangShan core (checked-in RTL), XSTop | `XSTop` | ok | 981,883 | 75 | 105,195 | 0 | 184 | 23,426 | 142 | 8,080 |
-| xiangshan-gen | XiangShan core (generated), XSTop | `XSTop` | ok | 1,484,305 | 74 | 177,382 | 0 | 334 | 35,809 | 598 | 11,953 |
-| xiangshan-lib | XS-Verilog-Library, fpdiv_scalar_r64 | `fpdiv_scalar_r64` | ok | 338 | 77 | 190 | 0 | 1 | 87 | 0 | 64 |
-| openpiton | OpenPiton, chip | `chip` | ok | 671,036 | 36 | 45,024 | 0 | 35 | 4,173 | 38 | 3,107 |
+| cvw | CORE-V Wally, wallypipelinedsoc | `wallypipelinedsoc_cfg` | ok | 19,782 | 85 | 1,781 | 0 | 8 | 536 | 5 | 590 |
+| cvfpu | CVFPU, fpnew_top | `fpnew_top` | ok | 4,086 | 68 | 835 | 0 | 4 | 397 | 6 | 805 |
+| openc910 | OpenC910, rv_integration_platform | `rv_integration_platform` | ok | 262,631 | 35 | 13,712 | 0 | 36 | 5,003 | 40 | 3,100 |
+| opene906 | OpenE906, soc | `soc` | ok | 15,887 | 79 | 2,839 | 0 | 6 | 1,229 | 4 | 534 |
+| boom | BOOM, ExampleRocketSystem | `ExampleRocketSystem` | ok | 376,658 | 86 | 118,608 | 0 | 174 | 11,878 | 152 | 3,525 |
+| rocket-chip | Rocket Chip, ExampleRocketSystem | `ExampleRocketSystem` | ok | 59,410 | 74 | 30,216 | 0 | 24 | 2,759 | 19 | 893 |
+| gemmini | Gemmini, ExampleRocketSystem | `ExampleRocketSystem` | ok | 412,510 | 66 | 61,505 | 0 | 41 | 5,547 | 37 | 2,643 |
+| xiangshan | XiangShan core (checked-in RTL), XSTop | `XSTop` | ok | 981,883 | 75 | 114,764 | 0 | 184 | 23,426 | 142 | 8,080 |
+| xiangshan-gen | XiangShan core (generated), XSTop | `XSTop` | ok | 1,484,305 | 74 | 190,431 | 0 | 334 | 35,809 | 598 | 11,953 |
+| xiangshan-lib | XS-Verilog-Library, fpdiv_scalar_r64 | `fpdiv_scalar_r64` | ok | 338 | 77 | 202 | 0 | 1 | 87 | 0 | 64 |
+| openpiton | OpenPiton, chip | `chip` | ok | 671,036 | 36 | 45,087 | 0 | 35 | 4,173 | 38 | 3,107 |
 | biriscv | biRISC-V, riscv_top | `riscv_top` | ok | 8,431 | 78 | 352 | 0 | 1 | 169 | 1 | 162 |
-| zipcpu | ZipCPU, zipsystem | `zipsystem` | ok | 3,495 | 81 | 287 | 0 | 2 | 313 | 0 | 79 |
+| zipcpu | ZipCPU, zipsystem | `zipsystem` | ok | 3,495 | 81 | 294 | 0 | 2 | 313 | 0 | 79 |
 | hazard3 | Hazard3, hazard3_cpu_1port | `hazard3_cpu_1port` | ok | 868 | 79 | 324 | 0 | 1 | 195 | 0 | 138 |
-| serv | SERV, servant | `servant` | ok | 287 | 92 | 261 | 0 | 1 | 92 | 0 | 51 |
-| vexriscv | VexRiscv, VexRiscv | `VexRiscv` | ok | 2,916 | 75 | 577 | 0 | 1 | 136 | 0 | 70 |
-| naxriscv | NaxRiscv, NaxRiscv | `NaxRiscv` | ok | 10,324 | 52 | 2,966 | 0 | 5 | 717 | 6 | 228 |
-| litex | LiteX, sim | `sim` | ok | 2,676 | 74 | 690 | 0 | 1 | 134 | 0 | 71 |
-| fx68k | fx68k, fx68k | `fx68k` | ok | 1,004 | 65 | 450 | 0 | 1 | 168 | 1 | 122 |
-| pulpissimo | PULPissimo, fc_subsystem | `fc_subsystem` | ok | 8,223 | 68 | 1,349 | 0 | 7 | 832 | 4 | 468 |
+| serv | SERV, servant | `servant` | ok | 287 | 92 | 276 | 0 | 1 | 92 | 0 | 51 |
+| vexriscv | VexRiscv, VexRiscv | `VexRiscv` | ok | 2,916 | 75 | 596 | 0 | 1 | 136 | 0 | 70 |
+| naxriscv | NaxRiscv, NaxRiscv | `NaxRiscv` | ok | 10,324 | 52 | 3,070 | 0 | 5 | 717 | 6 | 228 |
+| litex | LiteX, sim | `sim` | ok | 2,676 | 74 | 732 | 0 | 1 | 134 | 0 | 71 |
+| fx68k | fx68k, fx68k | `fx68k` | ok | 1,004 | 65 | 454 | 0 | 1 | 168 | 1 | 122 |
+| pulpissimo | PULPissimo, fc_subsystem | `fc_subsystem` | ok | 8,223 | 68 | 1,341 | 0 | 7 | 832 | 4 | 468 |
 | cheshire | Cheshire, cheshire_soc | `cheshire_soc_bound` | check failed | - | - | - | - | 18 | 2,421 | 13 | 2,175 |
 | snitch | Snitch, snitch_cc | `snitch_cc` | ok | 2,889 | 88 | 519 | 0 | 12 | 1,425 | 12 | 491 |
-| sonata-system | Sonata system, hyperram | `hyperram` | ok | 1,519 | 85 | 281 | 0 | 2 | 239 | 0 | 78 |
-| nvdla | NVDLA, NV_NVDLA_partition_p | `NV_NVDLA_partition_p` | ok | 171,896 | 36 | 35,315 | 0 | 40 | 4,624 | 107 | 1,998 |
-| vta | VTA, Core | `Core` | ok | 10,725 | 94 | 929 | 0 | 2 | 334 | 0 | 141 |
+| sonata-system | Sonata system, hyperram | `hyperram` | ok | 1,519 | 85 | 290 | 0 | 2 | 239 | 0 | 78 |
+| nvdla | NVDLA, NV_NVDLA_partition_p | `NV_NVDLA_partition_p` | ok | 171,896 | 36 | 35,413 | 0 | 40 | 4,624 | 107 | 1,998 |
+| vta | VTA, Core | `Core` | ok | 10,725 | 94 | 1,047 | 0 | 2 | 334 | 0 | 141 |
 | tnoc | TNoC, tnoc_fabric | `tnoc_fabric` | check failed | - | - | - | - | 13 | 2,388 | 24 | 8,161 |
-| rggen | RgGen, block_0 | `block_0` | ok | 913 | 96 | 1,171 | 0 | 1 | 162 | 2 | 243 |
-| aib-phy | AIB PHY, aib_phy_top | `aib_phy_top` | ok | 449,220 | 38 | 27,734 | 0 | 36 | 5,004 | 39 | 5,626 |
+| rggen | RgGen, block_0 | `block_0` | ok | 913 | 96 | 1,234 | 0 | 1 | 162 | 2 | 243 |
+| aib-phy | AIB PHY, aib_phy_top | `aib_phy_top` | ok | 449,220 | 38 | 27,737 | 0 | 36 | 5,004 | 39 | 5,626 |
 | aib-protocols | AIB protocols, lpif | `lpif` | ok | 2,090 | 96 | 284 | 0 | 2 | 573 | 0 | 92 |
 | axi | PULP AXI, axi_xp | `axi_xp_bound` | ok | 142 | 99 | 42 | 0 | 2 | 207 | 0 | 63 |
 | apb | PULP APB, apb_cdc | `apb_cdc_bound` | ok | 484 | 94 | 54 | 0 | 1 | 72 | 0 | 49 |
@@ -74,7 +74,7 @@ Written by `test/checkrtl_regression.py --update`; do not edit. The same data, w
 | verilog-ethernet | verilog-ethernet, udp_complete_64 | `udp_complete_64` | ok | 5,536 | 89 | 200 | 0 | 1 | 130 | 1 | 115 |
 | verilog-pcie | verilog-pcie, pcie_us_if | `pcie_us_if` | ok | 10,490 | 76 | 234 | 0 | 1 | 106 | 0 | 87 |
 | hdmi | hdl-util hdmi, hdmi | `hdmi` | ok | 551 | 97 | 117 | 0 | 0 | 64 | 0 | 97 |
-| **65 of 68 checked** |  |  |  | 6,842,372 |  | 713,959 | 1,149 | 1,614 | 35,809 | 5,463 | 27,987 |
+| **65 of 68 checked** |  |  |  | 6,842,372 |  | 748,696 | 1,149 | 1,614 | 35,809 | 5,463 | 27,987 |
 
 Not checked:
 

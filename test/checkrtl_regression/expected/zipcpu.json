@@ -2,11 +2,11 @@
  "core": "zipcpu",
  "status": "ok",
  "top": "zipsystem",
- "violations": 287,
+ "violations": 294,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 81,
- "rules": {"dftscore": 6, "dftx": 5, "rstenable": 13, "rststyle": 3, "stuck": 10, "testability": 155, "unused": 29, "xctrl": 66},
+ "rules": {"dftscore": 6, "dftx": 5, "rstenable": 13, "rststyle": 3, "stuck": 10, "testability": 155, "unused": 29, "xctrl": 73},
  "findings": {
   "dftscore": {
    "zipcounter": [
@@ -360,11 +360,13 @@
     ["unreset_control", "wr_addr [3]", "dcache.v:176.17-176.24"],
     ["unreset_control", "wr_addr [4]", "dcache.v:176.17-176.24"],
     ["unreset_control", "wr_addr [5]", "dcache.v:176.17-176.24"],
-    ["unreset_control", "wr_addr [6]", "dcache.v:176.17-176.24"]
+    ["unreset_control", "wr_addr [6]", "dcache.v:176.17-176.24"],
+    ["unreset_self", "wr_addr [7:0]", "dcache.v:176.17-176.24"]
    ],
    "div": [
     ["unreset_control", "r_dividend [31]", "div.v:122.19-122.29"],
     ["unreset_control", "r_dividend [32]", "div.v:122.19-122.29"],
+    ["unreset_self", "r_dividend [62:31]", "div.v:122.19-122.29"],
     ["unreset_control", "r_dividend [62:33]", "div.v:122.19-122.29"],
     ["unreset_control", "zero_divisor", "div.v:128.8-128.20"]
    ],
@@ -394,6 +396,7 @@
     ["unreset_control", "SET_OP_PC.r_op_pc [31:1]", ""],
     ["unreset_control", "alu_reg [0]", "zipcore.v:302.12-302.19"],
     ["unreset_control", "alu_reg [1]", "zipcore.v:302.12-302.19"],
+    ["unreset_self", "alu_reg [3:0]", "zipcore.v:302.12-302.19"],
     ["unreset_control", "alu_reg [3:2]", "zipcore.v:302.12-302.19"],
     ["unreset_control", "alu_reg [4]", "zipcore.v:302.12-302.19"],
     ["unreset_control", "dbg_val [10]", "zipcore.v:330.13-330.20"],
@@ -403,7 +406,8 @@
     ["unreset_control", "dbg_val [8]", "zipcore.v:330.13-330.20"],
     ["unreset_control", "flags [3:0]", "zipcore.v:170.12-170.17"],
     ["unreset_control", "iflags [3:0]", "zipcore.v:170.19-170.25"],
-    ["unreset_control", "op_wF", "zipcore.v:272.7-272.12"]
+    ["unreset_control", "op_wF", "zipcore.v:272.7-272.12"],
+    ["unreset_self", "op_wF", "zipcore.v:272.7-272.12"]
    ],
    "zipdma_ctrl": [
     ["unreset_control", "r_busy", "zipdma_ctrl.v:93.39-93.45"]
@@ -414,10 +418,13 @@
     ["unreset_control", "r_size [1:0]", "zipdma_mm2s.v:130.13-130.19"],
     ["unreset_control", "r_transferlen [10:0]", "zipdma_mm2s.v:131.19-131.32"],
     ["unreset_control", "rdack_len [10:0]", "zipdma_mm2s.v:124.30-124.39"],
+    ["unreset_self", "rdack_len [10:0]", "zipdma_mm2s.v:124.30-124.39"],
     ["unreset_control", "rdack_size [0]", "zipdma_mm2s.v:108.41-108.51"],
     ["unreset_control", "rdack_size [1]", "zipdma_mm2s.v:108.41-108.51"],
+    ["unreset_self", "rdack_size [2:0]", "zipdma_mm2s.v:108.41-108.51"],
     ["unreset_control", "rdack_size [2]", "zipdma_mm2s.v:108.41-108.51"],
-    ["unreset_control", "rdack_subaddr [0]", "zipdma_mm2s.v:113.27-113.40"]
+    ["unreset_control", "rdack_subaddr [0]", "zipdma_mm2s.v:113.27-113.40"],
+    ["unreset_self", "rdack_subaddr [1:0]", "zipdma_mm2s.v:113.27-113.40"]
    ],
    "zipdma_s2mm": [
     ["unreset_control", "r_inc", "zipdma_s2mm.v:101.9-101.14"],

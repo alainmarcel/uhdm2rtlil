@@ -2,11 +2,11 @@
  "core": "caliptra-ss",
  "status": "ok",
  "top": "caliptra_ss_top_w_stub",
- "violations": 15620,
+ "violations": 15660,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 43,
- "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftrst": 7, "dftscan": 2925, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "oneclock": 1, "portwidth": 32, "rdc": 62, "reconv": 63, "rststyle": 425, "rstsync": 7, "stuck": 30, "testability": 4062, "undriven": 73, "unused": 3942},
+ "rules": {"cdc": 2383, "cdcbus": 106, "cdcdup": 9, "clkedge": 2, "combloop": 1, "dead": 635, "depth": 747, "dftclk": 53, "dftrst": 7, "dftscan": 2929, "dftscore": 6, "dftx": 46, "fsm": 1, "latch": 2, "oneclock": 1, "portwidth": 31, "rdc": 62, "reconv": 63, "rststyle": 429, "rstsync": 7, "stuck": 30, "testability": 4074, "undriven": 73, "unused": 3943, "xctrl": 20},
  "findings": {
   "cdc": {
    "abr_add_sub_mod": [
@@ -4396,22 +4396,22 @@
   },
   "dftscore": {
    "caliptra_ss_top_w_stub": [
-    ["design", "cptra_ss_clk_i", "caliptra_ss_top_w_stub.sv:34.17-34.31", "score 43, scan 0.09 (33088 of 350852 bits), controllability 0.83, observability 0.70, modules 1436"]
+    ["design", "cptra_ss_clk_i", "caliptra_ss_top_w_stub.sv:34.17-34.31", "score 43, scan 0.09 (33088 of 350852 bits), controllability 0.83, observability 0.70, modules 1440"]
    ],
    "doe_key_mem": [
-    ["module", "key_mem[0] [0]", "doe_key_mem.sv:76.17-76.24", "score 5, rank 3 of 1436, 2192 of 2192 flip-flop bits are off scan (dftclk 2192, dftrst 2192, dftx 0), controllability 0.09, observability 0.10"]
+    ["module", "key_mem[0] [0]", "doe_key_mem.sv:76.17-76.24", "score 5, rank 3 of 1440, 2192 of 2192 flip-flop bits are off scan (dftclk 2192, dftrst 2192, dftx 0), controllability 0.09, observability 0.10"]
    ],
    "ecc_ram_tdp_file": [
-    ["module", "mem[0] [0]", "ecc_ram_tdp_file.sv:48.29-48.32", "score 1, rank 1 of 1436, 25344 of 25344 flip-flop bits are off scan (dftclk 25344, dftrst 25344, dftx 0), controllability 0.03, observability 0.00"]
+    ["module", "mem[0] [0]", "ecc_ram_tdp_file.sv:48.29-48.32", "score 1, rank 1 of 1440, 25344 of 25344 flip-flop bits are off scan (dftclk 25344, dftrst 25344, dftx 0), controllability 0.03, observability 0.00"]
    ],
    "edge_detector": [
-    ["module", "check_in_progress", "edge_detector.sv:29.9-29.26", "score 7, rank 5 of 1436, 22 of 22 flip-flop bits are off scan (dftclk 0, dftrst 22, dftx 0), controllability 0.19, observability 0.09"]
+    ["module", "check_in_progress", "edge_detector.sv:29.9-29.26", "score 7, rank 5 of 1440, 22 of 22 flip-flop bits are off scan (dftclk 0, dftrst 22, dftx 0), controllability 0.19, observability 0.09"]
    ],
    "sib_mem": [
-    ["module", "rdata_o [0]", "sib_mem.sv:31.50-31.57", "score 4, rank 2 of 1436, 528 of 528 flip-flop bits are off scan (dftclk 528, dftrst 528, dftx 0), controllability 0.03, observability 0.12"]
+    ["module", "rdata_o [0]", "sib_mem.sv:31.50-31.57", "score 4, rank 2 of 1440, 528 of 528 flip-flop bits are off scan (dftclk 528, dftrst 528, dftx 0), controllability 0.03, observability 0.12"]
    ],
    "skencode": [
-    ["module", "buffer [0]", "skencode.sv:81.18-81.24", "score 6, rank 4 of 1436, 247 of 247 flip-flop bits are off scan (dftclk 247, dftrst 247, dftx 0), controllability 0.08, observability 0.16"]
+    ["module", "buffer [0]", "skencode.sv:81.18-81.24", "score 6, rank 4 of 1440, 247 of 247 flip-flop bits are off scan (dftclk 247, dftrst 247, dftx 0), controllability 0.08, observability 0.16"]
    ]
   },
   "dftx": {
@@ -4502,9 +4502,6 @@
     ["truncated", "Gen_dccm_enable.ld_sec_addr_hi_rff.dout", ""],
     ["truncated", "Gen_dccm_enable.ld_sec_addr_lo_rff.din", ""],
     ["truncated", "Gen_dccm_enable.ld_sec_addr_lo_rff.dout", ""]
-   ],
-   "css_mcu0_el2_mem": [
-    ["output", "mem_export_local.dccm_addr_bank [39:0]", "css_mcu0_el2_mem_if.sv:46.71-46.85"]
    ],
    "ip_xxx_3511_hs_mem_compound_wrapper": [
     ["truncated", "combo_ahb_hrdata [31:0]", "ip_xxx_3511_hs_mem_compound_wrapper.sv:248.16-248.32"],
@@ -5405,6 +5402,10 @@
     ["polarity", "BUF_STAGE.r_valid", ""],
     ["polarity", "BUF_STAGE.r_valid", ""],
     ["polarity", "BUF_STAGE.r_valid", ""],
+    ["polarity", "BUF_STAGE.r_valid", ""],
+    ["polarity", "BUF_STAGE.r_valid", ""],
+    ["sync_and_async", "BUF_STAGE.r_valid", ""],
+    ["sync_and_async", "BUF_STAGE.r_valid", ""],
     ["sync_and_async", "BUF_STAGE.r_valid", ""],
     ["sync_and_async", "BUF_STAGE.r_valid", ""],
     ["sync_and_async", "BUF_STAGE.r_valid", ""],
@@ -6805,10 +6806,10 @@
    ],
    "mcu_mbox": [
     ["undriven", "cif_resp_if.dv", "cif_if.sv:32.33-32.35"],
-    ["undriven", "cif_resp_if.req_data [101:48]", ""],
-    ["undriven", "cif_resp_if.req_data [112]", ""],
-    ["undriven", "cif_resp_if.req_data [39:8]", ""],
-    ["undriven", "cif_resp_if.req_data [44]", ""],
+    ["undriven", "cif_resp_if.req_data [101:48]", "cif_if.sv:36.33-36.41"],
+    ["undriven", "cif_resp_if.req_data [112]", "cif_if.sv:36.33-36.41"],
+    ["undriven", "cif_resp_if.req_data [39:8]", "cif_if.sv:36.33-36.41"],
+    ["undriven", "cif_resp_if.req_data [44]", "cif_if.sv:36.33-36.41"],
     ["undriven", "mcu_mbox_sram_req_if.req [55:49]", "mci_mcu_sram_if.sv:40.16-40.19"]
    ]
   },
@@ -7214,6 +7215,7 @@
     ["unused", "last", "axi_sub.sv:62.27-62.31"],
     ["unused", "last", "axi_sub.sv:62.27-62.31"],
     ["unused", "last", "axi_sub.sv:62.27-62.31"],
+    ["unused", "size [2:0]", "axi_sub.sv:60.27-60.31"],
     ["unused", "size [2:0]", "axi_sub.sv:60.27-60.31"],
     ["unused", "size [2:0]", "axi_sub.sv:60.27-60.31"],
     ["unused", "size [2:0]", "axi_sub.sv:60.27-60.31"],
@@ -7940,8 +7942,37 @@
     ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arprot [2:0]", "axi_if.sv:32.36-32.42"],
     ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arqos [3:0]", "axi_if.sv:33.36-33.41"],
     ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arregion [3:0]", "axi_if.sv:34.36-34.44"],
-    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arsize [2:0]", "axi_if.sv:26.36-26.42"],
-    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.aruser [31:0]", "axi_if.sv:28.36-28.42"]
+    ["unused", "cptra_ss_mcu_lsu_m_axi_if_r_mgr.arsize [2:0]", "axi_if.sv:26.36-26.42"]
+   ]
+  },
+  "xctrl": {
+   "aes_clp_reg": [
+    ["unreset_self", "field_storage [538:251]", "aes_clp_reg.sv:623.21-623.34"]
+   ],
+   "caliptra_prim_fifo_sync": [
+    ["unreset_self", "gen_normal_fifo.storage [1023:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [1154:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [14:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [2047:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [2047:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [2047:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [255:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [2591:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [367:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [4095:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [511:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [5:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [63:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [63:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [719:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [9:0]", ""]
+   ],
+   "csrng_state_db": [
+    ["unreset_self", "internal_states_q [1253:0]", "csrng_state_db.sv:102.35-102.52"]
+   ],
+   "soc_ifc_reg": [
+    ["unreset_self", "field_storage [1004:749]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ]
   }
  }

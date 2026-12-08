@@ -2,11 +2,11 @@
  "core": "aib-phy",
  "status": "ok",
  "top": "aib_phy_top",
- "violations": 27734,
+ "violations": 27737,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 38,
- "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 40, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftrst": 55, "dftscan": 9451, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 8, "unused": 417, "xctrl": 4, "xsource": 5},
+ "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 40, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftrst": 55, "dftscan": 9451, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 8, "unused": 417, "xctrl": 7, "xsource": 5},
  "findings": {
   "cdc": {
    "DFF": [
@@ -6844,11 +6844,14 @@
   },
   "xctrl": {
    "aib_bscan": [
+    ["unreset_self", "rx_reg", "aib_bscan.v:26.13-26.19"],
     ["unreset_control", "tx_reg [0]", "aib_bscan.v:25.13-25.19"],
+    ["unreset_self", "tx_reg [1:0]", "aib_bscan.v:25.13-25.19"],
     ["unreset_control", "tx_reg [1]", "aib_bscan.v:25.13-25.19"]
    ],
    "aibio_dll_top": [
-    ["unreset_control", "clkp_posedge_cnt [31:0]", "aibio_dll_top.sv:90.9-90.25"]
+    ["unreset_control", "clkp_posedge_cnt [31:0]", "aibio_dll_top.sv:90.9-90.25"],
+    ["unreset_self", "clkp_posedge_cnt [31:0]", "aibio_dll_top.sv:90.9-90.25"]
    ],
    "aibio_lock_detector": [
     ["unreset_control", "flag_lock", "aibio_lock_detector.sv:29.7-29.16"]

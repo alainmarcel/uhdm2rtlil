@@ -2,11 +2,11 @@
  "core": "cva6-hpdcache",
  "status": "ok",
  "top": "cva6",
- "violations": 1931,
+ "violations": 1933,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 89,
- "rules": {"dead": 5, "depth": 85, "dftlatch": 3, "dftscore": 6, "dftx": 27, "fsm": 1, "portwidth": 2, "rstenable": 4, "rststyle": 24, "stuck": 11, "testability": 843, "undriven": 28, "unused": 792, "xctrl": 69, "xsource": 31},
+ "rules": {"dead": 5, "depth": 85, "dftlatch": 3, "dftscore": 6, "dftx": 27, "fsm": 1, "portwidth": 2, "rstenable": 4, "rststyle": 24, "stuck": 11, "testability": 843, "undriven": 28, "unused": 792, "xctrl": 71, "xsource": 31},
  "findings": {
   "dead": {
    "ct_vfdsu_ctrl": [
@@ -2530,6 +2530,7 @@
     ["unreset_control", "held_result_q [60]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
     ["unreset_control", "held_result_q [61]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
     ["unreset_control", "held_result_q [62]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
+    ["unreset_self", "held_result_q [63:0]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
     ["unreset_control", "held_result_q [63]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
     ["unreset_control", "held_result_q [6]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
     ["unreset_control", "held_result_q [7]", "fpnew_divsqrt_th_64_multi.sv:313.31-313.44"],
@@ -2539,6 +2540,7 @@
     ["unreset_control", "held_status_q [1]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
     ["unreset_control", "held_status_q [2]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
     ["unreset_control", "held_status_q [3]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
+    ["unreset_self", "held_status_q [4:0]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"],
     ["unreset_control", "held_status_q [4]", "fpnew_divsqrt_th_64_multi.sv:314.36-314.49"]
    ]
   },

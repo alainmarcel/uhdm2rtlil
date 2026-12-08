@@ -2,11 +2,11 @@
  "core": "opentitan-rv-core-ibex",
  "status": "ok",
  "top": "rv_core_ibex",
- "violations": 1068,
+ "violations": 1070,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 50,
- "rules": {"cdc": 1, "dead": 2, "depth": 86, "dftclk": 1, "dftrst": 1, "dftscan": 394, "dftscore": 6, "dftx": 9, "rdc": 12, "rststyle": 10, "testability": 440, "undriven": 2, "unused": 102, "xsource": 2},
+ "rules": {"cdc": 1, "dead": 2, "depth": 86, "dftclk": 1, "dftrst": 1, "dftscan": 394, "dftscore": 6, "dftx": 9, "rdc": 12, "rststyle": 10, "testability": 440, "undriven": 2, "unused": 102, "xctrl": 2, "xsource": 2},
  "findings": {
   "cdc": {
    "prim_flop": [
@@ -1404,6 +1404,12 @@
    ],
    "tlul_lc_gate": [
     ["unconnected", "gen_lc_gating_muxes[0].lc_tx_test_false_strict", ""]
+   ]
+  },
+  "xctrl": {
+   "prim_fifo_sync": [
+    ["unreset_self", "gen_normal_fifo.storage [1:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [81:0]", ""]
    ]
   },
   "xsource": {

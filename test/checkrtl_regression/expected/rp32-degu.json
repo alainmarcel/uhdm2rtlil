@@ -2,11 +2,11 @@
  "core": "rp32-degu",
  "status": "ok",
  "top": "r5p_degu_soc_top",
- "violations": 395,
+ "violations": 397,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 72,
- "rules": {"depth": 8, "dftscore": 6, "dftx": 46, "rststyle": 1, "stuck": 7, "testability": 99, "undriven": 1, "unused": 198, "xctrl": 3, "xsource": 26},
+ "rules": {"depth": 8, "dftscore": 6, "dftx": 46, "rststyle": 1, "stuck": 7, "testability": 99, "undriven": 1, "unused": 198, "xctrl": 5, "xsource": 26},
  "findings": {
   "depth": {
    "r5p_degu": [
@@ -154,7 +154,7 @@
    "r5p_lsu": [
     ["observability", "dec [237]", "r5p_lsu.sv:37.29-37.32", "0.12, SCOAP 4"],
     ["controllability", "rdt [16]", "r5p_lsu.sv:43.29-43.32", "0.98, SCOAP 12 for a 0 and 12 for a 1"],
-    ["observability", "tcb.rsp [19]", "", "0.096, SCOAP 11"],
+    ["observability", "tcb.rsp [19]", "tcb_lite_if.sv:65.11-65.14", "0.096, SCOAP 11"],
     ["observability", "tcb.trn", "tcb_lite_if.sv:72.11-72.14", "0.13, SCOAP 9"],
     ["controllability", "tcb.vld", "tcb_lite_if.sv:60.11-60.14", "0.59, SCOAP 3 for a 0 and 4 for a 1"]
    ],
@@ -265,7 +265,7 @@
   },
   "undriven": {
    "r5p_lsu": [
-    ["undriven", "tcb.req [35:32]", ""]
+    ["undriven", "tcb.req [35:32]", "tcb_lite_if.sv:64.11-64.14"]
    ]
   },
   "unused": {
@@ -301,12 +301,12 @@
     ["unused", "dec [305:242]", "r5p_lsu.sv:37.29-37.32"],
     ["unused", "mal", "r5p_lsu.sv:44.29-44.32"],
     ["unused", "rdy", "r5p_lsu.sv:45.29-45.32"],
-    ["unused", "tcb.clk", ""],
+    ["unused", "tcb.clk", "tcb_lite_if.sv:26.18-26.21"],
     ["unused", "tcb.idl", "tcb_lite_if.sv:74.11-74.14"],
     ["unused", "tcb.rdy", "tcb_lite_if.sv:61.11-61.14"],
     ["unused", "tcb.req_dly [151:0]", ""],
-    ["unused", "tcb.rsp [2:0]", ""],
-    ["unused", "tcb.rst", ""],
+    ["unused", "tcb.rsp [2:0]", "tcb_lite_if.sv:65.11-65.14"],
+    ["unused", "tcb.rst", "tcb_lite_if.sv:27.18-27.21"],
     ["unused", "tcb.stl", "tcb_lite_if.sv:73.11-73.14"],
     ["unused", "tcb.trn_dly [1:0]", "tcb_lite_if.sv:91.11-91.18"]
    ],
@@ -501,8 +501,10 @@
   "xctrl": {
    "r5p_degu_soc_top": [
     ["unreset_control", "tcb_ifu.dly[1].req_tmp [39:38]", ""],
+    ["unreset_self", "tcb_ifu.dly[1].req_tmp [39:38]", ""],
     ["unreset_control", "tcb_ifu.dly[1].req_tmp [72]", ""],
-    ["unreset_control", "tcb_lsd[0].dly[1].req_tmp [39:38]", ""]
+    ["unreset_control", "tcb_lsd[0].dly[1].req_tmp [39:38]", ""],
+    ["unreset_self", "tcb_lsd[0].dly[1].req_tmp [39:38]", ""]
    ]
   },
   "xsource": {
@@ -526,7 +528,7 @@
    ],
    "r5p_lsu": [
     ["assign", "rdt [31:0]", "r5p_lsu.sv:43.29-43.32"],
-    ["assign", "tcb.req [74:73]", ""]
+    ["assign", "tcb.req [74:73]", "tcb_lite_if.sv:64.11-64.14"]
    ],
    "r5p_wbu": [
     ["assign", "dat [31:0]", "r5p_wbu.sv:39.27-39.30"],

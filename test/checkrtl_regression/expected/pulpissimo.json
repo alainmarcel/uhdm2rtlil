@@ -2,11 +2,11 @@
  "core": "pulpissimo",
  "status": "ok",
  "top": "fc_subsystem",
- "violations": 1349,
+ "violations": 1341,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 68,
- "rules": {"dead": 1, "depth": 26, "dftclk": 1, "dftlatch": 65, "dftscan": 149, "dftscore": 6, "dftx": 6, "multidriven": 1, "portwidth": 3, "rstenable": 2, "rststyle": 50, "stuck": 4, "testability": 472, "undriven": 19, "unused": 496, "xctrl": 46, "xsource": 2},
+ "rules": {"dead": 1, "depth": 26, "dftclk": 1, "dftlatch": 65, "dftscan": 149, "dftscore": 6, "dftx": 6, "multidriven": 1, "portwidth": 3, "rstenable": 2, "rststyle": 48, "stuck": 4, "testability": 466, "undriven": 19, "unused": 492, "xctrl": 50, "xsource": 2},
  "findings": {
   "dead": {
    "pa_fpu_dp": [
@@ -346,22 +346,22 @@
   },
   "dftscore": {
    "cv32e40p_alu_div": [
-    ["module", "AReg_DP [0]", "cv32e40p_alu_div.sv:54.23-54.30", "score 28, rank 5 of 100, 107 of 107 flip-flop bits are off scan (dftclk 107, dftrst 0, dftx 0), controllability 0.85, observability 0.26"]
+    ["module", "AReg_DP [0]", "cv32e40p_alu_div.sv:54.23-54.30", "score 28, rank 5 of 99, 107 of 107 flip-flop bits are off scan (dftclk 107, dftrst 0, dftx 0), controllability 0.85, observability 0.26"]
    ],
    "cv32e40p_apu_disp": [
-    ["module", "apu_lat [0]", "cv32e40p_apu_disp.sv:76.15-76.22", "score 18, rank 1 of 100, 16 of 16 flip-flop bits are off scan (dftclk 16, dftrst 0, dftx 0), controllability 0.51, observability 0.19"]
+    ["module", "apu_lat [0]", "cv32e40p_apu_disp.sv:76.15-76.22", "score 18, rank 1 of 99, 16 of 16 flip-flop bits are off scan (dftclk 16, dftrst 0, dftx 0), controllability 0.51, observability 0.19"]
    ],
    "cv32e40p_controller": [
-    ["module", "debug_fsm_cs [0]", "cv32e40p_controller.sv:209.17-209.29", "score 21, rank 3 of 100, 15 of 16 flip-flop bits are off scan (dftclk 15, dftrst 0, dftx 0), controllability 0.53, observability 0.18"]
+    ["module", "debug_fsm_cs [0]", "cv32e40p_controller.sv:209.17-209.29", "score 21, rank 3 of 99, 15 of 16 flip-flop bits are off scan (dftclk 15, dftrst 0, dftx 0), controllability 0.53, observability 0.18"]
    ],
    "cv32e40p_cs_registers": [
-    ["module", "dcsr_q [0]", "cv32e40p_cs_registers.sv:239.10-239.16", "score 19, rank 2 of 100, 515 of 515 flip-flop bits are off scan (dftclk 515, dftrst 0, dftx 0), controllability 0.52, observability 0.24"]
+    ["module", "dcsr_q [0]", "cv32e40p_cs_registers.sv:239.10-239.16", "score 19, rank 2 of 99, 515 of 515 flip-flop bits are off scan (dftclk 515, dftrst 0, dftx 0), controllability 0.52, observability 0.24"]
    ],
    "cv32e40p_mult": [
-    ["module", "mulh_CS [0]", "cv32e40p_mult.sv:95.16-95.23", "score 25, rank 4 of 100, 4 of 4 flip-flop bits are off scan (dftclk 4, dftrst 0, dftx 0), controllability 0.88, observability 0.11"]
+    ["module", "mulh_CS [0]", "cv32e40p_mult.sv:95.16-95.23", "score 25, rank 4 of 99, 4 of 4 flip-flop bits are off scan (dftclk 4, dftrst 0, dftx 0), controllability 0.88, observability 0.11"]
    ],
    "fc_subsystem": [
-    ["design", "clk_i", "fc_subsystem.sv:29.37-29.42", "score 68, scan 0.65 (5327 of 8223 bits), controllability 0.80, observability 0.64, modules 100"]
+    ["design", "clk_i", "fc_subsystem.sv:29.37-29.42", "score 68, scan 0.65 (5327 of 8223 bits), controllability 0.80, observability 0.64, modules 99"]
    ]
   },
   "dftx": {
@@ -440,8 +440,6 @@
     ["polarity", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46"],
     ["polarity", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46"],
     ["polarity", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46"],
-    ["polarity", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46"],
-    ["sync_and_async", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46"],
     ["sync_and_async", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46"],
     ["sync_and_async", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46"],
     ["sync_and_async", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46"],
@@ -901,8 +899,6 @@
     ["controllability", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46", "0.00016, SCOAP 4 for a 0 and 109 for a 1"],
     ["controllability", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46", "0.0032, SCOAP 4 for a 0 and 61 for a 1"],
     ["controllability", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46", "0.0032, SCOAP 4 for a 0 and 61 for a 1"],
-    ["controllability", "cs [0]", "hwpe_stream_fifo.sv:88.44-88.46", "0.0032, SCOAP 4 for a 0 and 61 for a 1"],
-    ["observability", "fifo_registers[1] [0]", "hwpe_stream_fifo.sv:93.39-93.53", "0.00019, SCOAP 68"],
     ["observability", "fifo_registers[1] [0]", "hwpe_stream_fifo.sv:93.39-93.53", "0.00019, SCOAP 68"],
     ["observability", "fifo_registers[1] [0]", "hwpe_stream_fifo.sv:93.39-93.53", "0.00019, SCOAP 68"],
     ["observability", "fifo_registers[1] [0]", "hwpe_stream_fifo.sv:93.39-93.53", "1.8e-06, SCOAP 115"],
@@ -913,18 +909,14 @@
     ["controllability", "flags_o [16]", "hwpe_stream_fifo.sv:79.34-79.41", "3.6e-06, SCOAP 7 for a 0 and 159 for a 1"],
     ["controllability", "flags_o [18]", "hwpe_stream_fifo.sv:79.34-79.41", "0.0028, SCOAP 6 for a 0 and 67 for a 1"],
     ["controllability", "flags_o [18]", "hwpe_stream_fifo.sv:79.34-79.41", "0.0028, SCOAP 6 for a 0 and 67 for a 1"],
-    ["controllability", "flags_o [18]", "hwpe_stream_fifo.sv:79.34-79.41", "0.0028, SCOAP 6 for a 0 and 67 for a 1"],
     ["controllability", "i [0]", "hwpe_stream_fifo.sv:94.17-94.18", "0.00027, SCOAP 3 for a 0 and inf for a 1"],
     ["controllability", "i [0]", "hwpe_stream_fifo.sv:94.17-94.18", "0.00027, SCOAP 3 for a 0 and inf for a 1"],
     ["controllability", "i [0]", "hwpe_stream_fifo.sv:94.17-94.18", "0.00027, SCOAP 3 for a 0 and inf for a 1"],
     ["controllability", "i [0]", "hwpe_stream_fifo.sv:94.17-94.18", "0.00027, SCOAP 3 for a 0 and inf for a 1"],
-    ["controllability", "i [0]", "hwpe_stream_fifo.sv:94.17-94.18", "0.00027, SCOAP 3 for a 0 and inf for a 1"],
-    ["observability", "push_pointer_d", "hwpe_stream_fifo.sv:92.42-92.56", "0.0012, SCOAP 53"],
     ["observability", "push_pointer_d", "hwpe_stream_fifo.sv:92.42-92.56", "0.0012, SCOAP 53"],
     ["observability", "push_pointer_d", "hwpe_stream_fifo.sv:92.42-92.56", "0.0012, SCOAP 53"],
     ["observability", "rst_ni", "hwpe_stream_fifo.sv:76.34-76.40", "0.00011, SCOAP 5"],
     ["observability", "rst_ni", "hwpe_stream_fifo.sv:76.34-76.40", "0.00011, SCOAP 5"],
-    ["observability", "rst_ni", "hwpe_stream_fifo.sv:76.34-76.40", "9.8e-05, SCOAP 5"],
     ["observability", "rst_ni", "hwpe_stream_fifo.sv:76.34-76.40", "9.8e-05, SCOAP 5"],
     ["observability", "rst_ni", "hwpe_stream_fifo.sv:76.34-76.40", "9.8e-05, SCOAP 5"]
    ],
@@ -1515,16 +1507,12 @@
    "hwpe_stream_fifo": [
     ["unconnected", "data_in_int [35:0]", "hwpe_stream_fifo.sv:233.39-233.50"],
     ["unconnected", "data_in_int [35:0]", "hwpe_stream_fifo.sv:233.39-233.50"],
-    ["unconnected", "data_in_int [35:0]", "hwpe_stream_fifo.sv:233.39-233.50"],
     ["unconnected", "data_in_int [75:0]", "hwpe_stream_fifo.sv:233.39-233.50"],
     ["unconnected", "data_in_int [75:0]", "hwpe_stream_fifo.sv:233.39-233.50"],
-    ["unconnected", "flags_o [15:0]", "hwpe_stream_fifo.sv:79.34-79.41"],
     ["unconnected", "flags_o [15:0]", "hwpe_stream_fifo.sv:79.34-79.41"],
     ["unconnected", "flags_o [15:0]", "hwpe_stream_fifo.sv:79.34-79.41"],
     ["unused", "flags_o [18:16]", "hwpe_stream_fifo.sv:79.34-79.41"],
     ["unused", "flags_o [19:16]", "hwpe_stream_fifo.sv:79.34-79.41"],
-    ["unused", "flags_o [19:16]", "hwpe_stream_fifo.sv:79.34-79.41"],
-    ["unused", "i [31:0]", "hwpe_stream_fifo.sv:94.17-94.18"],
     ["unused", "i [31:0]", "hwpe_stream_fifo.sv:94.17-94.18"],
     ["unused", "i [31:0]", "hwpe_stream_fifo.sv:94.17-94.18"],
     ["unused", "i [31:0]", "hwpe_stream_fifo.sv:94.17-94.18"],
@@ -1813,14 +1801,18 @@
    ],
    "pa_fdsu_srt_single": [
     ["unreset_control", "fdsu_ex3_result_denorm_round_add_num [9:0]", "pa_fdsu_srt_single.v:47.3-47.39"],
+    ["unreset_self", "fdsu_ex3_result_denorm_round_add_num [9:0]", "pa_fdsu_srt_single.v:47.3-47.39"],
     ["unreset_control", "srt_divisor [19:0]", "pa_fdsu_srt_single.v:117.17-117.28"],
     ["unreset_control", "srt_divisor [23:20]", "pa_fdsu_srt_single.v:117.17-117.28"],
     ["unreset_control", "srt_remainder [0]", "pa_fdsu_srt_single.v:118.17-118.30"],
+    ["unreset_self", "srt_remainder [1:0]", "pa_fdsu_srt_single.v:118.17-118.30"],
     ["unreset_control", "srt_remainder [1]", "pa_fdsu_srt_single.v:118.17-118.30"],
     ["unreset_control", "srt_remainder [20:2]", "pa_fdsu_srt_single.v:118.17-118.30"],
     ["unreset_control", "srt_remainder [29:21]", "pa_fdsu_srt_single.v:118.17-118.30"],
+    ["unreset_self", "srt_remainder [29:21]", "pa_fdsu_srt_single.v:118.17-118.30"],
     ["unreset_control", "srt_remainder [30]", "pa_fdsu_srt_single.v:118.17-118.30"],
-    ["unreset_control", "srt_remainder [31]", "pa_fdsu_srt_single.v:118.17-118.30"]
+    ["unreset_control", "srt_remainder [31]", "pa_fdsu_srt_single.v:118.17-118.30"],
+    ["unreset_self", "srt_remainder [31]", "pa_fdsu_srt_single.v:118.17-118.30"]
    ]
   },
   "xsource": {

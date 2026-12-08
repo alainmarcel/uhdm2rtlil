@@ -2,11 +2,11 @@
  "core": "sonata-system",
  "status": "ok",
  "top": "hyperram",
- "violations": 281,
+ "violations": 290,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 85,
- "rules": {"cdc": 14, "cdcbus": 28, "dftscore": 6, "dftx": 6, "oneclock": 4, "rstenable": 6, "rststyle": 6, "stuck": 16, "testability": 113, "undriven": 3, "unused": 60, "xctrl": 19},
+ "rules": {"cdc": 14, "cdcbus": 28, "dftscore": 6, "dftx": 6, "oneclock": 4, "rstenable": 6, "rststyle": 6, "stuck": 16, "testability": 113, "undriven": 3, "unused": 60, "xctrl": 28},
  "findings": {
   "cdc": {
    "hbmc_tl_port": [
@@ -405,6 +405,7 @@
     ["unreset_control", "base_addr [59:0]", "hyperram_rdbuf.sv:85.32-85.41"],
     ["unreset_control", "woffset [0]", "hyperram_rdbuf.sv:156.34-156.41"],
     ["unreset_control", "woffset [10]", "hyperram_rdbuf.sv:156.34-156.41"],
+    ["unreset_self", "woffset [11:0]", "hyperram_rdbuf.sv:156.34-156.41"],
     ["unreset_control", "woffset [11]", "hyperram_rdbuf.sv:156.34-156.41"],
     ["unreset_control", "woffset [1]", "hyperram_rdbuf.sv:156.34-156.41"],
     ["unreset_control", "woffset [2]", "hyperram_rdbuf.sv:156.34-156.41"],
@@ -418,11 +419,21 @@
    ],
    "hyperram_wrbuf": [
     ["unreset_control", "base_addr_stored [17:0]", "hyperram_wrbuf.sv:93.19-93.35"],
+    ["unreset_self", "base_addr_stored [17:0]", "hyperram_wrbuf.sv:93.19-93.35"],
     ["unreset_control", "burst_len_m1 [2:0]", "hyperram_wrbuf.sv:94.31-94.43"],
+    ["unreset_self", "burst_len_m1 [2:0]", "hyperram_wrbuf.sv:94.31-94.43"],
+    ["unreset_self", "data_stored [31:0]", "hyperram_wrbuf.sv:100.17-100.28"],
     ["unreset_control", "exp_addr [17:0]", "hyperram_wrbuf.sv:96.19-96.27"],
+    ["unreset_self", "exp_addr [17:0]", "hyperram_wrbuf.sv:96.19-96.27"],
     ["unreset_control", "strb_stored [0]", "hyperram_wrbuf.sv:99.17-99.28"],
+    ["unreset_self", "strb_stored [3:0]", "hyperram_wrbuf.sv:99.17-99.28"],
     ["unreset_control", "strb_stored [3:1]", "hyperram_wrbuf.sv:99.17-99.28"],
-    ["unreset_control", "wr_timer [4:0]", "hyperram_wrbuf.sv:92.20-92.28"]
+    ["unreset_control", "wr_timer [4:0]", "hyperram_wrbuf.sv:92.20-92.28"],
+    ["unreset_self", "wr_timer [4:0]", "hyperram_wrbuf.sv:92.20-92.28"]
+   ],
+   "prim_fifo_sync": [
+    ["unreset_self", "gen_normal_fifo.storage [3:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [47:0]", ""]
    ]
   }
  }

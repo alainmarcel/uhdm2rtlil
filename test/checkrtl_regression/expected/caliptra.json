@@ -2,11 +2,11 @@
  "core": "caliptra",
  "status": "ok",
  "top": "caliptra_top",
- "violations": 6094,
+ "violations": 6089,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 36,
- "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "portwidth": 10, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "unused": 1599},
+ "rules": {"cdc": 36, "clkedge": 1, "dead": 80, "depth": 337, "dftclk": 22, "dftrst": 3, "dftscan": 1596, "dftscore": 6, "dftx": 7, "latch": 1, "portwidth": 2, "rdc": 87, "reconv": 23, "rststyle": 282, "stuck": 26, "testability": 1978, "unused": 1599, "xctrl": 3},
  "findings": {
   "cdc": {
    "caliptra_prim_generic_flop": [
@@ -2008,18 +2008,6 @@
    ]
   },
   "portwidth": {
-   "axi_dma_top": [
-    ["output", "m_axi_r_if.araddr [31:0]", "axi_if.sv:24.36-24.42"],
-    ["truncated", "m_axi_r_if.arid [7:0]", "axi_if.sv:29.36-29.40"],
-    ["truncated", "m_axi_r_if.rid [7:0]", "axi_if.sv:41.36-41.39"],
-    ["output", "m_axi_w_if.awaddr [31:0]", "axi_if.sv:48.36-48.42"],
-    ["truncated", "m_axi_w_if.awid [7:0]", "axi_if.sv:53.36-53.40"],
-    ["truncated", "m_axi_w_if.bid [7:0]", "axi_if.sv:72.36-72.39"]
-   ],
-   "axi_sub": [
-    ["truncated", "s_axi_r_if.araddr [31:0]", "axi_if.sv:24.36-24.42"],
-    ["truncated", "s_axi_w_if.awaddr [31:0]", "axi_if.sv:48.36-48.42"]
-   ],
    "kmac_app": [
     ["input", "u_appid_arb.data_i", ""]
    ],
@@ -4366,8 +4354,6 @@
     ["unused", "s_cpuif_wr_ack", "axi_dma_reg.sv:18.21-18.35"]
    ],
    "axi_dma_top": [
-    ["unused", "m_axi_r_if.rid [7:5]", "axi_if.sv:41.36-41.39"],
-    ["unused", "m_axi_w_if.bid [7:5]", "axi_if.sv:72.36-72.39"],
     ["unused", "mb_data [0]", "axi_dma_top.sv:82.36-82.43"],
     ["unused", "mb_data [45:2]", "axi_dma_top.sv:82.36-82.43"],
     ["unused", "r_req_if.clk", "axi_dma_req_if.sv:22.60-22.63"],
@@ -4376,25 +4362,26 @@
     ["unused", "w_req_if.rst_n", "axi_dma_req_if.sv:22.77-22.82"]
    ],
    "axi_mgr_rd": [
-    ["unused", "m_axi_if.rid [4:0]", "axi_if.sv:41.36-41.39"],
+    ["unused", "axi_ctx [57:42]", "axi_mgr_rd.sv:70.17-70.24"],
+    ["unused", "m_axi_if.rid [7:0]", "axi_if.sv:41.36-41.39"],
     ["unused", "m_axi_if.ruser [31:0]", "axi_if.sv:42.36-42.41"],
     ["unused", "req_if.byte_len [11:10]", "axi_dma_req_if.sv:29.34-29.42"],
     ["unused", "req_if.byte_len [1:0]", "axi_dma_req_if.sv:29.34-29.42"]
    ],
    "axi_mgr_wr": [
-    ["unused", "m_axi_if.bid [4:0]", "axi_if.sv:72.36-72.39"],
+    ["unused", "axi_ctx [57:42]", "axi_mgr_wr.sv:70.17-70.24"],
+    ["unused", "m_axi_if.bid [7:0]", "axi_if.sv:72.36-72.39"],
     ["unused", "m_axi_if.buser [31:0]", "axi_if.sv:73.36-73.41"],
     ["unused", "req_if.byte_len [11:10]", "axi_dma_req_if.sv:29.34-29.42"],
     ["unused", "req_if.byte_len [1:0]", "axi_dma_req_if.sv:29.34-29.42"]
    ],
    "axi_sub": [
     ["unused", "last", "axi_sub.sv:62.27-62.31"],
-    ["unused", "s_axi_r_if.araddr [31:19]", "axi_if.sv:24.36-24.42"],
-    ["unused", "s_axi_w_if.awaddr [31:19]", "axi_if.sv:48.36-48.42"],
     ["unused", "size [2:0]", "axi_sub.sv:60.27-60.31"]
    ],
    "axi_sub_rd": [
     ["unused", "dp_xfer_ctx [77:46]", "axi_sub_rd.sv:126.37-126.48"],
+    ["unused", "s_axi_if.araddr [31:19]", "axi_if.sv:24.36-24.42"],
     ["unused", "s_axi_if.arcache [3:0]", "axi_if.sv:31.36-31.43"],
     ["unused", "s_axi_if.arprot [2:0]", "axi_if.sv:32.36-32.42"],
     ["unused", "s_axi_if.arqos [3:0]", "axi_if.sv:33.36-33.41"],
@@ -4402,6 +4389,7 @@
     ["unused", "txn_xfer_ctx[0] [2:1]", "axi_sub_rd.sv:120.26-120.38"]
    ],
    "axi_sub_wr": [
+    ["unused", "s_axi_if.awaddr [31:19]", "axi_if.sv:48.36-48.42"],
     ["unused", "s_axi_if.awcache [3:0]", "axi_if.sv:55.36-55.43"],
     ["unused", "s_axi_if.awlock", "axi_if.sv:54.36-54.42"],
     ["unused", "s_axi_if.awprot [2:0]", "axi_if.sv:56.36-56.42"],
@@ -5199,6 +5187,17 @@
    "el2_veer": [
     ["unused", "dec_tlu_ifu_clk_override", "el2_veer.sv:814.11-814.35"],
     ["unused", "dma_axi_arburst_int [1:0]", "el2_veer.sv:612.34-612.53"]
+   ]
+  },
+  "xctrl": {
+   "aes_clp_reg": [
+    ["unreset_self", "field_storage [538:251]", "aes_clp_reg.sv:623.21-623.34"]
+   ],
+   "caliptra_prim_fifo_sync": [
+    ["unreset_self", "gen_normal_fifo.storage [719:0]", ""]
+   ],
+   "soc_ifc_reg": [
+    ["unreset_self", "field_storage [1004:749]", "soc_ifc_reg.sv:2656.21-2656.34"]
    ]
   }
  }

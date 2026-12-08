@@ -2,11 +2,11 @@
  "core": "veerwolf",
  "status": "ok",
  "top": "veerwolf_core",
- "violations": 1665,
+ "violations": 1670,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 91,
- "rules": {"dead": 47, "depth": 174, "dftscore": 6, "dftx": 4, "fsm": 1, "rststyle": 24, "stuck": 1, "testability": 581, "undriven": 49, "unused": 762, "xctrl": 13, "xsource": 3},
+ "rules": {"dead": 47, "depth": 174, "dftscore": 6, "dftx": 4, "fsm": 1, "rststyle": 24, "stuck": 1, "testability": 581, "undriven": 49, "unused": 762, "xctrl": 18, "xsource": 3},
  "findings": {
   "dead": {
    "el2_dec_decode_ctl": [
@@ -2036,20 +2036,27 @@
   "xctrl": {
    "simple_spi": [
     ["unreset_control", "clkcnt [11:0]", "simple_spi_top.v:239.14-239.20"],
+    ["unreset_self", "clkcnt [11:0]", "simple_spi_top.v:239.14-239.20"],
     ["unreset_control", "tcnt [0]", "simple_spi_top.v:322.13-322.17"],
+    ["unreset_self", "tcnt [1:0]", "simple_spi_top.v:322.13-322.17"],
     ["unreset_control", "tcnt [1]", "simple_spi_top.v:322.13-322.17"]
    ],
    "veerwolf_syscon": [
     ["unreset_control", "irq_timer_cnt [31:0]", "veerwolf_syscon.v:61.17-61.30"],
     ["unreset_control", "irq_timer_en", "veerwolf_syscon.v:60.11-60.23"],
     ["unreset_control", "mtime [0]", "veerwolf_syscon.v:48.22-48.27"],
+    ["unreset_self", "mtime [63:0]", "veerwolf_syscon.v:48.22-48.27"],
     ["unreset_control", "mtime [63:1]", "veerwolf_syscon.v:48.22-48.27"],
     ["unreset_control", "mtimecmp [63:0]", "veerwolf_syscon.v:49.22-49.30"],
     ["unreset_control", "o_wb_ack", "veerwolf_syscon.v:46.21-46.29"],
+    ["unreset_self", "o_wb_ack", "veerwolf_syscon.v:46.21-46.29"],
     ["unreset_control", "sw_irq3_edge", "veerwolf_syscon.v:52.11-52.23"],
     ["unreset_control", "sw_irq3_timer", "veerwolf_syscon.v:54.11-54.24"],
     ["unreset_control", "sw_irq4_edge", "veerwolf_syscon.v:56.11-56.23"],
     ["unreset_control", "sw_irq4_timer", "veerwolf_syscon.v:58.11-58.24"]
+   ],
+   "wb_mem_wrapper": [
+    ["unreset_self", "o_wb_ack", "wb_mem_wrapper.v:38.23-38.31"]
    ]
   },
   "xsource": {

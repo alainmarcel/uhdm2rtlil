@@ -2,11 +2,11 @@
  "core": "cv32e40s",
  "status": "ok",
  "top": "cv32e40s_core",
- "violations": 773,
+ "violations": 763,
  "waived": 0,
  "max_violations": 1000,
- "dft_score": 42,
- "rules": {"depth": 26, "dftclk": 2, "dftscan": 139, "dftscore": 6, "portwidth": 4, "rststyle": 8, "stuck": 2, "testability": 278, "unused": 307, "xsource": 1},
+ "dft_score": 43,
+ "rules": {"depth": 26, "dftclk": 2, "dftscan": 139, "dftscore": 6, "rststyle": 8, "stuck": 2, "testability": 278, "unused": 302},
  "findings": {
   "depth": {
    "cv32e40s_alert": [
@@ -284,7 +284,7 @@
     ["module", "debug_fsm_cs [0]", "cv32e40s_controller_fsm.sv:137.17-137.29", "score 16, rank 1 of 66, 25 of 25 flip-flop bits are off scan (dftclk 25, dftrst 0, dftx 0), controllability 0.42, observability 0.23"]
    ],
    "cv32e40s_core": [
-    ["design", "clk_i", "cv32e40s_core.sv:57.41-57.46", "score 42, scan 0.00 (3 of 3495 bits), controllability 0.92, observability 0.77, modules 66"]
+    ["design", "clk_i", "cv32e40s_core.sv:57.41-57.46", "score 43, scan 0.00 (3 of 3495 bits), controllability 0.92, observability 0.77, modules 66"]
    ],
    "cv32e40s_div": [
     ["module", "cnt_q [0]", "cv32e40s_div.sv:88.15-88.20", "score 28, rank 4 of 66, 107 of 107 flip-flop bits are off scan (dftclk 107, dftrst 0, dftx 0), controllability 0.83, observability 0.27"]
@@ -297,16 +297,6 @@
    ],
    "cv32e40s_sequencer": [
     ["module", "instr_cnt_q [0]", "cv32e40s_sequencer.sv:65.24-65.35", "score 31, rank 5 of 66, 8 of 8 flip-flop bits are off scan (dftclk 8, dftrst 0, dftx 0), controllability 0.72, observability 0.52"]
-   ]
-  },
-  "portwidth": {
-   "cv32e40s_controller": [
-    ["truncated", "m_c_obi_data_if.req_payload [88:0]", "cv32e40s_if_c_obi.sv:35.32-35.43"],
-    ["truncated", "m_c_obi_data_if.resp_payload [40:0]", "cv32e40s_if_c_obi.sv:38.32-38.44"]
-   ],
-   "cv32e40s_load_store_unit": [
-    ["truncated", "m_c_obi_data_if.req_payload [88:0]", "cv32e40s_if_c_obi.sv:35.32-35.43"],
-    ["truncated", "m_c_obi_data_if.resp_payload [40:0]", "cv32e40s_if_c_obi.sv:38.32-38.44"]
    ]
   },
   "rststyle": {
@@ -723,10 +713,6 @@
     ["unused", "xsecure_ctrl_i [128:4]", "cv32e40s_compressed_decoder.sv:36.25-36.39"],
     ["unused", "xsecure_ctrl_i [2:0]", "cv32e40s_compressed_decoder.sv:36.25-36.39"]
    ],
-   "cv32e40s_controller": [
-    ["unused", "m_c_obi_data_if.req_payload [88:52]", "cv32e40s_if_c_obi.sv:35.32-35.43"],
-    ["unused", "m_c_obi_data_if.resp_payload [40]", "cv32e40s_if_c_obi.sv:38.32-38.44"]
-   ],
    "cv32e40s_controller_bypass": [
     ["unused", "csr_en_raw_id_i", "cv32e40s_controller_bypass.sv:50.23-50.38"],
     ["unused", "ex_wb_pipe_i [12:8]", "cv32e40s_controller_bypass.sv:45.23-45.35"],
@@ -788,8 +774,8 @@
     ["unused", "irq_clic_level_i [7:0]", "cv32e40s_controller_fsm.sv:89.23-89.39"],
     ["unused", "irq_clic_priv_i [1:0]", "cv32e40s_controller_fsm.sv:90.23-90.38"],
     ["unused", "lsu_valid_wb_i", "cv32e40s_controller_fsm.sv:79.23-79.37"],
-    ["unused", "m_c_obi_data_if.req_payload [51:0]", "cv32e40s_if_c_obi.sv:35.32-35.43"],
-    ["unused", "m_c_obi_data_if.resp_payload [39:0]", "cv32e40s_if_c_obi.sv:38.32-38.44"],
+    ["unused", "m_c_obi_data_if.req_payload [88:0]", "cv32e40s_if_c_obi.sv:35.32-35.43"],
+    ["unused", "m_c_obi_data_if.resp_payload [40:0]", "cv32e40s_if_c_obi.sv:38.32-38.44"],
     ["unused", "m_c_obi_data_if.s_gnt [1:0]", "cv32e40s_if_c_obi.sv:34.32-34.37"],
     ["unused", "m_c_obi_data_if.s_req [1:0]", "cv32e40s_if_c_obi.sv:33.32-33.37"],
     ["unused", "m_c_obi_data_if.s_rvalid [1:0]", "cv32e40s_if_c_obi.sv:37.32-37.40"],
@@ -892,10 +878,6 @@
     ["unused", "scan_cg_en_i", "cv32e40s_csr.sv:19.30-19.42"],
     ["unused", "wr_data_i [0]", "cv32e40s_csr.sv:21.30-21.39"]
    ],
-   "cv32e40s_data_obi_interface": [
-    ["unused", "trans_i [55:52]", "cv32e40s_data_obi_interface.sv:49.24-49.31"],
-    ["unused", "trans_i [88:57]", "cv32e40s_data_obi_interface.sv:49.24-49.31"]
-   ],
    "cv32e40s_debug_triggers": [
     ["unused", "ctrl_fsm_i [103:12]", "cv32e40s_debug_triggers.sv:72.23-72.33"],
     ["unused", "ctrl_fsm_i [140:106]", "cv32e40s_debug_triggers.sv:72.23-72.33"],
@@ -976,7 +958,6 @@
     ["unused", "id_ex_pipe_i [246:172]", "cv32e40s_load_store_unit.sv:49.23-49.35"],
     ["unused", "id_ex_pipe_i [351:343]", "cv32e40s_load_store_unit.sv:49.23-49.35"],
     ["unused", "id_ex_pipe_i [6:0]", "cv32e40s_load_store_unit.sv:49.23-49.35"],
-    ["unused", "m_c_obi_data_if.resp_payload [40]", "cv32e40s_if_c_obi.sv:38.32-38.44"],
     ["unused", "rdata_aligned [63:32]", "cv32e40s_load_store_unit.sv:332.16-332.29"],
     ["unused", "resp [34]", "cv32e40s_load_store_unit.sv:121.19-121.23"],
     ["unused", "resp [40:36]", "cv32e40s_load_store_unit.sv:121.19-121.23"],
@@ -1078,11 +1059,6 @@
     ["unused", "mpu_resp_i [31:0]", "cv32e40s_wpt.sv:46.27-46.37"],
     ["unused", "mpu_resp_i [34]", "cv32e40s_wpt.sv:46.27-46.37"],
     ["unused", "mpu_resp_i [40:36]", "cv32e40s_wpt.sv:46.27-46.37"]
-   ]
-  },
-  "xsource": {
-   "cv32e40s_data_obi_interface": [
-    ["cell", "m_c_obi_data_if.req_payload [13:10]", "cv32e40s_if_c_obi.sv:35.32-35.43"]
    ]
   }
  }

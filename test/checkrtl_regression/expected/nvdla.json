@@ -2,11 +2,11 @@
  "core": "nvdla",
  "status": "ok",
  "top": "NV_NVDLA_partition_p",
- "violations": 35315,
+ "violations": 35413,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 36,
- "rules": {"combloop": 4, "dead": 54, "depth": 3, "dftclk": 103, "dftlatch": 480, "dftrst": 2, "dftscan": 13459, "dftscore": 6, "dftx": 410, "latch": 489, "multidriven": 14, "portwidth": 5, "rstclk": 1, "rstglitch": 1, "rststyle": 38, "testability": 1745, "undriven": 1, "unused": 2706, "xctrl": 15375, "xsource": 419},
+ "rules": {"combloop": 4, "dead": 54, "depth": 3, "dftclk": 103, "dftlatch": 480, "dftrst": 2, "dftscan": 13459, "dftscore": 6, "dftx": 410, "latch": 489, "multidriven": 14, "portwidth": 5, "rstclk": 1, "rstglitch": 1, "rststyle": 38, "testability": 1745, "undriven": 1, "unused": 2706, "xctrl": 15473, "xsource": 419},
  "findings": {
   "combloop": {
    "SDP_X_mgc_out_fifo_wait_core_v9": [
@@ -5482,6 +5482,9 @@
     ["unreset_control", "mac2accu_mode_d1 [6]", "NV_NVDLA_RT_cmac_a2cacc.v:102.14-102.30"],
     ["unreset_control", "mac2accu_mode_d1 [7]", "NV_NVDLA_RT_cmac_a2cacc.v:102.14-102.30"]
    ],
+   "NV_NVDLA_SDP_BRDMA_EG_RO_pipe_p1": [
+    ["unreset_self", "p1_pipe_data [256:0]", "NV_NVDLA_SDP_BRDMA_EG_ro.v:872.16-872.28"]
+   ],
    "NV_NVDLA_SDP_BRDMA_EG_pipe_p1": [
     ["unreset_control", "p1_pipe_data [0]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
     ["unreset_control", "p1_pipe_data [100]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
@@ -5942,6 +5945,7 @@
     ["unreset_control", "p1_pipe_data [510]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
     ["unreset_control", "p1_pipe_data [511]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
     ["unreset_control", "p1_pipe_data [512]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
+    ["unreset_self", "p1_pipe_data [513:0]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
     ["unreset_control", "p1_pipe_data [513]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
     ["unreset_control", "p1_pipe_data [51]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
     ["unreset_control", "p1_pipe_data [52]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
@@ -5996,7 +6000,8 @@
     ["unreset_control", "p1_pipe_data [97]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
     ["unreset_control", "p1_pipe_data [98]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
     ["unreset_control", "p1_pipe_data [99]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
-    ["unreset_control", "p1_pipe_data [9]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"]
+    ["unreset_control", "p1_pipe_data [9]", "NV_NVDLA_SDP_BRDMA_eg.v:2643.16-2643.28"],
+    ["unreset_self", "p1_skid_data [513:0]", "NV_NVDLA_SDP_BRDMA_eg.v:2651.16-2651.28"]
    ],
    "NV_NVDLA_SDP_BRDMA_EG_pipe_p2": [
     ["unreset_control", "p2_pipe_data [0]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
@@ -6458,6 +6463,7 @@
     ["unreset_control", "p2_pipe_data [510]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
     ["unreset_control", "p2_pipe_data [511]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
     ["unreset_control", "p2_pipe_data [512]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
+    ["unreset_self", "p2_pipe_data [513:0]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
     ["unreset_control", "p2_pipe_data [513]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
     ["unreset_control", "p2_pipe_data [51]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
     ["unreset_control", "p2_pipe_data [52]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
@@ -6472,11 +6478,7 @@
     ["unreset_control", "p2_pipe_data [60]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
     ["unreset_control", "p2_pipe_data [61]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
     ["unreset_control", "p2_pipe_data [62]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
-    ["unreset_control", "p2_pipe_data [63]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
-    ["unreset_control", "p2_pipe_data [64]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
-    ["unreset_control", "p2_pipe_data [65]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
-    ["unreset_control", "p2_pipe_data [66]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"],
-    ["unreset_control", "p2_pipe_data [67]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"]
+    ["unreset_control", "p2_pipe_data [63]", "NV_NVDLA_SDP_BRDMA_eg.v:2852.16-2852.28"]
    ]
   },
   "xsource": {

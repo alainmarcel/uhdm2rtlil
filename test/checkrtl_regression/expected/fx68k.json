@@ -2,11 +2,11 @@
  "core": "fx68k",
  "status": "ok",
  "top": "fx68k",
- "violations": 450,
+ "violations": 454,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 65,
- "rules": {"dftscore": 6, "dftx": 21, "rstenable": 20, "testability": 95, "unused": 32, "xctrl": 256, "xsource": 20},
+ "rules": {"dftscore": 6, "dftx": 21, "rstenable": 20, "testability": 95, "unused": 32, "xctrl": 260, "xsource": 20},
  "findings": {
   "dftscore": {
    "busArbiter": [
@@ -454,6 +454,7 @@
     ["unreset_control", "preDbl [8]", "fx68k.sv:1398.21-1398.27"],
     ["unreset_control", "preDbl [9]", "fx68k.sv:1398.21-1398.27"],
     ["unreset_control", "prenLatch [15:0]", "fx68k.sv:1618.15-1618.24"],
+    ["unreset_self", "prenLatch [15:0]", "fx68k.sv:1618.15-1618.24"],
     ["unreset_control", "rxIsAreg", "fx68k.sv:1242.8-1242.16"],
     ["unreset_control", "ryIsAreg", "fx68k.sv:1242.18-1242.26"]
    ],
@@ -471,6 +472,7 @@
     ["unreset_control", "Ird [7]", "fx68k.sv:307.22-307.25"],
     ["unreset_control", "Vpai", "fx68k.sv:210.6-210.10"],
     ["unreset_control", "eCntr [3:0]", "fx68k.sv:469.12-469.17"],
+    ["unreset_self", "eCntr [3:0]", "fx68k.sv:469.12-469.17"],
     ["unreset_control", "iBusErr", "fx68k.sv:345.16-345.23"],
     ["unreset_control", "iIpl [2:0]", "fx68k.sv:209.18-209.22"],
     ["unreset_control", "inl [2:0]", "fx68k.sv:414.12-414.15"],
@@ -504,6 +506,7 @@
     ["unreset_control", "alue [13]", "fx68kAlu.sv:40.20-40.24"],
     ["unreset_control", "alue [14]", "fx68kAlu.sv:40.20-40.24"],
     ["unreset_control", "alue [15]", "fx68kAlu.sv:40.20-40.24"],
+    ["unreset_self", "alue [15]", "fx68kAlu.sv:40.20-40.24"],
     ["unreset_control", "alue [1]", "fx68kAlu.sv:40.20-40.24"],
     ["unreset_control", "alue [2]", "fx68kAlu.sv:40.20-40.24"],
     ["unreset_control", "alue [3]", "fx68kAlu.sv:40.20-40.24"],
@@ -530,6 +533,7 @@
     ["unreset_control", "oper [4:0]", "fx68kAlu.sv:91.12-91.16"],
     ["unreset_control", "pswCcr [1:0]", "fx68kAlu.sv:66.12-66.18"],
     ["unreset_control", "pswCcr [3]", "fx68kAlu.sv:66.12-66.18"],
+    ["unreset_self", "pswCcr [4:0]", "fx68kAlu.sv:66.12-66.18"],
     ["unreset_control", "pswCcr [4]", "fx68kAlu.sv:66.12-66.18"],
     ["unreset_control", "rIrd8", "fx68kAlu.sv:118.6-118.11"],
     ["unreset_control", "row [0]", "fx68kAlu.sv:85.13-85.16"],

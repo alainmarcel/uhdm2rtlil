@@ -2,11 +2,11 @@
  "core": "black-parrot",
  "status": "ok",
  "top": "bp_processor",
- "violations": 3402,
+ "violations": 3403,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 73,
- "rules": {"dead": 5, "depth": 118, "dftclk": 1, "dftlatch": 2, "dftscan": 3, "dftscore": 6, "dftx": 26, "portwidth": 2, "stuck": 1, "testability": 1444, "undriven": 3, "unused": 1555, "xctrl": 221, "xsource": 15},
+ "rules": {"dead": 5, "depth": 118, "dftclk": 1, "dftlatch": 2, "dftscan": 3, "dftscore": 6, "dftx": 26, "portwidth": 2, "stuck": 1, "testability": 1444, "undriven": 3, "unused": 1555, "xctrl": 222, "xsource": 15},
  "findings": {
   "dead": {
    "bp_be_dcache": [
@@ -2623,6 +2623,7 @@
    "bp_be_detector": [
     ["unreset_control", "dep_status_r [14]", "bp_be_detector.sv:72.28-72.40"],
     ["unreset_control", "dep_status_r [16]", "bp_be_detector.sv:72.28-72.40"],
+    ["unreset_self", "dep_status_r [16]", "bp_be_detector.sv:72.28-72.40"],
     ["unreset_control", "dep_status_r [20]", "bp_be_detector.sv:72.28-72.40"],
     ["unreset_control", "dep_status_r [4:0]", "bp_be_detector.sv:72.28-72.40"]
    ],

@@ -2,11 +2,11 @@
  "core": "earlgrey",
  "status": "ok",
  "top": "top_earlgrey",
- "violations": 13963,
+ "violations": 14020,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 42,
- "rules": {"cdc": 1711, "cdcbus": 207, "clkdata": 1, "dead": 93, "depth": 929, "dftclk": 18, "dftpulse": 1, "dftrst": 7, "dftscan": 3405, "dftscore": 6, "dftx": 58, "fsm": 5, "multidriven": 1, "oneclock": 11, "portwidth": 10, "rdc": 129, "reconv": 1082, "rstenable": 5, "rststyle": 296, "rstsync": 7, "testability": 4929, "unused": 1026, "xctrl": 23, "xsource": 3},
+ "rules": {"cdc": 1711, "cdcbus": 207, "clkdata": 1, "dead": 93, "depth": 929, "dftclk": 18, "dftpulse": 1, "dftrst": 7, "dftscan": 3405, "dftscore": 6, "dftx": 58, "fsm": 5, "multidriven": 1, "oneclock": 11, "portwidth": 10, "rdc": 129, "reconv": 1082, "rstenable": 5, "rststyle": 296, "rstsync": 7, "testability": 4929, "unused": 1026, "xctrl": 80, "xsource": 3},
  "findings": {
   "cdc": {
    "adc_ctrl_reg_top": [
@@ -8749,6 +8749,13 @@
    ]
   },
   "xctrl": {
+   "csrng_state_db": [
+    ["unreset_self", "state_q [1253:0]", "csrng_state_db.sv:70.31-70.38"]
+   ],
+   "edn_core": [
+    ["unreset_self", "csrng_hw_cmd_ack_q", "edn_core.sv:214.39-214.57"],
+    ["unreset_self", "csrng_hw_cmd_ack_q", "edn_core.sv:214.39-214.57"]
+   ],
    "otbn_alu_bignum": [
     ["unreset_control", "mod_intg_q [126]", "otbn_alu_bignum.sv:434.32-434.42"],
     ["unreset_control", "mod_intg_q [148:127]", "otbn_alu_bignum.sv:434.32-434.42"],
@@ -8756,6 +8763,7 @@
     ["unreset_control", "mod_intg_q [226:195]", "otbn_alu_bignum.sv:434.32-434.42"],
     ["unreset_control", "mod_intg_q [265:234]", "otbn_alu_bignum.sv:434.32-434.42"],
     ["unreset_control", "mod_intg_q [304:273]", "otbn_alu_bignum.sv:434.32-434.42"],
+    ["unreset_self", "mod_intg_q [311:0]", "otbn_alu_bignum.sv:434.32-434.42"],
     ["unreset_control", "mod_intg_q [31:0]", "otbn_alu_bignum.sv:434.32-434.42"]
    ],
    "otbn_controller": [
@@ -8766,23 +8774,84 @@
     ["unreset_control", "sec_wipe_wdr_addr_q [4:0]", "otbn_core.sv:335.30-335.49"]
    ],
    "otbn_instruction_fetch": [
-    ["unreset_control", "insn_prefetch_addr [13:0]", "otbn_instruction_fetch.sv:83.29-83.47"]
+    ["unreset_control", "insn_prefetch_addr [13:0]", "otbn_instruction_fetch.sv:83.29-83.47"],
+    ["unreset_self", "insn_prefetch_addr [13:0]", "otbn_instruction_fetch.sv:83.29-83.47"]
+   ],
+   "otbn_kmac_if": [
+    ["unreset_self", "ispr_kmac_data_s0_q [311:0]", "otbn_kmac_if.sv:180.25-180.44"],
+    ["unreset_self", "ispr_kmac_data_s1_q [311:0]", "otbn_kmac_if.sv:181.25-181.44"]
    ],
    "otbn_mac_bignum": [
     ["unreset_control", "acc_intg_q [109:105]", "otbn_mac_bignum.sv:159.34-159.44"],
     ["unreset_control", "acc_intg_q [147:117]", "otbn_mac_bignum.sv:159.34-159.44"],
     ["unreset_control", "acc_intg_q [148]", "otbn_mac_bignum.sv:159.34-159.44"],
+    ["unreset_self", "acc_intg_q [148]", "otbn_mac_bignum.sv:159.34-159.44"],
     ["unreset_control", "acc_intg_q [187:156]", "otbn_mac_bignum.sv:159.34-159.44"],
+    ["unreset_self", "acc_intg_q [187:156]", "otbn_mac_bignum.sv:159.34-159.44"],
     ["unreset_control", "acc_intg_q [226:195]", "otbn_mac_bignum.sv:159.34-159.44"],
+    ["unreset_self", "acc_intg_q [226:195]", "otbn_mac_bignum.sv:159.34-159.44"],
     ["unreset_control", "acc_intg_q [265:234]", "otbn_mac_bignum.sv:159.34-159.44"],
+    ["unreset_self", "acc_intg_q [265:234]", "otbn_mac_bignum.sv:159.34-159.44"],
     ["unreset_control", "acc_intg_q [304:273]", "otbn_mac_bignum.sv:159.34-159.44"],
+    ["unreset_self", "acc_intg_q [304:273]", "otbn_mac_bignum.sv:159.34-159.44"],
     ["unreset_control", "tmp_intg_q [0]", "otbn_mac_bignum.sv:230.35-230.45"],
+    ["unreset_self", "tmp_intg_q [31:0]", "otbn_mac_bignum.sv:230.35-230.45"],
     ["unreset_control", "tmp_intg_q [31:5]", "otbn_mac_bignum.sv:230.35-230.45"],
     ["unreset_control", "tmp_intg_q [4:1]", "otbn_mac_bignum.sv:230.35-230.45"],
-    ["unreset_control", "tmp_intg_q [70:39]", "otbn_mac_bignum.sv:230.35-230.45"]
+    ["unreset_control", "tmp_intg_q [70:39]", "otbn_mac_bignum.sv:230.35-230.45"],
+    ["unreset_self", "tmp_intg_q [70:39]", "otbn_mac_bignum.sv:230.35-230.45"]
+   ],
+   "otbn_mai": [
+    ["unreset_self", "ispr_mai_in0_s0_q [311:0]", "otbn_mai.sv:191.44-191.61"],
+    ["unreset_self", "ispr_mai_in0_s1_q [311:0]", "otbn_mai.sv:192.44-192.61"],
+    ["unreset_self", "ispr_mai_in1_s0_q [311:0]", "otbn_mai.sv:193.44-193.61"],
+    ["unreset_self", "ispr_mai_in1_s1_q [311:0]", "otbn_mai.sv:194.44-194.61"]
    ],
    "prim_edn_req": [
     ["unreset_control", "gen_rep_chk.word_data_q [31:0]", ""]
+   ],
+   "prim_fifo_sync": [
+    ["unreset_self", "gen_normal_fifo.storage [1023:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [1151:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [1154:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [11:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [135:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [155:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [15:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [19:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [19:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [1:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [2047:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [227:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [255:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [255:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [255:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [257:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [2591:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [25:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [29:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [31:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [39:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [3:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [3:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [415:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [4255:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [47:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [511:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [623:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [63:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [67:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [719:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [79:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [7:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [81:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [95:0]", ""],
+    ["unreset_self", "gen_normal_fifo.storage [9:0]", ""]
+   ],
+   "spi_p2s": [
+    ["unreset_self", "out_shift [7:0]", "spi_p2s.sv:53.14-53.23"]
    ]
   },
   "xsource": {

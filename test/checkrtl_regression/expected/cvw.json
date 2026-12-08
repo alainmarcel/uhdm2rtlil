@@ -2,11 +2,11 @@
  "core": "cvw",
  "status": "ok",
  "top": "wallypipelinedsoc_cfg",
- "violations": 1768,
+ "violations": 1781,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 85,
- "rules": {"clkedge": 1, "dead": 3, "depth": 128, "dftscore": 6, "dftx": 6, "portwidth": 3, "rstenable": 4, "rststyle": 2, "stuck": 6, "testability": 1105, "undriven": 5, "unused": 443, "xctrl": 30, "xsource": 26},
+ "rules": {"clkedge": 1, "dead": 3, "depth": 128, "dftscore": 6, "dftx": 6, "portwidth": 3, "rstenable": 4, "rststyle": 2, "stuck": 6, "testability": 1105, "undriven": 5, "unused": 443, "xctrl": 43, "xsource": 26},
  "findings": {
   "clkedge": {
    "spi_controller": [
@@ -2162,29 +2162,44 @@
    ]
   },
   "xctrl": {
+   "RASPredictor": [
+    ["unreset_self", "memory [1023:0]", "RASPredictor.sv:47.43-47.49"]
+   ],
    "cacheway": [
     ["unreset_control", "DirtyBits [63:0]", "cacheway.sv:62.38-62.47"],
+    ["unreset_self", "DirtyBits [63:0]", "cacheway.sv:62.38-62.47"],
     ["unreset_control", "ValidBits [63:0]", "cacheway.sv:61.38-61.47"],
     ["unreset_control", "ValidBits [63:0]", "cacheway.sv:61.38-61.47"],
+    ["unreset_self", "ValidBits [63:0]", "cacheway.sv:61.38-61.47"],
+    ["unreset_self", "ValidBits [63:0]", "cacheway.sv:61.38-61.47"],
     ["unreset_control", "ValidWay", "cacheway.sv:56.39-56.47"],
     ["unreset_control", "ValidWay", "cacheway.sv:56.39-56.47"]
    ],
    "clint_apb": [
+    ["unreset_self", "MSIP", "clint_apb.sv:50.31-50.35"],
     ["unreset_control", "MTIME [0]", "clint_apb.sv:41.23-41.28"],
-    ["unreset_control", "MTIME [63:1]", "clint_apb.sv:41.23-41.28"]
+    ["unreset_self", "MTIME [63:0]", "clint_apb.sv:41.23-41.28"],
+    ["unreset_control", "MTIME [63:1]", "clint_apb.sv:41.23-41.28"],
+    ["unreset_self", "MTIMECMP [63:0]", "clint_apb.sv:53.16-53.24"]
    ],
    "fdivsqrtfsm": [
-    ["unreset_control", "step [3:0]", "fdivsqrtfsm.sv:51.24-51.28"]
+    ["unreset_control", "step [3:0]", "fdivsqrtfsm.sv:51.24-51.28"],
+    ["unreset_self", "step [3:0]", "fdivsqrtfsm.sv:51.24-51.28"]
    ],
    "spi_controller": [
     ["unreset_control", "BitNum [0]", "spi_controller.sv:81.15-81.21"],
     ["unreset_control", "BitNum [1]", "spi_controller.sv:81.15-81.21"],
     ["unreset_control", "BitNum [2]", "spi_controller.sv:81.15-81.21"],
+    ["unreset_self", "BitNum [3:0]", "spi_controller.sv:81.15-81.21"],
     ["unreset_control", "BitNum [3]", "spi_controller.sv:81.15-81.21"],
     ["unreset_control", "DelayCounter [7:0]", "spi_controller.sv:109.15-109.27"],
+    ["unreset_self", "DelayCounter [7:0]", "spi_controller.sv:109.15-109.27"],
     ["unreset_control", "DivCounter [11:0]", "spi_controller.sv:70.22-70.32"],
+    ["unreset_self", "DivCounter [11:0]", "spi_controller.sv:70.22-70.32"],
     ["unreset_control", "SCK", "spi_controller.sv:71.22-71.25"],
-    ["unreset_control", "SPICLK", "spi_controller.sv:57.22-57.28"]
+    ["unreset_self", "SCK", "spi_controller.sv:71.22-71.25"],
+    ["unreset_control", "SPICLK", "spi_controller.sv:57.22-57.28"],
+    ["unreset_self", "SPICLK", "spi_controller.sv:57.22-57.28"]
    ],
    "uartPC16550D": [
     ["unreset_control", "CTSb2", "uartPC16550D.sv:77.30-77.35"],

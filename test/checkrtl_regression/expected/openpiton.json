@@ -2,11 +2,11 @@
  "core": "openpiton",
  "status": "ok",
  "top": "chip",
- "violations": 45024,
+ "violations": 45087,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 36,
- "rules": {"cdc": 65, "dead": 11, "depth": 1152, "dftclk": 64, "dftlatch": 2, "dftrst": 2, "dftscan": 39366, "dftscore": 6, "dftx": 71, "fsm": 2, "latch": 3, "oneclock": 3, "reconv": 33, "rstenable": 2, "rstsync": 2, "stuck": 1, "testability": 497, "undriven": 33, "unused": 863, "xctrl": 2829, "xsource": 17},
+ "rules": {"cdc": 65, "dead": 11, "depth": 1152, "dftclk": 64, "dftlatch": 2, "dftrst": 2, "dftscan": 39366, "dftscore": 6, "dftx": 71, "fsm": 2, "latch": 3, "oneclock": 3, "reconv": 33, "rstenable": 2, "rstsync": 2, "stuck": 1, "testability": 497, "undriven": 33, "unused": 863, "xctrl": 2892, "xsource": 17},
  "findings": {
   "cdc": {
    "async_fifo": [
