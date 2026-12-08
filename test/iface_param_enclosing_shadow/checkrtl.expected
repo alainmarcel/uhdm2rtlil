@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 3
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.a_if.data [7:0]  [unconnected]  dut.sv:8.24-8.28
+        wire is neither driven nor used (8 bits)
+    2. dut.b_if.data [7:0]  [unconnected]  dut.sv:8.24-8.28
+        wire is neither driven nor used (8 bits)
+    3. dut.c_if.data [7:0]  [unconnected]  dut.sv:8.24-8.28
+        wire is neither driven nor used (8 bits)
+
+Summary
+  rule           violations   waived
+  unused                  3        0
+  total                   3        0
+==== end of checkrtl report ====
