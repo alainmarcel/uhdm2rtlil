@@ -2,11 +2,11 @@
  "core": "earlgrey-surelog",
  "status": "ok",
  "top": "top_earlgrey",
- "violations": 5429,
- "waived": 1149,
+ "violations": 5569,
+ "waived": 756,
  "max_violations": 1000,
  "dft_score": 42,
- "rules": {"cdc": 933, "cdcbus": 514, "clkgate": 2, "dead": 45, "depth": 191, "dftclk": 18, "dftnoreset": 111, "dftpulse": 2, "dftrst": 2, "dftscan": 1583, "dftscore": 6, "dftx": 45, "fsm": 2, "oneclock": 12, "portwidth": 2, "rdc": 38, "reconv": 89, "rststyle": 165, "rstsync": 4, "stuck": 2, "testability": 2415, "unused": 382, "xctrl": 13, "xsource": 2},
+ "rules": {"cdc": 679, "cdcbus": 514, "clkgate": 2, "dead": 45, "depth": 191, "dftclk": 18, "dftnoreset": 111, "dftpulse": 2, "dftrst": 2, "dftscan": 1583, "dftscore": 6, "dftx": 45, "fsm": 2, "oneclock": 12, "portwidth": 2, "rdc": 39, "reconv": 89, "rststyle": 165, "rstsync": 4, "stuck": 2, "testability": 2415, "unused": 382, "xctrl": 13, "xsource": 2},
  "findings": {
   "cdc": {
    "alert_handler_accu": [
@@ -20,78 +20,49 @@
     ["logic", "cnt_q [23:0]", "alert_handler_ping_timer.sv:108.34-108.39"],
     ["logic", "state_q [1:0]", "alert_handler_ping_timer.sv:121.20-121.27"]
    ],
-   "dm_csrs": [
-    ["logic", "abstractauto_q [31:0]", "dm_csrs.sv:166.39-166.53", "waived"],
-    ["logic", "cmd_valid_q", "dm_csrs.sv:165.36-165.47", "waived"],
-    ["logic", "cmderr_q [2:0]", "dm_csrs.sv:163.33-163.41", "waived"],
-    ["logic", "command_q [31:0]", "dm_csrs.sv:164.34-164.43", "waived"],
-    ["logic", "data_q [63:0]", "dm_csrs.sv:174.43-174.49", "waived"],
-    ["logic", "dmcontrol_q [0]", "dm_csrs.sv:161.36-161.47", "waived"],
-    ["logic", "dmcontrol_q [1]", "dm_csrs.sv:161.36-161.47", "waived"],
-    ["logic", "dmcontrol_q [25:6]", "dm_csrs.sv:161.36-161.47", "waived"],
-    ["logic", "dmcontrol_q [31:30]", "dm_csrs.sv:161.36-161.47", "waived"],
-    ["logic", "havereset_q", "dm_csrs.sv:171.36-171.47", "waived"],
-    ["logic", "progbuf_q [255:0]", "dm_csrs.sv:173.48-173.57", "waived"],
-    ["logic", "sbaddr_q [63:0]", "dm_csrs.sv:168.33-168.41", "waived"],
-    ["logic", "sbcs_q [16:12]", "dm_csrs.sv:167.31-167.37", "waived"],
-    ["logic", "sbcs_q [20]", "dm_csrs.sv:167.31-167.37", "waived"],
-    ["logic", "sbcs_q [28:22]", "dm_csrs.sv:167.31-167.37", "waived"],
-    ["logic", "sbdata_q [63:0]", "dm_csrs.sv:169.33-169.41", "waived"]
-   ],
-   "dm_mem": [
-    ["logic", "resuming_q", "dm_mem.sv:87.35-87.45", "waived"]
-   ],
-   "dm_sba": [
-    ["logic", "state_q [2:0]", "dm_sba.sv:56.20-56.27", "waived"]
-   ],
-   "dmi_jtag": [
-    ["logic", "data_q [31:0]", "dmi_jtag.sv:78.24-78.30", "waived"]
-   ],
    "flash_ctrl": [
-    ["logic", "adapter_rvalid", "flash_ctrl.sv:182.9-182.23", "waived"]
+    ["logic", "adapter_rvalid", "flash_ctrl.sv:182.9-182.23"]
    ],
    "flash_ctrl_arb": [
-    ["logic", "state_q [1:0]", "flash_ctrl_arb.sv:93.11-93.18", "waived"]
+    ["logic", "state_q [1:0]", "flash_ctrl_arb.sv:93.11-93.18"]
    ],
    "flash_ctrl_lcmgr": [
-    ["logic", "addr_cnt_q [2:0]", "flash_ctrl_lcmgr.sv:109.28-109.38", "waived"],
-    ["logic", "beat_cnt", "flash_ctrl_lcmgr.sv:451.28-451.36", "waived"],
-    ["logic", "err_sts [3:0]", "flash_ctrl_lcmgr.sv:103.24-103.31", "waived"],
-    ["logic", "rma_state_q [2:0]", "flash_ctrl_lcmgr.sv:467.28-467.39", "waived"],
-    ["logic", "seed_cnt_q [1:0]", "flash_ctrl_lcmgr.sv:108.28-108.38", "waived"],
-    ["logic", "seeds_q [511:0]", "flash_ctrl_lcmgr.sv:86.53-86.60", "waived"],
-    ["logic", "validate_q", "flash_ctrl_lcmgr.sv:107.9-107.19", "waived"],
-    ["logic", "word_cnt [9:0]", "flash_ctrl_lcmgr.sv:450.28-450.36", "waived"]
+    ["logic", "addr_cnt_q [2:0]", "flash_ctrl_lcmgr.sv:109.28-109.38"],
+    ["logic", "beat_cnt", "flash_ctrl_lcmgr.sv:451.28-451.36"],
+    ["logic", "err_sts [3:0]", "flash_ctrl_lcmgr.sv:103.24-103.31"],
+    ["logic", "rma_state_q [2:0]", "flash_ctrl_lcmgr.sv:467.28-467.39"],
+    ["logic", "seed_cnt_q [1:0]", "flash_ctrl_lcmgr.sv:108.28-108.38"],
+    ["logic", "seeds_q [511:0]", "flash_ctrl_lcmgr.sv:86.53-86.60"],
+    ["logic", "validate_q", "flash_ctrl_lcmgr.sv:107.9-107.19"],
+    ["logic", "word_cnt [9:0]", "flash_ctrl_lcmgr.sv:450.28-450.36"]
    ],
    "flash_ctrl_prog": [
-    ["logic", "cnt [11:0]", "flash_ctrl_prog.sv:43.16-43.19", "waived"],
-    ["logic", "st", "flash_ctrl_prog.sv:42.11-42.13", "waived"]
+    ["logic", "cnt [11:0]", "flash_ctrl_prog.sv:43.16-43.19"],
+    ["logic", "st", "flash_ctrl_prog.sv:42.11-42.13"]
    ],
    "flash_ctrl_rd": [
-    ["logic", "cnt [11:0]", "flash_ctrl_rd.sv:39.16-39.19", "waived"],
-    ["logic", "st", "flash_ctrl_rd.sv:38.11-38.13", "waived"]
+    ["logic", "cnt [11:0]", "flash_ctrl_rd.sv:39.16-39.19"],
+    ["logic", "st", "flash_ctrl_rd.sv:38.11-38.13"]
    ],
    "flash_phy_core": [
-    ["logic", "arb_cnt [2:0]", "flash_phy_core.sv:105.24-105.31", "waived"],
-    ["logic", "state_q [2:0]", "flash_phy_core.sv:62.15-62.22", "waived"]
+    ["logic", "arb_cnt [2:0]", "flash_phy_core.sv:105.24-105.31"],
+    ["logic", "state_q [2:0]", "flash_phy_core.sv:62.15-62.22"]
    ],
    "flash_phy_prog": [
-    ["logic", "idx", "flash_phy_prog.sv:70.24-70.27", "waived"],
-    ["logic", "packed_data [63:0]", "flash_phy_prog.sv:76.43-76.54", "waived"],
-    ["logic", "state_q [3:0]", "flash_phy_prog.sv:67.25-67.32", "waived"]
+    ["logic", "idx", "flash_phy_prog.sv:70.24-70.27"],
+    ["logic", "packed_data [63:0]", "flash_phy_prog.sv:76.43-76.54"],
+    ["logic", "state_q [3:0]", "flash_phy_prog.sv:67.25-67.32"]
    ],
    "flash_phy_rd": [
-    ["logic", "alloc_q [3:0]", "flash_phy_rd.sv:246.22-246.29", "waived"],
-    ["logic", "calc_req_o", "flash_phy_rd.sv:53.16-53.26", "waived"],
-    ["logic", "rd_attrs [16:0]", "flash_phy_rd.sv:247.13-247.21", "waived"],
-    ["logic", "rd_busy", "flash_phy_rd.sv:251.9-251.16", "waived"]
+    ["logic", "alloc_q [3:0]", "flash_phy_rd.sv:246.22-246.29"],
+    ["logic", "calc_req_o", "flash_phy_rd.sv:53.16-53.26"],
+    ["logic", "rd_attrs [16:0]", "flash_phy_rd.sv:247.13-247.21"],
+    ["logic", "rd_busy", "flash_phy_rd.sv:251.9-251.16"]
    ],
    "flash_phy_rd_buffers": [
-    ["logic", "out_o [83:0]", "flash_phy_rd_buffers.sv:33.19-33.24", "waived"]
+    ["logic", "out_o [83:0]", "flash_phy_rd_buffers.sv:33.19-33.24"]
    ],
    "gpio": [
-    ["logic", "cio_gpio_en_q [31:0]", "gpio.sv:30.16-30.29", "waived"],
-    ["logic", "cio_gpio_q [31:0]", "gpio.sv:29.16-29.26", "waived"],
     ["logic", "data_in_q [0]", "gpio.sv:99.16-99.25", "waived"],
     ["logic", "data_in_q [10]", "gpio.sv:99.16-99.25", "waived"],
     ["logic", "data_in_q [11]", "gpio.sv:99.16-99.25", "waived"],
@@ -127,125 +98,92 @@
    ],
    "ibex_controller": [
     ["logic", "ctrl_fsm_cs [3:0]", "ibex_controller.sv:119.14-119.25"],
-    ["logic", "exc_req_q", "ibex_controller.sv:125.9-125.18", "waived"],
-    ["logic", "illegal_insn_q", "ibex_controller.sv:126.9-126.23", "waived"],
-    ["logic", "load_err_q", "ibex_controller.sv:123.9-123.19", "waived"],
-    ["logic", "nmi_mode_q", "ibex_controller.sv:121.9-121.19"],
-    ["logic", "store_err_q", "ibex_controller.sv:124.9-124.20", "waived"]
+    ["logic", "exc_req_q", "ibex_controller.sv:125.9-125.18"],
+    ["logic", "illegal_insn_q", "ibex_controller.sv:126.9-126.23"],
+    ["logic", "nmi_mode_q", "ibex_controller.sv:121.9-121.19"]
    ],
    "ibex_core": [
-    ["logic", "core_busy_q", "ibex_core.sv:179.29-179.40", "waived"]
+    ["logic", "core_busy_q", "ibex_core.sv:179.29-179.40"]
    ],
    "ibex_counter": [
-    ["logic", "counter_q [31:0]", "ibex_counter.sv:53.28-53.37", "waived"],
-    ["logic", "counter_q [63:0]", "ibex_counter.sv:53.28-53.37", "waived"]
+    ["logic", "counter_q [31:0]", "ibex_counter.sv:53.28-53.37"],
+    ["logic", "counter_q [63:0]", "ibex_counter.sv:53.28-53.37"]
    ],
    "ibex_cs_registers": [
-    ["logic", "mcountinhibit_q [12:0]", "ibex_cs_registers.sv:223.49-223.64", "waived"],
+    ["logic", "mcountinhibit_q [12:0]", "ibex_cs_registers.sv:223.49-223.64"],
     ["logic", "priv_lvl_q [1:0]", "ibex_cs_registers.sv:182.16-182.26"]
    ],
    "ibex_csr": [
     ["logic", "rdata_q", "ibex_csr.sv:26.21-26.28"],
-    ["logic", "rdata_q", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [15:0]", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [16]", "ibex_csr.sv:26.21-26.28"],
-    ["logic", "rdata_q [17]", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [1:0]", "ibex_csr.sv:26.21-26.28"],
-    ["logic", "rdata_q [1:0]", "ibex_csr.sv:26.21-26.28", "waived"],
+    ["logic", "rdata_q [17:0]", "ibex_csr.sv:26.21-26.28"],
     ["logic", "rdata_q [2:0]", "ibex_csr.sv:26.21-26.28"],
     ["logic", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
-    ["logic", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [31:8]", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [31:9]", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [4:0]", "ibex_csr.sv:26.21-26.28", "waived"],
+    ["logic", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
+    ["logic", "rdata_q [31:0]", "ibex_csr.sv:26.21-26.28"],
     ["logic", "rdata_q [5:0]", "ibex_csr.sv:26.21-26.28"],
-    ["logic", "rdata_q [5:0]", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [5:2]", "ibex_csr.sv:26.21-26.28"],
-    ["logic", "rdata_q [5:2]", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [5]", "ibex_csr.sv:26.21-26.28"],
-    ["logic", "rdata_q [6:0]", "ibex_csr.sv:26.21-26.28", "waived"],
-    ["logic", "rdata_q [7]", "ibex_csr.sv:26.21-26.28"],
-    ["logic", "rdata_q [8:6]", "ibex_csr.sv:26.21-26.28"]
+    ["logic", "rdata_q [5:0]", "ibex_csr.sv:26.21-26.28"]
    ],
    "ibex_icache": [
-    ["logic", "fill_addr_q[0] [31:0]", "ibex_icache.sv:157.40-157.51", "waived"],
-    ["logic", "fill_addr_q[1] [31:0]", "ibex_icache.sv:157.40-157.51", "waived"],
-    ["logic", "fill_addr_q[2] [31:0]", "ibex_icache.sv:157.40-157.51", "waived"],
-    ["logic", "fill_addr_q[3] [31:0]", "ibex_icache.sv:157.40-157.51", "waived"],
-    ["logic", "fill_busy_q [3:0]", "ibex_icache.sv:131.53-131.64", "waived"],
-    ["logic", "fill_cache_q [3:0]", "ibex_icache.sv:135.54-135.66", "waived"],
-    ["logic", "fill_data_q[0] [63:0]", "ibex_icache.sv:160.40-160.51", "waived"],
-    ["logic", "fill_data_q[1] [63:0]", "ibex_icache.sv:160.40-160.51", "waived"],
-    ["logic", "fill_data_q[2] [63:0]", "ibex_icache.sv:160.40-160.51", "waived"],
-    ["logic", "fill_data_q[3] [63:0]", "ibex_icache.sv:160.40-160.51", "waived"],
-    ["logic", "fill_err_q [7:0]", "ibex_icache.sv:156.52-156.62", "waived"],
-    ["logic", "fill_ext_cnt_q [7:0]", "ibex_icache.sv:137.56-137.70", "waived"],
-    ["logic", "fill_ext_hold_q [3:0]", "ibex_icache.sv:138.57-138.72", "waived"],
-    ["logic", "fill_hit_q [3:0]", "ibex_icache.sv:136.66-136.76", "waived"],
-    ["logic", "fill_in_ic1 [3:0]", "ibex_icache.sv:133.40-133.51", "waived"],
-    ["logic", "fill_older_q [15:0]", "ibex_icache.sv:129.54-129.66", "waived"],
-    ["logic", "fill_out_cnt_q [7:0]", "ibex_icache.sv:144.56-144.70", "waived"],
-    ["logic", "fill_ram_done_q [3:0]", "ibex_icache.sv:142.57-142.72", "waived"],
-    ["logic", "fill_rvd_cnt_q [7:0]", "ibex_icache.sv:140.56-140.70", "waived"],
-    ["logic", "fill_stale_q [3:0]", "ibex_icache.sv:134.54-134.66", "waived"],
-    ["logic", "gen_data_ecc_checking.lookup_index_ic1 [7:0]", "", "waived"],
-    ["logic", "lookup_addr_ic1 [20:0]", "ibex_icache.sv:112.40-112.55", "waived"],
-    ["logic", "lookup_valid_ic1", "ibex_icache.sv:111.40-111.56", "waived"],
-    ["logic", "output_addr_q [30:0]", "ibex_icache.sv:180.55-180.68", "waived"],
-    ["logic", "prefetch_addr_q [31:0]", "ibex_icache.sv:82.57-82.72", "waived"],
-    ["logic", "skid_data_q [15:0]", "ibex_icache.sv:175.53-175.64", "waived"],
-    ["logic", "skid_err_q", "ibex_icache.sv:176.40-176.50", "waived"],
-    ["logic", "skid_valid_q", "ibex_icache.sv:174.54-174.66", "waived"]
+    ["logic", "fill_addr_q[0] [31:0]", "ibex_icache.sv:157.40-157.51"],
+    ["logic", "fill_addr_q[1] [31:0]", "ibex_icache.sv:157.40-157.51"],
+    ["logic", "fill_addr_q[2] [31:0]", "ibex_icache.sv:157.40-157.51"],
+    ["logic", "fill_addr_q[3] [31:0]", "ibex_icache.sv:157.40-157.51"],
+    ["logic", "fill_busy_q [3:0]", "ibex_icache.sv:131.53-131.64"],
+    ["logic", "fill_cache_q [3:0]", "ibex_icache.sv:135.54-135.66"],
+    ["logic", "fill_data_q[0] [63:0]", "ibex_icache.sv:160.40-160.51"],
+    ["logic", "fill_data_q[1] [63:0]", "ibex_icache.sv:160.40-160.51"],
+    ["logic", "fill_data_q[2] [63:0]", "ibex_icache.sv:160.40-160.51"],
+    ["logic", "fill_data_q[3] [63:0]", "ibex_icache.sv:160.40-160.51"],
+    ["logic", "fill_err_q [7:0]", "ibex_icache.sv:156.52-156.62"],
+    ["logic", "fill_ext_cnt_q [7:0]", "ibex_icache.sv:137.56-137.70"],
+    ["logic", "fill_ext_hold_q [3:0]", "ibex_icache.sv:138.57-138.72"],
+    ["logic", "fill_hit_q [3:0]", "ibex_icache.sv:136.66-136.76"],
+    ["logic", "fill_in_ic1 [3:0]", "ibex_icache.sv:133.40-133.51"],
+    ["logic", "fill_older_q [15:0]", "ibex_icache.sv:129.54-129.66"],
+    ["logic", "fill_out_cnt_q [7:0]", "ibex_icache.sv:144.56-144.70"],
+    ["logic", "fill_ram_done_q [3:0]", "ibex_icache.sv:142.57-142.72"],
+    ["logic", "fill_rvd_cnt_q [7:0]", "ibex_icache.sv:140.56-140.70"],
+    ["logic", "fill_stale_q [3:0]", "ibex_icache.sv:134.54-134.66"],
+    ["logic", "gen_data_ecc_checking.lookup_index_ic1 [7:0]", ""],
+    ["logic", "lookup_addr_ic1 [20:0]", "ibex_icache.sv:112.40-112.55"],
+    ["logic", "lookup_valid_ic1", "ibex_icache.sv:111.40-111.56"],
+    ["logic", "output_addr_q [30:0]", "ibex_icache.sv:180.55-180.68"],
+    ["logic", "prefetch_addr_q [31:0]", "ibex_icache.sv:82.57-82.72"],
+    ["logic", "skid_data_q [15:0]", "ibex_icache.sv:175.53-175.64"],
+    ["logic", "skid_err_q", "ibex_icache.sv:176.40-176.50"],
+    ["logic", "skid_valid_q", "ibex_icache.sv:174.54-174.66"]
    ],
    "ibex_id_stage": [
-    ["logic", "id_fsm_q", "ibex_id_stage.sv:709.12-709.20", "waived"],
-    ["logic", "imd_val_q[0] [33:0]", "ibex_id_stage.sv:251.16-251.25", "waived"],
-    ["logic", "imd_val_q[1] [33:0]", "ibex_id_stage.sv:251.16-251.25", "waived"]
+    ["logic", "id_fsm_q", "ibex_id_stage.sv:709.12-709.20"]
    ],
    "ibex_if_stage": [
-    ["logic", "illegal_c_insn_id_o", "ibex_if_stage.sv:54.35-54.54", "waived"],
-    ["logic", "instr_fetch_err_o", "ibex_if_stage.sv:52.35-52.52", "waived"],
-    ["logic", "instr_fetch_err_plus2_o", "ibex_if_stage.sv:53.35-53.58", "waived"],
-    ["logic", "instr_is_compressed_id_o", "ibex_if_stage.sv:48.35-48.59", "waived"],
-    ["logic", "instr_new_id_q", "ibex_if_stage.sv:99.38-99.52", "waived"],
-    ["logic", "instr_rdata_alu_id_o [31:0]", "ibex_if_stage.sv:43.35-43.55", "waived"],
-    ["logic", "instr_rdata_c_id_o [15:0]", "ibex_if_stage.sv:45.35-45.53", "waived"],
-    ["logic", "instr_rdata_id_o [31:0]", "ibex_if_stage.sv:42.35-42.51", "waived"],
-    ["logic", "instr_valid_id_q", "ibex_if_stage.sv:98.40-98.56", "waived"],
-    ["logic", "pc_id_o [31:0]", "ibex_if_stage.sv:58.35-58.42", "waived"]
+    ["logic", "illegal_c_insn_id_o", "ibex_if_stage.sv:54.35-54.54"],
+    ["logic", "instr_fetch_err_o", "ibex_if_stage.sv:52.35-52.52"],
+    ["logic", "instr_fetch_err_plus2_o", "ibex_if_stage.sv:53.35-53.58"],
+    ["logic", "instr_is_compressed_id_o", "ibex_if_stage.sv:48.35-48.59"],
+    ["logic", "instr_new_id_q", "ibex_if_stage.sv:99.38-99.52"],
+    ["logic", "instr_rdata_alu_id_o [31:0]", "ibex_if_stage.sv:43.35-43.55"],
+    ["logic", "instr_rdata_c_id_o [15:0]", "ibex_if_stage.sv:45.35-45.53"],
+    ["logic", "instr_rdata_id_o [31:0]", "ibex_if_stage.sv:42.35-42.51"],
+    ["logic", "instr_valid_id_q", "ibex_if_stage.sv:98.40-98.56"],
+    ["logic", "pc_id_o [31:0]", "ibex_if_stage.sv:58.35-58.42"]
    ],
    "ibex_load_store_unit": [
-    ["logic", "addr_last_q [31:0]", "ibex_load_store_unit.sv:70.17-70.28", "waived"],
+    ["logic", "addr_last_q [31:0]", "ibex_load_store_unit.sv:70.17-70.28"],
     ["logic", "data_sign_ext_q", "ibex_load_store_unit.sv:78.17-78.32"],
     ["logic", "data_type_q [1:0]", "ibex_load_store_unit.sv:77.17-77.28"],
     ["logic", "data_we_q", "ibex_load_store_unit.sv:79.17-79.26"],
     ["logic", "handle_misaligned_q", "ibex_load_store_unit.sv:93.17-93.36"],
-    ["logic", "ls_fsm_cs [2:0]", "ibex_load_store_unit.sv:104.12-104.21", "waived"],
-    ["logic", "lsu_err_q", "ibex_load_store_unit.sv:96.17-96.26", "waived"],
-    ["logic", "pmp_err_q", "ibex_load_store_unit.sv:95.17-95.26", "waived"],
-    ["logic", "rdata_offset_q [1:0]", "ibex_load_store_unit.sv:76.17-76.31"],
-    ["logic", "rdata_q [31:8]", "ibex_load_store_unit.sv:75.17-75.24", "waived"]
-   ],
-   "ibex_multdiv_fast": [
-    ["logic", "div_by_zero_q", "ibex_multdiv_fast.sv:82.31-82.44", "waived"],
-    ["logic", "div_counter_q [4:0]", "ibex_multdiv_fast.sv:78.16-78.29", "waived"],
-    ["logic", "gen_mult_single_cycle.mult_state_q", "", "waived"],
-    ["logic", "md_state_q [2:0]", "ibex_multdiv_fast.sv:90.12-90.22", "waived"],
-    ["logic", "op_numerator_q [31:0]", "ibex_multdiv_fast.sv:69.16-69.30", "waived"],
-    ["logic", "op_quotient_q [31:0]", "ibex_multdiv_fast.sv:70.16-70.29", "waived"]
-   ],
-   "ibex_register_file_ff": [
-    ["logic", "rf_reg_q [991:0]", "ibex_register_file_ff.sv:45.40-45.48", "waived"]
+    ["logic", "ls_fsm_cs [2:0]", "ibex_load_store_unit.sv:104.12-104.21"],
+    ["logic", "rdata_offset_q [1:0]", "ibex_load_store_unit.sv:76.17-76.31"]
    ],
    "ibex_wb_stage": [
-    ["logic", "g_writeback_stage.rf_waddr_wb_q [4:0]", "", "waived"],
-    ["logic", "g_writeback_stage.rf_wdata_wb_q [31:8]", "", "waived"],
-    ["logic", "g_writeback_stage.rf_wdata_wb_q [6:0]", "", "waived"],
-    ["logic", "g_writeback_stage.rf_wdata_wb_q [7]", ""],
-    ["logic", "g_writeback_stage.rf_we_wb_q", "", "waived"],
-    ["logic", "g_writeback_stage.wb_instr_type_q [1:0]", "", "waived"],
-    ["logic", "g_writeback_stage.wb_pc_q [31:0]", "", "waived"],
-    ["logic", "g_writeback_stage.wb_valid_q", "", "waived"]
+    ["logic", "g_writeback_stage.rf_waddr_wb_q [4:0]", ""],
+    ["logic", "g_writeback_stage.rf_wdata_wb_q [31:0]", ""],
+    ["logic", "g_writeback_stage.rf_we_wb_q", ""],
+    ["logic", "g_writeback_stage.wb_instr_type_q [1:0]", ""],
+    ["logic", "g_writeback_stage.wb_pc_q [31:0]", ""],
+    ["logic", "g_writeback_stage.wb_valid_q", ""]
    ],
    "keymgr": [
     ["logic", "fault_err_req_q", "keymgr.sv:455.21-455.36", "waived"],
@@ -260,70 +198,6 @@
    "keymgr_sideload_key": [
     ["logic", "key_q [511:0]", "keymgr_sideload_key.sv:24.36-24.41", "waived"],
     ["logic", "valid_q", "keymgr_sideload_key.sv:23.9-23.16", "waived"]
-   ],
-   "lc_ctrl": [
-    ["logic", "sw_claim_transition_if_q [7:0]", "lc_ctrl.sv:213.44-213.68", "waived"],
-    ["logic", "transition_target_q [3:0]", "lc_ctrl.sv:217.39-217.58", "waived"],
-    ["logic", "transition_token_q [127:0]", "lc_ctrl.sv:216.38-216.56", "waived"]
-   ],
-   "otp_ctrl": [
-    ["logic", "tlul_oob_err_q", "otp_ctrl.sv:228.25-228.39", "waived"]
-   ],
-   "otp_ctrl_dai": [
-    ["logic", "base_sel_q", "otp_ctrl_dai.sv:142.26-142.36", "waived"],
-    ["logic", "cnt_q [7:0]", "otp_ctrl_dai.sv:137.31-137.36", "waived"],
-    ["logic", "data_q [63:0]", "otp_ctrl_dai.sv:143.32-143.38", "waived"],
-    ["logic", "error_q [2:0]", "otp_ctrl_dai.sv:139.22-139.29", "waived"]
-   ],
-   "otp_ctrl_ecc_reg": [
-    ["logic", "data_q [1663:0]", "otp_ctrl_ecc_reg.sv:35.40-35.46", "waived"],
-    ["logic", "data_q [319:0]", "otp_ctrl_ecc_reg.sv:35.40-35.46", "waived"],
-    ["logic", "data_q [703:0]", "otp_ctrl_ecc_reg.sv:35.40-35.46", "waived"],
-    ["logic", "data_q [959:0]", "otp_ctrl_ecc_reg.sv:35.40-35.46", "waived"],
-    ["logic", "ecc_q [119:0]", "otp_ctrl_ecc_reg.sv:36.42-36.47", "waived"],
-    ["logic", "ecc_q [207:0]", "otp_ctrl_ecc_reg.sv:36.42-36.47", "waived"],
-    ["logic", "ecc_q [39:0]", "otp_ctrl_ecc_reg.sv:36.42-36.47", "waived"],
-    ["logic", "ecc_q [87:0]", "otp_ctrl_ecc_reg.sv:36.42-36.47", "waived"]
-   ],
-   "otp_ctrl_kdi": [
-    ["logic", "entropy_cnt_q [1:0]", "otp_ctrl_kdi.sv:194.54-194.67", "waived"],
-    ["logic", "key_out_q [127:0]", "otp_ctrl_kdi.sv:204.80-204.89", "waived"],
-    ["logic", "seed_cnt_q [1:0]", "otp_ctrl_kdi.sv:194.27-194.37", "waived"],
-    ["logic", "seed_valid_q", "otp_ctrl_kdi.sv:203.23-203.35", "waived"]
-   ],
-   "otp_ctrl_lfsr_timer": [
-    ["logic", "cnsty_chk_req_q [6:0]", "otp_ctrl_lfsr_timer.sv:142.40-142.55", "waived"],
-    ["logic", "cnsty_cnt_q [39:0]", "otp_ctrl_lfsr_timer.sv:110.38-110.49", "waived"],
-    ["logic", "integ_chk_req_q [6:0]", "otp_ctrl_lfsr_timer.sv:141.40-141.55", "waived"],
-    ["logic", "integ_cnt_q [39:0]", "otp_ctrl_lfsr_timer.sv:109.38-109.49", "waived"]
-   ],
-   "otp_ctrl_part_buf": [
-    ["logic", "cnt_q [2:0]", "otp_ctrl_part_buf.sv:150.31-150.36", "waived"],
-    ["logic", "cnt_q [3:0]", "otp_ctrl_part_buf.sv:150.31-150.36", "waived"],
-    ["logic", "cnt_q [3:0]", "otp_ctrl_part_buf.sv:150.31-150.36", "waived"],
-    ["logic", "cnt_q [4:0]", "otp_ctrl_part_buf.sv:150.31-150.36", "waived"],
-    ["logic", "dout_gate_q [7:0]", "otp_ctrl_part_buf.sv:149.25-149.36", "waived"],
-    ["logic", "dout_gate_q [7:0]", "otp_ctrl_part_buf.sv:149.25-149.36", "waived"],
-    ["logic", "dout_gate_q [7:0]", "otp_ctrl_part_buf.sv:149.25-149.36", "waived"],
-    ["logic", "dout_gate_q [7:0]", "otp_ctrl_part_buf.sv:149.25-149.36", "waived"],
-    ["logic", "error_q [2:0]", "otp_ctrl_part_buf.sv:146.22-146.29", "waived"],
-    ["logic", "error_q [2:0]", "otp_ctrl_part_buf.sv:146.22-146.29", "waived"],
-    ["logic", "error_q [2:0]", "otp_ctrl_part_buf.sv:146.22-146.29", "waived"],
-    ["logic", "error_q [2:0]", "otp_ctrl_part_buf.sv:146.22-146.29", "waived"]
-   ],
-   "otp_ctrl_part_unbuf": [
-    ["logic", "error_q [2:0]", "otp_ctrl_part_unbuf.sv:107.22-107.29", "waived"],
-    ["logic", "error_q [2:0]", "otp_ctrl_part_unbuf.sv:107.22-107.29", "waived"],
-    ["logic", "tlul_addr_q [8:0]", "otp_ctrl_part_unbuf.sv:112.46-112.57", "waived"],
-    ["logic", "tlul_addr_q [8:0]", "otp_ctrl_part_unbuf.sv:112.46-112.57", "waived"]
-   ],
-   "otp_ctrl_scrmbl": [
-    ["logic", "data_shadow_q [63:0]", "otp_ctrl_scrmbl.sv:119.61-119.74", "waived"],
-    ["logic", "data_state_q [63:0]", "otp_ctrl_scrmbl.sv:119.47-119.59", "waived"],
-    ["logic", "digest_mode_q [2:0]", "otp_ctrl_scrmbl.sv:145.32-145.45", "waived"],
-    ["logic", "digest_state_q [63:0]", "otp_ctrl_scrmbl.sv:120.49-120.63", "waived"],
-    ["logic", "idx_state_q [4:0]", "otp_ctrl_scrmbl.sv:117.46-117.57", "waived"],
-    ["logic", "key_state_q [127:0]", "otp_ctrl_scrmbl.sv:118.46-118.57", "waived"]
    ],
    "prim_alert_receiver": [
     ["logic", "ack_qn", "prim_alert_receiver.sv:82.38-82.44"],
@@ -347,31 +221,12 @@
     ["logic", "state_q [1:0]", "prim_alert_receiver.sv:79.20-79.27"],
     ["logic", "state_q [1:0]", "prim_alert_receiver.sv:79.20-79.27"]
    ],
-   "prim_alert_sender": [
-    ["logic", "alert_nq", "prim_alert_sender.sv:101.37-101.45", "waived"],
-    ["logic", "alert_nq", "prim_alert_sender.sv:101.37-101.45", "waived"],
-    ["logic", "alert_nq", "prim_alert_sender.sv:101.37-101.45", "waived"],
-    ["logic", "alert_pq", "prim_alert_sender.sv:101.27-101.35", "waived"],
-    ["logic", "alert_pq", "prim_alert_sender.sv:101.27-101.35", "waived"],
-    ["logic", "alert_pq", "prim_alert_sender.sv:101.27-101.35", "waived"],
-    ["logic", "alert_set_q", "prim_alert_sender.sv:112.22-112.33", "waived"],
-    ["logic", "alert_set_q", "prim_alert_sender.sv:112.22-112.33", "waived"],
-    ["logic", "alert_set_q", "prim_alert_sender.sv:112.22-112.33", "waived"],
-    ["logic", "state_q [2:0]", "prim_alert_sender.sv:100.20-100.27", "waived"],
-    ["logic", "state_q [2:0]", "prim_alert_sender.sv:100.20-100.27", "waived"],
-    ["logic", "state_q [2:0]", "prim_alert_sender.sv:100.20-100.27", "waived"]
-   ],
    "prim_arbiter_ppc": [
-    ["logic", "gen_normal_case.mask [0]", "", "waived"],
-    ["logic", "gen_normal_case.mask [0]", "", "waived"],
-    ["logic", "gen_normal_case.mask [1:0]", "", "waived"],
-    ["logic", "gen_normal_case.mask [1]", ""],
-    ["logic", "gen_normal_case.mask [1]", ""],
-    ["logic", "gen_normal_case.mask [2]", "", "waived"]
+    ["logic", "gen_normal_case.mask [1:0]", ""],
+    ["logic", "gen_normal_case.mask [2:0]", ""]
    ],
    "prim_arbiter_tree": [
-    ["logic", "gen_normal_case.prio_mask_q [3:0]", "", "waived"],
-    ["logic", "gen_normal_case.prio_mask_q [9:0]", "", "waived"]
+    ["logic", "gen_normal_case.prio_mask_q [3:0]", ""]
    ],
    "prim_diff_decode": [
     ["single_flop", "gen_no_async.diff_pq", ""],
@@ -386,53 +241,34 @@
     ["logic", "level_q", "prim_diff_decode.sv:40.18-40.25"]
    ],
    "prim_fifo_async": [
-    ["logic", "fifo_rptr [2:0]", "prim_fifo_async.sv:37.39-37.48", "waived"],
-    ["logic", "fifo_rptr [2:0]", "prim_fifo_async.sv:37.39-37.48", "waived"],
-    ["logic", "fifo_rptr [2:0]", "prim_fifo_async.sv:37.39-37.48", "waived"],
     ["logic", "fifo_rptr [3:0]", "prim_fifo_async.sv:37.39-37.48"],
-    ["logic", "fifo_rptr_gray [2:0]", "prim_fifo_async.sv:40.52-40.66", "waived"],
-    ["logic", "fifo_rptr_gray [2:0]", "prim_fifo_async.sv:40.52-40.66", "waived"],
-    ["logic", "fifo_rptr_gray [2:0]", "prim_fifo_async.sv:40.52-40.66", "waived"],
     ["logic", "fifo_rptr_gray [3:0]", "prim_fifo_async.sv:40.52-40.66"],
-    ["logic", "fifo_wptr [2:0]", "prim_fifo_async.sv:37.28-37.37", "waived"],
     ["logic", "fifo_wptr [3:0]", "prim_fifo_async.sv:37.28-37.37"],
-    ["logic", "fifo_wptr_gray [2:0]", "prim_fifo_async.sv:40.28-40.42", "waived"],
     ["logic", "fifo_wptr_gray [3:0]", "prim_fifo_async.sv:40.28-40.42"]
    ],
    "prim_fifo_sync": [
-    ["logic", "gen_normal_fifo.fifo_rptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_rptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_rptr [4:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_rptr [5:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.fifo_wptr [4:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [127:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [12:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [12:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [133:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [133:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [199:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [1:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [201:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [25:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [25:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [32:1]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [4:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [4:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [511:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [9:0]", "", "waived"],
-    ["logic", "gen_normal_fifo.storage [9:0]", "", "waived"]
+    ["logic", "gen_normal_fifo.fifo_rptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_rptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_rptr [4:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_wptr [1:0]", ""],
+    ["logic", "gen_normal_fifo.fifo_wptr [4:0]", ""],
+    ["logic", "gen_normal_fifo.storage [127:0]", ""],
+    ["logic", "gen_normal_fifo.storage [12:0]", ""],
+    ["logic", "gen_normal_fifo.storage [133:0]", ""],
+    ["logic", "gen_normal_fifo.storage [199:0]", ""],
+    ["logic", "gen_normal_fifo.storage [1:0]", ""],
+    ["logic", "gen_normal_fifo.storage [201:0]", ""],
+    ["logic", "gen_normal_fifo.storage [25:0]", ""],
+    ["logic", "gen_normal_fifo.storage [32:1]", ""],
+    ["logic", "gen_normal_fifo.storage [4:0]", ""],
+    ["logic", "gen_normal_fifo.storage [511:0]", ""],
+    ["logic", "gen_normal_fifo.storage [9:0]", ""]
    ],
    "prim_filter": [
     ["logic", "stored_value_q", "prim_filter.sv:22.9-22.23", "waived"],
@@ -569,9 +405,6 @@
     ["logic", "q_o [0]", "prim_generic_flop.sv:15.28-15.31"],
     ["logic", "q_o [0]", "prim_generic_flop.sv:15.28-15.31"],
     ["logic", "q_o [0]", "prim_generic_flop.sv:15.28-15.31", "waived"],
-    ["logic", "q_o [11:0]", "prim_generic_flop.sv:15.28-15.31", "waived"],
-    ["logic", "q_o [11:0]", "prim_generic_flop.sv:15.28-15.31", "waived"],
-    ["logic", "q_o [15:0]", "prim_generic_flop.sv:15.28-15.31", "waived"],
     ["logic", "q_o [1]", "prim_generic_flop.sv:15.28-15.31"],
     ["logic", "q_o [1]", "prim_generic_flop.sv:15.28-15.31"],
     ["logic", "q_o [1]", "prim_generic_flop.sv:15.28-15.31"],
@@ -579,33 +412,22 @@
     ["logic", "q_o [2]", "prim_generic_flop.sv:15.28-15.31"],
     ["logic", "q_o [3]", "prim_generic_flop.sv:15.28-15.31"],
     ["logic", "q_o [4]", "prim_generic_flop.sv:15.28-15.31"],
-    ["logic", "q_o [6:5]", "prim_generic_flop.sv:15.28-15.31"],
-    ["logic", "q_o [8:0]", "prim_generic_flop.sv:15.28-15.31", "waived"],
-    ["logic", "q_o [8:0]", "prim_generic_flop.sv:15.28-15.31", "waived"],
-    ["logic", "q_o [9:0]", "prim_generic_flop.sv:15.28-15.31", "waived"],
-    ["logic", "q_o [9:0]", "prim_generic_flop.sv:15.28-15.31", "waived"]
-   ],
-   "prim_generic_otp": [
-    ["logic", "tlul_rdata_q [31:0]", "prim_generic_otp.sv:60.28-60.40", "waived"],
-    ["logic", "tlul_regfile_q [511:0]", "prim_generic_otp.sv:59.29-59.43", "waived"],
-    ["logic", "tlul_rvalid_q", "prim_generic_otp.sv:58.19-58.32", "waived"]
+    ["logic", "q_o [6:5]", "prim_generic_flop.sv:15.28-15.31"]
    ],
    "prim_generic_ram_1p": [
-    ["logic", "rdata_o [27:0]", "prim_generic_ram_1p.sv:24.28-24.35", "waived"],
-    ["logic", "rdata_o [35:0]", "prim_generic_ram_1p.sv:24.28-24.35", "waived"],
-    ["logic", "rdata_o [35:0]", "prim_generic_ram_1p.sv:24.28-24.35", "waived"],
-    ["logic", "rdata_o [71:0]", "prim_generic_ram_1p.sv:24.28-24.35", "waived"]
+    ["logic", "rdata_o [27:0]", "prim_generic_ram_1p.sv:24.28-24.35"],
+    ["logic", "rdata_o [35:0]", "prim_generic_ram_1p.sv:24.28-24.35"],
+    ["logic", "rdata_o [71:0]", "prim_generic_ram_1p.sv:24.28-24.35"]
    ],
    "prim_generic_ram_2p": [
-    ["logic", "a_rdata_o [31:0]", "prim_generic_ram_2p.sv:25.28-25.37"],
-    ["logic", "a_rdata_o [35:0]", "prim_generic_ram_2p.sv:25.28-25.37", "waived"]
+    ["single_flop", "a_rdata_o [31:0]", "prim_generic_ram_2p.sv:25.28-25.37"]
    ],
    "prim_generic_rom": [
-    ["logic", "rdata_o [31:0]", "prim_generic_rom.sv:17.28-17.35", "waived"]
+    ["logic", "rdata_o [31:0]", "prim_generic_rom.sv:17.28-17.35"]
    ],
    "prim_gf_mult": [
-    ["logic", "prod_q [45:0]", "prim_gf_mult.sv:79.21-79.27", "waived"],
-    ["logic", "vector [45:31]", "prim_gf_mult.sv:70.21-70.27", "waived"]
+    ["logic", "prod_q [45:0]", "prim_gf_mult.sv:79.21-79.27"],
+    ["logic", "vector [45:31]", "prim_gf_mult.sv:70.21-70.27"]
    ],
    "prim_lfsr": [
     ["logic", "lfsr_q [31:0]", "prim_lfsr.sv:299.30-299.36"],
@@ -615,41 +437,25 @@
     ["logic", "stored_data [127:0]", "prim_packer.sv:37.23-37.34"]
    ],
    "prim_prince": [
-    ["logic", "data_state_middle_q [63:0]", "prim_prince.sv:150.46-150.65", "waived"],
-    ["logic", "data_state_middle_q [63:0]", "prim_prince.sv:150.46-150.65", "waived"],
-    ["logic", "gen_data_reg.valid_q", "", "waived"],
-    ["logic", "gen_data_reg.valid_q", "", "waived"]
+    ["logic", "data_state_middle_q [63:0]", "prim_prince.sv:150.46-150.65"],
+    ["logic", "gen_data_reg.valid_q", ""]
    ],
    "prim_ram_1p_adv": [
-    ["logic", "rvalid_sram_q", "prim_ram_1p_adv.sv:80.48-80.61", "waived"],
-    ["logic", "rvalid_sram_q", "prim_ram_1p_adv.sv:80.48-80.61", "waived"]
+    ["logic", "rvalid_sram_q", "prim_ram_1p_adv.sv:80.48-80.61"]
    ],
    "prim_ram_1p_scr": [
-    ["logic", "addr_collision_q", "prim_ram_1p_scr.sv:107.27-107.43", "waived"],
-    ["logic", "addr_collision_q", "prim_ram_1p_scr.sv:107.27-107.43", "waived"],
-    ["logic", "raddr_q [13:0]", "prim_ram_1p_scr.sv:150.25-150.32", "waived"],
-    ["logic", "raddr_q [9:0]", "prim_ram_1p_scr.sv:150.25-150.32", "waived"],
-    ["logic", "rvalid_q", "prim_ram_1p_scr.sv:283.9-283.17", "waived"],
-    ["logic", "rvalid_q", "prim_ram_1p_scr.sv:283.9-283.17", "waived"],
-    ["logic", "waddr_q [13:0]", "prim_ram_1p_scr.sv:108.25-108.32", "waived"],
-    ["logic", "waddr_q [9:0]", "prim_ram_1p_scr.sv:108.25-108.32", "waived"],
-    ["logic", "wdata_q [31:0]", "prim_ram_1p_scr.sv:211.47-211.54", "waived"],
-    ["logic", "wdata_q [31:0]", "prim_ram_1p_scr.sv:211.47-211.54", "waived"],
-    ["logic", "wdata_scr_q [31:0]", "prim_ram_1p_scr.sv:211.34-211.45", "waived"],
-    ["logic", "wdata_scr_q [31:0]", "prim_ram_1p_scr.sv:211.34-211.45", "waived"],
-    ["logic", "wmask_q [31:0]", "prim_ram_1p_scr.sv:295.21-295.28", "waived"],
-    ["logic", "wmask_q [31:0]", "prim_ram_1p_scr.sv:295.21-295.28", "waived"],
-    ["logic", "write_en_q", "prim_ram_1p_scr.sv:100.30-100.40", "waived"],
-    ["logic", "write_en_q", "prim_ram_1p_scr.sv:100.30-100.40", "waived"],
-    ["logic", "write_pending_q", "prim_ram_1p_scr.sv:106.9-106.24", "waived"],
-    ["logic", "write_pending_q", "prim_ram_1p_scr.sv:106.9-106.24", "waived"]
-   ],
-   "prim_ram_2p_async_adv": [
-    ["logic", "a_rvalid_sram_q", "prim_ram_2p_async_adv.sv:91.52-91.67", "waived"],
-    ["logic", "a_rvalid_sram_q", "prim_ram_2p_async_adv.sv:91.52-91.67", "waived"]
+    ["logic", "addr_collision_q", "prim_ram_1p_scr.sv:107.27-107.43"],
+    ["logic", "raddr_q [13:0]", "prim_ram_1p_scr.sv:150.25-150.32"],
+    ["logic", "rvalid_q", "prim_ram_1p_scr.sv:283.9-283.17"],
+    ["logic", "waddr_q [13:0]", "prim_ram_1p_scr.sv:108.25-108.32"],
+    ["logic", "wdata_q [31:0]", "prim_ram_1p_scr.sv:211.47-211.54"],
+    ["logic", "wdata_scr_q [31:0]", "prim_ram_1p_scr.sv:211.34-211.45"],
+    ["logic", "wmask_q [31:0]", "prim_ram_1p_scr.sv:295.21-295.28"],
+    ["logic", "write_en_q", "prim_ram_1p_scr.sv:100.30-100.40"],
+    ["logic", "write_pending_q", "prim_ram_1p_scr.sv:106.9-106.24"]
    ],
    "prim_rom_adv": [
-    ["logic", "rvalid_o", "prim_rom_adv.sv:23.28-23.36", "waived"]
+    ["logic", "rvalid_o", "prim_rom_adv.sv:23.28-23.36"]
    ],
    "prim_subreg": [
     ["logic", "q", "prim_subreg.sv:26.25-26.26"],
@@ -665,111 +471,83 @@
     ["logic", "q", "prim_subreg.sv:26.25-26.26"],
     ["logic", "q", "prim_subreg.sv:26.25-26.26"],
     ["logic", "q", "prim_subreg.sv:26.25-26.26"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
+    ["logic", "q", "prim_subreg.sv:26.25-26.26"],
     ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [0]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [10:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [0]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [10]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [11:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [10]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [11]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [11]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [12]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [12]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [13]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [13]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [14]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [15:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [15:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [15:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [15:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [15:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [14]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [15]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [15]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [16]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [16]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [17]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [17]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [18]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [18]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [19]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [1:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [1:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [1:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [1:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [1:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [19]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [1]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [1]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [20]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [20]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [21]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [21]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [22]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [23:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [23:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [22]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [23]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [23]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [24]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [24]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [25]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [25]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [26]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [26]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [27]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [27]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [28]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [28]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [29]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [2:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [29]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [2]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [2]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [30]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [31:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [31:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [31:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [30]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [31:0]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [31]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [3:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [31]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [3]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [4:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [4:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [3]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [4]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [4]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [5]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [6:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [5]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [6]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [7:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [7:0]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "q [7:0]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [6]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [7]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [7]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [8]", "prim_subreg.sv:26.25-26.26", "waived"],
+    ["logic", "q [8]", "prim_subreg.sv:26.25-26.26", "waived"],
     ["logic", "q [9]", "prim_subreg.sv:26.25-26.26", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"],
-    ["logic", "qe", "prim_subreg.sv:25.25-25.27", "waived"]
+    ["logic", "q [9]", "prim_subreg.sv:26.25-26.26", "waived"]
    ],
    "pwrmgr": [
     ["logic", "lowpwr_cfg_wen", "pwrmgr.sv:133.9-133.23"]
@@ -789,9 +567,9 @@
     ["logic", "state_q [4:0]", "pwrmgr_fsm.sv:96.20-96.27"]
    ],
    "pwrmgr_wake_info": [
-    ["logic", "info_o [0]", "pwrmgr_wake_info.sv:21.37-21.43", "waived"],
+    ["logic", "info_o [0]", "pwrmgr_wake_info.sv:21.37-21.43"],
     ["logic", "info_o [1]", "pwrmgr_wake_info.sv:21.37-21.43"],
-    ["logic", "info_o [2]", "pwrmgr_wake_info.sv:21.37-21.43", "waived"],
+    ["logic", "info_o [2]", "pwrmgr_wake_info.sv:21.37-21.43"],
     ["logic", "record_en", "pwrmgr_wake_info.sv:24.9-24.18"]
    ],
    "rv_plic_gateway": [
@@ -932,96 +710,28 @@
     ["logic", "g_multiple_reqs.source_q [2:0]", ""]
    ],
    "tlul_adapter_reg": [
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20", "waived"],
-    ["logic", "rdata [14:8]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [18:15]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [23:19]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [31:24]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [4:0]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "rdata [7:5]", "tlul_adapter_reg.sv:39.21-39.26", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"],
-    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24", "waived"]
+    ["logic", "error", "tlul_adapter_reg.sv:40.21-40.26"],
+    ["logic", "outstanding", "tlul_adapter_reg.sv:36.9-36.20"],
+    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26"],
+    ["logic", "reqid [7:0]", "tlul_adapter_reg.sv:46.19-46.24"],
+    ["logic", "reqsz [1:0]", "tlul_adapter_reg.sv:47.19-47.24"],
+    ["logic", "rspop [2:0]", "tlul_adapter_reg.sv:48.19-48.24"]
    ],
    "tlul_err_resp": [
     ["logic", "err_opcode [2:0]", "tlul_err_resp.sv:17.38-17.48"],
-    ["logic", "err_opcode [2:0]", "tlul_err_resp.sv:17.38-17.48", "waived"],
-    ["logic", "err_opcode [2:0]", "tlul_err_resp.sv:17.38-17.48", "waived"],
     ["logic", "err_req_pending", "tlul_err_resp.sv:20.38-20.53"],
-    ["logic", "err_req_pending", "tlul_err_resp.sv:20.38-20.53", "waived"],
-    ["logic", "err_req_pending", "tlul_err_resp.sv:20.38-20.53", "waived"],
     ["logic", "err_size [1:0]", "tlul_err_resp.sv:19.38-19.46"],
-    ["logic", "err_size [1:0]", "tlul_err_resp.sv:19.38-19.46", "waived"],
-    ["logic", "err_size [1:0]", "tlul_err_resp.sv:19.38-19.46", "waived"],
-    ["logic", "err_source [7:0]", "tlul_err_resp.sv:18.38-18.48"],
-    ["logic", "err_source [7:0]", "tlul_err_resp.sv:18.38-18.48", "waived"],
-    ["logic", "err_source [7:0]", "tlul_err_resp.sv:18.38-18.48", "waived"]
+    ["logic", "err_source [7:0]", "tlul_err_resp.sv:18.38-18.48"]
    ],
    "tlul_socket_1n": [
-    ["logic", "dev_select_outstanding [1:0]", "tlul_socket_1n.sv:98.28-98.50", "waived"],
-    ["logic", "dev_select_outstanding [1:0]", "tlul_socket_1n.sv:98.28-98.50", "waived"],
-    ["logic", "dev_select_outstanding [1:0]", "tlul_socket_1n.sv:98.28-98.50", "waived"],
+    ["logic", "dev_select_outstanding [1:0]", "tlul_socket_1n.sv:98.28-98.50"],
     ["logic", "dev_select_outstanding [2:0]", "tlul_socket_1n.sv:98.28-98.50"],
-    ["logic", "dev_select_outstanding [4:0]", "tlul_socket_1n.sv:98.28-98.50", "waived"],
-    ["logic", "dev_select_outstanding [4:0]", "tlul_socket_1n.sv:98.28-98.50", "waived"],
-    ["logic", "dev_select_outstanding [4:0]", "tlul_socket_1n.sv:98.28-98.50", "waived"],
+    ["logic", "dev_select_outstanding [4:0]", "tlul_socket_1n.sv:98.28-98.50"],
+    ["logic", "dev_select_outstanding [4:0]", "tlul_socket_1n.sv:98.28-98.50"],
     ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47"],
-    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47", "waived"],
-    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47", "waived"],
-    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47", "waived"],
-    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47", "waived"],
-    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47", "waived"],
-    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47", "waived"]
+    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47"],
+    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47"],
+    ["logic", "num_req_outstanding [8:0]", "tlul_socket_1n.sv:97.28-97.47"]
    ],
    "usb_fs_nb_in_pe": [
     ["logic", "data_toggle_q [0]", "usb_fs_nb_in_pe.sv:99.24-99.37"],
@@ -3775,6 +3485,9 @@
     ["logic", "slots_q [5:3]", "rstmgr_crash_info.sv:29.43-29.50"],
     ["logic", "slots_q [75:44]", "rstmgr_crash_info.sv:29.43-29.50"],
     ["logic", "slots_q [8:6]", "rstmgr_crash_info.sv:29.43-29.50"]
+   ],
+   "tlul_adapter_reg": [
+    ["logic", "rdata [31:0]", "tlul_adapter_reg.sv:39.21-39.26"]
    ]
   },
   "reconv": {
@@ -3822,7 +3535,7 @@
    "prim_fifo_async": [
     ["reconvergence", "fifo_rptr [2:0]", "prim_fifo_async.sv:37.39-37.48", "waived"],
     ["reconvergence", "fifo_rptr_gray [2:0]", "prim_fifo_async.sv:40.52-40.66", "waived"],
-    ["reconvergence", "fifo_rptr_sync [2:0]", "prim_fifo_async.sv:38.52-38.66", "waived"],
+    ["reconvergence", "fifo_rptr_sync [1:0]", "prim_fifo_async.sv:38.52-38.66", "waived"],
     ["reconvergence", "fifo_wptr [2:0]", "prim_fifo_async.sv:37.28-37.37", "waived"],
     ["reconvergence", "fifo_wptr_gray [2:0]", "prim_fifo_async.sv:40.28-40.42", "waived"]
    ],

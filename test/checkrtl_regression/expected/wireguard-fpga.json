@@ -2,30 +2,18 @@
  "core": "wireguard-fpga",
  "status": "ok",
  "top": "top",
- "violations": 1522,
+ "violations": 1514,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 79,
- "rules": {"cdc": 4, "cdcbus": 8, "clkgate": 2, "depth": 3, "dftclk": 4, "dftnoreset": 345, "dftscan": 168, "dftscore": 6, "dftx": 171, "oneclock": 12, "portwidth": 8, "reconv": 12, "rstenable": 36, "rststyle": 8, "stuck": 2, "testability": 240, "unused": 285, "xctrl": 208},
+ "rules": {"cdc": 4, "clkgate": 2, "depth": 3, "dftclk": 4, "dftnoreset": 345, "dftscan": 168, "dftscore": 6, "dftx": 171, "oneclock": 12, "portwidth": 8, "reconv": 12, "rstenable": 36, "rststyle": 8, "stuck": 2, "testability": 240, "unused": 285, "xctrl": 208},
  "findings": {
   "cdc": {
-   "axis_async_fifo": [
-    ["sync_enable", "m_axis_pipe_reg[0] [133:0]", "axis_async_fifo.sv:249.26-249.41"],
-    ["sync_enable", "m_axis_pipe_reg[0] [133:0]", "axis_async_fifo.sv:249.26-249.41"],
-    ["sync_enable", "m_axis_pipe_reg[0] [133:0]", "axis_async_fifo.sv:249.26-249.41"],
-    ["sync_enable", "m_axis_pipe_reg[0] [133:0]", "axis_async_fifo.sv:249.26-249.41"]
-   ]
-  },
-  "cdcbus": {
    "axis_register": [
-    ["recombined", "g_skid.m_axis_tkeep_reg [15:0]", ""],
-    ["recombined", "g_skid.m_axis_tkeep_reg [15:0]", ""],
-    ["recombined", "g_skid.m_axis_tkeep_reg [15:0]", ""],
-    ["recombined", "g_skid.m_axis_tkeep_reg [15:0]", ""],
-    ["recombined", "g_skid.temp_m_axis_tkeep_reg [15:0]", ""],
-    ["recombined", "g_skid.temp_m_axis_tkeep_reg [15:0]", ""],
-    ["recombined", "g_skid.temp_m_axis_tkeep_reg [15:0]", ""],
-    ["recombined", "g_skid.temp_m_axis_tkeep_reg [15:0]", ""]
+    ["logic", "g_skid.m_axis_tdata_reg [127:0]", ""],
+    ["logic", "g_skid.m_axis_tkeep_reg [15:0]", ""],
+    ["logic", "g_skid.temp_m_axis_tdata_reg [127:0]", ""],
+    ["logic", "g_skid.temp_m_axis_tkeep_reg [15:0]", ""]
    ]
   },
   "clkgate": {

@@ -93,6 +93,17 @@ What this means in practice:
 
 - The inputs of a top module come from outside the design and have no domain,
   so a top-level input captured in two domains is not reported.
+- The storage of an asynchronous FIFO is data of the clock that reads it,
+  wherever it is registered: in the module of the FIFO or in the one that
+  instantiates it, far from the pointers. A FIFO is known by its pointers:
+  in one module, a register of each of two clocks that holds a Gray code (or
+  is one bit) and goes, as it is, into a synchronizer of the other clock.
+  Its storage is a memory written in one of the two clocks and read, with no
+  clock, at an address held by registers of the other; or a register that
+  loads under a condition the pointer of its clock also loads under and that
+  nothing of its own clock reads (the word of a FIFO of depth 1, the data of
+  a request / acknowledge handshake). The structure shows the pointers, not
+  that the read side waits for them. `-all` shows these crossings.
 - Data that crosses with no synchronizer is not reported when the register
   that takes it is enabled by a signal synchronized from the clock of the
   data: the multi-cycle path formulation (a bus sent with a synchronized

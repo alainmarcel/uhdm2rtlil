@@ -2,38 +2,12 @@
  "core": "sonata-system",
  "status": "ok",
  "top": "hyperram",
- "violations": 293,
+ "violations": 279,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 85,
- "rules": {"cdc": 14, "cdcbus": 28, "dftnoreset": 20, "dftscore": 6, "dftx": 6, "oneclock": 4, "rstenable": 6, "rststyle": 6, "stuck": 16, "testability": 113, "undriven": 3, "unused": 60, "xctrl": 11},
+ "rules": {"cdcbus": 28, "dftnoreset": 20, "dftscore": 6, "dftx": 6, "oneclock": 4, "rstenable": 6, "rststyle": 6, "stuck": 16, "testability": 113, "undriven": 3, "unused": 60, "xctrl": 11},
  "findings": {
-  "cdc": {
-   "hbmc_tl_port": [
-    ["logic", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
-    ["logic", "rdata_q [31:0]", "hbmc_tl_port.sv:306.30-306.37"],
-    ["logic", "rdata_valid_q", "hbmc_tl_port.sv:305.9-305.22"],
-    ["logic", "rdata_valid_q", "hbmc_tl_port.sv:305.9-305.22"],
-    ["logic", "ufifo_rd_bursting", "hbmc_tl_port.sv:291.9-291.26"],
-    ["logic", "ufifo_rd_bursting", "hbmc_tl_port.sv:291.9-291.26"]
-   ],
-   "hyperram_rdbuf": [
-    ["logic", "valid [31:0]", "hyperram_rdbuf.sv:82.35-82.40"],
-    ["logic", "woffset [11:0]", "hyperram_rdbuf.sv:156.34-156.41"]
-   ],
-   "prim_fifo_async": [
-    ["logic", "fifo_rptr_gray_q [4:0]", "prim_fifo_async.sv:44.25-44.41"],
-    ["logic", "fifo_rptr_q [4:0]", "prim_fifo_async.sv:40.25-40.36"]
-   ],
-   "prim_fifo_sync": [
-    ["logic", "gen_normal_fifo.storage [65:0]", ""]
-   ],
-   "prim_fifo_sync_cnt": [
-    ["logic", "rptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
-    ["logic", "rptr_wrap_cnt_q [2:0]", "prim_fifo_sync_cnt.sv:38.24-38.39"],
-    ["logic", "wptr_wrap_cnt_q [1:0]", "prim_fifo_sync_cnt.sv:37.24-37.39"]
-   ]
-  },
   "cdcbus": {
    "hbmc_ctrl": [
     ["recombined", "cmd_ready", "hbmc_ctrl.v:70.29-70.38"],

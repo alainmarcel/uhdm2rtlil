@@ -2,11 +2,11 @@
  "core": "aib-phy",
  "status": "ok",
  "top": "aib_phy_top",
- "violations": 27742,
+ "violations": 27622,
  "waived": 0,
  "max_violations": 1000,
  "dft_score": 38,
- "rules": {"cdc": 13374, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 40, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftnoreset": 10, "dftrst": 55, "dftscan": 9451, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 8, "unused": 417, "xctrl": 2, "xsource": 5},
+ "rules": {"cdc": 13254, "cdcbus": 96, "clkdata": 149, "clkedge": 3, "combloop": 26, "dead": 40, "depth": 24, "dftclk": 423, "dftlatch": 1, "dftnoreset": 10, "dftrst": 55, "dftscan": 9451, "dftscore": 6, "dftx": 4, "latch": 10, "looppath": 126, "multidriven": 6, "oneclock": 265, "reconv": 1440, "rstclk": 60, "rstenable": 1, "rststyle": 17, "rstsync": 1276, "stuck": 6, "testability": 441, "undriven": 8, "unused": 417, "xctrl": 2, "xsource": 5},
  "findings": {
   "cdc": {
    "DFF": [

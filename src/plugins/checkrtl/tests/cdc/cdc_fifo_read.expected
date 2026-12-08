@@ -1,0 +1,128 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 61 flip-flop bits
+  rclk                         36 flip-flop bits (36 on the clock itself)
+  wclk                         25 flip-flop bits (25 on the clock itself; 2 memory write ports)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       18 flip-flop bits (asynchronous, active low)
+  wrst_n                       17 flip-flop bits (asynchronous, active low)
+  (no reset)                   26 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures memory u_ram.mem, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_ram_reader)
+        from memory u_ram.mem  cdc_fifo_read.sv:74.17-74.20
+    2. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures u_held.rdata, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_held_reader)
+        from u_held.rdata  cdc_fifo_read.sv:122.24-122.29
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 61 flip-flop bits
+  rclk                         36 flip-flop bits (36 on the clock itself)
+  wclk                         25 flip-flop bits (25 on the clock itself; 2 memory write ports)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       18 flip-flop bits (asynchronous, active low)
+  wrst_n                       17 flip-flop bits (asynchronous, active low)
+  (no reset)                   26 flip-flop bits
+
+Violations: 4
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures memory u_fifo.mem, from clock wclk, with no synchronizer:
+        its output leaves the module (in instance u_fifo_reader)
+        from memory u_fifo.mem  cdc_fifo_read.sv:25.20-25.23
+    2. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures memory u_ram.mem, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_ram_reader)
+        from memory u_ram.mem  cdc_fifo_read.sv:74.17-74.20
+    3. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures u_held.rdata, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_held_reader)
+        from u_held.rdata  cdc_fifo_read.sv:122.24-122.29
+    4. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures u_word.rdata, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_word_reader)
+        from u_word.rdata  cdc_fifo_read.sv:96.24-96.29
+
+Summary
+  rule           violations   waived
+  cdc                     4        0
+  total                   4        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 81 flip-flop bits
+  rclk                         36 flip-flop bits (36 on the clock itself)
+  wclk                         45 flip-flop bits (45 on the clock itself; 2 memory write ports)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       18 flip-flop bits (asynchronous, active low)
+  wrst_n                       17 flip-flop bits (asynchronous, active low)
+  (no reset)                   46 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures memory u_ram.mem, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_ram_reader)
+        from memory u_ram.mem  cdc_fifo_read.sv:74.17-74.20
+    2. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures u_held.rdata, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_held_reader)
+        from u_held.rdata  cdc_fifo_read.sv:122.24-122.29
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 81 flip-flop bits
+  rclk                         36 flip-flop bits (36 on the clock itself)
+  wclk                         45 flip-flop bits (45 on the clock itself; 2 memory write ports)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       18 flip-flop bits (asynchronous, active low)
+  wrst_n                       17 flip-flop bits (asynchronous, active low)
+  (no reset)                   46 flip-flop bits
+
+Violations: 4
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures memory u_fifo.mem, from clock wclk, with no synchronizer:
+        its output leaves the module (in instance u_fifo_reader)
+        from memory u_fifo.mem  cdc_fifo_read.sv:25.20-25.23
+    2. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures memory u_ram.mem, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_ram_reader)
+        from memory u_ram.mem  cdc_fifo_read.sv:74.17-74.20
+    3. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures u_held.rdata, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_held_reader)
+        from u_held.rdata  cdc_fifo_read.sv:122.24-122.29
+    4. reader.q [3:0]  [single_flop]  cdc_fifo_read.sv:140.24-140.25
+        register in clock rclk captures u_word.rdata, from clock wclk, with no synchronizer: its
+        output leaves the module (in instance u_word_reader)
+        from u_word.rdata  cdc_fifo_read.sv:96.24-96.29
+
+Summary
+  rule           violations   waived
+  cdc                     4        0
+  total                   4        0
+==== end of checkrtl report ====

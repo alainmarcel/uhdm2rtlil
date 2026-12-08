@@ -41,7 +41,7 @@ std::string synchronized_wire(const std::string &source)
 // registers of a module that capture exactly that (through an enable or a
 // reset, but nothing else) hold a Gray code, on the assumption every Gray
 // pointer rests on: that `v` counts.
-static std::vector<uint32_t> gray_registers(const ModuleSeq *seq)
+std::vector<uint32_t> gray_registers(const ModuleSeq *seq)
 {
 	std::vector<uint32_t> result;
 	RTLIL::Module *module = seq->graph().module();

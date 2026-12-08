@@ -1,0 +1,15 @@
+# The read data of an asynchronous FIFO, registered by another module: not a
+# crossing, with its storage in a memory or in a register.  2 findings left:
+# the memory with no pointers and the word whose pointer does not come back.
+# -all shows the four.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top cdc_fifo_read
+checkrtl -rule cdc -expect cdc 2
+checkrtl -rule cdc -all -expect cdc 4
+design -reset
+# and through read_verilog
+read_verilog -sv cdc_fifo_read.sv
+hierarchy -check -top cdc_fifo_read
+checkrtl -rule cdc -expect cdc 2
+checkrtl -rule cdc -all -expect cdc 4

@@ -72,6 +72,7 @@ void power_run(DesignCdc::Elab &e);
 void depth_run(DesignCdc::Elab &e, int max_depth);
 
 // checks/reconv.cc
+std::vector<uint32_t> gray_registers(const ModuleSeq *seq);
 void reconv_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
 void qualified_instance(DesignCdc::Elab &e, uint32_t ci, const ElabLaunch &synced);
 void oneclock_instance(DesignCdc::Elab &e, uint32_t ci);
@@ -595,6 +596,266 @@ struct DesignCdc::Elab {
 
 	using Launch = ElabLaunch;
 
+	// The storage of an asynchronous FIFO is written in one clock and read
+	// in another with no synchronizer: the read side takes a word only when
+	// its copy of the write pointer says the word was written, some cycles
+	// ago.  What it reads does not move, and it is data of the read clock.
+	//
+	// A FIFO is known by its pointers: in one module, a register of each of
+	// two clocks that holds a Gray code (or is one bit) and goes, as it is,
+	// into a synchronizer of the other clock.  Its storage is
+	//  * a memory written in one of the two clocks and read, with no clock,
+	//    at an address held by registers of the other, or
+	//  * a register of one of the two clocks that loads under a condition
+	//    the pointer of that clock also loads under (the write strobe) and
+	//    that nothing of its own clock reads: the one word of a FIFO of
+	//    depth 1, the data of a request / acknowledge handshake.
+	// -all keeps them the crossings they structurally are.
+	struct FifoSide {
+		DomainId from, to;
+		uint32_t reg;
+	};
+	struct Fifo {
+		bool known = false;
+		std::vector<FifoSide> pointers;
+		std::map<uint32_t, DomainId> storage; // register -> the clock that reads it
+		std::map<RTLIL::Cell *, bool> reads;
+	};
+	std::map<uint32_t, Fifo> fifos;
+	std::map<const ModuleSeq *, std::vector<uint32_t>> gray_of_module;
+
+	// True when `node` is computed from the nets of `from` and nothing else
+	// (the test of an asynchronous reset).
+	bool computed_only_from(const CombGraph &cg, CombNode node, const std::vector<CombNode> &from, int depth = 0) const
+	{
+		if (std::find(from.begin(), from.end(), node) != from.end())
+			return true;
+		if (depth > 8 || cg.in(node).empty())
+			return false;
+		for (auto &arc : cg.in(node))
+			if (!computed_only_from(cg, arc.to, from, depth + 1))
+				return false;
+		return true;
+	}
+
+	// What decides that a register loads, its asynchronous reset aside.
+	std::vector<CombNode> write_strobes(const ModuleSeq *seq, const ModuleSeq::Reg &reg, bool &holds) const
+	{
+		std::vector<CombNode> strobes;
+		const CombGraph &cg = seq->comb();
+		// The node of an `if` or a `case` (a nested one depends on the
+		// ones around it): the signals it tests.
+		std::vector<CombNode> todo = load_conditions(seq, reg, {}, holds);
+		std::set<CombNode> seen(todo.begin(), todo.end());
+		while (!todo.empty() && seen.size() < 256) {
+			CombNode n = todo.back();
+			todo.pop_back();
+			if (computed_only_from(cg, n, reg.async))
+				continue;
+			if (cg.is_net(n)) {
+				strobes.push_back(n);
+				continue;
+			}
+			for (auto &arc : cg.in(n))
+				if (!arc.async && seen.insert(arc.to).second)
+					todo.push_back(arc.to);
+		}
+		std::sort(strobes.begin(), strobes.end());
+		return strobes;
+	}
+
+	// True when nothing of the clock of register `r` reads it, itself
+	// aside: the storage of a FIFO is read by the other side only.
+	bool read_by_other_clocks_only(uint32_t ci, uint32_t r)
+	{
+		const ModuleSeq *seq = dc.instances_[ci].seq;
+		const ModuleGraph &g = seq->graph();
+		const CombGraph &cg = seq->comb();
+		DomainId own = ctx[ci].reg_domain[CLOCK][r];
+		RTLIL::Wire *wire = g.sigbit(seq->regs()[r].q).wire;
+		std::set<CombNode> seen{CombNode(g.net(seq->regs()[r].q))};
+		std::vector<CombNode> todo(seen.begin(), seen.end());
+		while (!todo.empty()) {
+			CombNode n = todo.back();
+			todo.pop_back();
+			for (auto &arc : cg.out(n))
+				if (!arc.async && seen.insert(arc.to).second)
+					todo.push_back(arc.to);
+			if (seen.size() > 4096)
+				return false;
+		}
+		for (uint32_t o = 0; o < seq->regs().size(); o++) {
+			const ModuleSeq::Reg &other = seq->regs()[o];
+			if (ctx[ci].reg_domain[CLOCK][o] != own || g.sigbit(other.q).wire == wire)
+				continue;
+			if (other.d != none && seen.count(other.d))
+				return false;
+			for (CombNode control : other.controls)
+				if (control != none && seen.count(control))
+					return false;
+		}
+		return true;
+	}
+
+	// The clocks of the registers that capture `net` of instance `ci` as it
+	// is: through wires, the reset or hold of the capturing flop, and the
+	// ports of the instances below (a synchronizer is often a module, and
+	// its flops modules again).
+	std::map<const ModuleSeq *, std::multimap<CombNode, uint32_t>> regs_by_d;
+	void captured_as_is(uint32_t ci, CombNode net, std::set<DomainId> &into, int depth)
+	{
+		const ModuleSeq *seq = dc.instances_[ci].seq;
+		const ModuleGraph &g = seq->graph();
+		const CombGraph &cg = seq->comb();
+		auto by_d = regs_by_d.find(seq);
+		if (by_d == regs_by_d.end()) {
+			by_d = regs_by_d.emplace(seq, std::multimap<CombNode, uint32_t>()).first;
+			for (uint32_t r = 0; r < seq->regs().size(); r++)
+				if (seq->regs()[r].d != none)
+					by_d->second.emplace(seq->regs()[r].d, r);
+		}
+		std::vector<CombNode> todo{net};
+		std::set<CombNode> seen{net};
+		while (!todo.empty() && seen.size() < 256) {
+			CombNode n = todo.back();
+			todo.pop_back();
+			auto range = by_d->second.equal_range(n);
+			for (auto it = range.first; it != range.second; ++it)
+				if (ctx[ci].reg_domain[CLOCK][it->second] != kNoDomain)
+					into.insert(ctx[ci].reg_domain[CLOCK][it->second]);
+			if (cg.is_net(n) && depth < 4)
+				for (BitId name : g.net_bits(NetId(n)))
+					for (auto &pin : g.readers(name)) {
+						const auto &node = g.node(pin.node);
+						if (node.kind != NodeKind::Cell)
+							continue;
+						int child = child_of(ci, node.cell);
+						if (child < 0)
+							continue;
+						const ModuleGraph &cgraph = dc.instances_[child].seq->graph();
+						if (dc.instances_[child].trusted) {
+							std::set<DomainId> out;
+							for (auto &seed : ctx[child].out_seed[CLOCK])
+								for (DomainId d : sets[seed.second.first])
+									out.insert(d);
+							if (out.size() == 1)
+								into.insert(*out.begin());
+							continue;
+						}
+						RTLIL::Wire *port = cgraph.module()->wire(pin.port);
+						if (port != nullptr && port->port_input && pin.offset < port->width)
+							captured_as_is(uint32_t(child), CombNode(cgraph.net(cgraph.wire_base(port) + pin.offset)), into, depth + 1);
+					}
+			for (auto &arc : cg.out(n))
+				if (arc.copy && !arc.async && seen.insert(arc.to).second)
+					todo.push_back(arc.to);
+		}
+	}
+
+	Fifo &fifo_of(uint32_t ci)
+	{
+		Fifo &f = fifos[ci];
+		if (f.known)
+			return f;
+		f.known = true;
+		if (report_all)
+			return f;
+		const ModuleSeq *seq = dc.instances_[ci].seq;
+		const ModuleGraph &g = seq->graph();
+		// --- the pointers
+		auto gray = gray_of_module.find(seq);
+		if (gray == gray_of_module.end())
+			gray = gray_of_module.emplace(seq, gray_registers(seq)).first;
+		for (uint32_t r = 0; r < seq->regs().size(); r++) {
+			DomainId from = ctx[ci].reg_domain[CLOCK][r];
+			if (from == kNoDomain)
+				continue;
+			if (g.sigbit(seq->regs()[r].q).wire->width != 1 && std::find(gray->second.begin(), gray->second.end(), r) == gray->second.end())
+				continue;
+			std::set<DomainId> into;
+			captured_as_is(ci, CombNode(g.net(seq->regs()[r].q)), into, 0);
+			for (DomainId to : into)
+				if (to != from)
+					f.pointers.push_back({from, to, r});
+		}
+		// --- the storage in registers
+		for (auto &p : f.pointers) {
+			bool back = false, holds = false;
+			for (auto &q : f.pointers)
+				back = back || (q.from == p.to && q.to == p.from);
+			if (!back)
+				continue;
+			std::vector<CombNode> strobes = write_strobes(seq, seq->regs()[p.reg], holds);
+			if (!holds || strobes.empty())
+				continue;
+			for (uint32_t r = 0; r < seq->regs().size(); r++) {
+				if (ctx[ci].reg_domain[CLOCK][r] != p.from || r == p.reg)
+					continue;
+				bool is_pointer = false;
+				for (auto &q : f.pointers)
+					is_pointer = is_pointer || q.reg == r;
+				if (is_pointer)
+					continue;
+				bool keeps = false, shared = false;
+				for (CombNode n : write_strobes(seq, seq->regs()[r], keeps))
+					shared = shared || std::binary_search(strobes.begin(), strobes.end(), n);
+				if (!keeps || !shared || !read_by_other_clocks_only(ci, r))
+					continue;
+				auto slot = f.storage.emplace(r, p.to);
+				if (!slot.second && slot.first->second != p.to)
+					slot.first->second = kNoDomain; // two read clocks: not known
+			}
+		}
+		for (auto it = f.storage.begin(); it != f.storage.end();)
+			it = it->second == kNoDomain ? f.storage.erase(it) : std::next(it);
+		return f;
+	}
+
+	bool fifo_read(uint32_t ci, const ModuleSeq::MemRead &read)
+	{
+		Fifo &f = fifo_of(ci);
+		if (f.pointers.empty())
+			return false;
+		auto known = f.reads.find(read.cell);
+		if (known != f.reads.end())
+			return known->second;
+		const ModuleSeq *seq = dc.instances_[ci].seq;
+		auto decide = [&]() {
+			DomainId write = kNoDomain, address = kNoDomain;
+			auto writers = seq->mem_write_clocks().find(read.memid);
+			if (writers == seq->mem_write_clocks().end() || writers->second.empty())
+				return false;
+			for (CombNode clock : writers->second) {
+				DomainId d = clock_domain(ci, clock);
+				if (d == kNoDomain || (write != kNoDomain && d != write))
+					return false;
+				write = d;
+			}
+			for (auto bit : read.cell->getPort(ID::ADDR)) {
+				if (bit.wire == nullptr)
+					continue;
+				const std::vector<uint32_t> *regs = seq->regs_driving(seq->net_of(bit));
+				if (regs == nullptr || regs->empty())
+					return false;
+				for (uint32_t r : *regs) {
+					DomainId d = ctx[ci].reg_domain[CLOCK][r];
+					if (d == kNoDomain || (address != kNoDomain && d != address))
+						return false;
+					address = d;
+				}
+			}
+			if (address == kNoDomain || address == write)
+				return false;
+			bool forth = false, back = false;
+			for (auto &p : f.pointers) {
+				forth = forth || (p.from == write && p.to == address);
+				back = back || (p.from == address && p.to == write);
+			}
+			return forth && back;
+		};
+		return f.reads[read.cell] = decide();
+	}
+
 	// The launch domains of every node of one instance, for clocks or for
 	// resets.  Without `with_inputs` only what is launched inside the
 	// instance and below it is counted: that is what the instance
@@ -630,7 +891,16 @@ struct DesignCdc::Elab {
 				seed(tag.first, set_id({tag.second}), true);
 		else
 			for (size_t r = 0; r < seq->regs().size(); r++)
-				seed_domain(CombNode(g.net(seq->regs()[r].q)), ctx[ci].reg_domain[which][r]);
+			{
+				DomainId domain = ctx[ci].reg_domain[which][r];
+				if (which == CLOCK && domain != kNoDomain) {
+					const Fifo &f = fifo_of(ci);
+					auto stored = f.storage.find(uint32_t(r));
+					if (stored != f.storage.end())
+						domain = stored->second;
+				}
+				seed_domain(CombNode(g.net(seq->regs()[r].q)), domain);
+			}
 
 		// What a memory read port returns was stored by the write clock(s);
 		// a clocked port registers it in the read clock.  Memories have no
@@ -655,6 +925,8 @@ struct DesignCdc::Elab {
 						from(read.clock);
 						continue;
 					}
+					if (fifo_read(ci, read))
+						continue;
 					auto writers = seq->mem_write_clocks().find(read.memid);
 					if (writers != seq->mem_write_clocks().end())
 						for (CombNode clock : writers->second)
