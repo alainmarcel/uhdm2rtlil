@@ -556,7 +556,7 @@ if have_slang:
     builds["slang"] = VFLAGS + build_jobs([slang_nl]) + ["--Mdir", "obj_slang", "-o", "sim_slang"] \
         + [str(slang_nl), "tb.sv"]
 traces = {}
-guarded_stubbed = set()
+guarded_stubbed = {}
 for tag, flags in builds.items():
     exe = WORK / f"obj_{tag}" / f"sim_{tag}"
     stamp = [slang_nl if tag == "slang" else nl, WORK / "tb.sv", WORK / "tb_rtl.sv"]
@@ -588,9 +588,16 @@ for tag, flags in builds.items():
             # resolve module reference", so the row had no co-sim.  Supply the
             # module's own text, extracted from the closure without its guard.
             # It cannot run: the design elaborated without it.
-            missing = set(re.findall(r"Can't resolve module reference: '(\w+)'",
-                                     r.stdout + r.stderr)) - guarded_stubbed
-            if tag == "rtl" and r.returncode != 0 and missing:
+            # The NETLISTS need the same for a source black box: read_uhdm and
+            # read_slang keep an instance of a `(* blackbox *)` module (a vendor
+            # primitive stub: wireguard-fpga's Xilinx LUT1 / BUFG / IBUFGDS in
+            # bb.sv) as a cell of that type, and write_verilog emits no module
+            # for it.  Verilator 5.054 words the error "Cannot find file
+            # containing module".
+            missing = set(re.findall(r"(?:Can't resolve module reference|"
+                                     r"Cannot find file containing module): '(\w+)'",
+                                     r.stdout + r.stderr)) - guarded_stubbed.get(tag, set())
+            if r.returncode != 0 and missing:
                 found = {}
                 for f in srcs:
                     try:
@@ -603,14 +610,15 @@ for tag, flags in builds.items():
                         if mm:
                             found[name] = mm.group(0)
                 if found:
-                    guarded_stubbed.update(found)
-                    gs = WORK / "guarded_modules.sv"
+                    guarded_stubbed.setdefault(tag, set()).update(found)
+                    gs = WORK / f"guarded_modules_{tag}.sv"
                     prev_txt = gs.read_text() if gs.exists() else ""
                     gs.write_text(prev_txt + "\n".join(found.values()) + "\n")
                     if str(gs) not in flags:
-                        flags.insert(flags.index("tb_rtl.sv"), str(gs))
-                    print(f"{tag_name}: rtl build: supplied guarded-out module(s) "
-                          f"{', '.join(sorted(found))}")
+                        tb = "tb_rtl.sv" if "tb_rtl.sv" in flags else "tb.sv"
+                        flags.insert(flags.index(tb), str(gs))
+                    print(f"{tag_name}: {tag} build: supplied module(s) "
+                          f"{', '.join(sorted(found))} from the sources")
                     continue
             if tag != "rtl" or r.returncode == 0 or not locals_:
                 break
