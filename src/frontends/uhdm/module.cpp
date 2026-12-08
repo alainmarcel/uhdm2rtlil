@@ -1248,6 +1248,20 @@ void UhdmImporter::import_port(const port* uhdm_port, int positional_idx) {
     // Add source attribute
     add_src_attribute(w->attributes, uhdm_port);
 
+    // User attributes on the port declaration (`(* keep *) input [3:0] b;`,
+    // a `(* checkrtl_waive *)`): Surelog puts them on the port AND on the
+    // net it wraps, and import_net never sees a port's net, so without this
+    // the port wire carried `\src` alone (issue #1918).
+    if (uhdm_port->Attributes())
+        for (auto attr : *uhdm_port->Attributes()) {
+            std::string an = std::string(attr->VpiName());
+            if (!an.empty())
+                w->attributes[uid(RTLIL::escape_id(an))] = import_attribute_value(attr);
+        }
+    if (auto lc = uhdm_port->Low_conn())
+        if (auto ref = any_cast<const ref_obj*>(lc))
+            import_attributes(w->attributes, ref->Actual_group());
+
     // A packed-array-of-struct PORT (`fu_data_t [NrALUs-1:0] fu_data_i`)
     // presents with an EMPTY-Ranges logic_typespec (the outer dim isn't there
     // for a type-param struct element), so the logic_typespec metadata block
