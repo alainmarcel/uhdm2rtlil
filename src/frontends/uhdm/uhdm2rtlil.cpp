@@ -3364,6 +3364,46 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                                     continue;
                                 }
                             }
+                            // A WHOLE interface array as the actual of an
+                            // interface-ARRAY port, by plain name -- tnoc_input_block
+                            // passes its own port array straight down:
+                            //     tnoc_port_control_if.requester port_control_if[5]
+                            //     tnoc_route_selector u_route_selector (
+                            //       .port_control_if (port_control_if), ...);
+                            // Surelog binds the ref_obj to the array's FIRST element,
+                            // the expression import found a placeholder wire, and
+                            // none of the child's `port_control_if[k].<field>` ports
+                            // was connected: no request ever left an input block.
+                            // Pair `<port>[k].<field>` with `<base>[k].<field>`.
+                            if (tgt_mod && port->High_conn()->UhdmType() == uhdmref_obj) {
+                                std::string base = std::string(port->High_conn()->VpiName());
+                                std::string tgt_prefix = "\\" + port_name + "[";
+                                int bound = 0;
+                                // An unpacked ARRAY port (`cfg_t cfg_i [4]`) also has
+                                // `\cfg_i[k]` element wires, but it is one flat port
+                                // `\cfg_i`: only an interface array has no such port
+                                // and names its members `[k].<field>`.
+                                RTLIL::Wire* flat_port = tgt_mod->wire(RTLIL::escape_id(port_name));
+                                bool flat_is_port = flat_port && flat_port->port_id > 0;
+                                if (!flat_is_port && !base.empty() && base.find('.') == std::string::npos)
+                                    for (auto& w : tgt_mod->wires_) {
+                                        std::string wn = ustr(w.first);
+                                        if (wn.compare(0, tgt_prefix.size(), tgt_prefix) != 0) continue;
+                                        if (wn.find("].", tgt_prefix.size()) == std::string::npos) continue;
+                                        // `[k].<field>` after the port name
+                                        std::string src_full = base + wn.substr(tgt_prefix.size() - 1);
+                                        RTLIL::Wire* src_w = name_map.count(src_full) ? name_map[src_full] : nullptr;
+                                        if (!src_w) src_w = parent_rtlil_module->wire(RTLIL::escape_id(src_full));
+                                        if (!src_w) continue;
+                                        cell->setPort(w.first, RTLIL::SigSpec(src_w));
+                                        bound++;
+                                    }
+                                if (bound > 0) {
+                                    uhdm_trace("UHDM: Connected interface array %s -> %s (%d members)\n",
+                                        base.c_str(), port_name.c_str(), bound);
+                                    continue;
+                                }
+                            }
                             // A SLICE of an interface array as the actual of an
                             // interface-ARRAY port -- tnoc's packet serializer:
                             //     tnoc_flit_if flit_if[3](types);
