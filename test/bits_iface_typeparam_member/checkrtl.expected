@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. fifo#(DEPTH=8).s_axis.d [15:0]  [unused]  dut.sv:7.17-7.18
+        input port is never used (16 bits)
+    2. fifo#(DEPTH=8).s_axis.u [6:0]  [unused]  dut.sv:7.27-7.28
+        input port is never used (7 bits)
+    3. dut.b.clk  [unused]  dut.sv:6.82-6.85
+        wire is never used (1 bit) [same net as \clk]
+    4. dut.clk  [unused]  dut.sv:20.25-20.28
+        input port is never used (1 bit) [same net as \b.clk]
+
+Summary
+  rule           violations   waived
+  unused                  4        0
+  total                   4        0
+==== end of checkrtl report ====

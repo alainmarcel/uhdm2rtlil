@@ -1,0 +1,5 @@
+# The member is measured at the bound override (7 bits), the value member W too.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt
+sat -prove uw 7 -prove dw 16 -verify
