@@ -6407,6 +6407,61 @@ void UhdmImporter::import_gen_scope(const gen_scope* uhdm_scope) {
             if (auto ps = dynamic_cast<const UHDM::process_stmt*>(pr))
                 collect_gen_proc_written(ps->Stmt(), gen_scope_proc_written);
     
+    // An interface INSTANCE declared in this generate scope with ports of
+    // its own: `bus_if to_sbuff (.clk(from_dpe.clk), .rst(from_dpe.rst));`
+    // inside `for (genvar p ...) begin : g_out` (wireguard-fpga dpe_demux).
+    // Its member wires `g_out[p].to_sbuff.<m>` are created on demand when a
+    // child is connected to it, but its own PORT connections were imported
+    // only for module-scope instances (import_interface_instances), so the
+    // child's clk/rst came out undriven.  Connect each port's wire to its
+    // actual here; the child's connection finds the same wire in name_map.
+    if (uhdm_scope->Interfaces()) {
+        std::string gs = get_current_gen_scope();
+        for (auto ii : *uhdm_scope->Interfaces()) {
+            if (!ii->Ports()) continue;
+            std::string iname = std::string(ii->VpiName());
+            if (iname.empty()) continue;
+            for (auto p : *ii->Ports()) {
+                const UHDM::any* hc = p->High_conn();
+                std::string pn = std::string(p->VpiName());
+                if (!hc || pn.empty()) continue;
+                if (p->Typespec() && p->Typespec()->Actual_typespec() &&
+                    p->Typespec()->Actual_typespec()->UhdmType() == uhdminterface_typespec)
+                    continue;  // an interface-typed port carries no signal
+                if (hc->UhdmType() == uhdmref_obj)
+                    if (auto a = any_cast<const UHDM::ref_obj*>(hc)->Actual_group())
+                        if (a->UhdmType() == uhdminterface_inst ||
+                            a->UhdmType() == uhdminterface_array ||
+                            a->UhdmType() == uhdmmodport)
+                            continue;
+                auto he = dynamic_cast<const UHDM::expr*>(hc);
+                if (!he) continue;
+                RTLIL::SigSpec hv = import_expression(he);
+                if (hv.empty()) continue;
+                std::string wn = (gs.empty() ? iname : gs + "." + iname) + "." + pn;
+                RTLIL::Wire* w = name_map.count(wn) ? name_map[wn]
+                                                    : module->wire(RTLIL::escape_id(wn));
+                if (!w) {
+                    int pw = 0;
+                    if (auto lc = p->Low_conn())
+                        if (lc->UhdmType() == uhdmref_obj)
+                            if (auto a = any_cast<const UHDM::ref_obj*>(lc)->Actual_group())
+                                pw = get_width(a, current_instance);
+                    if (pw <= 0) pw = hv.size();
+                    w = create_wire(wn, pw);
+                    add_src_attribute(w->attributes, p);
+                }
+                name_map[wn] = w;
+                RTLIL::SigSpec v = hv;
+                if (v.size() < w->width) v.extend_u0(w->width);
+                else if (v.size() > w->width) v = v.extract(0, w->width);
+                module->connect(RTLIL::SigSpec(w), v);
+                uhdm_trace("UHDM: gen-scope interface %s port %s <- %s\n",
+                           wn.c_str(), pn.c_str(), log_signal(v));
+            }
+        }
+    }
+
     // Import nets declared in the generate scope
     if (uhdm_scope->Nets()) {
         uhdm_trace("UHDM: Found %d nets in generate scope\n", (int)uhdm_scope->Nets()->size());
