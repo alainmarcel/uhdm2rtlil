@@ -126,10 +126,18 @@ if [ "$PROJECT_FORMAL" = "1" ]; then
     VERILOG_READ_FLAG_FORMAL="-formal"
 fi
 
+UHDM_LIB_FLAG=""
+LIB_READ=""
+if [ -n "$PROJECT_LIB" ]; then
+    UHDM_LIB_FLAG="-allow-undefined-modules"
+    LIB_READ="read_verilog -lib $PROJECT_LIB"
+fi
+
 cat > test_uhdm_read.ys << EOF
 # Test script to read UHDM file in Yosys
 plugin -i $REPO_ROOT/build/uhdm2rtlil.so
-read_uhdm $UHDM_READ_FLAG slpp_all/surelog.uhdm
+read_uhdm $UHDM_READ_FLAG $UHDM_LIB_FLAG slpp_all/surelog.uhdm
+$LIB_READ
 # `(* uhdm_src_lhs *)` is sweep bookkeeping (a wire the source assigns); it
 # must not reach the synthesised Verilog the equivalence flow compares.
 setattr -unset uhdm_src_lhs
@@ -154,6 +162,7 @@ echo "4. Creating Yosys script to read Verilog..."
 cat > test_verilog_read.ys << EOF
 # Test script to read Verilog file directly in Yosys
 read_verilog $YOSYS_READ_FLAG $VERILOG_READ_FLAG_FORMAL $PROJECT_SRCS
+$LIB_READ
 # Write RTLIL immediately after reading, before hierarchy
 write_rtlil -readable ${MODULE_NAME}_from_verilog_nohier.il
 hierarchy -check -auto-top

@@ -228,7 +228,7 @@ def listed(path, var, value):
 
 def elab_test(core, work, opts):
     test_dir = os.path.join(HERE, core["test"])
-    srcs, top, flags, lang, _ = project(test_dir)
+    srcs, top, flags, lang, _, _ = project(test_dir)
     if not srcs:
         raise Failed("elaboration failed", f"no sources in test/{core['test']}")
     opts.cwd_for_surelog = test_dir

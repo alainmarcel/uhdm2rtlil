@@ -71,15 +71,18 @@ def find_paths(project_root: Path) -> dict[str, Path]:
 def frontend_read_setup(frontend: str, paths: dict, uhdm: Path,
                         rtl_srcs: list, test_dir: Path,
                         lang: str,
-                        slang_args: list[str] | None = None) -> tuple[str, list[str]]:
+                        slang_args: list[str] | None = None,
+                        libs: list[str] | None = None) -> tuple[str, list[str]]:
     """Return (read_lines, extra_yosys_args) for a given frontend so the same
     synth/netlist pipeline can be driven by any of the four readers.  Only the
     read step differs; everything downstream is shared with the UHDM path."""
     srcs = " ".join(str(s) for s in rtl_srcs)
+    lib_read = f"read_verilog -lib {' '.join(libs)}\n" if libs else ""
     if frontend == "uhdm":
-        return f"read_uhdm {uhdm}\n", ["-m", str(paths["uhdm_plugin"])]
+        flag = "-allow-undefined-modules " if libs else ""
+        return f"read_uhdm {flag}{uhdm}\n{lib_read}", ["-m", str(paths["uhdm_plugin"])]
     if frontend == "verilog":
-        return f"read_verilog {lang} {srcs}\n", []
+        return f"read_verilog {lang} {srcs}\n{lib_read}", []
     if frontend == "slang":
         # read_slang is built into yosys (YOSYS_ENABLE_SLANG=ON); no plugin.
         extra = " ".join(slang_args or [])
@@ -196,6 +199,13 @@ def parse_project_f(test_dir: Path) -> dict:
                         # Per-test extra Verilator flags (e.g. `-Wno-...` or
                         # `+define+FOO`) for imported designs that need them.
                         out["verilator"] += val.split()
+                    elif key == "lib":
+                        # Modules the design instantiates but does not define
+                        # (project_files.sh PROJECT_LIB): black boxes to the
+                        # readers, behavioural models to Verilator.
+                        libs = [str((test_dir / t).resolve()) for t in val.split()]
+                        out["lib"] = libs
+                        out["verilator"] += libs
                     elif key == "surelog":
                         # Derive Verilator include dirs from the surelog `-I`
                         # flags so imported designs that `\`include` shared
@@ -1088,7 +1098,7 @@ def main() -> int:
     lang = "-sv" if any(str(s).endswith(".sv") for s in rtl_srcs) else ""
     read_lines, plugin_args = frontend_read_setup(
         args.frontend, paths, uhdm, rtl_srcs, test_dir, lang,
-        slang_args=project.get("slang"))
+        slang_args=project.get("slang"), libs=project.get("lib"))
     print(f"▶ Generating synthesized netlist from {args.frontend} frontend")
     yosys_top = synth_to_netlist(paths["yosys_frontend"], read_lines, plugin_args,
                                  work / "dut_netlist.v")

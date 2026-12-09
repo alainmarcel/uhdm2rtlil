@@ -117,8 +117,9 @@ def discover(with_sv_tests):
 
 
 def project(test_dir):
-    """Sources, top, surelog flags, language flag and formal flag of a test."""
-    srcs, top, flags, lang, formal = [], "", [], "", ""
+    """Sources, top, surelog flags, language flag, formal flag and black-box
+    library models (`# lib:`) of a test."""
+    srcs, top, flags, lang, formal, libs = [], "", [], "", "", []
     pf = os.path.join(test_dir, "project.f")
     if os.path.exists(pf):
         for raw in open(pf, errors="replace"):
@@ -136,6 +137,8 @@ def project(test_dir):
                     lang = val
                 elif key == "formal":
                     formal = val
+                elif key == "lib":
+                    libs = val.split()
                 continue
             if line.lstrip().startswith("#"):
                 continue
@@ -147,7 +150,7 @@ def project(test_dir):
                 break
     if any(s.endswith(".sv") for s in srcs):
         lang = "-sv"
-    return srcs, top, flags, lang, formal
+    return srcs, top, flags, lang, formal, libs
 
 
 # --------------------------------------------------------------------------
@@ -306,7 +309,7 @@ def run_test(test, out, timeout):
     res = {"test": test, "status": "ok", "modules": 0, "wire_bits": 0, "nodes": 0, "unknown_bits": 0,
            "surelog_s": 0.0, "yosys_s": 0.0, "findings": [], "check_undriven": 0, "yosys_loops": 0, "yosys_multi": 0, "detail": ""}
 
-    srcs, top, flags, lang, formal = project(test_dir)
+    srcs, top, flags, lang, formal, libs = project(test_dir)
     if not srcs:
         res["status"] = "no_sources"
         return res
@@ -327,8 +330,12 @@ def run_test(test, out, timeout):
         return res
 
     hier = f"hierarchy -check -top {top}" if top else "hierarchy -check -auto-top"
-    script = "\n".join([
-        f"read_uhdm {'-formal ' if formal == '1' else ''}{uhdm}",
+    # A `# lib:` test instantiates modules its sources never define: read them
+    # as undefined-module stubs and resolve them against the library models.
+    read = [f"read_uhdm {'-formal ' if formal == '1' else ''}{'-allow-undefined-modules ' if libs else ''}{uhdm}"]
+    if libs:
+        read.append("read_verilog -lib " + " ".join(libs))
+    script = "\n".join(read + [
         hier,
         f"checkrtl{' -mt ' + str(CHECKRTL_MT) if CHECKRTL_MT else ''} -json {os.path.join(work, 'checkrtl.json')}",
         "check",

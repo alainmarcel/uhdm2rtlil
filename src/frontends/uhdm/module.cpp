@@ -7568,6 +7568,17 @@ void UhdmImporter::retype_source_blackbox_cell(RTLIL::Cell* cell,
 {
     if (!cell || !inst) return;
     if (base_name.rfind("work@", 0) == 0) base_name = base_name.substr(5);
+    // An UNDEFINED module instantiated with overrides is a
+    // `$paramod\parent::name\P=...` stub with 1-bit ports, and `hierarchy`
+    // then cut every connection to bit 0 (caliptra-ss: three 32-bit
+    // `ahb_hrdata` buses driven by a missing usb2 hub module, [31:1]
+    // undriven).  Keep the overrides for the stub resolution in
+    // import_design, which retypes the cell to the bare black box.
+    if (allow_undefined_modules && base_name.find("::") != std::string::npos &&
+        cell->type.str().rfind("$paramod", 0) == 0) {
+        undefined_paramod_cell_params_[cell] = override_cell_params(inst);
+        return;
+    }
     RTLIL::IdString base_id = uid(RTLIL::escape_id(base_name));
     if (cell->type == base_id) return;
     RTLIL::Module* base_mod = design->module(base_id);
@@ -7599,7 +7610,15 @@ void UhdmImporter::retype_source_blackbox_cell(RTLIL::Cell* cell,
         !(inst_mod && inst_mod->get_bool_attribute(ID::blackbox)))
         return;
     cell->type = base_id;
-    if (!inst->Param_assigns()) return;
+    for (auto& kv : override_cell_params(inst)) cell->setParam(kv.first, kv.second);
+}
+
+// The parameter OVERRIDES of an instance, valued and sized the way
+// read_verilog writes them on a black-box cell.
+dict<RTLIL::IdString, RTLIL::Const> UhdmImporter::override_cell_params(const module_inst* inst)
+{
+    dict<RTLIL::IdString, RTLIL::Const> params;
+    if (!inst || !inst->Param_assigns()) return params;
     for (auto pa : *inst->Param_assigns()) {
         auto lhs = pa->Lhs();
         if (!lhs || !pa->Rhs()) continue;
@@ -7615,8 +7634,8 @@ void UhdmImporter::retype_source_blackbox_cell(RTLIL::Cell* cell,
         RTLIL::Const pc = v.as_const();
         if (auto c = dynamic_cast<const constant*>(rhs))
             if (std::string(c->VpiValue()).rfind("STRING:", 0) == 0) {
-                cell->setParam(uid(RTLIL::escape_id(std::string(lhs->VpiName()))),
-                               RTLIL::Const(std::string(c->VpiValue()).substr(7)));
+                params[uid(RTLIL::escape_id(std::string(lhs->VpiName())))] =
+                    RTLIL::Const(std::string(c->VpiValue()).substr(7));
                 continue;
             }
         // Sized like the override (`.INIT(2'b01)` -> 2'h1), as read_verilog
@@ -7624,17 +7643,31 @@ void UhdmImporter::retype_source_blackbox_cell(RTLIL::Cell* cell,
         // parameter an int typespec, so the constant's own size is the
         // reliable width.
         int w = 0;
-        if (auto c = dynamic_cast<const constant*>(rhs))
+        bool unsized_int = false;
+        if (auto c = dynamic_cast<const constant*>(rhs)) {
             if (c->VpiSize() > 0) w = c->VpiSize();
+            // An unsized decimal literal (`.P(3)`) is a 32-bit signed
+            // integer, which is how read_verilog writes it; Surelog sizes
+            // it 64.
+            std::string_view dc = c->VpiDecompile();
+            int ct = c->VpiConstType();
+            if (!dc.empty() && dc.find('\'') == std::string_view::npos &&
+                (ct == vpiDecConst || ct == vpiIntConst || ct == vpiUIntConst)) {
+                w = 32;
+                unsized_int = true;
+            }
+        }
         {
             if (w > 0 && w != (int)pc.size()) {
                 RTLIL::SigSpec ps(pc);
                 ps.extend_u0(w, (pc.flags & RTLIL::CONST_FLAG_SIGNED) != 0);
                 pc = ps.as_const();
             }
+            if (unsized_int) pc.flags |= RTLIL::CONST_FLAG_SIGNED;
         }
-        cell->setParam(uid(RTLIL::escape_id(std::string(lhs->VpiName()))), pc);
+        params[uid(RTLIL::escape_id(std::string(lhs->VpiName())))] = pc;
     }
+    return params;
 }
 
 YOSYS_NAMESPACE_END

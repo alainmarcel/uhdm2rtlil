@@ -2180,6 +2180,10 @@ struct UhdmImporter {
     int get_width_from_typespec(const UHDM::any* typespec, const UHDM::scope* inst = nullptr);
     void retype_source_blackbox_cell(RTLIL::Cell* cell, const UHDM::module_inst* inst,
                                      std::string base_name);
+    dict<RTLIL::IdString, RTLIL::Const> override_cell_params(const UHDM::module_inst* inst);
+    // Overrides of an instance of an UNDEFINED module created as a
+    // `$paramod\parent::name\...` stub, applied when the stub is resolved.
+    std::map<RTLIL::Cell*, dict<RTLIL::IdString, RTLIL::Const>> undefined_paramod_cell_params_;
     RTLIL::SigSpec unpopulated_dyn_array_read(const UHDM::any* target);
     const UHDM::module_inst* declaring_instance_of_typeparam_default(
         const UHDM::any* typespec);

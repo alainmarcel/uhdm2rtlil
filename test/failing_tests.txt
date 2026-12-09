@@ -119,10 +119,17 @@ opt/opt_rmdff.v
 #       pytest), not a synth-equiv flow.  Its local `rom[0:15]` shows the memory
 #       frontend-expansion divergence tracked for simple/mem_arst.
 #   hana/test_simulation_vlib - multi-module simulation-library test
-#   (rpc/design passes as of 2026-09-05 — removed from the list)
+#   rpc/design              - `python_inv` is defined only by the test's
+#       `connect_rpc -exec python3 frontend.py` RPC frontend, so neither reader
+#       can synthesize it here: read_verilog's synth stops on the undefined
+#       module.  read_uhdm used to "pass" by synthesizing an empty `$paramod`
+#       stub it invented for the cell; since it keeps a plain `python_inv`
+#       black box with the `width` override (like read_verilog), it stops at
+#       the same place.
 #   verific/mixed_flist     - Verific-only (`verific -f -sv ...flist`)
 functional/picorv32_tb.v
 hana/test_simulation_vlib.v
+rpc/design.v
 verific/mixed_flist.sv
 
 # --- confirmed UHDM-frontend co-sim bugs (see cosim_uhdm_bugs.txt) ---

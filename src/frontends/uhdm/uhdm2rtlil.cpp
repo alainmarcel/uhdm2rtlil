@@ -882,6 +882,19 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
         std::vector<RTLIL::Module*> stubs;
         for (auto mod : design->modules()) {
             if (mod->name.str().find("::") == std::string::npos) continue;
+            // An undefined module instantiated WITH overrides is stubbed as
+            // `$paramod\parent::name\P=...`; resolve it like a plain stub
+            // (the cells get the overrides recorded at creation), or its
+            // 1-bit ports truncate every connection in `hierarchy`.
+            if (allow_undefined_modules && mod->name.str().rfind("$paramod\\", 0) == 0) {
+                std::string base = mod->name.str().substr(9);
+                base = base.substr(0, base.find('\\'));
+                if (base.find("::") != std::string::npos &&
+                    mod->processes.empty() && mod->cells_.empty() &&
+                    mod->connections_.empty() && mod->memories.empty())
+                    stubs.push_back(mod);
+                continue;
+            }
             // Only genuine undefined-module stubs: Surelog also scopes some
             // fully DEFINED modules as "parent::name" (ibex_ex_block::ibex_alu),
             // and their parameterized imports carry the :: inside a $paramod
@@ -921,12 +934,18 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
         }
         for (auto stub : stubs) {
             std::string sname = stub->name.str();              // "\bug3670::RAMB36E1"
+            bool paramod = sname.rfind("$paramod\\", 0) == 0;
+            if (paramod) sname = sname.substr(0, sname.find('\\', 9));
             std::string bare = sname.substr(sname.rfind("::") + 2);
             RTLIL::IdString bare_id = uid(RTLIL::escape_id(bare));
             for (auto mod : design->modules())
                 for (auto cell : mod->cells())
-                    if (cell->type == stub->name)
+                    if (cell->type == stub->name) {
                         cell->type = bare_id;
+                        auto it = undefined_paramod_cell_params_.find(cell);
+                        if (paramod && it != undefined_paramod_cell_params_.end())
+                            for (auto& kv : it->second) cell->setParam(kv.first, kv.second);
+                    }
             uhdm_trace("UHDM: Resolved undefined-module stub %s -> blackbox %s\n",
                 sname.c_str(), bare.c_str());
             design->remove(stub);
@@ -3196,9 +3215,15 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                         std::string port_name = std::string(port->VpiName());
                         positional_port_idx++;
                         bool positional = port_name.empty();
+                        // A NAMED connection whose port and signal share a
+                        // name (`.i(i)`) looks the same by name alone; its port
+                        // object spans the whole `.i(i)`, while a positional
+                        // arg's port starts where the signal does.
                         if (!positional && undefined_cell && port->High_conn() &&
                             port->High_conn()->UhdmType() == uhdmref_obj &&
-                            std::string(port->High_conn()->VpiName()) == port_name)
+                            std::string(port->High_conn()->VpiName()) == port_name &&
+                            port->VpiLineNo() == port->High_conn()->VpiLineNo() &&
+                            port->VpiColumnNo() == port->High_conn()->VpiColumnNo())
                             positional = true;
                         if (positional) {
                             port_name = "$" + std::to_string(positional_port_idx);

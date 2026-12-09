@@ -1,0 +1,13 @@
+read_uhdm -allow-undefined-modules slpp_all/surelog.uhdm
+read_verilog -lib hub_model.v
+hierarchy -check -top dut
+# One black-box cell of the BARE type, carrying the overrides as read_verilog does.
+select -assert-count 1 t:hub
+select -assert-count 1 t:hub r:P=3 %i
+select -assert-count 1 t:hub r:W=8 %i
+select -assert-none a:uhdm_port_resized
+# Every bit of the 32-bit bus reaches the black box's output port.
+select -assert-count 1 t:hub %co:+[hrdata] w:hr %i
+select -assert-count 1 t:hub %co:+[r_o] w:r_o %i
+proc; opt_clean
+check -assert

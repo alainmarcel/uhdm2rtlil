@@ -15,6 +15,10 @@
 #                      uses SV features Yosys's verilog frontend can't
 #                      parse — e.g. `bind` + concurrent assertions).
 #   PROJECT_SURELOG_FLAGS — extra args to pass to Surelog
+#   PROJECT_LIB      — `# lib: <files>`: modules the design instantiates but
+#                      does not define; read with `read_verilog -lib` after the
+#                      design (and handed to Verilator as models), and read_uhdm
+#                      gets -allow-undefined-modules
 #   PROJECT_LANG     — "-sv" for SystemVerilog, "" for plain Verilog
 #                      (picked from the first source's extension when not
 #                      overridden in project.f).
@@ -46,6 +50,7 @@ PROJECT_LANG=""
 # `async2sync` pass so `equiv_induct` can model the async-reset FFs
 # that get kept under formal mode.
 PROJECT_FORMAL=""
+PROJECT_LIB=""
 
 if [ -f "project.f" ]; then
     # Read filelist line-by-line.  Strip CRLF, skip blank/comment lines,
@@ -65,6 +70,7 @@ if [ -f "project.f" ]; then
                 surelog) PROJECT_SURELOG_FLAGS="$val" ;;
                 lang)    PROJECT_LANG="$val" ;;
                 formal)  PROJECT_FORMAL="$val" ;;
+                lib)     PROJECT_LIB="$val" ;;
             esac
             continue
         fi
@@ -116,4 +122,4 @@ if [ -n "$PROJECT_SRCS" ]; then
     done
 fi
 
-export PROJECT_SRCS PROJECT_TOP PROJECT_MODE PROJECT_SURELOG_FLAGS PROJECT_LANG
+export PROJECT_SRCS PROJECT_TOP PROJECT_MODE PROJECT_SURELOG_FLAGS PROJECT_LANG PROJECT_LIB
