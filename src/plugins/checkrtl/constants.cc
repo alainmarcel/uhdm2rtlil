@@ -351,7 +351,16 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 		}
 		seeds_ += bits.size();
 	}
-	// --- down the hierarchy: a module after every module that instantiates it
+	// --- down the hierarchy and back up, until nothing new is constant.
+	// One round trip is not enough: an output of an instance that becomes
+	// constant on the way UP can feed a SIBLING instance, whose input pins
+	// were taken on the way down, before it was known.  OpenTitan's
+	// spi_device selects its SPI clock with
+	// `mubi4_test_true_strict(scanmode[i])`, where `scanmode` is the output
+	// of a prim_mubi4_sync: the mode constant reached the sync and came back
+	// up, but never the clock mux beside it, which kept both clocks as roots
+	// and put the SPI flip-flops in the scan clock.  The values only go from
+	// unknown to 0 or 1, so the loop ends.
 	std::vector<const ModuleGraph *> order = design.bottom_up();
 	// Per module, per input port bit: 3 = no instance seen yet, 0 / 1, or
 	// kUnknown when its instances disagree.
@@ -361,62 +370,73 @@ DesignConstants::DesignConstants(const DesignGraph &design, const checkrtl_sdc::
 		if (first)
 			value.assign(g->num_nets(), kUnknown);
 		ModuleEval eval(*g, design, value);
-		if (first) {
-			for (auto &seed : seeds[g])
-				eval.set(g->net(seed.bit), seed.value);
-			for (auto &pin : pins[g])
-				if (pin.second != 3)
-					eval.set(g->net(pin.first), pin.second);
-			eval.seed_rtl_constants();
-		} else {
-			// Outputs of the instances below that became constant.
-			for (auto cell : g->module()->cells()) {
-				RTLIL::Module *child = design.design()->module(cell->type);
-				const ModuleGraph *cg = child ? design.graph(child) : nullptr;
-				auto cv = cg ? values_.find(cg) : values_.end();
-				if (cv == values_.end())
-					continue;
-				for (auto &conn : cell->connections()) {
-					RTLIL::Wire *port = child->wire(conn.first);
-					if (port == nullptr || !port->port_output)
-						continue;
-					for (int k = 0; k < conn.second.size() && k < port->width; k++)
-						eval.set(conn.second[k], cv->second[cg->net(cg->wire_base(port) + k)]);
-				}
-			}
-		}
-		eval.run();
-	};
-	for (auto it = order.rbegin(); it != order.rend(); ++it) {
-		const ModuleGraph *g = *it;
-		evaluate(g, true);
-		const std::vector<uint8_t> &value = values_[g];
-		ModuleEval reader(*g, design, values_[g]);
+		for (auto &seed : seeds[g])
+			eval.set(g->net(seed.bit), seed.value);
+		for (auto &pin : pins[g])
+			if (pin.second != 3)
+				eval.set(g->net(pin.first), pin.second);
+		// Outputs of the instances below that are constant.
 		for (auto cell : g->module()->cells()) {
 			RTLIL::Module *child = design.design()->module(cell->type);
 			const ModuleGraph *cg = child ? design.graph(child) : nullptr;
-			if (cg == nullptr)
+			auto cv = cg ? values_.find(cg) : values_.end();
+			if (cv == values_.end() || cv->second.empty())
 				continue;
-			auto &child_pins = pins[cg];
-			std::vector<uint8_t> &mine = cell_pins_[cell];
-			for (auto wire : cg->wires()) {
-				if (!wire->port_input)
+			for (auto &conn : cell->connections()) {
+				RTLIL::Wire *port = child->wire(conn.first);
+				if (port == nullptr || !port->port_output)
 					continue;
-				for (int k = 0; k < wire->width; k++) {
-					uint8_t v = kUnknown;
-					if (cell->hasPort(wire->name) && k < cell->getPort(wire->name).size())
-						v = reader.get(cell->getPort(wire->name)[k]);
-					mine.push_back(v);
-					auto slot = child_pins.emplace(cg->wire_base(wire) + k, uint8_t(3)).first;
-					slot->second = slot->second == 3 ? v : slot->second == v ? v : kUnknown;
+				for (int k = 0; k < conn.second.size() && k < port->width; k++)
+					eval.set(conn.second[k], cv->second[cg->net(cg->wire_base(port) + k)]);
+			}
+		}
+		if (first)
+			eval.seed_rtl_constants();
+		eval.run();
+	};
+	auto known = [&]() {
+		size_t n = 0;
+		for (auto &v : values_)
+			for (uint8_t b : v.second)
+				n += b != kUnknown;
+		return n;
+	};
+	size_t before = 0;
+	for (int round = 0;; round++) {
+		pins.clear();
+		cell_pins_.clear();
+		for (auto it = order.rbegin(); it != order.rend(); ++it) {
+			const ModuleGraph *g = *it;
+			evaluate(g, round == 0);
+			ModuleEval reader(*g, design, values_[g]);
+			for (auto cell : g->module()->cells()) {
+				RTLIL::Module *child = design.design()->module(cell->type);
+				const ModuleGraph *cg = child ? design.graph(child) : nullptr;
+				if (cg == nullptr)
+					continue;
+				auto &child_pins = pins[cg];
+				std::vector<uint8_t> &mine = cell_pins_[cell];
+				for (auto wire : cg->wires()) {
+					if (!wire->port_input)
+						continue;
+					for (int k = 0; k < wire->width; k++) {
+						uint8_t v = kUnknown;
+						if (cell->hasPort(wire->name) && k < cell->getPort(wire->name).size())
+							v = reader.get(cell->getPort(wire->name)[k]);
+						mine.push_back(v);
+						auto slot = child_pins.emplace(cg->wire_base(wire) + k, uint8_t(3)).first;
+						slot->second = slot->second == 3 ? v : slot->second == v ? v : kUnknown;
+					}
 				}
 			}
 		}
-		(void)value;
+		for (auto g : order)
+			evaluate(g, false);
+		size_t now = known();
+		if (now == before)
+			break;
+		before = now;
 	}
-	// --- and back up
-	for (auto g : order)
-		evaluate(g, false);
 
 	for (auto it = values_.begin(); it != values_.end();) {
 		size_t n = 0;

@@ -8,41 +8,40 @@ Resets: 1 asynchronous, 1 synchronous
   gen_uart.uart.uart.tx_ser.str_trn 14 flip-flop bits (synchronous, active high; they also have an asynchronous reset)
   (no reset)                   611 flip-flop bits
 
-Violations: 240
+Violations: 239
 
   depth: a combinational path with more levels of logic than -max-depth
     1. r5p_degu#(XTEN=1024,MODES=8,ISA=33570816,IFU_RST=-2147483648,+2 more).ifu_pc [0]  [path]  r5p_degu.sv:77.18-77.24
-        the longest combinational path into this register is 53 levels deep (limit 40); it starts at
-        cpu.tcb_ifu.req [36], enters this instance on tcb_lsu.rdy after 47 levels and goes through
-        stall; 1 more register of this instance ends a path from the same start: idu_vld (52) (in
-        instance cpu)
-    2. r5p_lsu#(XLEN=32,CFG_VLD_ILL=32'b0000000000000000...,CFG_WEN_ILL=32'b0000000000000000...,CFG_WEN_IDL=32'b0000000000000000...,+4 more).dly_fn3 [0]  [path]  r5p_lsu.sv:86.14-86.21
-        the longest combinational path into this register is 50 levels deep (limit 40); it starts at
-        cpu.tcb_ifu.req [36], enters this instance on tcb.trn after 48 levels (in instance cpu.lsu)
-    3. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rsp [3]  [path]  tcb_lite_if.sv:65.11-65.14
-        the longest combinational path into this register is 49 levels deep (limit 40); it starts at
-        cpu.tcb_ifu.req [36], enters this instance on sub.req [40] after 48 levels and goes through
-        memrd_mem_DATA [0] (in instance imem)
-    4. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.rsp [3]  [path]  tcb_lite_if.sv:65.11-65.14
-        the longest combinational path into this register is 50 levels deep (limit 40); it starts at
-        cpu.tcb_ifu.req [36], enters this instance on sub.trn after 48 levels (in instance dmem)
-    5. r5p_wbu#(XLEN=32).tmp [0]  [path]  r5p_wbu.sv:43.18-43.21
+        the longest combinational path into this register is 47 levels deep (limit 40); it starts at
+        tcb_ifu.dly[1].req_tmp [38], enters this instance on tcb_ifu.rsp [3] after 5 levels and goes
+        through gen_bra_mux.ifu_pca [0], ifu_pcs [0], tcb_ifu.req [38] (in instance cpu)
+    2. r5p_soc_memory#(FNM="mem_if.mem",SIZ=16384).sub.rsp [3]  [path]  tcb_lite_if.sv:65.11-65.14
+        the longest combinational path into this register is 47 levels deep (limit 40); it starts at
+        tcb_ifu.dly[1].req_tmp [38], enters this instance on sub.req [40] after 46 levels and goes
+        through memrd_mem_DATA [0] (in instance imem)
+    3. r5p_soc_memory#(FNM="mem_ls.mem",SIZ=16384).sub.rsp [3]  [path]  tcb_lite_if.sv:65.11-65.14
         the longest combinational path into this register is 48 levels deep (limit 40); it starts at
-        cpu.tcb_ifu.req [36], enters this instance on pcs [0] after 48 levels (in instance cpu.wbu)
-    6. tcb_lite_lib_demultiplexer#(IFN=2).rsp_sel  [path]  tcb_lite_lib_demultiplexer.sv:55.21-55.28
-        the longest combinational path into this register is 49 levels deep (limit 40); it starts at
-        cpu.tcb_ifu.req [36], enters this instance on sub.trn after 48 levels (in instance
+        tcb_ifu.dly[1].req_tmp [38], enters this instance on sub.trn after 46 levels (in instance
+        dmem)
+    4. r5p_wbu#(XLEN=32).tmp [0]  [path]  r5p_wbu.sv:43.18-43.21
+        the longest combinational path into this register is 46 levels deep (limit 40); it starts at
+        tcb_ifu.dly[1].req_tmp [38], enters this instance on pcs [0] after 46 levels (in instance
+        cpu.wbu)
+    5. tcb_lite_lib_demultiplexer#(IFN=2).rsp_sel  [path]  tcb_lite_lib_demultiplexer.sv:55.21-55.28
+        the longest combinational path into this register is 43 levels deep (limit 40); it starts at
+        tcb_ifu.dly[1].req_tmp [38], enters this instance on sel after 43 levels (in instance
         tcb_lsu_demux)
-    7. tcb_lite_lib_register_request#(OPT="POWER").man.req [24]  [path]  tcb_lite_if.sv:64.11-64.14
+    6. tcb_lite_lib_register_request#(OPT="POWER").man.req [24]  [path]  tcb_lite_if.sv:64.11-64.14
+        the longest combinational path into this register is 49 levels deep (limit 40); it starts at
+        tcb_ifu.dly[1].req_tmp [38], enters this instance on sub.trn after 46 levels; 1 more
+        register of this instance ends a path from the same start: man.vld (45) (in instance
+        tcb_lsu_register)
+    7. r5p_degu_soc_top.tcb_ifm.dly[1].req_tmp [0]  [path]
         the longest combinational path into this register is 51 levels deep (limit 40); it starts at
-        cpu.tcb_ifu.req [36], enters this instance on sub.trn after 48 levels; 1 more register of
-        this instance ends a path from the same start: man.vld (47) (in instance tcb_lsu_register)
-    8. r5p_degu_soc_top.tcb_ifm.dly[1].req_tmp [0]  [path]
-        the longest combinational path into this register is 53 levels deep (limit 40); it starts at
-        cpu.tcb_ifu.req [36] and goes through tcb_ifu.rsp [3], tcb_ifu.req [38], tcb_ifm.req [0]; 9
-        more registers of this instance end a path from the same start: tcb_lsm.dly[1].req_tmp (52),
-        tcb_lsd[0].dly[1].req_tmp (49), tcb_lsd[1].dly[1].req_tmp (49), tcb_lsu.dly[1].req_tmp (49),
-        +5 more
+        tcb_ifu.dly[1].req_tmp [38] and goes through tcb_ifu.rsp [3], tcb_ifu.req [38], tcb_ifm.req
+        [0]; 7 more registers of this instance end a path from the same start:
+        tcb_lsm.dly[1].req_tmp (50), tcb_lsd[0].dly[1].req_tmp (47), tcb_lsd[1].dly[1].req_tmp (47),
+        tcb_ifu.dly[1].req_tmp (46), +3 more
 
   stuck: a register that only ever gets one constant, or its own value
     1. tcb_dev_uart#(UART_BDR=9,UART_DAT=8,FIFO_SIZ=32,CFG_TX_BDR_WEN=0,+11 more).rx_cfg_bdr [8:0]  [constant]  tcb_dev_uart.sv:65.38-65.48
@@ -345,10 +344,10 @@ Violations: 240
 
 Summary
   rule           violations   waived
-  depth                   8        0
+  depth                   7        0
   stuck                   7        0
   undriven                1        0
   unused                198        0
   xsource                26        0
-  total                 240        0
+  total                 239        0
 ==== end of checkrtl report ====

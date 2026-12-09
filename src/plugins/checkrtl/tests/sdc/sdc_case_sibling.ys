@@ -1,0 +1,16 @@
+# A case-analysis constant that selects a clock mux through the output of a
+# sibling instance.  With scanmode_i = 0, `sm == 4'h6` is 0 and q is clocked
+# by sck alone: one crossing (q into q2), and `sdc` finds clk_io clocks
+# nothing in this mode (it is the scan clock).  With
+# a single round trip down the hierarchy and back up, the select stayed
+# unknown, q had both sck and clk_io as roots, and `sdc` reported a clock
+# multiplexer the constraints do not describe.
+# through the UHDM frontend (run_tests.sh replaces @UHDM@)
+read_uhdm @UHDM@
+hierarchy -check -top sdc_case_sibling
+checkrtl -rule cdc -rule sdc -sdc sdc_case_sibling.sdc -expect cdc 1 -expect sdc 1
+design -reset
+# and through read_verilog
+read_verilog -sv sdc_case_sibling.sv
+hierarchy -check -top sdc_case_sibling
+checkrtl -rule cdc -rule sdc -sdc sdc_case_sibling.sdc -expect cdc 1 -expect sdc 1

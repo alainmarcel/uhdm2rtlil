@@ -1,0 +1,62 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 2 flip-flop bits
+  clk_main                     1 flip-flop bit (1 on the clock itself)
+  spi_sck (sck)                1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   2 flip-flop bits
+
+Constraints: sdc_case_sibling.sdc
+  3 clocks, 4 case-analysis bits (16 nets constant)
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. sdc_case_sibling.q2  [single_flop]  sdc_case_sibling.sv:14.64-14.66
+        register in clock clk_main captures q, from clock spi_sck (sck), with no synchronizer: its
+        output leaves the module
+        from q  sdc_case_sibling.sv:14.48-14.49
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_case_sibling.clk_io  [not_a_clock]  sdc_case_sibling.sv:13.42-13.48
+        clock clk_io of the constraints (sdc_case_sibling.sdc:2) is on this signal, which clocks no
+        flip-flop of the design
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  sdc                     1        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 2 domains, 2 flip-flop bits
+  clk_main                     1 flip-flop bit (1 on the clock itself)
+  spi_sck (sck)                1 flip-flop bit (0 on the clock itself, 1 on a gated clock)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   2 flip-flop bits
+
+Constraints: sdc_case_sibling.sdc
+  3 clocks, 4 case-analysis bits (16 nets constant)
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. sdc_case_sibling.q2  [single_flop]  sdc_case_sibling.sv:14.64-14.66
+        register in clock clk_main captures q, from clock spi_sck (sck), with no synchronizer: its
+        output leaves the module
+        from q  sdc_case_sibling.sv:14.48-14.49
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_case_sibling.clk_io  [not_a_clock]  sdc_case_sibling.sv:13.42-13.48
+        clock clk_io of the constraints (sdc_case_sibling.sdc:2) is on this signal, which clocks no
+        flip-flop of the design
+
+Summary
+  rule           violations   waived
+  cdc                     1        0
+  sdc                     1        0
+  total                   2        0
+==== end of checkrtl report ====
