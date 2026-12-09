@@ -93,6 +93,17 @@ rm -rf slpp_all
 # corners that Surelog flags as errors (e.g. `(* foo *) y ++` syntax)
 # but still emit a usable UHDM file; we therefore allow a non-zero
 # Surelog exit and only fail when the UHDM file is missing.
+# A VHDL test's reference is GHDL's synthesis of it (ghdl_ref.sh, driven by
+# the `# ghdl:` lines of project.f): the structural miter and the co-sim
+# (# simref) read ghdl_ref.v, so build it fresh before anything else.
+rm -f ghdl_ref.v
+if [ -f project.f ] && grep -qE '^[[:space:]]*#[[:space:]]*ghdl:' project.f; then
+    echo "1b. Synthesizing the VHDL reference with GHDL..."
+    if ! "$TEST_ROOT/ghdl_ref.sh"; then
+        echo "   ✗ GHDL reference synthesis failed"
+        exit 1
+    fi
+fi
 echo "2. Generating UHDM with Surelog..."
 # -DSYNTHESIS: this is a synthesis flow, so exclude `ifndef SYNTHESIS` sim-only
 # regions (assertions, DV functional-coverage, $display) — matches the in-process

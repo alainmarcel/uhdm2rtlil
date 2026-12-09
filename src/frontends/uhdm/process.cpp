@@ -5527,8 +5527,140 @@ void UhdmImporter::import_always_comb(const process_stmt* uhdm_process, RTLIL::P
 }
 
 // Import always block
+// A VHDL clocked process reaches us in VHDL's own shape, not SystemVerilog's:
+// Surelog's VHDL builder keeps the sensitivity list LEVEL-sensitive and leaves
+// the edge as a call in the body,
+//
+//   process(clk)       begin if rising_edge(clk) then S end if; end process;
+//     -> always @(clk) begin if (rising_edge(clk)) S end
+//   process(clk, rst)  begin if rst = '1' then A elsif rising_edge(clk) then B end if; end process;
+//     -> always @(clk or rst) begin if (rst == '1') A else if (rising_edge(clk)) B end
+//
+// so the block was scored combinational (no posedge in the event list) and the
+// flop vanished: `q <= d` under a call no function defines.  Rewrite both
+// shapes into the SystemVerilog flop they mean -- `always @(posedge clk) S` and
+// `always @(posedge clk or posedge rst) if (rst == '1') A else B` -- and let the
+// ordinary always_ff path import them.  The reset polarity comes from the
+// level it is compared with ('1' -> posedge, '0' -> negedge), exactly the
+// edge an SV async-reset flop names.  Anything else is returned unchanged.
+static const UHDM::func_call* vhdl_edge_call(const any* cond, bool& posedge) {
+    if (!cond || cond->VpiType() != vpiFuncCall) return nullptr;
+    auto fc = any_cast<const UHDM::func_call*>(cond);
+    std::string nm(fc->VpiName());
+    if (nm != "rising_edge" && nm != "falling_edge") return nullptr;
+    if (fc->Function() || !fc->Tf_call_args() || fc->Tf_call_args()->size() != 1) return nullptr;
+    posedge = (nm == "rising_edge");
+    return fc;
+}
+
+static const any* single_stmt(const any* st) {
+    while (st && st->VpiType() == vpiBegin) {
+        auto b = any_cast<const UHDM::begin*>(st);
+        if (!b->Stmts() || b->Stmts()->size() != 1) return st;
+        st = (*b->Stmts())[0];
+    }
+    return st;
+}
+
+static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::Serializer* ser) {
+    if (!p || !ser || p->VpiType() != vpiAlways || !p->Stmt() || p->Stmt()->VpiType() != vpiEventControl)
+        return nullptr;
+    auto ec = any_cast<const event_control*>(p->Stmt());
+    const any* body = single_stmt(ec->Stmt());
+    if (!body) return nullptr;
+    auto make_edge = [&](const any* sig, bool pos, const any* loc) {
+        UHDM::operation* e = ser->MakeOperation();
+        e->VpiOpType(pos ? vpiPosedgeOp : vpiNegedgeOp);
+        UHDM::VectorOfany* v = ser->MakeAnyVec();
+        v->push_back(const_cast<any*>(sig));
+        e->Operands(v);
+        e->VpiFile(loc->VpiFile()); e->VpiLineNo(loc->VpiLineNo()); e->VpiColumnNo(loc->VpiColumnNo());
+        e->VpiEndLineNo(loc->VpiEndLineNo()); e->VpiEndColumnNo(loc->VpiEndColumnNo());
+        return e;
+    };
+    const any* clk = nullptr; bool clk_pos = true;
+    const any* clocked = nullptr;               // the statements run at the edge
+    const any* rst = nullptr; bool rst_pos = true;
+    const UHDM::if_else* reset_if = nullptr;
+    if (body->VpiType() == vpiIf) {
+        auto is = any_cast<const if_stmt*>(body);
+        auto fc = vhdl_edge_call(is->VpiCondition(), clk_pos);
+        if (!fc) return nullptr;
+        clk = (*fc->Tf_call_args())[0];
+        clocked = is->VpiStmt();
+    } else if (body->VpiType() == vpiIfElse) {
+        reset_if = any_cast<const UHDM::if_else*>(body);
+        const any* els = single_stmt(reset_if->VpiElseStmt());
+        if (!els || els->VpiType() != vpiIf) return nullptr;
+        auto is = any_cast<const if_stmt*>(els);
+        auto fc = vhdl_edge_call(is->VpiCondition(), clk_pos);
+        if (!fc) return nullptr;
+        clk = (*fc->Tf_call_args())[0];
+        clocked = is->VpiStmt();
+        // The reset test: `rst = '1'` / `rst = '0'` (either operand order).
+        const any* c = reset_if->VpiCondition();
+        if (!c || c->VpiType() != vpiOperation) return nullptr;
+        auto op = any_cast<const operation*>(c);
+        if (op->VpiOpType() != vpiEqOp || !op->Operands() || op->Operands()->size() != 2) return nullptr;
+        const any* o0 = (*op->Operands())[0];
+        const any* o1 = (*op->Operands())[1];
+        if (o0->VpiType() == vpiConstant) std::swap(o0, o1);
+        if (o1->VpiType() != vpiConstant || o0->VpiType() == vpiConstant) return nullptr;
+        std::string v(any_cast<const constant*>(o1)->VpiValue());
+        auto colon = v.find(':');
+        std::string digits = colon == std::string::npos ? v : v.substr(colon + 1);
+        if (digits == "1") rst_pos = true;
+        else if (digits == "0") rst_pos = false;
+        else return nullptr;
+        rst = o0;
+    } else {
+        return nullptr;
+    }
+    if (!clk || !clocked) return nullptr;
+
+    UHDM::event_control* nec = ser->MakeEvent_control();
+    nec->VpiFile(ec->VpiFile()); nec->VpiLineNo(ec->VpiLineNo()); nec->VpiColumnNo(ec->VpiColumnNo());
+    nec->VpiEndLineNo(ec->VpiEndLineNo()); nec->VpiEndColumnNo(ec->VpiEndColumnNo());
+    UHDM::operation* clk_edge = make_edge(clk, clk_pos, ec);
+    if (!rst) {
+        nec->VpiCondition(clk_edge);
+        nec->Stmt(const_cast<any*>(clocked));
+    } else {
+        UHDM::operation* ev = ser->MakeOperation();
+        ev->VpiOpType(vpiEventOrOp);
+        UHDM::VectorOfany* v = ser->MakeAnyVec();
+        v->push_back(clk_edge);
+        v->push_back(make_edge(rst, rst_pos, ec));
+        ev->Operands(v);
+        ev->VpiFile(ec->VpiFile()); ev->VpiLineNo(ec->VpiLineNo()); ev->VpiColumnNo(ec->VpiColumnNo());
+        nec->VpiCondition(ev);
+        UHDM::if_else* ie = ser->MakeIf_else();
+        ie->VpiCondition(const_cast<expr*>(reset_if->VpiCondition()));
+        ie->VpiStmt(const_cast<any*>(reset_if->VpiStmt()));
+        ie->VpiElseStmt(const_cast<any*>(clocked));
+        ie->VpiParent(nec);
+        ie->VpiFile(reset_if->VpiFile()); ie->VpiLineNo(reset_if->VpiLineNo()); ie->VpiColumnNo(reset_if->VpiColumnNo());
+        ie->VpiEndLineNo(reset_if->VpiEndLineNo()); ie->VpiEndColumnNo(reset_if->VpiEndColumnNo());
+        nec->Stmt(ie);
+    }
+    UHDM::always* np = ser->MakeAlways();
+    np->VpiAlwaysType(vpiAlways);
+    np->Stmt(nec);
+    nec->VpiParent(np);
+    np->VpiParent(const_cast<any*>(p->VpiParent()));
+    np->VpiFile(p->VpiFile()); np->VpiLineNo(p->VpiLineNo()); np->VpiColumnNo(p->VpiColumnNo());
+    np->VpiEndLineNo(p->VpiEndLineNo()); np->VpiEndColumnNo(p->VpiEndColumnNo());
+    return np;
+}
+
 void UhdmImporter::import_always(const process_stmt* uhdm_process, RTLIL::Process* yosys_proc) {
     uhdm_trace("    Importing always block\n");
+
+    if (const process_stmt* lowered = lower_vhdl_edge_process(
+            uhdm_process, uhdm_design ? uhdm_design->GetSerializer() : nullptr)) {
+        uhdm_trace("    VHDL clocked process: rewritten to an edge-triggered always block\n");
+        uhdm_process = lowered;
+    }
     
     // For SystemVerilog always_ff is a different process type, but for regular always,
     // we need to analyze the sensitivity list to determine if it's clocked or combinational

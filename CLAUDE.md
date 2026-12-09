@@ -1282,3 +1282,65 @@ Two traps for a test of this class: the same shape without the enum member
 reads clean (three minimal repros missed it), and the SAT miter is VACUOUS on
 a doubly-driven wire -- gate on `proc; opt_clean; check -assert`
 (test/array_var_elem_copy_field_write/test_structural.ys).
+
+## VHDL and mixed-language designs
+
+Surelog (since the VHDL-2019 builder, Surelog #4393-#4402) parses `.vhd` /
+`.vhdl` sources and lowers them into the same UHDM model as SystemVerilog:
+an entity + architecture is a `module_inst` (with `vpiArchitectureName`), a
+generic is a `parameter`, a package constant a package `parameter`, and a
+process an `always`.  Two VHDL shapes need the reader's help:
+
+* **A clocked process keeps VHDL's shape.**  `process(clk) ... if
+  rising_edge(clk) then` arrives as `always @(clk) if (rising_edge(clk)) S`
+  -- a LEVEL-sensitive event list and the edge as a call no function
+  defines -- so it scored combinational and the flop vanished.
+  `lower_vhdl_edge_process()` (process.cpp, called first thing in
+  `import_always`) rewrites it to `always @(posedge clk) S`, and the
+  async-reset form `if rst = '1' then A elsif rising_edge(clk) then B` to
+  `always @(posedge clk or posedge rst) if (rst == '1') A else B` (`'0'` ->
+  negedge).  Anything else is left alone.
+* **A conversion to an UNCONSTRAINED array type** (`std_logic_vector(x)`,
+  `unsigned(x)`) is a `vpiCastOp` whose `logic_typespec` is a vector with no
+  range; it keeps the operand's width.  Measuring the rangeless type gave ONE
+  bit and truncated the value.  Inside another call's arguments
+  (`resize(signed(a), 12)`) Surelog hands the same conversion over as an
+  undefined CALL named `signed` / `unsigned` / `std_logic_vector`: a
+  pass-through too.
+* **numeric_std has no bodies.**  Surelog does not compile the IEEE
+  packages, so `to_integer`, `to_unsigned`, `to_signed` and `resize` are
+  calls with no definition; expression.cpp does them as width / sign
+  conversions (a narrowing `resize` of a SIGNED keeps the sign bit, as
+  numeric_std specifies).  Without it `arr(to_integer(unsigned(i)))` read
+  element 0 for every `i`.
+* **A range-choice aggregate is an index-keyed pattern.**
+  `(7 downto 4 => '1', others => '0')` arrives as `'{7: .., 6: .., 5: ..,
+  4: .., default: ..}` on a packed vector.  The keyed-pattern branch knew
+  only unpacked arrays and the vector read the keyed values in LIST order;
+  it now keys the vector's own range, taking a constant's type from its
+  `param_assign`.  (The same pattern in SystemVerilog with a NON-constant
+  value is folded to 0 by Surelog itself -- a Surelog bug, not ours.)
+
+**The oracle is GHDL.**  read_verilog, read_slang and Verilator cannot read
+VHDL, so a VHDL test names its reference in project.f:
+`# ghdl: <module> <ghdl --synth args>` lines make `test/ghdl_ref.sh` (run by
+the workflow) write `ghdl_ref.v`, GHDL's own synthesis as plain Verilog, one
+renamed module per line (one per generic set).  `test_structural.ys` proves
+the read_uhdm netlist against it with `equiv_make` / `equiv_induct` (a
+`-tempinduct` miter does not converge: it cannot pair GHDL's register names
+with ours), and `# simref: <files> <top>` makes the Verilator co-sim
+simulate that reference as the RTL side.  A mixed test keeps its SV top and
+swaps only the entity (test/vhdl_mixed/vreg_shim.sv).  CI installs `ghdl`
+(ubuntu-24.04: 4.1, which has `--synth --out=verilog`); locally
+`ghdl_ref.sh` also finds /usr/local/bin/HDL_simulator/GHDL/bin/ghdl.
+The equivalence matches on PORTS only (`rename -hide` of every other
+name): GHDL packs an internal record's fields in its own order.
+
+**GHDL's synthesis is not infallible -- its simulator is the arbiter.**
+`ghdl --synth` (5.0-dev) TRUNCATES a narrowing `resize(signed(x), n)`,
+while numeric_std and `ghdl -r` keep the sign bit (x"88" to 5 bits:
+synth 01000, simulation and read_uhdm 11000).  When read_uhdm and the
+GHDL netlist disagree, run the expression in a small VHDL testbench under
+`ghdl -a/-e/-r` with `report to_string(...)` before calling it a reader
+bug.
+Tests: test/vhdl_counter, test/vhdl_mixed.

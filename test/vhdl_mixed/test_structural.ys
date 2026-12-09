@@ -1,0 +1,29 @@
+# The VHDL processes must become real flops (Surelog hands them over as a
+# level-sensitive `always @(clk)` with `rising_edge(clk)` in the body),
+# and the read_uhdm netlist must be equivalent to the reference: GHDL's own
+# synthesis of the VHDL (ghdl_ref.v, written by ../ghdl_ref.sh from the
+# `# ghdl:` lines of project.f).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top sv_top
+proc; flatten; opt_clean
+select -assert-count 4 t:$dff
+select -assert-count 2 t:$adff
+rename sv_top gate
+design -stash gate
+read_verilog -sv ghdl_ref.v vreg_shim.sv top.sv
+hierarchy -check -top sv_top
+proc; flatten; opt_clean
+rename sv_top gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+# Match on PORTS only: an internal record's field order is the
+# implementation's choice (GHDL packs `r` differently), not observable.
+rename -hide gold/w:* gold/i:* gold/o:* %u %d
+rename -hide gate/w:* gate/i:* gate/o:* %u %d
+async2sync
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple -seq 5
+equiv_induct -seq 5
+equiv_status -assert

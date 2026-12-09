@@ -180,6 +180,10 @@ jobs:
         sudo ln -sf /usr/bin/g++-13 /usr/bin/g++
         sudo ln -sf /usr/bin/gcc-13 /usr/bin/gcc
         g++ --version | head -1
+        # GHDL synthesizes the VHDL tests' reference netlist (test/ghdl_ref.sh):
+        # no other reader the suite uses can read VHDL.
+        sudo apt-get install -y ghdl
+        ghdl --version | head -1
 
     - name: Download runtime
       uses: actions/download-artifact@v4

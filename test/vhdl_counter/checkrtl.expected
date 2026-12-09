@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 8 flip-flop bits
+  clk                          8 flip-flop bits (8 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  rst                          4 flip-flop bits (asynchronous, active high)
+  (no reset)                   4 flip-flop bits
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. vhdl_counter.r [2:0]  [unused]  dut.vhd:40.10-40.11
+        wire is never used (3 bits) [same net as \v [0], \sw [0] and 7 more]
+    2. vhdl_counter.r [8:7]  [unused]  dut.vhd:40.10-40.11
+        wire is never used (2 bits) [same net as \v [6], \sw [6] and 3 more]
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+==== end of checkrtl report ====

@@ -7573,6 +7573,78 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                 }
                 if (!func_def) func_def = fc->Function();
                 uhdm_trace("UHDM: func_def pointer: %p\n", (void*)func_def);
+                // IEEE numeric_std conversions in VHDL.  Surelog does not
+                // compile the IEEE package bodies, so `to_integer(unsigned(i))`
+                // arrives as a call with NO definition and read as nothing --
+                // an array index built from it selected element 0 for every
+                // value.  They are width / sign conversions; do them here.
+                // A closely related type conversion -- `signed(a)`,
+                // `unsigned(a)`, `std_logic_vector(a)` -- is a CAST where the
+                // grammar sees one, but inside another call's argument list
+                // (`resize(signed(a), 12)`) Surelog hands it over as a call to
+                // a function of that name.  It changes only the type, so the
+                // value is the operand's.
+                if (!func_def && fc->Tf_call_args() && fc->Tf_call_args()->size() == 1 &&
+                    (func_name == "signed" || func_name == "unsigned" ||
+                     func_name == "std_logic_vector" || func_name == "std_ulogic_vector"))
+                    return import_expression(any_cast<const expr*>((*fc->Tf_call_args())[0]), input_mapping);
+                if (!func_def && fc->Tf_call_args() && !fc->Tf_call_args()->empty() &&
+                    (func_name == "to_integer" || func_name == "to_unsigned" ||
+                     func_name == "to_signed" || func_name == "resize")) {
+                    auto args = fc->Tf_call_args();
+                    const expr* a0 = any_cast<const expr*>((*args)[0]);
+                    // VHDL's `signed` is a type, not a flag: a value is signed
+                    // when its type (or a conversion to it) is named so.
+                    auto vhdl_signed = [&](const any* e) {
+                        if (e && e->UhdmType() == uhdmfunc_call) {
+                            std::string cn(any_cast<const func_call*>(e)->VpiName());
+                            if (cn == "signed") return true;
+                            if (cn == "unsigned") return false;
+                        }
+                        const typespec* ts = nullptr;
+                        if (auto ex = dynamic_cast<const expr*>(e))
+                            if (ex->Typespec()) ts = ex->Typespec()->Actual_typespec();
+                        if (!ts && e && e->UhdmType() == uhdmref_obj)
+                            if (auto act = any_cast<const ref_obj*>(e)->Actual_group())
+                                if (auto ae = dynamic_cast<const expr*>(act))
+                                    if (ae->Typespec()) ts = ae->Typespec()->Actual_typespec();
+                        if (!ts) return false;
+                        if (auto lt = dynamic_cast<const logic_typespec*>(ts))
+                            if (lt->VpiSigned()) return true;
+                        return std::string(ts->VpiName()) == "signed";
+                    };
+                    RTLIL::SigSpec v = import_expression(a0, input_mapping);
+                    if (v.empty()) return v;
+                    int n = 0;
+                    if (func_name == "to_integer") {
+                        n = 32;
+                    } else if (args->size() >= 2) {
+                        bool saved = force_const_fold;
+                        force_const_fold = true;
+                        RTLIL::SigSpec ns = import_expression(any_cast<const expr*>((*args)[1]), input_mapping);
+                        force_const_fold = saved;
+                        if (ns.is_fully_const()) n = ns.as_const().as_int();
+                    }
+                    if (n <= 0) {
+                        log_warning("%s: size argument is not a constant\n", func_name.c_str());
+                        return v;
+                    }
+                    // to_signed / to_unsigned take a NATURAL / INTEGER value:
+                    // its own signedness decides the extension.
+                    bool sgn = func_name == "to_signed" ? true
+                             : func_name == "to_unsigned" ? false
+                             : vhdl_signed(a0);
+                    if (func_name == "resize" && sgn && n < v.size()) {
+                        // numeric_std RESIZE of a SIGNED keeps the sign bit and
+                        // the low n-1 bits (it does not plainly truncate).
+                        RTLIL::SigSpec r = v.extract(0, n - 1);
+                        r.append(v.extract(v.size() - 1, 1));
+                        return r;
+                    }
+                    if (n < v.size()) return v.extract(0, n);
+                    if (n > v.size()) v.extend_u0(n, sgn);
+                    return v;
+                }
                 if (!func_def) {
                     log_warning("Function definition not found for %s\n", func_name.c_str());
                     return RTLIL::SigSpec();
@@ -9786,12 +9858,33 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                 if ((!ats2 || !dynamic_cast<const UHDM::array_typespec*>(ats2)) && expression_context_typespec &&
                     dynamic_cast<const UHDM::array_typespec*>(expression_context_typespec))
                     ats2 = expression_context_typespec;
+                // A keyed pattern on a PACKED VECTOR -- `'{7: a[0], 6: a[0],
+                // default: a[1]}` on `logic [7:0]`, and every VHDL aggregate
+                // with a range choice, `(7 downto 4 => '1', others => '0')`,
+                // which Surelog expands into one index key per element --
+                // keys the vector's own index range.  This branch knew only
+                // unpacked arrays, so the generic loop below concatenated the
+                // keyed values in LIST order: `{a[0], a[0], a[1]}` zero-filled
+                // to 8 bits, and a VHDL constant mask read 5'11110.  A constant
+                // declaration carries its type on the parameter, not on the
+                // pattern.
+                if (any_key && !ats2 && uhdm_op->VpiParent() &&
+                    uhdm_op->VpiParent()->UhdmType() == uhdmparam_assign) {
+                    auto pa = any_cast<const UHDM::param_assign*>(uhdm_op->VpiParent());
+                    if (pa->Lhs())
+                        if (auto pp = dynamic_cast<const UHDM::parameter*>(pa->Lhs()))
+                            if (pp->Typespec()) ats2 = pp->Typespec()->Actual_typespec();
+                }
                 const UHDM::array_typespec* arr_ts = ats2 ? dynamic_cast<const UHDM::array_typespec*>(ats2) : nullptr;
-                if (any_key && arr_ts && arr_ts->Ranges() && arr_ts->Ranges()->size() == 1) {
-                    auto r = (*arr_ts->Ranges())[0];
+                const UHDM::logic_typespec* vec_ts =
+                    (!arr_ts && ats2) ? dynamic_cast<const UHDM::logic_typespec*>(ats2) : nullptr;
+                const VectorOfrange* key_ranges = arr_ts ? arr_ts->Ranges() : vec_ts ? vec_ts->Ranges() : nullptr;
+                if (any_key && (arr_ts || vec_ts) && key_ranges &&
+                    (arr_ts ? key_ranges->size() == 1 : key_ranges->size() >= 1)) {
+                    auto r = (*key_ranges)[0];
                     RTLIL::SigSpec ls = r->Left_expr() ? import_expression(r->Left_expr(), input_mapping) : RTLIL::SigSpec();
                     RTLIL::SigSpec rs = r->Right_expr() ? import_expression(r->Right_expr(), input_mapping) : RTLIL::SigSpec();
-                    int total = get_width_from_typespec(arr_ts, inst);
+                    int total = get_width_from_typespec(ats2, inst);
                     if (ls.is_fully_const() && rs.is_fully_const() && total > 0) {
                         int li = ls.as_const().as_int(), ri = rs.as_const().as_int();
                         int n = std::abs(li - ri) + 1;
@@ -9835,7 +9928,7 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                             // TBL [2] = '{0: ..., 1: ...}` read TBL[1] as
                             // element 0 (hdlconvertor p633's shape).
                             bool for_param = false;
-                            for (const UHDM::any* pp = uhdm_op->VpiParent(); pp; pp = pp->VpiParent()) {
+                            for (const UHDM::any* pp = vec_ts ? nullptr : uhdm_op->VpiParent(); pp; pp = pp->VpiParent()) {
                                 if (pp->UhdmType() == uhdmparam_assign || pp->UhdmType() == uhdmparameter) {
                                     for_param = true;
                                     break;
@@ -12696,7 +12789,25 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                         // The expression's own ancestry names the scope: a
                         // high_conn hangs off the child's port, and its scope
                         // is that child's PARENT instance.
-                        if (target_width <= 0 &&
+                        // A VHDL type conversion to an UNCONSTRAINED array
+                        // type -- `std_logic_vector(cnt_r)`, `unsigned(v)` --
+                        // reaches us as a cast whose logic_typespec is a vector
+                        // with NO range: the result takes the operand's index
+                        // range (VHDL-2019 9.3.6), i.e. its width.
+                        // get_width_from_typespec measures the rangeless type
+                        // as ONE bit and the conversion truncated the operand
+                        // (test/vhdl_counter's `cnt` read {3'h0, cnt_r[0]}).
+                        // Leave the width unresolved so the pass-through below
+                        // keeps the operand.  An SV cast never names a
+                        // rangeless VECTOR type: `logic'(x)` is a scalar.
+                        bool unconstrained_vector = false;
+                        if (ts->UhdmType() == uhdmlogic_typespec) {
+                            auto lts = any_cast<const logic_typespec*>(ts);
+                            unconstrained_vector = lts->VpiVector() &&
+                                (!lts->Ranges() || lts->Ranges()->empty()) &&
+                                !lts->Elem_typespec();
+                        }
+                        if (target_width <= 0 && !unconstrained_vector &&
                             ts->UhdmType() != uhdmvoid_typespec) {
                             if (const UHDM::module_inst* encl =
                                     expr_scope_instance(uhdm_op)) {

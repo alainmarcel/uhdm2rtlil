@@ -186,6 +186,14 @@ def parse_project_f(test_dir: Path) -> dict:
                     val = val.strip()
                     if key in ("top", "mode"):
                         out[key] = val
+                    elif key == "simref":
+                        # `# simref: <files...> <top>`: Verilator cannot read
+                        # the design's own sources (VHDL), so co-simulate the
+                        # read_uhdm netlist against this SystemVerilog model
+                        # of the same top, with the same ports, instead.
+                        toks = val.split()
+                        if len(toks) >= 2:
+                            out["simref"] = ([test_dir / t for t in toks[:-1]], toks[-1])
                     elif key == "slang":
                         # Extra read_slang args (include dirs etc.).  -I paths
                         # are written test-dir-relative in project.f but the
@@ -1110,6 +1118,12 @@ def main() -> int:
     #   2. Yosys's auto-top (from `synth -auto-top`)
     #   3. Last-`module`-declaration in the first source
     orig_top = project["top"] or yosys_top or find_top_module(dut)
+    if project.get("simref"):
+        # The netlist above came from the real sources; from here on the RTL
+        # side of the co-sim is the SystemVerilog reference model.
+        rtl_srcs, orig_top = list(project["simref"][0]), project["simref"][1]
+        dut = rtl_srcs[0]
+        print(f"▶ RTL reference model (# simref): {' '.join(str(s) for s in rtl_srcs)}, top {orig_top}")
     print(f"▶ original SV top: {orig_top}")
 
     print("▶ Extracting clocks/resets/ports")
