@@ -402,7 +402,10 @@ void sdc_bind(Elab &e)
 	// place and route tool names it (`u_a/sync_reg[0]`, the cell, or
 	// `u_a/sync_reg[0]/D`, its data pin), with or without the `_reg` a
 	// synthesis tool adds to the name of the signal, and `*` for any text.
-	if (!sdc->cuts.empty()) {
+	// The registers a set_bus_skew names are matched the same way: the skew
+	// between their bits stays bounded (so does a set_max_delay
+	// -datapath_only), which a clock group or a false path takes away.
+	if (!sdc->cuts.empty() || !sdc->bus_skews.empty()) {
 		std::function<bool(const char *, const char *)> glob = [&](const char *pattern, const char *text) {
 			for (; *pattern != 0; pattern++, text++) {
 				if (*pattern == '*') {
@@ -426,20 +429,32 @@ void sdc_bind(Elab &e)
 		};
 		struct Pattern {
 			std::string whole, cell; // as written, and without a last `/PIN`
-			size_t cut = 0, object = 0;
+			std::string name;        // as the file names it
+			int line = 0;
+			bool cut = false;     // a path cut ends there
+			bool bounded = false; // the skew there stays bounded
 			bool found = false;
 		};
 		std::vector<Pattern> patterns;
-		for (size_t c = 0; c < sdc->cuts.size(); c++)
-			for (size_t o = 0; o < sdc->cuts[c].to.size(); o++) {
-				Pattern pattern;
-				pattern.whole = slashes(sdc->cuts[c].to[o].name);
-				size_t pin = pattern.whole.rfind('/');
-				pattern.cell = pin == std::string::npos ? "" : pattern.whole.substr(0, pin);
-				pattern.cut = c;
-				pattern.object = o;
-				patterns.push_back(pattern);
-			}
+		auto add_pattern = [&](const checkrtl_sdc::Object &object, int line, bool cut, bool bounded) {
+			Pattern pattern;
+			pattern.name = object.name;
+			pattern.whole = slashes(object.name);
+			size_t pin = pattern.whole.rfind('/');
+			pattern.cell = pin == std::string::npos ? "" : pattern.whole.substr(0, pin);
+			pattern.line = line;
+			pattern.cut = cut;
+			pattern.bounded = bounded;
+			patterns.push_back(pattern);
+		};
+		for (auto &cut : sdc->cuts)
+			for (auto &object : cut.to)
+				add_pattern(object, cut.line, true, cut.bounded);
+		for (auto &skew : sdc->bus_skews)
+			for (auto *side : {&skew.from, &skew.to})
+				for (auto &object : *side)
+					if (object.kind != checkrtl_sdc::Object::Clock && object.kind != checkrtl_sdc::Object::Port)
+						add_pattern(object, skew.line, false, true);
 		for (uint32_t ci = 0; ci < e.ctx.size(); ci++) {
 			const ModuleSeq *seq = e.dc.instances_[ci].seq;
 			const ModuleGraph &g = seq->graph();
@@ -456,17 +471,20 @@ void sdc_bind(Elab &e)
 						for (auto &name : names)
 							if (glob(pattern.whole.c_str(), name.c_str()) || (!pattern.cell.empty() && glob(pattern.cell.c_str(), name.c_str()))) {
 								pattern.found = true;
-								e.sdc_cut.insert({ci, uint32_t(g.net(reg.q))});
+								if (pattern.cut)
+									e.sdc_cut.insert({ci, uint32_t(g.net(reg.q))});
+								if (pattern.bounded)
+									e.sdc_bounded.insert({ci, uint32_t(g.net(reg.q))});
 							}
 				}
 		}
 		for (auto &pattern : patterns)
-			if (!pattern.found) {
-				const std::string &name = sdc->cuts[pattern.cut].to[pattern.object].name;
-				error("no_object", name,
-				      stringf("the end `%s` of a path the constraints cut (%s:%d) is not a register of the design", name, sdc->file,
-					      sdc->cuts[pattern.cut].line));
-			}
+			if (!pattern.found)
+				error("no_object", pattern.name,
+				      pattern.cut ? stringf("the end `%s` of a path the constraints cut (%s:%d) is not a register of the design",
+							    pattern.name, sdc->file, pattern.line)
+						  : stringf("`%s`, named by set_bus_skew (%s:%d), is not a register of the design", pattern.name,
+							    sdc->file, pattern.line));
 	}
 
 	// Two clocks declared asynchronous that are one clock in the design.
@@ -533,6 +551,220 @@ void sdc_bind(Elab &e)
 		}
 }
 
+// The timing exceptions themselves (issue #1952).  A wrong exception
+// switches the timing check off exactly where a real failure hides, and no
+// tool complains:
+//
+//   unbounded_skew      a multi-bit Gray pointer of an asynchronous FIFO
+//                       crosses between two clocks that a set_clock_groups or
+//                       a set_false_path cuts, and nothing bounds the skew
+//                       between its bits (set_bus_skew, or set_max_delay
+//                       -datapath_only): the cut removed the bound the Gray
+//                       code relies on.
+//   coexisting_clocks   set_clock_groups -physically_exclusive between two
+//                       clocks on different nets that each clock flip-flops of
+//                       their own: they run at the same time, so the paths
+//                       between them are left untimed by mistake (they are
+//                       at most -asynchronous).
+//   no_path             a set_false_path / set_max_delay between clocks that
+//                       exchange no signal, either way: it matches nothing
+//                       (a renamed clock, a stale constraint).
+namespace {
+
+void sdc_exceptions(Elab &e)
+{
+	checkrtl_sdc::Sdc *sdc = e.dc.sdc;
+	if (sdc == nullptr || !e.sdc_bound || !e.wants("sdc"))
+		return;
+	std::map<std::string, int> clock_index;
+	for (size_t c = 0; c < sdc->clocks.size(); c++)
+		clock_index[sdc->clocks[c].name] = int(c);
+	auto in = [](const std::vector<std::string> &names, const std::string &name) {
+		return names.empty() || std::find(names.begin(), names.end(), name) != names.end();
+	};
+	auto where = [&](int line) { return stringf("%s:%d", sdc->file, line); };
+	// The exception that leaves the paths from clock `a` to clock `b`
+	// untimed with no bound, or "".
+	auto unbounded_cut = [&](const std::string &a, const std::string &b) -> std::string {
+		for (auto &command : sdc->groups) {
+			if (command.relation.empty())
+				continue;
+			int ga = -1, gb = -1;
+			for (size_t g = 0; g < command.groups.size(); g++)
+				for (auto &name : command.groups[g]) {
+					if (name == a)
+						ga = int(g);
+					if (name == b)
+						gb = int(g);
+				}
+			if ((ga >= 0 && gb >= 0 && ga != gb) || (command.groups.size() == 1 && (ga >= 0) != (gb >= 0)))
+				return stringf("set_clock_groups -%s (%s)", command.relation, where(command.line));
+		}
+		for (auto &cut : sdc->clock_cuts)
+			if (!cut.bounded && in(cut.from, a) && in(cut.to, b))
+				return stringf("set_false_path (%s)", where(cut.line));
+		return "";
+	};
+	// A bound on what goes from clock `a` to clock `b`.
+	auto bounded_clocks = [&](const std::string &a, const std::string &b) {
+		for (auto &cut : sdc->clock_cuts)
+			if (cut.bounded && in(cut.from, a) && in(cut.to, b))
+				return true;
+		auto names = [](const std::vector<checkrtl_sdc::Object> &objects, bool &any_clock) {
+			std::vector<std::string> out;
+			for (auto &object : objects)
+				if (object.kind == checkrtl_sdc::Object::Clock) {
+					out.push_back(object.name);
+					any_clock = true;
+				}
+			return out;
+		};
+		for (auto &skew : sdc->bus_skews) {
+			bool from_clock = false, to_clock = false;
+			std::vector<std::string> from = names(skew.from, from_clock), to = names(skew.to, to_clock);
+			if ((from_clock || to_clock) && (skew.from.empty() || from_clock) && (skew.to.empty() || to_clock) && in(from, a) &&
+			    in(to, b))
+				return true;
+		}
+		return false;
+	};
+
+	// --- unbounded_skew: the Gray pointers of the asynchronous FIFOs.
+	// The registers a bound names, with the clock domain each is in.
+	std::vector<std::pair<uint32_t, DomainId>> bounded_regs;
+	for (auto &it : e.sdc_bounded) {
+		const ModuleSeq *seq = e.dc.instances_[it.first].seq;
+		for (uint32_t r = 0; r < seq->regs().size(); r++)
+			if (uint32_t(seq->graph().net(seq->regs()[r].q)) == it.second)
+				bounded_regs.push_back({it.first, e.ctx[it.first].reg_domain[Elab::CLOCK][r]});
+	}
+	auto under = [&](uint32_t inner, uint32_t outer) {
+		const std::string &o = e.dc.instances_[outer].path, &i = e.dc.instances_[inner].path;
+		return o.empty() || i == o || (i.size() > o.size() && i.compare(0, o.size(), o) == 0 && i[o.size()] == '.');
+	};
+	for (auto &it : e.fifos) {
+		const Elab::Fifo &f = it.second;
+		if (!f.known)
+			continue;
+		uint32_t ci = it.first;
+		const ModuleSeq *seq = e.dc.instances_[ci].seq;
+		const ModuleGraph &g = seq->graph();
+		// One pointer is the bits of one register signal going into one clock.
+		std::map<std::pair<RTLIL::Wire *, DomainId>, std::vector<const Elab::FifoSide *>> pointers;
+		for (auto &p : f.pointers) {
+			RTLIL::Wire *wire = g.sigbit(seq->regs()[p.reg].q).wire;
+			if (wire != nullptr && wire->width > 1)
+				pointers[{wire, p.to}].push_back(&p);
+		}
+		for (auto &pointer : pointers) {
+			const Elab::FifoSide &p = *pointer.second.front();
+			if (p.from >= e.sdc_domain_clock.size() || p.to >= e.sdc_domain_clock.size())
+				continue;
+			int cf = e.sdc_domain_clock[p.from], ct = e.sdc_domain_clock[p.to];
+			if (cf < 0 || ct < 0 || cf == ct)
+				continue;
+			const std::string &a = sdc->clocks[cf].name, &b = sdc->clocks[ct].name;
+			std::string cut = unbounded_cut(a, b);
+			if (cut.empty() || bounded_clocks(a, b))
+				continue;
+			bool bounded = false;
+			for (const Elab::FifoSide *side : pointer.second)
+				bounded = bounded || e.sdc_bounded.count({ci, uint32_t(g.net(seq->regs()[side->reg].q))});
+			for (auto &reg : bounded_regs)
+				bounded = bounded || (reg.second == p.to && under(reg.first, ci));
+			if (bounded)
+				continue;
+			e.add_finding("sdc", "unbounded_skew", ci, seq->regs()[p.reg].q,
+				      stringf("the %d-bit Gray pointer %s of an asynchronous FIFO crosses from clock %s into clock %s, and %s "
+					      "cuts those paths with no bound on the skew between its bits (set_bus_skew, or set_max_delay "
+					      "-datapath_only): more than one bit can change in one capture",
+					      pointer.first.first->width, e.qualified(ci, g.module()->twines().unescaped_str(pointer.first.first->name)), a, b, cut),
+				      {"from clock " + a, "to clock " + b});
+		}
+	}
+
+	// --- coexisting_clocks: physically exclusive clocks that both run.
+	// The clock domains each clock of the file is the one clock of.
+	std::map<int, std::set<uint32_t>> roots_of_clock;
+	for (DomainId d = 0; d < e.sdc_domain_clock.size(); d++)
+		if (e.sdc_domain_clock[d] >= 0)
+			for (uint32_t root : e.dc.domain(d).roots)
+				roots_of_clock[e.sdc_domain_clock[d]].insert(root);
+	for (auto &command : sdc->groups) {
+		if (command.relation != "physically_exclusive" || command.groups.size() < 2)
+			continue;
+		std::set<std::pair<std::string, std::string>> reported;
+		for (size_t ga = 0; ga < command.groups.size(); ga++)
+			for (size_t gb = ga + 1; gb < command.groups.size(); gb++)
+				for (auto &a : command.groups[ga])
+					for (auto &b : command.groups[gb]) {
+						auto ia = clock_index.find(a), ib = clock_index.find(b);
+						if (ia == clock_index.end() || ib == clock_index.end())
+							continue;
+						auto ra = roots_of_clock.find(ia->second), rb = roots_of_clock.find(ib->second);
+						if (ra == roots_of_clock.end() || rb == roots_of_clock.end() || ra->second == rb->second)
+							continue;
+						if (!reported.insert({a, b}).second)
+							continue;
+						e.dc.sdc_errors.push_back(
+						  {"coexisting_clocks", a + " " + b,
+						   stringf("set_clock_groups -physically_exclusive (%s) puts clocks %s and %s in different groups, but they "
+							   "are on different signals that each clock flip-flops of their own: both run at once, and "
+							   "the paths between them are not timed (-asynchronous, with the crossings synchronized, "
+							   "is what describes two such clocks)",
+							   where(command.line), a, b)});
+					}
+	}
+
+	// --- no_path: a clock cut between clocks that exchange nothing.  A cut
+	// written both ways (the usual habit) is not reported for the way no
+	// signal goes, as long as signals go the other way.
+	if (e.sdc_crossings_seen)
+		for (size_t k = 0; k < sdc->clock_cuts.size(); k++) {
+			const checkrtl_sdc::ClockCut &cut = sdc->clock_cuts[k];
+			bool crossed = false;
+			for (auto &a : cut.from)
+				for (auto &b : cut.to) {
+					auto ia = clock_index.find(a), ib = clock_index.find(b);
+					if (ia != clock_index.end() && ib != clock_index.end())
+						crossed = crossed || e.sdc_crossed.count({ia->second, ib->second}) ||
+							  e.sdc_crossed.count({ib->second, ia->second});
+				}
+			if (crossed)
+				continue;
+			// Only between clocks of the design, on two sides that name
+			// clocks and share none: a virtual clock (no object) is for the
+			// paths through the ports, which are not crossings, and a cut
+			// within one clock covers paths of that clock.
+			bool known = !cut.from.empty() && !cut.to.empty();
+			for (auto *side : {&cut.from, &cut.to})
+				for (auto &name : *side) {
+					auto c = clock_index.find(name);
+					known = known && c != clock_index.end() && roots_of_clock.count(c->second);
+				}
+			for (auto &name : cut.from)
+				known = known && std::find(cut.to.begin(), cut.to.end(), name) == cut.to.end();
+			if (!known)
+				continue;
+			auto list = [](const std::vector<std::string> &names) {
+				if (names.empty())
+					return std::string("any clock");
+				std::string out;
+				for (auto &name : names)
+					out += (out.empty() ? "" : ", ") + name;
+				return out;
+			};
+			e.dc.sdc_errors.push_back(
+			  {"no_path", list(cut.from) + " -> " + list(cut.to),
+			   stringf("%s from %s to %s (%s): no signal of the design goes between these clocks, either way: it matches "
+				   "nothing (a renamed clock, a stale constraint)",
+				   cut.bounded ? "set_max_delay -datapath_only" : "set_false_path", list(cut.from), list(cut.to),
+				   where(cut.line))});
+		}
+}
+
+} // namespace
+
 // After the crossings are known: the pairs of clocks that exchange signals
 // and that the constraints time as synchronous.
 void sdc_finish(Elab &e)
@@ -551,6 +783,7 @@ void sdc_finish(Elab &e)
 				      int(pair.unsynchronized)),
 			      {"from clock " + from, "to clock " + to});
 	}
+	sdc_exceptions(e);
 }
 
 } // namespace checkrtl

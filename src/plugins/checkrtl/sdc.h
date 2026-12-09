@@ -27,7 +27,14 @@
 //   set_false_path -from [get_clocks a] -to [get_clocks b]
 //   set_max_delay -datapath_only <d> -from [get_clocks a] -to [get_clocks b]
 //                                          the same for every path from the
-//                                          one clock to the other.
+//                                          one clock to the other.  Unlike a
+//                                          false path, it still BOUNDS the
+//                                          delay (and so the skew between
+//                                          the bits of a bus).
+//   set_bus_skew -from <objects> -to <objects> <d>
+//                                          bounds the skew between the bits
+//                                          of a bus that crosses clocks (the
+//                                          Gray pointers of an async FIFO).
 #ifndef CHECKRTL_SDC_H
 #define CHECKRTL_SDC_H
 
@@ -77,6 +84,7 @@ struct ClockGroups {
 // The end points of `set_false_path -to` or `set_max_delay -datapath_only -to`.
 struct PathCut {
 	std::vector<Object> to; // registers, by cell (`sync_reg[0]`) or by data pin (`sync_reg[0]/D`)
+	bool bounded = false;   // set_max_delay -datapath_only: cut, but the delay stays bounded
 	int line = 0;
 };
 
@@ -85,6 +93,15 @@ struct PathCut {
 // clock.
 struct ClockCut {
 	std::vector<std::string> from, to;
+	bool bounded = false; // set_max_delay -datapath_only, not set_false_path
+	int line = 0;
+};
+
+// `set_bus_skew -from <objects> -to <objects> <d>`: the skew between the bits
+// of what goes from `from` to `to` is bounded.  An object is a clock
+// (`[get_clocks a]`) or a register, named as in a PathCut.
+struct BusSkew {
+	std::vector<Object> from, to;
 	int line = 0;
 };
 
@@ -95,6 +112,7 @@ struct Sdc {
 	std::vector<ClockGroups> groups;
 	std::vector<PathCut> cuts;
 	std::vector<ClockCut> clock_cuts;
+	std::vector<BusSkew> bus_skews;
 	int skipped_commands = 0; // commands the checker has no use for
 	std::vector<std::string> problems; // what could not be read, with its line
 	bool loaded = false;

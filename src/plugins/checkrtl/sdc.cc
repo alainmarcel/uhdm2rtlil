@@ -310,6 +310,27 @@ std::string load_sdc(const std::string &path, Sdc &sdc)
 			sdc.groups.push_back(std::move(groups));
 			return;
 		}
+		if (name == "set_bus_skew") {
+			BusSkew skew;
+			skew.line = command_line;
+			for (size_t a = 1; a < words.size(); a++) {
+				const Word &w = words[a];
+				if (!is_option(w))
+					continue;
+				if (w.text == "-from" && a + 1 < words.size())
+					objects_of(words[++a], Object::Unknown, skew.from);
+				else if (w.text == "-to" && a + 1 < words.size())
+					objects_of(words[++a], Object::Unknown, skew.to);
+				else if (w.text == "-through" || w.text == "-comment")
+					a++;
+			}
+			if (skew.from.empty() && skew.to.empty()) {
+				problem(name + ": no -from and no -to");
+				return;
+			}
+			sdc.bus_skews.push_back(std::move(skew));
+			return;
+		}
 		if (name == "set_false_path" || name == "set_max_delay") {
 			// Only what ends on named registers is used: `-to <cells or
 			// pins>`.  A maximum delay is a cut when it replaces the
@@ -345,9 +366,12 @@ std::string load_sdc(const std::string &path, Sdc &sdc)
 						return false;
 				return !objects.empty();
 			};
+			bool bounded = name == "set_max_delay" && datapath_only;
+			cut.bounded = bounded;
 			if (is_cut && !through && (has_from || has_to) && (!has_from || clocks_only(from)) && (!has_to || clocks_only(cut.to))) {
 				ClockCut clocks;
 				clocks.line = command_line;
+				clocks.bounded = bounded;
 				for (auto &object : from)
 					clocks.from.push_back(object.clocks_of ? kClocksOf + object.name : object.name);
 				for (auto &object : cut.to)

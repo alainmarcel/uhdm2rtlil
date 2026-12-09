@@ -1,0 +1,18 @@
+# The timing exceptions (issue #1952).
+#   async   : the clock groups cut both Gray pointers of the FIFO with no
+#             bound on their skew -> 2 unbounded_skew.
+#   bounded : set_max_delay -datapath_only between the clocks bounds the
+#             write pointer, set_bus_skew on its registers the read pointer
+#             -> 0.
+#   phys    : -physically_exclusive between two clocks on two ports that
+#             both clock flip-flops -> 1 coexisting_clocks.
+#   nopath  : a false path from wclk to clk_c, which exchange nothing
+#             -> 1 no_path (the one from a virtual clock is not reported).
+read_verilog -sv ../cdc/cdc_fifo.sv sdc_except.sv
+hierarchy -check -top sdc_except
+proc
+opt_dff
+checkrtl -rule sdc -rule cdc -sdc sdc_except_async.sdc -expect sdc 2
+checkrtl -rule sdc -rule cdc -sdc sdc_except_bounded.sdc -expect sdc 0
+checkrtl -rule sdc -rule cdc -sdc sdc_except_phys.sdc -expect sdc 1
+checkrtl -rule sdc -rule cdc -sdc sdc_except_nopath.sdc -expect sdc 1

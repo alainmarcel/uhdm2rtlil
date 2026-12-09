@@ -1549,6 +1549,13 @@ struct DesignCdc::Elab {
 	// The registers a `set_false_path -to` or `set_max_delay -datapath_only
 	// -to` of the file ends on: (instance, net of the register).
 	std::set<std::pair<uint32_t, uint32_t>> sdc_cut;
+	// The registers a `set_bus_skew` or a `set_max_delay -datapath_only`
+	// names: the skew between their bits stays bounded.
+	std::set<std::pair<uint32_t, uint32_t>> sdc_bounded;
+	// The pairs of clocks of the file (from, to) that some signal crosses
+	// between: a clock cut with no such pair, either way, matches nothing.
+	std::set<std::pair<int, int>> sdc_crossed;
+	bool sdc_crossings_seen = false; // the clock crossings were looked for
 	// True when both domains are clocks of the constraints and nothing
 	// declares them asynchronous; the crossing is then counted for `sdc`.
 	bool sdc_related(DomainId from, DomainId to, uint32_t ci, BitId bit, bool unsynchronized)
@@ -1564,6 +1571,9 @@ struct DesignCdc::Elab {
 		auto family = [&](int c) { return dc.sdc->clocks[c].derived_from >= 0 ? dc.sdc->clocks[c].derived_from : c; };
 		if (family(cf) == family(ct))
 			return true;
+		// Signals cross from cf to ct (whatever covers it): a clock cut
+		// between clocks that exchange nothing matches nothing.
+		sdc_crossed.insert({cf, ct});
 		// A path the constraints cut at this register is not timed.
 		if (!sdc_cut.empty() && sdc_cut.count({ci, uint32_t(dc.instances_[ci].seq->graph().net(bit))}))
 			return false;
@@ -1879,8 +1889,10 @@ struct DesignCdc::Elab {
 			}
 			if (trusted)
 				continue;
-			if (wants("cdc") || want_tags)
+			if (wants("cdc") || want_tags) {
 				find_crossings(ci, CLOCK, clocks, clocks);
+				sdc_crossings_seen = true;
+			}
 			if (wants("rdc"))
 				find_crossings(ci, RESET, resets, clocks);
 			if (wants("rstsync"))

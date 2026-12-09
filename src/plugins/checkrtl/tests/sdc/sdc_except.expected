@@ -1,0 +1,111 @@
+==== checkrtl report ====
+
+Clocks: 3 domains, 41 flip-flop bits
+  clk_c                        1 flip-flop bit (1 on the clock itself)
+  rclk                         17 flip-flop bits (17 on the clock itself)
+  wclk                         23 flip-flop bits (23 on the clock itself; 1 memory write port)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       13 flip-flop bits (asynchronous, active low)
+  wrst_n                       13 flip-flop bits (asynchronous, active low)
+  (no reset)                   15 flip-flop bits
+
+Constraints: sdc_except_async.sdc
+  3 clocks, 0 case-analysis bits (2 nets constant)
+
+Violations: 2
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. cdc_fifo.rgray [0]  [unbounded_skew]  ../cdc/cdc_fifo.sv:22.39-22.44
+        the 3-bit Gray pointer u_fifo.rgray of an asynchronous FIFO crosses from clock rclk into
+        clock wclk, and set_clock_groups -asynchronous (sdc_except_async.sdc:4) cuts those paths
+        with no bound on the skew between its bits (set_bus_skew, or set_max_delay -datapath_only):
+        more than one bit can change in one capture (in instance u_fifo)
+    2. cdc_fifo.wgray [0]  [unbounded_skew]  ../cdc/cdc_fifo.sv:22.26-22.31
+        the 3-bit Gray pointer u_fifo.wgray of an asynchronous FIFO crosses from clock wclk into
+        clock rclk, and set_clock_groups -asynchronous (sdc_except_async.sdc:4) cuts those paths
+        with no bound on the skew between its bits (set_bus_skew, or set_max_delay -datapath_only):
+        more than one bit can change in one capture (in instance u_fifo)
+
+Summary
+  rule           violations   waived
+  sdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 41 flip-flop bits
+  clk_c                        1 flip-flop bit (1 on the clock itself)
+  rclk                         17 flip-flop bits (17 on the clock itself)
+  wclk                         23 flip-flop bits (23 on the clock itself; 1 memory write port)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       13 flip-flop bits (asynchronous, active low)
+  wrst_n                       13 flip-flop bits (asynchronous, active low)
+  (no reset)                   15 flip-flop bits
+
+Constraints: sdc_except_bounded.sdc
+  3 clocks, 0 case-analysis bits (2 nets constant)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 41 flip-flop bits
+  clk_c                        1 flip-flop bit (1 on the clock itself)
+  rclk                         17 flip-flop bits (17 on the clock itself)
+  wclk                         23 flip-flop bits (23 on the clock itself; 1 memory write port)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       13 flip-flop bits (asynchronous, active low)
+  wrst_n                       13 flip-flop bits (asynchronous, active low)
+  (no reset)                   15 flip-flop bits
+
+Constraints: sdc_except_phys.sdc
+  3 clocks, 0 case-analysis bits (2 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_except.wclk rclk  [coexisting_clocks]
+        set_clock_groups -physically_exclusive (sdc_except_phys.sdc:7) puts clocks wclk and rclk in
+        different groups, but they are on different signals that each clock flip-flops of their own:
+        both run at once, and the paths between them are not timed (-asynchronous, with the
+        crossings synchronized, is what describes two such clocks)
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
+==== checkrtl report ====
+
+Clocks: 3 domains, 41 flip-flop bits
+  clk_c                        1 flip-flop bit (1 on the clock itself)
+  rclk                         17 flip-flop bits (17 on the clock itself)
+  wclk                         23 flip-flop bits (23 on the clock itself; 1 memory write port)
+
+Resets: 2 asynchronous, 0 synchronous
+  rrst_n                       13 flip-flop bits (asynchronous, active low)
+  wrst_n                       13 flip-flop bits (asynchronous, active low)
+  (no reset)                   15 flip-flop bits
+
+Constraints: sdc_except_nopath.sdc
+  4 clocks, 0 case-analysis bits (2 nets constant)
+
+Violations: 1
+
+  sdc: the design does not match its constraint file (-sdc), which is the reference
+    1. sdc_except.wclk -> clk_c  [no_path]
+        set_false_path from wclk to clk_c (sdc_except_nopath.sdc:8): no signal of the design goes
+        between these clocks, either way: it matches nothing (a renamed clock, a stale constraint)
+
+Summary
+  rule           violations   waived
+  sdc                     1        0
+  total                   1        0
+==== end of checkrtl report ====
