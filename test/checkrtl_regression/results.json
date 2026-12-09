@@ -4,7 +4,7 @@
   "memory_gb": 121
  },
  "checkrtl": "-rule all -mt max",
- "max_violations": 1000,
+ "max_violations": 0,
  "cores": [
   {
    "name": "ibex",
@@ -678,11 +678,11 @@
    "status": "ok",
    "detail": "",
    "top": "caliptra_ss_top_w_stub",
-   "elab_s": 64.5,
-   "elab_mb": 5842,
-   "check_s": 1038.8,
-   "check_mb": 28055,
-   "violations": 15677,
+   "elab_s": 73.8,
+   "elab_mb": 5844,
+   "check_s": 1101.8,
+   "check_mb": 27654,
+   "violations": 15615,
    "waived": 0,
    "rules": {
     "cdc": 2383,
@@ -697,29 +697,29 @@
     "dftrst": 7,
     "dftscan": 2929,
     "dftscore": 6,
-    "dftx": 46,
+    "dftx": 45,
     "fsm": 1,
     "latch": 2,
     "oneclock": 1,
-    "portwidth": 19,
+    "portwidth": 15,
     "rdc": 62,
     "reconv": 63,
     "rststyle": 429,
     "rstsync": 7,
     "stuck": 30,
-    "testability": 4066,
-    "undriven": 76,
-    "unused": 3934
+    "testability": 4069,
+    "undriven": 53,
+    "unused": 3897
    },
    "dft_score": 43,
    "modules": 1440,
    "ff_bits": 352696,
    "clock_domains": 9,
    "instances": 28776,
-   "checkrtl_s": 463.1,
-   "peak_mb": 28055,
+   "checkrtl_s": 493.4,
+   "peak_mb": 27654,
    "date": "2026-12-08",
-   "commit": "e35032775"
+   "commit": "eb1ff7d04"
   },
   {
    "name": "adams-bridge",
