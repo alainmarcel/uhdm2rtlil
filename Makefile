@@ -58,6 +58,14 @@ checkout:
 	  || { git -C $(SURELOG_DIR) sparse-checkout init \
 	       && git -C $(SURELOG_DIR) sparse-checkout set $(SURELOG_NO_TESTS); }
 	$(SUBMODULES_UPDATE)
+	@# The blobless update's errors are hidden, and a partial failure can
+	@# leave Surelog registered but never checked out (user-checkout CI,
+	@# PR #2033): check for its sources and retry the plain update loudly.
+	@if [ ! -e $(SURELOG_DIR)/CMakeLists.txt ]; then \
+	  echo "$(SURELOG_DIR) was not checked out; retrying" >&2; \
+	  git submodule update --init --recursive $(SURELOG_DIR); \
+	  test -e $(SURELOG_DIR)/CMakeLists.txt; \
+	fi
 
 checkout-dev:
 	git sparse-checkout disable
