@@ -1387,6 +1387,14 @@ process an `always`.  Two VHDL shapes need the reader's help:
   `To_bitvector`, float/fixed_pkg `to_sulv` / `to_slv`, ... copy the bits
   of a two-state value; their inlined element-wise bodies returned 0.
   test/vhdl_alias_next_when.
+* **VHDL libraries** (Surelog #4525): an entity analyzed into a library
+  other than `work` (`-map libs.map`, `--work=<lib>`) is the definition
+  `<lib>@<entity>`; `work@<entity>` is unchanged.  The reader strips only
+  `work@`, so such an entity is the RTLIL module `\<lib>@<entity>` and two
+  same-named entities in two libraries stay two modules.  That spelling is
+  deliberate: a `.` would read as hierarchy, and the definition's own
+  objects are `<lib>@<entity>.<name>`, the same shape as `work@...`.
+  test/vhdl_two_libraries (GhdlSynth issue3094 is the upstream case).
 
 **The oracle is GHDL.**  read_verilog, read_slang and Verilator cannot read
 VHDL, so a VHDL test names its reference in project.f:
