@@ -12811,6 +12811,15 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
 
                 // Ensure the condition is 1-bit
                 RTLIL::SigSpec cond = operands[0];
+                // A condition that failed to import is EMPTY (an unsupported
+                // `boolean'value("TruE")`, GhdlGnaCob bug039): a 0-bit $mux
+                // select failed the cell check and aborted the read.  It is
+                // an unknown bit.
+                if (cond.size() == 0) {
+                    log_warning("%s: condition could not be evaluated; it is x.\n",
+                                get_src_attribute(uhdm_op).c_str());
+                    cond = RTLIL::SigSpec(RTLIL::State::Sx, 1);
+                }
                 if (cond.size() > 1) {
                     uhdm_trace("UHDM: Reducing %d-bit condition to 1-bit\n", cond.size());
                     // Reduce multi-bit condition to single bit using ReduceBool

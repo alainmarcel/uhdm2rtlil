@@ -6028,6 +6028,7 @@ void UhdmImporter::rewrite_vhdl_variable_slice_writes(const any* st, UHDM::Seria
 void UhdmImporter::import_always(const process_stmt* uhdm_process, RTLIL::Process* yosys_proc) {
     uhdm_trace("    Importing always block\n");
 
+
     if (const process_stmt* lowered = lower_vhdl_edge_process(
             uhdm_process, uhdm_design ? uhdm_design->GetSerializer() : nullptr)) {
         uhdm_trace("    VHDL clocked process: rewritten to an edge-triggered always block\n");
@@ -11561,6 +11562,14 @@ void UhdmImporter::import_display_stmt(const UHDM::sys_func_call* call,
 {
     std::string task_name = std::string(call->VpiName()); // e.g. "$display"
 
+    // A VHDL `report` (Surelog #4526 lowers it to $display / $warning /
+    // $error / $fatal) is a simulation diagnostic: GHDL's synthesis drops
+    // it, and so did Surelog before #4526.  Its message builds STRINGS --
+    // user functions over package constants, OSVVM's protected types --
+    // which inlined only to be printed failed whole reads (NvcRegress
+    // bounds45: "Could not find wire 'slv_array_normalized'").  Not imported.
+    if (is_vhdl_source(call)) return;
+
     // Yosys's $print formatter has no REAL conversions (`%f` `%e` `%g`):
     // Fmt::parse_verilog aborts the whole read with "unrecognized format
     // character `f'" -- read_verilog and read_slang refuse the same source.
@@ -11706,6 +11715,36 @@ void UhdmImporter::import_display_stmt(const UHDM::sys_func_call* call,
             }
             fmt_args.push_back(vfa);
         }
+    }
+
+    // `%t` needs a $time / $realtime argument.  A VHDL `report` lowered by
+    // Surelog (#4526) passes a TIME VALUE (`time'image(t)`, `to_string(now)`)
+    // to `%t`, and Fmt::parse_verilog rejected the whole read ("format
+    // character `t' ... is not $time or $realtime", GhdlGna bug0140).  Such
+    // a value is a plain number here: print it with `%d`.
+    for (size_t fi = 0; fi < fmt_args.size(); fi++) {
+        if (fmt_args[fi].type != VerilogFmtArg::STRING) continue;
+        std::string& f = fmt_args[fi].str;
+        size_t next_arg = fi + 1;
+        bool changed = false;
+        for (size_t i = 0; i + 1 < f.size(); i++) {
+            if (f[i] != '%') continue;
+            size_t j = i + 1;
+            if (f[j] == '%') { i = j; continue; }
+            while (j < f.size() && (std::isdigit((unsigned char)f[j]) || std::strchr(".-+ ", f[j])))
+                j++;
+            if (j >= f.size()) break;
+            if ((f[j] == 't' || f[j] == 'T') && next_arg < fmt_args.size() &&
+                fmt_args[next_arg].type != VerilogFmtArg::TIME) {
+                f[j] = 'd';
+                changed = true;
+            }
+            // `%m` / `%l` take no argument.
+            if (!std::strchr("mMlL", f[j])) next_arg++;
+            i = j;
+        }
+        if (changed) fmt_args[fi].sig = RTLIL::Const(f);
+        break;   // only the first string is the format
     }
 
     // Parse and emit the format
