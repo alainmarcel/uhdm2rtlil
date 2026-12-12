@@ -7861,6 +7861,92 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                      func_name == "to_sulv" || func_name == "to_slv" || func_name == "to_std_logic_vector" ||
                      func_name == "to_std_ulogic_vector" || func_name == "to_bv"))
                     return import_expression(any_cast<const expr*>((*fc->Tf_call_args())[0]), input_mapping);
+                // The Synopsys packages (std_logic_arith / std_logic_unsigned /
+                // std_logic_signed / std_logic_misc), which Surelog binds into
+                // library ieee (#4527).  Inlined, their bodies read 'length /
+                // 'left attributes and returned 0 or x.  CONV_INTEGER,
+                // CONV_UNSIGNED, CONV_SIGNED and CONV_STD_LOGIC_VECTOR extend by
+                // the TYPE of the bound overload's operand (SIGNED and INTEGER
+                // sign-extend, UNSIGNED and STD_ULOGIC zero-extend; a
+                // std_logic_vector operand is signed only in std_logic_signed),
+                // EXT always zero-extends and SXT always sign-extends.
+                if (ieee_native && fc->Tf_call_args() && !fc->Tf_call_args()->empty() &&
+                    fc->Tf_call_args()->size() <= 2 &&
+                    (func_name == "conv_integer" || func_name == "conv_unsigned" ||
+                     func_name == "conv_signed" || func_name == "conv_std_logic_vector" ||
+                     func_name == "ext" || func_name == "sxt")) {
+                    auto args = fc->Tf_call_args();
+                    const expr* a0 = any_cast<const expr*>((*args)[0]);
+                    const bool needs_size = func_name != "conv_integer";
+                    if (needs_size == (args->size() == 2)) {
+                        auto operand_signed = [&]() {
+                            if (func_name == "ext") return false;
+                            if (func_name == "sxt") return true;
+                            const typespec* ts = nullptr;
+                            if (func_def && func_def->Io_decls() && !func_def->Io_decls()->empty()) {
+                                auto iod = (*func_def->Io_decls())[0];
+                                if (iod->Typespec()) ts = iod->Typespec()->Actual_typespec();
+                            } else if (a0->Typespec()) {
+                                ts = a0->Typespec()->Actual_typespec();
+                            }
+                            if (ts) {
+                                if (ts->UhdmType() == uhdminteger_typespec) return true;
+                                if (auto lt = dynamic_cast<const logic_typespec*>(ts))
+                                    if (lt->VpiSigned()) return true;
+                                std::string tn(ts->VpiName());
+                                if (tn == "signed" || tn == "integer") return true;
+                            }
+                            if (func_def) {
+                                std::string fn(func_def->VpiFullName());
+                                if (fn.find("std_logic_signed") != std::string::npos) return true;
+                            }
+                            return false;
+                        };
+                        RTLIL::SigSpec v = import_expression(a0, input_mapping);
+                        if (v.empty()) return v;
+                        int n = 32;
+                        if (needs_size) {
+                            bool saved = force_const_fold;
+                            force_const_fold = true;
+                            RTLIL::SigSpec ns = import_expression(any_cast<const expr*>((*args)[1]), input_mapping);
+                            force_const_fold = saved;
+                            n = ns.is_fully_const() ? ns.as_const().as_int() : 0;
+                        }
+                        if (n <= 0) {
+                            log_warning("%s: size argument is not a constant\n", func_name.c_str());
+                            return v;
+                        }
+                        if (n < v.size()) return v.extract(0, n);
+                        if (n > v.size()) v.extend_u0(n, operand_signed());
+                        return v;
+                    }
+                }
+                // std_logic_misc's AND_REDUCE / OR_REDUCE / XOR_REDUCE and their
+                // complements are the reduction operators.
+                if (ieee_native && fc->Tf_call_args() && fc->Tf_call_args()->size() == 1 &&
+                    (func_name == "and_reduce" || func_name == "or_reduce" || func_name == "xor_reduce" ||
+                     func_name == "nand_reduce" || func_name == "nor_reduce" || func_name == "xnor_reduce")) {
+                    RTLIL::SigSpec v = import_expression(any_cast<const expr*>((*fc->Tf_call_args())[0]), input_mapping);
+                    if (v.empty()) return v;
+                    const std::string base = func_name[0] == 'n' ? func_name.substr(1)
+                                            : func_name == "xnor_reduce" ? std::string("xor_reduce")
+                                            : func_name;
+                    const bool invert = base != func_name;
+                    RTLIL::SigSpec r;
+                    if (v.is_fully_const()) {
+                        RTLIL::Const c = v.as_const();
+                        RTLIL::Const rc = base == "and_reduce" ? RTLIL::const_reduce_and(c, RTLIL::Const(), false, false, 1)
+                                        : base == "or_reduce"  ? RTLIL::const_reduce_or(c, RTLIL::Const(), false, false, 1)
+                                                               : RTLIL::const_reduce_xor(c, RTLIL::Const(), false, false, 1);
+                        if (invert) rc = RTLIL::const_logic_not(rc, RTLIL::Const(), false, false, 1);
+                        return RTLIL::SigSpec(rc);
+                    }
+                    r = base == "and_reduce" ? module->ReduceAnd(NEW_ID, v)
+                      : base == "or_reduce"  ? module->ReduceOr(NEW_ID, v)
+                                             : module->ReduceXor(NEW_ID, v);
+                    if (invert) r = module->Not(NEW_ID, r);
+                    return r;
+                }
                 if (ieee_native && fc->Tf_call_args() && !fc->Tf_call_args()->empty() &&
                     (func_name == "to_integer" || func_name == "to_unsigned" ||
                      func_name == "to_signed" || func_name == "resize")) {
@@ -14656,7 +14742,19 @@ RTLIL::SigSpec UhdmImporter::import_ref_obj(const ref_obj* uhdm_ref, const UHDM:
     // include files declare every width this way; unresolved, each became a
     // fabricated 1-bit wire (so a 22-bit slice read one X bit) or an empty
     // SigSpec that zero-extended to a wrong 0.
-    {
+    //
+    // A reference BOUND to a declared net or variable is that object, even
+    // when a package declares a constant of the same name: VHDL's
+    // `port (sel : in work.q.st)` beside `constant sel : st := a2;` in q
+    // read the constant (GhdlVests ch_08_fg_08_02).  A net Surelog
+    // fabricated for an unresolved name has no typespec, and still falls
+    // through to the map.
+    const any* bound_obj = uhdm_ref->Actual_group();
+    auto bound_net = dynamic_cast<const UHDM::nets*>(bound_obj);
+    auto bound_var = dynamic_cast<const UHDM::variables*>(bound_obj);
+    const bool bound_to_object = (bound_net && bound_net->Typespec()) ||
+                                 (bound_var && bound_var->Typespec());
+    if (!bound_to_object) {
         auto upit = package_parameter_map.find(ref_name);
         // The map may hold the parameter ONLY under its qualified
         // `pkg::NAME` spelling, while the reference is bare.  That happens

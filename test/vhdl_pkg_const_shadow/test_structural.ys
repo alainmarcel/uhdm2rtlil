@@ -1,0 +1,23 @@
+# The signal, not the package constant, must be read (GHDL proof).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_pkg_const_shadow
+proc; flatten; opt_clean
+rename vhdl_pkg_const_shadow gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_pkg_const_shadow
+proc; flatten; opt_clean
+rename vhdl_pkg_const_shadow gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+# Match on PORTS only: an internal record's field order is the
+# implementation's choice (GHDL packs `r` differently), not observable.
+rename -hide gold/w:* gold/i:* gold/o:* %u %d
+rename -hide gate/w:* gate/i:* gate/o:* %u %d
+async2sync
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple -seq 5
+equiv_induct -seq 5
+equiv_status -assert

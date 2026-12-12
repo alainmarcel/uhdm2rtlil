@@ -1404,6 +1404,28 @@ process an `always`.  Two VHDL shapes need the reader's help:
   as $check: they are the design's properties.  A `%t` whose argument is
   not $time / $realtime (a VHDL time value) prints as `%d`.
 
+* **The Synopsys packages are bound into ieee too** (Surelog #4527):
+  `std_logic_arith`, `std_logic_unsigned`, `std_logic_signed`,
+  `std_logic_misc`.  Their operators arrive as plain operations; their
+  FUNCTIONS are by-name conversions in expression.cpp, like numeric_std's.
+  `conv_integer` / `conv_unsigned` / `conv_signed` /
+  `conv_std_logic_vector` extend by the TYPE of the bound overload's first
+  formal (SIGNED and INTEGER sign-extend; a std_logic_vector operand is
+  signed only in std_logic_signed) -- never by the function name.  `ext`
+  zero-extends, `sxt` sign-extends, and `*_reduce` are `$reduce_*`
+  (test/vhdl_synopsys_conv, proved against `ghdl --synth -fsynopsys`).
+* **A function returning an unconstrained `string`** measures one bit by its
+  type.  When every `return` in its body is a string literal of ONE length,
+  that length is its width (`vhdl_unconstrained_return_width`, used by
+  both the inliner and the compile-time evaluator), so `g(n)(1 to 2)`
+  selects in range (test/vhdl_string_value_select, GhdlSynth paren9).
+* **A reference bound to a declared net or variable is that object**, even
+  when a package declares a constant of the same name: import_ref_obj's
+  bare-name package-parameter lookup is skipped for it (a net Surelog
+  FABRICATED for an unresolved name has no typespec and still falls
+  through).  `signal sel : st` beside `constant sel : st := a2` in a package
+  read a2 (test/vhdl_pkg_const_shadow, GhdlVests ch_08_fg_08_02).
+
 **The oracle is GHDL.**  read_verilog, read_slang and Verilator cannot read
 VHDL, so a VHDL test names its reference in project.f:
 `# ghdl: <module> <ghdl --synth args>` lines make `test/ghdl_ref.sh` (run by
@@ -1441,12 +1463,12 @@ Tests: test/vhdl_counter, test/vhdl_mixed.
 source copied: `test/VHDL/run_vhdl_tests.py` finds every VHDL test of the
 Surelog submodule through its `.sl` command file (one case per line of a
 `-batch` test: GhdlGna, GhdlSynth, GhdlVests, NvcRegress, NvcUnit, ... --
-14,091 cases, 2,608 of them `*Cob` variants whose top-level signals are
+14,785 cases, 3,026 of them `*Cob` variants whose top-level signals are
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
-rejects never reaches the reader and is only counted (1,045); a case that
+rejects never reaches the reader and is only counted (1,074); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (510 at Surelog aac5896e; the commonest
-by far, 270, is `unsupported VHDL clocked-process shape`: a clocked process
+directions like the other lists (524 at Surelog 12fd01bf; the commonest
+by far, 278, is `unsupported VHDL clocked-process shape`: a clocked process
 the edge lowering does not recognise yet -- several edge tests in one
 process, `q <= d when rising_edge(clk)`, an edge `if` beside other
 statements, #2027.  The reader refuses to inline IEEE `rising_edge` /
@@ -1463,7 +1485,7 @@ case, read_uhdm does not; clk2fflogic, `sat -set-init-zero -seq 20`).
 Of the 13 the bare-reset lowering closed, 2 were wrong netlists
 (#2006, #2007).  A case whose design is EMPTY after the read
 (packages only, a top generic with no default) is `no-top`, not `pass`
-(753): the script ends with `tee -o modules.txt ls`, which prints nothing
+(757): the script ends with `tee -o modules.txt ls`, which prints nothing
 for an empty design.  `-k @FILE` runs exactly the cases listed in FILE.  It is NOT part of
 run_all_tests.sh or the PR gate: the full run takes about 40 minutes on 8
 jobs.  `sweep-vhdl.yml` runs it every other day in four shards (`--shard

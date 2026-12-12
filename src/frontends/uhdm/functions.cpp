@@ -201,6 +201,11 @@ RTLIL::Const UhdmImporter::evaluate_function_call(const UHDM::function* func_def
     bool ret_signed = false;
     if (func_def->Return()) {
         ret_width = get_width(func_def->Return(), current_instance);
+        // A VHDL unconstrained return (a vector sized by its argument, a
+        // string sized by its literals) measures one bit by its type.
+        std::vector<RTLIL::SigSpec> sargs(const_args.begin(), const_args.end());
+        if (int uw = vhdl_unconstrained_return_width(func_def, sargs); uw > 0)
+            ret_width = uw;
         if (ret_width <= 0) ret_width = 32;
         if (func_def->Return()->Typespec() && func_def->Return()->Typespec()->Actual_typespec())
             ret_signed = typespec_is_signed(func_def->Return()->Typespec()->Actual_typespec());
@@ -3435,7 +3440,15 @@ RTLIL::SigSpec UhdmImporter::process_function_with_context(const function* func_
         uhdm_trace("UHDM: function %s reads a signal; not folded\n", func_name.c_str());
         all_const = false;
     }
-    
+
+    // No module to inline into: a PACKAGE constant's value is evaluated with
+    // module == nullptr (the direct call path has the same guard).  Reached
+    // through a reference (import_ref_obj) to a deferred package constant,
+    // inlining built its result wire in the null module -- SIGSEGV
+    // (GhdlGna bug037 arith_addw_tb, PoC's config_private).  There is no
+    // value to give it.
+    if (!module) return RTLIL::SigSpec();
+
     // Create new context for this call
     FunctionCallContext ctx;
     ctx.function_name = func_name;
@@ -3586,9 +3599,72 @@ static bool is_unconstrained_vector_ts(const UHDM::typespec* ts) {
     return lt && lt->VpiVector() && (!lt->Ranges() || lt->Ranges()->empty()) && !lt->Elem_typespec();
 }
 
+// The width of a VHDL function returning an unconstrained STRING when every
+// `return` in its body is a string literal of one length (`if k = 0 then
+// return "hello"; else return "world"; end if;`), else -1.  Sized as one
+// bit, a selection of its value (`g(n)(1 to 2)`, Surelog #4492) was out of
+// range and fell back to naming a wire after the text (GhdlSynth paren9).
+static int vhdl_string_return_width(const UHDM::any* s, UhdmImporter* imp, bool& ok) {
+    if (!s || !ok) return -1;
+    switch (s->UhdmType()) {
+    case UHDM::uhdmreturn_stmt: {
+        auto c = dynamic_cast<const UHDM::constant*>(any_cast<const UHDM::return_stmt*>(s)->VpiCondition());
+        std::string v = c ? std::string(c->VpiValue()) : std::string();
+        if (v.compare(0, 7, "STRING:") != 0) { ok = false; return -1; }
+        return int(v.size() - 7) * 8;
+    }
+    case UHDM::uhdmbegin:
+    case UHDM::uhdmnamed_begin: {
+        int w = -1;
+        if (auto stmts = imp->begin_block_stmts(s))
+            for (auto c : *stmts) {
+                int cw = vhdl_string_return_width(c, imp, ok);
+                if (cw > 0) {
+                    if (w > 0 && w != cw) ok = false;
+                    w = cw;
+                }
+            }
+        return w;
+    }
+    case UHDM::uhdmif_stmt:
+        return vhdl_string_return_width(any_cast<const UHDM::if_stmt*>(s)->VpiStmt(), imp, ok);
+    case UHDM::uhdmif_else: {
+        auto ie = any_cast<const UHDM::if_else*>(s);
+        int a = vhdl_string_return_width(ie->VpiStmt(), imp, ok);
+        int b = vhdl_string_return_width(ie->VpiElseStmt(), imp, ok);
+        if (a > 0 && b > 0 && a != b) ok = false;
+        return a > 0 ? a : b;
+    }
+    case UHDM::uhdmcase_stmt: {
+        int w = -1;
+        if (auto items = any_cast<const UHDM::case_stmt*>(s)->Case_items())
+            for (auto ci : *items) {
+                int cw = vhdl_string_return_width(ci->Stmt(), imp, ok);
+                if (cw > 0) {
+                    if (w > 0 && w != cw) ok = false;
+                    w = cw;
+                }
+            }
+        return w;
+    }
+    case UHDM::uhdmassignment:
+    case UHDM::uhdmnull_stmt:
+        return -1;
+    default:
+        ok = false;   // a loop, a call, ...: the length is not evident
+        return -1;
+    }
+}
+
 int UhdmImporter::vhdl_unconstrained_return_width(const UHDM::function* f,
                                                   const std::vector<RTLIL::SigSpec>& args) {
     if (!f || !is_vhdl_source(f) || !f->Return() || !f->Return()->Typespec()) return -1;
+    if (auto rt = f->Return()->Typespec()->Actual_typespec();
+        rt && rt->UhdmType() == UHDM::uhdmstring_typespec) {
+        bool ok = true;
+        int w = vhdl_string_return_width(f->Stmt(), this, ok);
+        return ok && w > 0 ? w : -1;
+    }
     if (!is_unconstrained_vector_ts(f->Return()->Typespec()->Actual_typespec())) return -1;
     int w = -1;
     if (f->Io_decls()) {
