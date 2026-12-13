@@ -1,0 +1,17 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  dead: an instance or a case item that can have no effect
+    1. mixed_vhdl_open_second_inst_sv_shifter.x [15:0]  [instance]  top.vhd:8.9-8.10
+        instance u_dead (shift_core): none of its outputs can reach anything observable
+
+Summary
+  rule           violations   waived
+  dead                    1        0
+  total                   1        0
+==== end of checkrtl report ====

@@ -1,0 +1,17 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  undriven: a signal that is read but has no driver
+    1. mixed_vhdl_inst_array_sv_nibble.sat [5:0]  [undriven]  top.vhd:9.9-9.12
+        output port has no driver (6 bits)
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  total                   1        0
+==== end of checkrtl report ====

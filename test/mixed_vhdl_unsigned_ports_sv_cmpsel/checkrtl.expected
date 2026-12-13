@@ -1,0 +1,23 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  undriven: a signal that is read but has no driver
+    1. clamp_mid.u__y [7:0]  [undriven]  top.vhd:25.15-25.30
+        wire has no driver (8 bits) [same net as \ys [0]]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. clamp_core.y [7:0]  [unused]  svcore.sv:3.39-3.40
+        output port is not read by any instance of the module (8 bits) [same net as
+        $auto$rtlil.cc:Mux$N [0]]; driven by: port Y[0] of cell $mux$svcore.sv:6$N ($mux)
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  unused                  1        0
+  total                   2        0
+==== end of checkrtl report ====

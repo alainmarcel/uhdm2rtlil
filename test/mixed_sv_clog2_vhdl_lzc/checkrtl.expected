@@ -1,0 +1,24 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  depth: a combinational path with more levels of logic than -max-depth
+    1. mixed_sv_clog2_vhdl_lzc.n [0]  [path]  top.sv:4.49-4.50
+        the longest combinational path to this output is 47 levels deep (limit 40); it starts at x
+        [15]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. mixed_sv_clog2_vhdl_lzc.wide [8:5]  [unused]  top.sv:5.18-5.22
+        wire is driven but never used (4 bits); driven by: constant in connect \wide = { 4'0000 \nn
+        }
+
+Summary
+  rule           violations   waived
+  depth                   1        0
+  unused                  1        0
+  total                   2        0
+==== end of checkrtl report ====

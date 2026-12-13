@@ -1,0 +1,32 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 5
+
+  portwidth: a signal connected to a wider port
+    1. mixed_vhdl_pkg_generic_sv_alu.u.op  [truncated]
+        32 bits wide, connected to the 2-bit input port u.op: its upper 30 bits do not reach the
+        port
+
+  undriven: a signal that is read but has no driver
+    1. alu_mid#(n=6).p  [undriven]  top.vhd:27.10-27.11
+        2 of 2 array elements have no driver (12 bits): [0-1]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. alu_mid#(n=6).a [5:0]  [unused]  top.vhd:12.9-12.10
+        input port is never used (6 bits) [same net as \p]
+    2. alu_mid#(n=6).b [5:0]  [unused]  top.vhd:12.12-12.13
+        input port is never used (6 bits)
+    3. alu_mid#(n=6).p  [unused]
+        wire is never used (1 bit) [same net as \a [0]]
+
+Summary
+  rule           violations   waived
+  portwidth               1        0
+  undriven                1        0
+  unused                  3        0
+  total                   5        0
+==== end of checkrtl report ====

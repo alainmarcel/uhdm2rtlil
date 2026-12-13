@@ -1,0 +1,18 @@
+# The VHDL wrapper is a pass-through: the whole design equals the SV core
+# alone as read_slang elaborates it, matched port to port.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top mixed_vhdl_pkg_clog2_sv_idx
+proc; flatten; opt_clean
+check -assert
+rename mixed_vhdl_pkg_clog2_sv_idx gate
+design -stash gate
+read_slang svcore.sv --top hibit_core -G N=12
+hierarchy -check -top hibit_core
+proc; flatten; opt_clean
+rename hibit_core gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-def-inputs miter

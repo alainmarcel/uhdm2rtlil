@@ -1,0 +1,19 @@
+# The SystemVerilog wrapper is a pass-through: the whole design equals the
+# VHDL core alone as GHDL synthesizes it (ghdl_ref.v, renamed to the top),
+# matched port to port.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top mixed_sv_iface_vhdl_mux
+proc; flatten; opt_clean
+check -assert
+rename mixed_sv_iface_vhdl_mux gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top mixed_sv_iface_vhdl_mux
+proc; flatten; opt_clean
+rename mixed_sv_iface_vhdl_mux gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-def-inputs miter

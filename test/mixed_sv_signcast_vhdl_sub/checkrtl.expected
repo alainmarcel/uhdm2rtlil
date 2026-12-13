@@ -1,0 +1,19 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. mixed_sv_signcast_vhdl_sub.ax [9:8]  [unused]  top.sv:5.22-5.24
+        wire is driven but never used (2 bits) [same net as
+        $auto$expression.cpp:import_operation$N [8]]; driven by: port Y[8] of cell
+        $auto$expression.cpp:import_operation$N ($pos)
+
+Summary
+  rule           violations   waived
+  unused                  1        0
+  total                   1        0
+==== end of checkrtl report ====

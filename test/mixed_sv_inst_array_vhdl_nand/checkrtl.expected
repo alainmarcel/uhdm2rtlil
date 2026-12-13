@@ -1,0 +1,33 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 6
+
+  undriven: a signal that is read but has no driver
+    1. mixed_sv_inst_array_vhdl_nand.nn [7:0]  [undriven]  top.sv:6.20-6.22
+        wire has no driver (8 bits) [same net as \n [0]]
+    2. mixed_sv_inst_array_vhdl_nand.xr [7:0]  [undriven]  top.sv:6.24-6.26
+        wire has no driver (8 bits) [same net as \x [6]]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. bitop_core#(w=8).n [7:0]  [unused]  vcore.vhd:8.9-8.10
+        output port is not read by any instance of the module (8 bits) [same net as
+        $auto$rtlil.cc:Not$N [0]]; driven by: port Y[0] of cell
+        $auto$expression.cpp:import_operation$N ($not)
+    2. bitop_core#(w=8).x [7:0]  [unused]  vcore.vhd:8.12-8.13
+        output port is not read by any instance of the module (8 bits) [same net as
+        $auto$rtlil.cc:Xor$N [0]]; driven by: port Y[0] of cell $xor$vcore.vhd:14$N ($xor)
+    3. mixed_sv_inst_array_vhdl_nand.a [7:0]  [unused]  top.sv:4.57-4.58
+        input port is never used (8 bits)
+    4. mixed_sv_inst_array_vhdl_nand.b [7:0]  [unused]  top.sv:4.60-4.61
+        input port is never used (8 bits)
+
+Summary
+  rule           violations   waived
+  undriven                2        0
+  unused                  4        0
+  total                   6        0
+==== end of checkrtl report ====
