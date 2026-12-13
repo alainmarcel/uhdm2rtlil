@@ -1,0 +1,28 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  portwidth: a signal connected to a wider port
+    1. mixif_sv_pkg_in_vhdl.a  [input]  top.vhd:7.9-7.10
+        1 bit wide, connected to the 6-bit input port u.a: extended by 5 bits
+    2. mixif_sv_pkg_in_vhdl.b  [input]  top.vhd:7.12-7.13
+        1 bit wide, connected to the 6-bit input port u.b: extended by 5 bits
+    3. mixif_sv_pkg_in_vhdl.y  [output]  top.vhd:8.9-8.10
+        1 bit wide, connected to the 6-bit output port u.y: the upper 5 bits of the port are lost
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. kadd_sv.y [5:1]  [unused]  svcore.sv:8.61-8.62
+        output port is not read by any instance of the module (5 bits) [same net as
+        $auto$expression.cpp:import_operation$N [1]]; driven by: port Y[1] of cell
+        $add$svcore.sv:9$N ($add)
+
+Summary
+  rule           violations   waived
+  portwidth               3        0
+  unused                  1        0
+  total                   4        0
+==== end of checkrtl report ====

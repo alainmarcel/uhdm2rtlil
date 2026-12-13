@@ -1,0 +1,11 @@
+# A real port has no synthesizable reference: read_slang rejects $rtoi of a
+# real port ("value of type 'real' is unsupported for conversion to bits"),
+# and GHDL / read_verilog cannot read the mix.  So the values are checked
+# directly: y = a * $rtoi(3.0) = 3 * a, as Questa / Xcelium simulate it.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top mixif_sv_real_port
+proc; flatten; opt_clean
+check -assert
+sat -verify -set a 8'd7 -prove y 10'd21 -show-ports
+sat -verify -set a 8'd90 -prove y 10'd270 -show-ports
+sat -verify -set a 8'd255 -prove y 10'd765 -show-ports

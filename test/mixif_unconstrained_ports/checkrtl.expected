@@ -1,0 +1,56 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 15
+
+  portwidth: a signal connected to a wider port
+    1. mixif_unconstrained_ports.a12 [11:0]  [truncated]  top.sv:4.55-4.58
+        12 bits wide, connected to the 1-bit input port u12.a: its upper 11 bits do not reach the
+        port
+    2. mixif_unconstrained_ports.a4 [3:0]  [truncated]  top.sv:3.55-3.57
+        4 bits wide, connected to the 1-bit input port u4.a: its upper 3 bits do not reach the port
+    3. mixif_unconstrained_ports.b12 [11:0]  [truncated]  top.sv:4.60-4.63
+        12 bits wide, connected to the 1-bit input port u12.b: its upper 11 bits do not reach the
+        port
+    4. mixif_unconstrained_ports.b4 [3:0]  [truncated]  top.sv:3.59-3.61
+        4 bits wide, connected to the 1-bit input port u4.b: its upper 3 bits do not reach the port
+    5. mixif_unconstrained_ports.s12 [11:0]  [truncated]  top.sv:6.55-6.58
+        12 bits wide, connected to the 1-bit output port u12.s: its upper 11 bits are not driven by
+        the port
+    6. mixif_unconstrained_ports.s4 [3:0]  [truncated]  top.sv:5.55-5.57
+        4 bits wide, connected to the 1-bit output port u4.s: its upper 3 bits are not driven by the
+        port
+    7. uadd.a  [input]  vmid.vhd:6.9-6.10
+        1 bit wide, connected to the 4-bit input port u.a: extended by 3 bits
+    8. uadd.b  [input]  vmid.vhd:6.12-6.13
+        1 bit wide, connected to the 4-bit input port u.b: extended by 3 bits
+    9. uadd.s  [output]  vmid.vhd:7.9-7.10
+        1 bit wide, connected to the 4-bit output port u.s: the upper 3 bits of the port are lost
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. add_core.s [3:1]  [unused]  vcore.vhd:8.9-8.10
+        output port is not read by any instance of the module (3 bits) [same net as
+        $auto$expression.cpp:import_operation$N [1], \t [1]]; driven by: port Y[1] of cell
+        $add$vcore.vhd:14$N ($add)
+    2. add_core.t [3:1]  [unused]  vcore.vhd:12.10-12.11
+        wire is driven but never used (3 bits) [same net as \s [1],
+        $auto$expression.cpp:import_operation$N [1]]; driven by: port Y[1] of cell
+        $add$vcore.vhd:14$N ($add)
+    3. mixif_unconstrained_ports.a12 [11:1]  [unused]  top.sv:4.55-4.58
+        input port is never used (11 bits)
+    4. mixif_unconstrained_ports.a4 [3:1]  [unused]  top.sv:3.55-3.57
+        input port is never used (3 bits)
+    5. mixif_unconstrained_ports.b12 [11:1]  [unused]  top.sv:4.60-4.63
+        input port is never used (11 bits)
+    6. mixif_unconstrained_ports.b4 [3:1]  [unused]  top.sv:3.59-3.61
+        input port is never used (3 bits)
+
+Summary
+  rule           violations   waived
+  portwidth               9        0
+  unused                  6        0
+  total                  15        0
+==== end of checkrtl report ====

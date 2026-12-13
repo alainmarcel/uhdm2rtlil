@@ -1,0 +1,23 @@
+# The inout binding is a pass-through: the tristate driver of the SV core
+# reaches the VHDL top's inout port.  Same netlist as read_slang of the SV
+# core alone, with the tristate kept as a $tribuf on the pad.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top mixif_inout_sv_tristate
+proc; flatten; tribuf; opt_clean
+check -assert
+select -assert-count 1 t:$tribuf
+rename mixif_inout_sv_tristate gate
+design -stash gate
+read_slang svcore.sv --top pad_sv
+hierarchy -check -top pad_sv
+proc; flatten; tribuf; opt_clean
+rename pad_sv gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+# tribuf -formal turns each tristate into its driven value plus an enable,
+# so the miter also compares when the pad is driven.
+tribuf -formal
+sat -verify -prove-asserts -set-def-inputs -show-ports miter

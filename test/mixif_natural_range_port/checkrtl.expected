@@ -1,0 +1,28 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  portwidth: a signal connected to a wider port
+    1. mixif_natural_range_port.u.a  [truncated]
+        32 bits wide, connected to the 8-bit input port u.a: its upper 24 bits do not reach the port
+    2. mixif_natural_range_port.u.b  [truncated]
+        32 bits wide, connected to the 8-bit input port u.b: its upper 24 bits do not reach the port
+    3. mixif_natural_range_port.yi [31:0]  [truncated]  top.sv:6.7-6.9
+        32 bits wide, connected to the 8-bit output port u.y: its upper 24 bits are not driven by
+        the port
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. mixif_natural_range_port.yi [31:8]  [unused]  top.sv:6.7-6.9
+        wire is driven but never used (24 bits); driven by: constant in connect \yi [31:8] =
+        24'000000000000000000000000
+
+Summary
+  rule           violations   waived
+  portwidth               3        0
+  unused                  1        0
+  total                   4        0
+==== end of checkrtl report ====

@@ -1,0 +1,17 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  portwidth: a signal connected to a wider port
+    1. mixif_sv_real_port.u.gain  [input]
+        32 bits wide, connected to the 64-bit input port u.gain: extended by 32 bits
+
+Summary
+  rule           violations   waived
+  portwidth               1        0
+  total                   1        0
+==== end of checkrtl report ====

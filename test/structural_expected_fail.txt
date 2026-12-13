@@ -89,3 +89,49 @@ vhdl19_inferred_constraint
 vhdl19_integer64
 # wrong value: a=0000 b=0011 gives y=0000 n=000, nvc (and GHDL 7) give y=0000 n=001: the early `return;` inside a for loop of a procedure is not honoured (and clip's early return)
 vhdl19_proc_empty_return
+
+# ---- mixed-language type binding campaign (mixif_*, 2026-12-13) -----------
+# Each test proves an SV<->VHDL binding is a pass-through against a
+# single-language reference (GHDL's synthesis of the VHDL core, read_slang of
+# the SV core, or sat values).  Every entry below was measured; the reason
+# line gives the category and the evidence.  Research: test/mixif_RESEARCH.md.
+# wrong value: SV unpacked [3:0] -> VHDL array (0 to 3) bound by INDEX not position: sel=0 gives y=d3 (expected d0=f7: eval -set d0 247 -set d1 1 -set d2 2 -set d3 3 -set sel 0 -> y=03)
+mixif_array_dir_positional
+# wrong shape: VHDL component declaration 'generic (W : integer := 7)' with no generic map on the instance: the SV module is elaborated with ITS default W=4 instead of the component's 7; bits 4..6 lost
+mixif_component_generic_default
+# read_uhdm error/wrong value: VHDL 'pos on an enumeration port driven from SV: 'Warning: Unsupported expression type: attribute_name ('pos)' -> empty RHS, op unobservable; the same test with a with-select decode (mixif_enum_sv_to_vhdl) passes; likewise 'val (Unsupported expression type: attribute_name ('val))
+mixif_enum_pos_attr
+# Surelog reject (EL0500): VHDL component named with an extended identifier \AluMid\ is not bound to SV module AluMid: "[WRN:EL0500] top.vhd:17:6: Cannot find a module definition for "\AluMid\"" (the backslashes are kept in the name); the VHDL top is then not imported at all and the design is empty; the case-insensitive basic-identifier form (mixif_case_sv_module) passes
+mixif_extended_id_sv_module
+# read_uhdm error (missing module): SV string parameter -> VHDL string generic: the instance cell has type $paramod\str_core\mode="SUB" but no such module is created (only the top exists after hierarchy), so the netlist has a dangling cell: "ERROR: No SAT model available for cell gate.u ($paramod\str_core\mode="SUB")"; preceded by Unsupported attribute_name ('low/'high) warnings
+mixif_generic_string
+# Surelog reject (UH0701) + undriven: direct entity instantiation associating interface members individually (port map (m.op => op, ...)): "[ERR:UH0701] top.vhd:17:14: Unsupported statement "m.op=>op"", y undriven
+mixif_iface_direct_record
+# wrong shape (dropped connection): VHDL-2019 record + mode view signal bound directly to an SV interface port (component alu_ifc port (m : view alu_view)): Surelog accepts it, but the record member writes / reads are not connected to the interface members: y is undriven ('check -assert': 8 problems, "Wire ...\y [0] is used but has no driver"); the flat-shim form (mixif_iface_flat_shim) passes
+mixif_iface_direct_view
+# wrong value: SV '.en()' on a VHDL input declared 'en : in std_logic := '1'': the VHDL port default is not applied, en stays undriven, q is constant X (co_audit CONST q=x); expected the accumulator of d
+mixif_open_port_default
+# Surelog reject (UH0701) + undriven: VHDL individual association of slices of an SV component port: "[ERR:UH0701] top.vhd:20:23: Unsupported statement "d(15downto8)=>hi"" (also y(15 downto 8) => yh); y undriven (check -assert: 16 problems)
+mixif_partial_assoc_to_sv
+# wrong shape: SV positional parameter override add_core #(10) on a VHDL entity is ignored: the generic keeps its default W=4 ("Resizing cell port ...u.a from 10 bits to 4 bits"), bits 4..9 lost; the named form #(.W(..)) passes (mixif_generic_integer)
+mixif_positional_sv_to_vhdl
+# Surelog reject (EL0500): SV escaped module \alu.mid with VHDL-reserved port names (bus, in, \out, \signal) named from VHDL by extended identifiers: "[WRN:EL0500] top.vhd:17:6: Cannot find a module definition for "\alu.mid\""; the VHDL top is not imported, empty design
+mixif_reserved_word_ports
+# wrong value: VHDL numeric_std signed actuals -> SV 'input logic signed [7:0] a, b, c': in the SV module, a * b + c16 is computed with a, b ZERO-extended (a=8'hff b=2 c=8'h80: read_uhdm p=16'h017e, read_slang 16'hff7e); c16 = c still sign-extends and a < b is signed; reproduces in PURE SV (an SV top instantiating smac_mid gives the same 16'h017e), so it is the signed-port multiply in a 16-bit context, not the language boundary
+mixif_signed_vhdl_to_sv
+# wrong shape (dropped instance): SV 'bind alu_core and_chk chk (...)' where alu_core is a VHDL entity: no checker instance / $check reaches the netlist (select -assert-min 1 t:$check fails); the same bind onto an SV module named alu_core does produce the $check
+mixif_sv_bind_vhdl
+# wrong shape: VHDL 'use work.sv_cfg_pkg.all' of an SV package: Surelog reports nothing, but read_uhdm cannot resolve DW ("Warning: Reference to unknown signal: dw"), so the VHDL top's ports are 1 bit ("No matching port in gate module was found for \y")
+mixif_sv_pkg_in_vhdl
+# wrong shape: SV 4-bit and 12-bit actuals on a VHDL entity with UNCONSTRAINED std_logic_vector ports: one module 'uadd' is created with 1-bit ports for both instances ('Resizing cell port ...u12.a from 12 bits to 1 bits'), and a'length inside it does not give the actual's width ('uadd.u.a from 1 bits to 4 bits': the default W=4 core); only bit 0 survives
+mixif_unconstrained_ports
+# wrong value: SV packed [0:3][7:0] -> VHDL 2-D array (0 to 3, 7 downto 0): rows reversed, VHDL row 0 gets the RIGHTMOST byte; sel=0 gives d3 instead of d0
+mixif_vhdl_2d_array
+# wrong shape: VHDL aggregate-assigned array (0 to 3) of slv signal bound to SV unpacked port logic [7:0] d [4]: actual imported 1 bit wide (Warning: Resizing cell port ...u.d from 1 bits to 32 bits); y keeps only bit 0; passes when the aggregate `d <= (d0, d1, d2, d3)` is replaced by four indexed assignments, so the aggregate into an array-of-slv signal is the trigger
+mixif_vhdl_aoa_to_sv_unpacked
+# Surelog reject (CP0316/EL0528): SV 'import cfg_pkg::*' of a VHDL package: "[ERR:CP0316] top.sv:3:8: Undefined package "cfg_pkg"", "[ERR:UH0737] Use of undeclared identifier "DW""; the SV ports collapse to 1 bit; the mirrored-package form (mixif_pkg_mirror) passes
+mixif_vhdl_pkg_in_sv
+# wrong value: VHDL real generic (constant G : real := 3.25) -> SV 'parameter real GAIN': the SV module keeps its default GAIN=1.0 (a=1 gives y=4, read_slang -G GAIN=3.25 gives 13); the SV->VHDL direction (mixif_generic_real) passes; with the literal (GAIN => 3.25) the paramod is GAIN=s32'00..011, the real truncated to integer 3
+mixif_vhdl_real_to_sv
+# Surelog reject (CP0316/CP0317): SV signal of a VHDL record type from an imported VHDL package: "Undefined package "req_pkg"", "Undefined type "req_rec""; the record port is undriven (check -assert: 18 problems); the SV-mirrored-struct form (mixif_struct_to_record) passes
+mixif_vhdl_record_type_in_sv

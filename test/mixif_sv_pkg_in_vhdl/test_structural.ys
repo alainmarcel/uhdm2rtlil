@@ -1,0 +1,19 @@
+# The cross-language binding is a pass-through: the whole mixed design
+# equals the SystemVerilog core alone as read_slang elaborates it, matched
+# port to port.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top mixif_sv_pkg_in_vhdl
+proc; flatten; opt_clean
+check -assert
+rename mixif_sv_pkg_in_vhdl gate
+design -stash gate
+read_slang svcore.sv  --top kadd_sv
+hierarchy -check -top kadd_sv
+proc; flatten; opt_clean
+rename kadd_sv gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-def-inputs miter
