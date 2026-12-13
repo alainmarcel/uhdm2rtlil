@@ -2290,6 +2290,40 @@ void UhdmImporter::import_continuous_assign(const cont_assign* uhdm_assign) {
     const expr* lhs_expr = uhdm_assign->Lhs();
     const expr* rhs_expr = uhdm_assign->Rhs();
 
+    // VHDL `q <= d when rising_edge(clk) else q;` (GhdlVests ap_a_fg_a_01,
+    // #2027) arrives as the continuous assignment `q = rising_edge(clk) ? d :
+    // q`: the else HOLDS q, so it is a flop.  Imported as a value, the IEEE
+    // rising_edge call has no meaning.
+    if (module && is_vhdl_source(uhdm_assign) && lhs_expr && rhs_expr &&
+        lhs_expr->UhdmType() == uhdmref_obj && rhs_expr->UhdmType() == uhdmoperation) {
+        auto op = any_cast<const operation*>(rhs_expr);
+        auto lref = any_cast<const ref_obj*>(lhs_expr);
+        if (op->VpiOpType() == vpiConditionOp && op->Operands() && op->Operands()->size() == 3) {
+            const any* c = (*op->Operands())[0];
+            const any* t = (*op->Operands())[1];
+            const any* e = (*op->Operands())[2];
+            auto fc = dynamic_cast<const func_call*>(c);
+            auto eref = dynamic_cast<const ref_obj*>(e);
+            std::string fn = fc ? std::string(fc->VpiName()) : std::string();
+            if (fc && (fn == "rising_edge" || fn == "falling_edge") &&
+                (!fc->Function() || is_ieee_subprogram(fc->Function())) &&
+                fc->Tf_call_args() && fc->Tf_call_args()->size() == 1 &&
+                (*fc->Tf_call_args())[0]->UhdmType() == uhdmref_obj &&
+                eref && lref->Actual_group() && eref->Actual_group() == lref->Actual_group()) {
+                RTLIL::SigSpec clk = import_expression(any_cast<const expr*>((*fc->Tf_call_args())[0]));
+                RTLIL::SigSpec q = import_expression(lhs_expr);
+                RTLIL::SigSpec d = import_expression(any_cast<const expr*>(t));
+                if (clk.size() == 1 && q.size() > 0 && d.size() > 0) {
+                    if (d.size() < q.size()) d.extend_u0(q.size());
+                    else if (d.size() > q.size()) d = d.extract(0, q.size());
+                    RTLIL::Cell* ff = module->addDff(NEW_ID, clk, d, q, fn == "rising_edge");
+                    add_src_attribute(ff->attributes, uhdm_assign);
+                    return;
+                }
+            }
+        }
+    }
+
     // `child_inst.sig = <expr>` — a cross-module WRITE into a child instance.
     // Importing the LHS normally would take the XMR *read* path, which exposes
     // the child signal as an OUTPUT; the parent would then drive a cell output

@@ -5873,12 +5873,14 @@ static bool vhdl_writes_variable(const any* st) {
     }
 }
 
-// True when every statement under `st` is `x <= x` (a hold), and there is one.
+// True when every statement under `st` is `x <= x` or `null` (a hold):
+// `q <= d when rising_edge(clk) else q;` / `else unaffected;`.
 static bool vhdl_only_self_holds(const any* st) {
-    if (!st) return false;
+    if (!st) return true;
+    if (st->VpiType() == vpiNullStmt) return true;
     if (st->VpiType() == vpiBegin) {
         auto b = any_cast<const UHDM::begin*>(st);
-        if (!b->Stmts() || b->Stmts()->empty()) return false;
+        if (!b->Stmts()) return true;
         for (auto x : *b->Stmts())
             if (!vhdl_only_self_holds(x)) return false;
         return true;
