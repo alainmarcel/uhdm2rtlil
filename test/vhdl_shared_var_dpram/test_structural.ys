@@ -1,0 +1,26 @@
+# One memory with a write port per process, not per-element registers
+# driven by both processes ...
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_shared_var_dpram
+proc
+check -assert
+select -assert-count 2 t:$memwr_v2
+select -assert-count 2 t:$memrd t:$memrd_v2 %u
+# ... and the same RAM as GHDL's synthesis (ghdl_ref.v), two clock domains
+# modelled with clk2fflogic, from the all-zero contents both sides set.
+memory -nomap; opt_clean
+rename vhdl_shared_var_dpram gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_shared_var_dpram
+proc; memory -nomap; opt_clean
+rename vhdl_shared_var_dpram gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+clk2fflogic
+memory_map -formal
+opt_clean
+sat -verify -prove-asserts -seq 8 -set-init-zero -set-def-inputs miter

@@ -1,0 +1,26 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 8 flip-flop bits
+  clk_a                        4 flip-flop bits (4 on the clock itself; 1 memory write port)
+  clk_b                        4 flip-flop bits (4 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   8 flip-flop bits
+
+Violations: 2
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. vhdl_shared_var_dpram.do_a [3:0]  [logic]  dut.vhd:27.5-27.9
+        register in clock clk_a captures memory ram, from clock clk_b, with no synchronizer: it goes
+        through combinational logic first
+        from memory ram  dut.vhd:39.19-39.22
+    2. vhdl_shared_var_dpram.do_b [3:0]  [logic]  dut.vhd:28.5-28.9
+        register in clock clk_b captures memory ram, from clock clk_a, with no synchronizer: it goes
+        through combinational logic first
+        from memory ram  dut.vhd:39.19-39.22
+
+Summary
+  rule           violations   waived
+  cdc                     2        0
+  total                   2        0
+==== end of checkrtl report ====
