@@ -61,9 +61,12 @@ checkout:
 	@# The blobless update's errors are hidden, and a partial failure can
 	@# leave Surelog registered but never checked out (user-checkout CI,
 	@# PR #2033): check for its sources and retry the plain update loudly.
+	@# --force: when the pin IS the tip the --no-checkout clone fetched,
+	@# Surelog's HEAD already equals the pin and a plain update checks out
+	@# nothing, leaving the tree empty (PR #2042, pinned to Surelog master).
 	@if [ ! -e $(SURELOG_DIR)/CMakeLists.txt ]; then \
 	  echo "$(SURELOG_DIR) was not checked out; retrying" >&2; \
-	  git submodule update --init --recursive $(SURELOG_DIR); \
+	  git submodule update --init --recursive --force $(SURELOG_DIR); \
 	  test -e $(SURELOG_DIR)/CMakeLists.txt; \
 	fi
 

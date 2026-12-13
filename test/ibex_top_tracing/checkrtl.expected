@@ -216,12 +216,12 @@ Violations: 103
         connect \rd_error_o = 1'0
    18. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).expecting_load_resp_o  [unused]  ibex_id_stage.sv:140.37-140.58
         output port is not read by any instance of the module (1 bit) [same net as
-        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell
-        $and$ibex_id_stage.sv:1048$N ($and)
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_id_stage.sv:1048$N
+        ($and)
    19. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).expecting_store_resp_o  [unused]  ibex_id_stage.sv:141.37-141.59
         output port is not read by any instance of the module (1 bit) [same net as
-        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell
-        $and$ibex_id_stage.sv:1049$N ($and)
+        $auto$rtlil.cc:And$N]; driven by: port Y[0] of cell $and$ibex_id_stage.sv:1049$N
+        ($and)
    20. ibex_id_stage#(RV32E=0,RV32M=2,RV32B=0,DataIndTiming=0,+59 more).rf_rd_a_wb_match_o  [unused]  ibex_id_stage.sv:170.37-170.55
         output port is not read by any instance of the module (1 bit); driven by: constant in
         connect \rf_rd_a_wb_match_o = 1'0
