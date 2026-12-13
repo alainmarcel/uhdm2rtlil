@@ -6310,7 +6310,10 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
             // is not a set or a reset: it GATES the arms after it, and GHDL
             // builds `rst and en` as the reset and `en` as a clock enable.
             // Not lowered yet: refuse rather than make `en` an async control.
-            {
+            // A SOLE null arm (`if rst = '0' then null; elsif rising_edge`,
+            // GHDL synth76/dff04) is safe: no arm assigns, so proc infers no
+            // async value and the edge keeps `rst` as a clock enable.
+            if (reset_arms.size() > 1) {
                 const any* a = single_stmt(arm->VpiStmt());
                 if (!a || a->VpiType() == vpiNullStmt) return nullptr;
                 if (a->VpiType() == vpiBegin) {

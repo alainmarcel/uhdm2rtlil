@@ -1,0 +1,29 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 26 flip-flop bits
+  clk                          26 flip-flop bits (26 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  {set, rst}                   1 flip-flop bit (asynchronous, active high)
+  (no reset)                   25 flip-flop bits
+
+Violations: 2
+
+  clkedge: flip-flops on both edges of one clock in a module
+    1. vhdl_edge_shapes.s11 [0]  [both_edges]  dut.vhd:31.15-31.18
+        clock clk clocks 20 flip-flop bits on its rising edge and 6 on its falling edge: paths
+        between the two groups have half a cycle, and a scan chain through both needs lock-up
+        latches; this is the first of the smaller group
+
+  rstmix: one reset signal used with both polarities in a module
+    1. vhdl_edge_shapes.s6  [set_reset]  dut.vhd:29.10-29.12
+        1 flip-flop bit has an asynchronous set and an asynchronous reset (set and rst): when one is
+        released while the other is still active, the flop follows the other at once, and the RTL
+        waits for the next clock; this is the first of them
+
+Summary
+  rule           violations   waived
+  clkedge                 1        0
+  rstmix                  1        0
+  total                   2        0
+==== end of checkrtl report ====

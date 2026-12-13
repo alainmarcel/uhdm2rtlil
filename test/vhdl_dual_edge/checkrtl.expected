@@ -1,0 +1,21 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 4 flip-flop bits
+  clk                          4 flip-flop bits (4 on the clock itself)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   4 flip-flop bits
+
+Violations: 1
+
+  clkedge: flip-flops on both edges of one clock in a module
+    1. vhdl_dual_edge.qb [0]  [both_edges]  dut.vhd:11.13-11.15
+        clock clk clocks 2 flip-flop bits on its rising edge and 2 on its falling edge: paths
+        between the two groups have half a cycle, and a scan chain through both needs lock-up
+        latches; this is the first of the smaller group
+
+Summary
+  rule           violations   waived
+  clkedge                 1        0
+  total                   1        0
+==== end of checkrtl report ====

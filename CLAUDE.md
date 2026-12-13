@@ -1467,11 +1467,17 @@ Surelog submodule through its `.sl` command file (one case per line of a
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
 rejects never reaches the reader and is only counted (1,074); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (524 at Surelog 12fd01bf; the commonest
-by far, 278, is `unsupported VHDL clocked-process shape`: a clocked process
-the edge lowering does not recognise yet -- several edge tests in one
-process, `q <= d when rising_edge(clk)`, an edge `if` beside other
-statements, #2027.  The reader refuses to inline IEEE `rising_edge` /
+directions like the other lists (402 at Surelog 12fd01bf; the commonest
+by far, 147, is `unsupported VHDL clocked-process shape`: a clocked process
+the edge lowering does not recognise yet -- several clocks in one process
+(dual-clock RAMs), a null arm GATING later reset arms (GHDL dff08 /
+issue964: `en` is a clock enable, not an async control), an edge inside a
+subprogram, #2027.  Lowered since: `q <= d when rising_edge(clk) [else q |
+else unaffected]`, an edge `if` followed by statements that write other
+objects (split into a clocked and a comb process), variable temporaries
+before the edge `if`, an `else` that only holds, several set / reset arms,
+and both edges of one clock in one process -- test/vhdl_edge_shapes,
+test/vhdl_dual_edge.  The reader refuses to inline IEEE `rising_edge` /
 `falling_edge` rather than build combinational logic from its body, and
 `To_X01` / `To_X01Z` / `To_UX01` are two-state pass-throughs).
 TEXTIO (`write`, `writeline`, ... of std / ieee) is simulation-only and
