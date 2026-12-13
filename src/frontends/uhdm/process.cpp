@@ -24,6 +24,8 @@
 YOSYS_NAMESPACE_BEGIN
 
 static const UHDM::process_stmt* lower_vhdl_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser);
+static bool read_before_write(const UHDM::any* st, const std::string& name, bool& written, int depth,
+                              bool immediate);
 static bool vhdl_split_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser,
                                     const UHDM::process_stmt*& clocked, const UHDM::process_stmt*& comb,
                                     const UHDM::any*& full_body);
@@ -6175,6 +6177,40 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
     }
     const any* body = single_stmt(ec_body);
     if (!body) return nullptr;
+    // `T...; if rising_edge(clk) then S end if;` where the statements T before
+    // the edge write only process VARIABLES, each written before it is read
+    // (per-activation temps, GhdlGna bug16695 lfsr_updown): evaluated at the
+    // edge they give the values S reads, so the process is
+    // `always @(posedge clk) begin T; S end` (#2027).
+    std::vector<const any*> pre_stmts;
+    if (body->VpiType() == vpiBegin && is_vhdl_source(p)) {
+        auto b = any_cast<const UHDM::begin*>(body);
+        if (b->Stmts() && b->Stmts()->size() >= 2) {
+            const any* last = b->Stmts()->back();
+            int lt = last->VpiType();
+            bool ok = lt == vpiIf || lt == vpiIfElse;
+            std::set<std::string> pre_vars;
+            for (size_t i = 0; ok && i + 1 < b->Stmts()->size(); i++) {
+                const any* x = (*b->Stmts())[i];
+                std::set<const any*> w;
+                vhdl_written_objects(x, w);
+                if (vhdl_has_wait(x) || w.count(nullptr)) { ok = false; break; }
+                for (auto o : w) {
+                    if (!dynamic_cast<const UHDM::variables*>(o)) { ok = false; break; }
+                    pre_vars.insert(std::string(o->VpiName()));
+                }
+            }
+            for (auto& v : pre_vars) {
+                if (!ok) break;
+                bool written = false;
+                if (read_before_write(b, v, written, 0, false)) ok = false;
+            }
+            if (ok && !pre_vars.empty()) {
+                for (size_t i = 0; i + 1 < b->Stmts()->size(); i++) pre_stmts.push_back((*b->Stmts())[i]);
+                body = last;
+            }
+        }
+    }
     // The process's own declarations (`variable mem : mem_type;`) live on the
     // blocks single_stmt() unwraps; the lowered body must keep them, or every
     // process variable is an unknown signal (GHDL mem01 sram01: "Could not
@@ -6337,6 +6373,19 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
         blk->VpiEndLineNo(ec->VpiEndLineNo()); blk->VpiEndColumnNo(ec->VpiEndColumnNo());
         return blk;
     };
+    if (!pre_stmts.empty()) {
+        // Only the plain edge form takes leading temps (no async arms: the
+        // temps would then run on a reset event too).
+        if (!reset_arms.empty()) return nullptr;
+        UHDM::begin* pb = ser->MakeBegin();
+        UHDM::VectorOfany* ps = ser->MakeAnyVec();
+        for (auto x : pre_stmts) ps->push_back(const_cast<any*>(x));
+        ps->push_back(const_cast<any*>(clocked));
+        pb->Stmts(ps);
+        pb->VpiFile(body->VpiFile()); pb->VpiLineNo(body->VpiLineNo()); pb->VpiColumnNo(body->VpiColumnNo());
+        pb->VpiEndLineNo(body->VpiEndLineNo()); pb->VpiEndColumnNo(body->VpiEndColumnNo());
+        clocked = pb;
+    }
     if (reset_arms.empty()) {
         nec->VpiCondition(clk_edge);
         nec->Stmt(keep_decls(const_cast<any*>(clocked)));

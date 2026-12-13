@@ -1,6 +1,7 @@
 # VHDL clocked-process shapes (#2027): concurrent `when rising_edge`
 # statements after the edge `if`, async set + reset arms, an else that
-# holds (two edges of one clock: test/vhdl_dual_edge).
+# holds, temporaries before the edge (two edges of one clock:
+# test/vhdl_dual_edge).
 # top: vhdl_edge_shapes
 # mode: uhdm-only
 # ghdl: vhdl_edge_shapes dut.vhd -e vhdl_edge_shapes
