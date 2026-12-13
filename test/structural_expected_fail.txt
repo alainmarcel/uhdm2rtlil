@@ -41,8 +41,6 @@
 mixed_sv_inst_array_vhdl_nand
 # wrong value: a POSITIONAL parameter override on a VHDL entity (mul_core #(4) u3 (a, b, p3)) is dropped: u3 elaborates at the default W=3 ('Resizing cell port u3.a from 4 bits to 3 bits'), miter fails
 mixed_sv_xor3_vhdl_mul
-# wrong value: every rev(...) call evaluates to 8'h00 (u.crc_in and crc_out are constant 0, all inputs unobservable): a package function over an UNCONSTRAINED formal (`variable r : std_logic_vector(v'range); for i in v'range loop r(i) := v(v'high + v'low - i);`) returns 0
-mixed_vhdl_function_rev_sv_crc
 # wrong value: output sat[5:0] is constant x (co_audit CONST) -- the formal-element association `sat(0) => sat(i)` (one bit of a vector formal) on each generated instance of the SV core is dropped
 mixed_vhdl_inst_array_sv_nibble
 # wrong value: `wide <= (12 downto 6 => req, others => '0')` imports as `wide = {3'0, req[0] x7, 6'0}`: a vector-valued range choice in an aggregate replicates bit 0 instead of placing the vector (req=0010000 -> gnt differs from read_slang)
