@@ -1,0 +1,20 @@
+# SAT miter, read_uhdm vs read_slang, from the INITIAL state: both sides keep
+# their \init values (no -set-init-*), so the miter sees the port's initial
+# value '{4, 5, 6} and then the flops.  Without the fix read_uhdm aborts in
+# proc_init ("Conflicting init values"), or, past that, drives the port from
+# a constant beside the flops.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top unpacked_port_init
+flatten; proc; opt -fast
+rename unpacked_port_init gold
+design -stash gold
+read_slang dut.sv --top unpacked_port_init
+hierarchy -check -top unpacked_port_init
+flatten; proc; opt -fast
+rename unpacked_port_init gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -seq 4 -set-def-inputs miter

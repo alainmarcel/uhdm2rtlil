@@ -1,0 +1,7 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top unpacked_port_init
+# proc_init must not find two contradicting init values...
+proc
+check -assert
+# ...and the port starts at '{4, 5, 6}: element 0 at the MSB.
+sat -seq 1 -prove s 12'h456 -verify

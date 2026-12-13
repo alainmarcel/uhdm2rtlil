@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 9 flip-flop bits
+  clk                          9 flip-flop bits (9 on the clock itself; 4 memory write ports)
+
+Resets: 0 asynchronous, 1 synchronous
+  rst                          2 flip-flop bits (synchronous, active high)
+  (no reset)                   7 flip-flop bits
+
+Violations: 2
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. dut.memrd_p_DATA [6:0]  [unused]
+        wire is driven but never used (7 bits); driven by: port DATA[0] of cell memrd_p ($memrd)
+    2. dut.memrd_p_DATA_2 [6:0]  [unused]
+        wire is driven but never used (7 bits); driven by: port DATA[0] of cell memrd_p_2 ($memrd)
+
+Summary
+  rule           violations   waived
+  unused                  2        0
+  total                   2        0
+==== end of checkrtl report ====

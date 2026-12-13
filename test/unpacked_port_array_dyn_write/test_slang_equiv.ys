@@ -1,0 +1,18 @@
+# Gold: read_slang.  Gate: read_uhdm.  read_verilog cannot parse an unpacked
+# port, so this miter is the real equivalence gate.  Bounded from a common
+# all-zero state.
+read_slang dut.sv --top dut
+hierarchy -top dut
+proc; opt_clean
+rename dut gold
+design -stash gold
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -top dut
+proc; opt_clean
+rename dut gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -seq 4 -set-init-zero -set-def-inputs miter

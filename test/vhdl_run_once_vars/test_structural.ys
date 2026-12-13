@@ -1,0 +1,7 @@
+# k is written once, at time 0, by the run-once process: its initial value
+# must be 198 = 6 + 3 * 2**6 (`ghdl -r` of the design reports y = 198 for
+# a = 0 and 203 for a = 5).  Without the fixes it was 0.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_run_once_vars
+proc
+select -assert-count 1 w:k a:init=8'b11000110 %i

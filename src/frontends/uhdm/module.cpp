@@ -7587,6 +7587,7 @@ void UhdmImporter::import_gen_scope(const gen_scope* uhdm_scope) {
         uhdm_trace("UHDM: Found %d processes in generate scope\n", (int)uhdm_scope->Process()->size());
         for (auto process : *uhdm_scope->Process()) {
             try {
+                ProcessBudgetScope process_budget(this);
                 import_process(process);
             } catch (const std::exception& e) {
                 log_error("UHDM: Exception in process import within generate scope: %s\n", e.what());

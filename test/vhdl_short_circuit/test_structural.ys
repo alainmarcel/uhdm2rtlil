@@ -1,0 +1,23 @@
+# The read_uhdm netlist must be equivalent to GHDL's own synthesis
+# (ghdl_ref.v, written by ../ghdl_ref.sh from the `# ghdl:` line of
+# project.f): y = a and w = b (FAST is true), z = sel ? a ^ b : a | b.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_short_circuit
+proc; flatten; opt_clean
+check -assert
+rename vhdl_short_circuit gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_short_circuit
+proc; flatten; opt_clean
+rename vhdl_short_circuit gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+rename -hide gold/w:* gold/i:* gold/o:* %u %d
+rename -hide gate/w:* gate/i:* gate/o:* %u %d
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple
+equiv_induct
+equiv_status -assert

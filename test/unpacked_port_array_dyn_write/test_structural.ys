@@ -1,0 +1,6 @@
+# Four element registers, no memory, no driver conflict.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; opt_clean
+check -assert
+select -assert-count 0 t:$mem_v2 t:$memwr_v2 t:$memrd %u %u

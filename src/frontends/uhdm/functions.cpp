@@ -63,6 +63,31 @@ RTLIL::Const UhdmImporter::evaluate_function_call(const UHDM::function* func_def
 
     // Recursion depth limit to prevent infinite loops
     static int recursion_depth = 0;
+    // A step budget over one OUTERMOST evaluation: each loop is capped and
+    // so is the recursion depth, but not their product.  GHDL issue615's
+    // sincos() runs math_real's cos/sin bodies per element and the whole
+    // evaluation is repeated per reference -- read_uhdm grew past 50 GB.
+    // Past the budget the call is not a constant (X), like a too-deep
+    // recursion.
+    static bool outer_running = false;
+    if (recursion_depth == 0 && !outer_running) {
+        outer_running = true;
+        feval_steps_ = 0;
+        feval_over_budget_ = false;
+        RTLIL::Const r;
+        try {
+            r = evaluate_function_call(func_def, const_args, output_params);
+        } catch (...) { outer_running = false; throw; }
+        outer_running = false;
+        if (feval_over_budget_) {
+            warn_once(stringf("compile-time evaluation of function '%s' exceeds %lld "
+                              "statements; its value is not a constant",
+                              std::string(func_def->VpiName()).c_str(),
+                              (long long)kFevalStepBudget));
+            r = RTLIL::Const(RTLIL::State::Sx, r.size() > 0 ? r.size() : 32);
+        }
+        return r;
+    }
     if (recursion_depth > 1000) {
         log_warning("Recursion depth limit exceeded in evaluate_function_call for '%s'\n",
                     std::string(func_def->VpiName()).c_str());
@@ -477,6 +502,11 @@ RTLIL::Const UhdmImporter::evaluate_function_stmt(const UHDM::any* stmt,
                                                   std::map<std::string, RTLIL::Const>& local_vars,
                                                   const std::string& func_name) {
     if (!stmt) return RTLIL::Const();
+    if (feval_over_budget_ || ++feval_steps_ > kFevalStepBudget) {
+        feval_over_budget_ = true;
+        func_loop_break_ = true;     // unwind every enclosing loop
+        return RTLIL::Const();
+    }
 
     int stmt_type = stmt->VpiType();
 

@@ -1,0 +1,33 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 40 flip-flop bits
+  clk                          40 flip-flop bits (40 on the clock itself; 2 memory write ports)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   40 flip-flop bits
+
+Violations: 4
+
+  undriven: a signal that is read but has no driver
+    1. byte_ram#(row_bits=1,width=24).$unnamed_block$N.lbit [31:0]  [undriven]  dut.vhd:28.14-28.18
+        wire has no driver (32 bits); used by: port A[0] of cell
+        $auto$process.cpp:thread_comb_if$N ($mux); process assignment value in clocked
+        process $proc$dut.vhd:27$N
+    2. byte_ram#(row_bits=1,width=24).$unnamed_block$N.mbit [31:0]  [undriven]  dut.vhd:28.20-28.24
+        wire has no driver (32 bits); used by: port A[0] of cell
+        $auto$process.cpp:thread_comb_if$N ($mux); process assignment value in clocked
+        process $proc$dut.vhd:27$N
+    3. byte_ram#(row_bits=2,width=16).$unnamed_block$N.lbit [31:0]  [undriven]  dut.vhd:28.14-28.18
+        wire has no driver (32 bits); used by: port A[0] of cell
+        $auto$process.cpp:thread_comb_if$N ($mux); process assignment value in clocked
+        process $proc$dut.vhd:27$N
+    4. byte_ram#(row_bits=2,width=16).$unnamed_block$N.mbit [31:0]  [undriven]  dut.vhd:28.20-28.24
+        wire has no driver (32 bits); used by: port A[0] of cell
+        $auto$process.cpp:thread_comb_if$N ($mux); process assignment value in clocked
+        process $proc$dut.vhd:27$N
+
+Summary
+  rule           violations   waived
+  undriven                4        0
+  total                   4        0
+==== end of checkrtl report ====

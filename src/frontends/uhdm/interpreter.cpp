@@ -1,3 +1,5 @@
+#include <bitset>
+#include <climits>
 /*
  * Statement interpreter for UHDM initial blocks
  * 
@@ -16,6 +18,23 @@ YOSYS_NAMESPACE_BEGIN
 using namespace UHDM;
 
 // Evaluate an expression to an integer value
+// An operand that is one bit wide: a 1-bit constant (VHDL true / '1') or a
+// relation / logical operation, whose value is a boolean.
+static bool interp_one_bit_operand(const any* e) {
+    if (auto c = any_cast<const constant*>(e)) return c->VpiSize() == 1;
+    if (auto o = any_cast<const operation*>(e)) {
+        switch (o->VpiOpType()) {
+            case vpiEqOp: case vpiNeqOp: case vpiLtOp: case vpiLeOp:
+            case vpiGtOp: case vpiGeOp: case vpiLogAndOp: case vpiLogOrOp:
+            case vpiNotOp:
+                return true;
+            default:
+                return false;
+        }
+    }
+    return false;
+}
+
 int64_t UhdmImporter::evaluate_expression(const any* expr, 
                                          std::map<std::string, int64_t>& variables,
                                          std::map<std::string, std::vector<int64_t>>& arrays) {
@@ -226,7 +245,11 @@ int64_t UhdmImporter::evaluate_expression(const any* expr,
                 
                 case vpiLogAndOp: {
                     if (operands.size() >= 2) {
+                        // Short-circuit: the right operand may not even be
+                        // evaluable (an out-of-range index, a function that
+                        // never returns in reasonable time).
                         int64_t a = evaluate_expression(operands[0], variables, arrays);
+                        if (!a) return 0;
                         int64_t b = evaluate_expression(operands[1], variables, arrays);
                         return (a && b) ? 1 : 0;
                     }
@@ -236,6 +259,7 @@ int64_t UhdmImporter::evaluate_expression(const any* expr,
                 case vpiLogOrOp: {
                     if (operands.size() >= 2) {
                         int64_t a = evaluate_expression(operands[0], variables, arrays);
+                        if (a) return 1;
                         int64_t b = evaluate_expression(operands[1], variables, arrays);
                         return (a || b) ? 1 : 0;
                     }
@@ -284,6 +308,10 @@ int64_t UhdmImporter::evaluate_expression(const any* expr,
                 case vpiBitAndOp: { // Bitwise AND
                     if (operands.size() >= 2) {
                         int64_t a = evaluate_expression(operands[0], variables, arrays);
+                        // 0 and x is 0 at any width.  VHDL's `and` on bit and
+                        // boolean short-circuits (LRM 9.2.2), and the right
+                        // operand may not be evaluable (NvcRegress issue338).
+                        if (a == 0) return 0;
                         int64_t b = evaluate_expression(operands[1], variables, arrays);
                         return a & b;
                     }
@@ -293,6 +321,9 @@ int64_t UhdmImporter::evaluate_expression(const any* expr,
                 case vpiBitOrOp: { // Bitwise OR
                     if (operands.size() >= 2) {
                         int64_t a = evaluate_expression(operands[0], variables, arrays);
+                        // 1 or x is 1 when the left operand is one bit (VHDL's
+                        // short-circuit `or` on bit and boolean).
+                        if (a == 1 && interp_one_bit_operand(operands[0])) return 1;
                         int64_t b = evaluate_expression(operands[1], variables, arrays);
                         return a | b;
                     }
@@ -365,8 +396,22 @@ int64_t UhdmImporter::evaluate_expression(const any* expr,
         }
         
         case uhdmfunc_call: {
-            // Handle user function calls by evaluating via import_expression
-            RTLIL::SigSpec result = import_expression(any_cast<const UHDM::expr*>(expr));
+            // Handle user function calls by evaluating via import_expression,
+            // with the interpreter's variables as the values of their names:
+            // without them `to_unsigned(count + x, 8)` read two unknown
+            // signals and the call folded to nothing.
+            std::map<std::string, RTLIL::SigSpec> var_values;
+            for (auto& [n, v] : variables) {
+                const bool fits32 = v >= INT32_MIN && v <= INT32_MAX;
+                var_values[n] = fits32 ? RTLIL::SigSpec(RTLIL::Const((int)v, 32))
+                                       : RTLIL::SigSpec(RTLIL::Const::from_string(
+                                             std::bitset<64>((uint64_t)v).to_string()));
+            }
+            // Everything here is a value: fold, never build cells.
+            const bool saved_fcf = force_const_fold;
+            force_const_fold = true;
+            RTLIL::SigSpec result = import_expression(any_cast<const UHDM::expr*>(expr), &var_values);
+            force_const_fold = saved_fcf;
             if (result.is_fully_const()) {
                 return result.as_const().as_int();
             }
@@ -626,7 +671,12 @@ void UhdmImporter::interpret_statement(const any* stmt,
                         saved_vars[name] = {true, variables[name]};
                     else
                         saved_vars[name] = {false, 0};
-                    variables[name] = 0;
+                    // The declaration's initializer (`variable n : natural :=
+                    // 3;`, `int k = 5;`), evaluated in declaration order so a
+                    // later one can read an earlier one.  It was dropped, so
+                    // every block-local started at 0.
+                    variables[name] = var->Expr()
+                        ? evaluate_expression(var->Expr(), variables, arrays) : 0;
                 }
             }
             if (begin_block->Stmts()) {
@@ -664,7 +714,12 @@ void UhdmImporter::interpret_statement(const any* stmt,
                         saved_vars[name] = {true, variables[name]};
                     else
                         saved_vars[name] = {false, 0};
-                    variables[name] = 0;
+                    // The declaration's initializer (`variable n : natural :=
+                    // 3;`, `int k = 5;`), evaluated in declaration order so a
+                    // later one can read an earlier one.  It was dropped, so
+                    // every block-local started at 0.
+                    variables[name] = var->Expr()
+                        ? evaluate_expression(var->Expr(), variables, arrays) : 0;
                     if (!block_name.empty()) {
                         std::string hier_name = block_name + "." + name;
                         if (!module->wire(RTLIL::escape_id(hier_name))) {
@@ -785,6 +840,47 @@ void UhdmImporter::interpret_statement(const any* stmt,
                 }
             }
 
+            // A VHDL for loop's range is evaluated ONCE, on entry (LRM
+            // 10.10): `for i in 1 to n loop n := 3; ...` still runs n's
+            // entry value times.  Surelog lowers it to `for (i = 1; i <= n;
+            // i++)`, whose condition SystemVerilog re-reads every iteration,
+            // so for a VHDL loop every variable the condition reads, except
+            // the loop variable the increment steps, is read at its entry
+            // value.
+            std::map<std::string, int64_t> range_snapshot;
+            if (for_s->VpiCondition() && is_vhdl_source(for_s)) {
+                std::set<std::string> stepped;
+                auto note_stepped = [&](const any* inc) {
+                    if (auto a = any_cast<const assignment*>(inc))
+                        if (a->Lhs()) stepped.insert(std::string(a->Lhs()->VpiName()));
+                };
+                if (for_s->VpiForIncStmt()) note_stepped(for_s->VpiForIncStmt());
+                if (for_s->VpiForIncStmts())
+                    for (auto inc : *for_s->VpiForIncStmts()) note_stepped(inc);
+                std::function<void(const any*)> walk = [&](const any* e) {
+                    if (!e) return;
+                    if (auto r = any_cast<const ref_obj*>(e)) {
+                        std::string n(r->VpiName());
+                        if (!stepped.count(n) && variables.count(n))
+                            range_snapshot[n] = variables[n];
+                    } else if (auto o = any_cast<const operation*>(e)) {
+                        if (o->Operands())
+                            for (auto x : *o->Operands()) walk(x);
+                    }
+                };
+                if (!stepped.empty()) walk(for_s->VpiCondition());
+            }
+            auto loop_condition = [&]() -> int64_t {
+                std::map<std::string, int64_t> current;
+                for (auto& [n, v] : range_snapshot) {
+                    current[n] = variables[n];
+                    variables[n] = v;
+                }
+                int64_t c = evaluate_expression(for_s->VpiCondition(), variables, arrays);
+                for (auto& [n, v] : current) variables[n] = v;
+                return c;
+            };
+
             // Execute loop
             int iteration_count = 0;
             const int MAX_ITERATIONS = 100000; // Safety limit
@@ -792,7 +888,7 @@ void UhdmImporter::interpret_statement(const any* stmt,
             while (iteration_count < MAX_ITERATIONS) {
                 // Check condition
                 if (for_s->VpiCondition()) {
-                    int64_t cond_value = evaluate_expression(for_s->VpiCondition(), variables, arrays);
+                    int64_t cond_value = loop_condition();
                     if (cond_value == 0) {
                         break;
                     }

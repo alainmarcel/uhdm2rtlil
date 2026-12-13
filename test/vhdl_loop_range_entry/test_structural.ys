@@ -1,0 +1,19 @@
+# Five iterations, not the width cap: y == 5 * a for every a, as GHDL's
+# own synthesis (ghdl_ref.v) computes it.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_loop_range_entry
+proc; opt_clean
+check -assert
+select -assert-max 8 t:$add
+rename vhdl_loop_range_entry gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_loop_range_entry
+proc
+rename vhdl_loop_range_entry gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts miter

@@ -5584,6 +5584,17 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                     is_clocked = has_edge(ec->VpiCondition());
                 // If VpiCondition() is null → always @* → not clocked
             }
+            // A VHDL clocked process keeps VHDL's shape until
+            // lower_vhdl_edge_process rewrites it at import time: a LEVEL
+            // event list `@(clk)` and the edge as a call, `if
+            // rising_edge(clk)`.  Classified comb here, its RAM was expanded
+            // into one register per word (GHDL bug040's 24576 x 8
+            // outdata_comp_buf: 49153 $eq + $mux, proc_mux ran for minutes).
+            // Ask the lowering itself: a shape it leaves alone (GHDL
+            // issue1090's `clk'event and clk = '1' and en = '1'`) is imported
+            // as a comb process, and a memory there aborts the read.
+            if (!is_clocked && is_vhdl_source(always_obj))
+                is_clocked = vhdl_process_lowers_to_edge(always_obj);
 
             // Collect array accesses in this block
             std::set<std::string> accessed;
@@ -5967,9 +5978,14 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                 // ibex_cs_registers' mhpmcounter[32] is written by per-index
                 // ibex_counter outputs and read at a dynamic index.
                 bool inst_written_var = inst_elem_written_arrays.count(array_name) > 0;
+                // An unpacked array that is a PORT cannot be a $memory: the
+                // port wire already exists, and the memory's own wire of the
+                // same name aborted the read (`count_id(id) == 0`; GHDL
+                // issue2390 `mem : out memory`).  Per-element registers.
+                bool port_var = is_port_array_wire(array_name);
                 bool should_be_memory = is_mem && !has_const_only && !is_comb_only &&
                                         !whole_accessed_var && !async_filled_var &&
-                                        !inst_written_var;
+                                        !inst_written_var && !port_var;
 
                 if (should_be_memory) {
                     uhdm_trace("UHDM: Array_var '%s' detected as memory array (has dynamic indexing)\n", array_name.c_str());
@@ -7667,6 +7683,7 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
 
                 bool should_be_memory = !has_const_only && !is_comb_only_net && !has_mem2reg_attr &&
                                         !async_reset_filled_arrays.count(array_name) &&
+                                        !is_port_array_wire(array_name) &&   // see the array_var site
                     // elements driven by instance outputs (`.state_out(crc_next[n])`
                     // in a generate loop, verilog-ethernet axis_eth_fcs): the
                     // array_var site honours inst_elem_written_arrays, this
@@ -8256,6 +8273,7 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
             uhdm_trace("UHDM: About to import process\n");
             log_flush();
             try {
+                ProcessBudgetScope process_budget(this);
                 import_process(process);
                 uhdm_trace("UHDM: Successfully imported process\n");
                 log_flush();
@@ -8400,6 +8418,15 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
             }
             walk_case(&kv.second->root_case);
         }
+        // The same bits under another name count too: an unpacked array is a
+        // flat wire whose elements `\s[k]` are connected to its slices, so an
+        // initial that writes the whole array and a clocked block that
+        // writes the elements drive one net through two wires.
+        SigMap alias_map(module);
+        pool<RTLIL::SigBit> other_driven_bits;
+        for (RTLIL::Wire* w : other_driven_wires)
+            for (auto bit : alias_map(RTLIL::SigSpec(w)))
+                if (bit.wire) other_driven_bits.insert(bit);
         std::vector<RTLIL::IdString> to_remove;
         for (auto& kv : module->processes) {
             if (!is_init_proc(kv.second)) continue;
@@ -8408,7 +8435,10 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
             for (auto ci = lhs.chunks().begin(); ci != lhs.chunks().end(); ++ci) {
                 if ((*ci).wire) { w = (*ci).wire; break; }
             }
-            if (w && other_driven_wires.count(w)) {
+            bool aliased = false;
+            for (auto bit : alias_map(lhs))
+                if (bit.wire && other_driven_bits.count(bit)) { aliased = true; break; }
+            if (w && (other_driven_wires.count(w) || aliased)) {
                 if (mode_debug)
                     log("  Removing init-only STa process for '%s' (also driven by another process)\n",
                         w->name.str().c_str());
@@ -8650,6 +8680,20 @@ void UhdmImporter::reverse_unpacked_array_ports() {
                     native = native * geom[k].first + off[k];
             }
             rev.append(RTLIL::SigSpec(iw).extract(native * ew, ew));
+        }
+        // The public wire's init value is the body's, in the public order: a
+        // verbatim copy contradicts the body's own init through `rev` (an
+        // initial writing an unpacked output port, NvcUnit lower/concat).
+        if (iw->attributes.count(ID::init)) {
+            RTLIL::Const body_init = iw->attributes.at(ID::init);
+            if (body_init.size() == iw->width) {
+                RTLIL::SigSpec pub_init;
+                for (auto& c : rev.chunks())
+                    pub_init.append(RTLIL::SigSpec(body_init).extract(c.offset, c.width));
+                pw->attributes[ID::init] = pub_init.as_const();
+            } else {
+                pw->attributes.erase(ID::init);
+            }
         }
         if (is_in)
             module->connect(rev, RTLIL::SigSpec(pw));

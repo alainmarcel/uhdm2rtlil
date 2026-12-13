@@ -3867,8 +3867,26 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
             return import_constant(any_cast<const constant*>(uhdm_expr));
         case vpiOperation:
             return import_operation(any_cast<const operation*>(uhdm_expr), current_scope ? current_scope : current_instance, input_mapping);
-        case vpiRefObj:
-            return import_ref_obj(any_cast<const ref_obj*>(uhdm_expr), current_scope ? current_scope : current_instance, input_mapping);
+        case vpiRefObj: {
+            const ref_obj* ro = any_cast<const ref_obj*>(uhdm_expr);
+            RTLIL::SigSpec v = import_ref_obj(ro, current_scope ? current_scope : current_instance, input_mapping);
+            // A parameter declared with a 1-bit scalar type (a VHDL boolean or
+            // bit generic, SystemVerilog `parameter bit P`) is one bit: its
+            // value is held as an integer, and at 32 bits `not P` was
+            // 32'hfffffffe -- true for either value of P.
+            if (v.size() > 1 && v.is_fully_const() && ro->Actual_group() &&
+                ro->Actual_group()->UhdmType() == uhdmparameter) {
+                auto prm = any_cast<const parameter*>(ro->Actual_group());
+                const typespec* pts = prm->Typespec() ? prm->Typespec()->Actual_typespec() : nullptr;
+                bool scalar = false;
+                if (auto b = any_cast<const bit_typespec*>(pts))
+                    scalar = !b->VpiVector() && (!b->Ranges() || b->Ranges()->empty());
+                else if (auto l = any_cast<const logic_typespec*>(pts))
+                    scalar = !l->VpiVector() && (!l->Ranges() || l->Ranges()->empty()) && !l->Elem_typespec();
+                if (scalar) v = v.extract(0, 1);
+            }
+            return v;
+        }
         case vpiPartSelect:
             return import_part_select(any_cast<const part_select*>(uhdm_expr), current_scope ? current_scope : current_instance, input_mapping);
         case vpiBitSelect:
@@ -9083,6 +9101,37 @@ static void mark_result_signed(RTLIL::SigSpec& result) {
 // the Verilog frontend uses for self-determined positions like a part-select
 // index, so `dout[ctrl*sel +: 16]` truncates the index to max(width(ctrl),
 // width(sel)) rather than width(ctrl)+width(sel).
+// The operand is one bit by its declared type alone -- nothing is imported
+// or evaluated to find out (a short-circuited operand must stay unevaluated).
+static bool one_bit_by_type(const UHDM::any* node) {
+    const expr* e = any_cast<const expr*>(node);
+    if (!e) return false;
+    const typespec* ts = nullptr;
+    if (e->Typespec()) ts = e->Typespec()->Actual_typespec();
+    if (!ts) {
+        // A name: its declaration's type (a boolean generic or signal).
+        if (auto r = any_cast<const ref_obj*>(node))
+            if (auto a = any_cast<const expr*>(r->Actual_group()))
+                if (a->Typespec()) ts = a->Typespec()->Actual_typespec();
+    }
+    if (!ts) {
+        if (auto fc = any_cast<const func_call*>(node))
+            if (auto f = fc->Function())
+                if (auto ret = any_cast<const variables*>(f->Return()))
+                    if (ret->Typespec()) ts = ret->Typespec()->Actual_typespec();
+    }
+    if (!ts) return false;
+    if (ts->UhdmType() == uhdmbit_typespec) {
+        auto b = any_cast<const bit_typespec*>(ts);
+        return !b->Ranges() || b->Ranges()->empty();
+    }
+    if (ts->UhdmType() == uhdmlogic_typespec) {
+        auto l = any_cast<const logic_typespec*>(ts);
+        return !l->VpiVector() && (!l->Ranges() || l->Ranges()->empty()) && !l->Elem_typespec();
+    }
+    return false;
+}
+
 int UhdmImporter::self_determined_width(const UHDM::any* node,
         const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
     if (!node)
@@ -11394,6 +11443,16 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                     if (folded.size() > 1)
                         folded = folded.extract(0, 1);
                     break;
+                case vpiBitNegOp:
+                    // `~P` (VHDL `not P`) of a one-bit operand -- a boolean
+                    // generic -- in a context no wider than a bit: ExprEval
+                    // inverts P's 64-bit integer value, so `not FAST` read
+                    // 64'hfffffffffffffffe, true for either value of FAST.
+                    if (folded.size() > 1 && expression_context_width <= 1 &&
+                        uhdm_op->Operands() && uhdm_op->Operands()->size() == 1 &&
+                        one_bit_by_type((*uhdm_op->Operands())[0]))
+                        folded = folded.extract(0, 1);
+                    break;
                 default:
                     break;
             }
@@ -11611,7 +11670,30 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
             const bool bool_ctx_operand =
                 (op_type == vpiConditionOp && operands.empty()) ||
                 op_type == vpiNotOp || op_type == vpiLogAndOp || op_type == vpiLogOrOp;
-            RTLIL::SigSpec op_sig = bool_ctx_operand
+            // Short-circuit (LRM 11.4.7; VHDL 9.2.2 for `and` / `or` on bit
+            // and boolean): once a constant left operand decides the result,
+            // the right one is not evaluated -- it may be a call that never
+            // finishes at compile time or an out-of-range index (NvcRegress
+            // issue338).  It is read as a 1-bit 0, which leaves the result
+            // as it is (1 | 0, 0 & 0).  A bitwise operator qualifies only
+            // when both operands are one bit, where it equals the logical one.
+            bool short_circuit = false;
+            if (operands.size() == 1 && uhdm_op->Operands()->size() == 2 &&
+                operands[0].is_fully_const() && operands[0].size() > 0) {
+                const bool lhs_true = operands[0].as_const().as_bool();
+                const bool logical = op_type == vpiLogAndOp || op_type == vpiLogOrOp;
+                const bool bitwise1 =
+                    (op_type == vpiBitAndOp || op_type == vpiBitOrOp) &&
+                    (operands[0].size() == 1 ||
+                     one_bit_by_type((*uhdm_op->Operands())[0])) &&
+                    one_bit_by_type(operand);
+                if ((logical || bitwise1) &&
+                    ((op_type == vpiLogOrOp || op_type == vpiBitOrOp) ? lhs_true : !lhs_true))
+                    short_circuit = true;
+            }
+            RTLIL::SigSpec op_sig = short_circuit
+                ? RTLIL::SigSpec(RTLIL::State::S0, 1)
+                : bool_ctx_operand
                 ? import_condition(operand, input_mapping)
                 : import_expression(any_cast<const expr*>(operand), input_mapping);
             if (ctx_det_shift_lhs)

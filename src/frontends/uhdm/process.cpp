@@ -1799,22 +1799,23 @@ void UhdmImporter::finalize_dead_selfhold_defaults()
             for (auto* sync : p->syncs)
                 if (sync->type == RTLIL::SyncType::STa) { has_sta = true; break; }
             if (!has_sta) continue;
+            // The `update \sig temp` pairs of the sync-always rules, looked up
+            // per root action (a scan per action was quadratic: nvc access9
+            // inlines 100000 calls into one process).
+            pool<std::pair<RTLIL::Wire*, RTLIL::Wire*>> sta_pairs;
+            for (auto* sync : p->syncs) {
+                if (sync->type != RTLIL::SyncType::STa) continue;
+                for (auto& ua : sync->actions)
+                    if (ua.first.is_wire() && ua.second.is_wire())
+                        sta_pairs.insert({ua.first.as_wire(), ua.second.as_wire()});
+            }
             for (auto& act : p->root_case.actions) {
                 if (!act.first.is_wire() || !act.second.is_wire()) continue;
                 RTLIL::Wire* temp = act.first.as_wire();
                 RTLIL::Wire* sig = act.second.as_wire();
                 if (temp == sig) continue;
                 if (temp->name.str()[0] != '$') continue;
-                bool paired = false;
-                for (auto* sync : p->syncs) {
-                    if (sync->type != RTLIL::SyncType::STa) continue;
-                    for (auto& ua : sync->actions)
-                        if (ua.first.is_wire() && ua.first.as_wire() == sig &&
-                            ua.second.is_wire() && ua.second.as_wire() == temp) {
-                            paired = true; break;
-                        }
-                }
-                if (!paired) continue;
+                if (!sta_pairs.count({sig, temp})) continue;
                 cands.push_back({p, &act, sig});
                 cand_count[sig]++;
             }
@@ -1862,12 +1863,16 @@ void UhdmImporter::finalize_dead_selfhold_defaults()
             }
         }
         for (auto& conn : mod->connections()) { countx(conn.first); countx(conn.second); }
+        // Each process's FIRST candidate, the one whose RHS is skipped.
+        dict<RTLIL::Process*, const RTLIL::SigSig*> first_cand;
+        for (auto& c : cands)
+            if (!first_cand.count(c.proc)) first_cand[c.proc] = c.act;
         for (auto& pit : mod->processes) {
             RTLIL::Process* p = pit.second;
             // Skip only THIS process's candidate self-hold action RHS.
             const RTLIL::SigSig* skip = nullptr;
-            for (auto& c : cands)
-                if (c.proc == p) { skip = c.act; break; }
+            auto fc = first_cand.find(p);
+            if (fc != first_cand.end()) skip = fc->second;
             // (multiple candidates in one process handled below via cand_count)
             collect_case_uses(&p->root_case, skip, uses);
             collect_case_uses(&p->root_case, skip, ext_uses);
@@ -1882,11 +1887,7 @@ void UhdmImporter::finalize_dead_selfhold_defaults()
         // own RHS contribution that wasn't skipped (from both counters).
         {
             dict<const RTLIL::SigSig*, bool> skipped;
-            for (auto& pit : mod->processes) {
-                RTLIL::Process* p = pit.second;
-                for (auto& c : cands)
-                    if (c.proc == p) { skipped[c.act] = true; break; }
-            }
+            for (auto& kv : first_cand) skipped[kv.second] = true;
             for (auto& c : cands)
                 if (!skipped.count(c.act)) { uses[c.sig]--; ext_uses[c.sig]--; }
         }
@@ -2192,6 +2193,11 @@ std::string UhdmImporter::fresh_temp_name(const std::string& key) {
 void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Process* yosys_proc) {
     current_ff_iff_cond = RTLIL::SigSpec();
     static_state_inflight_.clear();   // function static state, per block
+    // Blocking in-flight values belong to ONE block.  Left over from the
+    // previous block they named wires of ANOTHER module when that block was
+    // in the module's definition and this one in its paramod copy (GHDL
+    // issue1021: "cross-module wire reference ... thread_comb_if").
+    ff_blocking_temps.clear();
     uhdm_trace("    Importing always_ff block\n");
     log_flush();
     
@@ -3586,33 +3592,14 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                     
                     // Create temporary wires for regular (non-memory) signals
                     std::map<std::string, RTLIL::Wire*> temp_wires;
-                    for (const auto& sig_name : regular_signals) {
-                        // Create temp wire name matching Verilog frontend format
-                        std::string temp_name = "$0\\" + sig_name;
-                        
-                        // Get the original wire
-                        RTLIL::Wire* orig_wire = module->wire(RTLIL::escape_id(sig_name));
-                        if (!orig_wire) continue;
-                        
-                        // Add the array notation
-                        temp_name = stringf("$0\\%s[%d:0]", sig_name.c_str(), orig_wire->width - 1);
-                        
-                        // Create the temp wire
-                        RTLIL::Wire* temp_wire = module->addWire(RTLIL::escape_id(temp_name), orig_wire->width);
-                        // Add source attribute from the process
-                        if (uhdm_process) {
-                            add_src_attribute(temp_wire->attributes, uhdm_process);
-                        }
-                        temp_wires[sig_name] = temp_wire;
-                        
-                        // Initialize temp wire with current value
-                        yosys_proc->root_case.actions.push_back(RTLIL::SigSig(
-                            RTLIL::SigSpec(temp_wire), RTLIL::SigSpec(orig_wire)));
-                        
-                        uhdm_trace("      Created temp wire %s for signal %s\n", 
-                            temp_name.c_str(), sig_name.c_str());
-                    }
-                    
+                    // No `$0\` temps for the regular signals here: this
+                    // branch falls back to the generic path below, which
+                    // makes its own (uniquely named) ones.  The temps it used
+                    // to create were dead, and named without the generate
+                    // scope: two generate-loop processes that write bits of
+                    // one vector next to a memory (GHDL issue301 ram_ctrl's
+                    // `m_axis_output_tvalid_int(i)`) both added
+                    // `$0\m_axis_output_tvalid_int[1:0]` and the read aborted.
                     // TODO: Now we need to modify the import_statement_comb to detect memory writes
                     // and assign to the memory control wires instead of directly creating memwr
                     // For now, fall back to the original behavior
@@ -9835,6 +9822,7 @@ void UhdmImporter::import_statement_with_loop_vars(const any* uhdm_stmt, RTLIL::
 
 // Import statement for synchronous context
 void UhdmImporter::import_statement_sync(const any* uhdm_stmt, RTLIL::SyncRule* sync, bool is_reset) {
+    count_process_step();
     if (in_initial_block && initial_unroll_over_budget()) return;
     uhdm_trace("        import_statement_sync called\n");
     log_flush();
@@ -12482,6 +12470,7 @@ RTLIL::SigSpec UhdmImporter::continue_condition_bit(const any* stmt) {
 }
 
 void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::Process* proc) {
+    count_process_step();
     if (in_initial_block && initial_unroll_over_budget()) return;
     if (!uhdm_stmt)
         return;
@@ -13033,7 +13022,14 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::Process* p
                         // Dynamic bound — evaluate now (yields a SigSpec on
                         // module-level signals) and remember its width so the
                         // unroller below can cap iterations.
-                        RTLIL::SigSpec s = import_expression(rhs_e);
+                        // A VHDL range is evaluated ONCE, on entry (LRM
+                        // 10.10): its bound is the in-flight value here, and a
+                        // later write in the body does not move it (nvc for4:
+                        // `n := 6; for i in 1 to n loop n := 3;` -- read as the
+                        // raw variable, the loop unrolled to the width cap).
+                        RTLIL::SigSpec s = (is_vhdl_source(for_loop) && !in_always_ff_body_mode)
+                            ? import_expression(rhs_e, &current_comb_values)
+                            : import_expression(rhs_e);
                         if (!s.empty() && !s.is_fully_const()) {
                             fl_bound_sig = s;
                             fl_bound_width = s.size();
@@ -13787,6 +13783,7 @@ void UhdmImporter::import_tf_call_comb(const UHDM::tf_call* tc,
         log_warning("Tf-call has no callee definition\n");
         return;
     }
+    count_process_step();
     if (is_vhdl_textio_subprogram(task_def)) {
         uhdm_trace("    import_tf_call_comb: skipping TEXTIO %s (simulation only)\n",
                    std::string(task_def->VpiName()).c_str());
@@ -13810,11 +13807,52 @@ void UhdmImporter::import_tf_call_comb(const UHDM::tf_call* tc,
                     std::string(task_def->VpiName()).c_str(), kMaxTfInlineDepth);
         return;
     }
+    // ...and bound their TOTAL number under one outermost call: a recursion
+    // that calls itself twice per level (ashenden ch_19's fork / join
+    // servers, nvc access9 / issue414) stays within the depth limit and
+    // still inlines 2**64 bodies.  Past the budget the call is dropped with
+    // a warning, as past the depth limit.
+    static int tf_inline_total = 0;
+    static bool tf_inline_budget_warned = false;
+    constexpr int kMaxTfInlineTotal = 20000;
+    if (tf_inline_depth == 0) {
+        tf_inline_total = 0;
+        tf_inline_budget_warned = false;
+    }
+    if (++tf_inline_total > kMaxTfInlineTotal) {
+        if (!tf_inline_budget_warned)
+            log_warning("More than %d task / function bodies inlined under one call "
+                        "(recursion with a runtime bound?): '%s' and the rest not inlined\n",
+                        kMaxTfInlineTotal, std::string(task_def->VpiName()).c_str());
+        tf_inline_budget_warned = true;
+        return;
+    }
     struct DepthGuard {
         int& d;
         explicit DepthGuard(int& x) : d(x) { ++d; }
         ~DepthGuard() { --d; }
     } depth_guard(tf_inline_depth);
+    // The in-flight values of this call's own temporaries (`...$func$...`)
+    // are dead once it returns: its outputs have been written back.  Left
+    // in current_comb_values they piled up -- one set per inlined call --
+    // and every later call copies the whole map into its mapping, so a loop
+    // of N calls was O(N^2) (nvc access9: 100000 calls, hours).
+    struct CallTempsPurge {
+        std::map<std::string, RTLIL::SigSpec>& m;
+        std::set<std::string> before;
+        explicit CallTempsPurge(std::map<std::string, RTLIL::SigSpec>& x) : m(x) {
+            for (auto& kv : m) before.insert(kv.first);
+        }
+        ~CallTempsPurge() {
+            for (auto it = m.begin(); it != m.end();) {
+                if (!before.count(it->first) &&
+                    it->first.find("$func$") != std::string::npos)
+                    it = m.erase(it);
+                else
+                    ++it;
+            }
+        }
+    } call_temps_purge(current_comb_values);
     // Where the call's visible effects (the output write-backs) go: the
     // enclosing case arm when the statement sits in one, else the root.
     auto out_actions = [&]() -> std::vector<RTLIL::SigSig>& {
@@ -14683,6 +14721,7 @@ void UhdmImporter::inline_task_body_comb(const any* stmt, RTLIL::Process* proc,
                                           std::map<std::string, RTLIL::SigSpec>& task_mapping,
                                           const std::string& context, const std::string& block_prefix,
                                           const any* process_src) {
+    count_process_step();
     if (!stmt) return;
 
     switch (stmt->VpiType()) {
@@ -22892,21 +22931,48 @@ void UhdmImporter::import_assignment_comb(const assignment* uhdm_assign, RTLIL::
 // created AFTER the late write (dec_decode_ctl's `if (freeze_e4)` re-write of
 // the trigger fields) is untouched, because it does not exist yet when this
 // runs -- so source order is preserved in both directions.
+static void remove_target_from_switches_rec(RTLIL::CaseRule* cr,
+                                            const pool<RTLIL::SigBit>& kill,
+                                            const pool<RTLIL::Wire*>& kill_wires);
 static void remove_target_from_switches(RTLIL::CaseRule* cr,
                                         const RTLIL::SigSpec& target) {
-    std::set<RTLIL::SigBit> kill;
+    if (cr->switches.empty())
+        return;
+    pool<RTLIL::SigBit> kill;
+    pool<RTLIL::Wire*> kill_wires;
     for (const auto& b : target)
-        if (b.wire) kill.insert(b);
+        if (b.wire) { kill.insert(b); kill_wires.insert(b.wire); }
     if (kill.empty())
         return;
+    remove_target_from_switches_rec(cr, kill, kill_wires);
+}
+static void remove_target_from_switches_rec(RTLIL::CaseRule* cr,
+                                            const pool<RTLIL::SigBit>& kill,
+                                            const pool<RTLIL::Wire*>& kill_wires) {
     for (auto sw : cr->switches) {
         for (auto cs : sw->cases) {
+            // Most actions name none of the target's wires: leave the list
+            // alone then (rebuilding every action bit by bit per write was
+            // quadratic over a long process, GHDL arraycase / fixed_pkg).
+            bool touched = false;
+            for (const auto& a : cs->actions) {
+                for (const auto& ch : a.first.chunks())
+                    if (ch.wire && kill_wires.count(ch.wire)) { touched = true; break; }
+                if (touched) break;
+            }
+            if (!touched) {
+                remove_target_from_switches_rec(cs, kill, kill_wires);
+                continue;
+            }
             std::vector<RTLIL::SigSig> keep;
             keep.reserve(cs->actions.size());
             for (const auto& a : cs->actions) {
                 // A malformed action (widths apart) is left exactly as it was
                 // rather than re-stitched bit by bit.
-                if (a.first.size() != a.second.size()) {
+                bool names_target = false;
+                for (const auto& ch : a.first.chunks())
+                    if (ch.wire && kill_wires.count(ch.wire)) { names_target = true; break; }
+                if (!names_target || a.first.size() != a.second.size()) {
                     keep.push_back(a);
                     continue;
                 }
@@ -22923,7 +22989,7 @@ static void remove_target_from_switches(RTLIL::CaseRule* cr,
                 keep.push_back(RTLIL::SigSig(nf, ns));
             }
             cs->actions.swap(keep);
-            remove_target_from_switches(cs, target);
+            remove_target_from_switches_rec(cs, kill, kill_wires);
         }
     }
 }
@@ -24882,6 +24948,7 @@ void UhdmImporter::import_case_stmt_comb(const case_stmt* uhdm_case, RTLIL::Proc
 
 // Import statement for case rule context
 void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* case_rule) {
+    count_process_step();
     if (in_initial_block && initial_unroll_over_budget()) return;
 
     if (!uhdm_stmt) {
@@ -27041,6 +27108,10 @@ void UhdmImporter::import_initial_interpreted(const process_stmt* uhdm_process, 
     }
 
     yosys_proc->syncs.push_back(sync_init);
+}
+
+bool UhdmImporter::vhdl_process_lowers_to_edge(const process_stmt* p) {
+    return lower_vhdl_edge_process(p, uhdm_design ? uhdm_design->GetSerializer() : nullptr) != nullptr;
 }
 
 YOSYS_NAMESPACE_END

@@ -905,6 +905,7 @@ void UhdmImporter::import_interface_instances(const UHDM::module_inst* uhdm_modu
                         alias_sig(std::string(n->VpiName()));
                 for (auto proc : *interface->Process()) {
                     try {
+                        ProcessBudgetScope process_budget(this);
                         import_process(proc);
                     } catch (const std::exception& e) {
                         log_warning("Failed to import interface process for %s: %s\n",
@@ -1102,6 +1103,7 @@ void UhdmImporter::import_interface_instances(const UHDM::module_inst* uhdm_modu
                     if (gs->Process())
                         for (auto proc : *gs->Process()) {
                             try {
+                                ProcessBudgetScope process_budget(this);
                                 import_process(proc);
                             } catch (const std::exception& e) {
                                 log_warning("Failed to import interface gen-scope "

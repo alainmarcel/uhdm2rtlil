@@ -954,6 +954,44 @@ struct UhdmImporter {
         if (++unroll_steps_ > kUnrollStepBudget) interp_budget_exceeded_ = true;
         return interp_budget_exceeded_;
     }
+    // Statement budget of ONE process import (every process, not only an
+    // initial).  Unrolling loops and inlining calls has no other bound: nvc
+    // access9 unrolls 1000 x 100 iterations each inlining a procedure, and
+    // ashenden ch_19's servers recurse twice per call -- read_uhdm ran for
+    // hours.  Past the budget the import throws, and import_module reports
+    // the process as an error (it would never have finished).
+    static constexpr int64_t kProcessStepBudget = 1000000;
+    // Statement budget of one outermost compile-time function evaluation
+    // (evaluate_function_call); see there.
+    static constexpr int64_t kFevalStepBudget = 2000000;
+    int64_t feval_steps_ = 0;
+    bool feval_over_budget_ = false;
+    int64_t process_steps_ = 0;
+    // Counted only while a process import runs (ProcessBudgetScope at its
+    // call sites, each inside a catch): statements imported for anything
+    // else must never accumulate into a throw nobody catches.
+    bool process_budget_armed_ = false;
+    struct ProcessBudgetScope {
+        UhdmImporter* im; bool saved;
+        explicit ProcessBudgetScope(UhdmImporter* i) : im(i), saved(i->process_budget_armed_) {
+            im->process_steps_ = 0; im->process_budget_armed_ = true;
+        }
+        ~ProcessBudgetScope() { im->process_budget_armed_ = saved; }
+    };
+    // True when import_always will rewrite this VHDL process into an
+    // edge-triggered always block (lower_vhdl_edge_process).
+    bool vhdl_process_lowers_to_edge(const UHDM::process_stmt* p);
+    // A port wire of this name already exists in the module being imported.
+    bool is_port_array_wire(const std::string& name) {
+        RTLIL::Wire* w = module ? module->wire(RTLIL::escape_id(name)) : nullptr;
+        return w && (w->port_input || w->port_output);
+    }
+    void count_process_step() {
+        if (process_budget_armed_ && ++process_steps_ == kProcessStepBudget)
+            throw std::runtime_error(stringf(
+                "process too large to import: more than %lld statements after "
+                "unrolling loops and inlining calls", (long long)kProcessStepBudget));
+    }
     // A warning repeated per interpreted statement / loop iteration is
     // reported once per module.
     std::set<std::string> warned_once_;
