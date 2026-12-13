@@ -1,0 +1,21 @@
+# The cross-language binding is a pass-through: the whole mixed design
+# equals the VHDL core alone as GHDL synthesizes it (ghdl_ref.v, renamed to
+# the top), matched port to port.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top mixxref_bind_vhdl_internal
+proc; flatten; opt_clean
+check -assert
+# the bound checker made it into the VHDL instance
+select -assert-min 1 t:$check
+rename mixxref_bind_vhdl_internal gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top mixxref_bind_vhdl_internal
+proc; flatten; opt_clean
+rename mixxref_bind_vhdl_internal gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-def-inputs miter

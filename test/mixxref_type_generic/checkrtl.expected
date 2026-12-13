@@ -1,0 +1,29 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 5
+
+  portwidth: a signal connected to a wider port
+    1. mixxref_type_generic.a [5:0]  [truncated]  top.sv:4.49-4.50
+        6 bits wide, connected to the 1-bit input port u_v.a: its upper 5 bits do not reach the port
+    2. mixxref_type_generic.b [5:0]  [truncated]  top.sv:4.52-4.53
+        6 bits wide, connected to the 1-bit input port u_v.b: its upper 5 bits do not reach the port
+    3. mixxref_type_generic.y [5:0]  [truncated]  top.sv:5.49-5.50
+        6 bits wide, connected to the 1-bit output port u_v.y: its upper 5 bits are not driven by
+        the port
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. mixxref_type_generic.a [5:1]  [unused]  top.sv:4.49-4.50
+        input port is never used (5 bits)
+    2. mixxref_type_generic.b [5:1]  [unused]  top.sv:4.52-4.53
+        input port is never used (5 bits)
+
+Summary
+  rule           violations   waived
+  portwidth               3        0
+  unused                  2        0
+  total                   5        0
+==== end of checkrtl report ====

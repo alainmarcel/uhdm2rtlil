@@ -135,3 +135,36 @@ mixif_vhdl_pkg_in_sv
 mixif_vhdl_real_to_sv
 # Surelog reject (CP0316/CP0317): SV signal of a VHDL record type from an imported VHDL package: "Undefined package "req_pkg"", "Undefined type "req_rec""; the record port is undriven (check -assert: 18 problems); the SV-mirrored-struct form (mixif_struct_to_record) passes
 mixif_vhdl_record_type_in_sv
+
+# ---- mixed-language cross-module references and overrides (mixxref_*, 2026-12-13) --
+# SV -> VHDL -> SV hierarchies: defparams, chained parameter / generic
+# overrides, configurations, hierarchical references and external names.
+# Each is proved against the single-language equivalent with the overrides
+# written in place (svref.sv via read_slang, or GHDL's synthesis).  Every
+# entry below was measured; the reason line gives the category and evidence.
+# wrong shape (dropped instance): SV 'bind vleaf t_chk chk (.a(a), .t(t))' onto a VHDL entity one SV level down, reading its internal signal t: no $check reaches the netlist (select -assert-min 1 t:$check fails); same defect as mixif_sv_bind_vhdl
+mixxref_bind_vhdl_internal
+# read_uhdm error (missing module): SV top overrides the generic of a VHDL entity (vchain #(.N(6))) that itself instantiates an SV module (component or direct entity instantiation): only the top is imported, the instance has type $paramod\vchain\n=s32'..0110 with no module ("No SAT model available for cell gate.u_v"); the same entity WITHOUT the SV child, or the same nesting WITHOUT the override, is imported
+mixxref_chain_sv_vhdl_sv
+# Surelog reject (UH0701): VHDL configuration 'for u_s : leaf_c use entity work.lf_sv generic map (W => 6)': "[ERR:UH0701] top.vhd:21:28: Unsupported statement "genericmap(W=>6)""; the VHDL top is not imported at all (only lf_sv); the same configuration WITHOUT a generic map binds correctly (mixif_config_binds_sv)
+mixxref_config_generic_map
+# Surelog reject (UH0701): nested configuration (for u_m : mid_c use entity work.cmid; for rtl; for u_s : leaf_c use entity work.lf_sv generic map (W => 7)): "[ERR:UH0701] top.vhd:40:32: Unsupported statement "genericmap(W=>7)""; the mid level cmid is never imported ("No SAT model available for cell gate.u_m (cmid)")
+mixxref_config_nested
+# read_uhdm error (missing module): same defect as mixxref_chain_sv_vhdl_sv on four levels: the top's integer override vmid #(.N(6)) of a VHDL entity that instantiates an SV module leaves cell type $paramod\vmid\n=s32'..0110 with no module (also with the generic map M => N instead of N + 1)
+mixxref_default_two_levels_up
+# Surelog reject (EL0555): defparam u_v.u_s.W through a VHDL instance onto the SV leaf's parameter: "[ERR:EL0555] top.sv:7:12: Defparam target "work@...u_v.u_s.W" is not a parameter"; the leaf keeps W=4
+mixxref_defparam_sv_under_vhdl
+# Surelog reject (EL0555): defparam u_v.u_s.W = 11 through a VHDL level onto one of two instances of the same SV module: "[ERR:EL0555] top.sv:7:12: Defparam target "work@...u_v.u_s.W" is not a parameter"; the deep instance keeps W=4 (same defect as mixxref_defparam_sv_under_vhdl)
+mixxref_defparam_two_depths
+# Surelog reject (EL0515): defparam u_v.g[2].u_s.W through a VHDL for-generate iteration: "[WRN:EL0515] Defparam does not match any design object: "work@...u_v.g[2].u_s.W""; all four leaves keep W=4
+mixxref_defparam_vhdl_generate
+# wrong value: defparam u_m.u_k.K = 5 onto a VHDL entity's generic through an SV level: silently ignored, the paramod is kmul\k=1 (a=2 gives y=3; GHDL -gK=5 gives 15)
+mixxref_defparam_vhdl_generic
+# wrong value: defparam u_k.K = 5 directly onto a VHDL entity's generic: silently ignored, K stays 1 (same defect as mixxref_defparam_vhdl_generic)
+mixxref_defparam_vhdl_generic_direct
+# wrong value: string relayed SV "SUB" -> VHDL generic MODE -> SV parameter OP: the VHDL paramod gets mode="SUB" but its child is $paramod\op_sv\OP="ADD" (the default), so y = a + b (a=12 b=5 gives 17, expected 7)
+mixxref_string_chain
+# read_uhdm error (missing module): SV type logic [5:0] passed to a VHDL-2008 type generic: the instance's type vtyp$typaram_1_1_1 has no module and its ports are 1 bit ("Resizing cell port ...u_v.a from 6 bits to 1 bits")
+mixxref_type_generic
+# wrong value: SV leaf (under a VHDL level) reads the top's signal by the absolute upward reference mixxref_upward_ref.mode: the reference is left undriven (a=1 m=1 gives y=8'x00xxx1x, expected 10); reproduces in PURE SV (the VHDL level replaced by an SV module), so it is the upward absolute reference, not the boundary
+mixxref_upward_ref

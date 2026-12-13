@@ -1,0 +1,22 @@
+# The overrides cross the language boundaries: the whole mixed design
+# equals svref.sv (the all-SystemVerilog equivalent, overrides in place), matched
+# port to port.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top mixxref_two_depths
+# two distinct copies of lf_sv, one per override, before flattening
+select -assert-mod-count 1 $paramod*lf_sv*W=s32*00000011
+select -assert-mod-count 1 $paramod*lf_sv*W=s32*00001001
+proc; flatten; opt_clean
+check -assert
+rename mixxref_two_depths gate
+design -stash gate
+read_slang svref.sv --top ref_top
+hierarchy -check -top ref_top
+proc; flatten; opt_clean
+rename ref_top gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-def-inputs miter
