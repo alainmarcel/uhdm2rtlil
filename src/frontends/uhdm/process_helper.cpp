@@ -863,6 +863,23 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
             // cast to `assignment` returned null for assign_stmt -> crash when
             // the task-body recursion below dereferenced it).
             const UHDM::expr* a_lhs = nullptr;
+            // A VHDL impure function called on the RHS may assign the
+            // process's variables (generate_function_process writes them
+            // back): they need a `$0\` temp like any other target.
+            if (auto assign = any_cast<const assignment*>(stmt)) {
+                if (assign->Rhs() && is_vhdl_source(stmt)) {
+                    std::set<std::string> ow;
+                    vhdl_calls_outer_vars_written(assign->Rhs(), ow);
+                    for (auto& n : ow)
+                        if (name_map.count(n)) {
+                            AssignedSignal os;
+                            os.name = n;
+                            os.lhs_expr = nullptr;
+                            os.is_part_select = false;
+                            signals.push_back(os);
+                        }
+                }
+            }
             if (auto assign = any_cast<const assignment*>(stmt))
                 a_lhs = assign->Lhs();
             else if (auto as = any_cast<const UHDM::assign_stmt*>(stmt))

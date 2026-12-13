@@ -25,6 +25,7 @@
 #include <uhdm/if_stmt.h>
 #include <uhdm/begin.h>
 #include <uhdm/named_begin.h>
+#include <uhdm/UhdmListener.h>
 #include <uhdm/io_decl.h>
 #include <uhdm/logic_var.h>
 #include <uhdm/integer_var.h>
@@ -43,6 +44,7 @@
 #include <uhdm/while_stmt.h>
 #include <uhdm/repeat.h>
 #include <uhdm/return_stmt.h>
+#include <functional>
 #include <uhdm/enum_const.h>
 #include <uhdm/range.h>
 #include <uhdm/parameter.h>
@@ -2292,6 +2294,118 @@ RTLIL::SigSpec UhdmImporter::extract_function_return_value(const any* stmt, cons
     return RTLIL::SigSpec(RTLIL::State::Sx, width);
 }
 
+// The protected body (a class_defn with variables) of a VHDL variable of a
+// protected type, or null.
+const UHDM::class_defn* vhdl_protected_class_of(const UHDM::any* v) {
+    auto cv = dynamic_cast<const UHDM::class_var*>(v);
+    if (!cv || !cv->Typespec()) return nullptr;
+    auto ct = dynamic_cast<const UHDM::class_typespec*>(cv->Typespec()->Actual_typespec());
+    if (!ct || !ct->Class_defn()) return nullptr;
+    auto cd = ct->Class_defn();
+    if (!cd->Variables() || cd->Variables()->empty()) return nullptr;
+    return cd;
+}
+
+// Is `mc` a call of a method of a VHDL protected-type variable, with a body?
+// `obj` gets the variable's name (the prefix of its state wires).
+bool vhdl_protected_method_object(const UHDM::method_func_call* mc, std::string& obj) {
+    if (!mc || !mc->Function() || !mc->Function()->Stmt() || !is_vhdl_source(mc)) return false;
+    auto pr = dynamic_cast<const UHDM::ref_obj*>(mc->Prefix());
+    if (!pr || !vhdl_protected_class_of(pr->Actual_group())) return false;
+    obj = std::string(pr->VpiName());
+    return !obj.empty();
+}
+
+static void vhdl_outer_vars_written_rec(const UHDM::any* st, std::set<std::string>& out,
+                                        std::set<const UHDM::any*>& open, int depth) {
+    if (!st || depth > 64) return;
+    auto outer = [](const UHDM::any* a) {
+        if (!dynamic_cast<const UHDM::variables*>(a)) return false;
+        for (const UHDM::any* p = a->VpiParent(); p; p = p->VpiParent())
+            if (dynamic_cast<const UHDM::task_func*>(p)) return false;
+        return true;
+    };
+    auto rec = [&](const UHDM::any* x) { vhdl_outer_vars_written_rec(x, out, open, depth + 1); };
+    switch (st->UhdmType()) {
+        case UHDM::uhdmassignment: {
+            const UHDM::any* l = any_cast<const UHDM::assignment*>(st)->Lhs();
+            const UHDM::any* act = nullptr;
+            if (auto r = dynamic_cast<const UHDM::ref_obj*>(l)) act = r->Actual_group();
+            else if (auto b = dynamic_cast<const UHDM::bit_select*>(l)) act = b->Actual_group();
+            else if (auto p = dynamic_cast<const UHDM::part_select*>(l)) act = p->Actual_group();
+            else if (auto ip = dynamic_cast<const UHDM::indexed_part_select*>(l)) act = ip->Actual_group();
+            if (act && outer(act)) out.insert(std::string(l->VpiName()));
+            return;
+        }
+        case UHDM::uhdmbegin:
+        case UHDM::uhdmnamed_begin: {
+            auto stmts = st->UhdmType() == UHDM::uhdmbegin ? any_cast<const UHDM::begin*>(st)->Stmts()
+                                                          : any_cast<const UHDM::named_begin*>(st)->Stmts();
+            if (stmts) for (auto x : *stmts) rec(x);
+            return;
+        }
+        case UHDM::uhdmif_stmt: rec(any_cast<const UHDM::if_stmt*>(st)->VpiStmt()); return;
+        case UHDM::uhdmif_else: {
+            auto ie = any_cast<const UHDM::if_else*>(st);
+            rec(ie->VpiStmt());
+            rec(ie->VpiElseStmt());
+            return;
+        }
+        case UHDM::uhdmcase_stmt: {
+            auto cs = any_cast<const UHDM::case_stmt*>(st);
+            if (cs->Case_items()) for (auto it : *cs->Case_items()) rec(it->Stmt());
+            return;
+        }
+        case UHDM::uhdmfor_stmt: rec(any_cast<const UHDM::for_stmt*>(st)->VpiStmt()); return;
+        case UHDM::uhdmwhile_stmt: rec(any_cast<const UHDM::while_stmt*>(st)->VpiStmt()); return;
+        case UHDM::uhdmrepeat: rec(any_cast<const UHDM::repeat*>(st)->VpiStmt()); return;
+        case UHDM::uhdmdo_while: rec(any_cast<const UHDM::do_while*>(st)->VpiStmt()); return;
+        case UHDM::uhdmtask_call: {
+            // A procedure called from the body writes what ITS body writes.
+            auto t = any_cast<const UHDM::task_call*>(st)->Task();
+            if (t && t->Stmt() && open.insert(t).second) {
+                rec(t->Stmt());
+                open.erase(t);
+            }
+            return;
+        }
+        default: return;
+    }
+}
+
+// The VARIABLES declared outside every subprogram (a VHDL process's
+// variables) that the statements of a subprogram body ASSIGN, walked by
+// statement structure only: a generic listener follows every reference out
+// of the body and collected the variables of OTHER processes.
+void vhdl_outer_vars_written(const UHDM::any* body, std::set<std::string>& out) {
+    std::set<const UHDM::any*> open;
+    vhdl_outer_vars_written_rec(body, out, open, 0);
+}
+
+// The outer variables (see above) assigned by the bodies of the VHDL
+// functions CALLED in expression `e`: an assignment whose RHS is
+// `step(d)` writes them as surely as its own LHS.
+void vhdl_calls_outer_vars_written(const UHDM::any* e, std::set<std::string>& out) {
+    struct Finder : public UHDM::UhdmListener {
+        std::set<std::string>& out;
+        explicit Finder(std::set<std::string>& o) : out(o) {}
+        void enterFunc_call(const UHDM::func_call* const fc) override {
+            auto f = fc->Function();
+            if (f && f->Stmt() && is_vhdl_source(f)) vhdl_outer_vars_written(f->Stmt(), out);
+        }
+        // `t.m(...)` on a protected-type variable writes `t.<member>`.
+        void enterMethod_func_call(const UHDM::method_func_call* const mc) override {
+            std::string obj;
+            if (!vhdl_protected_method_object(mc, obj)) return;
+            std::set<std::string> members;
+            vhdl_outer_vars_written(mc->Function()->Stmt(), members);
+            for (auto& m : members) out.insert(obj + "." + m);
+        }
+    };
+    Finder f(out);
+    f.listenAny(e);
+}
+
 // Generate a process block for a function call
 RTLIL::Process* UhdmImporter::generate_function_process(const function* func_def, const std::string& func_name,
                                                         const std::vector<RTLIL::SigSpec>& args, RTLIL::Wire* result_wire,
@@ -2863,10 +2977,78 @@ RTLIL::Process* UhdmImporter::generate_function_process(const function* func_def
             root_case->actions.push_back(RTLIL::SigSig(tw, iv));
             input_mapping[vn] = RTLIL::SigSpec(tw);
         }
+    // An IMPURE VHDL function declared in a process may assign the
+    // process's VARIABLES (`s := s xor a; return s;`): each such variable is
+    // an implicit inout of the call.  It enters with the caller's in-flight
+    // value and its final value is written back into the caller's active arm
+    // below.  Without this the write went to a fresh function-local and the
+    // variable never changed.
+    std::vector<std::pair<RTLIL::Wire*, std::string>> outer_writes;
+    // The write-back needs the caller's process (the comb-style body every
+    // clocked VHDL process without an asynchronous reset takes).  Elsewhere
+    // -- the async-reset sync path -- the writes would be dropped silently,
+    // so refuse.
+    if (!current_comb_process && is_vhdl_source(func_def) && func_def->Stmt()) {
+        std::set<std::string> ow;
+        vhdl_outer_vars_written(func_def->Stmt(), ow);
+        if (!ow.empty() || !vhdl_method_seed_members_.empty())
+            log_error("%s: VHDL subprogram '%s' assigns state outside itself (%s) in a process "
+                      "the reader cannot thread it through yet (an asynchronous reset) (#2044)\n",
+                      get_src_attribute(fc ? (const any*)fc : func_def).c_str(), func_name.c_str(),
+                      ow.empty() ? "a protected type's state" : ow.begin()->c_str());
+    }
+    if (current_comb_process && is_vhdl_source(func_def) && func_def->Stmt()) {
+        std::set<std::string> names, seeds;
+        vhdl_outer_vars_written(func_def->Stmt(), names);
+        seeds = names;
+        for (auto& m : vhdl_method_seed_members_) seeds.insert(m);
+        vhdl_method_seed_members_.clear();   // this call's, not a nested call's
+        for (auto& vn : seeds) {
+            if (input_mapping.count(vn) || local_var_widths.count(vn)) continue;
+            RTLIL::Wire* w = name_map.count(vn) ? name_map[vn] : module->wire(RTLIL::escape_id(vn));
+            if (!w) continue;
+            // The in-flight value is kept under the WIRE's name (a protected
+            // member `crcreg` is the wire `t.crcreg`).
+            std::string wn = w->name.str();
+            if (!wn.empty() && wn[0] == '\\') wn = wn.substr(1);
+            RTLIL::SigSpec cur(w);
+            if (auto rm = comb_read_map()) {
+                auto it = rm->find(wn);
+                if (it == rm->end()) it = rm->find(vn);
+                if (it != rm->end() && it->second.size() == w->width) cur = it->second;
+            }
+            RTLIL::Wire* tw = module->addWire(
+                RTLIL::escape_id(stringf("$0\\%s.%s$%d", func_call_id.c_str(), vn.c_str(), incr_autoidx())),
+                w->width);
+            if (fc) add_src_attribute(tw->attributes, fc);
+            root_case->actions.push_back(RTLIL::SigSig(tw, cur));
+            input_mapping[vn] = RTLIL::SigSpec(tw);
+            if (names.count(vn)) outer_writes.push_back({w, vn});
+        }
+    }
     auto saved_static_vars = active_static_vars_;
     for (auto& [reg, vn] : static_regs) active_static_vars_.insert(vn);
     process_stmt_to_case(func_def->Stmt(), root_case, temp_result1_wire, input_mapping, func_name, func_temp_counter, func_call_id, local_var_widths);
     active_static_vars_ = saved_static_vars;
+    for (auto& [w, vn] : outer_writes) {
+        RTLIL::SigSpec val = input_mapping.count(vn) ? input_mapping[vn] : RTLIL::SigSpec();
+        if (val.size() != w->width) continue;
+        RTLIL::CaseRule* target = active_comb_case_ ? active_comb_case_ : &current_comb_process->root_case;
+        RTLIL::SigSpec tgt = map_to_temp_wire(RTLIL::SigSpec(w));
+        // Later wins: a case's actions run BEFORE its switches, so an
+        // earlier write in an arm (`if sof then ok := t.clear; end if;`)
+        // would otherwise override this one (`o <= t.add(d)`).
+        remove_target_from_switches(target, tgt);
+        target->actions.push_back(RTLIL::SigSig(tgt, val));
+        if (in_always_ff_body_mode) {
+            record_ff_blocking_write(RTLIL::SigSpec(w), val);
+        } else {
+            std::string sn = w->name.str();
+            if (!sn.empty() && sn[0] == '\\') sn = sn.substr(1);
+            current_comb_values[sn] = val;
+        }
+        uhdm_trace("UHDM: impure function %s writes back outer variable %s\n", func_name.c_str(), vn.c_str());
+    }
     if (have_ret_guard) input_mapping.erase("$__ret_taken$");
     for (auto& [reg, vn] : static_regs) {
         RTLIL::SigSpec next = input_mapping.count(vn) ? input_mapping[vn] : RTLIL::SigSpec(reg);
@@ -3468,6 +3650,14 @@ RTLIL::SigSpec UhdmImporter::process_function_with_context(const function* func_
     // A function with static state returns a different value on each call.
     if (all_const && !function_static_state_vars(func_def).empty())
         all_const = false;
+    // Nor one that reads or writes state outside itself: a VHDL protected
+    // method or an impure function assigning its process's variables
+    // (`t.initcrc4` has no argument at all).
+    if (all_const && is_vhdl_source(func_def) && func_def->Stmt()) {
+        std::set<std::string> ow;
+        vhdl_outer_vars_written(func_def->Stmt(), ow);
+        if (!ow.empty() || !vhdl_method_seed_members_.empty()) all_const = false;
+    }
     if (all_const) {
         uhdm_trace("UHDM: Evaluating function %s at compile time (all arguments are constant)\n", func_name.c_str());
         std::map<std::string, RTLIL::Const> output_params;
@@ -3708,7 +3898,65 @@ int UhdmImporter::vhdl_unconstrained_return_width(const UHDM::function* f,
         return ok && w > 0 ? w : -1;
     }
     if (!is_unconstrained_vector_ts(f->Return()->Typespec()->Actual_typespec())) return -1;
+    // What it RETURNS, when that is a constrained variable declared OUTSIDE
+    // the function (a process variable, a protected body's state) seen
+    // through bitwise operators: `return not r;` with `r :
+    // std_logic_vector(5 downto 0)` was one bit, and `return crcreg;` (32
+    // bits) took the width of its 4-bit argument.  A function-LOCAL sized by
+    // a formal's range is left to the argument rule below.
     int w = -1;
+    {
+        std::function<int(const UHDM::any*)> ew = [&](const UHDM::any* e) -> int {
+            if (!e) return -1;
+            if (auto r = dynamic_cast<const UHDM::ref_obj*>(e)) {
+                const UHDM::any* a = r->Actual_group();
+                if (!a || dynamic_cast<const UHDM::io_decl*>(a)) return -1;
+                for (const UHDM::any* p = a->VpiParent(); p; p = p->VpiParent())
+                    if (dynamic_cast<const UHDM::task_func*>(p)) return -1;
+                auto ex = dynamic_cast<const UHDM::expr*>(a);
+                if (!ex || !ex->Typespec() || is_unconstrained_vector_ts(ex->Typespec()->Actual_typespec()))
+                    return -1;
+                int g = get_width(a, current_instance);
+                return g > 0 ? g : -1;
+            }
+            if (auto op = dynamic_cast<const UHDM::operation*>(e)) {
+                if (!op->Operands() || op->Operands()->empty()) return -1;
+                switch (op->VpiOpType()) {
+                    case vpiNotOp: case vpiBitNegOp:
+                        return ew((*op->Operands())[0]);
+                    case vpiBitAndOp: case vpiBitOrOp: case vpiBitXorOp: case vpiBitXnorOp: {
+                        int m = -1;
+                        for (auto o : *op->Operands()) m = std::max(m, ew(o));
+                        return m;
+                    }
+                    case vpiConcatOp: {
+                        int sum = 0;
+                        for (auto o : *op->Operands()) {
+                            int k = ew(o);
+                            if (k <= 0) return -1;
+                            sum += k;
+                        }
+                        return sum;
+                    }
+                    default: return -1;
+                }
+            }
+            return -1;
+        };
+        std::function<int(const UHDM::any*, int)> scan = [&](const UHDM::any* st, int d) -> int {
+            if (!st || d > 32) return -1;
+            if (auto rs = dynamic_cast<const UHDM::return_stmt*>(st)) return ew(rs->VpiCondition());
+            const UHDM::VectorOfany* stmts = nullptr;
+            if (auto b = dynamic_cast<const UHDM::begin*>(st)) stmts = b->Stmts();
+            else if (auto nb = dynamic_cast<const UHDM::named_begin*>(st)) stmts = nb->Stmts();
+            if (stmts)
+                for (auto x : *stmts)
+                    if (int k = scan(x, d + 1); k > 0) return k;
+            return -1;
+        };
+        w = scan(f->Stmt(), 0);
+    }
+    if (w > 0) return w;
     if (f->Io_decls()) {
         size_t i = 0;
         for (auto io : *f->Io_decls()) {
@@ -3787,6 +4035,67 @@ void UhdmImporter::fill_default_call_args() {
     });
     if (filled && mode_debug)
         log("UHDM: filled default arguments of %d call(s)\n", filled);
+}
+
+
+// `t.m(args)` on a VHDL protected-type variable `t` (#2044): the method's
+// function with the protected body's variables bound to `t`'s state wires
+// `t.<member>` (made by create_block_local_wires).  It is imported as an
+// ordinary call of that function, whose inliner seeds those variables with
+// their in-flight values and writes back the ones the body assigns, as for
+// any impure function that writes its process's variables.
+RTLIL::SigSpec UhdmImporter::import_vhdl_protected_method_call(
+        const UHDM::method_func_call* mc, const std::string& obj,
+        const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
+    auto pr = dynamic_cast<const UHDM::ref_obj*>(mc->Prefix());
+    const UHDM::class_defn* cd = pr ? vhdl_protected_class_of(pr->Actual_group()) : nullptr;
+    if (!cd) return RTLIL::SigSpec();
+    std::string scope = get_current_gen_scope();
+    std::string base = scope.empty() ? obj : scope + "." + obj;
+    struct Alias {
+        std::map<std::string, RTLIL::Wire*>& nm;
+        std::vector<std::pair<std::string, RTLIL::Wire*>> saved;
+        std::vector<std::string> added;
+        ~Alias() {
+            for (auto& k : added) nm.erase(k);
+            for (auto& kv : saved) nm[kv.first] = kv.second;
+        }
+    } alias{name_map, {}, {}};
+    std::vector<std::string> members;
+    for (auto mv : *cd->Variables()) {
+        std::string m(mv->VpiName());
+        auto it = name_map.find(base + "." + m);
+        if (it == name_map.end() || !it->second) {
+            log_error("%s: method '%s' of protected-type variable '%s': only a PROCESS variable of a "
+                      "protected type is supported (a shared variable is not yet) (#2044)\n",
+                      get_src_attribute(mc).c_str(), std::string(mc->VpiName()).c_str(), obj.c_str());
+        }
+        auto old = name_map.find(m);
+        if (old != name_map.end()) alias.saved.push_back({m, old->second});
+        else alias.added.push_back(m);
+        name_map[m] = it->second;
+        members.push_back(m);
+    }
+    auto saved_seed = vhdl_method_seed_members_;
+    vhdl_method_seed_members_ = members;
+    UHDM::Serializer* s = uhdm_design->GetSerializer();
+    UHDM::func_call* tmp = s->MakeFunc_call();
+    tmp->VpiName(mc->VpiName());
+    tmp->Function(const_cast<UHDM::function*>(mc->Function()));
+    tmp->VpiParent(const_cast<UHDM::any*>(mc->VpiParent()));
+    tmp->VpiFile(mc->VpiFile());
+    tmp->VpiLineNo(mc->VpiLineNo());
+    tmp->VpiColumnNo(mc->VpiColumnNo());
+    tmp->VpiEndLineNo(mc->VpiEndLineNo());
+    tmp->VpiEndColumnNo(mc->VpiEndColumnNo());
+    if (mc->Tf_call_args()) {
+        UHDM::VectorOfany* args_vec = s->MakeAnyVec();
+        for (auto a : *mc->Tf_call_args()) args_vec->push_back(a);
+        tmp->Tf_call_args(args_vec);
+    }
+    RTLIL::SigSpec r = import_expression(tmp, input_mapping);
+    vhdl_method_seed_members_ = saved_seed;
+    return r;
 }
 
 YOSYS_NAMESPACE_END

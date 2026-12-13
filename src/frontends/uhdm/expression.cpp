@@ -3868,6 +3868,15 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
         log("  import_expression: Processing vpiHierPath\n");
     }
     
+    // A method of a VHDL PROTECTED-type variable (`t.tablecrc4(data)`, #2044).
+    if (uhdm_expr->UhdmType() == uhdmmethod_func_call) {
+        std::string obj;
+        auto mc = any_cast<const method_func_call*>(uhdm_expr);
+        if (vhdl_protected_method_object(mc, obj)) {
+            RTLIL::SigSpec v = import_vhdl_protected_method_call(mc, obj, input_mapping);
+            if (v.size()) return v;
+        }
+    }
     if (uhdm_expr->UhdmType() == uhdmattribute_name) {
         RTLIL::SigSpec v = import_attribute_name(any_cast<const attribute_name*>(uhdm_expr));
         if (v.size()) return v;
@@ -8192,6 +8201,13 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                 // static state (LRM 6.21): a new value on every call
                 if (all_const && !function_static_state_vars(func_def).empty())
                     all_const = false;
+                // Nor a VHDL protected method or impure function with state
+                // outside itself (`ok := t.clear` writes `t.reg`).
+                if (all_const && is_vhdl_source(func_def) && func_def->Stmt()) {
+                    std::set<std::string> ow;
+                    vhdl_outer_vars_written(func_def->Stmt(), ow);
+                    if (!ow.empty() || !vhdl_method_seed_members_.empty()) all_const = false;
+                }
                 if (all_const) {
                     // Evaluate function at compile time for optimization.
                     // Clear side-effect map so this top-level call starts fresh.

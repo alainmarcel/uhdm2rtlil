@@ -15,6 +15,7 @@
 #include <uhdm/parameter.h>
 #include <uhdm/variables.h>
 #include <uhdm/attribute.h>
+#include <uhdm/UhdmListener.h>
 #include "kernel/fmt.h"
 #include "kernel/consteval.h"
 #include <algorithm>
@@ -7354,6 +7355,49 @@ static bool block_has_local_variables(const any* stmt) {
 // block-scoped in the source but persist across invocations in
 // always_ff/always_comb, so Yosys's verilog frontend promotes them to
 // module wires.  We do the same.
+// Does the body of subprogram `f` reference `name` as a variable declared
+// OUTSIDE every subprogram -- a VHDL process variable an impure function or
+// a procedure declared in the process reads or writes?  A call hides that
+// access from the scan below, which then took the variable for a per-clock
+// temp and dropped its state (`o <= step(d)` with `s := s xor a` in step).
+static bool tf_body_refs_outer_var(const task_func* f, const std::string& name) {
+    if (!f || !f->Stmt()) return false;
+    // Only a subprogram declared INSIDE the process can see its variables: a
+    // package's (IEEE `to_integer` included) never can.  The listener below
+    // follows references out of the body, and inside numeric_std it matched
+    // a loop temp's name (`lbit`), which then became a dead register.
+    for (const any* p = f->VpiParent(); p; p = p->VpiParent())
+        if (p->UhdmType() == uhdmpackage) return false;
+    static std::map<std::pair<const task_func*, std::string>, bool> cache;
+    auto key = std::make_pair(f, name);
+    auto it = cache.find(key);
+    if (it != cache.end()) return it->second;
+    struct Finder : public UhdmListener {
+        const std::string& name;
+        bool found = false;
+        explicit Finder(const std::string& n) : name(n) {}
+        static bool outer(const any* a) {
+            if (!dynamic_cast<const variables*>(a)) return false;
+            for (const any* p = a->VpiParent(); p; p = p->VpiParent())
+                if (dynamic_cast<const task_func*>(p)) return false;
+            return true;
+        }
+        void see(const any* r, const any* act) {
+            if (!found && std::string_view(r->VpiName()) == name && outer(act)) found = true;
+        }
+        void enterRef_obj(const ref_obj* const r) override { see(r, r->Actual_group()); }
+        void enterBit_select(const bit_select* const r) override { see(r, r->Actual_group()); }
+        void enterPart_select(const part_select* const r) override { see(r, r->Actual_group()); }
+        void enterIndexed_part_select(const indexed_part_select* const r) override {
+            see(r, r->Actual_group());
+        }
+    };
+    Finder fd(name);
+    fd.listenAny(f->Stmt());
+    cache[key] = fd.found;
+    return fd.found;
+}
+
 // Does an expression read `name`?  Unknown shapes answer yes (the caller then
 // keeps the variable's state, which is never wrong).
 static bool local_reads_name(const any* e, const std::string& name, int depth = 0) {
@@ -7392,6 +7436,9 @@ static bool local_reads_name(const any* e, const std::string& name, int depth = 
             if (tf && tf->Tf_call_args())
                 for (auto a : *tf->Tf_call_args())
                     if (local_reads_name(a, name, depth + 1)) return true;
+            if (e->UhdmType() == uhdmfunc_call &&
+                tf_body_refs_outer_var(any_cast<const func_call*>(e)->Function(), name))
+                return true;
             return false;
         }
         default:
@@ -7634,6 +7681,31 @@ void UhdmImporter::create_block_local_wires(const UHDM::any* stmt, bool static_o
             std::string vname = std::string(v->VpiName());
             if (vname.empty()) continue;
             if (static_only && v->VpiAutomatic()) continue;
+            // A variable of a VHDL PROTECTED type (`variable t : crc32`) is the
+            // state its protected body declares: each body variable becomes a
+            // static process variable `t.<member>`, read and written by the
+            // inlined method calls (`t.tablecrc4(data)`, #2044).
+            if (v->UhdmType() == uhdmclass_var && is_vhdl_source(v)) {
+                if (auto cd = vhdl_protected_class_of(v)) {
+                    std::string scope = get_current_gen_scope();
+                    for (auto mv : *cd->Variables()) {
+                        std::string key = (scope.empty() ? vname : scope + "." + vname) + "." +
+                                          std::string(mv->VpiName());
+                        RTLIL::IdString mid = uid(RTLIL::escape_id(key));
+                        if (module->wire(mid)) continue;
+                        int mw = get_width(mv, current_instance);
+                        if (mw <= 0) mw = 1;
+                        RTLIL::Wire* mwire = module->addWire(mid, mw);
+                        add_src_attribute(mwire->attributes, v);
+                        block_local_wire_epoch[key] = block_local_epoch;
+                        name_map[key] = mwire;
+                        block_local_promoted.insert(key);
+                        if (mode_debug)
+                            uhdm_trace("UHDM: protected-type state %s (width=%d)\n", key.c_str(), mw);
+                    }
+                }
+                continue;
+            }
             // A static SCALAR that every activation writes before reading is
             // a per-clock temp (a loop index, `fh = handle; ...`): no state to
             // keep, and promoting it left a dead flop or an unconnected wire.
@@ -11554,7 +11626,7 @@ void UhdmImporter::record_comb_partial_write(const RTLIL::SigSpec& lhs,
     splice_alias_elem_inflight(fc.wire, fc.offset, rv);
 }
 
-static void remove_target_from_switches(RTLIL::CaseRule* cr,
+void remove_target_from_switches(RTLIL::CaseRule* cr,
                                         const RTLIL::SigSpec& target);
 
 // Emit an assignment in a comb process, mapping LHS to its $0\ temp wire
@@ -13784,6 +13856,13 @@ void UhdmImporter::import_tf_call_comb(const UHDM::tf_call* tc,
         return;
     }
     count_process_step();
+    // Unconstrained-formal ranges are per call (see the function path).
+    struct FormalRangeScope {
+        std::map<const UHDM::any*, std::pair<int, int>>& ref;
+        std::map<const UHDM::any*, std::pair<int, int>> saved;
+        explicit FormalRangeScope(std::map<const UHDM::any*, std::pair<int, int>>& r) : ref(r), saved(r) {}
+        ~FormalRangeScope() { ref = saved; }
+    } formal_range_scope_(unconstrained_formal_range_);
     if (is_vhdl_textio_subprogram(task_def)) {
         uhdm_trace("    import_tf_call_comb: skipping TEXTIO %s (simulation only)\n",
                    std::string(task_def->VpiName()).c_str());
@@ -13950,6 +14029,32 @@ void UhdmImporter::import_tf_call_comb(const UHDM::tf_call* tc,
             // ("Reference to unknown signal: p") and the writes were lost.
             if (direction == vpiRef) direction = vpiInout;
             int width = get_width(io, current_instance);
+            // A VHDL UNCONSTRAINED vector formal (`a : std_logic_vector`)
+            // takes its width and index range from the actual, as in the
+            // function path: measured from its rangeless type it was ONE bit
+            // and `step(d)` read only d(0).
+            if (args && arg_idx < (int)args->size() && is_vhdl_source(task_def) && io->Typespec()) {
+                const auto* ult = dynamic_cast<const logic_typespec*>(io->Typespec()->Actual_typespec());
+                if (ult && ult->VpiVector() && (!ult->Ranges() || ult->Ranges()->empty()) &&
+                    !ult->Elem_typespec()) {
+                    const any* act = (*args)[arg_idx];
+                    int aw = 0;
+                    if (auto ae = dynamic_cast<const expr*>(act)) {
+                        RTLIL::SigSpec probe = mapped_select_actual(ae);
+                        if (probe.empty()) probe = import_expression(ae, outer_mapping);
+                        aw = probe.size();
+                    }
+                    if (aw > 0) {
+                        width = aw;
+                        int l = aw - 1, r = 0, al, ar;
+                        if (attribute_prefix_range(act, al, ar) && std::abs(al - ar) + 1 == aw) {
+                            l = al;
+                            r = ar;
+                        }
+                        unconstrained_formal_range_[io] = {l, r};
+                    }
+                }
+            }
             if (width <= 0) width = 16;
 
             // Create the task wire with nosync attribute
@@ -15083,6 +15188,13 @@ void UhdmImporter::inline_task_body_comb(const any* stmt, RTLIL::Process* proc,
                     current_comb_values[sig_name] = rhs;
                     // Also update task_mapping so subsequent task statements see the new value
                     task_mapping[sig_name] = rhs;
+                    // In a clocked body the CALLER's later reads consult
+                    // ff_blocking_temps, not the comb map: a VHDL procedure
+                    // writing its process's variable (`step(d); o <= s;`)
+                    // left `o` reading the registered `s`, a clock late.
+                    auto blk = dynamic_cast<const assignment*>(stmt);
+                    if (in_always_ff_body_mode && (!blk || blk->VpiBlocking()))
+                        record_ff_blocking_write(RTLIL::SigSpec(target_wire), rhs);
                     assigned_to_temp = true;
                 }
             }
@@ -15683,6 +15795,17 @@ RTLIL::SigSpec UhdmImporter::import_func_call_comb(const func_call* fc, RTLIL::P
     if (!func_def) {
         log_warning("Function call has no function definition\n");
         return RTLIL::SigSpec();
+    }
+    // This inliner does not write state outside the function back (see
+    // generate_function_process): refuse rather than drop it (#2044).
+    if (is_vhdl_source(func_def) && func_def->Stmt()) {
+        std::set<std::string> ow;
+        vhdl_outer_vars_written(func_def->Stmt(), ow);
+        if (!ow.empty() || !vhdl_method_seed_members_.empty())
+            log_error("%s: VHDL subprogram '%s' assigns state outside itself (%s) in a combinational "
+                      "process, which the reader does not thread through yet (#2044)\n",
+                      get_src_attribute(fc).c_str(), std::string(func_def->VpiName()).c_str(),
+                      ow.empty() ? "a protected type's state" : ow.begin()->c_str());
     }
     FuncParamBind fpb_bind_(this, func_def);
 
@@ -22934,7 +23057,7 @@ void UhdmImporter::import_assignment_comb(const assignment* uhdm_assign, RTLIL::
 static void remove_target_from_switches_rec(RTLIL::CaseRule* cr,
                                             const pool<RTLIL::SigBit>& kill,
                                             const pool<RTLIL::Wire*>& kill_wires);
-static void remove_target_from_switches(RTLIL::CaseRule* cr,
+void remove_target_from_switches(RTLIL::CaseRule* cr,
                                         const RTLIL::SigSpec& target) {
     if (cr->switches.empty())
         return;

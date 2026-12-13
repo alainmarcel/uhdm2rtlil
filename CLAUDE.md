@@ -1465,10 +1465,11 @@ Surelog submodule through its `.sl` command file (one case per line of a
 `-batch` test: GhdlGna, GhdlSynth, GhdlVests, NvcRegress, NvcUnit, ... --
 14,787 cases, 3,300 of them `*Cob` variants whose top-level signals are
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
-rejects never reaches the reader and is only counted (1,074); a case that
+rejects never reaches the reader and is only counted (1,082); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (340 at Surelog 5d4f88b2; the commonest
-by far, 146, is `unsupported VHDL clocked-process shape`: a clocked process
+directions like the other lists (470 at Surelog 05517261; the commonest,
+163, are the protected-type / outer-state refusals of #2044 below, then
+146 `unsupported VHDL clocked-process shape`: a clocked process
 the edge lowering does not recognise yet -- several clocks in one process
 (dual-clock RAMs), a null arm GATING later reset arms (GHDL dff08 /
 issue964: `en` is a clock enable, not an async control), an edge inside a
@@ -1482,16 +1483,23 @@ test/vhdl_dual_edge.  The reader refuses to inline IEEE `rising_edge` /
 `To_X01` / `To_X01Z` / `To_UX01` are two-state pass-throughs).
 TEXTIO (`write`, `writeline`, ... of std / ieee) is simulation-only and
 skipped: since Surelog binds those calls to their library bodies, inlining
-std_logic_1164's `write` read its mvl9_to_char table.  OSVVM's shared
-variables (protected types, `itemnumbervar`, `shared_stop_limit`) are
-testbench-only and stay listed.  A case that
+std_logic_1164's `write` read its mvl9_to_char table.  A PROCESS
+variable of a protected type is imported (its members become
+`<var>.<member>` wires and each method is inlined against them,
+test/vhdl_protected_type), as is a subprogram that writes variables of
+its enclosing process (test/vhdl_subprogram_process_var, #2044).  A
+SHARED protected variable, and outer-state writes from a combinational
+or async-reset process, are refused with an error naming #2044 rather
+than imported without their state, which is how 120 testbench cases (VUnit's `string_ptr_pkg`, OSVVM's
+transcript, NVC's protected*) "passed".  Surelog runs with
+`-filterprotected`.  A case that
 leaves the list is NOT proven: check it against `ghdl --synth` with a
 bounded miter (lowercase GHDL's netlist first -- it keeps the source's
 case, read_uhdm does not; clk2fflogic, `sat -set-init-zero -seq 20`).
 Of the 13 the bare-reset lowering closed, 2 were wrong netlists
 (#2006, #2007).  A case whose design is EMPTY after the read
 (packages only, a top generic with no default) is `no-top`, not `pass`
-(757): the script ends with `tee -o modules.txt ls`, which prints nothing
+(753): the script ends with `tee -o modules.txt ls`, which prints nothing
 for an empty design.  `-k @FILE` runs exactly the cases listed in FILE.  It is NOT part of
 run_all_tests.sh or the PR gate: the full run takes about 40 minutes on 8
 jobs.  `sweep-vhdl.yml` runs it every other day in four shards (`--shard

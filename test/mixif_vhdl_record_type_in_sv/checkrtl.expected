@@ -4,23 +4,9 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 4
-
-  undriven: a signal that is read but has no driver
-    1. mixif_vhdl_record_type_in_sv.r [17:0]  [undriven]  top.sv:9.11-9.12
-        wire has no driver (18 bits); used by: port r[0] of cell u (rec_mid)
-
-  unused: a signal that is driven but never read, or not connected at all
-    1. mixif_vhdl_record_type_in_sv.a [7:0]  [unused]  top.sv:7.57-7.58
-        input port is never used (8 bits)
-    2. mixif_vhdl_record_type_in_sv.b [7:0]  [unused]  top.sv:7.60-7.61
-        input port is never used (8 bits)
-    3. mixif_vhdl_record_type_in_sv.op [1:0]  [unused]  top.sv:6.57-6.59
-        input port is never used (2 bits)
+Violations: 0
 
 Summary
   rule           violations   waived
-  undriven                1        0
-  unused                  3        0
-  total                   4        0
+  total                   0        0
 ==== end of checkrtl report ====

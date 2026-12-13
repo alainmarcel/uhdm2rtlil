@@ -4,29 +4,9 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 6
-
-  undriven: a signal that is read but has no driver
-    1. mixif_partial_assoc_to_sv.yh [7:0]  [undriven]  top.vhd:16.10-16.12
-        wire has no driver (8 bits) [same net as \y [8]]
-    2. mixif_partial_assoc_to_sv.yl [7:0]  [undriven]  top.vhd:16.14-16.16
-        wire has no driver (8 bits) [same net as \y [0]]
-
-  unused: a signal that is driven but never read, or not connected at all
-    1. mixif_partial_assoc_to_sv.d [15:0]  [unused]  top.vhd:7.9-7.10
-        input port is never used (16 bits) [same net as \lo [0]]
-    2. mixif_partial_assoc_to_sv.hi [7:0]  [unused]  top.vhd:15.10-15.12
-        wire is never used (8 bits) [same net as \d [8]]
-    3. mixif_partial_assoc_to_sv.lo [7:0]  [unused]  top.vhd:15.14-15.16
-        wire is never used (8 bits) [same net as \d [0]]
-    4. mul_sv.y [15:0]  [unused]  svcore.sv:3.36-3.37
-        output port is not read by any instance of the module (16 bits) [same net as
-        $auto$expression.cpp:import_operation$N [0]]; driven by: port Y[0] of cell
-        $mul$svcore.sv:4$N ($mul)
+Violations: 0
 
 Summary
   rule           violations   waived
-  undriven                2        0
-  unused                  4        0
-  total                   6        0
+  total                   0        0
 ==== end of checkrtl report ====

@@ -8335,6 +8335,8 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
     // wire the reader itself drives or that reaches a child instance (whose
     // port directions are unknown before `hierarchy`).
     tie_unassigned_two_state_to_zero(uhdm_module);
+    // A VHDL signal's `:= v` and a port's default (the net's vpiExpr, #2041).
+    note_vhdl_net_initial_values(uhdm_module);
 
     // Import concurrent assertions (assert property (...))
     if (uhdm_module->Assertions()) {
@@ -8979,6 +8981,40 @@ void UhdmImporter::tie_unassigned_two_state_to_zero(const UHDM::module_inst* uhd
     }
 }
 
+// A VHDL net's INITIAL value (`signal s : std_logic := '1'`, a port's
+// default `q0 : inout std_logic := '1'`), the net's vpiExpr (#2041).  A net
+// the source assigns keeps it as its `\init` (a register's power-up value,
+// what GHDL's synthesis gives it).  A net the source NEVER assigns holds it
+// for ever -- the undriven out/inout port of GhdlGna issue3281 reads its
+// default in GHDL -- and is tied to it with the 2-state ties below, once the
+// whole design exists.  An input is driven from outside, so it is left alone.
+void UhdmImporter::note_vhdl_net_initial_values(const UHDM::module_inst* uhdm_module)
+{
+    if (!uhdm_module || !module || !uhdm_module->Nets() || !is_vhdl_source(uhdm_module)) return;
+    for (auto n : *uhdm_module->Nets()) {
+        auto nn = dynamic_cast<const UHDM::nets*>(n);
+        if (!nn || !nn->Expr()) continue;
+        RTLIL::Wire* w = module->wire(RTLIL::escape_id(std::string(nn->VpiName())));
+        if (!w || (w->port_input && !w->port_output)) continue;   // an inout is both
+        int saved_ctx = expression_context_width;
+        expression_context_width = w->width;
+        RTLIL::SigSpec v = import_expression(nn->Expr());
+        expression_context_width = saved_ctx;
+        if (v.empty() || !v.is_fully_const()) continue;
+        RTLIL::Const c = v.as_const();
+        if (c.size() != w->width) c.resize(w->width, RTLIL::State::S0);
+        if (w->attributes.count(uid(RTLIL::escape_id("uhdm_src_lhs")))) {
+            // Its power-up value -- but only a REGISTER has one: an `\init` on
+            // a net a constant or a concurrent assignment drives is rejected by
+            // yosys ("Conflicting init values", NvcRegress driver21).  Decided
+            // once the processes exist (finalize_two_state_ties).
+            if (c.is_fully_def()) vhdl_init_attr_candidates_.push_back({module->name, w->name, c});
+            continue;
+        }
+        vhdl_init_tie_candidates_.push_back({module->name, w->name, c});
+    }
+}
+
 // The ties themselves, once the WHOLE design exists: a `bind` adds its
 // instance to the target module after that module was imported
 // (test/BindModuleWithOutputPorts: `rv_dm`'s `output int a` is driven only
@@ -9006,6 +9042,56 @@ void UhdmImporter::finalize_two_state_ties()
                 mod->name.str().c_str(), w->name.str().c_str());
     }
     two_state_tie_candidates_.clear();
+    for (auto& [mod_name, wire_name, value] : vhdl_init_tie_candidates_) {
+        RTLIL::Module* mod = design->module(mod_name);
+        if (!mod || mod->get_blackbox_attribute()) continue;
+        RTLIL::Wire* w = mod->wire(wire_name);
+        if (!w || value.size() != w->width) continue;
+        // The whole design exists now: a child's port of known direction
+        // INPUT only reads the net (inout3: `q0 => q0` into sdram's `in`).
+        bool in_user_cell = false;
+        for (auto* cell : mod->cells()) {
+            if (cell->type.begins_with("$")) continue;
+            RTLIL::Module* child = design->module(cell->type);
+            for (auto& conn : cell->connections()) {
+                bool touches = false;
+                for (auto& c : conn.second.chunks())
+                    if (c.wire == w) touches = true;
+                if (!touches) continue;
+                RTLIL::Wire* pw = child ? child->wire(conn.first) : nullptr;
+                if (!pw || pw->port_output || !pw->port_input) in_user_cell = true;
+            }
+        }
+        driven_wires_cache_.erase(mod);
+        if (in_user_cell || module_drives(mod, w)) continue;
+        mod->connect(RTLIL::SigSpec(w), RTLIL::SigSpec(value));
+        driven_wires_cache_.erase(mod);
+        if (mode_debug)
+            uhdm_trace("UHDM: VHDL %s.%s is never assigned: tied to its initial value %s\n",
+                mod->name.str().c_str(), w->name.str().c_str(), log_signal(RTLIL::SigSpec(value)));
+    }
+    vhdl_init_tie_candidates_.clear();
+    // `\init` on the VHDL signals a clocked process updates (see
+    // note_vhdl_net_initial_values): a wire in the LHS of an edge sync rule.
+    for (auto& [mod_name, wire_name, value] : vhdl_init_attr_candidates_) {
+        RTLIL::Module* mod = design->module(mod_name);
+        if (!mod || mod->get_blackbox_attribute()) continue;
+        RTLIL::Wire* w = mod->wire(wire_name);
+        if (!w || value.size() != w->width || w->attributes.count(ID::init)) continue;
+        bool registered = false;
+        for (auto& pr : mod->processes) {
+            for (auto sync : pr.second->syncs) {
+                if (sync->type == RTLIL::STa || sync->type == RTLIL::STi || sync->type == RTLIL::STg)
+                    continue;
+                for (auto& act : sync->actions)
+                    for (auto& ch : act.first.chunks())
+                        if (ch.wire == w) registered = true;
+            }
+            if (registered) break;
+        }
+        if (registered) w->attributes[ID::init] = value;
+    }
+    vhdl_init_attr_candidates_.clear();
 }
 
 void UhdmImporter::expand_interfaces() {

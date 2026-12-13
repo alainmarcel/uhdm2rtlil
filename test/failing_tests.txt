@@ -499,10 +499,3 @@ mem2d_nonfirst_index_sum
 # reference to 1 (no warning); the port is 4 bits.
 bits_hier_ref_assert
 
-# ---- mixed-language + VHDL-2008/2019 campaign (2026-12-13) -------------
-# Each test's reference is checked independently (nvc values for the VHDL
-# tests; GHDL's synthesis of the VHDL core, or read_slang of the SV core with
-# the VHDL wrapper validated through GHDL, for the mixed ones); every entry
-# below is a measured Surelog rejection.  Details: the test's own comments.
-# surelog rejects: Surelog: dut.vhd:29:8: Syntax error: missing KW_GENERATE at 'c0' -- a case-generate alternative label (`when c0 : 0 =>`); nvc and GHDL 7 accept it (GHDL 7 also agrees with nvc's values)
-vhdl19_generate_alt_labels

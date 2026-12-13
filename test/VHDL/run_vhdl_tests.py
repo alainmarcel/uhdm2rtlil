@@ -161,7 +161,10 @@ def one_case(case, timeout, keep):
     out.mkdir(parents=True)
     try:
         # -nocache: nothing is written beside the sources of the submodule.
-        cmd = [str(SURELOG)] + args + ["-nocache", "-o", str(out)]
+        # -filterprotected: honour `-- synthesis translate_off` / `_on` (and
+        # the pragma / synopsys / rtl_synthesis spellings), as the workflow
+        # script does -- a synthesis read must not see simulation-only code.
+        cmd = [str(SURELOG)] + args + ["-nocache", "-filterprotected", "-o", str(out)]
         rc, log = run(cmd, cwd, timeout)
         (out / "surelog.log").write_text(log)
         if rc is None:

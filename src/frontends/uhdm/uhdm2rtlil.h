@@ -148,6 +148,14 @@ static inline bool is_vhdl_textio_subprogram(const UHDM::any* tf) {
 // takes the one its context expects; a SystemVerilog literal (`3'b010`) never
 // is quoted, and an SV string literal is a vpiStringConst.
 // An object read from a VHDL source file (.vhd / .vhdl).
+// functions.cpp: the VHDL process variables a subprogram body assigns, and
+// those assigned by the functions an expression calls.
+void vhdl_outer_vars_written(const UHDM::any* body, std::set<std::string>& out);
+void vhdl_calls_outer_vars_written(const UHDM::any* e, std::set<std::string>& out);
+const UHDM::class_defn* vhdl_protected_class_of(const UHDM::any* v);
+bool vhdl_protected_method_object(const UHDM::method_func_call* mc, std::string& obj);
+// process.cpp: drop every earlier write of `target` from cr's switches (later wins).
+void remove_target_from_switches(YOSYS_NAMESPACE_PREFIX RTLIL::CaseRule* cr, const YOSYS_NAMESPACE_PREFIX RTLIL::SigSpec& target);
 static inline bool is_vhdl_source(const UHDM::any* o) {
     if (!o) return false;
     std::string_view f = o->VpiFile();
@@ -1486,6 +1494,9 @@ struct UhdmImporter {
     void tie_unassigned_two_state_to_zero(const UHDM::module_inst* uhdm_module);
     void finalize_two_state_ties();
     std::vector<std::pair<RTLIL::IdString, RTLIL::IdString>> two_state_tie_candidates_;
+    void note_vhdl_net_initial_values(const UHDM::module_inst* uhdm_module);
+    std::vector<std::tuple<RTLIL::IdString, RTLIL::IdString, RTLIL::Const>> vhdl_init_tie_candidates_;
+    std::vector<std::tuple<RTLIL::IdString, RTLIL::IdString, RTLIL::Const>> vhdl_init_attr_candidates_;
     // Elements (bits of a vector) the initial-block interpreter wrote, per name.
     std::map<std::string, std::set<int64_t>> interp_written_elems_;
     // An interpreter read of a name that is not one of the block's variables
@@ -1951,6 +1962,12 @@ struct UhdmImporter {
     // are the actual's), keyed by its io_decl.  Read by attribute_prefix_range
     // so `v'range` / `v'left` inside the body fold.
     std::map<const UHDM::any*, std::pair<int, int>> unconstrained_formal_range_;
+    // While a VHDL protected-type method is inlined: the protected body's
+    // variables, aliased in name_map to the object's `t.<member>` state; the
+    // function inliner seeds every one with its in-flight value (#2044).
+    std::vector<std::string> vhdl_method_seed_members_;
+    RTLIL::SigSpec import_vhdl_protected_method_call(const UHDM::method_func_call* mc, const std::string& obj,
+                                                     const std::map<std::string, RTLIL::SigSpec>* input_mapping);
     RTLIL::SigSpec continue_condition_bit(const UHDM::any* stmt);
     // The width of a VHDL function's UNCONSTRAINED vector result (`return
     // std_logic_vector`), from its actuals: the widest actual passed to an

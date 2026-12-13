@@ -7,6 +7,9 @@ proc; flatten; opt_clean
 check -assert
 # the bound checker made it into the VHDL instance
 select -assert-min 1 t:$check
+# sat models $assert, not the procedural $check cell: lower it so the
+# bound assertion is still proved.
+chformal -lower
 rename mixif_sv_bind_vhdl gate
 design -stash gate
 read_verilog -sv ghdl_ref.v
