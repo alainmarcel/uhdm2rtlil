@@ -122,12 +122,17 @@ jobs:
       # Only what the suite invokes: yosys (with read_slang built in), the UHDM
       # plugin and the surelog binary.
       run: |
+        # surelog finds the precompiled IEEE / Synopsys library in bin/pkg
+        # NEXT TO ITS BINARY; without it every VHDL test reads its ieee
+        # calls unbound (vhdl_synopsys_conv failed only on CI).
+        test -s build/third_party/Surelog/bin/pkg/ieee/ieee.uhdm
         sudo tar -czf verilator.tar.gz -C / opt/verilator-5.054
         tar -czhf runtime.tar.gz \
           out/current \
           build/uhdm2rtlil.so \
           build/extract_clocks_resets.so \
           build/third_party/Surelog/bin/surelog \
+          build/third_party/Surelog/bin/pkg \
           third_party/yosys/tests
         ls -lh runtime.tar.gz verilator.tar.gz
 

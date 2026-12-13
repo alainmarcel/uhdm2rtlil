@@ -117,6 +117,7 @@ jobs:
           build/extract_clocks_resets.so \
           build/frontends/sv2v/bin/sv2v \
           build/third_party/Surelog/bin/surelog \
+          build/third_party/Surelog/bin/pkg \
           build/frontends/versions.txt
         ls -lh runtime.tar.gz
 

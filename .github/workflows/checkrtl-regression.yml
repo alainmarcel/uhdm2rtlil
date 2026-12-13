@@ -142,11 +142,16 @@ jobs:
     - name: Package runtime
       if: steps.cache-runtime.outputs.cache-hit != 'true'
       run: |
+        # surelog finds the precompiled IEEE / Synopsys library in bin/pkg
+        # NEXT TO ITS BINARY; without it every VHDL test reads its ieee
+        # calls unbound (vhdl_synopsys_conv failed only on CI).
+        test -s build/third_party/Surelog/bin/pkg/ieee/ieee.uhdm
         tar -czhf checkrtl-runtime.tar.gz \
           out/current \
           build/uhdm2rtlil.so \
           build/checkrtl.so \
-          build/third_party/Surelog/bin/surelog
+          build/third_party/Surelog/bin/surelog \
+          build/third_party/Surelog/bin/pkg
 
     - name: Upload runtime
       uses: actions/upload-artifact@v4

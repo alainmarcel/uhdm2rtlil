@@ -129,7 +129,8 @@ jobs:
           out/current \
           build/uhdm2rtlil.so \
           build/extract_clocks_resets.so \
-          build/third_party/Surelog/bin/surelog
+          build/third_party/Surelog/bin/surelog \
+          build/third_party/Surelog/bin/pkg
 
     - name: Upload runtime
       uses: actions/upload-artifact@v4
