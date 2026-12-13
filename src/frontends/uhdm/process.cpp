@@ -23,6 +23,12 @@
 
 YOSYS_NAMESPACE_BEGIN
 
+static const UHDM::process_stmt* lower_vhdl_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser);
+static bool vhdl_split_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser,
+                                    const UHDM::process_stmt*& clocked, const UHDM::process_stmt*& comb,
+                                    const UHDM::any*& full_body);
+
+
 using namespace UHDM;
 
 // Helper: determine if a UHDM expression is signed, for case-statement context extension.
@@ -479,6 +485,27 @@ static const any* find_procedural_continuous_assign(const any* n) {
 }
 
 void UhdmImporter::import_process(const process_stmt* uhdm_process) {
+    // A VHDL clocked process with statements AFTER its edge `if` (GHDL dff04:
+    // `if rising_edge(clk) then q <= d; end if; r <= q + 1;`): the statements
+    // outside the edge are combinational.  Import it as two processes -- the
+    // edge `if` alone, clocked, and the rest as an always_comb (#2027).
+    if (is_vhdl_source(uhdm_process) && uhdm_design) {
+        const process_stmt* clocked = nullptr;
+        const process_stmt* comb = nullptr;
+        const any* full_body = nullptr;
+        if (vhdl_split_edge_process(uhdm_process, uhdm_design->GetSerializer(), clocked, comb, full_body)) {
+            uhdm_trace("    VHDL clocked process with statements after the edge: split in two\n");
+            // The clocked part's variables are registers when the WHOLE
+            // process reads them before writing them (dff14: `q <= m` after
+            // the edge `if`), not just the edge `if`.
+            const any* saved = vhdl_split_full_body_;
+            vhdl_split_full_body_ = full_body;
+            import_process(clocked);
+            vhdl_split_full_body_ = saved;
+            import_process(comb);
+            return;
+        }
+    }
     int proc_type = uhdm_process->VpiType();
 
     // An edge on a SELECT (`posedge v[k]`): identical dynamic selects in this
@@ -607,6 +634,15 @@ void UhdmImporter::import_process(const process_stmt* uhdm_process) {
                 
                 switch (always_type) {
                     case 2: // vpiAlwaysComb
+                        // A VHDL concurrent `q <= d when rising_edge(clk);` is
+                        // marked always_comb by Surelog, but it is a flop:
+                        // leave it to import_always, which lowers it (#2027).
+                        if (is_vhdl_source(uhdm_process) &&
+                            lower_vhdl_edge_process(uhdm_process,
+                                                    uhdm_design ? uhdm_design->GetSerializer() : nullptr)) {
+                            log("  VHDL concurrent clocked assignment: kept as a generic always\n");
+                            break;
+                        }
                         proc_type = vpiAlwaysComb;
                         log("  Reclassified as always_comb using VpiAlwaysType\n");
                         break;
@@ -2493,7 +2529,7 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
             block_local_promoted.clear();
             block_local_var_wire_.clear();
             block_local_epoch++;
-            early_body_ = stmt;
+            early_body_ = vhdl_split_full_body_ ? vhdl_split_full_body_ : stmt;
             create_block_local_wires(stmt, /*static_only=*/true);
             early_body_ = nullptr;
             early_promoted_stmt_ = stmt;
@@ -5797,20 +5833,272 @@ static const process_stmt* lower_vhdl_wait_process(const process_stmt* p, UHDM::
     return np;
 }
 
+// True when `st` writes a VHDL variable (a process-local), anywhere under it.
+static bool vhdl_writes_variable(const any* st) {
+    if (!st) return false;
+    switch (st->UhdmType()) {
+    case uhdmassignment: {
+        const any* l = any_cast<const assignment*>(st)->Lhs();
+        if (auto r = dynamic_cast<const UHDM::ref_obj*>(l)) l = r->Actual_group();
+        else if (auto b = dynamic_cast<const UHDM::bit_select*>(l)) l = b->Actual_group();
+        else if (auto ps = dynamic_cast<const UHDM::part_select*>(l)) l = ps->Actual_group();
+        return dynamic_cast<const UHDM::variables*>(l) != nullptr;
+    }
+    case uhdmbegin:
+    case uhdmnamed_begin: {
+        const VectorOfany* v = st->UhdmType() == uhdmbegin ? any_cast<const UHDM::begin*>(st)->Stmts()
+                                                           : any_cast<const named_begin*>(st)->Stmts();
+        if (v)
+            for (auto x : *v)
+                if (vhdl_writes_variable(x)) return true;
+        return false;
+    }
+    case uhdmif_stmt: return vhdl_writes_variable(any_cast<const if_stmt*>(st)->VpiStmt());
+    case uhdmif_else:
+        return vhdl_writes_variable(any_cast<const if_else*>(st)->VpiStmt()) ||
+               vhdl_writes_variable(any_cast<const if_else*>(st)->VpiElseStmt());
+    case uhdmcase_stmt: {
+        auto cs = any_cast<const case_stmt*>(st);
+        if (cs->Case_items())
+            for (auto ci : *cs->Case_items())
+                if (vhdl_writes_variable(ci->Stmt())) return true;
+        return false;
+    }
+    case uhdmnull_stmt:
+        return false;
+    default:
+        return true;   // a loop, a call, ...: not analysed, so refuse
+    }
+}
+
+// The objects a statement assigns (the bound declaration of each LHS base).
+static void vhdl_written_objects(const any* st, std::set<const any*>& out) {
+    if (!st) return;
+    switch (st->UhdmType()) {
+    case uhdmassignment: {
+        const any* l = any_cast<const assignment*>(st)->Lhs();
+        if (auto r = dynamic_cast<const UHDM::ref_obj*>(l)) l = r->Actual_group();
+        else if (auto b = dynamic_cast<const UHDM::bit_select*>(l)) l = b->Actual_group();
+        else if (auto ps = dynamic_cast<const UHDM::part_select*>(l)) l = ps->Actual_group();
+        else if (auto ip = dynamic_cast<const UHDM::indexed_part_select*>(l)) l = ip->Actual_group();
+        else if (auto hp = dynamic_cast<const UHDM::hier_path*>(l)) {
+            l = nullptr;
+            if (hp->Path_elems() && !hp->Path_elems()->empty())
+                if (auto r0 = dynamic_cast<const UHDM::ref_obj*>((*hp->Path_elems())[0])) l = r0->Actual_group();
+        }
+        out.insert(l);   // nullptr: an unresolved target, which matches any other
+        return;
+    }
+    case uhdmbegin:
+    case uhdmnamed_begin: {
+        const VectorOfany* v = st->UhdmType() == uhdmbegin ? any_cast<const UHDM::begin*>(st)->Stmts()
+                                                           : any_cast<const named_begin*>(st)->Stmts();
+        if (v)
+            for (auto x : *v) vhdl_written_objects(x, out);
+        return;
+    }
+    case uhdmif_stmt: vhdl_written_objects(any_cast<const if_stmt*>(st)->VpiStmt(), out); return;
+    case uhdmif_else:
+        vhdl_written_objects(any_cast<const if_else*>(st)->VpiStmt(), out);
+        vhdl_written_objects(any_cast<const if_else*>(st)->VpiElseStmt(), out);
+        return;
+    case uhdmcase_stmt: {
+        auto cs = any_cast<const case_stmt*>(st);
+        if (cs->Case_items())
+            for (auto ci : *cs->Case_items()) vhdl_written_objects(ci->Stmt(), out);
+        return;
+    }
+    case uhdmfor_stmt: vhdl_written_objects(any_cast<const for_stmt*>(st)->VpiStmt(), out); return;
+    case uhdmwhile_stmt: vhdl_written_objects(any_cast<const while_stmt*>(st)->VpiStmt(), out); return;
+    default:
+        out.insert(nullptr);   // a call (procedure outputs), ...: unknown targets
+        return;
+    }
+}
+
+// True when an expression or statement under `x` reads an unpacked-array
+// variable (a process-local memory).
+static bool vhdl_reads_array_variable(const any* x, int depth = 0) {
+    if (!x || depth > 64) return false;
+    if (auto r = dynamic_cast<const UHDM::ref_obj*>(x))
+        if (r->Actual_group() && r->Actual_group()->UhdmType() == uhdmarray_var) return true;
+    if (auto b = dynamic_cast<const UHDM::bit_select*>(x)) {
+        if (b->Actual_group() && b->Actual_group()->UhdmType() == uhdmarray_var) return true;
+        return vhdl_reads_array_variable(b->VpiIndex(), depth + 1);
+    }
+    if (auto vs = dynamic_cast<const UHDM::var_select*>(x)) {
+        if (vs->Actual_group() && vs->Actual_group()->UhdmType() == uhdmarray_var) return true;
+        if (vs->Exprs())
+            for (auto e : *vs->Exprs())
+                if (vhdl_reads_array_variable(e, depth + 1)) return true;
+        return false;
+    }
+    if (auto hp = dynamic_cast<const UHDM::hier_path*>(x)) {
+        if (hp->Path_elems())
+            for (auto e : *hp->Path_elems())
+                if (vhdl_reads_array_variable(e, depth + 1)) return true;
+        return false;
+    }
+    if (auto op = dynamic_cast<const operation*>(x)) {
+        if (op->Operands())
+            for (auto o : *op->Operands())
+                if (vhdl_reads_array_variable(o, depth + 1)) return true;
+        return false;
+    }
+    if (auto tc = dynamic_cast<const UHDM::tf_call*>(x)) {
+        if (tc->Tf_call_args())
+            for (auto a : *tc->Tf_call_args())
+                if (vhdl_reads_array_variable(a, depth + 1)) return true;
+        return false;
+    }
+    switch (x->UhdmType()) {
+    case uhdmassignment:
+        return vhdl_reads_array_variable(any_cast<const assignment*>(x)->Rhs(), depth + 1);
+    case uhdmbegin:
+    case uhdmnamed_begin: {
+        const VectorOfany* v = x->UhdmType() == uhdmbegin ? any_cast<const UHDM::begin*>(x)->Stmts()
+                                                          : any_cast<const named_begin*>(x)->Stmts();
+        if (v)
+            for (auto s : *v)
+                if (vhdl_reads_array_variable(s, depth + 1)) return true;
+        return false;
+    }
+    case uhdmif_stmt: {
+        auto i = any_cast<const if_stmt*>(x);
+        return vhdl_reads_array_variable(i->VpiCondition(), depth + 1) ||
+               vhdl_reads_array_variable(i->VpiStmt(), depth + 1);
+    }
+    case uhdmif_else: {
+        auto i = any_cast<const if_else*>(x);
+        return vhdl_reads_array_variable(i->VpiCondition(), depth + 1) ||
+               vhdl_reads_array_variable(i->VpiStmt(), depth + 1) ||
+               vhdl_reads_array_variable(i->VpiElseStmt(), depth + 1);
+    }
+    case uhdmcase_stmt: {
+        auto cs = any_cast<const case_stmt*>(x);
+        if (vhdl_reads_array_variable(cs->VpiCondition(), depth + 1)) return true;
+        if (cs->Case_items())
+            for (auto ci : *cs->Case_items())
+                if (vhdl_reads_array_variable(ci->Stmt(), depth + 1)) return true;
+        return false;
+    }
+    default:
+        return false;
+    }
+}
+
+// A VHDL clocked process whose block is `if <edge> then C end if; S...`, the
+// statements S neither writing a variable nor waiting.  Builds the clocked
+// process (the declarations and the edge `if`, which lower_vhdl_edge_process
+// recognises) and the combinational one (S, as an always_comb); `full_body`
+// is the original block, against which the variables are classified.
+static bool vhdl_split_edge_process(const process_stmt* p, UHDM::Serializer* ser,
+                                    const process_stmt*& clocked, const process_stmt*& comb,
+                                    const any*& full_body) {
+    if (!p || !ser || p->VpiType() != vpiAlways || !p->Stmt()) return false;
+    const any* outer = p->Stmt();
+    const event_control* ec = nullptr;
+    if (outer->VpiType() == vpiEventControl) {
+        ec = any_cast<const event_control*>(outer);
+        outer = ec->Stmt();
+    }
+    if (!outer || outer->VpiType() != vpiBegin) return false;
+    auto blk = any_cast<const UHDM::begin*>(outer);
+    if (!blk->Stmts() || blk->Stmts()->size() < 2) return false;
+    const any* first = (*blk->Stmts())[0];
+    if (first->VpiType() != vpiIf && first->VpiType() != vpiIfElse) return false;
+    // The edge `if` and the statements after it must drive DIFFERENT
+    // objects: `if aclr = '1' then r <= '0'; end if;` after the edge `if`
+    // overrides the register asynchronously (GhdlSynth synth179 repro1), and
+    // split it was a second driver.  A process-local memory read after the
+    // edge `if` is not supported either (GhdlSynth subprg02).
+    std::set<const any*> clocked_writes;
+    vhdl_written_objects(first, clocked_writes);
+    for (size_t i = 1; i < blk->Stmts()->size(); i++) {
+        const any* x = (*blk->Stmts())[i];
+        if (vhdl_has_wait(x) || vhdl_writes_variable(x) || vhdl_reads_array_variable(x)) return false;
+        std::set<const any*> w;
+        vhdl_written_objects(x, w);
+        if (w.count(nullptr)) return false;
+        for (auto o : w)
+            if (clocked_writes.count(o)) return false;
+    }
+    auto set_loc = [](any* o, const any* loc) {
+        o->VpiFile(loc->VpiFile()); o->VpiLineNo(loc->VpiLineNo()); o->VpiColumnNo(loc->VpiColumnNo());
+        o->VpiEndLineNo(loc->VpiEndLineNo()); o->VpiEndColumnNo(loc->VpiEndColumnNo());
+    };
+    // The clocked half: `always @(<same events>) begin <decls> <edge if> end`.
+    UHDM::always* ca = ser->MakeAlways();
+    ca->VpiAlwaysType(vpiAlways);
+    ca->VpiParent(const_cast<any*>(p->VpiParent()));
+    set_loc(ca, p);
+    UHDM::begin* cb = ser->MakeBegin();
+    if (blk->Variables()) {
+        UHDM::VectorOfvariables* vars = ser->MakeVariablesVec();
+        for (auto v : *blk->Variables()) vars->push_back(v);
+        cb->Variables(vars);
+    }
+    UHDM::VectorOfany* cs = ser->MakeAnyVec();
+    cs->push_back(const_cast<any*>(first));
+    cb->Stmts(cs);
+    set_loc(cb, blk);
+    if (ec) {
+        UHDM::event_control* nec = ser->MakeEvent_control();
+        nec->VpiCondition(const_cast<any*>(ec->VpiCondition()));
+        nec->Stmt(cb);
+        cb->VpiParent(nec);
+        nec->VpiParent(ca);
+        set_loc(nec, ec);
+        ca->Stmt(nec);
+    } else {
+        cb->VpiParent(ca);
+        ca->Stmt(cb);
+    }
+    if (!lower_vhdl_edge_process(ca, ser)) return false;
+    // The combinational half.
+    UHDM::always* aa = ser->MakeAlways();
+    aa->VpiAlwaysType(vpiAlwaysComb);
+    aa->VpiParent(const_cast<any*>(p->VpiParent()));
+    set_loc(aa, p);
+    UHDM::begin* ab = ser->MakeBegin();
+    UHDM::VectorOfany* as = ser->MakeAnyVec();
+    for (size_t i = 1; i < blk->Stmts()->size(); i++) as->push_back((*blk->Stmts())[i]);
+    ab->Stmts(as);
+    ab->VpiParent(aa);
+    set_loc(ab, blk);
+    aa->Stmt(ab);
+    clocked = ca;
+    comb = aa;
+    full_body = blk;
+    return true;
+}
+
 static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::Serializer* ser) {
     if (!p || !ser || p->VpiType() != vpiAlways || !p->Stmt()) return nullptr;
-    // SystemVerilog's wait(c) is a LEVEL wait; only VHDL's `wait until` is an edge.
-    if (p->Stmt()->VpiType() != vpiEventControl)
-        return is_vhdl_source(p) ? lower_vhdl_wait_process(p, ser) : nullptr;
-    auto ec = any_cast<const event_control*>(p->Stmt());
-    const any* body = single_stmt(ec->Stmt());
+    // `ec` is the process's event control, or -- for a CONCURRENT conditional
+    // assignment `q <= d when rising_edge(clk);`, which Surelog hands over as
+    // `always if (rising_edge(clk)) q = d;` with no event control at all --
+    // the process statement itself.  Either way the body is the edge `if`.
+    const any* ec = p->Stmt();
+    const any* ec_body = nullptr;
+    if (p->Stmt()->VpiType() == vpiEventControl) {
+        ec_body = any_cast<const event_control*>(p->Stmt())->Stmt();
+    } else {
+        if (!is_vhdl_source(p)) return nullptr;
+        // SystemVerilog's wait(c) is a LEVEL wait; only VHDL's `wait until` is an edge.
+        if (const process_stmt* w = lower_vhdl_wait_process(p, ser)) return w;
+        int t = single_stmt(p->Stmt()) ? single_stmt(p->Stmt())->VpiType() : 0;
+        if (t != vpiIf && t != vpiIfElse) return nullptr;
+        ec_body = p->Stmt();
+    }
+    const any* body = single_stmt(ec_body);
     if (!body) return nullptr;
     // The process's own declarations (`variable mem : mem_type;`) live on the
     // blocks single_stmt() unwraps; the lowered body must keep them, or every
     // process variable is an unknown signal (GHDL mem01 sram01: "Could not
     // find wire 'mem' for bit select").
     std::vector<UHDM::variables*> decls;
-    for (const any* st = ec->Stmt(); st && st != body && st->VpiType() == vpiBegin;) {
+    for (const any* st = ec_body; st && st != body && st->VpiType() == vpiBegin;) {
         auto b = any_cast<const UHDM::begin*>(st);
         if (b->Variables())
             for (auto v : *b->Variables()) decls.push_back(v);
@@ -5829,8 +6117,8 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
     };
     const any* clk = nullptr; bool clk_pos = true;
     const any* clocked = nullptr;               // the statements run at the edge
-    const any* rst = nullptr; bool rst_pos = true;
-    const UHDM::if_else* reset_if = nullptr;
+    std::vector<const UHDM::if_else*> reset_arms;              // the async arms, in order
+    std::vector<std::pair<const any*, bool>> reset_sigs;        // each arm's signal, posedge?
     // `if (rest) S` for an edge ANDed with other terms (GHDL dff03 dff02:
     // `if rising_edge (clk) and en1 = '1' then`).
     auto guarded = [&](const if_stmt* is, const any* rest) -> const any* {
@@ -5850,52 +6138,78 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
         clk = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
         clocked = guarded(is, rest);
     } else if (body->VpiType() == vpiIfElse) {
-        reset_if = any_cast<const UHDM::if_else*>(body);
-        const any* els = single_stmt(reset_if->VpiElseStmt());
-        if (!els || els->VpiType() != vpiIf) return nullptr;
-        auto is = any_cast<const if_stmt*>(els);
-        const any* rest = nullptr;
-        auto fc = vhdl_edge_in_condition(is->VpiCondition(), clk_pos, rest, ser);
-        if (!fc) return nullptr;
-        clk = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
-        clocked = guarded(is, rest);
-        // The reset test: `rst = '1'` / `rst = '0'` (either operand order),
-        // or VHDL-2008's implicit condition `if rst then` / `if not rst then`
-        // (possibly under an explicit `??`), which Surelog hands over as the
-        // bare signal.  Missing the bare form left the process combinational
-        // and inlined IEEE rising_edge's body (GHDL issue1977: "Could not
-        // find wire 'cvt_to_x01'").
-        const any* c = reset_if->VpiCondition();
-        if (!c) return nullptr;
-        bool bare_neg = false;
+        // `if a1 then A1 elsif a2 then A2 ... elsif <edge> then B end if`:
+        // every arm before the edge is an asynchronous control (a reset, a
+        // set, GHDL dff08's `en = '0'`) and joins the event list (#2027).
+        const any* cur = body;
         for (;;) {
-            if (c->VpiType() != vpiOperation) break;
-            auto u = any_cast<const operation*>(c);
-            int ut = u->VpiOpType();
-            if ((ut != vpiConditionOperatorOp && ut != vpiNotOp && ut != vpiBitNegOp) ||
-                !u->Operands() || u->Operands()->size() != 1) break;
-            if (ut != vpiConditionOperatorOp) bare_neg = !bare_neg;
-            c = (*u->Operands())[0];
+            auto ie = any_cast<const UHDM::if_else*>(cur);
+            reset_arms.push_back(ie);
+            const any* els = single_stmt(ie->VpiElseStmt());
+            if (!els) return nullptr;
+            if (els->VpiType() == vpiIfElse) { cur = els; continue; }
+            if (els->VpiType() != vpiIf) return nullptr;
+            auto is = any_cast<const if_stmt*>(els);
+            const any* rest = nullptr;
+            auto fc = vhdl_edge_in_condition(is->VpiCondition(), clk_pos, rest, ser);
+            if (!fc) return nullptr;
+            clk = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
+            clocked = guarded(is, rest);
+            break;
         }
-        if (c->VpiType() == vpiRefObj || c->VpiType() == vpiNet || c->VpiType() == vpiBitSelect) {
-            rst_pos = !bare_neg;
-            rst = c;
-        } else {
-        c = reset_if->VpiCondition();
-        if (c->VpiType() != vpiOperation) return nullptr;
-        auto op = any_cast<const operation*>(c);
-        if (op->VpiOpType() != vpiEqOp || !op->Operands() || op->Operands()->size() != 2) return nullptr;
-        const any* o0 = (*op->Operands())[0];
-        const any* o1 = (*op->Operands())[1];
-        if (o0->VpiType() == vpiConstant) std::swap(o0, o1);
-        if (o1->VpiType() != vpiConstant || o0->VpiType() == vpiConstant) return nullptr;
-        std::string v(any_cast<const constant*>(o1)->VpiValue());
-        auto colon = v.find(':');
-        std::string digits = colon == std::string::npos ? v : v.substr(colon + 1);
-        if (digits == "1") rst_pos = true;
-        else if (digits == "0") rst_pos = false;
-        else return nullptr;
-        rst = o0;
+        // Each arm's test: `rst = '1'` / `rst = '0'` / `rst /= '1'` (either
+        // operand order), or VHDL-2008's implicit condition `if rst then` /
+        // `if not rst then` (possibly under an explicit `??`), which Surelog
+        // hands over as the bare signal.  Missing the bare form left the
+        // process combinational and inlined IEEE rising_edge's body (GHDL
+        // issue1977: "Could not find wire 'cvt_to_x01'").
+        for (auto arm : reset_arms) {
+            const any* c = arm->VpiCondition();
+            if (!c) return nullptr;
+            // An arm that does nothing (`if en = '0' then null;`, GHDL dff08)
+            // is not a set or a reset: it GATES the arms after it, and GHDL
+            // builds `rst and en` as the reset and `en` as a clock enable.
+            // Not lowered yet: refuse rather than make `en` an async control.
+            {
+                const any* a = single_stmt(arm->VpiStmt());
+                if (!a || a->VpiType() == vpiNullStmt) return nullptr;
+                if (a->VpiType() == vpiBegin) {
+                    auto b = any_cast<const UHDM::begin*>(a);
+                    if (!b->Stmts() || b->Stmts()->empty()) return nullptr;
+                }
+            }
+            bool bare_neg = false;
+            for (;;) {
+                if (c->VpiType() != vpiOperation) break;
+                auto u = any_cast<const operation*>(c);
+                int ut = u->VpiOpType();
+                if ((ut != vpiConditionOperatorOp && ut != vpiNotOp && ut != vpiBitNegOp) ||
+                    !u->Operands() || u->Operands()->size() != 1) break;
+                if (ut != vpiConditionOperatorOp) bare_neg = !bare_neg;
+                c = (*u->Operands())[0];
+            }
+            if (c->VpiType() == vpiRefObj || c->VpiType() == vpiNet || c->VpiType() == vpiBitSelect) {
+                reset_sigs.push_back({c, !bare_neg});
+                continue;
+            }
+            c = arm->VpiCondition();
+            if (c->VpiType() != vpiOperation) return nullptr;
+            auto op = any_cast<const operation*>(c);
+            bool ne = op->VpiOpType() == vpiNeqOp;
+            if ((op->VpiOpType() != vpiEqOp && !ne) || !op->Operands() || op->Operands()->size() != 2)
+                return nullptr;
+            const any* o0 = (*op->Operands())[0];
+            const any* o1 = (*op->Operands())[1];
+            if (o0->VpiType() == vpiConstant) std::swap(o0, o1);
+            if (o1->VpiType() != vpiConstant || o0->VpiType() == vpiConstant) return nullptr;
+            std::string v(any_cast<const constant*>(o1)->VpiValue());
+            auto colon = v.find(':');
+            std::string digits = colon == std::string::npos ? v : v.substr(colon + 1);
+            bool pos;
+            if (digits == "1") pos = true;
+            else if (digits == "0") pos = false;
+            else return nullptr;
+            reset_sigs.push_back({o0, ne ? !pos : pos});
         }
     } else {
         return nullptr;
@@ -5921,7 +6235,7 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
         blk->VpiEndLineNo(ec->VpiEndLineNo()); blk->VpiEndColumnNo(ec->VpiEndColumnNo());
         return blk;
     };
-    if (!rst) {
+    if (reset_arms.empty()) {
         nec->VpiCondition(clk_edge);
         nec->Stmt(keep_decls(const_cast<any*>(clocked)));
     } else {
@@ -5929,18 +6243,25 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
         ev->VpiOpType(vpiEventOrOp);
         UHDM::VectorOfany* v = ser->MakeAnyVec();
         v->push_back(clk_edge);
-        v->push_back(make_edge(rst, rst_pos, ec));
+        for (auto& rs : reset_sigs) v->push_back(make_edge(rs.first, rs.second, ec));
         ev->Operands(v);
         ev->VpiFile(ec->VpiFile()); ev->VpiLineNo(ec->VpiLineNo()); ev->VpiColumnNo(ec->VpiColumnNo());
         nec->VpiCondition(ev);
-        UHDM::if_else* ie = ser->MakeIf_else();
-        ie->VpiCondition(const_cast<expr*>(reset_if->VpiCondition()));
-        ie->VpiStmt(const_cast<any*>(reset_if->VpiStmt()));
-        ie->VpiElseStmt(const_cast<any*>(clocked));
-        ie->VpiParent(nec);
-        ie->VpiFile(reset_if->VpiFile()); ie->VpiLineNo(reset_if->VpiLineNo()); ie->VpiColumnNo(reset_if->VpiColumnNo());
-        ie->VpiEndLineNo(reset_if->VpiEndLineNo()); ie->VpiEndColumnNo(reset_if->VpiEndColumnNo());
-        nec->Stmt(keep_decls(ie));
+        // The arms again, the last one's else now the clocked statements.
+        any* chain = const_cast<any*>(clocked);
+        for (size_t k = reset_arms.size(); k-- > 0;) {
+            const UHDM::if_else* arm = reset_arms[k];
+            UHDM::if_else* ie = ser->MakeIf_else();
+            ie->VpiCondition(const_cast<expr*>(arm->VpiCondition()));
+            ie->VpiStmt(const_cast<any*>(arm->VpiStmt()));
+            ie->VpiElseStmt(chain);
+            chain->VpiParent(ie);
+            ie->VpiFile(arm->VpiFile()); ie->VpiLineNo(arm->VpiLineNo()); ie->VpiColumnNo(arm->VpiColumnNo());
+            ie->VpiEndLineNo(arm->VpiEndLineNo()); ie->VpiEndColumnNo(arm->VpiEndColumnNo());
+            chain = ie;
+        }
+        chain->VpiParent(nec);
+        nec->Stmt(keep_decls(chain));
     }
     UHDM::always* np = ser->MakeAlways();
     np->VpiAlwaysType(vpiAlways);

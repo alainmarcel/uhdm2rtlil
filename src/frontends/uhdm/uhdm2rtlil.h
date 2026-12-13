@@ -1612,6 +1612,7 @@ struct UhdmImporter {
     // The process body whose static locals import_always_ff promoted first.
     const UHDM::any* early_promoted_stmt_ = nullptr;
     const UHDM::any* early_body_ = nullptr;   // the body read_before_write() scans
+    const UHDM::any* vhdl_split_full_body_ = nullptr;  // a split VHDL process's whole block (#2027)
 
     // Process-specific import functions
     void import_always_ff(const UHDM::process_stmt* uhdm_process, RTLIL::Process* yosys_proc);
