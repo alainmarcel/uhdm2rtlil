@@ -31,3 +31,61 @@
 # ---- LRM synthesizable-subset coverage (2026-11-15, sv_lrm_coverage.py) ----
 # No other frontend can be the reference for these, so test_structural.ys
 # proves the values; each entry is a measured read_uhdm defect.
+
+# ---- mixed-language + VHDL-2008/2019 campaign (2026-12-13) -------------
+# Each test's reference is checked independently (nvc values for the VHDL
+# tests; GHDL's synthesis of the VHDL core, or read_slang of the SV core with
+# the VHDL wrapper validated through GHDL, for the mixed ones); every entry
+# below is a measured read_uhdm defect.  Details: the test's own comments.
+# wrong value: an SV instance ARRAY of a VHDL entity (bitop_core #(.W(2)) u [3:0] (...)) leaves its outputs undriven: check -assert reports n[7:0] undriven
+mixed_sv_inst_array_vhdl_nand
+# wrong value: a POSITIONAL parameter override on a VHDL entity (mul_core #(4) u3 (a, b, p3)) is dropped: u3 elaborates at the default W=3 ('Resizing cell port u3.a from 4 bits to 3 bits'), miter fails
+mixed_sv_xor3_vhdl_mul
+# wrong value: every rev(...) call evaluates to 8'h00 (u.crc_in and crc_out are constant 0, all inputs unobservable): a package function over an UNCONSTRAINED formal (`variable r : std_logic_vector(v'range); for i in v'range loop r(i) := v(v'high + v'low - i);`) returns 0
+mixed_vhdl_function_rev_sv_crc
+# wrong value: output sat[5:0] is constant x (co_audit CONST) -- the formal-element association `sat(0) => sat(i)` (one bit of a vector formal) on each generated instance of the SV core is dropped
+mixed_vhdl_inst_array_sv_nibble
+# wrong value: `wide <= (12 downto 6 => req, others => '0')` imports as `wide = {3'0, req[0] x7, 6'0}`: a vector-valued range choice in an aggregate replicates bit 0 instead of placing the vector (req=0010000 -> gnt differs from read_slang)
+mixed_vhdl_others_agg_sv_prio
+# wrong value: check -assert: u.u.a / u.u.b undriven -- `p <= (1 => a, 0 => b)` on an array-of-vector signal, then `a => p(1), b => p(0)` in the SV core's port map
+mixed_vhdl_pkg_generic_sv_alu
+# wrong value: a=1 b=-32 (6'b100000): p=12'h020 (unsigned product), read_slang/core gives 12'hfe0 -- the SV core's `input logic signed` ports lose their signedness when the module is bound from a VHDL component with std_logic_vector ports (the same core read alone from SV is right)
+mixed_vhdl_signed_cast_sv_mult
+# wrong value: output y is constant x: the FORMAL-side type conversions `signed(y) => ys` (on the SV component) and `std_logic_vector(ys) => y` (on the VHDL entity) are dropped, clamp_mid.ys is undriven
+mixed_vhdl_unsigned_ports_sv_cmpsel
+# wrong value: y <= (a, c, b) with a=001 b=00 c=0 gives y=010000, nvc (and GHDL 4.1) give 001000; a=100 c=1 b=00 gives 000100 vs 100100 (a(2) unobservable); the ranged-choice aggregate z is right
+vhdl08_aggregate_slices
+# wrong value: case? with '-' choices: req=0010 sel=0 gives idx=00 vld=0, nvc gives idx=01 vld=1
+vhdl08_case_q_dontcare
+# wrong value: a=b=c=0 v=0000 gives n=000, nvc gives n=100; n is 000 for every v (v unobservable)
+vhdl08_cond_conv_explicit
+# wrong value: check -assert: p[0] / p[1] undriven, so e (= p(0) xor p(1), a signal of type p'element) is constant 0; nvc: a=0000 b=0001 gives e=01
+vhdl08_element_subtype_attr
+# wrong value: every output is constant 0 (all inputs UNOBS): a=0000 b=0001 gives d=00000, nvc gives d=11111 (p=fa*fb also 0 everywhere)
+vhdl08_fixed_sfixed_mult
+# wrong value: every output is constant 0 (all inputs UNOBS): a=0000 b=0001 gives s=000000 r=000, nvc gives s=000010 r=000
+vhdl08_fixed_ufixed_add
+# wrong value: a=0000 b=0001 gives z=0000, nvc gives z=1000 (z[3:1] constant 0): the second instance `rot3 is new rotk generic map (K => 3)` computes the wrong rotation
+vhdl08_generic_subprogram
+# wrong value: umin/umax/smin/smax constant 0: a=0000 b=0001 gives umax=0000 smax=0000, nvc gives 0001 0001 (the integer maximum in imax is right)
+vhdl08_minimum_maximum
+# wrong value: select? with '-' choices inside a process: req=0010 d=00 gives idx=00, nvc gives idx=01
+vhdl08_select_q_in_process
+# wrong value: a=0000 gives y4=0001 y6=0000 y8=0001, nvc gives y4=1101 y6=0010 y8=1011 (outputs [3:1] constant 0): conditional expressions in constant / variable initial values (`constant K : natural := 3 when W > 4 else 5;`) are lost
+vhdl19_cond_expr_init
+# wrong value: a=1111 b=1111 s=11 gives y=0001, nvc gives y=1111 (y[3:1] constant 0): a VHDL-2019 conditional expression in a return statement keeps only some arms
+vhdl19_cond_expr_return
+# wrong value: power-up value lost: q at step 1 is not 0110 (nvc: INIT q=0110); register r has no init attribute.  Values after the first reset are right
+vhdl19_cond_expr_signal_init
+# wrong value: a=0000 b=0000 gives y=0001, nvc (and GHDL 7) give y=0101; y[3:1] constant 0
+vhdl19_final_semicolon_ports
+# wrong value: a=0000 b=0010 gives y=0101, nvc gives y=0111: the sum is lost, only the xor "0101" remains (y constant 0101)
+vhdl19_func_return_named
+# wrong value: a=000 b=000 gives y=000 z=000, nvc gives y=001 z=001; outputs constant 0 (inputs UNOBS); warnings "Unsupported expression type: attribute_name ('low / 'high / 'val)"
+vhdl19_generic_type_class
+# wrong value: check -assert: wire \s is used but has no driver -- `signal s : unsigned := x"a5";` (VHDL-2019 constraint inferred from the initial value) loses its value; nvc a=00000000 gives y=10100101
+vhdl19_inferred_constraint
+# wrong value: a=0000 b=0001 gives z=0000, nvc gives z=0001; all outputs constant 0 (inputs UNOBS): integer arithmetic above 2**31 (VHDL-2019 64-bit integer) is truncated
+vhdl19_integer64
+# wrong value: a=0000 b=0011 gives y=0000 n=000, nvc (and GHDL 7) give y=0000 n=001: the early `return;` inside a for loop of a procedure is not honoured (and clip's early return)
+vhdl19_proc_empty_return

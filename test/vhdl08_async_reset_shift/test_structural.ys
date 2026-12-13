@@ -1,0 +1,14 @@
+# Expected values are nvc's (1.23.1), 24 clock cycles, from:
+#   nvc --std=2008 -a dut.vhd tb_nvc.vhd -e tb_nvc -r
+# Row k of the testbench (inputs before edge k, outputs after it) is
+# -set-at k+1 (inputs) / -set-at k+2 (nvc's outputs); cycle 0 asserts the reset.
+# Every input is pinned from a zero state, so the trace is unique: -verify
+# fails with "found no model" unless the netlist reproduces nvc's outputs.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl08_async_reset_shift
+proc; flatten; opt
+check -assert
+# async2sync makes the reset visible combinationally in the step where it is
+# applied, so the output reported just before a mid-trace reset is not checked.
+async2sync
+sat -verify -seq 25 -set-init-zero -set-at 1 rst 1'b1 -set-at 1 dir 1'b1 -set-at 1 si 1'b0 -set-at 2 q 4'b1001 -set-at 2 rst 1'b0 -set-at 2 dir 1'b1 -set-at 2 si 1'b0 -set-at 3 q 4'b0010 -set-at 3 rst 1'b0 -set-at 3 dir 1'b1 -set-at 3 si 1'b1 -set-at 4 q 4'b0101 -set-at 4 rst 1'b0 -set-at 4 dir 1'b0 -set-at 4 si 1'b1 -set-at 5 q 4'b1010 -set-at 5 rst 1'b0 -set-at 5 dir 1'b1 -set-at 5 si 1'b1 -set-at 6 q 4'b0101 -set-at 6 rst 1'b0 -set-at 6 dir 1'b0 -set-at 6 si 1'b0 -set-at 7 q 4'b0010 -set-at 7 rst 1'b0 -set-at 7 dir 1'b0 -set-at 7 si 1'b0 -set-at 8 q 4'b0001 -set-at 8 rst 1'b0 -set-at 8 dir 1'b0 -set-at 8 si 1'b1 -set-at 9 q 4'b1000 -set-at 9 rst 1'b0 -set-at 9 dir 1'b0 -set-at 9 si 1'b1 -set-at 10 q 4'b1100 -set-at 10 rst 1'b0 -set-at 10 dir 1'b0 -set-at 10 si 1'b1 -set-at 11 q 4'b1110 -set-at 11 rst 1'b0 -set-at 11 dir 1'b1 -set-at 11 si 1'b1 -set-at 12 q 4'b1101 -set-at 12 rst 1'b0 -set-at 12 dir 1'b1 -set-at 12 si 1'b0 -set-at 13 q 4'b1010 -set-at 13 rst 1'b0 -set-at 13 dir 1'b1 -set-at 13 si 1'b0 -set-at 14 rst 1'b1 -set-at 14 dir 1'b1 -set-at 14 si 1'b0 -set-at 15 q 4'b1001 -set-at 15 rst 1'b0 -set-at 15 dir 1'b1 -set-at 15 si 1'b1 -set-at 16 q 4'b0011 -set-at 16 rst 1'b0 -set-at 16 dir 1'b0 -set-at 16 si 1'b0 -set-at 17 q 4'b0001 -set-at 17 rst 1'b0 -set-at 17 dir 1'b1 -set-at 17 si 1'b0 -set-at 18 q 4'b0010 -set-at 18 rst 1'b0 -set-at 18 dir 1'b0 -set-at 18 si 1'b1 -set-at 19 q 4'b1001 -set-at 19 rst 1'b0 -set-at 19 dir 1'b1 -set-at 19 si 1'b0 -set-at 20 q 4'b0010 -set-at 20 rst 1'b0 -set-at 20 dir 1'b1 -set-at 20 si 1'b1 -set-at 21 q 4'b0101 -set-at 21 rst 1'b0 -set-at 21 dir 1'b0 -set-at 21 si 1'b0 -set-at 22 q 4'b0010 -set-at 22 rst 1'b0 -set-at 22 dir 1'b1 -set-at 22 si 1'b1 -set-at 23 q 4'b0101 -set-at 23 rst 1'b0 -set-at 23 dir 1'b1 -set-at 23 si 1'b0 -set-at 24 q 4'b1010 -set-at 24 rst 1'b0 -set-at 24 dir 1'b0 -set-at 24 si 1'b0 -set-at 25 q 4'b0101

@@ -1,0 +1,18 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 1
+
+  portwidth: a signal connected to a wider port
+    1. vhdl08_generic_type_entity.m1.b  [truncated]
+        32 bits wide, connected to the 3-bit input port m1.b: its upper 29 bits do not reach the
+        port
+
+Summary
+  rule           violations   waived
+  portwidth               1        0
+  total                   1        0
+==== end of checkrtl report ====

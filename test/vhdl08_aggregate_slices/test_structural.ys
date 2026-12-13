@@ -1,0 +1,83 @@
+# Expected values are nvc's (1.23.1), 64 input vectors, from:
+#   nvc --std=2008 -a dut.vhd tb_nvc.vhd -e tb_nvc -r
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl08_aggregate_slices
+proc; flatten; opt
+check -assert
+sat -verify -set a 3'b000 -set b 2'b00 -set c 1'b0 -prove y 6'b000000 -prove z 6'b000000
+sat -verify -set a 3'b000 -set b 2'b00 -set c 1'b1 -prove y 6'b000100 -prove z 6'b001101
+sat -verify -set a 3'b000 -set b 2'b01 -set c 1'b0 -prove y 6'b000001 -prove z 6'b000000
+sat -verify -set a 3'b000 -set b 2'b01 -set c 1'b1 -prove y 6'b000101 -prove z 6'b001101
+sat -verify -set a 3'b000 -set b 2'b10 -set c 1'b0 -prove y 6'b000010 -prove z 6'b110000
+sat -verify -set a 3'b000 -set b 2'b10 -set c 1'b1 -prove y 6'b000110 -prove z 6'b111101
+sat -verify -set a 3'b000 -set b 2'b11 -set c 1'b0 -prove y 6'b000011 -prove z 6'b110000
+sat -verify -set a 3'b000 -set b 2'b11 -set c 1'b1 -prove y 6'b000111 -prove z 6'b111101
+sat -verify -set a 3'b001 -set b 2'b00 -set c 1'b0 -prove y 6'b001000 -prove z 6'b000010
+sat -verify -set a 3'b001 -set b 2'b00 -set c 1'b1 -prove y 6'b001100 -prove z 6'b001111
+sat -verify -set a 3'b001 -set b 2'b01 -set c 1'b0 -prove y 6'b001001 -prove z 6'b000010
+sat -verify -set a 3'b001 -set b 2'b01 -set c 1'b1 -prove y 6'b001101 -prove z 6'b001111
+sat -verify -set a 3'b001 -set b 2'b10 -set c 1'b0 -prove y 6'b001010 -prove z 6'b110010
+sat -verify -set a 3'b001 -set b 2'b10 -set c 1'b1 -prove y 6'b001110 -prove z 6'b111111
+sat -verify -set a 3'b001 -set b 2'b11 -set c 1'b0 -prove y 6'b001011 -prove z 6'b110010
+sat -verify -set a 3'b001 -set b 2'b11 -set c 1'b1 -prove y 6'b001111 -prove z 6'b111111
+sat -verify -set a 3'b010 -set b 2'b00 -set c 1'b0 -prove y 6'b010000 -prove z 6'b000000
+sat -verify -set a 3'b010 -set b 2'b00 -set c 1'b1 -prove y 6'b010100 -prove z 6'b001101
+sat -verify -set a 3'b010 -set b 2'b01 -set c 1'b0 -prove y 6'b010001 -prove z 6'b000000
+sat -verify -set a 3'b010 -set b 2'b01 -set c 1'b1 -prove y 6'b010101 -prove z 6'b001101
+sat -verify -set a 3'b010 -set b 2'b10 -set c 1'b0 -prove y 6'b010010 -prove z 6'b110000
+sat -verify -set a 3'b010 -set b 2'b10 -set c 1'b1 -prove y 6'b010110 -prove z 6'b111101
+sat -verify -set a 3'b010 -set b 2'b11 -set c 1'b0 -prove y 6'b010011 -prove z 6'b110000
+sat -verify -set a 3'b010 -set b 2'b11 -set c 1'b1 -prove y 6'b010111 -prove z 6'b111101
+sat -verify -set a 3'b011 -set b 2'b00 -set c 1'b0 -prove y 6'b011000 -prove z 6'b000010
+sat -verify -set a 3'b011 -set b 2'b00 -set c 1'b1 -prove y 6'b011100 -prove z 6'b001111
+sat -verify -set a 3'b011 -set b 2'b01 -set c 1'b0 -prove y 6'b011001 -prove z 6'b000010
+sat -verify -set a 3'b011 -set b 2'b01 -set c 1'b1 -prove y 6'b011101 -prove z 6'b001111
+sat -verify -set a 3'b011 -set b 2'b10 -set c 1'b0 -prove y 6'b011010 -prove z 6'b110010
+sat -verify -set a 3'b011 -set b 2'b10 -set c 1'b1 -prove y 6'b011110 -prove z 6'b111111
+sat -verify -set a 3'b011 -set b 2'b11 -set c 1'b0 -prove y 6'b011011 -prove z 6'b110010
+sat -verify -set a 3'b011 -set b 2'b11 -set c 1'b1 -prove y 6'b011111 -prove z 6'b111111
+sat -verify -set a 3'b100 -set b 2'b00 -set c 1'b0 -prove y 6'b100000 -prove z 6'b000000
+sat -verify -set a 3'b100 -set b 2'b00 -set c 1'b1 -prove y 6'b100100 -prove z 6'b001101
+sat -verify -set a 3'b100 -set b 2'b01 -set c 1'b0 -prove y 6'b100001 -prove z 6'b000000
+sat -verify -set a 3'b100 -set b 2'b01 -set c 1'b1 -prove y 6'b100101 -prove z 6'b001101
+sat -verify -set a 3'b100 -set b 2'b10 -set c 1'b0 -prove y 6'b100010 -prove z 6'b110000
+sat -verify -set a 3'b100 -set b 2'b10 -set c 1'b1 -prove y 6'b100110 -prove z 6'b111101
+sat -verify -set a 3'b100 -set b 2'b11 -set c 1'b0 -prove y 6'b100011 -prove z 6'b110000
+sat -verify -set a 3'b100 -set b 2'b11 -set c 1'b1 -prove y 6'b100111 -prove z 6'b111101
+sat -verify -set a 3'b101 -set b 2'b00 -set c 1'b0 -prove y 6'b101000 -prove z 6'b000010
+sat -verify -set a 3'b101 -set b 2'b00 -set c 1'b1 -prove y 6'b101100 -prove z 6'b001111
+sat -verify -set a 3'b101 -set b 2'b01 -set c 1'b0 -prove y 6'b101001 -prove z 6'b000010
+sat -verify -set a 3'b101 -set b 2'b01 -set c 1'b1 -prove y 6'b101101 -prove z 6'b001111
+sat -verify -set a 3'b101 -set b 2'b10 -set c 1'b0 -prove y 6'b101010 -prove z 6'b110010
+sat -verify -set a 3'b101 -set b 2'b10 -set c 1'b1 -prove y 6'b101110 -prove z 6'b111111
+sat -verify -set a 3'b101 -set b 2'b11 -set c 1'b0 -prove y 6'b101011 -prove z 6'b110010
+sat -verify -set a 3'b101 -set b 2'b11 -set c 1'b1 -prove y 6'b101111 -prove z 6'b111111
+sat -verify -set a 3'b110 -set b 2'b00 -set c 1'b0 -prove y 6'b110000 -prove z 6'b000000
+sat -verify -set a 3'b110 -set b 2'b00 -set c 1'b1 -prove y 6'b110100 -prove z 6'b001101
+sat -verify -set a 3'b110 -set b 2'b01 -set c 1'b0 -prove y 6'b110001 -prove z 6'b000000
+sat -verify -set a 3'b110 -set b 2'b01 -set c 1'b1 -prove y 6'b110101 -prove z 6'b001101
+sat -verify -set a 3'b110 -set b 2'b10 -set c 1'b0 -prove y 6'b110010 -prove z 6'b110000
+sat -verify -set a 3'b110 -set b 2'b10 -set c 1'b1 -prove y 6'b110110 -prove z 6'b111101
+sat -verify -set a 3'b110 -set b 2'b11 -set c 1'b0 -prove y 6'b110011 -prove z 6'b110000
+sat -verify -set a 3'b110 -set b 2'b11 -set c 1'b1 -prove y 6'b110111 -prove z 6'b111101
+sat -verify -set a 3'b111 -set b 2'b00 -set c 1'b0 -prove y 6'b111000 -prove z 6'b000010
+sat -verify -set a 3'b111 -set b 2'b00 -set c 1'b1 -prove y 6'b111100 -prove z 6'b001111
+sat -verify -set a 3'b111 -set b 2'b01 -set c 1'b0 -prove y 6'b111001 -prove z 6'b000010
+sat -verify -set a 3'b111 -set b 2'b01 -set c 1'b1 -prove y 6'b111101 -prove z 6'b001111
+sat -verify -set a 3'b111 -set b 2'b10 -set c 1'b0 -prove y 6'b111010 -prove z 6'b110010
+sat -verify -set a 3'b111 -set b 2'b10 -set c 1'b1 -prove y 6'b111110 -prove z 6'b111111
+sat -verify -set a 3'b111 -set b 2'b11 -set c 1'b0 -prove y 6'b111011 -prove z 6'b110010
+sat -verify -set a 3'b111 -set b 2'b11 -set c 1'b1 -prove y 6'b111111 -prove z 6'b111111
+# ... and equivalent to GHDL's synthesis (ghdl_ref.v), port to port.
+rename vhdl08_aggregate_slices gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl08_aggregate_slices
+proc; flatten; opt
+rename vhdl08_aggregate_slices gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-def-inputs miter

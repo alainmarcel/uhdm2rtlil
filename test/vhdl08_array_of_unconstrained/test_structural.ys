@@ -1,0 +1,83 @@
+# Expected values are nvc's (1.23.1), 64 input vectors, from:
+#   nvc --std=2008 -a dut.vhd tb_nvc.vhd -e tb_nvc -r
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl08_array_of_unconstrained
+proc; flatten; opt
+check -assert
+sat -verify -set d 4'b0000 -set sel 2'b00 -prove y 2'b00
+sat -verify -set d 4'b0000 -set sel 2'b01 -prove y 2'b00
+sat -verify -set d 4'b0000 -set sel 2'b10 -prove y 2'b00
+sat -verify -set d 4'b0000 -set sel 2'b11 -prove y 2'b11
+sat -verify -set d 4'b0001 -set sel 2'b00 -prove y 2'b01
+sat -verify -set d 4'b0001 -set sel 2'b01 -prove y 2'b00
+sat -verify -set d 4'b0001 -set sel 2'b10 -prove y 2'b10
+sat -verify -set d 4'b0001 -set sel 2'b11 -prove y 2'b11
+sat -verify -set d 4'b0010 -set sel 2'b00 -prove y 2'b10
+sat -verify -set d 4'b0010 -set sel 2'b01 -prove y 2'b00
+sat -verify -set d 4'b0010 -set sel 2'b10 -prove y 2'b00
+sat -verify -set d 4'b0010 -set sel 2'b11 -prove y 2'b10
+sat -verify -set d 4'b0011 -set sel 2'b00 -prove y 2'b11
+sat -verify -set d 4'b0011 -set sel 2'b01 -prove y 2'b00
+sat -verify -set d 4'b0011 -set sel 2'b10 -prove y 2'b10
+sat -verify -set d 4'b0011 -set sel 2'b11 -prove y 2'b10
+sat -verify -set d 4'b0100 -set sel 2'b00 -prove y 2'b00
+sat -verify -set d 4'b0100 -set sel 2'b01 -prove y 2'b01
+sat -verify -set d 4'b0100 -set sel 2'b10 -prove y 2'b00
+sat -verify -set d 4'b0100 -set sel 2'b11 -prove y 2'b01
+sat -verify -set d 4'b0101 -set sel 2'b00 -prove y 2'b01
+sat -verify -set d 4'b0101 -set sel 2'b01 -prove y 2'b01
+sat -verify -set d 4'b0101 -set sel 2'b10 -prove y 2'b10
+sat -verify -set d 4'b0101 -set sel 2'b11 -prove y 2'b01
+sat -verify -set d 4'b0110 -set sel 2'b00 -prove y 2'b10
+sat -verify -set d 4'b0110 -set sel 2'b01 -prove y 2'b01
+sat -verify -set d 4'b0110 -set sel 2'b10 -prove y 2'b00
+sat -verify -set d 4'b0110 -set sel 2'b11 -prove y 2'b00
+sat -verify -set d 4'b0111 -set sel 2'b00 -prove y 2'b11
+sat -verify -set d 4'b0111 -set sel 2'b01 -prove y 2'b01
+sat -verify -set d 4'b0111 -set sel 2'b10 -prove y 2'b10
+sat -verify -set d 4'b0111 -set sel 2'b11 -prove y 2'b00
+sat -verify -set d 4'b1000 -set sel 2'b00 -prove y 2'b00
+sat -verify -set d 4'b1000 -set sel 2'b01 -prove y 2'b10
+sat -verify -set d 4'b1000 -set sel 2'b10 -prove y 2'b01
+sat -verify -set d 4'b1000 -set sel 2'b11 -prove y 2'b11
+sat -verify -set d 4'b1001 -set sel 2'b00 -prove y 2'b01
+sat -verify -set d 4'b1001 -set sel 2'b01 -prove y 2'b10
+sat -verify -set d 4'b1001 -set sel 2'b10 -prove y 2'b11
+sat -verify -set d 4'b1001 -set sel 2'b11 -prove y 2'b11
+sat -verify -set d 4'b1010 -set sel 2'b00 -prove y 2'b10
+sat -verify -set d 4'b1010 -set sel 2'b01 -prove y 2'b10
+sat -verify -set d 4'b1010 -set sel 2'b10 -prove y 2'b01
+sat -verify -set d 4'b1010 -set sel 2'b11 -prove y 2'b10
+sat -verify -set d 4'b1011 -set sel 2'b00 -prove y 2'b11
+sat -verify -set d 4'b1011 -set sel 2'b01 -prove y 2'b10
+sat -verify -set d 4'b1011 -set sel 2'b10 -prove y 2'b11
+sat -verify -set d 4'b1011 -set sel 2'b11 -prove y 2'b10
+sat -verify -set d 4'b1100 -set sel 2'b00 -prove y 2'b00
+sat -verify -set d 4'b1100 -set sel 2'b01 -prove y 2'b11
+sat -verify -set d 4'b1100 -set sel 2'b10 -prove y 2'b01
+sat -verify -set d 4'b1100 -set sel 2'b11 -prove y 2'b01
+sat -verify -set d 4'b1101 -set sel 2'b00 -prove y 2'b01
+sat -verify -set d 4'b1101 -set sel 2'b01 -prove y 2'b11
+sat -verify -set d 4'b1101 -set sel 2'b10 -prove y 2'b11
+sat -verify -set d 4'b1101 -set sel 2'b11 -prove y 2'b01
+sat -verify -set d 4'b1110 -set sel 2'b00 -prove y 2'b10
+sat -verify -set d 4'b1110 -set sel 2'b01 -prove y 2'b11
+sat -verify -set d 4'b1110 -set sel 2'b10 -prove y 2'b01
+sat -verify -set d 4'b1110 -set sel 2'b11 -prove y 2'b00
+sat -verify -set d 4'b1111 -set sel 2'b00 -prove y 2'b11
+sat -verify -set d 4'b1111 -set sel 2'b01 -prove y 2'b11
+sat -verify -set d 4'b1111 -set sel 2'b10 -prove y 2'b11
+sat -verify -set d 4'b1111 -set sel 2'b11 -prove y 2'b00
+# ... and equivalent to GHDL's synthesis (ghdl_ref.v), port to port.
+rename vhdl08_array_of_unconstrained gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl08_array_of_unconstrained
+proc; flatten; opt
+rename vhdl08_array_of_unconstrained gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-def-inputs miter

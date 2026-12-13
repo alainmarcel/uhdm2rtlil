@@ -1,0 +1,22 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 2
+
+  undriven: a signal that is read but has no driver
+    1. vhdl08_element_subtype_attr.p  [undriven]  dut.vhd:14.10-14.11
+        2 of 2 array elements have no driver (4 bits): [0-1]
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. vhdl08_element_subtype_attr.p  [unused]
+        wire is never used (1 bit) [same net as \a [2]]
+
+Summary
+  rule           violations   waived
+  undriven                1        0
+  unused                  1        0
+  total                   2        0
+==== end of checkrtl report ====

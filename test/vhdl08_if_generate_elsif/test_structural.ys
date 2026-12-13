@@ -1,0 +1,35 @@
+# Expected values are nvc's (1.23.1), 16 input vectors, from:
+#   nvc --std=2008 -a dut.vhd tb_nvc.vhd -e tb_nvc -r
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl08_if_generate_elsif
+proc; flatten; opt
+check -assert
+sat -verify -set a 2'b00 -set b 2'b00 -prove y0 2'b00 -prove y1 2'b00 -prove y2 2'b00
+sat -verify -set a 2'b00 -set b 2'b01 -prove y0 2'b00 -prove y1 2'b01 -prove y2 2'b01
+sat -verify -set a 2'b00 -set b 2'b10 -prove y0 2'b00 -prove y1 2'b10 -prove y2 2'b10
+sat -verify -set a 2'b00 -set b 2'b11 -prove y0 2'b00 -prove y1 2'b11 -prove y2 2'b11
+sat -verify -set a 2'b01 -set b 2'b00 -prove y0 2'b00 -prove y1 2'b01 -prove y2 2'b01
+sat -verify -set a 2'b01 -set b 2'b01 -prove y0 2'b01 -prove y1 2'b01 -prove y2 2'b00
+sat -verify -set a 2'b01 -set b 2'b10 -prove y0 2'b00 -prove y1 2'b11 -prove y2 2'b11
+sat -verify -set a 2'b01 -set b 2'b11 -prove y0 2'b01 -prove y1 2'b11 -prove y2 2'b10
+sat -verify -set a 2'b10 -set b 2'b00 -prove y0 2'b00 -prove y1 2'b10 -prove y2 2'b10
+sat -verify -set a 2'b10 -set b 2'b01 -prove y0 2'b00 -prove y1 2'b11 -prove y2 2'b11
+sat -verify -set a 2'b10 -set b 2'b10 -prove y0 2'b10 -prove y1 2'b10 -prove y2 2'b00
+sat -verify -set a 2'b10 -set b 2'b11 -prove y0 2'b10 -prove y1 2'b11 -prove y2 2'b01
+sat -verify -set a 2'b11 -set b 2'b00 -prove y0 2'b00 -prove y1 2'b11 -prove y2 2'b11
+sat -verify -set a 2'b11 -set b 2'b01 -prove y0 2'b01 -prove y1 2'b11 -prove y2 2'b10
+sat -verify -set a 2'b11 -set b 2'b10 -prove y0 2'b10 -prove y1 2'b11 -prove y2 2'b01
+sat -verify -set a 2'b11 -set b 2'b11 -prove y0 2'b11 -prove y1 2'b11 -prove y2 2'b00
+# ... and equivalent to GHDL's synthesis (ghdl_ref.v), port to port.
+rename vhdl08_if_generate_elsif gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl08_if_generate_elsif
+proc; flatten; opt
+rename vhdl08_if_generate_elsif gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-def-inputs miter

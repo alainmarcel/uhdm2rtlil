@@ -1,0 +1,25 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. vhdl08_fixed_sfixed_mult.fa[-1]  [unused]  dut.vhd:14.10-14.12
+        wire is driven but never used (1 bit) [same net as \fa [1]]; driven by: constant in connect
+        \fa = { 3'000 $to_sfixed$func$dut.vhd:16$N_result }
+    2. vhdl08_fixed_sfixed_mult.fb[-1]  [unused]  dut.vhd:14.14-14.16
+        wire is driven but never used (1 bit) [same net as \fb [1]]; driven by: constant in connect
+        \fb = { 3'000 $to_sfixed$func$dut.vhd:17$N_result }
+    3. vhdl08_fixed_sfixed_mult.left_index  [unconnected]
+        wire is neither driven nor used (1 bit)
+    4. vhdl08_fixed_sfixed_mult.right_index  [unconnected]
+        wire is neither driven nor used (1 bit)
+
+Summary
+  rule           violations   waived
+  unused                  4        0
+  total                   4        0
+==== end of checkrtl report ====

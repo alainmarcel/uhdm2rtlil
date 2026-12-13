@@ -1,0 +1,70 @@
+# Expected values are nvc's (1.23.1), 64 input vectors, from:
+#   nvc --std=2008 -a dut.vhd tb_nvc.vhd -e tb_nvc -r
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl08_select_q_in_process
+proc; flatten; opt
+check -assert
+sat -verify -set req 4'b0000 -set d 2'b00 -prove idx 2'b00
+sat -verify -set req 4'b0000 -set d 2'b01 -prove idx 2'b01
+sat -verify -set req 4'b0000 -set d 2'b10 -prove idx 2'b10
+sat -verify -set req 4'b0000 -set d 2'b11 -prove idx 2'b11
+sat -verify -set req 4'b0001 -set d 2'b00 -prove idx 2'b00
+sat -verify -set req 4'b0001 -set d 2'b01 -prove idx 2'b00
+sat -verify -set req 4'b0001 -set d 2'b10 -prove idx 2'b00
+sat -verify -set req 4'b0001 -set d 2'b11 -prove idx 2'b00
+sat -verify -set req 4'b0010 -set d 2'b00 -prove idx 2'b01
+sat -verify -set req 4'b0010 -set d 2'b01 -prove idx 2'b01
+sat -verify -set req 4'b0010 -set d 2'b10 -prove idx 2'b01
+sat -verify -set req 4'b0010 -set d 2'b11 -prove idx 2'b01
+sat -verify -set req 4'b0011 -set d 2'b00 -prove idx 2'b01
+sat -verify -set req 4'b0011 -set d 2'b01 -prove idx 2'b01
+sat -verify -set req 4'b0011 -set d 2'b10 -prove idx 2'b01
+sat -verify -set req 4'b0011 -set d 2'b11 -prove idx 2'b01
+sat -verify -set req 4'b0100 -set d 2'b00 -prove idx 2'b10
+sat -verify -set req 4'b0100 -set d 2'b01 -prove idx 2'b10
+sat -verify -set req 4'b0100 -set d 2'b10 -prove idx 2'b10
+sat -verify -set req 4'b0100 -set d 2'b11 -prove idx 2'b10
+sat -verify -set req 4'b0101 -set d 2'b00 -prove idx 2'b10
+sat -verify -set req 4'b0101 -set d 2'b01 -prove idx 2'b10
+sat -verify -set req 4'b0101 -set d 2'b10 -prove idx 2'b10
+sat -verify -set req 4'b0101 -set d 2'b11 -prove idx 2'b10
+sat -verify -set req 4'b0110 -set d 2'b00 -prove idx 2'b10
+sat -verify -set req 4'b0110 -set d 2'b01 -prove idx 2'b10
+sat -verify -set req 4'b0110 -set d 2'b10 -prove idx 2'b10
+sat -verify -set req 4'b0110 -set d 2'b11 -prove idx 2'b10
+sat -verify -set req 4'b0111 -set d 2'b00 -prove idx 2'b10
+sat -verify -set req 4'b0111 -set d 2'b01 -prove idx 2'b10
+sat -verify -set req 4'b0111 -set d 2'b10 -prove idx 2'b10
+sat -verify -set req 4'b0111 -set d 2'b11 -prove idx 2'b10
+sat -verify -set req 4'b1000 -set d 2'b00 -prove idx 2'b11
+sat -verify -set req 4'b1000 -set d 2'b01 -prove idx 2'b11
+sat -verify -set req 4'b1000 -set d 2'b10 -prove idx 2'b11
+sat -verify -set req 4'b1000 -set d 2'b11 -prove idx 2'b11
+sat -verify -set req 4'b1001 -set d 2'b00 -prove idx 2'b11
+sat -verify -set req 4'b1001 -set d 2'b01 -prove idx 2'b11
+sat -verify -set req 4'b1001 -set d 2'b10 -prove idx 2'b11
+sat -verify -set req 4'b1001 -set d 2'b11 -prove idx 2'b11
+sat -verify -set req 4'b1010 -set d 2'b00 -prove idx 2'b11
+sat -verify -set req 4'b1010 -set d 2'b01 -prove idx 2'b11
+sat -verify -set req 4'b1010 -set d 2'b10 -prove idx 2'b11
+sat -verify -set req 4'b1010 -set d 2'b11 -prove idx 2'b11
+sat -verify -set req 4'b1011 -set d 2'b00 -prove idx 2'b11
+sat -verify -set req 4'b1011 -set d 2'b01 -prove idx 2'b11
+sat -verify -set req 4'b1011 -set d 2'b10 -prove idx 2'b11
+sat -verify -set req 4'b1011 -set d 2'b11 -prove idx 2'b11
+sat -verify -set req 4'b1100 -set d 2'b00 -prove idx 2'b11
+sat -verify -set req 4'b1100 -set d 2'b01 -prove idx 2'b11
+sat -verify -set req 4'b1100 -set d 2'b10 -prove idx 2'b11
+sat -verify -set req 4'b1100 -set d 2'b11 -prove idx 2'b11
+sat -verify -set req 4'b1101 -set d 2'b00 -prove idx 2'b11
+sat -verify -set req 4'b1101 -set d 2'b01 -prove idx 2'b11
+sat -verify -set req 4'b1101 -set d 2'b10 -prove idx 2'b11
+sat -verify -set req 4'b1101 -set d 2'b11 -prove idx 2'b11
+sat -verify -set req 4'b1110 -set d 2'b00 -prove idx 2'b11
+sat -verify -set req 4'b1110 -set d 2'b01 -prove idx 2'b11
+sat -verify -set req 4'b1110 -set d 2'b10 -prove idx 2'b11
+sat -verify -set req 4'b1110 -set d 2'b11 -prove idx 2'b11
+sat -verify -set req 4'b1111 -set d 2'b00 -prove idx 2'b11
+sat -verify -set req 4'b1111 -set d 2'b01 -prove idx 2'b11
+sat -verify -set req 4'b1111 -set d 2'b10 -prove idx 2'b11
+sat -verify -set req 4'b1111 -set d 2'b11 -prove idx 2'b11
