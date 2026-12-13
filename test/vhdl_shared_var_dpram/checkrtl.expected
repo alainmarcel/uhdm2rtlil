@@ -10,14 +10,14 @@ Resets: 0 asynchronous, 0 synchronous
 Violations: 2
 
   cdc: a signal that crosses to another clock domain without a synchronizer
-    1. vhdl_shared_var_dpram.do_a [3:0]  [logic]  dut.vhd:27.5-27.9
-        register in clock clk_a captures memory ram, from clock clk_b, with no synchronizer: it goes
-        through combinational logic first
-        from memory ram  dut.vhd:39.19-39.22
-    2. vhdl_shared_var_dpram.do_b [3:0]  [logic]  dut.vhd:28.5-28.9
-        register in clock clk_b captures memory ram, from clock clk_a, with no synchronizer: it goes
-        through combinational logic first
-        from memory ram  dut.vhd:39.19-39.22
+    1. vhdl_shared_var_dpram.do_a [3:0]  [single_flop]  dut.vhd:31.5-31.9
+        register in clock clk_a captures memory ram, from clock clk_b, with no synchronizer: its
+        output leaves the module
+        from memory ram  dut.vhd:43.19-43.22
+    2. vhdl_shared_var_dpram.do_b [3:0]  [single_flop]  dut.vhd:32.5-32.9
+        register in clock clk_b captures memory ram, from clock clk_a, with no synchronizer: its
+        output leaves the module
+        from memory ram  dut.vhd:43.19-43.22
 
 Summary
   rule           violations   waived
