@@ -1,0 +1,13 @@
+# qa is a POSEDGE flop of da, qb a NEGEDGE flop of db, both on clk.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_dual_edge
+proc; opt_clean
+check -assert
+select -assert-count 2 t:$dff
+select -assert-count 1 t:$dff r:CLK_POLARITY=1'1 %i
+select -assert-count 1 t:$dff r:CLK_POLARITY=1'0 %i
+select -assert-count 1 t:$dff r:CLK_POLARITY=1'1 %i %x:+[Q] w:qa %i
+select -assert-count 1 t:$dff r:CLK_POLARITY=1'0 %i %x:+[Q] w:qb %i
+select -assert-count 1 t:$dff r:CLK_POLARITY=1'1 %i %x:+[D] w:da %i
+select -assert-count 1 t:$dff r:CLK_POLARITY=1'0 %i %x:+[D] w:db %i
+select -assert-count 2 w:clk %x:+[CLK] t:$dff %i

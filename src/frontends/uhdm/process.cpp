@@ -494,7 +494,7 @@ void UhdmImporter::import_process(const process_stmt* uhdm_process) {
         const process_stmt* comb = nullptr;
         const any* full_body = nullptr;
         if (vhdl_split_edge_process(uhdm_process, uhdm_design->GetSerializer(), clocked, comb, full_body)) {
-            uhdm_trace("    VHDL clocked process with statements after the edge: split in two\n");
+            uhdm_trace("    VHDL clocked process split in two (statements after the edge, or two edges)\n");
             // The clocked part's variables are registers when the WHOLE
             // process reads them before writing them (dff14: `q <= m` after
             // the edge `if`), not just the edge `if`.
@@ -5871,6 +5871,23 @@ static bool vhdl_writes_variable(const any* st) {
     }
 }
 
+// True when every statement under `st` is `x <= x` (a hold), and there is one.
+static bool vhdl_only_self_holds(const any* st) {
+    if (!st) return false;
+    if (st->VpiType() == vpiBegin) {
+        auto b = any_cast<const UHDM::begin*>(st);
+        if (!b->Stmts() || b->Stmts()->empty()) return false;
+        for (auto x : *b->Stmts())
+            if (!vhdl_only_self_holds(x)) return false;
+        return true;
+    }
+    if (st->UhdmType() != uhdmassignment) return false;
+    auto as = any_cast<const assignment*>(st);
+    auto l = dynamic_cast<const UHDM::ref_obj*>(as->Lhs());
+    auto r = dynamic_cast<const UHDM::ref_obj*>(as->Rhs());
+    return l && r && l->Actual_group() && l->Actual_group() == r->Actual_group();
+}
+
 // The objects a statement assigns (the bound declaration of each LHS base).
 static void vhdl_written_objects(const any* st, std::set<const any*>& out) {
     if (!st) return;
@@ -6002,7 +6019,72 @@ static bool vhdl_split_edge_process(const process_stmt* p, UHDM::Serializer* ser
         ec = any_cast<const event_control*>(outer);
         outer = ec->Stmt();
     }
-    if (!outer || outer->VpiType() != vpiBegin) return false;
+    if (!outer) return false;
+    auto set_loc0 = [](any* o, const any* loc) {
+        o->VpiFile(loc->VpiFile()); o->VpiLineNo(loc->VpiLineNo()); o->VpiColumnNo(loc->VpiColumnNo());
+        o->VpiEndLineNo(loc->VpiEndLineNo()); o->VpiEndColumnNo(loc->VpiEndColumnNo());
+    };
+    // `if rising_edge(clk) then A elsif falling_edge(clk) then B end if;`
+    // (GhdlSynth issue2438 repro5): two flops on the two edges of one clock,
+    // i.e. two clocked processes -- when A and B drive different objects and
+    // the process has no variables to share between them.
+    if (ec) {
+        const any* one = single_stmt(outer);
+        bool has_vars = outer->VpiType() == vpiBegin && any_cast<const UHDM::begin*>(outer)->Variables() &&
+                        !any_cast<const UHDM::begin*>(outer)->Variables()->empty();
+        if (one && one->VpiType() == vpiIfElse && !has_vars) {
+            auto ie = any_cast<const UHDM::if_else*>(one);
+            const any* els = single_stmt(ie->VpiElseStmt());
+            bool p1 = true, p2 = true;
+            const any* r1 = nullptr;
+            const any* r2 = nullptr;
+            auto f1 = vhdl_edge_in_condition(ie->VpiCondition(), p1, r1, ser);
+            if (f1 && els && els->VpiType() == vpiIf) {
+                auto is2 = any_cast<const if_stmt*>(els);
+                auto f2 = vhdl_edge_in_condition(is2->VpiCondition(), p2, r2, ser);
+                auto clk_obj = [](const UHDM::func_call* f) -> const any* {
+                    const any* a = (*f->Tf_call_args())[0];
+                    if (auto r = dynamic_cast<const UHDM::ref_obj*>(a)) return r->Actual_group();
+                    return nullptr;
+                };
+                std::set<const any*> w1, w2;
+                vhdl_written_objects(ie->VpiStmt(), w1);
+                vhdl_written_objects(is2->VpiStmt(), w2);
+                bool disjoint = !w1.count(nullptr) && !w2.count(nullptr);
+                for (auto o : w1)
+                    if (w2.count(o)) disjoint = false;
+                if (f2 && p1 != p2 && clk_obj(f1) && clk_obj(f1) == clk_obj(f2) && disjoint) {
+                    auto half = [&](const any* cond, const any* body) -> const process_stmt* {
+                        UHDM::always* a = ser->MakeAlways();
+                        a->VpiAlwaysType(vpiAlways);
+                        a->VpiParent(const_cast<any*>(p->VpiParent()));
+                        set_loc0(a, p);
+                        UHDM::if_stmt* is = ser->MakeIf_stmt();
+                        is->VpiCondition(const_cast<expr*>(any_cast<const expr*>(cond)));
+                        is->VpiStmt(const_cast<any*>(body));
+                        set_loc0(is, one);
+                        UHDM::event_control* nec = ser->MakeEvent_control();
+                        nec->VpiCondition(const_cast<any*>(ec->VpiCondition()));
+                        nec->Stmt(is);
+                        is->VpiParent(nec);
+                        nec->VpiParent(a);
+                        set_loc0(nec, ec);
+                        a->Stmt(nec);
+                        return lower_vhdl_edge_process(a, ser) ? a : nullptr;
+                    };
+                    const process_stmt* h1 = half(ie->VpiCondition(), ie->VpiStmt());
+                    const process_stmt* h2 = half(is2->VpiCondition(), is2->VpiStmt());
+                    if (h1 && h2) {
+                        clocked = h1;
+                        comb = h2;
+                        full_body = nullptr;
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    if (outer->VpiType() != vpiBegin) return false;
     auto blk = any_cast<const UHDM::begin*>(outer);
     if (!blk->Stmts() || blk->Stmts()->size() < 2) return false;
     const any* first = (*blk->Stmts())[0];
@@ -6121,6 +6203,7 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
     std::vector<std::pair<const any*, bool>> reset_sigs;        // each arm's signal, posedge?
     // `if (rest) S` for an edge ANDed with other terms (GHDL dff03 dff02:
     // `if rising_edge (clk) and en1 = '1' then`).
+    const any* edge_rest = nullptr;
     auto guarded = [&](const if_stmt* is, const any* rest) -> const any* {
         if (!rest) return is->VpiStmt();
         UHDM::if_stmt* g = ser->MakeIf_stmt();
@@ -6137,6 +6220,25 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
         if (!fc) return nullptr;
         clk = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
         clocked = guarded(is, rest);
+    } else if (body->VpiType() == vpiIfElse &&
+               vhdl_edge_in_condition(any_cast<const UHDM::if_else*>(body)->VpiCondition(), clk_pos,
+                                      edge_rest, ser)) {
+        // `if rising_edge(clk) then S else m <= m; end if;` (GhdlSynth dff13):
+        // an else that only holds its targets is what a flop does anyway.
+        auto ie = any_cast<const UHDM::if_else*>(body);
+        if (!vhdl_only_self_holds(ie->VpiElseStmt())) return nullptr;
+        auto fc = vhdl_edge_in_condition(ie->VpiCondition(), clk_pos, edge_rest, ser);
+        clk = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
+        if (!edge_rest) {
+            clocked = ie->VpiStmt();
+        } else {
+            UHDM::if_stmt* g = ser->MakeIf_stmt();
+            g->VpiCondition(const_cast<expr*>(any_cast<const expr*>(edge_rest)));
+            g->VpiStmt(const_cast<any*>(ie->VpiStmt()));
+            g->VpiFile(ie->VpiFile()); g->VpiLineNo(ie->VpiLineNo()); g->VpiColumnNo(ie->VpiColumnNo());
+            g->VpiEndLineNo(ie->VpiEndLineNo()); g->VpiEndColumnNo(ie->VpiEndColumnNo());
+            clocked = g;
+        }
     } else if (body->VpiType() == vpiIfElse) {
         // `if a1 then A1 elsif a2 then A2 ... elsif <edge> then B end if`:
         // every arm before the edge is an asynchronous control (a reset, a

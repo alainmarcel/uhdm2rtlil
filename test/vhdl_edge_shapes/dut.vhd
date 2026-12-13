@@ -3,7 +3,8 @@
 --     always_comb, so it never reached the lowering);
 --   * statements AFTER the edge `if` in the same process, which are
 --     combinational and may read a variable the edge `if` writes;
---   * several asynchronous arms (a set and a reset) before the edge.
+--   * several asynchronous arms (a set and a reset) before the edge;
+--   * an edge `if` whose else only holds its target.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -15,12 +16,13 @@ entity vhdl_edge_shapes is
         r4      : out std_logic_vector(3 downto 0);
         q5      : out std_logic_vector(3 downto 0);
         set, rst : in std_logic;
-        q6      : out std_logic);
+        q6      : out std_logic;
+        q8      : out std_logic);
 end;
 
 architecture rtl of vhdl_edge_shapes is
   signal s1, s2, s4 : std_logic_vector(3 downto 0);
-  signal s6 : std_logic;
+  signal s6, s8 : std_logic;
 begin
   s1 <= d when rising_edge(clk);
   s2 <= not d when falling_edge(clk) and en = '1';
@@ -59,4 +61,14 @@ begin
     end if;
   end process;
   q6 <= s6;
+
+  p8 : process (clk) is
+  begin
+    if rising_edge(clk) and en = '1' then
+      s8 <= d(3);
+    else
+      s8 <= s8;
+    end if;
+  end process;
+  q8 <= s8;
 end;
