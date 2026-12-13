@@ -2365,65 +2365,6 @@ RTLIL::Process* UhdmImporter::generate_function_process(const function* func_def
     // Track local variable widths from function declaration
     std::map<std::string, int> local_var_widths;
     
-    // Process local variables from function definition
-    if (func_def->Variables()) {
-        for (auto var : *func_def->Variables()) {
-            std::string var_name = std::string(var->VpiName());
-            int var_width = 1; // Default width
-            
-            // Check for integer variables (always 32-bit in Verilog)
-            if (var->UhdmType() == uhdminteger_var) {
-                var_width = 32;  // Integer variables are always 32-bit signed
-            }
-            // Try to get the actual width from the variable's typespec
-            else if (var->UhdmType() == uhdmlogic_var) {
-                const logic_var* lv = any_cast<const logic_var*>(var);
-                if (lv && lv->Typespec()) {
-                    const ref_typespec* rts = lv->Typespec();
-                    if (rts && rts->Actual_typespec()) {
-                        const typespec* actual_ts = rts->Actual_typespec();
-                        // Check if it's a logic typespec with ranges
-                        if (actual_ts->UhdmType() == uhdmlogic_typespec) {
-                            const logic_typespec* lts = any_cast<const logic_typespec*>(actual_ts);
-                            if (lts && lts->Ranges()) {
-                                for (auto range : *lts->Ranges()) {
-                                    // Need to evaluate range expressions with parameters available
-                                    // Pass nullptr for input_mapping to use module parameters
-                                    RTLIL::SigSpec left_sig = import_expression(any_cast<const expr*>(range->Left_expr()), nullptr);
-                                    RTLIL::SigSpec right_sig = import_expression(any_cast<const expr*>(range->Right_expr()), nullptr);
-                                    if (left_sig.is_fully_const() && right_sig.is_fully_const()) {
-                                        int left_val = left_sig.as_int();
-                                        int right_val = right_sig.as_int();
-                                        var_width = std::abs(left_val - right_val) + 1;
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            
-            // A STRUCT / enum / packed-array-typed local (var->UhdmType() is
-            // struct_var / enum_var / packed_array_var, none handled above)
-            // fell through to the default width 1, so every field write and the
-            // struct return collapsed to a single bit -> 0.  tlul's
-            // extract_d2h_rsp_intg returns a `tl_d2h_rsp_intg_t` struct built
-            // field-by-field; a 1-bit `payload` dropped opcode/size/error and
-            // the whole D-channel integrity ECC computed over garbage.  Recover
-            // the real width from the typespec.
-            if (var_width <= 1) {
-                int gw = get_width(var, current_instance);
-                if (gw > var_width) var_width = gw;
-            }
-            local_var_widths[var_name] = var_width;
-            if (mode_debug) {
-                uhdm_trace("UHDM: Function %s local variable %s width=%d\n", 
-                    func_name.c_str(), var_name.c_str(), var_width);
-            }
-        }
-    }
-    
     if (func_def->Io_decls() && !args.empty()) {
         int arg_idx = 0;
         for (auto io_decl : *func_def->Io_decls()) {
@@ -2769,6 +2710,77 @@ RTLIL::Process* UhdmImporter::generate_function_process(const function* func_def
         current_func_return_struct_ts = any_cast<const UHDM::struct_typespec*>(
             func_def->Return()->Typespec()->Actual_typespec());
     }
+    // Measured AFTER the formals: a VHDL local sized by an unconstrained
+    // formal's range (`variable ret : std_logic_vector(reg'range)`) needs
+    // the actual's range in unconstrained_formal_range_ (#2030).  Measured
+    // first, `reg'left` did not fold and `ret` was one bit.
+    // Process local variables from function definition
+    if (func_def->Variables()) {
+        for (auto var : *func_def->Variables()) {
+            std::string var_name = std::string(var->VpiName());
+            int var_width = 1; // Default width
+            
+            // Check for integer variables (always 32-bit in Verilog)
+            if (var->UhdmType() == uhdminteger_var) {
+                var_width = 32;  // Integer variables are always 32-bit signed
+            }
+            // Try to get the actual width from the variable's typespec
+            else if (var->UhdmType() == uhdmlogic_var) {
+                const logic_var* lv = any_cast<const logic_var*>(var);
+                if (lv && lv->Typespec()) {
+                    const ref_typespec* rts = lv->Typespec();
+                    if (rts && rts->Actual_typespec()) {
+                        const typespec* actual_ts = rts->Actual_typespec();
+                        // Check if it's a logic typespec with ranges
+                        if (actual_ts->UhdmType() == uhdmlogic_typespec) {
+                            const logic_typespec* lts = any_cast<const logic_typespec*>(actual_ts);
+                            if (lts && lts->Ranges()) {
+                                for (auto range : *lts->Ranges()) {
+                                    // Need to evaluate range expressions with parameters available
+                                    // Pass nullptr for input_mapping to use module parameters
+                                    RTLIL::SigSpec left_sig = import_expression(any_cast<const expr*>(range->Left_expr()), nullptr);
+                                    RTLIL::SigSpec right_sig = import_expression(any_cast<const expr*>(range->Right_expr()), nullptr);
+                                    if (left_sig.is_fully_const() && right_sig.is_fully_const()) {
+                                        int left_val = left_sig.as_int();
+                                        int right_val = right_sig.as_int();
+                                        var_width = std::abs(left_val - right_val) + 1;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // A STRUCT / enum / packed-array-typed local (var->UhdmType() is
+            // struct_var / enum_var / packed_array_var, none handled above)
+            // fell through to the default width 1, so every field write and the
+            // struct return collapsed to a single bit -> 0.  tlul's
+            // extract_d2h_rsp_intg returns a `tl_d2h_rsp_intg_t` struct built
+            // field-by-field; a 1-bit `payload` dropped opcode/size/error and
+            // the whole D-channel integrity ECC computed over garbage.  Recover
+            // the real width from the typespec.
+            if (var_width <= 1) {
+                int gw = get_width(var, current_instance);
+                if (gw > var_width) var_width = gw;
+            }
+            // A VHDL `variable s : string(1 to 4) := "0123";` arrives with a
+            // bare string typespec (the constraint is not kept): its
+            // initializer is the only measure of it (#2030).
+            if (var_width <= 1 && is_vhdl_source(func_def))
+                if (auto v = dynamic_cast<const variables*>(var))
+                    if (auto c = dynamic_cast<const constant*>(v->Expr()))
+                        if (c->VpiConstType() == vpiStringConst && c->VpiSize() > var_width)
+                            var_width = c->VpiSize();
+            local_var_widths[var_name] = var_width;
+            if (mode_debug) {
+                uhdm_trace("UHDM: Function %s local variable %s width=%d\n", 
+                    func_name.c_str(), var_name.c_str(), var_width);
+            }
+        }
+    }
+
     // Early-`return` guard: a taken return must kill every later statement
     // (later unrolled loop iterations included) — otherwise a priority
     // encoder like CVA6 miss_handler's get_victim_cl OR'd every match and a

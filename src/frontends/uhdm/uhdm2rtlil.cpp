@@ -5075,6 +5075,25 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                     param_assign->VpiLineNo());
                 continue;
             }
+            // A VHDL generic with NO value at all (`generic (delay :
+            // positive);` on the top entity, nothing overriding it): GHDL
+            // elaborates it to its subtype's 'left, so `positive` is 1 and
+            // `natural` 0.  Left unset it read as 0 and `std_logic_vector(
+            // delay - 1 downto 0)` became a 2-bit (-1 downto 0) vector
+            // (#2040, GhdlGna issue1914/delayline1d).
+            if (param_assign->Lhs() && !param_assign->Rhs() && is_vhdl_source(param_assign->Lhs()))
+                if (auto lp = dynamic_cast<const parameter*>(param_assign->Lhs()))
+                    if (lp->Typespec() && lp->Typespec()->Actual_typespec()) {
+                        std::string tn(lp->Typespec()->Actual_typespec()->VpiName());
+                        int left = tn == "positive" ? 1 : tn == "natural" ? 0 : -1;
+                        if (left >= 0) {
+                            RTLIL::IdString pid = uid(RTLIL::escape_id(std::string(lp->VpiName())));
+                            module->avail_parameters(pid);
+                            module->parameter_default_values[pid] = RTLIL::Const(left, 32);
+                            uhdm_trace("UHDM: Unset VHDL generic '%s' : %s takes 'left = %d\n",
+                                std::string(lp->VpiName()).c_str(), tn.c_str(), left);
+                        }
+                    }
             if (param_assign->Lhs() && param_assign->Rhs()) {
                 std::string param_name;
                 // Get parameter name from LHS

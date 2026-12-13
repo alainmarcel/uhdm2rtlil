@@ -1013,8 +1013,24 @@ void UhdmImporter::process_stmt_to_case(const any* stmt, RTLIL::CaseRule* case_r
             arm_maps.push_back({default_case, pre_map});
         }
 
-        // Phi-merge variables renamed inside any arm.
-        for (auto& pm : pre_map) {
+        // Phi-merge variables renamed inside any arm.  A function-level local
+        // whose FIRST write is inside an arm (VHDL `case sl is when '0' => c :=
+        // '0'; ... end case; return c;`, #2030) is in the arms' mappings and
+        // not in pre_map; walking pre_map alone left it unmapped after the
+        // case, and the return read "unknown signal c" -- or, worse, a module
+        // port of the same name.  Merge it as the if_else path does, from the
+        // local's declared-width base wire.
+        std::map<std::string, RTLIL::SigSpec> merge_from = pre_map;
+        for (auto& am : arm_maps)
+            for (auto& kv : am.second)
+                if (!merge_from.count(kv.first)) {
+                    std::map<std::string, RTLIL::SigSpec> scratch;
+                    RTLIL::SigSpec base = func_local_base_for_select(
+                        kv.first, scratch, func_call_context, local_var_widths);
+                    if (base.size() && base.size() == kv.second.size())
+                        merge_from[kv.first] = base;
+                }
+        for (auto& pm : merge_from) {
             const std::string& nm = pm.first;
             bool changed = false;
             for (auto& am : arm_maps) {
@@ -1024,7 +1040,10 @@ void UhdmImporter::process_stmt_to_case(const any* stmt, RTLIL::CaseRule* case_r
                     break;
                 }
             }
-            if (!changed) continue;
+            if (!changed) {
+                if (!input_mapping.count(nm)) input_mapping[nm] = pm.second;
+                continue;
+            }
             // A local that is ALSO the function's return variable (`f = result;`
             // makes scan_for_return_variables bind `result` to the result wire)
             // is excluded from SSA renaming, so its pre-case mapping IS the
@@ -13392,6 +13411,15 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                             unconstrained_vector = lts->VpiVector() &&
                                 (!lts->Ranges() || lts->Ranges()->empty()) &&
                                 !lts->Elem_typespec();
+                        } else if (ts->UhdmType() == uhdmarray_typespec && is_vhdl_source(uhdm_op)) {
+                            // A user ARRAY type with no index constraint --
+                            // float_pkg's `UNRESOLVED_float is array (integer
+                            // range <>) of std_ulogic` -- is the same
+                            // conversion: `UNRESOLVED_float(slv)` measured its
+                            // rangeless array as one element and kept one bit
+                            // of fourteen (#2031).
+                            auto ats = any_cast<const array_typespec*>(ts);
+                            unconstrained_vector = !ats->Ranges() || ats->Ranges()->empty();
                         }
                         if (target_width <= 0 && !unconstrained_vector &&
                             ts->UhdmType() != uhdmvoid_typespec) {
@@ -16299,6 +16327,23 @@ RTLIL::SigSpec UhdmImporter::import_attribute_name(const attribute_name* an) {
     return RTLIL::SigSpec(RTLIL::Const(v, 32));
 }
 
+// A VHDL STRING variable (`variable s : string(1 to 4) := "0123";`) arrives
+// with a bare string typespec: no range, so a select `s(k)` measured one-bit
+// elements from 0.  A string is an array of 8-bit characters indexed from 1
+// ascending, `s(1)` leftmost (#2030).
+void UhdmImporter::vhdl_string_select_geometry(const UHDM::any* ag, int total, int& elem_w, int& outer_lo,
+                                               int& outer_hi, bool& packed_dim) {
+    if (elem_w != 1 || total < 8 || total % 8 != 0) return;
+    auto v = dynamic_cast<const variables*>(ag);
+    if (!v || !v->Typespec() || !v->Typespec()->Actual_typespec()) return;
+    if (v->Typespec()->Actual_typespec()->UhdmType() != uhdmstring_typespec) return;
+    if (!is_vhdl_source(ag)) return;
+    elem_w = 8;
+    outer_lo = 1;
+    outer_hi = -1;
+    packed_dim = true;
+}
+
 RTLIL::SigSpec UhdmImporter::import_bit_select(const bit_select* uhdm_bit, const UHDM::scope* inst, const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
     // A module-level dynamic array / queue that nothing ever populates holds
     // no element: every read returns the element default (see
@@ -17353,6 +17398,7 @@ RTLIL::SigSpec UhdmImporter::import_bit_select_inner(const bit_select* uhdm_bit,
                     if (!ag) ag = find_enclosing_tf_decl(uhdm_bit, signal_name);
                     if (ag)
                         bitselect_outer_dim(ag, it->second.size(), elem_w, outer_lo, &outer_hi, &packed_dim);
+                    vhdl_string_select_geometry(ag, it->second.size(), elem_w, outer_lo, outer_hi, packed_dim);
                     // An ASCENDING formal range (`input [1:7] cw`) puts index
                     // `lo` at the TOP: `cw[1]` is the MSB.  Read as if
                     // `[7:1]`, every bit of RSD-style `[1:7]` Hamming code
@@ -17384,6 +17430,7 @@ RTLIL::SigSpec UhdmImporter::import_bit_select_inner(const bit_select* uhdm_bit,
                     if (!ag) ag = find_enclosing_tf_decl(uhdm_bit, signal_name);
                     if (ag)
                         bitselect_outer_dim(ag, it->second.size(), elem_w, outer_lo, &outer_hi, &packed_dim);
+                    vhdl_string_select_geometry(ag, it->second.size(), elem_w, outer_lo, outer_hi, packed_dim);
                     if (elem_w <= 0 || elem_w > it->second.size()) elem_w = 1;
                     int iw = std::max(GetSize(index), 32);
                     RTLIL::SigSpec idx_ext = index;

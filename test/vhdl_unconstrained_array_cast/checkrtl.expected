@@ -1,0 +1,31 @@
+==== checkrtl report ====
+
+Clocks: 0 domains, 0 flip-flop bits
+
+Resets: 0 asynchronous, 0 synchronous
+
+Violations: 4
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. vhdl_unconstrained_array_cast.o[-1]  [unused]  dut.vhd:20.9-20.10
+        wire is driven but never used (1 bit) [same net as \o [3],
+        $auto$expression.cpp:import_operation$N [3] and 1 more]; driven by: port Y[3] of cell
+        $add$dut.vhd:25$N ($add)
+    2. vhdl_unconstrained_array_cast.o[-2]  [unused]  dut.vhd:20.9-20.10
+        wire is driven but never used (1 bit) [same net as \o [2],
+        $auto$expression.cpp:import_operation$N [2] and 1 more]; driven by: port Y[2] of cell
+        $add$dut.vhd:25$N ($add)
+    3. vhdl_unconstrained_array_cast.o[-3]  [unused]  dut.vhd:20.9-20.10
+        wire is driven but never used (1 bit) [same net as \o [1],
+        $auto$expression.cpp:import_operation$N [1] and 1 more]; driven by: port Y[1] of cell
+        $add$dut.vhd:25$N ($add)
+    4. vhdl_unconstrained_array_cast.o[-4]  [unused]  dut.vhd:20.9-20.10
+        wire is driven but never used (1 bit) [same net as \o [0],
+        $auto$expression.cpp:import_operation$N [0] and 1 more]; driven by: port Y[0] of cell
+        $add$dut.vhd:25$N ($add)
+
+Summary
+  rule           violations   waived
+  unused                  4        0
+  total                   4        0
+==== end of checkrtl report ====

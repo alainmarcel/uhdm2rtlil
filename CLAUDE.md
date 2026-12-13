@@ -1463,12 +1463,12 @@ Tests: test/vhdl_counter, test/vhdl_mixed.
 source copied: `test/VHDL/run_vhdl_tests.py` finds every VHDL test of the
 Surelog submodule through its `.sl` command file (one case per line of a
 `-batch` test: GhdlGna, GhdlSynth, GhdlVests, NvcRegress, NvcUnit, ... --
-14,785 cases, 3,026 of them `*Cob` variants whose top-level signals are
+14,787 cases, 3,300 of them `*Cob` variants whose top-level signals are
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
 rejects never reaches the reader and is only counted (1,074); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (402 at Surelog 12fd01bf; the commonest
-by far, 147, is `unsupported VHDL clocked-process shape`: a clocked process
+directions like the other lists (340 at Surelog 5d4f88b2; the commonest
+by far, 146, is `unsupported VHDL clocked-process shape`: a clocked process
 the edge lowering does not recognise yet -- several clocks in one process
 (dual-clock RAMs), a null arm GATING later reset arms (GHDL dff08 /
 issue964: `en` is a clock enable, not an async control), an edge inside a

@@ -1958,6 +1958,8 @@ struct UhdmImporter {
     // constrained, or no such formal exists.
     int vhdl_unconstrained_return_width(const UHDM::function* f, const std::vector<RTLIL::SigSpec>& args);
     RTLIL::SigSpec import_attribute_name(const UHDM::attribute_name* an);
+    void vhdl_string_select_geometry(const UHDM::any* ag, int total, int& elem_w, int& outer_lo,
+                                     int& outer_hi, bool& packed_dim);
     RTLIL::SigSpec import_bit_select(const UHDM::bit_select* uhdm_bit, const UHDM::scope* inst = nullptr, const std::map<std::string, RTLIL::SigSpec>* input_mapping = nullptr);
     RTLIL::SigSpec import_bit_select_inner(const UHDM::bit_select* uhdm_bit, const UHDM::scope* inst, const std::map<std::string, RTLIL::SigSpec>* input_mapping);
     RTLIL::SigSpec import_indexed_part_select(const UHDM::indexed_part_select* uhdm_indexed, const UHDM::scope* inst = nullptr, const std::map<std::string, RTLIL::SigSpec>* input_mapping = nullptr);
