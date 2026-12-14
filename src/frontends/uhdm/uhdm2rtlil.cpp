@@ -9,6 +9,7 @@
  */
 
 #include "uhdm2rtlil.h"
+#include <cstring>
 #include <uhdm/func_call.h>
 #include <uhdm/function.h>
 #include <uhdm/logic_typespec.h>
@@ -532,12 +533,31 @@ std::string UhdmImporter::encode_param_bits32(const std::string& value_type,
     int base = 10;
     if (value_type == "BIN") base = 2;
     else if (value_type == "HEX") base = 16;
-    // Clean-integer fast path.
-    try {
-        long v = std::stol(val_str, nullptr, base);
+    auto bits32 = [](long v) {
         std::string s(32, '0');
         for (int i = 0; i < 32; i++) if ((v >> i) & 1) s[31 - i] = '1';
         return s;
+    };
+    // A REAL value (`REAL:3.250000`, #2054): stol reads only its integer
+    // part, so GAIN=3.25 and GAIN=3.4 named ONE module and the second
+    // instance kept the first's value.  Encode the IEEE double's 64 bits
+    // instead -- the same number names the same module whatever its
+    // spelling, at every naming site (definition, cell type, signature).
+    if (base == 10 && val_str.find_first_of(".eE") != std::string::npos) {
+        char* end = nullptr;
+        double d = std::strtod(val_str.c_str(), &end);
+        if (end && end != val_str.c_str() && *end == 0) {
+            uint64_t bits = 0;
+            static_assert(sizeof(bits) == sizeof(d), "double is 64 bits");
+            std::memcpy(&bits, &d, sizeof(bits));
+            std::string s(64, '0');
+            for (int i = 0; i < 64; i++) if ((bits >> i) & 1) s[63 - i] = '1';
+            return s;
+        }
+    }
+    // Clean-integer fast path.
+    try {
+        return bits32(std::stol(val_str, nullptr, base));
     } catch (...) {}
     // The value carries x/z bits.  Expand LSB-first, preserving x/z.
     std::string lsb;

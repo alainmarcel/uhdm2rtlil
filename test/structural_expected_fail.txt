@@ -91,8 +91,6 @@ mixif_open_port_default
 mixif_unconstrained_ports
 # wrong value: SV packed [0:3][7:0] -> VHDL 2-D array (0 to 3, 7 downto 0): rows reversed, VHDL row 0 gets the RIGHTMOST byte; sel=0 gives d3 instead of d0
 mixif_vhdl_2d_array
-# wrong value: VHDL real generic (constant G : real := 3.25) -> SV 'parameter real GAIN': the SV module keeps its default GAIN=1.0 (a=1 gives y=4, read_slang -G GAIN=3.25 gives 13); the SV->VHDL direction (mixif_generic_real) passes; with the literal (GAIN => 3.25) the paramod is GAIN=s32'00..011, the real truncated to integer 3
-mixif_vhdl_real_to_sv
 
 # ---- mixed-language cross-module references and overrides (mixxref_*, 2026-12-13) --
 # SV -> VHDL -> SV hierarchies: defparams, chained parameter / generic
@@ -102,10 +100,3 @@ mixif_vhdl_real_to_sv
 # entry below was measured; the reason line gives the category and evidence.
 # read_uhdm error (missing module): SV type logic [5:0] passed to a VHDL-2008 type generic: the instance's type vtyp$typaram_1_1_1 has no module and its ports are 1 bit ("Resizing cell port ...u_v.a from 6 bits to 1 bits")
 mixxref_type_generic
-# Surelog -synth (UHDM SynthSubset) drops EVERY VHDL protected-type variable
-# as a testbench-only shared variable, so this process variable `t` and the
-# logic its methods build vanish (16 unproven $equiv against GHDL).  Only a
-# SHARED one should be dropped.  The UHDM fix ("SynthSubset: ... keep a
-# non-shared protected-type variable") makes it pass; remove with the Surelog
-# pin bump that carries it.
-vhdl_protected_type

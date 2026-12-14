@@ -153,10 +153,3 @@ func_local_accumulator_in_ff
 # Verilator (read_slang cannot read them, or agrees with our defect): each
 # divergence is the read_uhdm defect, expected until its fix lands.
 lrm_operators_unsigned
-# Surelog -synth (UHDM SynthSubset) drops EVERY VHDL protected-type variable
-# as a testbench-only shared variable, so this process variable `t` and the
-# logic its methods build vanish (16 unproven $equiv against GHDL).  Only a
-# SHARED one should be dropped.  The UHDM fix ("SynthSubset: ... keep a
-# non-shared protected-type variable") makes it pass; remove with the Surelog
-# pin bump that carries it.
-vhdl_protected_type
