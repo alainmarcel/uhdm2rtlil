@@ -1496,11 +1496,13 @@ Surelog submodule through its `.sl` command file (one case per line of a
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
 rejects never reaches the reader and is only counted (1,097); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (299 at Surelog 65f74cf7, with Surelog
-`-synth`; the commonest, 145, are `unsupported VHDL clocked-process
-shape`, then 64 protected-type / outer-state refusals of #2044 below
+directions like the other lists (300 at Surelog 078a38da, with Surelog
+`-synth`; the commonest, 185, are `unsupported VHDL clocked-process
+shape`, then 24 protected-type / outer-state refusals of #2044 below
 -- `-synth` drops most testbench-only shared state before the reader
-sees it.  An unsupported clocked-process shape is a clocked process
+sees it; at Surelog 078a38da the 40 GhdlGna issue317 cases that
+stopped at `randslv`'s outer-state write stop first at a clocked shape
+in its components.vhdl).  An unsupported clocked-process shape is a clocked process
 the edge lowering does not recognise yet -- several clocks in one process
 (dual-clock RAMs), a null arm GATING later reset arms (GHDL dff08 /
 issue964: `en` is a clock enable, not an async control), an edge inside a

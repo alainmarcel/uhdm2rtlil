@@ -9,7 +9,7 @@ GhdlGna/gna/issue1549/ent.vhdl read-fail Could not find wire 'local_tuser' for b
 GhdlGna/gna/issue1549/ent2.vhdl read-fail Could not find wire 'local_tuser' for bit select
 GhdlGna/gna/issue1549/ent3.vhdl read-fail Could not find wire 'local_tuser' for bit select
 GhdlGna/gna/issue1597/test.vhdl read-fail Could not find wire 'v' for bit select
-GhdlGna/gna/issue1914/tb_delayline-orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
+GhdlGna/gna/issue1914/tb_delayline-orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
 GhdlGna/gna/issue2166/sram.vhdl read-fail MemoryGenericPkg.vhd:1463.12-1463.44: method 'memread' of protected-type variable 'memorystore': only a PROCESS variable of a protected type is supported (a sha
 GhdlGna/gna/issue2437/tapped_delay_line.vhdl read-fail tapped_delay_line.vhdl:39: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue2452/foo.vhdl read-fail foo.vhdl:97: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -17,40 +17,40 @@ GhdlGna/gna/issue2452/tb_foo.vhdl read-fail foo.vhdl:97: unsupported VHDL clocke
 GhdlGna/gna/issue2549/foo.vhd read-fail foo.vhd:81: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue2549/tb_foo.vhd read-fail foo.vhd:81: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue2598/test.vhdl read-fail test.vhdl:41: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/issue2654/orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
+GhdlGna/gna/issue2654/orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
 GhdlGna/gna/issue2691/synchro_tb.vhdl read-fail integer_vector_ptr_pkg-body-2002p.vhd:335.12-335.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is s
-GhdlGna/gna/issue2727/tb_bug_orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
+GhdlGna/gna/issue2727/tb_bug_orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
 GhdlGna/gna/issue3110/issue.vhdl read-fail Could not find wire 'v' for bit select
 GhdlGna/gna/issue3110/issue2.vhdl read-fail Could not find wire 'v' for bit select
-GhdlGna/gna/issue317/OSVVM/AlertLogPkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/OSVVM/NamePkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/OSVVM/OsvvmGlobalPkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/OSVVM/RandomBasePkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/OSVVM/RandomPkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/OSVVM/ScoreboardGenericPkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/OSVVM/SortListPkg_int.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/OSVVM/TextUtilPkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/OSVVM/TranscriptPkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/components.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/config.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/fileio.v08.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/math.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/physical.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/protected.v08.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/strings.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/utils.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/common/vectors.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/sim/sim_global.v08.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/sim/sim_protected.v08.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/sim/sim_simulation.v08.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/sim/sim_types.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/sim/sim_waveform.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/src/sort/sortnet/sortnet_BitonicSort.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/tb/common/config_tb.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/tb/sort/sortnet/sortnet_BitonicSort_tb.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/PoC/tb/sort/sortnet/sortnet_tb.pkg.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/my_config.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGna/gna/issue317/my_project.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
+GhdlGna/gna/issue317/OSVVM/AlertLogPkg.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/OSVVM/NamePkg.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/OSVVM/OsvvmGlobalPkg.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/OSVVM/RandomBasePkg.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/OSVVM/RandomPkg.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/OSVVM/ScoreboardGenericPkg.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/OSVVM/SortListPkg_int.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/OSVVM/TextUtilPkg.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/OSVVM/TranscriptPkg.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/components.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/config.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/fileio.v08.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/math.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/physical.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/protected.v08.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/strings.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/utils.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/common/vectors.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/sim/sim_global.v08.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/sim/sim_protected.v08.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/sim/sim_simulation.v08.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/sim/sim_types.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/sim/sim_waveform.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/src/sort/sortnet/sortnet_BitonicSort.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/tb/common/config_tb.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/tb/sort/sortnet/sortnet_BitonicSort_tb.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/PoC/tb/sort/sortnet/sortnet_tb.pkg.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/my_config.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGna/gna/issue317/my_project.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue332/irqc_pif.vhd read-fail Found control character or space (0x20) in string '\p2c_i.awt_icr(C_NUM_SOURCES-1 downto 0)' which is not allowed in RTLIL identifiers
 GhdlGna/gna/issue332/irqc_tb.vhd read-fail Found control character or space (0x20) in string '\p2c_i.awt_icr(C_NUM_SOURCES-1 downto 0)' which is not allowed in RTLIL identifiers
 GhdlGna/gna/issue44/costasloop.vhdl read-fail loopfilter.vhdl:43: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -71,20 +71,20 @@ GhdlGnaCob/gna/issue2166/sram.cob.vhdl read-fail MemoryGenericPkg.vhd:1463.12-14
 GhdlGnaCob/gna/issue2437/tapped_delay_line.cob.vhdl read-fail tapped_delay_line.cob.vhdl:42: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue2452/foo.cob.vhdl read-fail foo.cob.vhdl:109: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue2598/test.cob.vhdl read-fail test.cob.vhdl:64: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGnaCob/gna/issue317/OSVVM/TextUtilPkg.use.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
+GhdlGnaCob/gna/issue317/OSVVM/TextUtilPkg.use.vhd read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue317/PoC/src/common/components.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue317/PoC/src/common/config.use.vhdl read-fail Could not find wire 'my_dev' for bit select
-GhdlGnaCob/gna/issue317/PoC/src/common/fileio.v08.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/PoC/src/common/math.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/PoC/src/common/physical.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/PoC/src/common/strings.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/PoC/src/common/utils.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/PoC/src/common/vectors.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/PoC/src/sim/sim_types.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/PoC/src/sort/sortnet/sortnet_BitonicSort.cob.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/PoC/tb/common/config_tb.cob.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/my_config.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
-GhdlGnaCob/gna/issue317/my_project.use.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
+GhdlGnaCob/gna/issue317/PoC/src/common/fileio.v08.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/PoC/src/common/math.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/PoC/src/common/physical.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/PoC/src/common/strings.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/PoC/src/common/utils.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/PoC/src/common/vectors.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/PoC/src/sim/sim_types.use.vhdl read-fail Could not find wire 'seedvector' for bit select
+GhdlGnaCob/gna/issue317/PoC/src/sort/sortnet/sortnet_BitonicSort.cob.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/PoC/tb/common/config_tb.cob.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/my_config.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlGnaCob/gna/issue317/my_project.use.vhdl read-fail components.vhdl:100: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue332/irqc_pif.cob.vhd read-fail Found control character or space (0x20) in string '\p2c_i.awt_icr(C_NUM_SOURCES-1 downto 0)' which is not allowed in RTLIL identifiers
 GhdlGnaCob/gna/issue332/irqc_tb.cob.vhd read-fail Found control character or space (0x20) in string '\p2c_i.awt_icr(C_NUM_SOURCES-1 downto 0)' which is not allowed in RTLIL identifiers
 GhdlGnaCob/gna/issue44/costasloop.cob.vhdl read-fail loopfilter.vhdl:43: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -293,12 +293,12 @@ NvcUnitCob/lower/issue324.cob.vhd read-fail Could not find wire 'i_words' for bi
 NvcUnitCob/parse/seq.cob.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
 NvcUnitCob/perf/dyn_agg.cob.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
 NvcUnitCob/simp/allsens.cob.vhd read-fail Found logic loop through $mux cell `\allsens.$procmux$233' (allsens.cob.vhd:64.18-64.21|allsens.cob.vhd:63.9-68.18).
-VhdlCompliance/vhdl_2008/tb_expression_port_maps.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_external_names.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_read_out_port.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_sensitivity_all.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_reading_function_return_value.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlComplianceCob/vhdl_2008/tb_expression_port_maps.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlComplianceCob/vhdl_2008/tb_external_names.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlComplianceCob/vhdl_2008/tb_read_out_port.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlComplianceCob/vhdl_2008/tb_sensitivity_all.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
+VhdlCompliance/vhdl_2008/tb_expression_port_maps.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
+VhdlCompliance/vhdl_2008/tb_external_names.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
+VhdlCompliance/vhdl_2008/tb_read_out_port.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
+VhdlCompliance/vhdl_2008/tb_sensitivity_all.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
+VhdlCompliance/vhdl_2019/tb_reading_function_return_value.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
+VhdlComplianceCob/vhdl_2008/tb_expression_port_maps.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
+VhdlComplianceCob/vhdl_2008/tb_external_names.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
+VhdlComplianceCob/vhdl_2008/tb_read_out_port.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
+VhdlComplianceCob/vhdl_2008/tb_sensitivity_all.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
