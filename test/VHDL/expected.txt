@@ -95,14 +95,6 @@ GhdlGnaCob/gna/issue818/tc10.cob.vhdl read-fail tc10.cob.vhdl:22: unsupported VH
 GhdlGnaCob/gna/issue818/tc7.cob.vhdl read-fail tc7.cob.vhdl:22: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue818/tc8.cob.vhdl read-fail tc8.cob.vhdl:22: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue818/tc9.cob.vhdl read-fail tc9.cob.vhdl:22: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/dff02/dff08.vhdl read-fail dff08.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/dff02/dff08a.vhdl read-fail dff08a.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/dff02/dff08b.vhdl read-fail dff08b.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/dff02/dff08c.vhdl read-fail dff08c.vhdl:22: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/dff02/tb_dff08.vhdl read-fail dff08.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/dff02/tb_dff08a.vhdl read-fail dff08a.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/dff02/tb_dff08b.vhdl read-fail dff08b.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/dff02/tb_dff08c.vhdl read-fail dff08c.vhdl:22: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/err01/err_elab01.vhdl read-fail Could not find wire 'mem' for bit select
 GhdlSynth/synth/err01/err_elab02.vhdl read-fail Could not find wire 'mem' for bit select
 GhdlSynth/synth/issue1069/ram41.vhdl read-fail ram41.vhdl:34: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -162,8 +154,6 @@ GhdlSynth/synth/issue2746/repro1b.vhdl read-fail repro1b.vhdl:16: unsupported VH
 GhdlSynth/synth/issue3096/repro-latch.vhdl read-fail Found control character or space (0x20) in string '\d_o.data(191 downto 0)' which is not allowed in RTLIL identifiers
 GhdlSynth/synth/issue3096/repro.vhdl read-fail Found control character or space (0x20) in string '\d_o.data(383 downto 192)' which is not allowed in RTLIL identifiers
 GhdlSynth/synth/issue3166/board.vhdl read-fail board.vhdl:18: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue964/ent.vhdl read-fail ent.vhdl:22: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue964/tb_ent.vhdl read-fail ent.vhdl:22: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/mem02/dpram8.vhdl read-fail dpram8.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/mem02/tb_dpram8.vhdl read-fail dpram8.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/mem03/ram02.vhdl read-fail ram02.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -172,9 +162,6 @@ GhdlSynth/synth/subprg01/subprg02.vhdl read-fail subprg02.vhdl:23: unsupported V
 GhdlSynth/synth/subprg01/tb_subprg02.vhdl read-fail subprg02.vhdl:23: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/synth179/repro1.vhdl read-fail repro1.vhdl:16: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/synth179/repro2.vhdl read-fail repro2.vhdl:22: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynthCob/synth/dff02/dff08a.cob.vhdl read-fail dff08a.cob.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynthCob/synth/dff02/dff08b.cob.vhdl read-fail dff08b.cob.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynthCob/synth/dff02/dff08c.cob.vhdl read-fail dff08c.cob.vhdl:34: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynthCob/synth/err01/err_elab01.cob.vhdl read-fail Could not find wire 'mem' for bit select
 GhdlSynthCob/synth/err01/err_elab02.cob.vhdl read-fail Could not find wire 'mem' for bit select
 GhdlSynthCob/synth/issue1074/blinky.cob.vhdl read-fail blinky.cob.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -191,7 +178,6 @@ GhdlSynthCob/synth/issue2692/spi_slave.cob.vhdl read-fail spi_slave.cob.vhdl:33:
 GhdlSynthCob/synth/issue3096/repro-latch.cob.vhdl read-fail Found control character or space (0x20) in string '\d_o.data(191 downto 0)' which is not allowed in RTLIL identifiers
 GhdlSynthCob/synth/issue3096/repro.cob.vhdl read-fail Found control character or space (0x20) in string '\d_o.data(383 downto 192)' which is not allowed in RTLIL identifiers
 GhdlSynthCob/synth/issue3166/board.cob.vhdl read-fail board.cob.vhdl:22: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynthCob/synth/issue964/ent.cob.vhdl read-fail ent.cob.vhdl:26: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynthCob/synth/mem03/ram02.cob.vhdl read-fail ram02.cob.vhdl:29: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynthCob/synth/synth179/repro1.cob.vhdl read-fail repro1.cob.vhdl:20: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynthCob/synth/synth179/repro2.cob.vhdl read-fail repro2.cob.vhdl:26: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)

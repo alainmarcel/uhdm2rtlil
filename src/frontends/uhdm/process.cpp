@@ -3440,6 +3440,11 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                 yosys_proc->syncs.push_back(sync_rst);
                 
                 uhdm_trace("      Created sync rules for clock and reset\n");
+                // A VHDL reset arm gated by a leading null arm tests
+                // `rst and not G` (lower_vhdl_edge_process, GHDL dff08).
+                if (is_vhdl_source(uhdm_process))
+                    collapse_composite_async_condition(
+                        yosys_proc, {{clock_sig, clock_posedge}, {reset_sig, reset_posedge}});
             }
             log_flush();
             
@@ -6272,6 +6277,17 @@ static bool vhdl_split_edge_process(const process_stmt* p, UHDM::Serializer* ser
     return true;
 }
 
+// An `if` arm that does nothing: `null;`, or an empty block.
+static bool vhdl_null_arm(const UHDM::if_else* arm) {
+    const any* a = single_stmt(arm->VpiStmt());
+    if (!a || a->VpiType() == vpiNullStmt) return true;
+    if (a->VpiType() == vpiBegin) {
+        auto b = any_cast<const UHDM::begin*>(a);
+        return !b->Stmts() || b->Stmts()->empty();
+    }
+    return false;
+}
+
 static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::Serializer* ser) {
     if (!p || !ser || p->VpiType() != vpiAlways || !p->Stmt()) return nullptr;
     // `ec` is the process's event control, or -- for a CONCURRENT conditional
@@ -6391,6 +6407,10 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
     const any* clocked = nullptr;               // the statements run at the edge
     std::vector<const UHDM::if_else*> reset_arms;              // the async arms, in order
     std::vector<std::pair<const any*, bool>> reset_sigs;        // each arm's signal, posedge?
+    // Leading arms that do nothing (`if en = '0' then null;`, GHDL dff08):
+    // they gate every arm after them.  GHDL builds `rst and not G` as the
+    // reset and `not G` as a clock enable; so does the lowering below.
+    std::vector<const UHDM::if_else*> gate_arms;
     // `if (rest) S` for an edge ANDed with other terms (GHDL dff03 dff02:
     // `if rising_edge (clk) and en1 = '1' then`).
     const any* edge_rest = nullptr;
@@ -6475,13 +6495,9 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
             // A SOLE null arm (`if rst = '0' then null; elsif rising_edge`,
             // GHDL synth76/dff04) is safe: no arm assigns, so proc infers no
             // async value and the edge keeps `rst` as a clock enable.
-            if (reset_arms.size() > 1) {
-                const any* a = single_stmt(arm->VpiStmt());
-                if (!a || a->VpiType() == vpiNullStmt) return nullptr;
-                if (a->VpiType() == vpiBegin) {
-                    auto b = any_cast<const UHDM::begin*>(a);
-                    if (!b->Stmts() || b->Stmts()->empty()) return nullptr;
-                }
+            if (reset_arms.size() > 1 && vhdl_null_arm(arm)) {
+                gate_arms.push_back(arm);
+                continue;
             }
             bool bare_neg = false;
             for (;;) {
@@ -6515,6 +6531,48 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
             else if (digits == "0") pos = false;
             else return nullptr;
             reset_sigs.push_back({o0, ne ? !pos : pos});
+        }
+        if (!gate_arms.empty()) {
+            // A null arm gates every arm after it and the edge, not the arms
+            // before it (GHDL issue964: `if reset = '1' then s <= '0'; elsif
+            // enable /= '1' then null; elsif rising_edge(clk)`).
+            if (gate_arms.size() == reset_arms.size()) return nullptr;
+            const any* loc = gate_arms.front();
+            auto mk_op = [&](int t, std::vector<const any*> ops) {
+                UHDM::operation* o = ser->MakeOperation();
+                o->VpiOpType(t);
+                UHDM::VectorOfany* v = ser->MakeAnyVec();
+                for (auto x : ops) v->push_back(const_cast<any*>(x));
+                o->Operands(v);
+                o->VpiFile(loc->VpiFile()); o->VpiLineNo(loc->VpiLineNo()); o->VpiColumnNo(loc->VpiColumnNo());
+                o->VpiEndLineNo(loc->VpiEndLineNo()); o->VpiEndColumnNo(loc->VpiEndColumnNo());
+                return o;
+            };
+            const any* open = nullptr;        // not G1 and not G2 ...
+            std::set<const UHDM::if_else*> gates(gate_arms.begin(), gate_arms.end());
+            std::vector<const UHDM::if_else*> arms;
+            for (auto a : reset_arms) {
+                if (gates.count(a)) {
+                    const any* ng = mk_op(vpiNotOp, {a->VpiCondition()});
+                    open = open ? mk_op(vpiLogAndOp, {open, ng}) : ng;
+                    continue;
+                }
+                if (!open) { arms.push_back(a); continue; }
+                UHDM::if_else* na = ser->MakeIf_else();
+                na->VpiCondition(mk_op(vpiLogAndOp, {a->VpiCondition(), open}));
+                na->VpiStmt(const_cast<any*>(a->VpiStmt()));
+                na->VpiElseStmt(const_cast<any*>(a->VpiElseStmt()));
+                na->VpiFile(a->VpiFile()); na->VpiLineNo(a->VpiLineNo()); na->VpiColumnNo(a->VpiColumnNo());
+                na->VpiEndLineNo(a->VpiEndLineNo()); na->VpiEndColumnNo(a->VpiEndColumnNo());
+                arms.push_back(na);
+            }
+            reset_arms = arms;
+            UHDM::if_stmt* g = ser->MakeIf_stmt();
+            g->VpiCondition(const_cast<expr*>(any_cast<const expr*>(open)));
+            g->VpiStmt(const_cast<any*>(clocked));
+            g->VpiFile(loc->VpiFile()); g->VpiLineNo(loc->VpiLineNo()); g->VpiColumnNo(loc->VpiColumnNo());
+            g->VpiEndLineNo(loc->VpiEndLineNo()); g->VpiEndColumnNo(loc->VpiEndColumnNo());
+            clocked = g;
         }
     } else {
         return nullptr;
@@ -23818,7 +23876,7 @@ void UhdmImporter::import_symbolic_loop_comb(const any* cond_expr, const any* bo
 // async reset.
 void UhdmImporter::collapse_composite_async_condition(
     RTLIL::Process* proc, const std::vector<std::pair<RTLIL::SigSpec, bool>>& triggers) {
-    if (!proc || triggers.size() < 3 || proc->root_case.switches.empty()) return;
+    if (!proc || triggers.size() < 2 || proc->root_case.switches.empty()) return;
     RTLIL::SwitchRule* sw = proc->root_case.switches.front();
     if (!sw || sw->signal.size() != 1 || sw->cases.empty()) return;
     const RTLIL::SigSpec& clk = triggers.front().first;
