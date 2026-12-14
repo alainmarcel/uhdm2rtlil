@@ -1105,6 +1105,7 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
         }
     }
     pending_xmr_reads_.clear();
+    resolve_upward_refs();
 
     // ... and the deferred cross-module WRITES (`child.sig = <expr>`), which
     // need the child signal exposed as an INPUT and driven from here.
@@ -2449,6 +2450,7 @@ void UhdmImporter::discard_eval_module(RTLIL::Module* tmp) {
                 v.end());
     };
     purge_mod_tuple(pending_xmr_reads_);
+    purge_mod_tuple(pending_upward_refs_);
     purge_mod_tuple(pending_xmr_writes_);
     for (auto it = temp_name_hint_.begin(); it != temp_name_hint_.end(); )
         if (it->first.first == tmp) it = temp_name_hint_.erase(it); else ++it;
@@ -9534,6 +9536,65 @@ void UhdmImporter::expand_interfaces() {
     }
     
     uhdm_trace("UHDM: Finished expanding interfaces\n");
+}
+
+// Thread each absolute upward reference (#2060) from the module that reads
+// it up to its root: every module instantiating a reader gets the same input
+// port (and becomes a reader itself) until the instantiating module IS the
+// root, where the port is connected to the root's signal -- a downward path
+// below the root (`top.u.sig`) through the XMR read machinery.
+void UhdmImporter::resolve_upward_refs() {
+    std::vector<std::tuple<RTLIL::Module*, std::string, std::string, std::string>> work =
+        pending_upward_refs_;
+    pending_upward_refs_.clear();
+    std::set<std::pair<RTLIL::Module*, std::string>> seen;
+    for (auto& t : work) seen.insert({std::get<0>(t), std::get<1>(t)});
+    for (size_t i = 0; i < work.size(); i++) {
+        RTLIL::Module* reader = std::get<0>(work[i]);
+        std::string pn = std::get<1>(work[i]);
+        std::string root = std::get<2>(work[i]);
+        std::string rest = std::get<3>(work[i]);
+        RTLIL::IdString port = uid(RTLIL::escape_id(pn));
+        int width = reader->wire(port) ? reader->wire(port)->width : 1;
+        for (auto parent : design->modules()) {
+            for (auto cell : parent->cells()) {
+                if (cell->type != reader->name || cell->hasPort(port)) continue;
+                RTLIL::SigSpec drv;
+                if (parent->name.str() == RTLIL::escape_id(root)) {
+                    if (RTLIL::Wire* w = parent->wire(RTLIL::escape_id(rest))) {
+                        drv = RTLIL::SigSpec(w);
+                    } else {
+                        size_t dot = rest.find('.');
+                        if (dot != std::string::npos)
+                            if (RTLIL::Cell* sub = parent->cell(RTLIL::escape_id(rest.substr(0, dot)))) {
+                                resolve_xmr_read(parent, sub, rest.substr(dot + 1));
+                                if (RTLIL::Wire* w = parent->wire(RTLIL::escape_id(rest)))
+                                    drv = RTLIL::SigSpec(w);
+                            }
+                    }
+                    if (drv.empty()) {
+                        log_warning("Upward reference %s: no signal `%s' in %s.\n", pn.c_str(),
+                                    rest.c_str(), log_id(parent->name));
+                        continue;
+                    }
+                } else {
+                    RTLIL::Wire* pw = parent->wire(port);
+                    if (!pw) {
+                        pw = parent->addWire(port, width);
+                        pw->port_input = true;
+                        parent->fixup_ports();
+                    }
+                    drv = RTLIL::SigSpec(pw);
+                    if (seen.insert({parent, pn}).second)
+                        work.push_back({parent, pn, root, rest});
+                }
+                if (drv.size() != width) drv.extend_u0(width);
+                cell->setPort(port, drv);
+                uhdm_trace("UHDM: upward reference %s: %s.%s connected in %s\n", pn.c_str(),
+                           log_id(cell->name), pn.c_str(), log_id(parent->name));
+            }
+        }
+    }
 }
 
 YOSYS_NAMESPACE_END

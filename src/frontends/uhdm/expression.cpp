@@ -20023,6 +20023,16 @@ int UhdmImporter::xmr_leaf_width(const std::vector<std::string>& names, size_t f
     return 0;
 }
 
+const UHDM::module_inst* UhdmImporter::top_module_named(const std::string& name) const {
+    if (!uhdm_design || !uhdm_design->TopModules()) return nullptr;
+    for (auto m : *uhdm_design->TopModules()) {
+        std::string n(m->VpiName());
+        if (n.rfind("work@", 0) == 0) n = n.substr(5);
+        if (n == name) return m;
+    }
+    return nullptr;
+}
+
 RTLIL::SigSpec UhdmImporter::import_xmr_read(const hier_path* uhdm_hier) {
     if (uhdm_hier->Path_elems() && uhdm_hier->Path_elems()->size() >= 2) {
         auto& xpe = *uhdm_hier->Path_elems();
@@ -20076,6 +20086,45 @@ RTLIL::SigSpec UhdmImporter::import_xmr_read(const hier_path* uhdm_hier) {
             bool ok = all_ref && segs.size() > names.size() && !names.empty() && segs[0] == names[0];
             for (auto& g : segs) if (!std::regex_match(g, seg_re)) ok = false;
             if (ok) { names = segs; all_ref = true; }
+        }
+        // An ABSOLUTE upward reference `top.mode` / `top.u.sig` from a module
+        // below the root (#2060).  The definition view leaves the head
+        // unbound; it names a TOP module, not a child of this one.  Read it
+        // through an input port that resolve_upward_refs() connects.
+        if (all_ref && names.size() >= 2 && module &&
+            !module->cell(RTLIL::escape_id(names[0])) && !module->wire(RTLIL::escape_id(names[0])) &&
+            !name_map.count(names[0])) {
+            if (const UHDM::module_inst* root = top_module_named(names[0])) {
+                std::string rest;
+                for (size_t k = 1; k < names.size(); k++) {
+                    if (k > 1) rest += ".";
+                    rest += names[k];
+                }
+                if (module->name.str() == RTLIL::escape_id(names[0])) {
+                    if (RTLIL::Wire* w = module->wire(RTLIL::escape_id(rest)))
+                        return RTLIL::SigSpec(w);
+                } else {
+                    std::string pn = names[0] + "." + rest;
+                    RTLIL::Wire* pw = module->wire(RTLIL::escape_id(pn));
+                    if (!pw) {
+                        int xw = 0;
+                        {
+                            auto saved = current_instance;
+                            current_instance = root;
+                            xw = xmr_leaf_width(names, 1);
+                            current_instance = saved;
+                        }
+                        if (xw <= 0) xw = 1;
+                        pw = module->addWire(RTLIL::escape_id(pn), xw);
+                        pw->port_input = true;
+                        module->fixup_ports();
+                        pending_upward_refs_.push_back({module, pn, names[0], rest});
+                        uhdm_trace("    upward reference %s: input port of %s (width %d)\n",
+                                   pn.c_str(), module->name.str().c_str(), xw);
+                    }
+                    return RTLIL::SigSpec(pw);
+                }
+            }
         }
         size_t first = 0;
         if (all_ref && names.size() >= 3 && module &&

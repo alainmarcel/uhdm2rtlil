@@ -1,0 +1,6 @@
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top top
+proc; flatten; opt
+sat -verify -set a 8'h01 -set m 1'b1 -prove y 8'h0a
+sat -verify -set a 8'h01 -set m 1'b0 -prove y 8'h97
+sat -verify -set a 8'hf0 -set m 1'b1 -prove y 8'hf9

@@ -4,21 +4,9 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 3
-
-  unused: a signal that is driven but never read, or not connected at all
-    1. mixxref_upward_ref.m  [unused]  top.sv:4.47-4.48
-        input port is never used (1 bit) [same net as \mode]
-    2. mixxref_upward_ref.mode  [unused]  top.sv:6.9-6.13
-        wire is never used (1 bit) [same net as \m]
-
-  xsource: an `x` assigned to a signal that can reach an output or a register
-    1. up_sv.y [7:0]  [cell]  leaf.sv:5.34-5.35
-        it is computed by an operator with a constant `x` operand
+Violations: 0
 
 Summary
   rule           violations   waived
-  unused                  2        0
-  xsource                 1        0
-  total                   3        0
+  total                   0        0
 ==== end of checkrtl report ====

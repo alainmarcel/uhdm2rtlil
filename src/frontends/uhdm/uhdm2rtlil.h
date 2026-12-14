@@ -394,6 +394,11 @@ struct UhdmImporter {
     // (parent module, instance name, signal name); resolved at the end of
     // import_design once every cell exists (github #450).
     std::vector<std::tuple<RTLIL::Module*, std::string, std::string>> pending_xmr_reads_;
+    // ABSOLUTE upward references `top.mode` read from below the root (#2060):
+    // (module, port name, root module name, path below the root).  The
+    // module gets an input port; resolve_upward_refs() threads it up through
+    // every instantiating module to the root's own signal.
+    std::vector<std::tuple<RTLIL::Module*, std::string, std::string, std::string>> pending_upward_refs_;
     // Deferred cross-module WRITES: (module, child instance, signal, value).
     std::vector<std::tuple<RTLIL::Module*, std::string, std::string, RTLIL::SigSpec>>
         pending_xmr_writes_;
@@ -2015,6 +2020,8 @@ struct UhdmImporter {
     RTLIL::SigSpec import_child_param_read(const UHDM::hier_path* hp,
         const std::map<std::string, RTLIL::SigSpec>* input_mapping);
     RTLIL::SigSpec import_xmr_read(const UHDM::hier_path* uhdm_hier);
+    const UHDM::module_inst* top_module_named(const std::string& name) const;
+    void resolve_upward_refs();
     int xmr_leaf_width(const std::vector<std::string>& names, size_t first);
     RTLIL::SigSpec import_hier_path(const UHDM::hier_path* uhdm_hier, const UHDM::scope* inst = nullptr, const std::map<std::string, RTLIL::SigSpec>* input_mapping = nullptr);
     // `PARAM[idx].field` where PARAM is an unpacked array of structs.  Empty

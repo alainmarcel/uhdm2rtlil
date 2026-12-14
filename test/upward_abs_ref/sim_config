@@ -1,0 +1,7 @@
+# read_verilog (yosys 0.71) has the very bug this test is about: it
+# implicitly declares `top.mode` as a 1-bit wire inside up_sv and leaves it
+# undriven, so its netlist is NOT a valid reference and the uhdm-vs-verilog
+# formal check is skipped.  The gates are test_structural.ys (the values for
+# m=0 and m=1) and the Verilator co-sim against the RTL, which resolves the
+# upward reference.
+SKIP_FORMAL=1
