@@ -2097,6 +2097,14 @@ void UhdmImporter::process_stmt_to_case(const any* stmt, RTLIL::CaseRule* case_r
                             int idx = index_sig.as_int();
                             RTLIL::SigSpec base_sig = it->second;
                             int offset = idx * element_width;
+                            // A VHDL local or formal with a known index range:
+                            // the element at index idx, by direction (#2030).
+                            if (auto fr = unconstrained_formal_range_.find(bs->Actual_group());
+                                fr != unconstrained_formal_range_.end() && element_width == 1) {
+                                const int l = fr->second.first, r = fr->second.second;
+                                if (std::abs(l - r) + 1 == base_sig.size())
+                                    offset = l >= r ? idx - r : r - idx;
+                            }
                             RTLIL::SigSpec bit_rhs = rhs_sig;
                             if (offset >= 0 && offset + element_width <= base_sig.size()) {
                                 // SSA-rename the local on a constant element
@@ -2962,6 +2970,18 @@ void UhdmImporter::process_stmt_to_case(const any* stmt, RTLIL::CaseRule* case_r
                                     }
                                 }
                                 if (!bound_ok) can_unroll = false;
+                            } else if (right_op->UhdmType() == uhdmattribute_name) {
+                                // A VHDL range attribute (`i <= a'left`, a loop
+                                // over an alias's range that Surelog wrote out
+                                // as the aliased formal's `'reverse_range`,
+                                // #2030): it folds once the formal's range is
+                                // known.
+                                RTLIL::SigSpec av = import_expression(
+                                    any_cast<const expr*>(right_op), &input_mapping);
+                                if (av.is_fully_const() && av.is_fully_def() && av.size() > 0)
+                                    end_value = av.as_const().as_int(true);
+                                else
+                                    can_unroll = false;
                             } else {
                                 can_unroll = false;
                             }

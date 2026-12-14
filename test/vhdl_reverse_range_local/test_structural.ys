@@ -1,0 +1,20 @@
+# A function local or alias declared over 'reverse_range was indexed as
+# if descending, so the "reversed" result equalled the argument (#2030).
+# The read_uhdm netlist must be equivalent to GHDL's synthesis.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_reverse_range_local
+proc; flatten; opt_clean
+check -assert
+rename vhdl_reverse_range_local gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_reverse_range_local
+proc; flatten; opt_clean
+rename vhdl_reverse_range_local gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+# Every output: equal to GHDL's synthesis.
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -show-ports miter

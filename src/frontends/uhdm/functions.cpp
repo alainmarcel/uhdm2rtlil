@@ -2858,6 +2858,13 @@ RTLIL::Process* UhdmImporter::generate_function_process(const function* func_def
                                         int left_val = left_sig.as_int();
                                         int right_val = right_sig.as_int();
                                         var_width = std::abs(left_val - right_val) + 1;
+                                        // A VHDL local's index range, for its
+                                        // element selects: `variable ret :
+                                        // std_logic_vector(inp'reverse_range)`
+                                        // is ASCENDING, ret(i) at bit right - i
+                                        // (#2030).
+                                        if (lts->Ranges()->size() == 1 && is_vhdl_source(func_def))
+                                            unconstrained_formal_range_[var] = {left_val, right_val};
                                         break;
                                     }
                                 }
