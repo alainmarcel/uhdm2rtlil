@@ -5672,10 +5672,58 @@ static const UHDM::func_call* vhdl_edge_call(const any* cond, bool& posedge) {
 // and en = '1'` (either order, any depth of `and`).  Returns the edge call and
 // sets `rest` to the other terms (nullptr when the condition is the edge
 // alone); the clocked statements then run under `if (rest)`.
+// `clk'event and clk = '1'` (either order; `'0'`: the falling edge), the
+// pre-1993 spelling of rising_edge (GhdlSynth issue2273 mc8051 iep:
+// `elsif clk'event and clk = '1' and cen = '1' then`): the edge call it means,
+// synthesised (cached per condition) so every caller sees one shape.  It was
+// not recognised, so the process stayed combinational and `clk'event`
+// imported EMPTY.
+static const UHDM::func_call* vhdl_event_attr_edge(const any* cond, bool& posedge, UHDM::Serializer* ser) {
+    if (!cond || !ser || cond->VpiType() != vpiOperation) return nullptr;
+    auto op = any_cast<const operation*>(cond);
+    int t = op->VpiOpType();
+    if ((t != vpiLogAndOp && t != vpiBitAndOp) || !op->Operands() || op->Operands()->size() != 2) return nullptr;
+    static std::map<const any*, std::pair<const UHDM::func_call*, bool>> cache;
+    auto it = cache.find(cond);
+    if (it != cache.end()) { posedge = it->second.second; return it->second.first; }
+    for (int side = 0; side < 2; side++) {
+        auto an = dynamic_cast<const UHDM::attribute_name*>((*op->Operands())[side]);
+        const any* other = (*op->Operands())[1 - side];
+        if (!an || std::string(an->VpiName()) != "event" || !an->Prefix()) continue;
+        const any* clk = an->Prefix();
+        if (clk->VpiType() != vpiRefObj && clk->VpiType() != vpiNet) continue;
+        auto eq = dynamic_cast<const operation*>(other);
+        if (!eq || eq->VpiOpType() != vpiEqOp || !eq->Operands() || eq->Operands()->size() != 2) continue;
+        const any* o0 = (*eq->Operands())[0];
+        const any* o1 = (*eq->Operands())[1];
+        if (o0->VpiType() == vpiConstant) std::swap(o0, o1);
+        if (o1->VpiType() != vpiConstant || (o0->VpiType() != vpiRefObj && o0->VpiType() != vpiNet) ||
+            std::string(o0->VpiName()) != std::string(clk->VpiName()))
+            continue;
+        std::string v(any_cast<const constant*>(o1)->VpiValue());
+        auto colon = v.find(':');
+        std::string digits = colon == std::string::npos ? v : v.substr(colon + 1);
+        if (digits != "1" && digits != "0") continue;
+        posedge = digits == "1";
+        UHDM::func_call* fc = ser->MakeFunc_call();
+        fc->VpiName(posedge ? "rising_edge" : "falling_edge");
+        UHDM::VectorOfany* args = ser->MakeAnyVec();
+        args->push_back(const_cast<any*>(clk));
+        fc->Tf_call_args(args);
+        fc->VpiParent(const_cast<any*>(cond->VpiParent()));
+        fc->VpiFile(cond->VpiFile()); fc->VpiLineNo(cond->VpiLineNo()); fc->VpiColumnNo(cond->VpiColumnNo());
+        fc->VpiEndLineNo(cond->VpiEndLineNo()); fc->VpiEndColumnNo(cond->VpiEndColumnNo());
+        cache[cond] = {fc, posedge};
+        return fc;
+    }
+    return nullptr;
+}
+
 static const UHDM::func_call* vhdl_edge_in_condition(const any* cond, bool& posedge, const any*& rest,
                                                      UHDM::Serializer* ser) {
     rest = nullptr;
     if (auto fc = vhdl_edge_call(cond, posedge)) return fc;
+    if (auto fc = vhdl_event_attr_edge(cond, posedge, ser)) return fc;
     if (!cond || cond->VpiType() != vpiOperation) return nullptr;
     auto op = any_cast<const operation*>(cond);
     int t = op->VpiOpType();
@@ -5957,6 +6005,11 @@ static void vhdl_written_objects(const any* st, std::set<const any*>& out) {
     }
     case uhdmfor_stmt: vhdl_written_objects(any_cast<const for_stmt*>(st)->VpiStmt(), out); return;
     case uhdmwhile_stmt: vhdl_written_objects(any_cast<const while_stmt*>(st)->VpiStmt(), out); return;
+    case uhdmnull_stmt:
+    case uhdmimmediate_assert:
+    case uhdmimmediate_assume:
+    case uhdmimmediate_cover:
+        return;   // writes nothing (GhdlSynth issue2273: `when others => NULL;`)
     default:
         out.insert(nullptr);   // a call (procedure outputs), ...: unknown targets
         return;
@@ -6277,6 +6330,80 @@ static bool vhdl_split_edge_process(const process_stmt* p, UHDM::Serializer* ser
     return true;
 }
 
+// One async-control test of a VHDL clocked process's arm: `rst = '1'` /
+// `rst = '0'` / `rst /= '1'` (either operand order), VHDL-2008's implicit
+// condition `if rst then` / `if not rst then` (possibly under an explicit
+// `??`), which Surelog hands over as the bare signal, or an `or` of such
+// tests (GHDL issue1978: `if RST or Z then`), each signal joining the event
+// list.  Appends (signal, posedge?) per signal; false when the test is none
+// of these.
+static bool vhdl_reset_test(const any* c, std::vector<std::pair<const any*, bool>>& sigs) {
+    if (!c) return false;
+    if (c->VpiType() == vpiOperation) {
+        auto o = any_cast<const operation*>(c);
+        if ((o->VpiOpType() == vpiLogOrOp || o->VpiOpType() == vpiBitOrOp) && o->Operands() &&
+            o->Operands()->size() == 2)
+            return vhdl_reset_test((*o->Operands())[0], sigs) &&
+                   vhdl_reset_test((*o->Operands())[1], sigs);
+    }
+    const any* full = c;
+    bool bare_neg = false;
+    for (;;) {
+        if (c->VpiType() != vpiOperation) break;
+        auto u = any_cast<const operation*>(c);
+        int ut = u->VpiOpType();
+        if ((ut != vpiConditionOperatorOp && ut != vpiNotOp && ut != vpiBitNegOp) ||
+            !u->Operands() || u->Operands()->size() != 1) break;
+        if (ut != vpiConditionOperatorOp) bare_neg = !bare_neg;
+        c = (*u->Operands())[0];
+    }
+    if (c->VpiType() == vpiRefObj || c->VpiType() == vpiNet || c->VpiType() == vpiBitSelect) {
+        sigs.push_back({c, !bare_neg});
+        return true;
+    }
+    c = full;
+    if (c->VpiType() != vpiOperation) return false;
+    auto op = any_cast<const operation*>(c);
+    bool ne = op->VpiOpType() == vpiNeqOp;
+    if ((op->VpiOpType() != vpiEqOp && !ne) || !op->Operands() || op->Operands()->size() != 2)
+        return false;
+    const any* o0 = (*op->Operands())[0];
+    const any* o1 = (*op->Operands())[1];
+    if (o0->VpiType() == vpiConstant) std::swap(o0, o1);
+    if (o1->VpiType() != vpiConstant || o0->VpiType() == vpiConstant) return false;
+    std::string v(any_cast<const constant*>(o1)->VpiValue());
+    auto colon = v.find(':');
+    std::string digits = colon == std::string::npos ? v : v.substr(colon + 1);
+    bool pos;
+    if (digits == "1") pos = true;
+    else if (digits == "0") pos = false;
+    else return false;
+    sigs.push_back({o0, ne ? !pos : pos});
+    return true;
+}
+
+// A statement that synthesis drops: `null`, an empty block, an immediate
+// assertion (GHDL issue1273 assert6's `else assert v = x"00";`).
+static bool vhdl_sim_only_stmt(const any* st) {
+    if (!st) return true;
+    switch (st->VpiType()) {
+        case vpiNullStmt:
+        case vpiImmediateAssert:
+        case vpiImmediateAssume:
+        case vpiImmediateCover:
+            return true;
+        case vpiBegin: {
+            auto b = any_cast<const UHDM::begin*>(st);
+            if (b->Stmts())
+                for (auto x : *b->Stmts())
+                    if (!vhdl_sim_only_stmt(x)) return false;
+            return true;
+        }
+        default:
+            return false;
+    }
+}
+
 // An `if` arm that does nothing: `null;`, or an empty block.
 static bool vhdl_null_arm(const UHDM::if_else* arm) {
     const any* a = single_stmt(arm->VpiStmt());
@@ -6469,10 +6596,34 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
             reset_arms.push_back(ie);
             const any* els = single_stmt(ie->VpiElseStmt());
             if (!els) return nullptr;
-            if (els->VpiType() == vpiIfElse) { cur = els; continue; }
+            const any* rest = nullptr;
+            if (els->VpiType() == vpiIfElse) {
+                // `elsif rising_edge(clk) then B else assert ...; end if`:
+                // the final else only checks (GHDL issue1273 assert6).
+                auto ee = any_cast<const UHDM::if_else*>(els);
+                bool p2 = true;
+                const any* r2 = nullptr;
+                if (vhdl_edge_in_condition(ee->VpiCondition(), p2, r2, ser) &&
+                    vhdl_sim_only_stmt(ee->VpiElseStmt())) {
+                    auto fc = vhdl_edge_in_condition(ee->VpiCondition(), clk_pos, rest, ser);
+                    clk = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
+                    if (!rest) {
+                        clocked = ee->VpiStmt();
+                    } else {
+                        UHDM::if_stmt* g = ser->MakeIf_stmt();
+                        g->VpiCondition(const_cast<expr*>(any_cast<const expr*>(rest)));
+                        g->VpiStmt(const_cast<any*>(ee->VpiStmt()));
+                        g->VpiFile(ee->VpiFile()); g->VpiLineNo(ee->VpiLineNo()); g->VpiColumnNo(ee->VpiColumnNo());
+                        g->VpiEndLineNo(ee->VpiEndLineNo()); g->VpiEndColumnNo(ee->VpiEndColumnNo());
+                        clocked = g;
+                    }
+                    break;
+                }
+                cur = els;
+                continue;
+            }
             if (els->VpiType() != vpiIf) return nullptr;
             auto is = any_cast<const if_stmt*>(els);
-            const any* rest = nullptr;
             auto fc = vhdl_edge_in_condition(is->VpiCondition(), clk_pos, rest, ser);
             if (!fc) return nullptr;
             clk = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
@@ -6489,9 +6640,7 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
             const any* c = arm->VpiCondition();
             if (!c) return nullptr;
             // An arm that does nothing (`if en = '0' then null;`, GHDL dff08)
-            // is not a set or a reset: it GATES the arms after it, and GHDL
-            // builds `rst and en` as the reset and `en` as a clock enable.
-            // Not lowered yet: refuse rather than make `en` an async control.
+            // is not a set or a reset: it GATES the arms after it (below).
             // A SOLE null arm (`if rst = '0' then null; elsif rising_edge`,
             // GHDL synth76/dff04) is safe: no arm assigns, so proc infers no
             // async value and the edge keeps `rst` as a clock enable.
@@ -6499,38 +6648,7 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
                 gate_arms.push_back(arm);
                 continue;
             }
-            bool bare_neg = false;
-            for (;;) {
-                if (c->VpiType() != vpiOperation) break;
-                auto u = any_cast<const operation*>(c);
-                int ut = u->VpiOpType();
-                if ((ut != vpiConditionOperatorOp && ut != vpiNotOp && ut != vpiBitNegOp) ||
-                    !u->Operands() || u->Operands()->size() != 1) break;
-                if (ut != vpiConditionOperatorOp) bare_neg = !bare_neg;
-                c = (*u->Operands())[0];
-            }
-            if (c->VpiType() == vpiRefObj || c->VpiType() == vpiNet || c->VpiType() == vpiBitSelect) {
-                reset_sigs.push_back({c, !bare_neg});
-                continue;
-            }
-            c = arm->VpiCondition();
-            if (c->VpiType() != vpiOperation) return nullptr;
-            auto op = any_cast<const operation*>(c);
-            bool ne = op->VpiOpType() == vpiNeqOp;
-            if ((op->VpiOpType() != vpiEqOp && !ne) || !op->Operands() || op->Operands()->size() != 2)
-                return nullptr;
-            const any* o0 = (*op->Operands())[0];
-            const any* o1 = (*op->Operands())[1];
-            if (o0->VpiType() == vpiConstant) std::swap(o0, o1);
-            if (o1->VpiType() != vpiConstant || o0->VpiType() == vpiConstant) return nullptr;
-            std::string v(any_cast<const constant*>(o1)->VpiValue());
-            auto colon = v.find(':');
-            std::string digits = colon == std::string::npos ? v : v.substr(colon + 1);
-            bool pos;
-            if (digits == "1") pos = true;
-            else if (digits == "0") pos = false;
-            else return nullptr;
-            reset_sigs.push_back({o0, ne ? !pos : pos});
+            if (!vhdl_reset_test(c, reset_sigs)) return nullptr;
         }
         if (!gate_arms.empty()) {
             // A null arm gates every arm after it and the edge, not the arms

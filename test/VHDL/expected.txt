@@ -8,7 +8,6 @@ GhdlGna/gna/issue1361/repro.vhdl timeout yosys: memory limit
 GhdlGna/gna/issue1549/ent.vhdl read-fail Could not find wire 'local_tuser' for bit select
 GhdlGna/gna/issue1549/ent2.vhdl read-fail Could not find wire 'local_tuser' for bit select
 GhdlGna/gna/issue1549/ent3.vhdl read-fail Could not find wire 'local_tuser' for bit select
-GhdlGna/gna/issue1597/test.vhdl read-fail Could not find wire 'v' for bit select
 GhdlGna/gna/issue1914/tb_delayline-orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:366.12-366.47: method 'get' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is supported
 GhdlGna/gna/issue2166/sram.vhdl read-fail MemoryGenericPkg.vhd:1463.12-1463.44: method 'memread' of protected-type variable 'memorystore': only a PROCESS variable of a protected type is supported (a sha
 GhdlGna/gna/issue2437/tapped_delay_line.vhdl read-fail tapped_delay_line.vhdl:39: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -66,7 +65,6 @@ GhdlGnaCob/gna/bug019/PoC/src/common/config.use.vhdl read-fail Could not find wi
 GhdlGnaCob/gna/bug021/tb_cosim.cob.vhd read-fail Found control character or space (0x20) in string '\crc(3 downto 0)' which is not allowed in RTLIL identifiers
 GhdlGnaCob/gna/bug035/config.use.vhdl read-fail Could not find wire 'my_dev' for bit select
 GhdlGnaCob/gna/bug037/config.use.vhdl read-fail Could not find wire 'my_dev' for bit select
-GhdlGnaCob/gna/issue1597/test.cob.vhdl read-fail Could not find wire 'v' for bit select
 GhdlGnaCob/gna/issue2166/sram.cob.vhdl read-fail MemoryGenericPkg.vhd:1463.12-1463.44: method 'memread' of protected-type variable 'memorystore': only a PROCESS variable of a protected type is supported (a sha
 GhdlGnaCob/gna/issue2437/tapped_delay_line.cob.vhdl read-fail tapped_delay_line.cob.vhdl:42: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue2452/foo.cob.vhdl read-fail foo.cob.vhdl:109: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -105,11 +103,7 @@ GhdlSynth/synth/issue1211/tb_delay_ul.vhdl read-fail delay_ul.vhdl:26: unsupport
 GhdlSynth/synth/issue1225/tb_top.vhdl read-fail top.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1225/top.vhdl read-fail top.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1243/DSPn.vhdl read-fail DSPn.vhdl:651: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue1273/assert6.vhdl read-fail assert6.vhdl:18: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1324/st.vhdl read-fail st.vhdl:13.40-13.41: VHDL subprogram 'f' assigns state outside itself (cnt) in a combinational process, which the reader does not thread through yet (#2044)
-GhdlSynth/synth/issue1731/axis_conv1d9x1.vhdl read-fail fifo.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue1731/fifo.vhdl read-fail fifo.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue1978/reproducer.vhdl read-fail reproducer.vhdl:33: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue2037/crc_entity_draft.vhd read-fail crc_entity_draft.vhd:36.17-36.27: VHDL subprogram 'initcrc4' assigns state outside itself (crcreg) in a process the reader cannot thread it through yet (an asyn
 GhdlSynth/synth/issue2049/engine.vhdl timeout yosys
 GhdlSynth/synth/issue2053/generic_fifo_fwft.vhdl read-fail generic_fifo_fwft.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -166,9 +160,6 @@ GhdlSynthCob/synth/err01/err_elab01.cob.vhdl read-fail Could not find wire 'mem'
 GhdlSynthCob/synth/err01/err_elab02.cob.vhdl read-fail Could not find wire 'mem' for bit select
 GhdlSynthCob/synth/issue1074/blinky.cob.vhdl read-fail blinky.cob.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynthCob/synth/issue1243/DSPn.cob.vhdl read-fail DSPn.cob.vhdl:707: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynthCob/synth/issue1731/axis_conv1d9x1.cob.vhdl read-fail fifo.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynthCob/synth/issue1731/fifo.cob.vhdl read-fail fifo.cob.vhdl:42: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynthCob/synth/issue1978/reproducer.cob.vhdl read-fail reproducer.cob.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynthCob/synth/issue2053/generic_fifo_fwft.cob.vhdl read-fail generic_fifo_fwft.cob.vhdl:43: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynthCob/synth/issue2177/clock_functions_pack.use.vhd read-fail clock_functions_pack.vhd:65: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynthCob/synth/issue2177/vlm5030_gl.cob.vhd read-fail clock_functions_pack.vhd:65: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -183,8 +174,6 @@ GhdlSynthCob/synth/synth179/repro1.cob.vhdl read-fail repro1.cob.vhdl:20: unsupp
 GhdlSynthCob/synth/synth179/repro2.cob.vhdl read-fail repro2.cob.vhdl:26: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlVests/vhdl-93/ashenden/compliant/ap_a_fg_a_01.vhd read-fail ap_a_fg_a_01.vhd:106: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlVests/vhdl-93/ashenden/compliant/ap_a_fg_a_09.vhd read-fail ap_a_fg_a_09.vhd:46: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlVests/vhdl-93/ashenden/compliant/ch_13_fg_13_21.vhd read-fail ch_13_fg_13_21.vhd:50: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlVests/vhdl-93/ashenden/compliant/ch_13_fg_13_22.vhd read-fail ch_13_fg_13_21.vhd:50: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlVests/vhdl-93/billowitch/compliant/tc1974.vhd read-fail Could not find wire 'na' for bit select
 GhdlVests/vhdl-93/billowitch/compliant/tc849.vhd read-fail Could not find wire 'sin2' for bit select
 GhdlVests/vhdl-93/billowitch/compliant/tc850.vhd read-fail Could not find wire 'sin2' for bit select

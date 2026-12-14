@@ -1,0 +1,22 @@
+# Four flops (two async-reset ones with an enable, a rising and a falling
+# one), equal to GHDL's own synthesis (ghdl_ref.v) for 20 cycles from
+# reset (a bounded miter: equiv_induct cannot pair the async registers).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_event_attr_edge
+proc; flatten; opt_clean
+check -assert
+select -assert-count 0 t:$dlatch
+select -assert-count 2 w:rst %co:+[ARST] t:$adff t:$adffe %u %i
+rename vhdl_event_attr_edge gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_event_attr_edge
+proc; flatten; opt_clean
+rename vhdl_event_attr_edge gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+clk2fflogic
+sat -verify -prove-asserts -set-init-zero -seq 20 miter
