@@ -6259,6 +6259,131 @@ static bool vhdl_split_edge_process(const process_stmt* p, UHDM::Serializer* ser
             }
         }
     }
+    // `if R then A else S...; if <edge> then B end if; end if;` -- statements
+    // S beside the edge `if` in a reset's else (GhdlSynth issue2273 mc8051
+    // control_mem: `else ram_en_o <= '1'; if Rising_Edge(clk) and cen='1'`).
+    // S runs on every activation, so what it drives is combinational: the
+    // process is `if R then A_S else S` (A_S: A's statements driving what S
+    // drives) and the async-reset process `if R then A_B elsif <edge> then
+    // B`, as GHDL synthesises it.
+    if (ec) {
+        const any* one = single_stmt(outer);
+        const UHDM::begin* oblk = outer->VpiType() == vpiBegin ? any_cast<const UHDM::begin*>(outer) : nullptr;
+        if (one && one->VpiType() == vpiIfElse) {
+            auto ie = any_cast<const UHDM::if_else*>(one);
+            const any* e = ie->VpiElseStmt();
+            while (e && e->VpiType() == vpiBegin && single_stmt(e) && single_stmt(e) != e &&
+                   single_stmt(e)->VpiType() == vpiBegin)
+                e = single_stmt(e);
+            const UHDM::begin* eb = e && e->VpiType() == vpiBegin ? any_cast<const UHDM::begin*>(e) : nullptr;
+            bool ok = eb && eb->Stmts() && eb->Stmts()->size() >= 2 &&
+                      !(eb->Variables() && !eb->Variables()->empty());
+            const any* edge_if = nullptr;
+            std::vector<const any*> side;
+            for (size_t i = 0; ok && i < eb->Stmts()->size(); i++) {
+                const any* x = (*eb->Stmts())[i];
+                bool pos = true;
+                const any* rest = nullptr;
+                if (x->VpiType() == vpiIf &&
+                    vhdl_edge_in_condition(any_cast<const if_stmt*>(x)->VpiCondition(), pos, rest, ser)) {
+                    if (edge_if) ok = false;
+                    edge_if = x;
+                    continue;
+                }
+                if (vhdl_has_wait(x) || vhdl_writes_variable(x) || vhdl_reads_array_variable(x)) ok = false;
+                side.push_back(x);
+            }
+            ok = ok && edge_if && !side.empty();
+            std::set<const any*> ws, wb;
+            if (ok) {
+                for (auto x : side) vhdl_written_objects(x, ws);
+                vhdl_written_objects(edge_if, wb);
+                if (ws.count(nullptr) || wb.count(nullptr)) ok = false;
+                for (auto o : ws)
+                    if (wb.count(o)) ok = false;
+            }
+            // A's statements, each driving only S's objects or none of them.
+            std::vector<const any*> a_s, a_b;
+            if (ok) {
+                const any* a = ie->VpiStmt();
+                std::vector<const any*> as;
+                if (a && a->VpiType() == vpiBegin) {
+                    auto ab = any_cast<const UHDM::begin*>(a);
+                    if (ab->Variables() && !ab->Variables()->empty()) ok = false;
+                    if (ab->Stmts())
+                        for (auto x : *ab->Stmts()) as.push_back(x);
+                } else if (a) {
+                    as.push_back(a);
+                }
+                for (auto x : as) {
+                    if (!ok) break;
+                    std::set<const any*> w;
+                    vhdl_written_objects(x, w);
+                    if (w.count(nullptr) || vhdl_has_wait(x)) { ok = false; break; }
+                    size_t in_s = 0;
+                    for (auto o : w) in_s += ws.count(o);
+                    if (in_s && in_s != w.size()) { ok = false; break; }
+                    if (in_s && vhdl_writes_variable(x)) { ok = false; break; }
+                    (in_s ? a_s : a_b).push_back(x);
+                }
+            }
+            if (ok) {
+                auto mk_begin = [&](const std::vector<const any*>& v, const any* loc) {
+                    UHDM::begin* b = ser->MakeBegin();
+                    UHDM::VectorOfany* bs = ser->MakeAnyVec();
+                    for (auto x : v) bs->push_back(const_cast<any*>(x));
+                    b->Stmts(bs);
+                    set_loc0(b, loc);
+                    return b;
+                };
+                auto mk_ie = [&](const any* thn, const any* els) {
+                    UHDM::if_else* n = ser->MakeIf_else();
+                    n->VpiCondition(const_cast<expr*>(ie->VpiCondition()));
+                    n->VpiStmt(const_cast<any*>(thn));
+                    n->VpiElseStmt(const_cast<any*>(els));
+                    set_loc0(n, ie);
+                    return n;
+                };
+                auto mk_proc = [&](any* body, bool comb_proc) {
+                    UHDM::always* a = ser->MakeAlways();
+                    a->VpiAlwaysType(comb_proc ? vpiAlwaysComb : vpiAlways);
+                    a->VpiParent(const_cast<any*>(p->VpiParent()));
+                    set_loc0(a, p);
+                    UHDM::begin* b = ser->MakeBegin();
+                    if (oblk && oblk->Variables()) {
+                        UHDM::VectorOfvariables* vars = ser->MakeVariablesVec();
+                        for (auto v : *oblk->Variables()) vars->push_back(v);
+                        b->Variables(vars);
+                    }
+                    UHDM::VectorOfany* bs = ser->MakeAnyVec();
+                    bs->push_back(body);
+                    b->Stmts(bs);
+                    set_loc0(b, outer);
+                    if (comb_proc) {
+                        b->VpiParent(a);
+                        a->Stmt(b);
+                        return a;
+                    }
+                    UHDM::event_control* nec = ser->MakeEvent_control();
+                    nec->VpiCondition(const_cast<any*>(ec->VpiCondition()));
+                    nec->Stmt(b);
+                    b->VpiParent(nec);
+                    nec->VpiParent(a);
+                    set_loc0(nec, ec);
+                    a->Stmt(nec);
+                    return a;
+                };
+                UHDM::always* ca = mk_proc(mk_ie(mk_begin(a_b, ie), edge_if), false);
+                UHDM::always* aa = mk_proc(mk_ie(mk_begin(a_s, ie), mk_begin(side, eb)), true);
+                if (lower_vhdl_edge_process(ca, ser)) {
+                    clocked = ca;
+                    comb = aa;
+                    full_body = outer;
+                    return true;
+                }
+            }
+        }
+    }
     if (outer->VpiType() != vpiBegin) return false;
     auto blk = any_cast<const UHDM::begin*>(outer);
     if (!blk->Stmts() || blk->Stmts()->size() < 2) return false;
