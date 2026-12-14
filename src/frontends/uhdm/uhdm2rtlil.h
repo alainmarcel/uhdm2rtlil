@@ -1677,6 +1677,13 @@ struct UhdmImporter {
     const UHDM::any* early_promoted_stmt_ = nullptr;
     const UHDM::any* early_body_ = nullptr;   // the body read_before_write() scans
     const UHDM::any* vhdl_split_full_body_ = nullptr;  // a split VHDL process's whole block (#2027)
+    // The block-local promotion scope shared by the halves of a split VHDL
+    // process (0: none): its array variables are ONE memory (#2027).
+    int vhdl_split_epoch_ = 0;
+    void next_block_local_epoch() {
+        if (vhdl_split_epoch_) block_local_epoch = vhdl_split_epoch_;
+        else block_local_epoch++;
+    }
 
     // Process-specific import functions
     void import_always_ff(const UHDM::process_stmt* uhdm_process, RTLIL::Process* yosys_proc);

@@ -29,7 +29,7 @@ static bool read_before_write(const UHDM::any* st, const std::string& name, bool
                               bool immediate);
 static bool vhdl_split_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser,
                                     const UHDM::process_stmt*& clocked, const UHDM::process_stmt*& comb,
-                                    const UHDM::any*& full_body);
+                                    const UHDM::any*& full_body, bool& comb_clocked);
 
 
 using namespace UHDM;
@@ -519,16 +519,26 @@ void UhdmImporter::import_process(const process_stmt* uhdm_process) {
         const process_stmt* clocked = nullptr;
         const process_stmt* comb = nullptr;
         const any* full_body = nullptr;
-        if (vhdl_split_edge_process(uhdm_process, uhdm_design->GetSerializer(), clocked, comb, full_body)) {
+        bool comb_clocked = false;
+        if (vhdl_split_edge_process(uhdm_process, uhdm_design->GetSerializer(), clocked, comb, full_body,
+                                    comb_clocked)) {
             uhdm_trace("    VHDL clocked process split in two (statements after the edge, or two edges)\n");
             // The clocked part's variables are registers when the WHOLE
             // process reads them before writing them (dff14: `q <= m` after
             // the edge `if`), not just the edge `if`.
             const any* saved = vhdl_split_full_body_;
-            vhdl_split_full_body_ = full_body;
+            const int saved_epoch = vhdl_split_epoch_;
+            if (!vhdl_split_epoch_) vhdl_split_epoch_ = ++block_local_epoch;
+            // Edge `if`s on different clocks: every half classifies the
+            // variables against the WHOLE original process (the outermost,
+            // when the rest is split again), so a variable one half writes
+            // and another reads is promoted to the same register by both.
+            vhdl_split_full_body_ = (comb_clocked && saved) ? saved : full_body;
             import_process(clocked);
-            vhdl_split_full_body_ = saved;
+            vhdl_split_full_body_ = comb_clocked ? ((saved) ? saved : full_body) : saved;
             import_process(comb);
+            vhdl_split_full_body_ = saved;
+            vhdl_split_epoch_ = saved_epoch;
             return;
         }
     }
@@ -2560,7 +2570,7 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
         if (stmt && block_has_local_variables(stmt)) {
             block_local_promoted.clear();
             block_local_var_wire_.clear();
-            block_local_epoch++;
+            next_block_local_epoch();
             early_body_ = vhdl_split_full_body_ ? vhdl_split_full_body_ : stmt;
             create_block_local_wires(stmt, /*static_only=*/true);
             early_body_ = nullptr;
@@ -2630,7 +2640,7 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                 if (stmt != early_promoted_stmt_) {
                     block_local_promoted.clear();
                     block_local_var_wire_.clear();
-                    block_local_epoch++;   // one promotion scope per process
+                    next_block_local_epoch();   // one promotion scope per process
                 }
                 create_block_local_wires(stmt);
             }
@@ -4901,7 +4911,7 @@ void UhdmImporter::import_always_comb(const process_stmt* uhdm_process, RTLIL::P
         // always_ff path already does this.
         block_local_promoted.clear();
         block_local_var_wire_.clear();
-        block_local_epoch++;   // one promotion scope per process
+        next_block_local_epoch();   // one promotion scope per process
         create_block_local_wires(actual_stmt);
         dyn_elem_write_arrays.clear();
         extract_assigned_signals(actual_stmt, assigned_signals);
@@ -6026,7 +6036,8 @@ static bool vhdl_reads_array_variable(const any* x, int depth = 0) {
 // is the original block, against which the variables are classified.
 static bool vhdl_split_edge_process(const process_stmt* p, UHDM::Serializer* ser,
                                     const process_stmt*& clocked, const process_stmt*& comb,
-                                    const any*& full_body) {
+                                    const any*& full_body, bool& comb_clocked) {
+    comb_clocked = false;
     if (!p || !ser || p->VpiType() != vpiAlways || !p->Stmt()) return false;
     const any* outer = p->Stmt();
     const event_control* ec = nullptr;
@@ -6039,6 +6050,97 @@ static bool vhdl_split_edge_process(const process_stmt* p, UHDM::Serializer* ser
         o->VpiFile(loc->VpiFile()); o->VpiLineNo(loc->VpiLineNo()); o->VpiColumnNo(loc->VpiColumnNo());
         o->VpiEndLineNo(loc->VpiEndLineNo()); o->VpiEndColumnNo(loc->VpiEndColumnNo());
     };
+    // `if rising_edge(rclk) then R end if; if rising_edge(wclk) then W end
+    // if;` -- edge `if`s on DIFFERENT clocks in one process, the dual-clock
+    // RAM idiom (GhdlSynth mem02 dpram*, issue1069 ram*, issue1781): one
+    // clocked process per edge `if`, sharing the process's array variables
+    // (the memory, one write or read port per clock).  Peels the first edge
+    // `if` off; the rest is a process of its own, split again on import.
+    // The edge `if`s must drive different signals, and a scalar variable
+    // that keeps a value between activations must belong to one of them.
+    if (ec && outer->VpiType() == vpiBegin) {
+        auto blk = any_cast<const UHDM::begin*>(outer);
+        const VectorOfany* st = blk->Stmts();
+        bool ok = st && st->size() >= 2;
+        std::vector<std::string> clocks;
+        for (size_t i = 0; ok && i < st->size(); i++) {
+            const any* x = (*st)[i];
+            if (x->VpiType() != vpiIf) { ok = false; break; }
+            bool pos = true;
+            const any* rest = nullptr;
+            auto fc = vhdl_edge_in_condition(any_cast<const if_stmt*>(x)->VpiCondition(), pos, rest, ser);
+            if (!fc) { ok = false; break; }
+            const any* c = (*fc->Tf_call_args())[0];
+            if (!c || (c->VpiType() != vpiRefObj && c->VpiType() != vpiNet)) { ok = false; break; }
+            clocks.push_back(std::string(c->VpiName()) + (pos ? "+" : "-"));
+        }
+        bool distinct = false;
+        for (size_t i = 1; ok && i < clocks.size(); i++)
+            if (clocks[i] != clocks[0]) distinct = true;
+        if (ok && distinct) {
+            std::vector<std::set<const any*>> w(st->size());
+            for (size_t i = 0; i < st->size(); i++) {
+                vhdl_written_objects((*st)[i], w[i]);
+                if (w[i].count(nullptr) || vhdl_has_wait((*st)[i])) ok = false;
+            }
+            // Signals: one driver.  Array variables: shared (the memory).
+            for (size_t i = 0; ok && i < st->size(); i++)
+                for (auto o : w[i]) {
+                    if (o && o->UhdmType() == uhdmarray_var) continue;
+                    if (dynamic_cast<const UHDM::variables*>(o)) continue;
+                    for (size_t j = i + 1; j < st->size(); j++)
+                        if (w[j].count(o)) ok = false;
+                }
+            // Scalar variables: written by ONE edge `if` at most -- a
+            // register on that clock, which the others may read (GhdlSynth
+            // dpram4: `variable mem` written on wclk, read on rclk).  Two
+            // writers (dpram8) would be two drivers.
+            if (ok && blk->Variables())
+                for (auto v : *blk->Variables()) {
+                    if (v->UhdmType() == uhdmarray_var) continue;
+                    int writers = 0;
+                    for (size_t i = 0; i < st->size(); i++)
+                        if (w[i].count(v)) writers++;
+                    if (writers > 1) { ok = false; break; }
+                }
+            if (ok) {
+                auto make = [&](std::vector<const any*> stmts) -> UHDM::always* {
+                    UHDM::always* a = ser->MakeAlways();
+                    a->VpiAlwaysType(vpiAlways);
+                    a->VpiParent(const_cast<any*>(p->VpiParent()));
+                    set_loc0(a, p);
+                    UHDM::begin* b = ser->MakeBegin();
+                    if (blk->Variables()) {
+                        UHDM::VectorOfvariables* vars = ser->MakeVariablesVec();
+                        for (auto v : *blk->Variables()) vars->push_back(v);
+                        b->Variables(vars);
+                    }
+                    UHDM::VectorOfany* bs = ser->MakeAnyVec();
+                    for (auto x : stmts) bs->push_back(const_cast<any*>(x));
+                    b->Stmts(bs);
+                    set_loc0(b, blk);
+                    UHDM::event_control* nec = ser->MakeEvent_control();
+                    nec->VpiCondition(const_cast<any*>(ec->VpiCondition()));
+                    nec->Stmt(b);
+                    b->VpiParent(nec);
+                    nec->VpiParent(a);
+                    set_loc0(nec, ec);
+                    a->Stmt(nec);
+                    return a;
+                };
+                UHDM::always* first = make({(*st)[0]});
+                std::vector<const any*> rest(st->begin() + 1, st->end());
+                UHDM::always* others = make(rest);
+                if (lower_vhdl_edge_process(first, ser)) {
+                    clocked = first;
+                    comb = others;
+                    full_body = blk;
+                    comb_clocked = true;
+                    return true;
+                }
+            }
+        }
+    }
     // `if rising_edge(clk) then A elsif falling_edge(clk) then B end if;`
     // (GhdlSynth issue2438 repro5): two flops on the two edges of one clock,
     // i.e. two clocked processes -- when A and B drive different objects and
@@ -6228,7 +6330,46 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
     // blocks single_stmt() unwraps; the lowered body must keep them, or every
     // process variable is an unknown signal (GHDL mem01 sram01: "Could not
     // find wire 'mem' for bit select").
+    // `if rising_edge(clk) then A end if; if rising_edge(clk) then B end
+    // if;` -- every statement an edge `if` (each possibly ANDed with other
+    // terms) on the SAME clock and edge: one activation runs them in order,
+    // so the process is `always @(posedge clk) begin A; B end` (GHDL
+    // issue1563, issue1235; #2027).  Edges of different clocks are refused.
+    std::vector<const any*> same_edge_stmts;
+    const any* same_edge_clk = nullptr;
+    bool same_edge_pos = true;
+    if (body->VpiType() == vpiBegin && is_vhdl_source(p) && pre_stmts.empty()) {
+        auto b = any_cast<const UHDM::begin*>(body);
+        bool ok = b->Stmts() && b->Stmts()->size() >= 2;
+        std::string clk_name;
+        for (size_t i = 0; ok && i < b->Stmts()->size(); i++) {
+            const any* x = (*b->Stmts())[i];
+            if (x->VpiType() != vpiIf) { ok = false; break; }
+            auto is = any_cast<const if_stmt*>(x);
+            bool pos = true;
+            const any* rest = nullptr;
+            auto fc = vhdl_edge_in_condition(is->VpiCondition(), pos, rest, ser);
+            if (!fc) { ok = false; break; }
+            const any* c = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
+            std::string cn = c && (c->VpiType() == vpiRefObj || c->VpiType() == vpiNet)
+                                 ? std::string(c->VpiName()) : std::string();
+            if (cn.empty()) { ok = false; break; }
+            if (i == 0) { clk_name = cn; same_edge_clk = c; same_edge_pos = pos; }
+            else if (cn != clk_name || pos != same_edge_pos) { ok = false; break; }
+            if (!rest) { same_edge_stmts.push_back(is->VpiStmt()); continue; }
+            UHDM::if_stmt* g = ser->MakeIf_stmt();
+            g->VpiCondition(const_cast<expr*>(any_cast<const expr*>(rest)));
+            g->VpiStmt(const_cast<any*>(is->VpiStmt()));
+            g->VpiFile(is->VpiFile()); g->VpiLineNo(is->VpiLineNo()); g->VpiColumnNo(is->VpiColumnNo());
+            g->VpiEndLineNo(is->VpiEndLineNo()); g->VpiEndColumnNo(is->VpiEndColumnNo());
+            same_edge_stmts.push_back(g);
+        }
+        if (!ok) same_edge_stmts.clear();
+    }
     std::vector<UHDM::variables*> decls;
+    if (!same_edge_stmts.empty())
+        if (auto b = any_cast<const UHDM::begin*>(body); b && b->Variables())
+            for (auto v : *b->Variables()) decls.push_back(v);
     for (const any* st = ec_body; st && st != body && st->VpiType() == vpiBegin;) {
         auto b = any_cast<const UHDM::begin*>(st);
         if (b->Variables())
@@ -6262,7 +6403,17 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
         g->VpiEndLineNo(is->VpiEndLineNo()); g->VpiEndColumnNo(is->VpiEndColumnNo());
         return g;
     };
-    if (body->VpiType() == vpiIf) {
+    if (!same_edge_stmts.empty()) {
+        clk = same_edge_clk;
+        clk_pos = same_edge_pos;
+        UHDM::begin* sb = ser->MakeBegin();
+        UHDM::VectorOfany* ss = ser->MakeAnyVec();
+        for (auto x : same_edge_stmts) ss->push_back(const_cast<any*>(x));
+        sb->Stmts(ss);
+        sb->VpiFile(body->VpiFile()); sb->VpiLineNo(body->VpiLineNo()); sb->VpiColumnNo(body->VpiColumnNo());
+        sb->VpiEndLineNo(body->VpiEndLineNo()); sb->VpiEndColumnNo(body->VpiEndColumnNo());
+        clocked = sb;
+    } else if (body->VpiType() == vpiIf) {
         auto is = any_cast<const if_stmt*>(body);
         const any* rest = nullptr;
         auto fc = vhdl_edge_in_condition(is->VpiCondition(), clk_pos, rest, ser);
@@ -7800,6 +7951,21 @@ void UhdmImporter::create_block_local_wires(const UHDM::any* stmt, bool static_o
                     if (vw <= 0) vw = 1;
                     auto vo = block_local_var_objs.find(base_key);
                     bool same_var = vo != block_local_var_objs.end() && vo->second == v;
+                    // Promoted by an EARLIER half of the same split VHDL
+                    // process (one epoch, #2027): this half's per-process
+                    // records were cleared, so register the shared register
+                    // again -- or the block import gives this half a private
+                    // `$unnamed_block$N.<v>` that nothing drives (dpram5).
+                    if (same_var && vhdl_split_epoch_ && !block_local_promoted.count(vname)) {
+                        RTLIL::Wire* sw = module->wire(wname);
+                        block_local_var_wire_[v] = sw;
+                        name_map[vname] = sw;
+                        block_local_promoted.insert(vname);
+                        if (base_key != vname) {
+                            name_map[base_key] = sw;
+                            block_local_promoted.insert(base_key);
+                        }
+                    }
                     if (same_var || pw == vw) continue;
                 }
                 // Another process's local of the same name (or this process's

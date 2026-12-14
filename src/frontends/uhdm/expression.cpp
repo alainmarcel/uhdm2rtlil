@@ -15419,7 +15419,18 @@ RTLIL::SigSpec UhdmImporter::import_ref_obj(const ref_obj* uhdm_ref, const UHDM:
             log_warning("Reference to unknown signal: %s\n", ref_name.c_str());
         }
     }
-    RTLIL::SigSpec wire_sig = create_wire(wire_name, 1);
+    // A VHDL process variable that is a per-activation temp (written before
+    // it is read) has no wire of its own; on the sync path (a dynamic slice
+    // write, `mem(wa*8 + 7 downto wa*8) <= wdat`) its blocking value is
+    // threaded through this wire.  At 1 bit `wa := to_integer(waddr)` kept
+    // only waddr(0) (GhdlSynth mem02 dpram1).  Give it the variable's width.
+    int fabricated_width = 1;
+    if (is_vhdl_source(uhdm_ref))
+        if (auto var = dynamic_cast<const UHDM::variables*>(uhdm_ref->Actual_group())) {
+            int vw = get_width(var, current_instance);
+            if (vw > 1 && vw <= 65536) fabricated_width = vw;
+        }
+    RTLIL::SigSpec wire_sig = create_wire(wire_name, fabricated_width);
     
     // Add to name_map with both hierarchical and simple names for future lookups
     if (!gen_scope.empty() && module) {
@@ -15623,6 +15634,19 @@ bool UhdmImporter::same_uhdm_expr(const any* a, const any* b) {
         if (oa->VpiOpType() != ob->VpiOpType()) return false;
         auto xa = oa->Operands(), xb = ob->Operands();
         if (!xa || !xb || xa->size() != xb->size()) return false;
+        for (size_t i = 0; i < xa->size(); i++)
+            if (!same_uhdm_expr((*xa)[i], (*xb)[i])) return false;
+        return true;
+    }
+    // f(x): the same subprogram on the same arguments -- a VHDL slice
+    // `v(to_integer(i)*4 + 3 downto to_integer(i)*4)` (a pure function).
+    if (auto fa = dynamic_cast<const func_call*>(a)) {
+        auto fb = dynamic_cast<const func_call*>(b);
+        if (std::string(fa->VpiName()) != std::string(fb->VpiName()) || fa->Function() != fb->Function())
+            return false;
+        auto xa = fa->Tf_call_args(), xb = fb->Tf_call_args();
+        if (!xa || !xb) return xa == xb;
+        if (xa->size() != xb->size()) return false;
         for (size_t i = 0; i < xa->size(); i++)
             if (!same_uhdm_expr((*xa)[i], (*xb)[i])) return false;
         return true;

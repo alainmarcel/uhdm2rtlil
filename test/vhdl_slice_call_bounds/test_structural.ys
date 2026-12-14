@@ -1,0 +1,20 @@
+# The bounds `f(x)*4 + 3` and `f(x)*4` were not recognised as one
+# expression plus constants (a call was never "the same expression"), so
+# they were folded to constants and the slice read v(3 downto 0) for every
+# i.  The read_uhdm netlist must be equivalent to GHDL's synthesis.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_slice_call_bounds
+proc; flatten; opt_clean
+check -assert
+rename vhdl_slice_call_bounds gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_slice_call_bounds
+proc; flatten; opt_clean
+rename vhdl_slice_call_bounds gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -show-ports miter

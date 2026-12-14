@@ -1,0 +1,20 @@
+# Several edge `if`s on one clock were refused ("unsupported VHDL
+# clocked-process shape").  Reference: what `ghdl -r` computes -- the second
+# `if` overrides the first.  GHDL's synthesis is wrong here (issue1235: it
+# holds `got` instead of clearing it).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_multi_edge_same_clock
+proc; flatten; opt_clean
+check -assert
+select -assert-count 0 t:$dlatch t:$adff t:$aldff
+rename vhdl_multi_edge_same_clock gate
+design -stash gate
+read_verilog ref.v
+proc
+rename vhdl_multi_edge_same_clock gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-init-zero -seq 8 miter

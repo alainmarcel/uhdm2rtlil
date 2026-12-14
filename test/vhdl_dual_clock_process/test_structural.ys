@@ -1,0 +1,26 @@
+# Edge `if`s on two clocks in one process were refused ("unsupported VHDL
+# clocked-process shape"); the slice write's integer temp `wa` was also
+# read as one bit (waddr(0)), so every write landed in word 0 or 1.  Each
+# process is split into one clocked process per edge, sharing its memory.
+# The read_uhdm netlist must be equivalent to GHDL's synthesis.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_dual_clock_process
+proc; flatten; opt_clean
+check -assert
+# The variable memory: ONE $mem_v2, written on wclk, read on rclk.
+memory -nomap; opt_clean
+select -assert-count 1 t:$mem_v2
+memory_map; opt_clean
+rename vhdl_dual_clock_process gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_dual_clock_process
+proc; flatten; opt_clean
+memory -nomap; memory_map; opt_clean
+rename vhdl_dual_clock_process gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-init-zero -seq 8 miter

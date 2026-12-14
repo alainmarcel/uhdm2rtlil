@@ -1,0 +1,42 @@
+==== checkrtl report ====
+
+Clocks: 2 domains, 108 flip-flop bits
+  rclk                         12 flip-flop bits (12 on the clock itself)
+  wclk                         96 flip-flop bits (96 on the clock itself; 1 memory write port)
+
+Resets: 0 asynchronous, 0 synchronous
+  (no reset)                   108 flip-flop bits
+
+Violations: 5
+
+  cdc: a signal that crosses to another clock domain without a synchronizer
+    1. vhdl_dual_clock_process.rdat [3:0]  [logic]  dut.vhd:16.5-16.9
+        register in clock rclk captures mem, from clock wclk, with no synchronizer: it goes through
+        combinational logic first
+        from mem  dut.vhd:22.10-22.13
+    2. vhdl_dual_clock_process.udat [3:0]  [logic]  dut.vhd:18.5-18.9
+        register in clock rclk captures vm, from clock wclk, with no synchronizer: it goes through
+        combinational logic first
+        from vm  dut.vhd:59.14-59.16
+    3. vhdl_dual_clock_process.vdat [3:0]  [single_flop]  dut.vhd:17.5-17.9
+        register in clock rclk captures memory store, from clock wclk, with no synchronizer: its
+        output leaves the module
+        from memory store  dut.vhd:42.14-42.19
+
+  multidriven: a signal with more than one driver
+    1. vhdl_dual_clock_process.wa [31:0]  [multidriven]
+        signal has 2 drivers (32 bits): process assignment target in clocked process
+        $proc$dut.vhd:25$N; process assignment target in clocked process $proc$dut.vhd:57$N
+
+  unused: a signal that is driven but never read, or not connected at all
+    1. vhdl_dual_clock_process.wa [31:0]  [unused]
+        wire is driven but never used (32 bits); driven by: process assignment target in clocked
+        process $proc$dut.vhd:25$N; process assignment target in clocked process $proc$dut.vhd:57$N
+
+Summary
+  rule           violations   waived
+  cdc                     3        0
+  multidriven             1        0
+  unused                  1        0
+  total                   5        0
+==== end of checkrtl report ====
