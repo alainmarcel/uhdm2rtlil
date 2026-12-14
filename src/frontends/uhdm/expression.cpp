@@ -8146,6 +8146,62 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                     }
                     return out;
                 }
+                // MAXIMUM / MINIMUM.  Unbound, the predefined one of a scalar
+                // type (VHDL-2008, LRM 5.2.6), which no package declares:
+                // numeric_std's own MAXIMUM(L, R : UNSIGNED) sizes its result
+                // with MAXIMUM(L'length, R'length), unbound since Surelog
+                // #4561.  Bound to numeric_std / numeric_std_unsigned, the
+                // vector overloads: both operands resized to the longer vector
+                // (a NATURAL / INTEGER one to the vector's length), compared
+                // as the vector type; their bodies (TO_01, 'left checks) are
+                // not inlined.
+                if (ieee_native && fc->Tf_call_args() && fc->Tf_call_args()->size() == 2 &&
+                    (func_name == "maximum" || func_name == "minimum")) {
+                    auto args = fc->Tf_call_args();
+                    RTLIL::SigSpec v[2];
+                    bool scalar[2] = {true, true};
+                    bool sgn = !func_def;
+                    for (int i = 0; i < 2; i++) {
+                        v[i] = import_expression(any_cast<const expr*>((*args)[i]), input_mapping);
+                        if (v[i].empty()) return RTLIL::SigSpec();
+                    }
+                    if (func_def && func_def->Io_decls() && func_def->Io_decls()->size() == 2) {
+                        for (int i = 0; i < 2; i++) {
+                            const io_decl* io = func_def->Io_decls()->at(i);
+                            std::string tn;
+                            if (io->Typespec() && io->Typespec()->Actual_typespec())
+                                tn = std::string(io->Typespec()->Actual_typespec()->VpiName());
+                            std::transform(tn.begin(), tn.end(), tn.begin(), ::tolower);
+                            scalar[i] = tn == "natural" || tn == "integer" || tn == "positive";
+                            if (!scalar[i] && tn.find("signed") != std::string::npos &&
+                                tn.find("unsigned") == std::string::npos)
+                                sgn = true;
+                        }
+                    }
+                    int w = 0;
+                    for (int i = 0; i < 2; i++)
+                        if (!func_def || !scalar[i]) w = std::max(w, v[i].size());
+                    if (w == 0) return RTLIL::SigSpec();
+                    for (int i = 0; i < 2; i++) {
+                        const bool ext_signed = (func_def && scalar[i]) ? true : sgn;
+                        if (v[i].size() > w) v[i] = v[i].extract(0, w);
+                        else v[i].extend_u0(w, ext_signed);
+                    }
+                    const bool mx = func_name == "maximum";
+                    if (v[0].is_fully_const() && v[1].is_fully_const()) {
+                        RTLIL::Const l = v[0].as_const(), r = v[1].as_const();
+                        const bool ge = !RTLIL::const_lt(l, r, sgn, sgn, 1).as_bool();
+                        const bool le = !RTLIL::const_gt(l, r, sgn, sgn, 1).as_bool();
+                        return (mx ? ge : le) ? v[0] : v[1];
+                    }
+                    if (!module) return RTLIL::SigSpec();
+                    RTLIL::SigSpec pick_l = module->addWire(NEW_ID);
+                    if (mx) module->addGe(NEW_ID, v[0], v[1], pick_l, sgn);
+                    else module->addLe(NEW_ID, v[0], v[1], pick_l, sgn);
+                    RTLIL::SigSpec out = module->addWire(NEW_ID, w);
+                    module->addMux(NEW_ID, v[1], v[0], pick_l, out);
+                    return out;
+                }
                 if (!func_def) {
                     log_warning("Function definition not found for %s\n", func_name.c_str());
                     return RTLIL::SigSpec();

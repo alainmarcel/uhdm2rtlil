@@ -3590,6 +3590,14 @@ UhdmImporter::FuncParamBind::FuncParamBind(UhdmImporter* i, const UHDM::task_fun
         return;
     }
     std::map<std::string, RTLIL::SigSpec> m;
+    if (imp->func_param_binding_.count(f)) {
+        // Re-entered while its own parameter values are being computed: a
+        // value that needs the function itself is not a constant here.
+        imp->func_param_binds_.push_back(std::move(m));
+        pushed = true;
+        return;
+    }
+    imp->func_param_binding_.insert(f);
     // Values first, against the ENCLOSING bindings (an override may name an
     // outer parameter), then push.
     for (auto pa : *f->Param_assigns()) {
@@ -3612,6 +3620,13 @@ UhdmImporter::FuncParamBind::FuncParamBind(UhdmImporter* i, const UHDM::task_fun
             }
             if (auto at = dynamic_cast<const UHDM::attribute_name*>(e))
                 return names_formal(at->Prefix(), d + 1);
+            // `constant size : natural := maximum(l'length, r'length)`.
+            if (auto fc = dynamic_cast<const UHDM::tf_call*>(e)) {
+                if (fc->Tf_call_args())
+                    for (auto a : *fc->Tf_call_args())
+                        if (names_formal(a, d + 1)) return true;
+                return false;
+            }
             return false;
         };
         if (names_formal(rhs, 0)) continue;
@@ -3619,6 +3634,7 @@ UhdmImporter::FuncParamBind::FuncParamBind(UhdmImporter* i, const UHDM::task_fun
         if (v.size() > 0 && v.is_fully_const())
             m[std::string(pa->Lhs()->VpiName())] = v;
     }
+    imp->func_param_binding_.erase(f);
     imp->func_param_binds_.push_back(std::move(m));
     pushed = true;
 }

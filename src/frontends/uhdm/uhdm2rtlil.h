@@ -1531,6 +1531,10 @@ struct UhdmImporter {
     // Parameter values of the functions being inlined, innermost last:
     // name -> value, from the function's own param_assigns.
     std::vector<std::map<std::string, RTLIL::SigSpec>> func_param_binds_;
+    // The functions whose param_assigns are being evaluated right now: a
+    // value that calls back into one of them (IEEE float_pkg, whose bodies
+    // Surelog binds) would recurse until the stack overflows.
+    std::set<const UHDM::task_func*> func_param_binding_;
     struct FuncParamBind {
         UhdmImporter* imp; bool pushed = false;
         FuncParamBind(UhdmImporter* i, const UHDM::task_func* f);

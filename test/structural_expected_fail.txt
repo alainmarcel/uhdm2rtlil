@@ -55,8 +55,6 @@ vhdl08_cond_conv_explicit
 vhdl08_fixed_sfixed_mult
 # wrong value: every output is constant 0 (all inputs UNOBS): a=0000 b=0001 gives s=000000 r=000, nvc gives s=000010 r=000
 vhdl08_fixed_ufixed_add
-# wrong value: umin/umax/smin/smax constant 0: a=0000 b=0001 gives umax=0000 smax=0000, nvc gives 0001 0001 (the integer maximum in imax is right)
-vhdl08_minimum_maximum
 # wrong value: select? with '-' choices inside a process: req=0010 d=00 gives idx=00, nvc gives idx=01
 vhdl08_select_q_in_process
 # wrong value: a=0000 gives y4=0001 y6=0000 y8=0001, nvc gives y4=1101 y6=0010 y8=1011 (outputs [3:1] constant 0): conditional expressions in constant / variable initial values (`constant K : natural := 3 when W > 4 else 5;`) are lost
