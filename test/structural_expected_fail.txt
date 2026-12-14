@@ -75,8 +75,6 @@ vhdl19_integer64
 vhdl19_proc_empty_return
 
 # ---- mixed-language type binding campaign (mixif_*, 2026-12-13) -----------
-# read_uhdm error/wrong value: VHDL 'pos on an enumeration port driven from SV: 'Warning: Unsupported expression type: attribute_name ('pos)' -> empty RHS, op unobservable; the same test with a with-select decode (mixif_enum_sv_to_vhdl) passes; likewise 'val (Unsupported expression type: attribute_name ('val))
-mixif_enum_pos_attr
 # wrong value: SV '.en()' on a VHDL input declared 'en : in std_logic := '1'': the VHDL port default is not applied, en stays undriven, q is constant X (co_audit CONST q=x); expected the accumulator of d
 mixif_open_port_default
 

@@ -16344,6 +16344,29 @@ RTLIL::SigSpec UhdmImporter::import_attribute_name(const attribute_name* an) {
     if (!an || !an->Prefix()) return RTLIL::SigSpec();
     std::string attr(an->VpiName());
     int l = 0, r = 0;
+    // T'pos(x) and T'val(n) of a discrete type (#2030): an enumeration
+    // literal, a character and an integer are each their own position here
+    // (an enumeration is encoded by position), so 'pos widens x to an
+    // integer and 'val narrows n to T's width.
+    if ((attr == "pos" || attr == "val") && an->Arguments() && an->Arguments()->size() == 1) {
+        const expr* arg = (*an->Arguments())[0];
+        RTLIL::SigSpec v = import_expression(arg);
+        if (v.empty()) return v;
+        const UHDM::any* pts = an->Prefix();
+        if (auto rt = dynamic_cast<const ref_typespec*>(pts)) pts = rt->Actual_typespec();
+        bool int_prefix = pts && (pts->UhdmType() == uhdmint_typespec ||
+                                  pts->UhdmType() == uhdminteger_typespec);
+        if (attr == "pos") {
+            bool sgn = int_prefix && v.is_wire() && v.as_wire()->is_signed;
+            if (v.size() < 32) v.extend_u0(32, sgn);
+            return v;
+        }
+        int w = 0;
+        if (auto ts = dynamic_cast<const typespec*>(pts)) w = get_width_from_typespec(ts, current_instance);
+        if (w > 0 && v.size() > w) v = v.extract(0, w);
+        else if (w > 0 && v.size() < w) v.extend_u0(w);
+        return v;
+    }
     if (attr != "left" && attr != "right" && attr != "low" && attr != "high" &&
         attr != "length" && attr != "ascending")
         return RTLIL::SigSpec();

@@ -210,6 +210,15 @@ bool UhdmImporter::is_expr_signed(const UHDM::expr* e) {
                 if (p->Typespec() && p->Typespec()->Actual_typespec())
                     return ts_signed(p->Typespec()->Actual_typespec());
             }
+            // A subprogram FORMAL (`function max(a : integer; b : integer)`,
+            // the VHDL body's `a > b`): the formal's own type.  It fell
+            // through to unsigned, so max(-5, 3) answered -5 (#2030).
+            if (auto io = dynamic_cast<const UHDM::io_decl*>(r->Actual_group())) {
+                if (io->VpiSigned()) return true;
+                if (io->Typespec() && io->Typespec()->Actual_typespec())
+                    return ts_signed(io->Typespec()->Actual_typespec());
+                return false;
+            }
             // `reg signed` lands as a logic_net in the elaborated model.
             if (auto n = dynamic_cast<const UHDM::net*>(r->Actual_group())) {
                 if (n->VpiSigned()) return true;
