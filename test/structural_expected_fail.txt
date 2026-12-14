@@ -86,5 +86,3 @@ mixif_open_port_default
 # Each is proved against the single-language equivalent with the overrides
 # written in place (svref.sv via read_slang, or GHDL's synthesis).  Every
 # entry below was measured; the reason line gives the category and evidence.
-# read_uhdm error (missing module): SV type logic [5:0] passed to a VHDL-2008 type generic: the instance's type vtyp$typaram_1_1_1 has no module and its ports are 1 bit ("Resizing cell port ...u_v.a from 6 bits to 1 bits")
-mixxref_type_generic

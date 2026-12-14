@@ -1532,12 +1532,19 @@ std::string UhdmImporter::iface_cfg_suffix(const module_inst* uhdm_module) {
     // The definition's ports whose type has no range: only those take their
     // widths from the actuals (a generic already names a constrained one).
     std::set<std::string> unconstrained;
+    // A port typed by a generic TYPE is sized by type_param_signature().
+    std::set<std::string> type_generics;
+    if (vdef && vdef->Parameters())
+        for (auto p : *vdef->Parameters())
+            if (p->UhdmType() == uhdmtype_parameter)
+                type_generics.insert(std::string(p->VpiName()));
     if (vdef && vdef->Ports())
         for (auto dp : *vdef->Ports()) {
             const UHDM::ref_typespec* rt = dp->Typespec();
             auto lt = rt ? dynamic_cast<const UHDM::logic_typespec*>(rt->Actual_typespec())
                          : nullptr;
-            if (lt && (!lt->Ranges() || lt->Ranges()->empty()) && !lt->Elem_typespec())
+            if (lt && (!lt->Ranges() || lt->Ranges()->empty()) && !lt->Elem_typespec() &&
+                !type_generics.count(std::string(lt->VpiName())))
                 unconstrained.insert(std::string(dp->VpiName()));
         }
     if (!unconstrained.empty()) {
