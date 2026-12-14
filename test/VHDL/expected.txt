@@ -4,7 +4,6 @@
 # <case> <status> [first error]
 GhdlGna/gna/bug021/tb_cosim.vhd read-fail Found control character or space (0x20) in string '\crc(3 downto 0)' which is not allowed in RTLIL identifiers
 GhdlGna/gna/bug040/tb.vhd read-fail tb.vhd:1526: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/bug08/paren6.vhdl read-fail Could not find wire 'a' for bit select
 GhdlGna/gna/issue1361/repro.vhdl timeout yosys: memory limit
 GhdlGna/gna/issue1549/ent.vhdl read-fail Could not find wire 'local_tuser' for bit select
 GhdlGna/gna/issue1549/ent2.vhdl read-fail Could not find wire 'local_tuser' for bit select
@@ -56,7 +55,6 @@ GhdlGna/gna/issue332/irqc_tb.vhd read-fail Found control character or space (0x2
 GhdlGna/gna/issue44/costasloop.vhdl read-fail loopfilter.vhdl:43: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue44/loopfilter.vhdl read-fail loopfilter.vhdl:43: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue563/counter.vhdl read-fail counter.vhdl:18: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/issue637/example.vhdl read-fail Could not find wire 'ptr' for bit select
 GhdlGna/gna/issue816/test.vhdl read-fail integer_vector_ptr_pkg-body-2002p.vhd:320.12-320.43: method 'length' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type i
 GhdlGna/gna/issue818/tc10.vhdl read-fail tc10.vhdl:13: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue818/tc7.vhdl read-fail tc7.vhdl:13: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
@@ -135,6 +133,7 @@ GhdlSynth/synth/issue1731/axis_conv1d9x1.vhdl read-fail fifo.vhdl:37: unsupporte
 GhdlSynth/synth/issue1731/fifo.vhdl read-fail fifo.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1781/simple2_dc.vhdl read-fail simple2_dc.vhdl:23: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1978/reproducer.vhdl read-fail reproducer.vhdl:33: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
+GhdlSynth/synth/issue2037/crc_entity_draft.vhd read-fail crc_entity_draft.vhd:36.17-36.27: VHDL subprogram 'initcrc4' assigns state outside itself (crcreg) in a process the reader cannot thread it through yet (an asyn
 GhdlSynth/synth/issue2049/engine.vhdl timeout yosys
 GhdlSynth/synth/issue2053/generic_fifo_fwft.vhdl read-fail generic_fifo_fwft.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue2053/generic_fifo_fwft_inst.vhdl read-fail generic_fifo_fwft.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -271,6 +270,7 @@ NvcRegress/regress/issue615.vhd timeout yosys: memory limit
 NvcRegress/regress/issue810.vhd timeout yosys
 NvcRegress/regress/issue843.vhd read-fail Assert `offset + length <= size()' failed in kernel/rtlil.cc:5179.
 NvcRegress/regress/issue877.vhd read-fail issue877.vhd:27.13-27.26: procedural continuous assignment (`release`) in an always block is not synthesizable.
+NvcRegress/regress/protected6.vhd read-fail protected6.vhd:33.20-33.25: method 'sum' of protected-type variable 'x': only a PROCESS variable of a protected type is supported (a shared variable is not yet)
 NvcRegress/regress/vests16.vhd read-fail Could not find wire 'sin2' for bit select
 NvcRegress/regress/vests17.vhd read-fail Could not find wire 'sin2' for bit select
 NvcRegress/regress/vests20.vhd read-fail Could not find wire 'sin2' for bit select
@@ -283,7 +283,6 @@ NvcRegressCob/regress/issue877.cob.vhd read-fail issue877.cob.vhd:32.13-32.26: p
 NvcUnit/elab/signal34.vhd timeout yosys: memory limit
 NvcUnit/lower/issue1350.vhd read-fail Could not find wire 'v' for bit select
 NvcUnit/lower/issue324.vhd read-fail Could not find wire 'i_words' for bit select
-NvcUnit/parse/access.vhd read-fail Could not find wire 'a' for bit select
 NvcUnit/parse/issue1610.vhd read-fail Assert `count_id(id) == 0' failed in kernel/rtlil.cc:2777.
 NvcUnit/parse/seq.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
 NvcUnit/perf/dyn_agg.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls

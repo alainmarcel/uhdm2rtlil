@@ -1307,8 +1307,11 @@ before (no `-filterprotected`): its netlists changed only by that -- verilog-eth
 elaboration-time `$fatal` parameter checks.  Measured on 2026-12-13: the VHDL
 corpus gained 172 passing cases; the regression lost only
 `vhdl_protected_type`, a SynthSubset bug (it drops a NON-shared protected-type
-variable) fixed in UHDM together with selects of a dropped access object
-(`a(b)` kept its statement: 3 corpus cases).
+variable), fixed in UHDM #1268 (Surelog a7f7ed7f) together with selects of
+a dropped access object (`a(b)` kept its statement: 3 corpus cases).  The
+same fix put two cases back on expected.txt that `-synth` had made pass by
+dropping the very state the reader refuses (GhdlSynth crc_entity_draft,
+NvcRegress protected6): a pass that comes from dropping is not a pass.
 
 
 Surelog (since the VHDL-2019 builder, Surelog #4393-#4402) parses `.vhd` /
@@ -1493,9 +1496,11 @@ Surelog submodule through its `.sl` command file (one case per line of a
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
 rejects never reaches the reader and is only counted (1,097); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (469 at Surelog ec84ed14; the commonest,
-163, are the protected-type / outer-state refusals of #2044 below, then
-146 `unsupported VHDL clocked-process shape`: a clocked process
+directions like the other lists (299 at Surelog 65f74cf7, with Surelog
+`-synth`; the commonest, 145, are `unsupported VHDL clocked-process
+shape`, then 64 protected-type / outer-state refusals of #2044 below
+-- `-synth` drops most testbench-only shared state before the reader
+sees it.  An unsupported clocked-process shape is a clocked process
 the edge lowering does not recognise yet -- several clocks in one process
 (dual-clock RAMs), a null arm GATING later reset arms (GHDL dff08 /
 issue964: `en` is a clock enable, not an async control), an edge inside a
@@ -1525,7 +1530,7 @@ case, read_uhdm does not; clk2fflogic, `sat -set-init-zero -seq 20`).
 Of the 13 the bare-reset lowering closed, 2 were wrong netlists
 (#2006, #2007).  A case whose design is EMPTY after the read
 (packages only, a top generic with no default) is `no-top`, not `pass`
-(753): the script ends with `tee -o modules.txt ls`, which prints nothing
+(771): the script ends with `tee -o modules.txt ls`, which prints nothing
 for an empty design.  `-k @FILE` runs exactly the cases listed in FILE.  It is NOT part of
 run_all_tests.sh or the PR gate: the full run takes about 40 minutes on 8
 jobs.  `sweep-vhdl.yml` runs it every other day in four shards (`--shard
