@@ -3289,6 +3289,49 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                             // and `cell->setPort(port_name, empty)` drops the
                             // connection entirely.
                             RTLIL::Module* tgt_mod = design->module(cell->type);
+                            // A VHDL-2019 RECORD (with a mode view) bound to
+                            // an SV interface port (#2059): the target has the
+                            // port flattened into `\<port>.<member>` wires, the
+                            // actual is one packed record wire.  Pair each
+                            // member with the record field of the same name.
+                            if (tgt_mod && port->High_conn()->UhdmType() == uhdmref_obj &&
+                                port->Low_conn() && parent_rtlil_module) {
+                                const ref_obj* rr = any_cast<const ref_obj*>(port->High_conn());
+                                const any* ag = rr->Actual_group();
+                                const any* lc = port->Low_conn();
+                                if (lc->UhdmType() == uhdmref_obj)
+                                    lc = any_cast<const ref_obj*>(lc)->Actual_group();
+                                const typespec* sts = nullptr;
+                                if (ag && (ag->UhdmType() == uhdmstruct_net ||
+                                           ag->UhdmType() == uhdmstruct_var))
+                                    if (auto ex = dynamic_cast<const expr*>(ag))
+                                        if (ex->Typespec()) sts = ex->Typespec()->Actual_typespec();
+                                RTLIL::Wire* rec_w = nullptr;
+                                std::string rname(rr->VpiName());
+                                if (sts && lc && lc->UhdmType() == uhdminterface_inst)
+                                    rec_w = parent_rtlil_module->wire(RTLIL::escape_id(rname));
+                                if (rec_w) {
+                                    const std::string pfx = "\\" + port_name + ".";
+                                    bool any_rec = false;
+                                    for (auto tw : tgt_mod->wires()) {
+                                        std::string wn = tw->name.str();
+                                        if (wn.compare(0, pfx.size(), pfx) != 0) continue;
+                                        std::string field = wn.substr(pfx.size());
+                                        int off = 0, fw = 0;
+                                        auto inst_scope = dynamic_cast<const UHDM::scope*>(uhdm_module->VpiParent());
+                                        bool ok = calculate_struct_member_offset(sts, field, inst_scope, off, fw);
+                                        if (!ok || fw <= 0 || off + fw > rec_w->width)
+                                            continue;
+                                        cell->setPort(tw->name, RTLIL::SigSpec(rec_w).extract(off, fw));
+                                        any_rec = true;
+                                    }
+                                    if (any_rec) {
+                                        uhdm_trace("UHDM: record %s bound to interface port %s by member name\n",
+                                                   rname.c_str(), port_name.c_str());
+                                        continue;
+                                    }
+                                }
+                            }
                             // Whole interface-ARRAY connection: `.m(arr)` wires the
                             // entire array to a target with an array of interface
                             // ports (`m[N]`).  Surelog names the source elements
@@ -3922,6 +3965,7 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                             // (port width x member count) per member (LRM
                             // 28.3.5).  cvw tlbcam's eight camlines all read
                             // `WriteEnables[0]` and drove `Matches[0]` without it.
+                            positional_array_actual(uhdm_module, port_name, high_conn, conn);
                             slice_instance_array_actual(uhdm_module, inst_name, port_name, cell, conn);
                             cell->setPort(RTLIL::escape_id(port_name), conn);
                             uhdm_trace("UHDM: Connected port %s\n", port_name.c_str());

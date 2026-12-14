@@ -3496,6 +3496,112 @@ bool UhdmImporter::int_atom_param_resize(const UHDM::any* param, const UHDM::any
 // matched (201 of 301 co-sim cycles diverged).  Returns true when `actual`
 // was sliced.  Called from BOTH instance paths (module.cpp import_instance
 // and uhdm2rtlil.cpp import_module_hierarchy -- the latter had no slicing).
+std::vector<std::pair<int,bool>> UhdmImporter::array_object_dims(const UHDM::any* arr,
+                                                                 const UHDM::any* scope) {
+    std::vector<std::pair<int,bool>> dims;
+    const UHDM::VectorOfrange* ranges = nullptr;
+    if (auto an = dynamic_cast<const UHDM::array_net*>(arr)) ranges = an->Ranges();
+    else if (auto av = dynamic_cast<const UHDM::array_var*>(arr)) ranges = av->Ranges();
+    if (!ranges || ranges->empty()) return dims;
+    auto saved_ci = current_instance;
+    if (auto mi = dynamic_cast<const UHDM::module_inst*>(scope)) current_instance = mi;
+    bool saved_fcf = force_const_fold;
+    force_const_fold = true;
+    for (auto r : *ranges) {
+        RTLIL::SigSpec ls, rs;
+        if (r->Left_expr() && r->Right_expr()) {
+            ls = import_expression(r->Left_expr());
+            rs = import_expression(r->Right_expr());
+        }
+        if (!ls.is_fully_const() || !rs.is_fully_const()) { dims.clear(); break; }
+        int l = ls.as_int(), rr = rs.as_int();
+        dims.push_back({std::abs(l - rr) + 1, l < rr});
+    }
+    force_const_fold = saved_fcf;
+    current_instance = saved_ci;
+    return dims;
+}
+
+// An unpacked-array port associates its actual by POSITION, left to left
+// (LRM 7.6 / VHDL 6.5.7.3), but both sides are laid out natively here --
+// index `lo` of each dim at the low end -- so a formal and an actual whose
+// dims run in opposite directions met INDEX to index: SV `logic [7:0] d
+// [3:0]` on a VHDL `(0 to 3)` port read d[0] for d(0), and a packed SV
+// `[0:3][7:0]` (left row at the MSB) reached a VHDL `(0 to 3, 7 downto 0)`
+// array with its rows reversed (#2053).  Reverse each dim whose direction
+// differs; a packed or plain-vector actual runs left at the MSB, i.e. like a
+// descending dim.  Only where one side is VHDL: the SV-to-SV case is left as
+// the reader has always laid it out.
+void UhdmImporter::positional_array_actual(const UHDM::module_inst* child,
+                                           const std::string& port_name,
+                                           const UHDM::any* high_conn,
+                                           RTLIL::SigSpec& conn) {
+    if (!child || conn.empty()) return;
+    const UHDM::any* formal = nullptr;
+    if (child->Array_nets())
+        for (auto an : *child->Array_nets())
+            if (an->VpiName() == port_name) { formal = an; break; }
+    if (!formal && child->Variables())
+        for (auto v : *child->Variables())
+            if (v->VpiName() == port_name && v->UhdmType() == uhdmarray_var) { formal = v; break; }
+    if (!formal) return;
+    const UHDM::any* actual = nullptr;
+    if (auto ro = dynamic_cast<const UHDM::ref_obj*>(high_conn)) {
+        if (ro->UhdmType() != uhdmref_obj) return;  // a select: leave it
+        actual = ro->Actual_group();
+    } else if (high_conn && (high_conn->UhdmType() == uhdmarray_net ||
+                             high_conn->UhdmType() == uhdmarray_var ||
+                             high_conn->VpiType() == vpiNet ||
+                             high_conn->VpiType() == vpiLogicVar)) {
+        actual = high_conn;   // the elaborated view hands the object itself
+    } else {
+        return;   // a concatenation, a pattern, a constant: no layout to match
+    }
+    auto parent = dynamic_cast<const UHDM::module_inst*>(child->VpiParent());
+    bool vhdl_child = !child->VpiArchitectureName().empty();
+    bool vhdl_parent = parent && !parent->VpiArchitectureName().empty();
+    if (!vhdl_child && !vhdl_parent) return;
+    std::vector<std::pair<int,bool>> fd = array_object_dims(formal, child);
+    if (fd.empty()) return;
+    std::vector<std::pair<int,bool>> ad = actual ? array_object_dims(actual, parent)
+                                                 : std::vector<std::pair<int,bool>>{};
+    if (ad.empty()) {
+        // A packed vector: its left element at the MSB, like a descending dim.
+        ad = fd;
+        for (auto& d : ad) d.second = false;
+    }
+    if (ad.size() != fd.size()) return;
+    long long cnt = 1;
+    bool differs = false;
+    for (size_t k = 0; k < fd.size(); k++) {
+        if (ad[k].first != fd[k].first) return;
+        cnt *= fd[k].first;
+        differs |= ad[k].second != fd[k].second;
+    }
+    if (!differs || cnt < 2 || conn.size() % cnt) return;
+    int ew = conn.size() / (int)cnt;
+    RTLIL::SigSpec out;
+    for (long long s = 0; s < cnt; s++) {
+        // Formal slot s -> per-dim offsets (row-major, outermost first) ->
+        // the actual's offsets, reversed where the directions differ.
+        long long rem = s, a = 0, stride = 1;
+        std::vector<int> off(fd.size());
+        for (int k = (int)fd.size() - 1; k >= 0; k--) {
+            off[k] = rem % fd[k].first;
+            rem /= fd[k].first;
+        }
+        for (int k = (int)fd.size() - 1; k >= 0; k--) {
+            int o = ad[k].second == fd[k].second ? off[k] : fd[k].first - 1 - off[k];
+            a += o * stride;
+            stride *= fd[k].first;
+        }
+        out.append(conn.extract(a * ew, ew));
+    }
+    uhdm_trace("UHDM: port %s.%s: positional array association (%d elements of %d bits)\n",
+               child->VpiName().data(), port_name.c_str(), (int)cnt, ew);
+    conn = out;
+}
+
 bool UhdmImporter::slice_instance_array_actual(const UHDM::module_inst* uhdm_inst,
                                                const std::string& inst_name,
                                                const std::string& port_name,
@@ -4733,6 +4839,7 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                     }
                     // INSTANCE-ARRAY member: an actual as wide as (port width x
                     // member count) is sliced per member (LRM 28.3.5).
+                    positional_array_actual(uhdm_inst, port_name, high_conn, actual_sig);
                     slice_instance_array_actual(uhdm_inst, inst_name, port_name, cell, actual_sig);
                     cell->setPort(RTLIL::escape_id(port_name), actual_sig);
                 } else {

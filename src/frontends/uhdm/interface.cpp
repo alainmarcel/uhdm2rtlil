@@ -1521,6 +1521,37 @@ std::string UhdmImporter::iface_cfg_suffix(const module_inst* uhdm_module) {
     if (known != iface_cfg_suffix_.end())
         return known->second;
     std::string cfg = interface_config_signature(uhdm_module);
+    // A VHDL entity with UNCONSTRAINED ports takes each instance's port
+    // ranges from its actuals (LRM 6.5.6.3), with no generic to tell the
+    // instances apart: one module per set of widths (#2056).
+    const UHDM::module_inst* vdef = nullptr;
+    if (!uhdm_module->VpiArchitectureName().empty() && uhdm_module->Ports() &&
+        uhdm_design && uhdm_design->AllModules())
+        for (auto m : *uhdm_design->AllModules())
+            if (m->VpiDefName() == uhdm_module->VpiDefName()) { vdef = m; break; }
+    // The definition's ports whose type has no range: only those take their
+    // widths from the actuals (a generic already names a constrained one).
+    std::set<std::string> unconstrained;
+    if (vdef && vdef->Ports())
+        for (auto dp : *vdef->Ports()) {
+            const UHDM::ref_typespec* rt = dp->Typespec();
+            auto lt = rt ? dynamic_cast<const UHDM::logic_typespec*>(rt->Actual_typespec())
+                         : nullptr;
+            if (lt && (!lt->Ranges() || lt->Ranges()->empty()) && !lt->Elem_typespec())
+                unconstrained.insert(std::string(dp->VpiName()));
+        }
+    if (!unconstrained.empty()) {
+        std::string widths;
+        for (auto port : *uhdm_module->Ports()) {
+            if (!unconstrained.count(std::string(port->VpiName()))) continue;
+            const UHDM::ref_typespec* rt = port->Typespec();
+            const UHDM::typespec* ts = rt ? rt->Actual_typespec() : nullptr;
+            if (!ts) continue;
+            int w = get_width_from_typespec(ts, uhdm_module);
+            widths += "|" + std::string(port->VpiName()) + ":" + std::to_string(w);
+        }
+        if (!widths.empty()) cfg += "$vhdlports" + widths;
+    }
     if (cfg.empty())
         return "";
     auto& variants = iface_cfg_variants_[std::string(uhdm_module->VpiDefName())];

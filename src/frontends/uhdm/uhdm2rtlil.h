@@ -1348,6 +1348,12 @@ struct UhdmImporter {
     void resolve_xmr_read(RTLIL::Module* mod, RTLIL::Cell* cell, const std::string& sig);
     RTLIL::Wire* resolve_xmr_write(RTLIL::Module* mod, RTLIL::Cell* cell, const std::string& sig);
     void import_instance(const UHDM::module_inst* uhdm_inst);
+    // Unpacked-array dims of `arr` (an array_net / array_var), outermost
+    // first, as (size, ascending); empty when it is not such an array.
+    std::vector<std::pair<int,bool>> array_object_dims(const UHDM::any* arr, const UHDM::any* scope);
+    // Positional association of an array actual to an array formal (#2053).
+    void positional_array_actual(const UHDM::module_inst* child, const std::string& port_name,
+                                 const UHDM::any* high_conn, RTLIL::SigSpec& conn);
     bool slice_instance_array_actual(const UHDM::module_inst* uhdm_inst, const std::string& inst_name,
                                      const std::string& port_name, RTLIL::Cell* cell, RTLIL::SigSpec& actual);
     void import_ref_module(const UHDM::ref_module* ref_mod);

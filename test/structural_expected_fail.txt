@@ -75,22 +75,10 @@ vhdl19_integer64
 vhdl19_proc_empty_return
 
 # ---- mixed-language type binding campaign (mixif_*, 2026-12-13) -----------
-# Each test proves an SV<->VHDL binding is a pass-through against a
-# single-language reference (GHDL's synthesis of the VHDL core, read_slang of
-# the SV core, or sat values).  Every entry below was measured; the reason
-# line gives the category and the evidence.  Research: test/mixif_RESEARCH.md.
-# wrong value: SV unpacked [3:0] -> VHDL array (0 to 3) bound by INDEX not position: sel=0 gives y=d3 (expected d0=f7: eval -set d0 247 -set d1 1 -set d2 2 -set d3 3 -set sel 0 -> y=03)
-mixif_array_dir_positional
 # read_uhdm error/wrong value: VHDL 'pos on an enumeration port driven from SV: 'Warning: Unsupported expression type: attribute_name ('pos)' -> empty RHS, op unobservable; the same test with a with-select decode (mixif_enum_sv_to_vhdl) passes; likewise 'val (Unsupported expression type: attribute_name ('val))
 mixif_enum_pos_attr
-# wrong shape (dropped connection): VHDL-2019 record + mode view signal bound directly to an SV interface port (component alu_ifc port (m : view alu_view)): Surelog accepts it, but the record member writes / reads are not connected to the interface members: y is undriven ('check -assert': 8 problems, "Wire ...\y [0] is used but has no driver"); the flat-shim form (mixif_iface_flat_shim) passes
-mixif_iface_direct_view
 # wrong value: SV '.en()' on a VHDL input declared 'en : in std_logic := '1'': the VHDL port default is not applied, en stays undriven, q is constant X (co_audit CONST q=x); expected the accumulator of d
 mixif_open_port_default
-# wrong shape: SV 4-bit and 12-bit actuals on a VHDL entity with UNCONSTRAINED std_logic_vector ports: one module 'uadd' is created with 1-bit ports for both instances ('Resizing cell port ...u12.a from 12 bits to 1 bits'), and a'length inside it does not give the actual's width ('uadd.u.a from 1 bits to 4 bits': the default W=4 core); only bit 0 survives
-mixif_unconstrained_ports
-# wrong value: SV packed [0:3][7:0] -> VHDL 2-D array (0 to 3, 7 downto 0): rows reversed, VHDL row 0 gets the RIGHTMOST byte; sel=0 gives d3 instead of d0
-mixif_vhdl_2d_array
 
 # ---- mixed-language cross-module references and overrides (mixxref_*, 2026-12-13) --
 # SV -> VHDL -> SV hierarchies: defparams, chained parameter / generic
