@@ -362,7 +362,7 @@ def run_test(args, rel, path, p):
     # The textual UHDM dump (`-d uhdm`) is a local debugging aid, off under CI
     # like ext_flow.py's (see text_dump_wanted() there).
     dump = ["-d", "uhdm"] if text_dump_wanted() else []
-    cmd = [SURELOG, "-parse", "-nobuiltin", "-nocache", "-DSYNTHESIS", "-filterprotected", *dump, "-sverilog", "-nonote", "-noinfo"]
+    cmd = [SURELOG, "-parse", "-nobuiltin", "-nocache", "-DSYNTHESIS", "-filterprotected", *os.environ.get("SURELOG_SYNTH_FLAG", "-synth").split(), *dump, "-sverilog", "-nonote", "-noinfo"]
     if p["top_module"].strip(): cmd += ["--top-module", p["top_module"].strip()]
     cmd += ["-I" + i for i in incs] + ["-D" + d for d in defs] + files
     rc, log, dt = run(cmd, work, timeout)

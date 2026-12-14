@@ -3,39 +3,23 @@
 # that fails, and on a case listed here that passes.
 # <case> <status> [first error]
 GhdlGna/gna/bug021/tb_cosim.vhd read-fail Found control character or space (0x20) in string '\crc(3 downto 0)' which is not allowed in RTLIL identifiers
-GhdlGna/gna/bug037/arith_addw_tb.vhdl read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
 GhdlGna/gna/bug040/tb.vhd read-fail tb.vhd:1526: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/bug24064/pp_fir_filter.vhd timeout yosys
-GhdlGna/gna/extname02/repro.vhdl read-fail repro.vhdl:42.5-42.72: procedural continuous assignment (`force`) in an always block is not synthesizable.
+GhdlGna/gna/bug08/paren6.vhdl read-fail Could not find wire 'a' for bit select
 GhdlGna/gna/issue1361/repro.vhdl timeout yosys: memory limit
-GhdlGna/gna/issue1416/repro.vhdl read-fail repro.vhdl:16.5-16.20: procedural continuous assignment (`force`) in an always block is not synthesizable.
 GhdlGna/gna/issue1549/ent.vhdl read-fail Could not find wire 'local_tuser' for bit select
 GhdlGna/gna/issue1549/ent2.vhdl read-fail Could not find wire 'local_tuser' for bit select
 GhdlGna/gna/issue1549/ent3.vhdl read-fail Could not find wire 'local_tuser' for bit select
 GhdlGna/gna/issue1597/test.vhdl read-fail Could not find wire 'v' for bit select
-GhdlGna/gna/issue1833/test.vhdl read-fail test.vhdl:40.13-40.24: method 'inc' of protected-type variable 'tcnt': only a PROCESS variable of a protected type is supported (a shared variable is not yet) (
 GhdlGna/gna/issue1914/tb_delayline-orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 GhdlGna/gna/issue2166/sram.vhdl read-fail MemoryGenericPkg.vhd:1463.12-1463.44: method 'memread' of protected-type variable 'memorystore': only a PROCESS variable of a protected type is supported (a sha
 GhdlGna/gna/issue2437/tapped_delay_line.vhdl read-fail tapped_delay_line.vhdl:39: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue2452/foo.vhdl read-fail foo.vhdl:97: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue2452/tb_foo.vhdl read-fail foo.vhdl:97: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/issue2481/test.vhdl read-fail test.vhdl:47.5-47.22: procedural continuous assignment (`force`) in an always block is not synthesizable.
-GhdlGna/gna/issue2510/repro1.vhdl read-fail repro1.vhdl:48.10-48.16: method 'get' of protected-type variable 'sh': only a PROCESS variable of a protected type is supported (a shared variable is not yet) (
-GhdlGna/gna/issue2510/repro2.vhdl read-fail repro2.vhdl:49.10-49.16: method 'get' of protected-type variable 'sh': only a PROCESS variable of a protected type is supported (a shared variable is not yet) (
-GhdlGna/gna/issue2510/repro3.vhdl read-fail repro3.vhdl:53.10-53.16: method 'get' of protected-type variable 'sh': only a PROCESS variable of a protected type is supported (a shared variable is not yet) (
 GhdlGna/gna/issue2549/foo.vhd read-fail foo.vhd:81: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue2549/tb_foo.vhd read-fail foo.vhd:81: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue2598/test.vhdl read-fail test.vhdl:41: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/issue2610/repro1.vhdl read-fail repro1.vhdl:77.5-77.26: procedural continuous assignment (`force`) in an always block is not synthesizable.
-GhdlGna/gna/issue2610/repro5.vhdl read-fail repro5.vhdl:51.7-51.24: procedural continuous assignment (`force`) in an always block is not synthesizable.
 GhdlGna/gna/issue2654/orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-GhdlGna/gna/issue2691/synchro_tb.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 GhdlGna/gna/issue2727/tb_bug_orig.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-GhdlGna/gna/issue2781/repro.vhdl read-fail repro.vhdl:34.5-34.50: procedural continuous assignment (`force`) in an always block is not synthesizable.
-GhdlGna/gna/issue2781/repro1.vhdl read-fail repro1.vhdl:28.5-28.50: procedural continuous assignment (`force`) in an always block is not synthesizable.
-GhdlGna/gna/issue293/tb_test.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-GhdlGna/gna/issue295/tb.vhdl read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-GhdlGna/gna/issue3014/tb.vhdl read-fail TranscriptBasePkg.vhd:170.12-170.39: method 'get' of protected-type variable 'transcriptcurrentlyopen': only a PROCESS variable of a protected type is supported
 GhdlGna/gna/issue3110/issue.vhdl read-fail Could not find wire 'v' for bit select
 GhdlGna/gna/issue3110/issue2.vhdl read-fail Could not find wire 'v' for bit select
 GhdlGna/gna/issue317/OSVVM/AlertLogPkg.vhd read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
@@ -69,32 +53,16 @@ GhdlGna/gna/issue317/my_config.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23
 GhdlGna/gna/issue317/my_project.vhdl read-fail sortnet_BitonicSort_tb.vhdl:140.23-140.50: VHDL subprogram 'randslv' assigns state outside itself (a protected type's state) in a combinational process, which t
 GhdlGna/gna/issue332/irqc_pif.vhd read-fail Found control character or space (0x20) in string '\p2c_i.awt_icr(C_NUM_SOURCES-1 downto 0)' which is not allowed in RTLIL identifiers
 GhdlGna/gna/issue332/irqc_tb.vhd read-fail Found control character or space (0x20) in string '\p2c_i.awt_icr(C_NUM_SOURCES-1 downto 0)' which is not allowed in RTLIL identifiers
-GhdlGna/gna/issue368/bug.vhdl timeout yosys
 GhdlGna/gna/issue44/costasloop.vhdl read-fail loopfilter.vhdl:43: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue44/loopfilter.vhdl read-fail loopfilter.vhdl:43: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/issue522/shifter_tb.vhdl timeout yosys
 GhdlGna/gna/issue563/counter.vhdl read-fail counter.vhdl:18: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/issue795/ex.vhdl read-fail ex.vhdl:45.13-45.28: VHDL subprogram 'end_of_file' assigns state outside itself (a protected type's state) in a combinational process, which the reader does not
-GhdlGna/gna/issue795/tb_ex.vhdl read-fail ex.vhdl:45.13-45.28: VHDL subprogram 'end_of_file' assigns state outside itself (a protected type's state) in a combinational process, which the reader does not
+GhdlGna/gna/issue637/example.vhdl read-fail Could not find wire 'ptr' for bit select
 GhdlGna/gna/issue816/test.vhdl read-fail integer_vector_ptr_pkg-body-2002p.vhd:320.12-320.43: method 'length' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type i
 GhdlGna/gna/issue818/tc10.vhdl read-fail tc10.vhdl:13: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue818/tc7.vhdl read-fail tc7.vhdl:13: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue818/tc8.vhdl read-fail tc8.vhdl:13: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGna/gna/issue818/tc9.vhdl read-fail tc9.vhdl:13: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/lsp27/mwe.vhdl read-fail mwe.vhdl:70.16-70.31: method 'pulsed' of protected-type variable 'shrd_cnt': only a PROCESS variable of a protected type is supported (a shared variable is not 
 GhdlGna/gna/perf02-long/tb.vhd read-fail tb.vhd:147: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGna/gna/ticket89/project/src93/adaptations_pkg.vhd read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/project/src93/bfm_common_pkg.vhd read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/project/src93/license_open_pkg.vhd read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/project/src93/methods_pkg.vhd read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/project/src93/string_methods_pkg.vhd read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/project/src93/types_pkg.vhd read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/project/src93/vhdl_version_layer_pkg.vhd read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/project/tb/partial_test_tb.vhd read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/x_ieee_proposed/src/env_c.vhdl read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/x_ieee_proposed/src/standard_additions_c.vhdl read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/x_ieee_proposed/src/standard_textio_additions_c.vhdl read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGna/gna/ticket89/x_ieee_proposed/src/std_logic_1164_additions.vhdl read-fail Could not find wire 'shared_stop_limit' for bit select
 GhdlGnaCob/gna/bug019/PoC/src/common/config.use.vhdl read-fail Could not find wire 'my_dev' for bit select
 GhdlGnaCob/gna/bug021/tb_cosim.cob.vhd read-fail Found control character or space (0x20) in string '\crc(3 downto 0)' which is not allowed in RTLIL identifiers
 GhdlGnaCob/gna/bug035/config.use.vhdl read-fail Could not find wire 'my_dev' for bit select
@@ -128,8 +96,6 @@ GhdlGnaCob/gna/issue818/tc10.cob.vhdl read-fail tc10.cob.vhdl:22: unsupported VH
 GhdlGnaCob/gna/issue818/tc7.cob.vhdl read-fail tc7.cob.vhdl:22: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue818/tc8.cob.vhdl read-fail tc8.cob.vhdl:22: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlGnaCob/gna/issue818/tc9.cob.vhdl read-fail tc9.cob.vhdl:22: unsupported VHDL clocked-process shape: `falling_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlGnaCob/gna/ticket89/x_ieee_proposed/src/standard_additions_c.use.vhdl read-fail Could not find wire 'shared_stop_limit' for bit select
-GhdlGnaCob/gna/ticket89/x_ieee_proposed/src/std_logic_1164_additions.use.vhdl read-fail Could not find wire 'shared_stop_limit' for bit select
 GhdlSynth/synth/dff02/dff08.vhdl read-fail dff08.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/dff02/dff08a.vhdl read-fail dff08a.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/dff02/dff08b.vhdl read-fail dff08b.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -157,7 +123,6 @@ GhdlSynth/synth/issue1225/tb_top.vhdl read-fail top.vhdl:25: unsupported VHDL cl
 GhdlSynth/synth/issue1225/top.vhdl read-fail top.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1235/ent.vhd read-fail ent.vhd:15: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1243/DSPn.vhdl read-fail DSPn.vhdl:651: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue1244/ram_protected_sharedvar.vhd read-fail ram_protected_sharedvar.vhd:99.24-99.39: method 'read' of protected-type variable 'ram': only a PROCESS variable of a protected type is supported (a shared vari
 GhdlSynth/synth/issue1273/assert6.vhdl read-fail assert6.vhdl:18: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1324/st.vhdl read-fail st.vhdl:13.40-13.41: VHDL subprogram 'f' assigns state outside itself (cnt) in a combinational process, which the reader does not thread through yet (#2044)
 GhdlSynth/synth/issue1563/bug.vhdl read-fail bug.vhdl:15: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -170,7 +135,6 @@ GhdlSynth/synth/issue1731/axis_conv1d9x1.vhdl read-fail fifo.vhdl:37: unsupporte
 GhdlSynth/synth/issue1731/fifo.vhdl read-fail fifo.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1781/simple2_dc.vhdl read-fail simple2_dc.vhdl:23: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1978/reproducer.vhdl read-fail reproducer.vhdl:33: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue2037/crc_entity_draft.vhd read-fail crc_entity_draft.vhd:36.17-36.27: VHDL subprogram 'initcrc4' assigns state outside itself (crcreg) in a process the reader cannot thread it through yet (an asyn
 GhdlSynth/synth/issue2049/engine.vhdl timeout yosys
 GhdlSynth/synth/issue2053/generic_fifo_fwft.vhdl read-fail generic_fifo_fwft.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue2053/generic_fifo_fwft_inst.vhdl read-fail generic_fifo_fwft.vhdl:37: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -229,7 +193,6 @@ GhdlSynth/synth/mem02/tb_dpram7.vhdl read-fail dpram7.vhdl:24: unsupported VHDL 
 GhdlSynth/synth/mem02/tb_dpram8.vhdl read-fail dpram8.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/mem03/ram02.vhdl read-fail ram02.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/mem03/tb_ram02.vhdl read-fail ram02.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/mem05/tb_rom02.vhdl read-fail Could not find wire 'ref' for bit select
 GhdlSynth/synth/subprg01/subprg02.vhdl read-fail subprg02.vhdl:23: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/subprg01/tb_subprg02.vhdl read-fail subprg02.vhdl:23: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/synth179/repro1.vhdl read-fail repro1.vhdl:16: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
@@ -263,23 +226,9 @@ GhdlSynthCob/synth/synth179/repro1.cob.vhdl read-fail repro1.cob.vhdl:20: unsupp
 GhdlSynthCob/synth/synth179/repro2.cob.vhdl read-fail repro2.cob.vhdl:26: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlVests/vhdl-93/ashenden/compliant/ap_a_fg_a_01.vhd read-fail ap_a_fg_a_01.vhd:106: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlVests/vhdl-93/ashenden/compliant/ap_a_fg_a_09.vhd read-fail ap_a_fg_a_09.vhd:46: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlVests/vhdl-93/ashenden/compliant/ch_07_fg_07_18.vhd read-fail ch_07_fg_07_18.vhd:72.39-72.58: VHDL subprogram 'generate_seq_number' assigns state outside itself (next_seq_number) in a combinational process, which the reade
 GhdlVests/vhdl-93/ashenden/compliant/ch_13_fg_13_21.vhd read-fail ch_13_fg_13_21.vhd:50: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlVests/vhdl-93/ashenden/compliant/ch_13_fg_13_22.vhd read-fail ch_13_fg_13_21.vhd:50: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlVests/vhdl-93/ashenden/compliant/ch_19_tb-frk.vhd read-fail UHDM: Exception in process import within generate scope: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-GhdlVests/vhdl-93/ashenden/compliant/ch_19_tb-jn.vhd read-fail UHDM: Exception in process import within generate scope: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-GhdlVests/vhdl-93/ashenden/compliant/ch_19_tb-jnsth.vhd read-fail UHDM: Exception in process import within generate scope: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-GhdlVests/vhdl-93/ashenden/compliant/ch_19_tb-qs.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-GhdlVests/vhdl-93/ashenden/compliant/ch_19_tb-snk.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-GhdlVests/vhdl-93/ashenden/compliant/ch_19_tb-src.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-GhdlVests/vhdl-93/ashenden/compliant/ch_19_tb.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-GhdlVests/vhdl-93/billowitch/compliant/tc118.vhd timeout yosys
-GhdlVests/vhdl-93/billowitch/compliant/tc1507.vhd timeout yosys: memory limit
 GhdlVests/vhdl-93/billowitch/compliant/tc1974.vhd read-fail Could not find wire 'na' for bit select
-GhdlVests/vhdl-93/billowitch/compliant/tc669.vhd timeout yosys
-GhdlVests/vhdl-93/billowitch/compliant/tc747.vhd read-fail Could not find wire 'inp' for bit select
-GhdlVests/vhdl-93/billowitch/compliant/tc748.vhd read-fail Could not find wire 'inp' for bit select
-GhdlVests/vhdl-93/billowitch/compliant/tc750.vhd timeout yosys
 GhdlVests/vhdl-93/billowitch/compliant/tc849.vhd read-fail Could not find wire 'sin2' for bit select
 GhdlVests/vhdl-93/billowitch/compliant/tc850.vhd read-fail Could not find wire 'sin2' for bit select
 GhdlVests/vhdl-93/billowitch/compliant/tc852.vhd read-fail Could not find wire 'sin2' for bit select
@@ -310,63 +259,18 @@ GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1068.vhd read-fail
 GhdlVestsCob/vhdl-93/ashenden/compliant/ap_a_fg_a_01.cob.vhd read-fail ap_a_fg_a_01.cob.vhd:106: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlVestsCob/vhdl-93/ashenden/compliant/ap_a_fg_a_09.cob.vhd read-fail ap_a_fg_a_09.cob.vhd:56: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlVestsCob/vhdl-93/billowitch/compliant/tc1974.cob.vhd read-fail Could not find wire 'na' for bit select
-IeeeVhdlPackages/testbench/complex_tests.vhdl read-fail Could not find wire 'arg1' for bit select
-IeeeVhdlPackages/testbench/real_tests.vhdl read-fail Could not find wire 'arg1' for bit select
-IeeeVhdlPackages/testbench/test_fixed2.vhdl timeout yosys
-IeeeVhdlPackages/testbench/test_fixed3.vhdl timeout yosys
 IeeeVhdlPackages/testbench/test_fp32.vhdl read-fail Could not find wire 'mvl9_to_char' for bit select
-IeeeVhdlPackages/testbench/test_nbuns.vhdl timeout yosys
-IeeeVhdlPackages/testbench/test_nuns.vhdl timeout yosys
-IeeeVhdlPackages/testbench/test_nuns_su.vhdl timeout yosys
 Neorv32 read-fail Found control character or space (0x20) in string '\csr.mcounteren(2 downto 0)' which is not allowed in RTLIL identifiers
-NvcRegress/regress/access10.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-NvcRegress/regress/alias15.vhd read-fail alias15.vhd:28.18-28.24: method 'get' of protected-type variable 'pt': only a PROCESS variable of a protected type is supported (a shared variable is not yet) (
-NvcRegress/regress/array18.vhd read-fail array18.vhd:72.16-72.21: method 'get' of protected-type variable 'c': only a PROCESS variable of a protected type is supported (a shared variable is not yet) (#
 NvcRegress/regress/assign8.vhd read-fail Could not find wire 'x' for bit select
 NvcRegress/regress/const10.vhd read-fail const10.vhd:15.41-15.47: VHDL subprogram 'get_id' assigns state outside itself (count) in a combinational process, which the reader does not thread through yet 
 NvcRegress/regress/conv20.vhd read-fail Could not find wire 'pi' for bit select
-NvcRegress/regress/driver20.vhd read-fail driver20.vhd:32: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 NvcRegress/regress/elab35.vhd read-fail Could not find wire 'ram_init' for bit select
-NvcRegress/regress/ename1.vhd read-fail ename1.vhd:29.9-29.47: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/ename3.vhd read-fail ename3.vhd:34.9-34.54: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/ename4.vhd read-fail ename4.vhd:18.9-18.58: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/ename6.vhd read-fail ename6.vhd:33.13-33.27: procedural continuous assignment (`release`) in an always block is not synthesizable.
-NvcRegress/regress/force1.vhd read-fail force1.vhd:16.9-16.23: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/force2.vhd read-fail force2.vhd:15.9-15.26: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/force3.vhd read-fail force3.vhd:17.9-17.26: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/force4.vhd read-fail force4.vhd:17.9-17.22: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/genpack15.vhd read-fail genpack15.vhd:81.16-81.25: method 'pop' of protected-type variable 'stack': only a PROCESS variable of a protected type is supported (a shared variable is not y
-NvcRegress/regress/genpack8.vhd read-fail genpack8.vhd:74.16-74.37: method 'value' of protected-type variable 'var': only a PROCESS variable of a protected type is supported (a shared variable is not ye
-NvcRegress/regress/ieee16.vhd read-fail Could not find wire 'arg1' for bit select
 NvcRegress/regress/issue1185.vhd read-fail issue1185.vhd:77.24-77.25: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/issue1313.vhd read-fail issue1313.vhd:20.9-20.41: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/issue141.vhd read-fail issue141.vhd:48.16-48.30: method 'get_value' of protected-type variable 'prot': only a PROCESS variable of a protected type is supported (a shared variable is n
-NvcRegress/regress/issue414.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-NvcRegress/regress/issue481.vhd read-fail issue481.vhd:10.5-10.24: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/issue497.vhd read-fail issue497.vhd:20.5-20.23: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/issue552.vhd read-fail issue552.vhd:33.5-33.36: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/issue589.vhd read-fail issue589.vhd:64.16-64.21: method 'get' of protected-type variable 'p': only a PROCESS variable of a protected type is supported (a shared variable is not yet) (
 NvcRegress/regress/issue610.vhd read-fail issue610.vhd:73.43-73.63: method 'get' of protected-type variable 'protected_com_if': only a PROCESS variable of a protected type is supported (a shared variabl
 NvcRegress/regress/issue615.vhd timeout yosys: memory limit
-NvcRegress/regress/issue681.vhd read-fail issue681.vhd:32.5-32.22: procedural continuous assignment (`force`) in an always block is not synthesizable.
-NvcRegress/regress/issue726.vhd read-fail issue726.vhd:79.25-79.65: method 'get_val' of protected-type variable 'shared_config': only a PROCESS variable of a protected type is supported (a shared variab
-NvcRegress/regress/issue750.vhd read-fail issue750.vhd:62.16-62.25: method 'get' of protected-type variable 'pt': only a PROCESS variable of a protected type is supported (a shared variable is not yet) 
-NvcRegress/regress/issue766.vhd read-fail Could not find wire 'mem' for bit select
 NvcRegress/regress/issue810.vhd timeout yosys
 NvcRegress/regress/issue843.vhd read-fail Assert `offset + length <= size()' failed in kernel/rtlil.cc:5179.
 NvcRegress/regress/issue877.vhd read-fail issue877.vhd:27.13-27.26: procedural continuous assignment (`release`) in an always block is not synthesizable.
-NvcRegress/regress/issue943.vhd read-fail issue943.vhd:56.16-56.22: method 'get' of protected-type variable 'sv': only a PROCESS variable of a protected type is supported (a shared variable is not yet) 
-NvcRegress/regress/predef1.vhd read-fail Found control character or space (0x20) in string '\to_string(r)(1 to 7)' which is not allowed in RTLIL identifiers
-NvcRegress/regress/protected1.vhd read-fail protected1.vhd:38.16-38.23: method 'value' of protected-type variable 'x': only a PROCESS variable of a protected type is supported (a shared variable is not ye
-NvcRegress/regress/protected12.vhd read-fail protected12.vhd:52.16-52.22: method 'sum' of protected-type variable 'sv': only a PROCESS variable of a protected type is supported (a shared variable is not ye
-NvcRegress/regress/protected2.vhd read-fail protected2.vhd:49.16-49.23: method 'value' of protected-type variable 'x': only a PROCESS variable of a protected type is supported (a shared variable is not ye
-NvcRegress/regress/protected3.vhd read-fail protected3.vhd:44.16-44.23: method 'value' of protected-type variable 'x': only a PROCESS variable of a protected type is supported (a shared variable is not ye
-NvcRegress/regress/protected5.vhd read-fail protected5.vhd:38.16-38.24: method 'value' of protected-type variable 'sv': only a PROCESS variable of a protected type is supported (a shared variable is not y
-NvcRegress/regress/protected6.vhd read-fail protected6.vhd:33.20-33.25: method 'sum' of protected-type variable 'x': only a PROCESS variable of a protected type is supported (a shared variable is not yet)
-NvcRegress/regress/protected8.vhd read-fail protected8.vhd:40.16-40.23: method 'value' of protected-type variable 'v': only a PROCESS variable of a protected type is supported (a shared variable is not ye
-NvcRegress/regress/protected9.vhd read-fail protected9.vhd:61.16-61.22: method 'get' of protected-type variable 'sv': only a PROCESS variable of a protected type is supported (a shared variable is not yet
-NvcRegress/regress/record20.vhd read-fail Found control character or space (0x20) in string '\s.x(7 downto 4)' which is not allowed in RTLIL identifiers
-NvcRegress/regress/shuffle1.vhd read-fail shuffle1.vhd:41.26-41.36: method 'get' of protected-type variable 'global': only a PROCESS variable of a protected type is supported (a shared variable is not y
 NvcRegress/regress/vests16.vhd read-fail Could not find wire 'sin2' for bit select
 NvcRegress/regress/vests17.vhd read-fail Could not find wire 'sin2' for bit select
 NvcRegress/regress/vests20.vhd read-fail Could not find wire 'sin2' for bit select
@@ -379,95 +283,22 @@ NvcRegressCob/regress/issue877.cob.vhd read-fail issue877.cob.vhd:32.13-32.26: p
 NvcUnit/elab/signal34.vhd timeout yosys: memory limit
 NvcUnit/lower/issue1350.vhd read-fail Could not find wire 'v' for bit select
 NvcUnit/lower/issue324.vhd read-fail Could not find wire 'i_words' for bit select
+NvcUnit/parse/access.vhd read-fail Could not find wire 'a' for bit select
 NvcUnit/parse/issue1610.vhd read-fail Assert `count_id(id) == 0' failed in kernel/rtlil.cc:2777.
 NvcUnit/parse/seq.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-NvcUnit/perf/arraycase.vhd timeout yosys: memory limit
-NvcUnit/perf/bigcase.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-NvcUnit/perf/bigram.vhd timeout yosys
 NvcUnit/perf/dyn_agg.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
-NvcUnit/perf/grind.vhd timeout yosys
-NvcUnit/perf/toggle_cov.vhd timeout yosys
-NvcUnit/sem/alias2.vhd read-fail alias2.vhd:38.18-38.24: method 'get' of protected-type variable 'pt': only a PROCESS variable of a protected type is supported (a shared variable is not yet) (#
-NvcUnit/sem/protected.vhd read-fail protected.vhd:120.16-120.23: method 'value' of protected-type variable 'x': only a PROCESS variable of a protected type is supported (a shared variable is not y
 NvcUnit/simp/allsens.vhd read-fail Found logic loop through $mux cell `\allsens.$procmux$233' (allsens.vhd:58.18-58.21|allsens.vhd:57.9-62.18).
 NvcUnitCob/elab/signal34.cob.vhd timeout yosys: memory limit
 NvcUnitCob/lower/issue324.cob.vhd read-fail Could not find wire 'i_words' for bit select
 NvcUnitCob/parse/seq.cob.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
 NvcUnitCob/perf/dyn_agg.cob.vhd read-fail UHDM: Exception in process import: process too large to import: more than 1000000 statements after unrolling loops and inlining calls
 NvcUnitCob/simp/allsens.cob.vhd read-fail Found logic loop through $mux cell `\allsens.$procmux$233' (allsens.cob.vhd:64.18-64.21|allsens.cob.vhd:63.9-68.18).
-VhdlCompliance/vhdl_2008/tb_aggregate.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_array_scalar.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_bit_string_literals.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_block_comments.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_condition_operator.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_entity_generic_type.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlCompliance/vhdl_2008/tb_expression_port_maps.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlCompliance/vhdl_2008/tb_external_names.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_fixed_generic_pkg.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_function_generic_in_package.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_generic_packages_on_entity.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_generics_in_packages.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_hex_code.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_implicit_condition.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_matching_case.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_matching_operator_eq.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_matching_operator_ge.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_matching_operator_gt.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_matching_operator_le.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_matching_operator_lt.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_matching_operator_ne.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_min_max.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_numeric_std_unsigned.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlCompliance/vhdl_2008/tb_read_out_port.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlCompliance/vhdl_2008/tb_sensitivity_all.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_top_generic_subtype.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_type_generics_in_packages.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2008/tb_unary_operators.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_001.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_002.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_004.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_006a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_006e.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_006f.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_007.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_011.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_012.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_014.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_014a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_015.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_015a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_016.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_018.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_018a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_018d.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_019.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_023.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_026c.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_030.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_032.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_033.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_034.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_036a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_041.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_045a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_045c.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_047.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_049.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_050.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_055a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_059.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_061.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_071a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_072b.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_075.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_082.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_086.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_094a.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlCompliance/vhdl_2019/tb_099.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlCompliance/vhdl_2019/tb_reading_function_return_value.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlComplianceCob/vhdl_2008/tb_expression_port_maps.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlComplianceCob/vhdl_2008/tb_external_names.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlComplianceCob/vhdl_2008/tb_read_out_port.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
 VhdlComplianceCob/vhdl_2008/tb_sensitivity_all.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlComplianceCob/vhdl_2019/tb_016.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup
-VhdlComplianceCob/vhdl_2019/tb_071a.cob.vhd read-fail string_ptr_pkg-body-2002p.vhd:398.12-398.46: method 'to_string' of protected-type variable 'vec_ptr_storage': only a PROCESS variable of a protected type is sup

@@ -104,3 +104,10 @@ mixif_vhdl_real_to_sv
 mixxref_type_generic
 # wrong value: SV leaf (under a VHDL level) reads the top's signal by the absolute upward reference mixxref_upward_ref.mode: the reference is left undriven (a=1 m=1 gives y=8'x00xxx1x, expected 10); reproduces in PURE SV (the VHDL level replaced by an SV module), so it is the upward absolute reference, not the boundary
 mixxref_upward_ref
+# Surelog -synth (UHDM SynthSubset) drops EVERY VHDL protected-type variable
+# as a testbench-only shared variable, so this process variable `t` and the
+# logic its methods build vanish (16 unproven $equiv against GHDL).  Only a
+# SHARED one should be dropped.  The UHDM fix ("SynthSubset: ... keep a
+# non-shared protected-type variable") makes it pass; remove with the Surelog
+# pin bump that carries it.
+vhdl_protected_type

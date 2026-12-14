@@ -498,4 +498,3 @@ mem2d_nonfirst_index_sum
 # YosysHQ/yosys#6488: read_verilog evaluates `$bits(u.x)` of a hierarchical
 # reference to 1 (no warning); the port is 4 bits.
 bits_hier_ref_assert
-

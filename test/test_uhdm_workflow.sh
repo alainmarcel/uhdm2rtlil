@@ -110,11 +110,15 @@ echo "2. Generating UHDM with Surelog..."
 # read_sv path in the uhdm2rtlil plugin.
 # -filterprotected: strip `// synthesis|synopsys|pragma translate_off`..`_on`
 # simulation-only regions (CVA6 tc_sram_wrapper's tc_sram model corrupts the
-# wrapper's port typespecs otherwise).  Unlike -synth this does NOT run the
-# non-synthesizable-object filter, so $display/assertions are kept.
-echo "   Command: $SURELOG_BIN -parse -nobuiltin -nocache -DSYNTHESIS -filterprotected -d vpi_ids -d uhdm $SURELOG_LANG_FLAG $PROJECT_SURELOG_FLAGS $PROJECT_SRCS"
+# wrapper's port typespecs otherwise).
+# -synth: UHDM's SynthSubset removes what synthesis ignores (file I/O and
+# randomisation calls, classes, fork/wait, VHDL time/file objects) and keeps
+# $display, severity tasks and assertions -- the same as read_sv.
+# SURELOG_SYNTH_FLAG= (empty) turns it off, for an A/B measurement.
+SURELOG_SYNTH_FLAG="${SURELOG_SYNTH_FLAG--synth}"
+echo "   Command: $SURELOG_BIN -parse -nobuiltin -nocache -DSYNTHESIS -filterprotected $SURELOG_SYNTH_FLAG -d vpi_ids -d uhdm $SURELOG_LANG_FLAG $PROJECT_SURELOG_FLAGS $PROJECT_SRCS"
 echo "   Logging to: surelog_build.log"
-$SURELOG_BIN -parse -nobuiltin -nocache -DSYNTHESIS -filterprotected -d vpi_ids -d uhdm $SURELOG_LANG_FLAG $PROJECT_SURELOG_FLAGS $PROJECT_SRCS > surelog_build.log 2>&1 || true
+$SURELOG_BIN -parse -nobuiltin -nocache -DSYNTHESIS -filterprotected $SURELOG_SYNTH_FLAG -d vpi_ids -d uhdm $SURELOG_LANG_FLAG $PROJECT_SURELOG_FLAGS $PROJECT_SRCS > surelog_build.log 2>&1 || true
 
 # Check if UHDM file was generated
 if [ ! -f "$UHDM_FILE" ]; then

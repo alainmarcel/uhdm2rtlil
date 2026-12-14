@@ -165,6 +165,11 @@ def one_case(case, timeout, keep):
         # the pragma / synopsys / rtl_synthesis spellings), as the workflow
         # script does -- a synthesis read must not see simulation-only code.
         cmd = [str(SURELOG)] + args + ["-nocache", "-filterprotected", "-o", str(out)]
+        # -synth, as read_sv passes it (SURELOG_SYNTH_FLAG= turns it off); a
+        # .sl that already asks for it is left alone.
+        for f in os.environ.get("SURELOG_SYNTH_FLAG", "-synth").split():
+            if f not in cmd:
+                cmd.append(f)
         rc, log = run(cmd, cwd, timeout)
         (out / "surelog.log").write_text(log)
         if rc is None:

@@ -51,6 +51,10 @@ ROOT = TEST.parent
 Y = ROOT / "out/current/bin/yosys"
 P = ROOT / "build/uhdm2rtlil.so"
 S = ROOT / "build/third_party/Surelog/bin/surelog"
+# Surelog's -synth (UHDM SynthSubset: drops file I/O, randomisation, classes,
+# fork/wait; keeps $display, severity tasks and assertions), as read_sv passes
+# it.  SURELOG_SYNTH_FLAG= (empty) turns it off for an A/B measurement.
+SYNTH_FLAGS = os.environ.get("SURELOG_SYNTH_FLAG", "-synth").split()
 EXT = Path(os.environ.get("EXT_IP_ROOT", os.path.expanduser("~/ext")))
 
 # Source-closure size above which the textual UHDM dump is suppressed (2 MB),
@@ -522,7 +526,7 @@ def _iface_port_wrapper(w, fam, mod, files, def_flags=(), inc_flags=(), src_byte
         bw = w / "_bootstrap"
         subprocess.run(["rm", "-rf", str(bw)])
         bw.mkdir(parents=True, exist_ok=True)
-        brc, bout = sh(_capped([str(S), "-parse", *def_flags, *inc_flags,
+        brc, bout = sh(_capped([str(S), "-parse", *SYNTH_FLAGS, *def_flags, *inc_flags,
                                 "-top", mod, *files], surelog=True),
                        cwd=bw, timeout=_sl_timeout(src_bytes))
         (bw / "surelog.log").write_text(bout or "")
@@ -902,7 +906,7 @@ def run_module(fam, cl, m, seq, tmo, want, incs, defines, cycles, do_cosim, surv
         # one: XiangShan's XSTop (3.2 M lines) dumps 8.5 GB of text.  Keep it
         # only while the closure is small.
         dump = ["-d", "uhdm"] if text_dump_wanted() and src_bytes <= DUMP_LIMIT else []
-        sh_log(_capped([str(S), "-parse", *dump, *def_flags, *inc_flags,
+        sh_log(_capped([str(S), "-parse", *SYNTH_FLAGS, *dump, *def_flags, *inc_flags,
                         "-top", top, *files], surelog=True),
                w / "surelog.log", cwd=w, timeout=_sl_timeout(src_bytes))
     # An EMPTY surelog.uhdm counts as no elaboration.  Surelog creates the

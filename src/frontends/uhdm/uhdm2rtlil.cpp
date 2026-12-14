@@ -160,6 +160,10 @@ struct ReadUHDMPass : public Frontend {
         uhdm_trace("    read_uhdm [options] <filename>\n");
         log("\n");
         log("Read a UHDM design file (created by Surelog) into Yosys.\n");
+        log("Create it the way read_sv does: `surelog -parse -synth ...`.\n");
+        log("-synth removes the constructs a synthesis tool ignores (file I/O,\n");
+        log("randomisation, classes, fork/wait, VHDL time and file objects) and\n");
+        log("keeps $display, severity tasks and assertions.\n");
         log("\n");
         uhdm_trace("    -keep_names      keep original signal names\n");
         uhdm_trace("    -debug           enable debug output\n");
@@ -312,7 +316,7 @@ struct ReadSVPass : public Pass {
         log("writing or re-reading a .uhdm file.\n");
         log("\n");
         log("The flow's default Surelog options are always applied:\n");
-        log("    -parse -nobuiltin -sverilog -DSYNTHESIS -DYOSYS -filterprotected\n");
+        log("    -parse -nobuiltin -sverilog -DSYNTHESIS -DYOSYS -filterprotected -synth\n");
         log("In-memory UHDM elaboration is forced on and UHDM-file writing off.\n");
         log("Pass any other Surelog flag (e.g. +incdir+, -I, -D, --top-module)\n");
         log("as usual.\n");
@@ -321,6 +325,8 @@ struct ReadSVPass : public Pass {
         uhdm_trace("    -uhdm_debug      enable importer debug output\n");
         uhdm_trace("    -formal          enable formal verification constructs\n");
         uhdm_trace("    -keep_names      keep original signal names\n");
+        uhdm_trace("    -nosynth         do not pass -synth to Surelog: keep the constructs it\n");
+        uhdm_trace("                     removes as non-synthesizable\n");
         uhdm_trace("    -allow-undefined-modules\n");
         uhdm_trace("                     keep an instance of an undefined module as a blackbox cell\n");
         uhdm_trace("                     instead of refusing the read (see read_uhdm -help)\n");
@@ -375,7 +381,15 @@ struct ReadSVPass : public Pass {
         // sim-only body — e.g. CVA6 tc_sram_wrapper's `tc_sram` model — is
         // elaborated and corrupts the surrounding synthesizable ports.
         sl_args.push_back("-filterprotected");
+        // ...and `-synth`: UHDM's SynthSubset removes what a synthesis tool
+        // ignores -- file I/O and randomisation system calls, classes,
+        // fork / wait / event statements, VHDL `wait for`, `now`, time, real
+        // and file objects -- while keeping $display, the severity tasks and
+        // assertions, which the importer turns into $print / $check cells.
+        // `-nosynth` (plugin-only) turns it off.
+        bool synth = true;
         for (size_t i = 1; i < args.size(); i++) {
+            if (args[i] == "-nosynth") { synth = false; continue; }
             if (args[i] == "-uhdm_debug") { debug = true; continue; }
             if (args[i] == "-formal")     { formal = true; continue; }
             if (args[i] == "-keep_names") { keep_names = true; continue; }
@@ -383,6 +397,8 @@ struct ReadSVPass : public Pass {
             if (args[i] == "-help" || args[i] == "--help") { help(); return; }
             sl_args.push_back(args[i]);
         }
+        if (synth)
+            sl_args.push_back("-synth");
         if (sl_args.size() <= 1)
             log_cmd_error("read_sv: no input files / Surelog arguments given\n");
 

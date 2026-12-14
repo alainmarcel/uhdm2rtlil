@@ -1283,7 +1283,33 @@ reads clean (three minimal repros missed it), and the SAT miter is VACUOUS on
 a doubly-driven wire -- gate on `proc; opt_clean; check -assert`
 (test/array_var_elem_copy_field_write/test_structural.ys).
 
-## VHDL and mixed-language designs
+## Surelog `-synth` is on in every flow
+
+`read_sv` and every script that writes a `.uhdm` for `read_uhdm`
+(test_uhdm_workflow.sh, run_all_tests.sh, the frontend matrix, sv_tests_sweep,
+ext_flow, the VHDL runner, the caliptra chip flow) pass Surelog `-synth`: UHDM's SynthSubset drops file I/O and randomisation calls,
+classes, fork / wait / events, VHDL `wait for`, `now`, time / real / file /
+access objects and shared variables, and KEEPS `$display`, the severity tasks
+and assertions (they become `$print` / `$check`).  `read_sv -nosynth` and
+`SURELOG_SYNTH_FLAG=` (empty) turn it off -- use the latter for an A/B.
+
+**The CVA6 equivalence flow is the exception** (cva6_equiv/run_cva6_equiv.sh
+passes neither `-synth` nor `-filterprotected`).  `tc_sram_wrapper` holds its
+whole SRAM model inside `translate_off`; stripped, the wrapper is ports only,
+read_uhdm marks it `(* blackbox *)` (read_verilog's rule), and every cache
+miter (`wt_dcache`, `std_nbdcache`, `cva6_icache`, ... 7 modules) dies on "No
+SAT model available for cell ...i_tc_sram_wrapper".  The suite's expectations
+were all recorded on the full RTL, SRAM model included.
+
+`-synth` also strips `translate_off` regions, which `ext_flow` never did
+before (no `-filterprotected`): its netlists changed only by that -- verilog-ethernet's `lfsr` defines `SIMULATION` under
+`translate_off` and now takes its `"LOOP"` style, axi / apb lose their
+elaboration-time `$fatal` parameter checks.  Measured on 2026-12-13: the VHDL
+corpus gained 172 passing cases; the regression lost only
+`vhdl_protected_type`, a SynthSubset bug (it drops a NON-shared protected-type
+variable) fixed in UHDM together with selects of a dropped access object
+(`a(b)` kept its statement: 3 corpus cases).
+
 
 Surelog (since the VHDL-2019 builder, Surelog #4393-#4402) parses `.vhd` /
 `.vhdl` sources and lowers them into the same UHDM model as SystemVerilog:

@@ -79,7 +79,9 @@ def run(cmd, log, timeout=None):
 
 def surelog(top, extra, outdir, log):
     incs, srcs = paths("incs.txt"), paths("srcs.txt")
-    run([S, "-parse", "-sverilog", "-mt", "4", "-o", outdir] +
+    # -synth as read_sv passes it; SURELOG_SYNTH_FLAG= (empty) turns it off.
+    synth = os.environ.get("SURELOG_SYNTH_FLAG", "-synth").split()
+    run([S, "-parse", "-sverilog", *synth, "-mt", "4", "-o", outdir] +
         [f"-I{d}" for d in incs] + ["-top", top] + srcs + extra, log, timeout=3600)
     uhdm = W / outdir / "slpp_all/surelog.uhdm"
     if not uhdm.exists():
