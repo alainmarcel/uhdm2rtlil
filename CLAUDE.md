@@ -1496,23 +1496,26 @@ Surelog submodule through its `.sl` command file (one case per line of a
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
 rejects never reaches the reader and is only counted (1,097); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (271 at Surelog 078a38da, with Surelog
-`-synth`; the commonest, 156, are `unsupported VHDL clocked-process
-shape`, then 24 protected-type / outer-state refusals of #2044 below
--- `-synth` drops most testbench-only shared state before the reader
-sees it; at Surelog 078a38da the 40 GhdlGna issue317 cases that
-stopped at `randslv`'s outer-state write stop first at a clocked shape
-in its components.vhdl).  An unsupported clocked-process shape is a clocked process
-the edge lowering does not recognise yet -- a null arm GATING later reset arms (GHDL dff08 /
-issue964: `en` is a clock enable, not an async control), an edge inside a
+directions like the other lists (221 at Surelog 078a38da after #2081,
+with Surelog `-synth`; the commonest, 108, are `unsupported VHDL
+clocked-process shape`, then 20 protected-type / outer-state refusals of
+#2044 below -- `-synth` drops most testbench-only shared state before
+the reader sees it; 41 GhdlGna issue317 cases stop at a clocked shape in
+its components.vhdl).  An unsupported clocked-process shape is a clocked process
+the edge lowering does not recognise yet -- an edge inside a
 subprogram, #2027.  Lowered since: `q <= d when rising_edge(clk) [else q |
 else unaffected]`, an edge `if` followed by statements that write other
 objects (split into a clocked and a comb process), variable temporaries
 before the edge `if`, an `else` that only holds, several set / reset arms,
-both edges of one clock in one process, and several edge `if`s in one
-process, of one clock or of two (dual-clock RAMs, #2074) --
-test/vhdl_edge_shapes, test/vhdl_dual_edge, test/vhdl_multi_edge_same_clock,
-test/vhdl_dual_clock_process.  The reader refuses to inline IEEE `rising_edge` /
+both edges of one clock in one process, several edge `if`s in one
+process, of one clock or of two (dual-clock RAMs, #2074), a null arm
+GATING later reset arms (GHDL dff08 / issue964: `en` is a clock enable,
+not an async control), an or of resets, an assert-only `else`, a
+`clk'event` edge, and statements beside the edge `if` in an async-reset
+`else` -- test/vhdl_edge_shapes, test/vhdl_dual_edge,
+test/vhdl_multi_edge_same_clock, test/vhdl_dual_clock_process,
+test/vhdl_null_arm_gate, test/vhdl_reset_or_assert_else,
+test/vhdl_event_attr_edge, test/vhdl_reset_else_side_stmt.  The reader refuses to inline IEEE `rising_edge` /
 `falling_edge` rather than build combinational logic from its body, and
 `To_X01` / `To_X01Z` / `To_UX01` are two-state pass-throughs).
 TEXTIO (`write`, `writeline`, ... of std / ieee) is simulation-only and
