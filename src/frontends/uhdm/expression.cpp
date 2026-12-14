@@ -7999,6 +7999,19 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                             } else if (a0->Typespec()) {
                                 ts = a0->Typespec()->Actual_typespec();
                             }
+                            // Surelog binds a SLICE of a vector (`conv_integer(wa(2
+                            // downto 0))`) to the INTEGER overload (#2080): then the
+                            // sliced object's own type decides, an UNSIGNED slice
+                            // zero-extends.
+                            if (ts && (ts->UhdmType() == uhdminteger_typespec || ts->UhdmType() == uhdmint_typespec) &&
+                                (a0->UhdmType() == uhdmpart_select || a0->UhdmType() == uhdmindexed_part_select)) {
+                                auto ro = static_cast<const ref_obj*>(a0);
+                                const any* act = ro->Actual_group();
+                                const typespec* ats = nullptr;
+                                if (auto e = dynamic_cast<const expr*>(act))
+                                    if (e->Typespec()) ats = e->Typespec()->Actual_typespec();
+                                if (ats && ats->UhdmType() == uhdmlogic_typespec) ts = ats;
+                            }
                             if (ts) {
                                 if (ts->UhdmType() == uhdminteger_typespec) return true;
                                 if (auto lt = dynamic_cast<const logic_typespec*>(ts))

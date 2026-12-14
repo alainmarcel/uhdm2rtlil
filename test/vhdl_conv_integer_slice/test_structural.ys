@@ -1,0 +1,18 @@
+# conv_integer of a slice extends by the sliced object's type, as GHDL
+# -fsynopsys does: a bounded miter against ghdl_ref.v over 8 cycles.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_conv_integer_slice
+proc; memory; flatten; opt_clean
+rename vhdl_conv_integer_slice gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_conv_integer_slice
+proc; flatten; opt_clean
+rename vhdl_conv_integer_slice gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+clk2fflogic
+sat -verify -prove-asserts -set-init-zero -seq 8 miter
