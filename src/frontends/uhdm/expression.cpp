@@ -14319,7 +14319,14 @@ RTLIL::SigSpec UhdmImporter::import_ref_obj(const ref_obj* uhdm_ref, const UHDM:
     // flattened formal lines up (mat[i] == a[i]).  Without this the bare name
     // resolved to a 1-bit unknown wire and the callee read garbage.
     // (SelectFromUnpackedInFunction / 2DUnpackedFunctionArgument.)
-    if (!name_map.count(ref_name)) {
+    // An array_net's inner logic_net can leave a stray 1-bit `\p` in
+    // name_map; the reference's ACTUAL says it is the whole array (`p <=
+    // (a, b)`, `assign p = '{a, b}` -- the element wires were never driven,
+    // #2058).
+    bool actual_is_unpacked_array = uhdm_ref->Actual_group() &&
+        (uhdm_ref->Actual_group()->UhdmType() == uhdmarray_net ||
+         uhdm_ref->Actual_group()->UhdmType() == uhdmarray_var);
+    if (!name_map.count(ref_name) || actual_is_unpacked_array) {
         // Probe the array's low bound — usually 0, but a `[N:1]` declaration
         // (CVA6 perf_counters) starts at 1.
         int wa_low = -1;
@@ -14341,7 +14348,11 @@ RTLIL::SigSpec UhdmImporter::import_ref_obj(const ref_obj* uhdm_ref, const UHDM:
                 if (!ew) break;
                 arr.append(RTLIL::SigSpec(ew));
             }
-            if (arr.size() > 0) {
+            // Bypassing name_map is only for the stray NARROWER wire: a real
+            // whole-array wire (a memory, a flat array) keeps its own path.
+            bool stray_only = !name_map.count(ref_name) ||
+                (name_map[ref_name] && name_map[ref_name]->width < arr.size());
+            if (arr.size() > 0 && stray_only) {
                 uhdm_trace("    ref_obj: whole unpacked array %s -> %d-bit element concat\n",
                     ref_name.c_str(), arr.size());
                 return arr;

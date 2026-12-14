@@ -4,19 +4,9 @@ Clocks: 0 domains, 0 flip-flop bits
 
 Resets: 0 asynchronous, 0 synchronous
 
-Violations: 3
-
-  portwidth: a signal connected to a wider port
-    1. mixed_sv_xor3_vhdl_mul.a [3:0]  [truncated]  top.sv:4.50-4.51
-        4 bits wide, connected to the 3-bit input port u3.a: its upper 1 bit does not reach the port
-    2. mixed_sv_xor3_vhdl_mul.b [3:0]  [truncated]  top.sv:4.53-4.54
-        4 bits wide, connected to the 3-bit input port u3.b: its upper 1 bit does not reach the port
-    3. mixed_sv_xor3_vhdl_mul.p3 [7:0]  [truncated]  top.sv:5.23-5.25
-        8 bits wide, connected to the 6-bit output port u3.p: its upper 2 bits are not driven by the
-        port
+Violations: 0
 
 Summary
   rule           violations   waived
-  portwidth               3        0
-  total                   3        0
+  total                   0        0
 ==== end of checkrtl report ====

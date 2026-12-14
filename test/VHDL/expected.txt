@@ -151,7 +151,6 @@ GhdlSynth/synth/issue1069/tb_ram5.vhdl read-fail ram5.vhdl:34: unsupported VHDL 
 GhdlSynth/synth/issue1069/tb_tdp_ram2.vhdl read-fail tdp_ram2.vhdl:77: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1069/tdp_ram2.vhdl read-fail tdp_ram2.vhdl:77: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1074/blinky.vhdl read-fail blinky.vhdl:21: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue1116/ent1.vhdl read-fail Found control character or space (0x20) in string '\switch_endianness(i)(7 downto 0)' which is not allowed in RTLIL identifiers
 GhdlSynth/synth/issue1211/delay_ul.vhdl read-fail delay_ul.vhdl:26: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1211/tb_delay_ul.vhdl read-fail delay_ul.vhdl:26: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue1225/tb_top.vhdl read-fail top.vhdl:25: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)

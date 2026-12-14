@@ -1465,9 +1465,9 @@ Surelog submodule through its `.sl` command file (one case per line of a
 `-batch` test: GhdlGna, GhdlSynth, GhdlVests, NvcRegress, NvcUnit, ... --
 14,787 cases, 3,300 of them `*Cob` variants whose top-level signals are
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
-rejects never reaches the reader and is only counted (1,082); a case that
+rejects never reaches the reader and is only counted (1,097); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (470 at Surelog 05517261; the commonest,
+directions like the other lists (469 at Surelog ec84ed14; the commonest,
 163, are the protected-type / outer-state refusals of #2044 below, then
 146 `unsupported VHDL clocked-process shape`: a clocked process
 the edge lowering does not recognise yet -- several clocks in one process

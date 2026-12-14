@@ -3910,7 +3910,29 @@ int UhdmImporter::vhdl_unconstrained_return_width(const UHDM::function* f,
             if (!e) return -1;
             if (auto r = dynamic_cast<const UHDM::ref_obj*>(e)) {
                 const UHDM::any* a = r->Actual_group();
-                if (!a || dynamic_cast<const UHDM::io_decl*>(a)) return -1;
+                if (!a) return -1;
+                // A CONSTRAINED formal sizes it too (`mix(p, r) return p xor
+                // ...` with `p : std_logic_vector(3 downto 0)`).
+                if (auto io = dynamic_cast<const UHDM::io_decl*>(a)) {
+                    const UHDM::ref_typespec* rt = io->Typespec();
+                    if (!rt || !rt->Actual_typespec() || is_unconstrained_vector_ts(rt->Actual_typespec()))
+                        return -1;
+                    int g = get_width_from_typespec(rt->Actual_typespec(), current_instance);
+                    return g > 0 ? g : -1;
+                }
+                // ... or a formal reached through the function's own object
+                // for it (Surelog binds `p` in the body to a variable, not to
+                // the io_decl).
+                if (f->Io_decls())
+                    for (auto io : *f->Io_decls())
+                        if (std::string_view(io->VpiName()) == std::string_view(r->VpiName())) {
+                            const UHDM::ref_typespec* rt = io->Typespec();
+                            if (!rt || !rt->Actual_typespec() ||
+                                is_unconstrained_vector_ts(rt->Actual_typespec()))
+                                return -1;
+                            int g = get_width_from_typespec(rt->Actual_typespec(), current_instance);
+                            return g > 0 ? g : -1;
+                        }
                 for (const UHDM::any* p = a->VpiParent(); p; p = p->VpiParent())
                     if (dynamic_cast<const UHDM::task_func*>(p)) return -1;
                 auto ex = dynamic_cast<const UHDM::expr*>(a);

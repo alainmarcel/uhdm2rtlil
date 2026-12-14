@@ -31,11 +31,11 @@ Violations: 15
         1 bit wide, connected to the 4-bit output port u.s: the upper 3 bits of the port are lost
 
   unused: a signal that is driven but never read, or not connected at all
-    1. add_core.s [3:1]  [unused]  vcore.vhd:8.9-8.10
+    1. add_core#(w=4).s [3:1]  [unused]  vcore.vhd:8.9-8.10
         output port is not read by any instance of the module (3 bits) [same net as
         $auto$expression.cpp:import_operation$N [1], \t [1]]; driven by: port Y[1] of cell
         $add$vcore.vhd:14$N ($add)
-    2. add_core.t [3:1]  [unused]  vcore.vhd:12.10-12.11
+    2. add_core#(w=4).t [3:1]  [unused]  vcore.vhd:12.10-12.11
         wire is driven but never used (3 bits) [same net as \s [1],
         $auto$expression.cpp:import_operation$N [1]]; driven by: port Y[1] of cell
         $add$vcore.vhd:14$N ($add)

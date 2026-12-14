@@ -186,11 +186,24 @@ bool UhdmImporter::is_expr_signed(const UHDM::expr* e) {
                     return false;
             }
         };
+        // The module's WIRE: a child module's body is imported from its
+        // DEFINITION, whose nets do not carry VpiSigned (CLAUDE.md, "AllModules
+        // vs TopModules"), but the wire was created signed from the
+        // elaborated port.  `input logic signed [7:0] a, b` in a child gave
+        // an UNSIGNED `a * b` while `a < b` (which reads the wire) was signed
+        // (#2055).
+        auto wire_signed = [&]() -> bool {
+            if (!module) return false;
+            std::string n(r->VpiName());
+            auto it = name_map.find(n);
+            RTLIL::Wire* w = (it != name_map.end()) ? it->second : module->wire(RTLIL::escape_id(n));
+            return w && w->is_signed;
+        };
         if (r->Actual_group()) {
             if (auto v = dynamic_cast<const UHDM::variables*>(r->Actual_group())) {
                 if (v->VpiSigned()) return true;
                 if (v->Typespec() && v->Typespec()->Actual_typespec())
-                    return ts_signed(v->Typespec()->Actual_typespec());
+                    return ts_signed(v->Typespec()->Actual_typespec()) || wire_signed();
             }
             if (auto p = dynamic_cast<const UHDM::parameter*>(r->Actual_group())) {
                 if (p->VpiSigned()) return true;
@@ -201,7 +214,8 @@ bool UhdmImporter::is_expr_signed(const UHDM::expr* e) {
             if (auto n = dynamic_cast<const UHDM::net*>(r->Actual_group())) {
                 if (n->VpiSigned()) return true;
                 if (n->Typespec() && n->Typespec()->Actual_typespec())
-                    return ts_signed(n->Typespec()->Actual_typespec());
+                    return ts_signed(n->Typespec()->Actual_typespec()) || wire_signed();
+                return wire_signed();
             }
         }
         return false;
@@ -15851,6 +15865,12 @@ RTLIL::SigSpec UhdmImporter::import_func_call_comb(const func_call* fc, RTLIL::P
             }
         }
     }
+    // A VHDL unconstrained return (`return std_logic_vector`) measures one
+    // bit by its type; size it from what it returns or from its arguments,
+    // as the other function paths do (`y <= mix(c, b)` kept only y(0)).
+    if (auto fdef = dynamic_cast<const UHDM::function*>(func_def))
+        if (int uw = vhdl_unconstrained_return_width(fdef, arg_values); uw > 0)
+            ret_width = uw;
 
     // Build func_mapping: maps variable names to current SigSpec values
     std::map<std::string, RTLIL::SigSpec> func_mapping;

@@ -1,0 +1,7 @@
+# #2055: (-1) * 2 + 0 is -2 (16'hfffe) when the child's ports multiply
+# SIGNED; the unsigned product gives 255 * 2 = 16'h01fe.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; flatten; opt
+sat -verify -set a 8'hff -set b 8'h02 -set c 8'h00 -prove p 16'hfffe
+sat -verify -set a 8'h80 -set b 8'h7f -set c 8'hff -prove p 16'hc07f

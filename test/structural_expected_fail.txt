@@ -39,14 +39,10 @@
 # below is a measured read_uhdm defect.  Details: the test's own comments.
 # wrong value: an SV instance ARRAY of a VHDL entity (bitop_core #(.W(2)) u [3:0] (...)) leaves its outputs undriven: check -assert reports n[7:0] undriven
 mixed_sv_inst_array_vhdl_nand
-# wrong value: a POSITIONAL parameter override on a VHDL entity (mul_core #(4) u3 (a, b, p3)) is dropped: u3 elaborates at the default W=3 ('Resizing cell port u3.a from 4 bits to 3 bits'), miter fails
-mixed_sv_xor3_vhdl_mul
 # wrong value: `wide <= (12 downto 6 => req, others => '0')` imports as `wide = {3'0, req[0] x7, 6'0}`: a vector-valued range choice in an aggregate replicates bit 0 instead of placing the vector (req=0010000 -> gnt differs from read_slang)
 mixed_vhdl_others_agg_sv_prio
 # wrong value: check -assert: u.u.a / u.u.b undriven -- `p <= (1 => a, 0 => b)` on an array-of-vector signal, then `a => p(1), b => p(0)` in the SV core's port map
 mixed_vhdl_pkg_generic_sv_alu
-# wrong value: a=1 b=-32 (6'b100000): p=12'h020 (unsigned product), read_slang/core gives 12'hfe0 -- the SV core's `input logic signed` ports lose their signedness when the module is bound from a VHDL component with std_logic_vector ports (the same core read alone from SV is right)
-mixed_vhdl_signed_cast_sv_mult
 # wrong value: output y is constant x: the FORMAL-side type conversions `signed(y) => ys` (on the SV component) and `std_logic_vector(ys) => y` (on the VHDL entity) are dropped, clamp_mid.ys is undriven
 mixed_vhdl_unsigned_ports_sv_cmpsel
 # wrong value: y <= (a, c, b) with a=001 b=00 c=0 gives y=010000, nvc (and GHDL 4.1) give 001000; a=100 c=1 b=00 gives 000100 vs 100100 (a(2) unobservable); the ranged-choice aggregate z is right
@@ -55,14 +51,10 @@ vhdl08_aggregate_slices
 vhdl08_case_q_dontcare
 # wrong value: a=b=c=0 v=0000 gives n=000, nvc gives n=100; n is 000 for every v (v unobservable)
 vhdl08_cond_conv_explicit
-# wrong value: check -assert: p[0] / p[1] undriven, so e (= p(0) xor p(1), a signal of type p'element) is constant 0; nvc: a=0000 b=0001 gives e=01
-vhdl08_element_subtype_attr
 # wrong value: every output is constant 0 (all inputs UNOBS): a=0000 b=0001 gives d=00000, nvc gives d=11111 (p=fa*fb also 0 everywhere)
 vhdl08_fixed_sfixed_mult
 # wrong value: every output is constant 0 (all inputs UNOBS): a=0000 b=0001 gives s=000000 r=000, nvc gives s=000010 r=000
 vhdl08_fixed_ufixed_add
-# wrong value: a=0000 b=0001 gives z=0000, nvc gives z=1000 (z[3:1] constant 0): the second instance `rot3 is new rotk generic map (K => 3)` computes the wrong rotation
-vhdl08_generic_subprogram
 # wrong value: umin/umax/smin/smax constant 0: a=0000 b=0001 gives umax=0000 smax=0000, nvc gives 0001 0001 (the integer maximum in imax is right)
 vhdl08_minimum_maximum
 # wrong value: select? with '-' choices inside a process: req=0010 d=00 gives idx=00, nvc gives idx=01
@@ -71,13 +63,11 @@ vhdl08_select_q_in_process
 vhdl19_cond_expr_init
 # wrong value: a=1111 b=1111 s=11 gives y=0001, nvc gives y=1111 (y[3:1] constant 0): a VHDL-2019 conditional expression in a return statement keeps only some arms
 vhdl19_cond_expr_return
-# wrong value: a=0000 b=0000 gives y=0001, nvc (and GHDL 7) give y=0101; y[3:1] constant 0
-vhdl19_final_semicolon_ports
 # wrong value: a=0000 b=0010 gives y=0101, nvc gives y=0111: the sum is lost, only the xor "0101" remains (y constant 0101)
 vhdl19_func_return_named
 # wrong value: a=000 b=000 gives y=000 z=000, nvc gives y=001 z=001; outputs constant 0 (inputs UNOBS); warnings "Unsupported expression type: attribute_name ('low / 'high / 'val)"
 vhdl19_generic_type_class
-# wrong value: check -assert: wire \s is used but has no driver -- `signal s : unsigned := x"a5";` (VHDL-2019 constraint inferred from the initial value) loses its value; nvc a=00000000 gives y=10100101
+# check -assert: combinational loop through `v` -- `variable v : std_logic_vector := "1001"; v := v xor a(7 downto 4);` in a process(all) reads v before writing it, so v carries state across activations (nvc); y (the inferred-constraint signal s, #2041) is proved, z has no synthesis oracle (GHDL here has no VHDL-2019 library)
 vhdl19_inferred_constraint
 # wrong value: a=0000 b=0001 gives z=0000, nvc gives z=0001; all outputs constant 0 (inputs UNOBS): integer arithmetic above 2**31 (VHDL-2019 64-bit integer) is truncated
 vhdl19_integer64
@@ -91,24 +81,16 @@ vhdl19_proc_empty_return
 # line gives the category and the evidence.  Research: test/mixif_RESEARCH.md.
 # wrong value: SV unpacked [3:0] -> VHDL array (0 to 3) bound by INDEX not position: sel=0 gives y=d3 (expected d0=f7: eval -set d0 247 -set d1 1 -set d2 2 -set d3 3 -set sel 0 -> y=03)
 mixif_array_dir_positional
-# wrong shape: VHDL component declaration 'generic (W : integer := 7)' with no generic map on the instance: the SV module is elaborated with ITS default W=4 instead of the component's 7; bits 4..6 lost
-mixif_component_generic_default
 # read_uhdm error/wrong value: VHDL 'pos on an enumeration port driven from SV: 'Warning: Unsupported expression type: attribute_name ('pos)' -> empty RHS, op unobservable; the same test with a with-select decode (mixif_enum_sv_to_vhdl) passes; likewise 'val (Unsupported expression type: attribute_name ('val))
 mixif_enum_pos_attr
 # wrong shape (dropped connection): VHDL-2019 record + mode view signal bound directly to an SV interface port (component alu_ifc port (m : view alu_view)): Surelog accepts it, but the record member writes / reads are not connected to the interface members: y is undriven ('check -assert': 8 problems, "Wire ...\y [0] is used but has no driver"); the flat-shim form (mixif_iface_flat_shim) passes
 mixif_iface_direct_view
 # wrong value: SV '.en()' on a VHDL input declared 'en : in std_logic := '1'': the VHDL port default is not applied, en stays undriven, q is constant X (co_audit CONST q=x); expected the accumulator of d
 mixif_open_port_default
-# wrong shape: SV positional parameter override add_core #(10) on a VHDL entity is ignored: the generic keeps its default W=4 ("Resizing cell port ...u.a from 10 bits to 4 bits"), bits 4..9 lost; the named form #(.W(..)) passes (mixif_generic_integer)
-mixif_positional_sv_to_vhdl
-# wrong value: VHDL numeric_std signed actuals -> SV 'input logic signed [7:0] a, b, c': in the SV module, a * b + c16 is computed with a, b ZERO-extended (a=8'hff b=2 c=8'h80: read_uhdm p=16'h017e, read_slang 16'hff7e); c16 = c still sign-extends and a < b is signed; reproduces in PURE SV (an SV top instantiating smac_mid gives the same 16'h017e), so it is the signed-port multiply in a 16-bit context, not the language boundary
-mixif_signed_vhdl_to_sv
 # wrong shape: SV 4-bit and 12-bit actuals on a VHDL entity with UNCONSTRAINED std_logic_vector ports: one module 'uadd' is created with 1-bit ports for both instances ('Resizing cell port ...u12.a from 12 bits to 1 bits'), and a'length inside it does not give the actual's width ('uadd.u.a from 1 bits to 4 bits': the default W=4 core); only bit 0 survives
 mixif_unconstrained_ports
 # wrong value: SV packed [0:3][7:0] -> VHDL 2-D array (0 to 3, 7 downto 0): rows reversed, VHDL row 0 gets the RIGHTMOST byte; sel=0 gives d3 instead of d0
 mixif_vhdl_2d_array
-# wrong shape: VHDL aggregate-assigned array (0 to 3) of slv signal bound to SV unpacked port logic [7:0] d [4]: actual imported 1 bit wide (Warning: Resizing cell port ...u.d from 1 bits to 32 bits); y keeps only bit 0; passes when the aggregate `d <= (d0, d1, d2, d3)` is replaced by four indexed assignments, so the aggregate into an array-of-slv signal is the trigger
-mixif_vhdl_aoa_to_sv_unpacked
 # wrong value: VHDL real generic (constant G : real := 3.25) -> SV 'parameter real GAIN': the SV module keeps its default GAIN=1.0 (a=1 gives y=4, read_slang -G GAIN=3.25 gives 13); the SV->VHDL direction (mixif_generic_real) passes; with the literal (GAIN => 3.25) the paramod is GAIN=s32'00..011, the real truncated to integer 3
 mixif_vhdl_real_to_sv
 
