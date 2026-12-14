@@ -1912,6 +1912,8 @@ struct UhdmImporter {
         RTLIL::CaseRule* case_rule);
     // `arr[dyn][const +: W] <= rhs` on an expanded unpacked array: recognises
     // the var_select shape and routes it to the emitter above.
+    bool emit_dynamic_tail_as_ifs(const UHDM::var_select* vs, const UHDM::any* rhs_any,
+                                  RTLIL::Process* proc, RTLIL::CaseRule* case_rule);
     bool emit_dynamic_unpacked_array_partial_write(
         const UHDM::any* lhs,
         const UHDM::any* rhs_any,

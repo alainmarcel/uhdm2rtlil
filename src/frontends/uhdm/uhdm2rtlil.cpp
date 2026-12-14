@@ -106,6 +106,43 @@ static void promote_programs_to_modules(UHDM::design* d) {
     }
 }
 
+// `g[1][d[1:0]]`: the index of a var_select can itself be a part-select of
+// ANOTHER signal.  Every var_select consumer reads a part_select /
+// indexed_part_select element as a SLICE of the array (`g[1][3:2]`), so the
+// index `d[1:0]` was taken as the range [1:0] of `g[1]`: a write landed on
+// the wrong bits, a read returned a 2-bit slice.  Surelog tells the two apart
+// by name only -- a slice carries the array's name, an index its own base's
+// -- so an index select is wrapped in a one-operand concatenation, the same
+// value, which no consumer mistakes for a slice.
+static void wrap_var_select_index_selects(UHDM::design* d) {
+    if (!d || !d->GetSerializer()) return;
+    UHDM::Serializer* s = d->GetSerializer();
+    s->ForEachObject(UHDM::uhdmvar_select, [&](UHDM::BaseClass* o) {
+        auto* vs = (UHDM::var_select*)o;
+        UHDM::VectorOfexpr* ex = vs->Exprs();
+        if (!ex) return;
+        const std::string base(vs->VpiName());
+        for (auto& e : *ex) {
+            if (!e || (e->VpiType() != vpiPartSelect && e->VpiType() != vpiIndexedPartSelect))
+                continue;
+            const std::string n(e->VpiName());
+            if (n.empty() || n == base) continue;
+            UHDM::operation* c = s->MakeOperation();
+            c->VpiOpType(vpiConcatOp);
+            c->VpiFile(e->VpiFile());
+            c->VpiLineNo(e->VpiLineNo());
+            c->VpiColumnNo(e->VpiColumnNo());
+            c->VpiEndLineNo(e->VpiEndLineNo());
+            c->VpiEndColumnNo(e->VpiEndColumnNo());
+            UHDM::VectorOfany* ops = s->MakeAnyVec();
+            ops->push_back(e);
+            c->Operands(ops);
+            c->VpiParent(vs);
+            e = c;
+        }
+    });
+}
+
 // An interface connection is expanded member by member, and the member list
 // comes from the INTERFACE (its variables, nets and its own ports).  A child
 // that takes it through a MODPORT declares only the members the modport
@@ -627,6 +664,8 @@ void UhdmImporter::import_design(UHDM::design* uhdm_design) {
     desugar_case_matches();
     // `g(4)` on `g(int p, int q = 3)`: append the omitted defaults.
     fill_default_call_args();
+    // `g[1][d[1:0]]`: an index select is not a slice of the array.
+    wrap_var_select_index_selects(uhdm_design);
     
     // First, identify top-level modules by checking vpiTop property
     std::set<std::string> top_level_module_names;

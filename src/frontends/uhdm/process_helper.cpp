@@ -3128,9 +3128,49 @@ static int count_edge_events_(const UHDM::any* e) {
     return n;
 }
 
+// A `rising_edge` / `falling_edge` call anywhere under `x` (VHDL).
+static bool has_vhdl_edge_call_(const UHDM::any* x, int depth = 0) {
+    if (!x || depth > 64) return false;
+    if (auto fc = dynamic_cast<const UHDM::func_call*>(x)) {
+        std::string n = std::string(fc->VpiName());
+        for (auto& ch : n) ch = (char)tolower((unsigned char)ch);
+        if (n == "rising_edge" || n == "falling_edge") return true;
+    }
+    if (auto op = dynamic_cast<const UHDM::operation*>(x)) {
+        if (op->Operands())
+            for (auto o : *op->Operands()) if (has_vhdl_edge_call_(o, depth + 1)) return true;
+        return false;
+    }
+    switch (x->VpiType()) {
+        case vpiBegin: {
+            auto b = any_cast<const UHDM::begin*>(x);
+            if (b->Stmts()) for (auto s : *b->Stmts()) if (has_vhdl_edge_call_(s, depth + 1)) return true;
+            return false;
+        }
+        case vpiIf: {
+            auto i = any_cast<const UHDM::if_stmt*>(x);
+            return has_vhdl_edge_call_(i->VpiCondition(), depth + 1) || has_vhdl_edge_call_(i->VpiStmt(), depth + 1);
+        }
+        case vpiIfElse: {
+            auto i = any_cast<const UHDM::if_else*>(x);
+            return has_vhdl_edge_call_(i->VpiCondition(), depth + 1) ||
+                   has_vhdl_edge_call_(i->VpiStmt(), depth + 1) ||
+                   has_vhdl_edge_call_(i->VpiElseStmt(), depth + 1);
+        }
+        default: return false;
+    }
+}
+
 bool UhdmImporter::async_reset_arm_writes_array(const UHDM::any* proc_stmt, const std::string& array_name) {
     auto ec = dynamic_cast<const UHDM::event_control*>(proc_stmt);
-    if (!ec || count_edge_events_(ec->VpiCondition()) < 2) return false;
+    if (!ec) return false;
+    // A VHDL process keeps its LEVEL sensitivity list (`process (rst, clk)`);
+    // its async reset is `if rst = '1' then .. elsif rising_edge(clk)`, which
+    // lower_vhdl_edge_process turns into the edge list later.  Recognise it
+    // here by the shape: a first `if` whose test is no edge, with an edge in
+    // its else (GhdlSynth issue2273 mc8051's `gprbit`, reset by an aggregate).
+    const bool vhdl = is_vhdl_source(ec);
+    if (!vhdl && count_edge_events_(ec->VpiCondition()) < 2) return false;
     const UHDM::any* body = ec->Stmt();
     // unwrap a begin block to its first statement
     for (int guard = 0; body && guard < 4; guard++) {
@@ -3144,7 +3184,13 @@ bool UhdmImporter::async_reset_arm_writes_array(const UHDM::any* proc_stmt, cons
     }
     if (!body) return false;
     const UHDM::any* arm = nullptr;
-    if (body->VpiType() == vpiIfElse) arm = any_cast<const UHDM::if_else*>(body)->VpiStmt();
+    if (vhdl) {
+        if (body->VpiType() != vpiIfElse) return false;
+        auto ie = any_cast<const UHDM::if_else*>(body);
+        if (has_vhdl_edge_call_(ie->VpiCondition()) || !has_vhdl_edge_call_(ie->VpiElseStmt()))
+            return false;
+        arm = ie->VpiStmt();
+    } else if (body->VpiType() == vpiIfElse) arm = any_cast<const UHDM::if_else*>(body)->VpiStmt();
     else if (body->VpiType() == vpiIf) arm = any_cast<const UHDM::if_stmt*>(body)->VpiStmt();
     return arm && stmt_writes_array_(arm, array_name);
 }

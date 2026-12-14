@@ -1,0 +1,20 @@
+# The array stays registers (an async reset clears it) and every write
+# lands: equal to read_verilog for 12 cycles from reset.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top async_reset_array_dyn_write
+proc; flatten; opt_clean
+check -assert
+select -assert-count 0 t:$mem_v2 t:$memwr_v2 %u
+rename async_reset_array_dyn_write gate
+design -stash gate
+read_verilog -sv dut.sv
+hierarchy -check -top async_reset_array_dyn_write
+proc; memory; flatten; opt_clean
+rename async_reset_array_dyn_write gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert gold gate miter
+hierarchy -top miter
+async2sync
+sat -verify -prove-asserts -set-init-zero -seq 12 miter

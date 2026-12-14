@@ -1,0 +1,14 @@
+==== checkrtl report ====
+
+Clocks: 1 domain, 20 flip-flop bits
+  clk                          20 flip-flop bits (20 on the clock itself)
+
+Resets: 1 asynchronous, 0 synchronous
+  reset                        20 flip-flop bits (asynchronous, active high)
+
+Violations: 0
+
+Summary
+  rule           violations   waived
+  total                   0        0
+==== end of checkrtl report ====

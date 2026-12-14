@@ -1,0 +1,18 @@
+# Every select within an element reads / writes the bits its index names:
+# equal to read_verilog for 8 cycles from a zero state.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top var_select_index_part_select
+proc; memory; flatten; opt_clean
+check -assert
+rename var_select_index_part_select gate
+design -stash gate
+read_verilog -sv dut.sv
+hierarchy -check -top var_select_index_part_select
+proc; memory; flatten; opt_clean
+rename var_select_index_part_select gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+sat -verify -prove-asserts -set-init-zero -seq 8 miter

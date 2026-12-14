@@ -19066,12 +19066,31 @@ bool UhdmImporter::emit_dynamic_unpacked_array_elem_write(
                 if (fold.size() == elem_w && fold != want)
                     cur = fold;
             }
-            for (int ai = (int)case_rule->actions.size() - 1; ai >= 0; ai--) {
-                if (case_rule->actions[ai].first == want &&
-                    case_rule->actions[ai].second.size() == want.size()) {
-                    cur = case_rule->actions[ai].second;
-                    break;
+            // Overlay this arm's earlier actions on the element bit by bit,
+            // later ones winning: a PARTIAL write (`g[i][0] <= ..` from an
+            // unrolled loop, then `g[a][b] <= ..`, GhdlSynth issue2273
+            // mc8051) names only some bits, and matching whole-element
+            // actions alone put the REGISTERED bits back over it.
+            if (want.size() == elem_w && cur.size() == elem_w) {
+                dict<RTLIL::SigBit, int> pos;
+                for (int b = 0; b < GetSize(want); b++) pos[want[b]] = b;
+                RTLIL::SigSpec ov = cur;
+                bool any = false;
+                std::vector<RTLIL::CaseRule*> arms;
+                for (RTLIL::CaseRule* enc : fold_enclosing_cases_)
+                    if (enc != case_rule) arms.push_back(enc);
+                arms.push_back(case_rule);
+                for (RTLIL::CaseRule* arm : arms)
+                for (auto& act : arm->actions) {
+                    if (act.first.size() != act.second.size()) continue;
+                    for (int b = 0; b < GetSize(act.first); b++) {
+                        auto it = pos.find(act.first[b]);
+                        if (it == pos.end()) continue;
+                        ov.replace(it->second, act.second.extract(b, 1));
+                        any = true;
+                    }
                 }
+                if (any) cur = ov;
             }
         }
         // sel = (idx == k);  new = sel ? rhs : cur  (Mux: Y = S ? B : A)
@@ -19173,6 +19192,116 @@ bool UhdmImporter::emit_dynamic_unpacked_array_elem_write(
     return true;
 }
 
+// `arr[e][b] <= v` with a DYNAMIC bit index `b` into an element of an
+// expanded unpacked array (`g[1][a]`, GhdlSynth issue2273 mc8051's
+// `gprbit(conv_integer(..))(conv_integer(..)) <= s_bdata`): one guarded write
+// per bit, `if (b == k) arr[e][k] <= v;`, whose constant tails every
+// element-write path handles.  The generic LHS import READ the element and
+// assigned into the read's output, so the write was lost (seen first on the
+// async-reset path, where the array is never a $mem).
+bool UhdmImporter::emit_dynamic_tail_as_ifs(const UHDM::var_select* vs, const UHDM::any* rhs_any,
+                                            RTLIL::Process* proc, RTLIL::CaseRule* case_rule) {
+    if (!vs || !vs->Exprs() || vs->Exprs()->size() != 2 || !uhdm_design) return false;
+    auto asg = dynamic_cast<const UHDM::assignment*>(vs->VpiParent());
+    if (!asg || asg->Lhs() != vs || asg->Rhs() != rhs_any) return false;
+    const UHDM::expr* sel = dynamic_cast<const UHDM::expr*>((*vs->Exprs())[1]);
+    if (!sel || sel->VpiType() == vpiPartSelect || sel->VpiType() == vpiIndexedPartSelect) return false;
+    std::string base_name = std::string(vs->VpiName());
+    std::string eb = expanded_array_base(base_name);
+    if (eb.empty()) eb = base_name;
+    int low = expanded_array_low(base_name);
+    if (low < 0) return false;
+    RTLIL::Wire* ew = module->wire(RTLIL::escape_id(eb + "[" + std::to_string(low) + "]"));
+    if (!ew || ew->width <= 0 || ew->width > 1024) return false;
+    // The element's declared bit range: an array of single-range vectors.
+    int lo = 0, hi = ew->width - 1;
+    const UHDM::any* ag = vs->Actual_group();
+    const UHDM::typespec* ets = nullptr;
+    if (auto av = dynamic_cast<const UHDM::array_var*>(ag)) {
+        if (av->Ranges() && av->Ranges()->size() != 1) return false;
+        if (av->Variables() && !av->Variables()->empty())
+            if (auto v0 = dynamic_cast<const UHDM::variables*>((*av->Variables())[0]))
+                if (v0->Typespec()) ets = v0->Typespec()->Actual_typespec();
+    } else if (auto an = dynamic_cast<const UHDM::array_net*>(ag)) {
+        if (an->Ranges() && an->Ranges()->size() != 1) return false;
+        if (an->Nets() && !an->Nets()->empty())
+            if (auto n0 = dynamic_cast<const UHDM::nets*>((*an->Nets())[0]))
+                if (n0->Typespec()) ets = n0->Typespec()->Actual_typespec();
+    } else {
+        return false;
+    }
+    if (auto lt = dynamic_cast<const UHDM::logic_typespec*>(ets)) {
+        if (lt->Elem_typespec() || !lt->Ranges() || lt->Ranges()->size() != 1) return false;
+        const UHDM::range* pr = (*lt->Ranges())[0];
+        bool sf = force_const_fold;
+        force_const_fold = true;
+        RTLIL::SigSpec l = import_expression(pr->Left_expr());
+        RTLIL::SigSpec r = import_expression(pr->Right_expr());
+        force_const_fold = sf;
+        if (!l.is_fully_const() || !r.is_fully_const()) return false;
+        lo = std::min(l.as_const().as_int(), r.as_const().as_int());
+        hi = std::max(l.as_const().as_int(), r.as_const().as_int());
+        if (hi - lo + 1 != ew->width) return false;
+    } else if (ets) {
+        return false;
+    }
+    UHDM::Serializer* ser = uhdm_design->GetSerializer();
+    auto loc = [&](any* o) {
+        o->VpiFile(asg->VpiFile()); o->VpiLineNo(asg->VpiLineNo()); o->VpiColumnNo(asg->VpiColumnNo());
+        o->VpiEndLineNo(asg->VpiEndLineNo()); o->VpiEndColumnNo(asg->VpiEndColumnNo());
+    };
+    UHDM::begin* blk = ser->MakeBegin();
+    UHDM::VectorOfany* stmts = ser->MakeAnyVec();
+    for (int k = lo; k <= hi; k++) {
+        auto mk_const = [&]() {
+            UHDM::constant* c = ser->MakeConstant();
+            c->VpiValue("UINT:" + std::to_string(k));
+            c->VpiDecompile(std::to_string(k));
+            c->VpiConstType(vpiUIntConst);
+            c->VpiSize(64);
+            loc(c);
+            return c;
+        };
+        UHDM::var_select* nvs = ser->MakeVar_select();
+        nvs->VpiName(vs->VpiName());
+        nvs->VpiFullName(vs->VpiFullName());
+        nvs->Actual_group(const_cast<any*>(vs->Actual_group()));
+        UHDM::VectorOfexpr* ex = ser->MakeExprVec();
+        ex->push_back(const_cast<expr*>(any_cast<const expr*>((*vs->Exprs())[0])));
+        ex->push_back(mk_const());
+        nvs->Exprs(ex);
+        loc(nvs);
+        UHDM::assignment* na = ser->MakeAssignment();
+        na->Lhs(nvs);
+        nvs->VpiParent(na);
+        na->Rhs(const_cast<any*>(rhs_any));
+        na->VpiOpType(asg->VpiOpType());
+        na->VpiBlocking(asg->VpiBlocking());
+        loc(na);
+        UHDM::operation* eq = ser->MakeOperation();
+        eq->VpiOpType(vpiEqOp);
+        UHDM::VectorOfany* ops = ser->MakeAnyVec();
+        ops->push_back(const_cast<expr*>(sel));
+        ops->push_back(mk_const());
+        eq->Operands(ops);
+        loc(eq);
+        UHDM::if_stmt* is = ser->MakeIf_stmt();
+        is->VpiCondition(eq);
+        is->VpiStmt(na);
+        na->VpiParent(is);
+        is->VpiParent(blk);
+        loc(is);
+        stmts->push_back(is);
+    }
+    blk->Stmts(stmts);
+    blk->VpiParent(const_cast<any*>(asg->VpiParent()));
+    loc(blk);
+    if (case_rule) import_statement_comb(blk, case_rule);
+    else if (proc) import_statement_comb(blk, proc);
+    else return false;
+    return true;
+}
+
 // `mem[addr][i*8 +: 8] <= wdata[...]` — a byte-enable write into a
 // dynamically-indexed element of an unpacked array that was expanded to
 // per-element wires.  Surelog represents it as ONE var_select carrying two
@@ -19255,7 +19384,8 @@ bool UhdmImporter::emit_dynamic_unpacked_array_partial_write(
         force_const_fold = true;
         RTLIL::SigSpec ks = import_expression(dynamic_cast<const UHDM::expr*>(sel));
         force_const_fold = sf;
-        if (!ks.is_fully_const()) return false;
+        if (!ks.is_fully_const())
+            return emit_dynamic_tail_as_ifs(vs, rhs_any, proc, case_rule);
         int k = ks.as_const().as_int();
         const UHDM::any* ag = vs->Actual_group();
         const UHDM::VectorOfrange* ranges = nullptr;
@@ -19294,13 +19424,22 @@ bool UhdmImporter::emit_dynamic_unpacked_array_partial_write(
             if (k < lo || k > hi) return false;
             off = (k - lo) * stride;
             w = stride;
-        } else if (ranges->size() == 1 && av && av->Variables() &&
-                   !av->Variables()->empty()) {
-            // One unpacked dim: a bit of a single-range packed element.
-            auto v0 = dynamic_cast<const UHDM::variables*>((*av->Variables())[0]);
-            const UHDM::logic_typespec* lt = nullptr;
-            if (v0 && v0->Typespec())
-                lt = v0->Typespec()->Actual_typespec<UHDM::logic_typespec>();
+        } else if (ranges->size() == 1 &&
+                   ((av && av->Variables() && !av->Variables()->empty()) ||
+                    (!av && dynamic_cast<const UHDM::array_net*>(ag) &&
+                     any_cast<const UHDM::array_net*>(ag)->Nets() &&
+                     !any_cast<const UHDM::array_net*>(ag)->Nets()->empty()))) {
+            // One unpacked dim: a bit of a single-range packed element (an
+            // array_var, or a VHDL array SIGNAL's array_net).
+            const UHDM::typespec* ets = nullptr;
+            if (av) {
+                if (auto v0 = dynamic_cast<const UHDM::variables*>((*av->Variables())[0]))
+                    if (v0->Typespec()) ets = v0->Typespec()->Actual_typespec();
+            } else if (auto n0 = dynamic_cast<const UHDM::nets*>(
+                           (*any_cast<const UHDM::array_net*>(ag)->Nets())[0])) {
+                if (n0->Typespec()) ets = n0->Typespec()->Actual_typespec();
+            }
+            const UHDM::logic_typespec* lt = dynamic_cast<const UHDM::logic_typespec*>(ets);
             if (!lt || lt->Elem_typespec() || !lt->Ranges() || lt->Ranges()->size() != 1)
                 return false;
             const UHDM::range* pr = (*lt->Ranges())[0];
@@ -26953,7 +27092,13 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* 
             if (&branch_vals() != &current_comb_values) current_comb_values = pre_nb_ccv;
                 if (d.stmt) {
                     uhdm_trace("        Importing case item body (type=%d)\n", d.stmt->VpiType());
+                    // As for an `if` arm: the enclosing case's earlier writes
+                    // are in flight for an element write in this arm (GhdlSynth
+                    // issue2273 mc8051: `tcon(s_tsel) <= ..` in a case arm
+                    // after the loop's `tcon(i)(5) <= ..`).
+                    fold_enclosing_cases_.push_back(case_rule);
                     import_statement_comb(d.stmt, d.rule);
+                    fold_enclosing_cases_.pop_back();
                 }
                 arm_ccv.push_back(branch_vals());
                 sw->cases.push_back(d.rule);

@@ -4177,6 +4177,50 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                             RTLIL::SigSpec rd = bypass_pending_blocking_mem_writes(mem_id, addr, RTLIL::SigSpec(data_wire));
                             if (have_psel && psel_lo >= 0 && psel_hi < rd.size())
                                 return rd.extract(psel_lo, psel_hi - psel_lo + 1);
+                            // A DYNAMIC select within the word -- `mem[a][d[1:0]]`,
+                            // `mem[a][i +: 2]` with a runtime base -- has no
+                            // constant lo/hi, and returning the whole word left
+                            // the assignment to truncate it: bit 0 / the low
+                            // bits were read for every index.
+                            if (!have_psel && lin_addr.empty() && exprs->size() == 2 &&
+                                mem_unpacked_dims(memory) < 2) {
+                                const expr* tail = (*exprs)[1];
+                                int outer = 0;
+                                auto oit = memory->attributes.find(uid("\\packed_outer_dim"));
+                                if (oit != memory->attributes.end()) outer = oit->second.as_int();
+                                int saved_ctx = expression_context_width;
+                                expression_context_width = 0;
+                                RTLIL::SigSpec off;
+                                int w = 0;
+                                if (tail->VpiType() == vpiIndexedPartSelect && outer <= 1) {
+                                    auto ips = any_cast<const indexed_part_select*>(tail);
+                                    RTLIL::SigSpec ws = import_expression(ips->Width_expr(), input_mapping);
+                                    RTLIL::SigSpec b = import_expression(ips->Base_expr(), input_mapping);
+                                    if (ws.is_fully_const() && !b.empty()) {
+                                        w = ws.as_const().as_int();
+                                        off = b;
+                                        if (ips->VpiIndexedPartSelectType() == vpiNegIndexed && w > 1)
+                                            off = module->Sub(NEW_ID, b, RTLIL::SigSpec(RTLIL::Const(w - 1, 32)));
+                                    }
+                                } else if (tail->VpiType() != vpiPartSelect) {
+                                    RTLIL::SigSpec idx = import_expression(tail, input_mapping);
+                                    if (!idx.empty()) {
+                                        if (outer > 1 && memory->width % outer == 0) {
+                                            w = memory->width / outer;
+                                            off = module->Mul(NEW_ID, idx, RTLIL::SigSpec(RTLIL::Const(w, 32)));
+                                        } else {
+                                            w = 1;
+                                            off = idx;
+                                        }
+                                    }
+                                }
+                                expression_context_width = saved_ctx;
+                                if (w > 0 && !off.empty()) {
+                                    RTLIL::Wire* y = module->addWire(NEW_ID, w);
+                                    module->addShiftx(NEW_ID, rd, off, y);
+                                    return RTLIL::SigSpec(y);
+                                }
+                            }
                             return rd;
                         }
                     }
