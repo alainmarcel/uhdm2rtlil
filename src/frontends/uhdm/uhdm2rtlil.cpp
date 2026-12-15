@@ -5310,7 +5310,11 @@ void UhdmImporter::import_module(const module_inst* uhdm_module) {
                         // the AXI read address never incremented.
                         bool saved_fcf = force_const_fold;
                         force_const_fold = true;
+                        int saved_pctx = expression_context_width;
+                        expression_context_width =
+                            typed_param_context_width(param_assign->Lhs(), rhs_expr);
                         value_spec = import_expression(rhs_expr);
+                        expression_context_width = saved_pctx;
                         force_const_fold = saved_fcf;
                     }
                     // An OVERRIDE expression Surelog left unfolded is written

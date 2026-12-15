@@ -11918,6 +11918,18 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                 : import_expression(any_cast<const expr*>(operand), input_mapping);
             if (ctx_det_shift_lhs)
                 expression_context_width = cond_saved_ctx;
+            // A boolean-context operand (the `?:` condition, `!`, `&&`, `||`)
+            // is SELF-DETERMINED (LRM 11.4.7, 11.4.11, Table 11-21): its truth
+            // is taken at its own width.  With no context an arithmetic
+            // operand keeps its carry, so `(a + b) ? x : y` on 2-bit a = 3,
+            // b = 1 tested 3'b100 and took the TRUE arm where the LRM's 2-bit
+            // sum is 0 (YosysHQ/yosys#6596's self-determined half).
+            if (bool_ctx_operand && !short_circuit && op_sig.size() > 1 &&
+                operand->UhdmType() == uhdmoperation) {
+                int sdw = self_determined_width(operand, input_mapping);
+                if (sdw > 0 && op_sig.size() > sdw)
+                    op_sig = op_sig.extract(0, sdw);
+            }
             // A concatenation / replication operand is self-determined, and a
             // left shift's self-determined width is its LEFT operand's (LRM
             // 11.6.1).  A constant shift reaches here as ExprEval's fold, which
@@ -12112,20 +12124,28 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
             auto e1 = dynamic_cast<const UHDM::expr*>((*ops_u)[1]);
             return e0 && e1 && is_expr_signed(e0) && is_expr_signed(e1);
         };
+        // `+ - *` are context-determined (LRM 11.6): folded at the operands'
+        // width alone, `localparam [3:0] P = 2'b11 + 2'b01` lost its carry
+        // and read 0, where the same sum in `assign w = ...` is widened to
+        // the target by the non-constant path (YosysHQ/yosys#6596).
+        auto arith_len = [&]() -> int {
+            int w = std::max(operands[0].size(), operands[1].size());
+            return expression_context_width > w ? expression_context_width : -1;
+        };
         switch (op_type) {
             case vpiAddOp:
                 if (operands.size() == 2) {
-                    result = RTLIL::const_add(operands[0].as_const(), operands[1].as_const(), false, false, -1);
+                    result = RTLIL::const_add(operands[0].as_const(), operands[1].as_const(), false, false, arith_len());
                 }
                 break;
             case vpiSubOp:
                 if (operands.size() == 2) {
-                    result = RTLIL::const_sub(operands[0].as_const(), operands[1].as_const(), false, false, -1);
+                    result = RTLIL::const_sub(operands[0].as_const(), operands[1].as_const(), false, false, arith_len());
                 }
                 break;
             case vpiMultOp:
                 if (operands.size() == 2) {
-                    result = RTLIL::const_mul(operands[0].as_const(), operands[1].as_const(), false, false, -1);
+                    result = RTLIL::const_mul(operands[0].as_const(), operands[1].as_const(), false, false, arith_len());
                 }
                 break;
             case vpiDivOp:

@@ -3369,7 +3369,10 @@ void UhdmImporter::import_parameter(const any* uhdm_param) {
             const UHDM::module_inst* saved_oc3 = override_eval_child_;
             if (current_instance && param_assign_is_override(current_instance, param_name, expr))
                 override_eval_child_ = current_instance;
+            int saved_pctx = expression_context_width;
+            expression_context_width = typed_param_context_width(param_obj, expr);
             RTLIL::SigSpec value_spec = import_expression(expr);
+            expression_context_width = saved_pctx;
             override_eval_child_ = saved_oc3;
             force_const_fold = saved_fcf;
             // `'1` unbased-unsized fill RHS: import_constant returns a single
@@ -7879,6 +7882,34 @@ int UhdmImporter::port_actual_context_width(const UHDM::any* hc, RTLIL::Cell* ce
     RTLIL::Wire* pw = tm->wire(RTLIL::escape_id(port_name));
     if (!pw || !pw->port_input || pw->port_output) return 0;
     return pw->width;
+}
+
+// A parameter with a declared TYPE is assigned its value like a variable of
+// that type: the RHS is context-determined at the type's width (LRM 6.20.2,
+// 11.6).  `localparam [3:0] P = 2'b11 + 2'b01` is 4, not the 2-bit sum's 0.
+// Surelog folded such a RHS itself (keeping the carry by accident) until
+// UHDM#1272 stopped folding a sized sum that overflows, which hands the
+// operation to us (YosysHQ/yosys#6596).  An untyped parameter takes the RHS's
+// own width, and a constant RHS is already sized: both stay self-determined.
+int UhdmImporter::typed_param_context_width(const UHDM::any* param, const UHDM::any* rhs) {
+    if (!rhs || rhs->UhdmType() != uhdmoperation) return 0;
+    auto p = dynamic_cast<const UHDM::parameter*>(param);
+    if (!p || !p->Typespec() || !p->Typespec()->Actual_typespec()) return 0;
+    const UHDM::typespec* ts = p->Typespec()->Actual_typespec();
+    switch (ts->UhdmType()) {
+        case uhdmlogic_typespec:
+        case uhdmbit_typespec:
+        case uhdmint_typespec:
+        case uhdminteger_typespec:
+        case uhdmbyte_typespec:
+        case uhdmshort_int_typespec:
+        case uhdmlong_int_typespec:
+            break;
+        default:
+            return 0;
+    }
+    int w = get_width_from_typespec(ts, current_instance);
+    return (w > 0 && w <= 4096) ? w : 0;
 }
 
 YOSYS_NAMESPACE_END

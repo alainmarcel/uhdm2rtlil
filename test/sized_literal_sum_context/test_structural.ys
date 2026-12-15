@@ -1,0 +1,8 @@
+# The LRM values, independent of any other frontend.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+proc; opt
+sat -verify -set s 4 -prove o 1 -prove eq4 1
+sat -verify -set s 5 -prove o 2 -prove eq4 0
+sat -verify -set s 0 -prove o 0 -prove eq4 0
+sat -verify -set a 3 -set b 1 -prove t_var 0 -prove t_const 0 -prove p 4 -prove cat 8 -prove w 4
