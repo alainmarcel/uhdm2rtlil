@@ -1496,17 +1496,16 @@ Surelog submodule through its `.sl` command file (one case per line of a
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
 rejects never reaches the reader and is only counted (1,097); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (146 at Surelog e552a1f2 after the edge
-cofactoring, with Surelog `-synth`; 31 are `unsupported VHDL
+directions like the other lists (143 at Surelog e552a1f2 after the edge
+cofactoring and the per-bit override, with Surelog `-synth`; 28 are `unsupported VHDL
 clocked-process shape`, then 20 protected-type / outer-state refusals of
 #2044 below -- `-synth` drops most testbench-only shared state before
 the reader sees it).  An unsupported clocked-process shape is a clocked process
 neither the shapes nor the edge cofactoring lowers.  `ghdl --synth` rejects
-most of the 31 too; it ACCEPTS issue3166 board and issue563 counter but
+most of the 28 too; it ACCEPTS issue3166 board and issue563 counter but
 drops one of their two clocks, so a GHDL accept is not a reason to lower.
-The real gaps are a per-bit override after the edge (issue2746), an edge
-in a function whose clock is a record field (issue2177) and a procedure
-with arguments (subprg02), #2027.  Lowered since: `q <= d when rising_edge(clk) [else q |
+The real gaps are an edge in a function whose clock is a record field
+(issue2177) and a procedure with arguments (subprg02), #2027.  Lowered since: `q <= d when rising_edge(clk) [else q |
 else unaffected]`, an edge `if` followed by statements that write other
 objects (split into a clocked and a comb process), variable temporaries
 before the edge `if`, an `else` that only holds, several set / reset arms,
@@ -1537,11 +1536,21 @@ cases), folds tests over generics (`not g_sync_rst and rst = g_rst_polar`;
 parameterless procedure's body in place.  `if (R) P_0 else P_e` is exact only
 if no clocked write can take effect while R holds, checked pair by pair (the
 clocked write sits in the opposite branch of one of the async write's tests,
-or runs before a WHOLE-object async write); everything else keeps the #2027
-error: a target on two edges (ram41, dpram8, issue3166), an async write in
-the ELSE of the edge -- the clock would beat an asserted reset (blinky) --,
-a partial override after the edge (issue2746), a procedure with arguments
-(subprg02).  The result is cached per (process, module): a generic can
+or runs before a WHOLE-object async write).  An override of SOME bits after
+the edge (`dout(0) <= d2;`, issue2746) splits the object by bit: the bits
+one set of async writes covers are a region of their own, and each lowered
+process updates only its region's bits (`apply_vhdl_part_mask`).  An
+unconditional override after every clocked write makes its region
+combinational.  Two controls whose writes are SEQUENTIAL (`if sel .. end
+if; if en .. end if;`) can both hold and then the later write wins, so the
+later one's arm comes first; controls whose writes exclude each other keep
+source order.  Everything else keeps the #2027 error: a target on two edges
+(ram41, dpram8, issue3166), an async write in the ELSE of the edge -- the
+clock would beat an asserted reset (blinky) --, an override after a PARTIAL
+clocked write, a procedure with arguments (subprg02).  test/vhdl_per_bit_override
+proves the split against GHDL; GHDL's synthesis of the overlapping
+overrides is wrong (a combinational loop), so its reference (ref.vhd) is
+checked against the source under `ghdl -r` by tb_ref.vhd.  The result is cached per (process, module): a generic can
 settle a test, so one process lowers differently in two parameterisations.
 test/vhdl_edge_cofactor proves seven such processes against GHDL with a
 bounded clk2fflogic miter (a clocked VARIABLE is not a port, so equiv_induct

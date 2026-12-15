@@ -31,9 +31,14 @@ static bool read_before_write(const UHDM::any* st, const std::string& name, bool
 static bool vhdl_split_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser,
                                     const UHDM::process_stmt*& clocked, const UHDM::process_stmt*& comb,
                                     const UHDM::any*& full_body, bool& comb_clocked);
+// Per lowered process: the bits of each wire it may drive, when it drives
+// only some of them (a per-bit override after the edge, #2027).  A wire not
+// named is driven whole.
+typedef std::vector<std::map<std::string, std::set<int>>> VhdlPartMasks;
 static bool vhdl_cofactor_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser,
                                        std::vector<const UHDM::process_stmt*>& procs, const UHDM::any*& full_body,
-                                       std::string* why, const std::string& scope);
+                                       std::string* why, const std::string& scope, UhdmImporter* im,
+                                       VhdlPartMasks* masks);
 
 
 using namespace UHDM;
@@ -566,15 +571,26 @@ void UhdmImporter::import_process(const process_stmt* uhdm_process) {
         }
         // No shape names it: cofactor the process on its edge (#2027).
         std::vector<const process_stmt*> parts;
+        VhdlPartMasks masks;
         std::string why;
         if (!vhdl_split_full_body_ && !lower_vhdl_edge_process(uhdm_process, uhdm_design->GetSerializer())) {
             if (vhdl_cofactor_edge_process(uhdm_process, uhdm_design->GetSerializer(), parts, full_body, &why,
-                                           module ? module->name.str() : std::string())) {
+                                           module ? module->name.str() : std::string(), this, &masks)) {
                 log("  VHDL clocked process cofactored on its edge: %d process(es)\n", (int)parts.size());
                 const int saved_epoch = vhdl_split_epoch_;
                 if (!vhdl_split_epoch_) vhdl_split_epoch_ = ++block_local_epoch;
                 vhdl_split_full_body_ = full_body;
-                for (auto part : parts) import_process(part);
+                for (size_t i = 0; i < parts.size(); i++) {
+                    std::set<RTLIL::Process*> before;
+                    for (auto& pr : module->processes) before.insert(pr.second);
+                    import_process(parts[i]);
+                    if (i < masks.size() && !masks[i].empty()) {
+                        std::set<RTLIL::Process*> made;
+                        for (auto& pr : module->processes)
+                            if (!before.count(pr.second)) made.insert(pr.second);
+                        apply_vhdl_part_mask(made, masks[i]);
+                    }
+                }
                 vhdl_split_full_body_ = nullptr;
                 vhdl_split_epoch_ = saved_epoch;
                 return;
@@ -6989,10 +7005,14 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
 // temporaries).  `if (R) P_0 else P_e` is exact when no edge-conditioned
 // write can take effect while R holds, which is checked pair by pair: the
 // edge write is in the opposite branch of one of the async write's tests, or
-// it runs before a whole-object async write.  What a flop cannot build is
-// refused and keeps the #2027 error: a target clocked by two edges, a clock
-// that beats an asserted reset (an async write in the ELSE of the edge), a
-// partial override after the edge.
+// it runs before a whole-object async write.  An override of SOME bits after
+// the edge (`dout(0) <= d2;`, GHDL issue2746) splits the object by bit: each
+// set of async writes covering the same bits is a region of its own, and
+// each lowered process updates only its region's bits.  An unconditional
+// override after every clocked write makes its region combinational.  What
+// a flop cannot build is refused and keeps the #2027 error: a target clocked
+// by two edges, a clock that beats an asserted reset (an async write in the
+// ELSE of the edge), an override after a PARTIAL clocked write.
 static bool local_reads_name(const any* e, const std::string& name, int depth);
 
 struct VhdlEdgeCofactor {
@@ -7566,15 +7586,25 @@ struct VhdlEdgeCofactor {
 // original block, against which the importer classifies the variables.
 static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* ser,
                                        std::vector<const process_stmt*>& procs, const any*& full_body,
-                                       std::string* why, const std::string& scope) {
+                                       std::string* why, const std::string& scope, UhdmImporter* im,
+                                       VhdlPartMasks* masks) {
     if (!p || !ser || p->VpiType() != vpiAlways || !p->Stmt() || !is_vhdl_source(p)) return false;
     // Per module: a generic may settle a test, so one process lowers
     // differently in two parameterisations.
-    struct Slot { bool done = false, ok = false; std::vector<const process_stmt*> procs; const any* body = nullptr; std::string why; };
-    static std::map<std::pair<const process_stmt*, std::string>, Slot> cache;
-    Slot& slot = cache[{p, scope}];
+    struct Slot {
+        bool done = false, ok = false;
+        std::vector<const process_stmt*> procs;
+        VhdlPartMasks masks;
+        const any* body = nullptr;
+        std::string why;
+    };
+    // Without the importer (the memory pre-analysis, before the nets exist)
+    // a per-bit override cannot be measured; that answer is cached apart.
+    static std::map<std::tuple<const process_stmt*, std::string, bool>, Slot> cache;
+    Slot& slot = cache[{p, scope, im != nullptr}];
     if (slot.done) {
         procs = slot.procs;
+        if (masks) *masks = slot.masks;
         full_body = slot.body;
         if (why) *why = slot.why;
         return slot.ok;
@@ -7635,19 +7665,43 @@ static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* 
         std::string sig;
         std::set<const any*> targets;
         std::vector<const VhdlEdgeCofactor::Asg*> async, clocked;
+        std::map<std::string, std::set<int>> mask;   // the targets this group drives only in part
     };
     std::vector<Group> groups;
     std::set<const any*> comb_targets;
-    for (auto o : order) {
-        Obj& ob = objs[o];
-        if (ob.edges.empty()) { comb_targets.insert(o); continue; }
-        if (ob.edges.size() > 1)
-            return give_up("`" + std::string(o->VpiName()) + "` is written under two different edges");
+    std::map<std::string, std::set<int>> comb_mask;
+    // A write to a bit or a slice of its object.
+    auto is_select = [](const VhdlEdgeCofactor::Asg* a) {
+        const any* l = a->stmt->Lhs();
+        return l && (l->UhdmType() == uhdmbit_select || l->UhdmType() == uhdmpart_select);
+    };
+    // One region of an object: the whole of it, or (a per-bit override after
+    // the edge, GHDL issue2746) the bits that one set of async writes covers,
+    // every one of which writes that region whole.  `region` is empty for the
+    // whole object.
+    auto place = [&](const any* o, const Obj& ob, const std::vector<const VhdlEdgeCofactor::Asg*>& async,
+                     bool partial, const std::string& wire, const std::set<int>& region) -> bool {
+        // In a region, a select write covers it whole (regions are cut on
+        // its bits); a whole-object write still must be `whole` (not a
+        // procedure's, which is kept or dropped as one statement).
+        auto covers = [&](const VhdlEdgeCofactor::Asg* a) { return a->whole || (partial && is_select(a)); };
+        // An unconditional write after every clocked one: the flop is dead,
+        // and the region is combinational (`dout(0) <= d2;` after the edge `if`).
+        for (auto a : async) {
+            if (!a->conds.empty() || a->in_loop || !covers(a)) continue;
+            bool last = true;
+            for (auto b : ob.clocked)
+                if (b->seq > a->seq || b->in_loop) last = false;
+            if (!last) continue;
+            comb_targets.insert(o);
+            if (partial) comb_mask[wire].insert(region.begin(), region.end());
+            return true;
+        }
         std::set<std::string> paths;
-        for (auto a : ob.async) {
+        for (auto a : async) {
             for (auto b : ob.clocked) {
                 if (exclusive(a, b)) continue;
-                if (!(b->seq < a->seq && !a->in_loop && !b->in_loop && a->whole))
+                if (!(b->seq < a->seq && !a->in_loop && !b->in_loop && covers(a)))
                     return give_up("a write of `" + std::string(o->VpiName()) +
                                    "` outside the edge does not override the clocked one");
             }
@@ -7664,10 +7718,76 @@ static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* 
         Group* g = nullptr;
         for (auto& x : groups)
             if (x.edge == e && x.sig == sig) g = &x;
-        if (!g) { groups.push_back({e, sig, {}, {}, {}}); g = &groups.back(); }
+        if (!g) { groups.push_back({e, sig, {}, {}, {}, {}}); g = &groups.back(); }
         g->targets.insert(o);
-        for (auto a : ob.async) g->async.push_back(a);
+        if (partial) g->mask[wire].insert(region.begin(), region.end());
+        for (auto a : async) g->async.push_back(a);
         for (auto b : ob.clocked) g->clocked.push_back(b);
+        return true;
+    };
+    for (auto o : order) {
+        Obj& ob = objs[o];
+        if (ob.edges.empty()) { comb_targets.insert(o); continue; }
+        if (ob.edges.size() > 1)
+            return give_up("`" + std::string(o->VpiName()) + "` is written under two different edges");
+        // Split only what the whole-object classification refuses, so every
+        // process it accepts lowers exactly as before.
+        bool split = false;
+        for (auto a : ob.async)
+            if (is_select(a)) split = true;
+        if (split) {
+            bool whole_ok = true;
+            for (auto a : ob.async)
+                for (auto b : ob.clocked)
+                    if (!exclusive(a, b) && !(b->seq < a->seq && !a->in_loop && !b->in_loop && a->whole))
+                        whole_ok = false;
+            if (whole_ok) split = false;
+        }
+        if (!split) {
+            if (!place(o, ob, ob.async, false, std::string(), {})) return false;
+            continue;
+        }
+        if (!im) {
+            // Is the process clocked?  The flop part answers that.
+            if (!place(o, ob, {}, false, std::string(), {})) return false;
+            continue;
+        }
+        // Split the object by bit: each bit's signature is the set of async
+        // writes that cover it.  Every region keeps all the clocked writes
+        // (their other bits are masked away) and is checked like an object.
+        std::string wire;
+        int width = 0;
+        std::vector<std::set<int>> cover(ob.async.size());
+        for (size_t i = 0; i < ob.async.size(); i++) {
+            std::string w;
+            std::vector<int> bits;
+            int wd = 0;
+            if (!is_select(ob.async[i])) continue;
+            if (!im->vhdl_const_lhs_bits(ob.async[i]->stmt->Lhs(), w, bits, wd) || (!wire.empty() && w != wire)) {
+                wire.clear();
+                break;
+            }
+            wire = w;
+            width = wd;
+            cover[i].insert(bits.begin(), bits.end());
+        }
+        if (wire.empty()) {
+            // Not measurable (a variable has no wire yet): the whole object.
+            if (!place(o, ob, ob.async, false, std::string(), {})) return false;
+            continue;
+        }
+        std::map<std::vector<size_t>, std::set<int>> regions;
+        for (int bit = 0; bit < width; bit++) {
+            std::vector<size_t> sig;
+            for (size_t i = 0; i < ob.async.size(); i++)
+                if (!is_select(ob.async[i]) || cover[i].count(bit)) sig.push_back(i);
+            regions[sig].insert(bit);
+        }
+        for (auto& r : regions) {
+            std::vector<const VhdlEdgeCofactor::Asg*> async;
+            for (auto i : r.first) async.push_back(ob.async[i]);
+            if (!place(o, ob, async, true, wire, r.second)) return false;
+        }
     }
     // The temporaries a set of targets needs: those its writes read, and
     // those THEY read.  A temporary nothing of the slice reads stays out of
@@ -7739,6 +7859,7 @@ static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* 
         return st;
     };
     std::vector<const process_stmt*> out;
+    VhdlPartMasks out_masks;
     std::set<int> edge_has_asserts;
     for (auto& g : groups) {
         // R: the or of the async writes' path conditions.
@@ -7792,6 +7913,43 @@ static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* 
                     if (x == l[0]) dup = true;
                 if (!dup) lits_in_order.push_back(l[0]);
             }
+            // The arms' priority.  Two controls whose writes exclude each
+            // other (`if r1 .. elsif r2`) keep source order: each arm folds
+            // the earlier ones false.  Two whose writes are SEQUENTIAL (`if
+            // sel then .. end if; if en then .. end if;`) can both hold, and
+            // then the later write wins, so its control comes first (GHDL
+            // issue2746's overlapping overrides).
+            if (lits_in_order.size() > 1) {
+                const size_t n = lits_in_order.size();
+                std::vector<size_t> idx(g.async.size());
+                for (size_t k = 0; k < g.async.size(); k++)
+                    for (size_t i = 0; i < n; i++)
+                        if (lits_in_order[i] == reduced[k][0]) idx[k] = i;
+                std::vector<std::set<size_t>> before(n);   // before[i]: arms that must precede i
+                for (size_t k1 = 0; k1 < g.async.size(); k1++)
+                    for (size_t k2 = 0; k2 < g.async.size(); k2++) {
+                        auto a1 = g.async[k1], a2 = g.async[k2];
+                        if (idx[k1] == idx[k2] || a1->seq >= a2->seq) continue;
+                        if (exclusive(a1, a2)) before[idx[k2]].insert(idx[k1]);
+                        else before[idx[k1]].insert(idx[k2]);
+                    }
+                std::vector<std::pair<const any*, bool>> sorted;
+                std::vector<bool> placed(n, false);
+                while (sorted.size() < n) {
+                    size_t pick = n;
+                    for (size_t i = 0; i < n && pick == n; i++) {
+                        if (placed[i]) continue;
+                        bool ready = true;
+                        for (auto j : before[i])
+                            if (!placed[j]) ready = false;
+                        if (ready) pick = i;
+                    }
+                    if (pick == n) return give_up("asynchronous writes in an order a flop cannot build");
+                    placed[pick] = true;
+                    sorted.push_back(lits_in_order[pick]);
+                }
+                lits_in_order = sorted;
+            }
             for (auto& l : lits_in_order) {
                 const any* t = l.second ? cf.simplified(l.first) : cf.negate(cf.simplified(l.first));
                 R = R ? cf.mk_op(vpiLogOrOp, {R, t}, t) : t;
@@ -7830,6 +7988,7 @@ static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* 
         const any* clk_edge = mk_edge(cf.edges[g.edge].clk, cf.edges[g.edge].pos);
         if (!R) {
             out.push_back(wrap(at_edge, clk_edge, false));
+            out_masks.push_back(g.mask);
             continue;
         }
         // `if c1 then P_0[c1] elsif c2 then P_0[not c1, c2] ... else P_e`:
@@ -7852,6 +8011,7 @@ static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* 
         std::vector<const any*> ev{clk_edge};
         for (auto& rs : rsigs) ev.push_back(mk_edge(rs.first, rs.second));
         out.push_back(wrap(chain, cf.mk_op(vpiEventOrOp, ev, ec), false));
+        out_masks.push_back(g.mask);
     }
     // The combinational rest: P_0, sliced to what no edge drives.  A clocked
     // variable it reads is the register (its writes stay in the flop).
@@ -7864,10 +8024,15 @@ static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* 
     if (comb_needed) {
         const any* rest = strip(cf.cof(body, -1, keep_comb, false));
         if (cf.fail) return give_up(cf.why);
-        if (rest) out.push_back(wrap(rest, nullptr, true));
+        if (rest) {
+            out.push_back(wrap(rest, nullptr, true));
+            out_masks.push_back(comb_mask);
+        }
     }
     slot.ok = true;
     slot.procs = out;
+    slot.masks = out_masks;
+    if (masks) *masks = out_masks;
     slot.body = body;
     procs = out;
     full_body = body;
@@ -28865,7 +29030,64 @@ bool UhdmImporter::vhdl_process_lowers_to_edge(const process_stmt* p) {
     std::vector<const process_stmt*> parts;
     const any* full_body = nullptr;
     VhdlParamEval pe(this);
-    return vhdl_cofactor_edge_process(p, ser, parts, full_body, nullptr, module ? module->name.str() : std::string());
+    return vhdl_cofactor_edge_process(p, ser, parts, full_body, nullptr, module ? module->name.str() : std::string(),
+                                      nullptr, nullptr);
+}
+
+// The bits of its wire a VHDL write target selects, when it is a bit or a
+// slice with constant bounds (`dout(0)`, `dout(3 downto 0)`).
+bool UhdmImporter::vhdl_const_lhs_bits(const any* lhs, std::string& wire_name, std::vector<int>& bits, int& width) {
+    if (!lhs || !module) return false;
+    auto const_index = [&](const any* e) {
+        auto x = dynamic_cast<const expr*>(e);
+        if (!x) return false;
+        RTLIL::SigSpec s = import_expression(x);
+        return !s.empty() && s.is_fully_const();
+    };
+    if (lhs->UhdmType() == uhdmbit_select) {
+        if (!const_index(any_cast<const bit_select*>(lhs)->VpiIndex())) return false;
+    } else if (lhs->UhdmType() == uhdmpart_select) {
+        auto ps = any_cast<const part_select*>(lhs);
+        if (!const_index(ps->Left_range()) || !const_index(ps->Right_range())) return false;
+    } else {
+        return false;
+    }
+    RTLIL::SigSpec s = import_expression(any_cast<const expr*>(lhs));
+    if (s.empty()) return false;
+    RTLIL::Wire* w = nullptr;
+    bits.clear();
+    for (auto& b : s.bits()) {
+        if (!b.wire || (w && b.wire != w)) return false;
+        w = b.wire;
+        bits.push_back(b.offset);
+    }
+    wire_name = w->name.str();
+    width = w->width;
+    return true;
+}
+
+// Keep, in the processes a lowered part created, only the bits of `mask`'s
+// wires that the part drives; the other parts drive the rest.
+void UhdmImporter::apply_vhdl_part_mask(const std::set<RTLIL::Process*>& procs,
+                                        const std::map<std::string, std::set<int>>& mask) {
+    if (mask.empty()) return;
+    auto keep_bit = [&](const RTLIL::SigBit& b) {
+        if (!b.wire) return true;
+        auto it = mask.find(b.wire->name.str());
+        return it == mask.end() || it->second.count(b.offset) > 0;
+    };
+    for (auto pr : procs)
+        for (auto sync : pr->syncs)
+            for (auto& act : sync->actions) {
+                RTLIL::SigSpec l, r;
+                for (int i = 0; i < GetSize(act.first); i++)
+                    if (keep_bit(act.first[i])) {
+                        l.append(act.first[i]);
+                        r.append(act.second[i]);
+                    }
+                act.first = l;
+                act.second = r;
+            }
 }
 
 YOSYS_NAMESPACE_END

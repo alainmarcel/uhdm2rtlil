@@ -995,6 +995,9 @@ struct UhdmImporter {
     // edge-triggered always block (lower_vhdl_edge_process).
     bool vhdl_process_lowers_to_edge(const UHDM::process_stmt* p);
     bool vhdl_eval_param_expr(const UHDM::any* e, bool& v);
+    bool vhdl_const_lhs_bits(const UHDM::any* lhs, std::string& wire_name, std::vector<int>& bits, int& width);
+    void apply_vhdl_part_mask(const std::set<RTLIL::Process*>& procs,
+                              const std::map<std::string, std::set<int>>& mask);
     // A port wire of this name already exists in the module being imported.
     bool is_port_array_wire(const std::string& name) {
         RTLIL::Wire* w = module ? module->wire(RTLIL::escape_id(name)) : nullptr;

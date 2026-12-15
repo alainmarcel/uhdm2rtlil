@@ -49,9 +49,6 @@ GhdlSynth/synth/issue2234/neorv32_icache.vhd read-fail Found control character o
 GhdlSynth/synth/issue2234/neorv32_package.vhd read-fail Found control character or space (0x20) in string '\ctrl.addr_reg_nxt((2+cache_offset_size_c)-1 downto 2)' which is not allowed in RTLIL identifiers
 GhdlSynth/synth/issue2270/fun.vhdl read-fail fun.vhdl:59.13-59.20: VHDL subprogram 'get_fp3' assigns state outside itself (fp3) in a combinational process, which the reader does not thread through yet (#20
 GhdlSynth/synth/issue2692/spi_slave.vhdl read-fail spi_slave.vhdl:27: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue2746/repro1.vhdl read-fail repro1.vhdl:17: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue2746/repro1a.vhdl read-fail repro1a.vhdl:17: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
-GhdlSynth/synth/issue2746/repro1b.vhdl read-fail repro1b.vhdl:16: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)
 GhdlSynth/synth/issue3096/repro-latch.vhdl read-fail Found control character or space (0x20) in string '\d_o.data(191 downto 0)' which is not allowed in RTLIL identifiers
 GhdlSynth/synth/issue3096/repro.vhdl read-fail Found control character or space (0x20) in string '\d_o.data(383 downto 192)' which is not allowed in RTLIL identifiers
 GhdlSynth/synth/issue3166/board.vhdl read-fail board.vhdl:18: unsupported VHDL clocked-process shape: `rising_edge` is not the edge test of a recognised clocked process (#2027)

@@ -1,0 +1,22 @@
+# Each override region is its own flop or wire, the other bits plain flops:
+# no latch, no combinational loop, one driver per bit; and the netlist
+# matches GHDL's synthesis (ghdl_ref.v) on a bounded miter from reset, with
+# clk2fflogic so the asynchronous loads act between clock edges too.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_per_bit_override
+proc; flatten; opt_clean
+select -assert-count 0 t:$dlatch t:$adlatch %u
+check -assert
+rename vhdl_per_bit_override gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_per_bit_override
+proc; flatten; opt_clean
+rename vhdl_per_bit_override gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+clk2fflogic
+miter -equiv -flatten -make_assert gold gate m
+hierarchy -top m
+sat -verify -prove-asserts -set-init-zero -seq 16 m
