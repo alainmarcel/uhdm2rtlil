@@ -1496,14 +1496,17 @@ Surelog submodule through its `.sl` command file (one case per line of a
 ports), runs Surelog and then `read_uhdm; proc; check`.  A case Surelog
 rejects never reaches the reader and is only counted (1,097); a case that
 reaches it and fails is listed in `test/VHDL/expected.txt`, a ratchet in both
-directions like the other lists (221 at Surelog 078a38da after #2081,
-with Surelog `-synth`; the commonest, 108, are `unsupported VHDL
+directions like the other lists (146 at Surelog e552a1f2 after the edge
+cofactoring, with Surelog `-synth`; 31 are `unsupported VHDL
 clocked-process shape`, then 20 protected-type / outer-state refusals of
 #2044 below -- `-synth` drops most testbench-only shared state before
-the reader sees it; 41 GhdlGna issue317 cases stop at a clocked shape in
-its components.vhdl).  An unsupported clocked-process shape is a clocked process
-the edge lowering does not recognise yet -- an edge inside a
-subprogram, #2027.  Lowered since: `q <= d when rising_edge(clk) [else q |
+the reader sees it).  An unsupported clocked-process shape is a clocked process
+neither the shapes nor the edge cofactoring lowers.  `ghdl --synth` rejects
+most of the 31 too; it ACCEPTS issue3166 board and issue563 counter but
+drops one of their two clocks, so a GHDL accept is not a reason to lower.
+The real gaps are a per-bit override after the edge (issue2746), an edge
+in a function whose clock is a record field (issue2177) and a procedure
+with arguments (subprg02), #2027.  Lowered since: `q <= d when rising_edge(clk) [else q |
 else unaffected]`, an edge `if` followed by statements that write other
 objects (split into a clocked and a comb process), variable temporaries
 before the edge `if`, an `else` that only holds, several set / reset arms,
@@ -1515,7 +1518,34 @@ not an async control), an or of resets, an assert-only `else`, a
 `else` -- test/vhdl_edge_shapes, test/vhdl_dual_edge,
 test/vhdl_multi_edge_same_clock, test/vhdl_dual_clock_process,
 test/vhdl_null_arm_gate, test/vhdl_reset_or_assert_else,
-test/vhdl_event_attr_edge, test/vhdl_reset_else_side_stmt.  The reader refuses to inline IEEE `rising_edge` /
+test/vhdl_event_attr_edge, test/vhdl_reset_else_side_stmt.  **What no shape
+names is COFACTORED ON THE EDGE** (`VhdlEdgeCofactor`, process.cpp; the
+fallback of import_process once both shape lowerings decline): the body is
+read twice, `P_e` with `rising_edge(clk)` true (what runs at the edge) and
+`P_0` with every edge test false (what runs at any other event), and each
+written object is classified by where its assignments sit -- never under an
+edge: an always_comb of `P_0`; only under one edge: `always @(edge) P_e`;
+both: `always @(edge or R's signals) if (R) P_0 else P_e`, R being the path
+condition of the writes outside the edge, one arm per control with the tests
+it settles folded away (proc wants the value under an async control
+unconditional).  Each process is sliced to its targets and the per-activation
+temporaries they read.  It also evaluates an edge test INSIDE A FUNCTION
+symbolically (PoC's `registered(clk, REG)` = `ite(REG, rising_edge(clk),
+TRUE)`: a flop or a wire by a generic -- one statement was 41 issue317
+cases), folds tests over generics (`not g_sync_rst and rst = g_rst_polar`;
+`vhdl_param_eval_hook`, which `vhdl_reset_test` uses too), and runs a
+parameterless procedure's body in place.  `if (R) P_0 else P_e` is exact only
+if no clocked write can take effect while R holds, checked pair by pair (the
+clocked write sits in the opposite branch of one of the async write's tests,
+or runs before a WHOLE-object async write); everything else keeps the #2027
+error: a target on two edges (ram41, dpram8, issue3166), an async write in
+the ELSE of the edge -- the clock would beat an asserted reset (blinky) --,
+a partial override after the edge (issue2746), a procedure with arguments
+(subprg02).  The result is cached per (process, module): a generic can
+settle a test, so one process lowers differently in two parameterisations.
+test/vhdl_edge_cofactor proves eight such processes against GHDL with a
+bounded clk2fflogic miter (a clocked VARIABLE is not a port, so equiv_induct
+cannot pair it with GHDL's register).  The reader refuses to inline IEEE `rising_edge` /
 `falling_edge` rather than build combinational logic from its body, and
 `To_X01` / `To_X01Z` / `To_UX01` are two-state pass-throughs).
 TEXTIO (`write`, `writeline`, ... of std / ieee) is simulation-only and

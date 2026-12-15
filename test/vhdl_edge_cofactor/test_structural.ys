@@ -1,0 +1,24 @@
+# Every process is flops (no latch, no combinational loop, one driver per
+# bit), and the netlist matches GHDL's synthesis (ghdl_ref.v).  The clocked
+# variable of `varp` is not a port, so equiv_induct cannot pair it with
+# GHDL's register: the proof is a bounded miter from reset instead, with
+# clk2fflogic so the asynchronous controls act between clock edges too.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_edge_cofactor
+proc; flatten; opt_clean
+select -assert-count 0 t:$dlatch t:$adlatch %u
+check -assert
+rename vhdl_edge_cofactor gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_edge_cofactor
+# (GHDL writes the unregistered `when TRUE` as a latch that is always open)
+proc; flatten; opt -full
+rename vhdl_edge_cofactor gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+clk2fflogic
+miter -equiv -flatten -make_assert gold gate m
+hierarchy -top m
+sat -verify -prove-asserts -set-init-zero -seq 16 m

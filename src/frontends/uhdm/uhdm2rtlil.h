@@ -994,6 +994,7 @@ struct UhdmImporter {
     // True when import_always will rewrite this VHDL process into an
     // edge-triggered always block (lower_vhdl_edge_process).
     bool vhdl_process_lowers_to_edge(const UHDM::process_stmt* p);
+    bool vhdl_eval_param_expr(const UHDM::any* e, bool& v);
     // A port wire of this name already exists in the module being imported.
     bool is_port_array_wire(const std::string& name) {
         RTLIL::Wire* w = module ? module->wire(RTLIL::escape_id(name)) : nullptr;

@@ -24,12 +24,16 @@
 
 YOSYS_NAMESPACE_BEGIN
 
+static std::function<bool(const UHDM::any*, bool&)> vhdl_param_eval_hook;
 static const UHDM::process_stmt* lower_vhdl_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser);
 static bool read_before_write(const UHDM::any* st, const std::string& name, bool& written, int depth,
                               bool immediate);
 static bool vhdl_split_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser,
                                     const UHDM::process_stmt*& clocked, const UHDM::process_stmt*& comb,
                                     const UHDM::any*& full_body, bool& comb_clocked);
+static bool vhdl_cofactor_edge_process(const UHDM::process_stmt* p, UHDM::Serializer* ser,
+                                       std::vector<const UHDM::process_stmt*>& procs, const UHDM::any*& full_body,
+                                       std::string* why, const std::string& scope);
 
 
 using namespace UHDM;
@@ -510,7 +514,26 @@ static const any* find_procedural_continuous_assign(const any* n) {
     }
 }
 
+// Installs the generic evaluator the VHDL lowerings fold tests with.
+struct VhdlParamEval {
+    std::function<bool(const any*, bool&)> saved;
+    explicit VhdlParamEval(UhdmImporter* im) : saved(vhdl_param_eval_hook) {
+        vhdl_param_eval_hook = [im](const any* e, bool& v) { return im->vhdl_eval_param_expr(e, v); };
+    }
+    ~VhdlParamEval() { vhdl_param_eval_hook = saved; }
+};
+
+bool UhdmImporter::vhdl_eval_param_expr(const any* e, bool& v) {
+    auto ex = dynamic_cast<const expr*>(e);
+    if (!ex || !module) return false;
+    RTLIL::SigSpec s = import_expression(ex);
+    if (s.empty() || !s.is_fully_def()) return false;
+    v = s.as_const().as_bool();
+    return true;
+}
+
 void UhdmImporter::import_process(const process_stmt* uhdm_process) {
+    VhdlParamEval vhdl_param_eval(this);
     // A VHDL clocked process with statements AFTER its edge `if` (GHDL dff04:
     // `if rising_edge(clk) then q <= d; end if; r <= q + 1;`): the statements
     // outside the edge are combinational.  Import it as two processes -- the
@@ -540,6 +563,24 @@ void UhdmImporter::import_process(const process_stmt* uhdm_process) {
             vhdl_split_full_body_ = saved;
             vhdl_split_epoch_ = saved_epoch;
             return;
+        }
+        // No shape names it: cofactor the process on its edge (#2027).
+        std::vector<const process_stmt*> parts;
+        std::string why;
+        if (!vhdl_split_full_body_ && !lower_vhdl_edge_process(uhdm_process, uhdm_design->GetSerializer())) {
+            if (vhdl_cofactor_edge_process(uhdm_process, uhdm_design->GetSerializer(), parts, full_body, &why,
+                                           module ? module->name.str() : std::string())) {
+                log("  VHDL clocked process cofactored on its edge: %d process(es)\n", (int)parts.size());
+                const int saved_epoch = vhdl_split_epoch_;
+                if (!vhdl_split_epoch_) vhdl_split_epoch_ = ++block_local_epoch;
+                vhdl_split_full_body_ = full_body;
+                for (auto part : parts) import_process(part);
+                vhdl_split_full_body_ = nullptr;
+                vhdl_split_epoch_ = saved_epoch;
+                return;
+            }
+            if (!why.empty())
+                log("  VHDL clocked process not cofactored: %s\n", why.c_str());
         }
     }
     int proc_type = uhdm_process->VpiType();
@@ -6462,6 +6503,27 @@ static bool vhdl_split_edge_process(const process_stmt* p, UHDM::Serializer* ser
 // tests (GHDL issue1978: `if RST or Z then`), each signal joining the event
 // list.  Appends (signal, posedge?) per signal; false when the test is none
 // of these.
+// An expression over generics and constants only (`RESET_ACTIVE_LEVEL`, `not
+// g_sync_rst`): its value in the module being imported, through the hook the
+// importer installs around a lowering.
+static bool vhdl_param_only(const any* e, int depth = 0) {
+    if (!e || depth > 32) return false;
+    if (e->UhdmType() == uhdmconstant) return true;
+    if (auto r = dynamic_cast<const UHDM::ref_obj*>(e))
+        return r->Actual_group() && r->Actual_group()->UhdmType() == uhdmparameter;
+    if (auto op = dynamic_cast<const operation*>(e)) {
+        if (!op->Operands() || op->Operands()->empty()) return false;
+        for (auto o : *op->Operands())
+            if (!vhdl_param_only(o, depth + 1)) return false;
+        return true;
+    }
+    return false;
+}
+static bool vhdl_param_bool(const any* e, bool& v) {
+    if (!e || !vhdl_param_eval_hook || !vhdl_param_only(e)) return false;
+    return vhdl_param_eval_hook(e, v);
+}
+
 static bool vhdl_reset_test(const any* c, std::vector<std::pair<const any*, bool>>& sigs) {
     if (!c) return false;
     if (c->VpiType() == vpiOperation) {
@@ -6494,12 +6556,18 @@ static bool vhdl_reset_test(const any* c, std::vector<std::pair<const any*, bool
         return false;
     const any* o0 = (*op->Operands())[0];
     const any* o1 = (*op->Operands())[1];
-    if (o0->VpiType() == vpiConstant) std::swap(o0, o1);
-    if (o1->VpiType() != vpiConstant || o0->VpiType() == vpiConstant) return false;
+    if (o0->VpiType() == vpiConstant || vhdl_param_only(o0)) std::swap(o0, o1);
+    bool pos;
+    if (o1->VpiType() != vpiConstant) {
+        // `rst = RESET_ACTIVE_LEVEL`: the level is a generic (GhdlSynth issue1211).
+        if (vhdl_param_only(o0) || !vhdl_param_bool(o1, pos)) return false;
+        sigs.push_back({o0, ne ? !pos : pos});
+        return true;
+    }
+    if (o0->VpiType() == vpiConstant) return false;
     std::string v(any_cast<const constant*>(o1)->VpiValue());
     auto colon = v.find(':');
     std::string digits = colon == std::string::npos ? v : v.substr(colon + 1);
-    bool pos;
     if (digits == "1") pos = true;
     else if (digits == "0") pos = false;
     else return false;
@@ -6890,6 +6958,920 @@ static const process_stmt* lower_vhdl_edge_process(const process_stmt* p, UHDM::
     np->VpiFile(p->VpiFile()); np->VpiLineNo(p->VpiLineNo()); np->VpiColumnNo(p->VpiColumnNo());
     np->VpiEndLineNo(p->VpiEndLineNo()); np->VpiEndColumnNo(p->VpiEndColumnNo());
     return np;
+}
+
+// ---------------------------------------------------------------------------
+// The generic lowering of a VHDL clocked process: COFACTOR ON THE EDGE (#2027).
+//
+// The shapes above name one arrangement each (`if rst .. elsif edge`, an edge
+// `if` with statements after it, ...).  What is left mixes them: an edge `if`
+// nested under a level test, an asynchronous override after the edge, a
+// combinational statement beside both.  Instead of one more shape, read the
+// process the way a simulator runs it.  It is activated by an event; the
+// event is either the active edge of a clock, or it is not.  So the body is
+// two bodies:
+//
+//   P_e : the body with `rising_edge(clk)` true   -- what runs AT the edge
+//   P_0 : the body with every edge test false     -- what runs at any other event
+//
+// and each object the process writes is classified by where its assignments
+// sit:
+//
+//   never under an edge        -> combinational: an always_comb of P_0
+//   only under one edge        -> a flop: always @(edge) P_e
+//   under one edge AND outside -> a flop with asynchronous controls:
+//                                 always @(edge or R's signals)
+//                                     if (R) P_0 else P_e
+//                                 R being the path condition of the writes
+//                                 outside the edge
+//
+// each process sliced to the objects it drives (and the per-activation
+// temporaries).  `if (R) P_0 else P_e` is exact when no edge-conditioned
+// write can take effect while R holds, which is checked pair by pair: the
+// edge write is in the opposite branch of one of the async write's tests, or
+// it runs before a whole-object async write.  What a flop cannot build is
+// refused and keeps the #2027 error: a target clocked by two edges, a clock
+// that beats an asserted reset (an async write in the ELSE of the edge), a
+// partial override after the edge.
+static bool local_reads_name(const any* e, const std::string& name, int depth);
+
+struct VhdlEdgeCofactor {
+    UHDM::Serializer* ser;
+    explicit VhdlEdgeCofactor(UHDM::Serializer* s) : ser(s) {}
+
+    struct Edge { std::string key; const any* clk; bool pos; };
+    std::vector<Edge> edges;
+    bool fail = false;
+    std::string why;
+    void refuse(const std::string& w) { if (!fail) { fail = true; why = w; } }
+
+    static void set_loc(any* o, const any* l) {
+        o->VpiFile(l->VpiFile()); o->VpiLineNo(l->VpiLineNo()); o->VpiColumnNo(l->VpiColumnNo());
+        o->VpiEndLineNo(l->VpiEndLineNo()); o->VpiEndColumnNo(l->VpiEndColumnNo());
+    }
+
+    // An IEEE edge call or a `'event` anywhere under an expression.
+    static bool any_edge(const any* x, int depth = 0) {
+        if (!x || depth > 64) return false;
+        if (auto fc = dynamic_cast<const UHDM::func_call*>(x)) {
+            bool pos = true;
+            if (vhdl_edge_call(fc, pos)) return true;
+            if (fc->Tf_call_args())
+                for (auto a : *fc->Tf_call_args())
+                    if (any_edge(a, depth + 1)) return true;
+            return fn_has_edge(fc->Function(), depth + 1);
+        }
+        if (auto an = dynamic_cast<const UHDM::attribute_name*>(x)) return std::string(an->VpiName()) == "event";
+        if (auto op = dynamic_cast<const operation*>(x)) {
+            if (op->Operands())
+                for (auto o : *op->Operands())
+                    if (any_edge(o, depth + 1)) return true;
+        }
+        return false;
+    }
+
+    // A user function with an edge test in its body (GhdlGna issue317:
+    // `return ite(IsRegistered, rising_edge(Clock), TRUE);`).
+    static bool fn_has_edge(const UHDM::function* fn, int depth) {
+        if (!fn || is_ieee_subprogram(fn) || depth > 64) return false;
+        static std::map<const UHDM::function*, bool> memo;
+        auto it = memo.find(fn);
+        if (it != memo.end()) return it->second;
+        memo[fn] = false;   // a recursive function: no edge through the cycle
+        std::function<bool(const any*, int)> in_stmt = [&](const any* st, int d) -> bool {
+            if (!st || d > 64) return false;
+            switch (st->UhdmType()) {
+            case uhdmbegin:
+            case uhdmnamed_begin: {
+                const VectorOfany* v = st->UhdmType() == uhdmbegin ? any_cast<const UHDM::begin*>(st)->Stmts()
+                                                                   : any_cast<const named_begin*>(st)->Stmts();
+                if (v)
+                    for (auto x : *v)
+                        if (in_stmt(x, d + 1)) return true;
+                return false;
+            }
+            case uhdmif_stmt: {
+                auto i = any_cast<const if_stmt*>(st);
+                return any_edge(i->VpiCondition(), d + 1) || in_stmt(i->VpiStmt(), d + 1);
+            }
+            case uhdmif_else: {
+                auto i = any_cast<const if_else*>(st);
+                return any_edge(i->VpiCondition(), d + 1) || in_stmt(i->VpiStmt(), d + 1) ||
+                       in_stmt(i->VpiElseStmt(), d + 1);
+            }
+            case uhdmreturn_stmt: return any_edge(any_cast<const UHDM::return_stmt*>(st)->VpiCondition(), d + 1);
+            case uhdmassignment: return any_edge(any_cast<const assignment*>(st)->Rhs(), d + 1);
+            default: return false;
+            }
+        };
+        bool r = in_stmt(fn->Stmt(), depth + 1);
+        memo[fn] = r;
+        return r;
+    }
+
+    // ---- an edge test inside a function ----------------------------------
+    // The call is evaluated symbolically: the formals are bound to the
+    // caller's expressions, and the value the body returns is simplified
+    // like any other test.
+    bool inlined = false;
+    int call_depth = 0;
+    typedef std::map<const any*, const any*> Env;
+
+    const any* rebind(const any* e, const Env& env, int depth = 0) {
+        if (!e || env.empty() || fail) return e;
+        if (depth > 64) { refuse("an expression too deep in a function with an edge test"); return e; }
+        if (e->UhdmType() == uhdmconstant) return e;
+        if (auto r = dynamic_cast<const UHDM::ref_obj*>(e); r && e->UhdmType() == uhdmref_obj) {
+            auto it = env.find(r->Actual_group());
+            return it == env.end() ? e : it->second;
+        }
+        if (auto op = dynamic_cast<const operation*>(e)) {
+            std::vector<const any*> ops;
+            bool changed = false;
+            if (op->Operands())
+                for (auto o : *op->Operands()) {
+                    const any* n = rebind(o, env, depth + 1);
+                    changed = changed || n != o;
+                    ops.push_back(n);
+                }
+            return changed ? mk_op(op->VpiOpType(), ops, e) : e;
+        }
+        if (auto fc = dynamic_cast<const UHDM::func_call*>(e); fc && e->UhdmType() == uhdmfunc_call) {
+            UHDM::VectorOfany* args = ser->MakeAnyVec();
+            bool changed = false;
+            if (fc->Tf_call_args())
+                for (auto a : *fc->Tf_call_args()) {
+                    const any* n = rebind(a, env, depth + 1);
+                    changed = changed || n != a;
+                    args->push_back(const_cast<any*>(n));
+                }
+            if (!changed) return e;
+            UHDM::func_call* n = ser->MakeFunc_call();
+            n->VpiName(fc->VpiName());
+            n->Function(const_cast<UHDM::function*>(fc->Function()));
+            n->Tf_call_args(args);
+            n->VpiParent(const_cast<any*>(fc->VpiParent()));
+            set_loc(n, fc);
+            return n;
+        }
+        // Anything else must not mention a formal.
+        for (auto& b : env)
+            if (local_reads_name(e, std::string(b.first->VpiName()), 0)) {
+                refuse("a formal of a function with an edge test, used in an expression that is not rebound");
+                return e;
+            }
+        return e;
+    }
+
+    struct Ret { bool has; int k; const any* e; };
+    Ret eval_fn(const any* st, const Env& env, int sel) {
+        if (!st || fail) return {false, 0, nullptr};
+        switch (st->UhdmType()) {
+        case uhdmbegin:
+        case uhdmnamed_begin: {
+            const VectorOfany* v = st->UhdmType() == uhdmbegin ? any_cast<const UHDM::begin*>(st)->Stmts()
+                                                               : any_cast<const named_begin*>(st)->Stmts();
+            if (v)
+                for (auto x : *v) {
+                    Ret r = eval_fn(x, env, sel);
+                    if (fail || r.has) return r;
+                }
+            return {false, 0, nullptr};
+        }
+        case uhdmreturn_stmt: {
+            Tri t = subst(rebind(any_cast<const UHDM::return_stmt*>(st)->VpiCondition(), env), sel);
+            return {true, t.k, t.e};
+        }
+        case uhdmif_stmt:
+        case uhdmif_else: {
+            const any* c = st->UhdmType() == uhdmif_stmt ? (const any*)any_cast<const if_stmt*>(st)->VpiCondition()
+                                                         : (const any*)any_cast<const if_else*>(st)->VpiCondition();
+            const any* thn = st->UhdmType() == uhdmif_stmt ? any_cast<const if_stmt*>(st)->VpiStmt()
+                                                           : any_cast<const if_else*>(st)->VpiStmt();
+            const any* els = st->UhdmType() == uhdmif_stmt ? nullptr : any_cast<const if_else*>(st)->VpiElseStmt();
+            Tri t = subst(rebind(c, env), sel);
+            if (fail) return {false, 0, nullptr};
+            if (t.k == 1) return eval_fn(thn, env, sel);
+            if (t.k == 0) return eval_fn(els, env, sel);
+            Ret a = eval_fn(thn, env, sel), b = eval_fn(els, env, sel);
+            if (!a.has || !b.has) { refuse("a function with an edge test that does not return on every path"); return {false, 0, nullptr}; }
+            // (c and a) or (not c and b)
+            Tri l = combine(true, {2, t.e}, {a.k, a.e}, st), r = combine(true, {2, negate(t.e)}, {b.k, b.e}, st);
+            Tri m = combine(false, l, r, st);
+            return {true, m.k, m.e};
+        }
+        case uhdmnull_stmt:
+            return {false, 0, nullptr};
+        default:
+            refuse("a function with an edge test whose body is more than tests and returns");
+            return {false, 0, nullptr};
+        }
+    }
+
+    int edge_index(const UHDM::func_call* fc, bool pos) {
+        const any* c = vhdl_clock_operand((*fc->Tf_call_args())[0], ser);
+        if (!c || (c->VpiType() != vpiRefObj && c->VpiType() != vpiNet)) {
+            refuse("the clock of an edge test is not a plain signal");
+            return -1;
+        }
+        std::string key = std::string(c->VpiName()) + (pos ? "+" : "-");
+        for (size_t i = 0; i < edges.size(); i++)
+            if (edges[i].key == key) return (int)i;
+        edges.push_back({key, c, pos});
+        return (int)edges.size() - 1;
+    }
+
+    UHDM::operation* mk_op(int t, std::vector<const any*> ops, const any* loc) {
+        UHDM::operation* o = ser->MakeOperation();
+        o->VpiOpType(t);
+        UHDM::VectorOfany* v = ser->MakeAnyVec();
+        for (auto x : ops) v->push_back(const_cast<any*>(x));
+        o->Operands(v);
+        set_loc(o, loc);
+        return o;
+    }
+
+    // A condition with edge `sel` true and every other edge false (sel -1:
+    // all false).  k: 0 false, 1 true, 2 the expression e.
+    struct Tri { int k; const any* e; };
+    Tri combine(bool is_and, Tri a, Tri b, const any* loc) {
+        int absorbing = is_and ? 0 : 1;
+        if (a.k == absorbing || b.k == absorbing) return {absorbing, nullptr};
+        if (a.k != 2) return b;
+        if (b.k != 2) return a;
+        return {2, mk_op(is_and ? vpiLogAndOp : vpiLogOrOp, {a.e, b.e}, loc)};
+    }
+    Tri call(const UHDM::func_call* fc, int sel) {
+        const UHDM::function* fn = fc->Function();
+        size_t nargs = fc->Tf_call_args() ? fc->Tf_call_args()->size() : 0;
+        size_t nio = fn->Io_decls() ? fn->Io_decls()->size() : 0;
+        if (nargs != nio) { refuse("a call that leaves arguments to their defaults, in an edge test"); return {2, fc}; }
+        if (call_depth > 16) { refuse("functions with an edge test nested too deep"); return {2, fc}; }
+        Env env;
+        for (size_t i = 0; i < nio; i++) env[(*fn->Io_decls())[i]] = (*fc->Tf_call_args())[i];
+        inlined = true;
+        call_depth++;
+        Ret r = eval_fn(fn->Stmt(), env, sel);
+        call_depth--;
+        if (!fail && !r.has) refuse("a function with an edge test that returns no value");
+        return {r.k, r.e};
+    }
+    std::map<const any*, Tri> plain;   // edge-free tests, simplified once (their nodes are identities)
+    Tri subst(const any* c, int sel) {
+        if (!c) return {2, c};
+        if (!any_edge(c)) {
+            auto it = plain.find(c);
+            if (it != plain.end()) return it->second;
+            Tri r = subst1(c, sel);
+            plain[c] = r;
+            return r;
+        }
+        return subst1(c, sel);
+    }
+    Tri subst1(const any* c, int sel) {
+        bool pos = true;
+        if (c->UhdmType() == uhdmfunc_call) {
+            auto fc = any_cast<const UHDM::func_call*>(c);
+            if (fc->Function() && !is_ieee_subprogram(fc->Function()) && any_edge(c)) return call(fc, sel);
+        }
+        if (bool v = false; vhdl_param_bool(c, v)) return {v ? 1 : 0, nullptr};
+        if (auto fc = vhdl_edge_call(c, pos)) { int i = edge_index(fc, pos); return {i >= 0 && i == sel ? 1 : 0, nullptr}; }
+        if (auto fc = vhdl_event_attr_edge(c, pos, ser)) { int i = edge_index(fc, pos); return {i >= 0 && i == sel ? 1 : 0, nullptr}; }
+        auto op = c->VpiType() == vpiOperation ? any_cast<const operation*>(c) : nullptr;
+        if (op && op->Operands()) {
+            int t = op->VpiOpType();
+            size_t n = op->Operands()->size();
+            bool is_and = t == vpiLogAndOp || t == vpiBitAndOp;
+            bool is_or = t == vpiLogOrOp || t == vpiBitOrOp;
+            if (n == 2 && (is_and || is_or)) {
+                const any* o0 = (*op->Operands())[0];
+                const any* o1 = (*op->Operands())[1];
+                Tri a = subst(o0, sel), b = subst(o1, sel);
+                if (a.k == 2 && a.e == o0 && b.k == 2 && b.e == o1) return {2, c};
+                int absorbing = is_and ? 0 : 1;
+                if (a.k == absorbing || b.k == absorbing) return {absorbing, nullptr};
+                if (a.k != 2) return b;
+                if (b.k != 2) return a;
+                return {2, mk_op(t, {a.e, b.e}, c)};
+            }
+            if (n == 1 && (t == vpiNotOp || t == vpiBitNegOp)) {
+                const any* o0 = (*op->Operands())[0];
+                Tri a = subst(o0, sel);
+                if (a.k != 2) return {1 - a.k, nullptr};
+                if (a.e == o0) return {2, c};
+                return {2, mk_op(t, {a.e}, c)};
+            }
+            if (n == 1 && t == vpiConditionOperatorOp) {
+                const any* o0 = (*op->Operands())[0];
+                Tri a = subst(o0, sel);
+                if (a.k == 2 && a.e == o0) return {2, c};
+                return a;
+            }
+        }
+        if (any_edge(c)) refuse("an edge test inside an expression that is not and / or / not");
+        return {2, c};
+    }
+    // The simplified form of an edge-free test (generics folded).
+    const any* simplified(const any* c) {
+        Tri t = subst(c, -1);
+        return t.k == 2 ? t.e : c;
+    }
+
+    // ---- analysis ------------------------------------------------------
+    struct Asg {
+        const assignment* stmt;
+        const any* obj;
+        bool whole;                                       // the target is the whole object
+        int edge;                                         // the edge it runs under, or -1
+        bool in_loop;
+        int seq;
+        std::vector<std::pair<const any*, int>> path;     // every enclosing if / case, with the branch taken
+        std::vector<std::pair<const any*, bool>> conds;   // the enclosing tests (no edge in them), with their polarity
+        std::vector<const any*> tests;                    // every enclosing test and selector
+    };
+    struct Ctx {
+        int edge = -1;
+        bool not_edge = false;
+        bool in_loop = false;
+        std::vector<std::pair<const any*, int>> path;
+        std::vector<std::pair<const any*, bool>> conds;
+        std::vector<const any*> tests;
+    };
+    std::vector<Asg> asgs;
+    int seq = 0;
+
+    static const any* target_obj(const assignment* as) {
+        std::set<const any*> w;
+        vhdl_written_objects(as, w);
+        return w.empty() ? nullptr : *w.begin();
+    }
+
+    void walk(const any* st, Ctx cx) {
+        if (!st || fail) return;
+        switch (st->UhdmType()) {
+        case uhdmassignment: {
+            auto as = any_cast<const assignment*>(st);
+            const any* o = target_obj(as);
+            if (!o) { refuse("an assignment target that is not bound"); return; }
+            if (cx.not_edge) { refuse("an assignment in the else of an edge test"); return; }
+            asgs.push_back({as, o, as->Lhs() && as->Lhs()->UhdmType() == uhdmref_obj, cx.edge, cx.in_loop, seq++,
+                            cx.path, cx.conds, cx.tests});
+            return;
+        }
+        case uhdmbegin:
+        case uhdmnamed_begin: {
+            const VectorOfany* v = st->UhdmType() == uhdmbegin ? any_cast<const UHDM::begin*>(st)->Stmts()
+                                                               : any_cast<const named_begin*>(st)->Stmts();
+            if (v)
+                for (auto x : *v) walk(x, cx);
+            return;
+        }
+        case uhdmif_stmt:
+        case uhdmif_else: {
+            const any* c = st->UhdmType() == uhdmif_stmt ? (const any*)any_cast<const if_stmt*>(st)->VpiCondition()
+                                                         : (const any*)any_cast<const if_else*>(st)->VpiCondition();
+            const any* thn = st->UhdmType() == uhdmif_stmt ? any_cast<const if_stmt*>(st)->VpiStmt()
+                                                           : any_cast<const if_else*>(st)->VpiStmt();
+            const any* els = st->UhdmType() == uhdmif_stmt ? nullptr : any_cast<const if_else*>(st)->VpiElseStmt();
+            Ctx t = cx, e = cx;
+            t.path.push_back({st, 1});
+            e.path.push_back({st, 0});
+            t.tests.push_back(c);
+            e.tests.push_back(c);
+            Tri none = subst(c, -1);
+            if (fail) return;
+            int which = -1, count = 0;
+            for (int i = 0; i < (int)edges.size(); i++) {
+                Tri at = subst(c, i);
+                if (at.k != none.k || (at.k == 2 && at.e != none.e)) { which = i; count++; }
+            }
+            if (fail) return;
+            if (count == 0 && none.k != 2) {
+                // Settled by generics (or by a function of them): one branch exists.
+                walk(none.k == 1 ? thn : els, cx);
+                return;
+            }
+            if (count == 0 && any_edge(c)) { refuse("a test that holds with or without the edge"); return; }
+            if (count > 0) {
+                if (cx.in_loop) { refuse("an edge test inside a loop"); return; }
+                if (none.k != 0) { refuse("a test that holds with or without the edge"); return; }
+                if (count != 1) { refuse("a test over several edges"); return; }
+                if (cx.edge >= 0 && cx.edge != which) { refuse("an edge test nested under another edge"); return; }
+                t.edge = which;
+                e.not_edge = true;
+            } else {
+                t.conds.push_back({c, true});
+                e.conds.push_back({c, false});
+            }
+            walk(thn, t);
+            walk(els, e);
+            return;
+        }
+        case uhdmcase_stmt: {
+            auto cs = any_cast<const case_stmt*>(st);
+            if (any_edge(cs->VpiCondition())) { refuse("an edge test in a case selector"); return; }
+            int k = 0;
+            if (cs->Case_items())
+                for (auto ci : *cs->Case_items()) {
+                    Ctx t = cx;
+                    t.path.push_back({st, k++});
+                    t.tests.push_back(cs->VpiCondition());
+                    t.conds.push_back({nullptr, true});   // a case arm: no reset test can name it
+                    walk(ci->Stmt(), t);
+                }
+            return;
+        }
+        case uhdmfor_stmt:
+        case uhdmwhile_stmt: {
+            Ctx t = cx;
+            t.in_loop = true;
+            walk(st->UhdmType() == uhdmfor_stmt ? any_cast<const for_stmt*>(st)->VpiStmt()
+                                                : any_cast<const while_stmt*>(st)->VpiStmt(), t);
+            return;
+        }
+        case uhdmnull_stmt:
+        case uhdmimmediate_assert:
+        case uhdmimmediate_assume:
+        case uhdmimmediate_cover:
+        case uhdmsys_func_call:   // a `report` ($display / $error ...): not imported from VHDL
+        case uhdmsys_task_call:
+            return;
+        case uhdmtask_call: {
+            auto tc = any_cast<const UHDM::task_call*>(st);
+            if (is_vhdl_textio_subprogram(tc->Task())) return;
+            // A procedure without parameters writes the process's own
+            // objects (GhdlGna issue2452 `perform_reset;`): its body runs
+            // in place, and the call is kept or dropped as one statement.
+            if (tc->Task() && (!tc->Tf_call_args() || tc->Tf_call_args()->empty()) &&
+                (!tc->Task()->Io_decls() || tc->Task()->Io_decls()->empty()) && cx.in_loop == false) {
+                size_t before = asgs.size();
+                walk(tc->Task()->Stmt(), cx);
+                for (size_t i = before; i < asgs.size(); i++) asgs[i].whole = false;
+                return;
+            }
+            refuse("a procedure call with arguments");
+            return;
+        }
+        default:
+            refuse("a statement the edge cofactoring does not analyse (UHDM type " + std::to_string(st->UhdmType()) + ")");
+            return;
+        }
+    }
+    static const any* call_body(const any* st) {
+        auto tc = any_cast<const UHDM::task_call*>(st);
+        return tc && tc->Task() ? tc->Task()->Stmt() : nullptr;
+    }
+
+    // ---- the cofactored, sliced body -------------------------------------
+    // keep(assignment-or-loop, target, under_edge): is this write part of the slice?
+    typedef std::function<bool(const any*, const any*, bool)> Keep;
+    // Tests whose outcome is known in the arm being built (the async arm of
+    // a control runs only while that control holds).
+    std::map<const any*, bool> facts;
+
+    const any* cof(const any* st, int sel, const Keep& keep, bool under_edge) {
+        if (!st || fail) return nullptr;
+        switch (st->UhdmType()) {
+        case uhdmassignment:
+            return keep(st, target_obj(any_cast<const assignment*>(st)), under_edge) ? st : nullptr;
+        case uhdmbegin:
+        case uhdmnamed_begin: {
+            const VectorOfany* v = st->UhdmType() == uhdmbegin ? any_cast<const UHDM::begin*>(st)->Stmts()
+                                                               : any_cast<const named_begin*>(st)->Stmts();
+            std::vector<const any*> out;
+            if (v)
+                for (auto x : *v)
+                    if (const any* y = cof(x, sel, keep, under_edge)) out.push_back(y);
+            if (out.empty()) return nullptr;
+            return mk_begin(out, st);
+        }
+        case uhdmif_stmt:
+        case uhdmif_else: {
+            const any* c = st->UhdmType() == uhdmif_stmt ? (const any*)any_cast<const if_stmt*>(st)->VpiCondition()
+                                                         : (const any*)any_cast<const if_else*>(st)->VpiCondition();
+            const any* thn = st->UhdmType() == uhdmif_stmt ? any_cast<const if_stmt*>(st)->VpiStmt()
+                                                           : any_cast<const if_else*>(st)->VpiStmt();
+            const any* els = st->UhdmType() == uhdmif_stmt ? nullptr : any_cast<const if_else*>(st)->VpiElseStmt();
+            bool has_edge = any_edge(c);
+            Tri t = subst(c, sel);
+            if (fail) return nullptr;
+            if (auto f = facts.find(c); f != facts.end()) t = {f->second ? 1 : 0, nullptr};
+            if (t.k == 0) return cof(els, sel, keep, under_edge);
+            const any* nt = cof(thn, sel, keep, under_edge || has_edge);
+            if (t.k == 1) return nt;
+            const any* ne = cof(els, sel, keep, under_edge);
+            if (!nt && !ne) return nullptr;
+            return mk_if(t.e, nt, ne, st);
+        }
+        case uhdmcase_stmt: {
+            auto cs = any_cast<const case_stmt*>(st);
+            UHDM::VectorOfcase_item* items = ser->MakeCase_itemVec();
+            bool any_kept = false;
+            if (cs->Case_items())
+                for (auto ci : *cs->Case_items()) {
+                    const any* body = cof(ci->Stmt(), sel, keep, under_edge);
+                    if (body) any_kept = true;
+                    UHDM::case_item* ni = ser->MakeCase_item();
+                    if (ci->VpiExprs()) ni->VpiExprs(ci->VpiExprs());
+                    ni->Stmt(const_cast<any*>(body ? body : mk_begin({}, ci)));
+                    set_loc(ni, ci);
+                    items->push_back(ni);
+                }
+            if (!any_kept) return nullptr;
+            UHDM::case_stmt* nc = ser->MakeCase_stmt();
+            nc->VpiCaseType(cs->VpiCaseType());
+            nc->VpiQualifier(cs->VpiQualifier());
+            nc->VpiCondition(const_cast<expr*>(cs->VpiCondition()));
+            nc->Case_items(items);
+            for (auto i : *items) i->VpiParent(nc);
+            set_loc(nc, cs);
+            return nc;
+        }
+        case uhdmtask_call:
+        case uhdmfor_stmt:
+        case uhdmwhile_stmt: {
+            std::set<const any*> w;
+            if (st->UhdmType() == uhdmtask_call) {
+                if (is_vhdl_textio_subprogram(any_cast<const UHDM::task_call*>(st)->Task())) return nullptr;
+                vhdl_written_objects(call_body(st), w);
+            } else {
+                vhdl_written_objects(st, w);
+            }
+            size_t kept = 0;
+            for (auto o : w)
+                if (keep(st, o, under_edge)) kept++;
+            if (kept == 0) return nullptr;
+            if (kept != w.size()) { refuse("a loop or a call that drives objects of different kinds"); return nullptr; }
+            return st;
+        }
+        case uhdmimmediate_assert:
+        case uhdmimmediate_assume:
+        case uhdmimmediate_cover:
+            return keep(st, nullptr, under_edge) ? st : nullptr;
+        default:
+            return nullptr;
+        }
+    }
+
+    UHDM::begin* mk_begin(const std::vector<const any*>& v, const any* loc) {
+        UHDM::begin* b = ser->MakeBegin();
+        UHDM::VectorOfany* bs = ser->MakeAnyVec();
+        for (auto x : v) bs->push_back(const_cast<any*>(x));
+        b->Stmts(bs);
+        if (loc->UhdmType() == uhdmbegin)
+            if (auto ob = any_cast<const UHDM::begin*>(loc); ob->Variables()) {
+                UHDM::VectorOfvariables* vars = ser->MakeVariablesVec();
+                for (auto x : *ob->Variables()) vars->push_back(x);
+                b->Variables(vars);
+            }
+        set_loc(b, loc);
+        return b;
+    }
+
+    const any* mk_if(const any* c, const any* thn, const any* els, const any* loc) {
+        if (!thn) thn = mk_begin({}, loc);
+        if (!els) {
+            UHDM::if_stmt* n = ser->MakeIf_stmt();
+            n->VpiCondition(const_cast<expr*>(any_cast<const expr*>(c)));
+            n->VpiStmt(const_cast<any*>(thn));
+            set_loc(n, loc);
+            return n;
+        }
+        UHDM::if_else* n = ser->MakeIf_else();
+        n->VpiCondition(const_cast<expr*>(any_cast<const expr*>(c)));
+        n->VpiStmt(const_cast<any*>(thn));
+        n->VpiElseStmt(const_cast<any*>(els));
+        set_loc(n, loc);
+        return n;
+    }
+
+    // not c, kept in the forms vhdl_reset_test() reads.
+    const any* negate(const any* c) {
+        if (auto op = dynamic_cast<const operation*>(c); op && op->Operands()) {
+            int t = op->VpiOpType();
+            size_t n = op->Operands()->size();
+            if (n == 1 && (t == vpiNotOp || t == vpiBitNegOp)) return (*op->Operands())[0];
+            if (n == 1 && t == vpiConditionOperatorOp) return negate((*op->Operands())[0]);
+            if (n == 2 && (t == vpiEqOp || t == vpiNeqOp))
+                return mk_op(t == vpiEqOp ? vpiNeqOp : vpiEqOp, {(*op->Operands())[0], (*op->Operands())[1]}, c);
+            if (n == 2 && (t == vpiLogAndOp || t == vpiBitAndOp))
+                return mk_op(vpiLogOrOp, {negate((*op->Operands())[0]), negate((*op->Operands())[1])}, c);
+        }
+        return mk_op(vpiNotOp, {c}, c);
+    }
+};
+
+// The processes of a VHDL clocked process no shape above lowers, by
+// cofactoring on the edge (see VhdlEdgeCofactor).  `full_body` is the
+// original block, against which the importer classifies the variables.
+static bool vhdl_cofactor_edge_process(const process_stmt* p, UHDM::Serializer* ser,
+                                       std::vector<const process_stmt*>& procs, const any*& full_body,
+                                       std::string* why, const std::string& scope) {
+    if (!p || !ser || p->VpiType() != vpiAlways || !p->Stmt() || !is_vhdl_source(p)) return false;
+    // Per module: a generic may settle a test, so one process lowers
+    // differently in two parameterisations.
+    struct Slot { bool done = false, ok = false; std::vector<const process_stmt*> procs; const any* body = nullptr; std::string why; };
+    static std::map<std::pair<const process_stmt*, std::string>, Slot> cache;
+    Slot& slot = cache[{p, scope}];
+    if (slot.done) {
+        procs = slot.procs;
+        full_body = slot.body;
+        if (why) *why = slot.why;
+        return slot.ok;
+    }
+    slot.done = true;
+    const any* ec = p->Stmt();
+    const any* body = ec->VpiType() == vpiEventControl ? any_cast<const event_control*>(ec)->Stmt() : ec;
+    if (!body) return false;
+    VhdlEdgeCofactor cf(ser);
+    cf.walk(body, {});
+    if (!cf.fail && cf.edges.empty() && !cf.inlined) return false;
+    auto give_up = [&](const std::string& w) {
+        slot.why = w;
+        if (why) *why = w;
+        return false;
+    };
+    if (cf.fail) return give_up(cf.why);
+
+    // The variables: a per-activation temporary (never read before it is
+    // written) belongs to every slice that needs it; the others hold state
+    // and are classified like signals.
+    std::map<const any*, bool> temp;
+    auto is_temp = [&](const any* o) {
+        auto it = temp.find(o);
+        if (it != temp.end()) return it->second;
+        bool t = false;
+        if (dynamic_cast<const UHDM::variables*>(o) && o->UhdmType() != uhdmarray_var) {
+            bool written = false;
+            t = !read_before_write(body, std::string(o->VpiName()), written, 0, false);
+        }
+        return temp[o] = t;
+    };
+    // Variables written under an edge: an async write may not read them
+    // (it would see this activation's value at the edge, the register's
+    // otherwise).
+    std::set<std::string> edge_written_vars;
+    for (auto& a : cf.asgs)
+        if (a.edge >= 0 && dynamic_cast<const UHDM::variables*>(a.obj)) edge_written_vars.insert(std::string(a.obj->VpiName()));
+
+    struct Obj { std::set<int> edges; std::vector<const VhdlEdgeCofactor::Asg*> async, clocked; };
+    std::map<const any*, Obj> objs;
+    std::vector<const any*> order;
+    for (auto& a : cf.asgs) {
+        if (is_temp(a.obj)) continue;
+        if (!objs.count(a.obj)) order.push_back(a.obj);
+        Obj& o = objs[a.obj];
+        if (a.edge >= 0) { o.edges.insert(a.edge); o.clocked.push_back(&a); }
+        else o.async.push_back(&a);
+    }
+    auto exclusive = [](const VhdlEdgeCofactor::Asg* a, const VhdlEdgeCofactor::Asg* b) {
+        for (auto& x : a->path)
+            for (auto& y : b->path)
+                if (x.first == y.first && x.second != y.second) return true;
+        return false;
+    };
+    struct Group {
+        int edge;
+        std::string sig;
+        std::set<const any*> targets;
+        std::vector<const VhdlEdgeCofactor::Asg*> async, clocked;
+    };
+    std::vector<Group> groups;
+    std::set<const any*> comb_targets;
+    for (auto o : order) {
+        Obj& ob = objs[o];
+        if (ob.edges.empty()) { comb_targets.insert(o); continue; }
+        if (ob.edges.size() > 1)
+            return give_up("`" + std::string(o->VpiName()) + "` is written under two different edges");
+        std::set<std::string> paths;
+        for (auto a : ob.async) {
+            for (auto b : ob.clocked) {
+                if (exclusive(a, b)) continue;
+                if (!(b->seq < a->seq && !a->in_loop && !b->in_loop && a->whole))
+                    return give_up("a write of `" + std::string(o->VpiName()) +
+                                   "` outside the edge does not override the clocked one");
+            }
+            for (auto& v : edge_written_vars)
+                if (local_reads_name(a->stmt->Rhs(), v, 0))
+                    return give_up("an asynchronous value reads the clocked variable `" + v + "`");
+            std::string s;
+            for (auto& c : a->conds) s += stringf("%p%c", (const void*)c.first, c.second ? '+' : '-');
+            paths.insert(s);
+        }
+        std::string sig;
+        for (auto& s : paths) sig += s + "|";
+        int e = *ob.edges.begin();
+        Group* g = nullptr;
+        for (auto& x : groups)
+            if (x.edge == e && x.sig == sig) g = &x;
+        if (!g) { groups.push_back({e, sig, {}, {}, {}}); g = &groups.back(); }
+        g->targets.insert(o);
+        for (auto a : ob.async) g->async.push_back(a);
+        for (auto b : ob.clocked) g->clocked.push_back(b);
+    }
+    // The temporaries a set of targets needs: those its writes read, and
+    // those THEY read.  A temporary nothing of the slice reads stays out of
+    // it (GhdlGna issue44: `temp` after the edge `if` belongs to the
+    // combinational output alone).
+    std::set<const any*> temps;
+    for (auto& a : cf.asgs)
+        if (is_temp(a.obj)) temps.insert(a.obj);
+    auto reads = [&](const VhdlEdgeCofactor::Asg& a, const std::string& n) {
+        if (local_reads_name(a.stmt->Rhs(), n, 0)) return true;
+        if (a.stmt->Lhs() && a.stmt->Lhs()->UhdmType() != uhdmref_obj && local_reads_name(a.stmt->Lhs(), n, 0)) return true;
+        for (auto t : a.tests)
+            if (local_reads_name(t, n, 0)) return true;
+        return false;
+    };
+    auto needed_temps = [&](const std::set<const any*>& targets) {
+        std::set<const any*> in = targets, need;
+        for (bool more = true; more;) {
+            more = false;
+            for (auto t : temps) {
+                if (need.count(t)) continue;
+                std::string n(t->VpiName());
+                for (auto& a : cf.asgs)
+                    if (in.count(a.obj) && reads(a, n)) { need.insert(t); in.insert(t); more = true; break; }
+            }
+        }
+        return need;
+    };
+
+    auto wrap = [&](const any* st, const any* evt, bool comb) -> const process_stmt* {
+        UHDM::always* a = ser->MakeAlways();
+        a->VpiAlwaysType(comb ? vpiAlwaysComb : vpiAlways);
+        a->VpiParent(const_cast<any*>(p->VpiParent()));
+        VhdlEdgeCofactor::set_loc(a, p);
+        // One block that keeps the process's declarations.
+        UHDM::begin* b = ser->MakeBegin();
+        if (body->UhdmType() == uhdmbegin)
+            if (auto ob = any_cast<const UHDM::begin*>(body); ob->Variables()) {
+                UHDM::VectorOfvariables* vars = ser->MakeVariablesVec();
+                for (auto v : *ob->Variables()) vars->push_back(v);
+                b->Variables(vars);
+            }
+        UHDM::VectorOfany* bs = ser->MakeAnyVec();
+        bs->push_back(const_cast<any*>(st));
+        b->Stmts(bs);
+        VhdlEdgeCofactor::set_loc(b, body);
+        if (comb) {
+            b->VpiParent(a);
+            a->Stmt(b);
+            return a;
+        }
+        UHDM::event_control* nec = ser->MakeEvent_control();
+        nec->VpiCondition(const_cast<any*>(evt));
+        nec->Stmt(b);
+        b->VpiParent(nec);
+        nec->VpiParent(a);
+        VhdlEdgeCofactor::set_loc(nec, ec);
+        a->Stmt(nec);
+        return a;
+    };
+    // The top block's declarations are re-attached by wrap(); strip the
+    // block itself so the lowered body starts with its first statement.
+    auto strip = [&](const any* st) -> const any* {
+        while (st && st->UhdmType() == uhdmbegin) {
+            auto b = any_cast<const UHDM::begin*>(st);
+            if (!b->Stmts() || b->Stmts()->size() != 1) break;
+            st = (*b->Stmts())[0];
+        }
+        return st;
+    };
+    std::vector<const process_stmt*> out;
+    std::set<int> edge_has_asserts;
+    for (auto& g : groups) {
+        // R: the or of the async writes' path conditions.
+        const any* R = nullptr;
+        std::vector<std::pair<const any*, bool>> rsigs;
+        std::vector<std::pair<const any*, bool>> lits_in_order;
+        if (!g.async.empty()) {
+            std::set<std::vector<std::pair<const any*, bool>>> all;
+            for (auto a : g.async) all.insert(a->conds);
+            std::vector<std::vector<std::pair<const any*, bool>>> reduced;
+            for (auto a : g.async) {
+                std::vector<std::pair<const any*, bool>> lits;
+                for (size_t i = 0; i < a->conds.size(); i++) {
+                    auto& c = a->conds[i];
+                    if (!c.first) return give_up("an asynchronous write under a case arm");
+                    if (!c.second) {
+                        // `not c` drops out when the region `c` may join R:
+                        // another async write of the group sits right there
+                        // (x or (not x and y) = x or y), or no clocked write
+                        // of the group can run there (they are all in this
+                        // test's else).
+                        std::vector<std::pair<const any*, bool>> alt(a->conds.begin(), a->conds.begin() + i);
+                        alt.push_back({c.first, true});
+                        bool absorbed = all.count(alt) > 0;
+                        if (!absorbed) {
+                            const any* node = nullptr;
+                            for (auto& pn : a->path) {
+                                const any* pc = pn.first->UhdmType() == uhdmif_else
+                                                    ? (const any*)any_cast<const if_else*>(pn.first)->VpiCondition()
+                                                    : nullptr;
+                                if (pc == c.first) node = pn.first;
+                            }
+                            absorbed = node != nullptr;
+                            for (auto b : g.clocked) {
+                                bool in_else = false;
+                                for (auto& pn : b->path)
+                                    if (pn.first == node && pn.second == 0) in_else = true;
+                                if (!in_else) absorbed = false;
+                            }
+                        }
+                        if (absorbed) continue;
+                    }
+                    lits.push_back(c);
+                }
+                if (lits.size() != 1) return give_up("an asynchronous write under several tests");
+                reduced.push_back(lits);
+            }
+            for (auto& l : reduced) {
+                bool dup = false;
+                for (auto& x : lits_in_order)
+                    if (x == l[0]) dup = true;
+                if (!dup) lits_in_order.push_back(l[0]);
+            }
+            for (auto& l : lits_in_order) {
+                const any* t = l.second ? cf.simplified(l.first) : cf.negate(cf.simplified(l.first));
+                R = R ? cf.mk_op(vpiLogOrOp, {R, t}, t) : t;
+            }
+            if (!vhdl_reset_test(R, rsigs)) return give_up("an asynchronous control that is not a level test of a signal");
+            for (auto& rs : rsigs) {
+                const any* o = rs.first;
+                if (auto r = dynamic_cast<const UHDM::ref_obj*>(o)) o = r->Actual_group();
+                if (dynamic_cast<const UHDM::variables*>(o)) return give_up("an asynchronous control that tests a variable");
+            }
+        }
+        const bool first_of_edge = edge_has_asserts.insert(g.edge).second;
+        const std::set<const any*> need = needed_temps(g.targets);
+        VhdlEdgeCofactor::Keep keep_clocked = [&](const any* st, const any* o, bool under_edge) {
+            if (!o) return first_of_edge && under_edge;            // an assertion
+            if (g.targets.count(o)) return true;
+            if (is_temp(o)) return need.count(o) > 0;
+            if (under_edge && dynamic_cast<const UHDM::variables*>(o))
+                cf.refuse("the clocked variable `" + std::string(o->VpiName()) + "` is shared by two flops with different controls");
+            return false;
+        };
+        VhdlEdgeCofactor::Keep keep_async = [&](const any*, const any* o, bool) {
+            return o && (g.targets.count(o) || need.count(o));
+        };
+        // At the edge no async control holds (it is the last else of their
+        // chain), so their tests fold away there too.
+        cf.facts.clear();
+        for (auto& l : lits_in_order) cf.facts[l.first] = !l.second;
+        const any* at_edge = strip(cf.cof(body, g.edge, keep_clocked, false));
+        cf.facts.clear();
+        if (cf.fail) return give_up(cf.why);
+        if (!at_edge) return give_up("nothing runs at the edge");
+        auto mk_edge = [&](const any* sig, bool pos) {
+            return cf.mk_op(pos ? vpiPosedgeOp : vpiNegedgeOp, {sig}, ec);
+        };
+        const any* clk_edge = mk_edge(cf.edges[g.edge].clk, cf.edges[g.edge].pos);
+        if (!R) {
+            out.push_back(wrap(at_edge, clk_edge, false));
+            continue;
+        }
+        // `if c1 then P_0[c1] elsif c2 then P_0[not c1, c2] ... else P_e`:
+        // one arm per control, each with the tests it settles folded away
+        // (proc wants the value under an async control unconditional).
+        std::vector<const any*> arm_body(lits_in_order.size());
+        for (size_t i = 0; i < lits_in_order.size(); i++) {
+            cf.facts.clear();
+            for (size_t j = 0; j < i; j++) cf.facts[lits_in_order[j].first] = !lits_in_order[j].second;
+            cf.facts[lits_in_order[i].first] = lits_in_order[i].second;
+            arm_body[i] = strip(cf.cof(body, -1, keep_async, false));
+            cf.facts.clear();
+            if (cf.fail) return give_up(cf.why);
+        }
+        const any* chain = at_edge;
+        for (size_t i = lits_in_order.size(); i-- > 0;) {
+            auto& l = lits_in_order[i];
+            chain = cf.mk_if(l.second ? cf.simplified(l.first) : cf.negate(cf.simplified(l.first)), arm_body[i], chain, body);
+        }
+        std::vector<const any*> ev{clk_edge};
+        for (auto& rs : rsigs) ev.push_back(mk_edge(rs.first, rs.second));
+        out.push_back(wrap(chain, cf.mk_op(vpiEventOrOp, ev, ec), false));
+    }
+    // The combinational rest: P_0, sliced to what no edge drives.  A clocked
+    // variable it reads is the register (its writes stay in the flop).
+    const std::set<const any*> comb_need = needed_temps(comb_targets);
+    VhdlEdgeCofactor::Keep keep_comb = [&](const any*, const any* o, bool under_edge) {
+        if (!o) return !under_edge;
+        return comb_targets.count(o) > 0 || comb_need.count(o) > 0;
+    };
+    bool comb_needed = !comb_targets.empty();
+    if (comb_needed) {
+        const any* rest = strip(cf.cof(body, -1, keep_comb, false));
+        if (cf.fail) return give_up(cf.why);
+        if (rest) out.push_back(wrap(rest, nullptr, true));
+    }
+    slot.ok = true;
+    slot.procs = out;
+    slot.body = body;
+    procs = out;
+    full_body = body;
+    return true;
 }
 
 // A VHDL slice WRITE whose bounds vary but stay a constant apart
@@ -27875,7 +28857,15 @@ void UhdmImporter::import_initial_interpreted(const process_stmt* uhdm_process, 
 }
 
 bool UhdmImporter::vhdl_process_lowers_to_edge(const process_stmt* p) {
-    return lower_vhdl_edge_process(p, uhdm_design ? uhdm_design->GetSerializer() : nullptr) != nullptr;
+    UHDM::Serializer* ser = uhdm_design ? uhdm_design->GetSerializer() : nullptr;
+    {
+        VhdlParamEval pe(this);
+        if (lower_vhdl_edge_process(p, ser)) return true;
+    }
+    std::vector<const process_stmt*> parts;
+    const any* full_body = nullptr;
+    VhdlParamEval pe(this);
+    return vhdl_cofactor_edge_process(p, ser, parts, full_body, nullptr, module ? module->name.str() : std::string());
 }
 
 YOSYS_NAMESPACE_END
