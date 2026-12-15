@@ -42,5 +42,15 @@
  "exclude_srcs": [
   "rtl/bca/ana_models/msv_models/aibio_rxdll_cbb\\.sv$",
   "rtl/bca/ana_models/msv_models/aibio_txrx_cbb\\.sv$"
- ]
+ ],
+ "overrides": {
+  "aib_channel_n": {
+   "cosim": "artefact",
+   "note": "adjudicated 2026-12-14: not a reader defect. The divergence is in the behavioural ANALOG models of rtl/bca/ana_models (the DLL, phase interpolator and clock distribution of aibio_ana_top): their clock phases are produced by real-valued intra-assignment delays measured at run time, e.g. aibio_dll_top.sv `ph8 <= #((clkp_RISE_TIME - clkp16_RISE_TIME) /2.0) ph0;`. A synthesized netlist has no delays, so the phases differ from t=0 (COSIM_PROBE: fs_fwd_clk, tx_clk_even, i_rxdll.PI.clkph_* rtl=1 uhdm=0 at t=0). read_slang refuses the module, so there is no reference; the rows started co-simulating only when their simulation build first succeeded (2026-12-14)"
+  },
+  "aibio_ana_top": {
+   "cosim": "artefact",
+   "note": "adjudicated 2026-12-14: not a reader defect. The divergence is in the behavioural ANALOG models of rtl/bca/ana_models (the DLL, phase interpolator and clock distribution of aibio_ana_top): their clock phases are produced by real-valued intra-assignment delays measured at run time, e.g. aibio_dll_top.sv `ph8 <= #((clkp_RISE_TIME - clkp16_RISE_TIME) /2.0) ph0;`. A synthesized netlist has no delays, so the phases differ from t=0 (COSIM_PROBE: fs_fwd_clk, tx_clk_even, i_rxdll.PI.clkph_* rtl=1 uhdm=0 at t=0). read_slang refuses the module, so there is no reference; the rows started co-simulating only when their simulation build first succeeded (2026-12-14)"
+  }
+ }
 }

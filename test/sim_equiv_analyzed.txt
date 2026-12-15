@@ -1309,3 +1309,27 @@ Test: func_default_arg_outer_scope
     FORMAL x instead (21 in a runtime context; in this constant context it
     rejects the code, "variable isn't const: 'x'", and the co-sim is skipped).
     read_slang rejects it too (the slang#2147 bug itself).
+
+Test: issue_249_initializers_ignored_h0
+    povik/sv-elab#249 (sv-elab-issues sweep, 135 diverging cycles): adjudicated
+    2026-12-14, a semantics choice, not a reader defect.  `logic [3:0] inc_a =
+    in_a + 4'd1;` is a VARIABLE declaration initializer, which IEEE 1800-2023
+    6.8 evaluates ONCE, before any process starts: Verilator keeps inc_a at
+    its time-0 value (in_a = 0 then, so 1) for the whole run, and the RTL side
+    of the co-sim sees `out_y` stuck on that constant.  read_uhdm reads the
+    initializer as a continuous assignment from in_a -- what the issue asked
+    for, and the only reading that gives the design a synthesizable meaning.
+    read_slang rejects the code (sv-elab's own resolution of #249), so there
+    is no reference netlist; a one-shot initializer from an INPUT has no
+    synthesis semantics to match.
+
+Test: issue_4574_seemingly_shareable_memory_ports_don_t
+    YosysHQ/yosys#4574 (sv-yosys-issues sweep, 161 diverging cycles):
+    adjudicated 2026-12-14, the same semantics choice as
+    issue_249_initializers_ignored_h0.  `integer word_addr = AD*2;` is a
+    VARIABLE declaration initializer, evaluated ONCE at time 0 by IEEE
+    1800-2023 6.8, so Verilator addresses `ram` at word 0 for the whole run;
+    read_uhdm reads it as the continuous `AD*2` the issue's author intended
+    (and read_verilog, which the issue was filed against, also reads it as
+    an address that follows AD).  read_slang cannot run the code, so there is
+    no reference netlist.

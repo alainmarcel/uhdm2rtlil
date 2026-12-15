@@ -8040,7 +8040,13 @@ RTLIL::SigSpec UhdmImporter::import_expression(const expr* uhdm_expr, const std:
                             return v;
                         }
                         if (n < v.size()) return v.extract(0, n);
-                        if (n > v.size()) v.extend_u0(n, operand_signed());
+                        // An OPERATION argument extends by its own result type, not
+                        // by the overload Surelog bound: it binds `conv_signed(u + s,
+                        // 9)` to the UNSIGNED overload after the first operand, while
+                        // the mixed `+` is SIGNED (#2077).
+                        bool ext_signed = (a0->UhdmType() == uhdmoperation && v.is_wire())
+                                              ? v.as_wire()->is_signed : operand_signed();
+                        if (n > v.size()) v.extend_u0(n, ext_signed);
                         return v;
                     }
                 }
@@ -9957,6 +9963,52 @@ bool UhdmImporter::try_eval_real(const UHDM::any* e, double& out, bool& saw_real
         default:
             return false;
     }
+}
+
+// VHDL's numeric type of an operand: 1 for SIGNED, 0 for UNSIGNED, -1 when
+// neither (std_logic_vector, integer, a literal, unknown).  Taken from the
+// expression's own type, a conversion's target, or a referenced object's
+// declared type.
+static int vhdl_numeric_kind(const UHDM::any* e) {
+    using namespace UHDM;
+    if (!e) return -1;
+    if (e->UhdmType() == uhdmfunc_call) {
+        std::string cn(static_cast<const func_call*>(e)->VpiName());
+        if (cn == "signed" || cn == "conv_signed" || cn == "to_signed") return 1;
+        if (cn == "unsigned" || cn == "conv_unsigned" || cn == "to_unsigned") return 0;
+    }
+    const typespec* ts = nullptr;
+    if (auto ex = dynamic_cast<const expr*>(e))
+        if (ex->Typespec()) ts = ex->Typespec()->Actual_typespec();
+    if (!ts) {
+        if (auto ro = dynamic_cast<const ref_obj*>(e))
+            if (auto ae = dynamic_cast<const expr*>(ro->Actual_group()))
+                if (ae->Typespec()) ts = ae->Typespec()->Actual_typespec();
+    }
+    if (!ts || ts->UhdmType() != uhdmlogic_typespec) return -1;
+    std::string tn(ts->VpiName());
+    if (tn == "signed") return 1;
+    if (tn == "unsigned") return 0;
+    return -1;
+}
+
+// std_logic_arith's mixed `+` / `-` (UNSIGNED op SIGNED and back, #2077):
+// the result is SIGNED, max(L+1, R) bits wide, the UNSIGNED operand taking
+// one zero bit so it stays non-negative.  numeric_std has no such
+// overload, so only a Synopsys design reaches it.  The SystemVerilog rule
+// (any unsigned operand makes the whole operation unsigned) zero-extended
+// the SIGNED operand: `pc + signed(r)` added 230 for r = -26.  Returns
+// true and pads the operand when the rule applies.
+static bool vhdl_mixed_sign_arith(const UHDM::operation* op, std::vector<RTLIL::SigSpec>& operands) {
+    if (!op || operands.size() != 2 || !op->Operands() || op->Operands()->size() != 2 ||
+        !is_vhdl_source(op))
+        return false;
+    int k0 = vhdl_numeric_kind((*op->Operands())[0]);
+    int k1 = vhdl_numeric_kind((*op->Operands())[1]);
+    if (k0 < 0 || k1 < 0 || k0 == k1) return false;
+    RTLIL::SigSpec& u = k0 == 0 ? operands[0] : operands[1];
+    u.extend_u0(u.size() + 1, false);
+    return true;
 }
 
 RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UHDM::scope* inst, const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
@@ -12618,6 +12670,7 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
             break;
         case vpiAddOp:
             if (operands.size() == 2) {
+                const bool vhdl_mixed = vhdl_mixed_sign_arith(uhdm_op, operands);
                 // For addition, create an add cell.  Per Verilog semantics in
                 // an assignment context the result width is the LHS width.
                 // Use that as the cap so a stray 64-bit constant operand
@@ -12633,7 +12686,9 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                 // Only constant operands (the 64-bit literals the cap is for)
                 // stay capped.
                 int result_width = std::max(operands[0].size(), operands[1].size());
-                if (expression_context_width > 0) {
+                // A VHDL operator's width is its own (max(L+1, R) here): it
+                // wraps before any enclosing conversion widens it.
+                if (expression_context_width > 0 && !vhdl_mixed) {
                     int nonconst_w = 0;
                     for (auto& o : operands)
                         if (!o.is_fully_const()) nonconst_w = std::max(nonconst_w, o.size());
@@ -12683,6 +12738,7 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                 // operands are signed — `(a+b) + 3'd0` (signedexpr): the inner
                 // signed add is zero-extended, not sign-extended.
                 if (ctx_unsigned_entry) is_signed = false;
+                if (vhdl_mixed) is_signed = true;
 
                 // Truncate / extend each operand to result_width so the
                 // cell's A_WIDTH/B_WIDTH match Y_WIDTH cleanly.  Preserves
@@ -12717,10 +12773,11 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
             break;
         case vpiSubOp:
             if (operands.size() == 2) {
+                const bool vhdl_mixed = vhdl_mixed_sign_arith(uhdm_op, operands);
                 // For subtraction, create a sub cell
                 // Use context width from LHS if available (Verilog context-determined sizing)
                 int result_width = std::max(operands[0].size(), operands[1].size());
-                if (expression_context_width > result_width)
+                if (expression_context_width > result_width && !vhdl_mixed)
                     result_width = expression_context_width;
                 RTLIL::SigSpec result = module->addWire(NEW_ID, result_width);
 
@@ -12738,6 +12795,7 @@ RTLIL::SigSpec UhdmImporter::import_operation(const operation* uhdm_op, const UH
                 // SIMD lane lost the borrow of every VMSBC and read_uhdm
                 // disagreed with the RTL on result_o.
                 if (ctx_unsigned_entry) is_signed = false;
+                if (vhdl_mixed) is_signed = true;
 
                 // Extend each operand to result_width so the cell's
                 // A_WIDTH / B_WIDTH match Y_WIDTH cleanly (matches the

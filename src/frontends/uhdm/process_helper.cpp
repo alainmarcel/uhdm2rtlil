@@ -1785,6 +1785,29 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                         return false;
                 }
             };
+            // Do two static selects name the same bits?
+            auto same_static_select = [&](const UHDM::any* a, const UHDM::any* b) -> bool {
+                if (a == b) return true;
+                if (!a || !b || a->VpiType() != b->VpiType()) return false;
+                switch (a->VpiType()) {
+                    case vpiBitSelect:
+                        return same_uhdm_expr(any_cast<const bit_select*>(a)->VpiIndex(),
+                                              any_cast<const bit_select*>(b)->VpiIndex());
+                    case vpiPartSelect: {
+                        auto pa = any_cast<const part_select*>(a), pb = any_cast<const part_select*>(b);
+                        return same_uhdm_expr(pa->Left_range(), pb->Left_range()) &&
+                               same_uhdm_expr(pa->Right_range(), pb->Right_range());
+                    }
+                    case vpiIndexedPartSelect: {
+                        auto ia = any_cast<const indexed_part_select*>(a), ib = any_cast<const indexed_part_select*>(b);
+                        return ia->VpiIndexedPartSelectType() == ib->VpiIndexedPartSelectType() &&
+                               same_uhdm_expr(ia->Base_expr(), ib->Base_expr()) &&
+                               same_uhdm_expr(ia->Width_expr(), ib->Width_expr());
+                    }
+                    default:
+                        return false;
+                }
+            };
             // Helper: dedup-add an AssignedSignal to `signals` (by name).
             auto dedup_add = [&](AssignedSignal sig) {
                 // ANY select shape inside the loop body may be indexed by the
@@ -1821,6 +1844,21 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                         // top-level `.valid`/`.pad` field writes).
                         if (!sig.lhs_expr && existing.lhs_expr) {
                             existing.loop_lhs_exprs.push_back(existing.lhs_expr);
+                            existing.is_part_select = false;
+                            existing.lhs_expr = nullptr;
+                        }
+                        // Two static selects of DIFFERENT bits of one signal
+                        // (`hdr[3:0] = ..; hdr[7:4] = ..;` in the body): one
+                        // entry tracks only one of them, so the other's
+                        // in-flight value was lost and a read later in the
+                        // same iteration took the wire's FINAL value
+                        // (verilog-pcie pcie_us_if_cc's seg_cc_hdr, #2085).
+                        // Widen to the whole wire, as before #1746; the same
+                        // select written twice (`fault[c]`) keeps it.
+                        else if (sig.lhs_expr && existing.lhs_expr &&
+                                 !same_static_select(sig.lhs_expr, existing.lhs_expr)) {
+                            existing.loop_lhs_exprs.push_back(existing.lhs_expr);
+                            existing.loop_lhs_exprs.push_back(sig.lhs_expr);
                             existing.is_part_select = false;
                             existing.lhs_expr = nullptr;
                         }
@@ -4071,6 +4109,13 @@ void UhdmImporter::finalize_dead_loop_vars()
                 if (k > 1 && k < n.size() && n[k] == '\\') n = n.substr(k + 1);
             }
             if (!n.empty() && n[0] == '\\') n = n.substr(1);
+            // An inlined function's own locals (`<fn>$func$<file>:<line>$<id>.i`)
+            // are not the module's loop variable, whatever their name: the
+            // function's `for (int i ...)` still needs every write.  Matching
+            // them by the `.<name>` suffix dropped the writes of RSD
+            // TreeLRU_CalcUpdatedState's `i`, so DCacheArray's second port
+            // read a stale LRU state (98 co-simulated cycles, slang clean).
+            if (n.find("$func$") != std::string::npos) return false;
             // a later process's same-named block-local is `<name>$<epoch>`
             if (size_t d = n.rfind('$'); d != std::string::npos && d + 1 < n.size() &&
                     std::all_of(n.begin() + d + 1, n.end(),

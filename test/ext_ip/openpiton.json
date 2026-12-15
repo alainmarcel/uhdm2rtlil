@@ -189,6 +189,10 @@
   "uart_writer": {
    "cosim": "artefact",
    "note": "adjudicated 2026-11-11: not a reader defect. uart_writer reads its hard-wired message ROMs as `line_0[char_cnt]` with a 9-bit char_cnt over a 4-entry array, and keeps counting past the end of the line. The internal probe pass (COSIM_PROBE=1) shows the only divergence is at char_cnt = 4: Verilator WRAPS the out-of-range index onto entry 0 (0x44 'D') in the RTL, and so does read_slang's netlist, which keeps the array as a 4-word memory that write_verilog prints as a Verilog array; read_uhdm lowers the read as a select that yields X for an out-of-range address, which Verilator shows as 0. IEEE 1800-2017 7.4.6: reading an unpacked array with an out-of-range index returns the element type's default uninitialized value (X for a 4-state type), so the RTL's value there is Verilator's, not the language's. Same class as the OpenPiton TLB rows' index wrap."
+  },
+  "oled_transform": {
+   "cosim": "artefact",
+   "note": "adjudicated 2026-12-14: not a reader defect, the out-of-range table read of test/formal_adjudicated.txt (2026-11-08). `table_index` is 8 bits and `char_map_table` has 128 entries: at the first divergence (t=215000, COSIM_PROBE) table_index is 0xD4 = 212 on all three sides, which the LRM reads as X; read_uhdm reads the X (0 in Verilator) while Verilator's RTL model and read_slang's $mem both WRAP the index (212 & 127 = 84, the 'T' glyph), so they agree with each other and not with the LRM"
   }
  }
 }
