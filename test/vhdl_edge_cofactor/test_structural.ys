@@ -12,8 +12,7 @@ rename vhdl_edge_cofactor gate
 design -stash gate
 read_verilog -sv ghdl_ref.v
 hierarchy -check -top vhdl_edge_cofactor
-# (GHDL writes the unregistered `when TRUE` as a latch that is always open)
-proc; flatten; opt -full
+proc; flatten; opt_clean
 rename vhdl_edge_cofactor gold
 design -stash gold
 design -copy-from gold -as gold gold

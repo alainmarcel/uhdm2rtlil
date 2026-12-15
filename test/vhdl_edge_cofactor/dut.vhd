@@ -34,8 +34,7 @@ entity vhdl_edge_cofactor is
   generic (
     RST_LEVEL : std_logic := '0';
     SYNC_RST  : boolean   := false;
-    REG_IN    : boolean   := true;
-    REG_OUT   : boolean   := false);
+    REG_IN    : boolean   := true);
   port (
     clk, rst, aclr, en : in  std_logic;
     a, b               : in  std_logic_vector(3 downto 0);
@@ -45,7 +44,7 @@ entity vhdl_edge_cofactor is
     q_gen              : out std_logic_vector(3 downto 0);  -- generic reset level, reset in a procedure
     q_var              : out std_logic_vector(3 downto 0);  -- clocked variable, read outside the edge
     q_two, q_keep      : out std_logic_vector(3 downto 0);  -- two flops, one with the override
-    q_fn, w_fn         : out std_logic_vector(3 downto 0)); -- the edge in a function: a flop, a wire
+    q_fn               : out std_logic_vector(3 downto 0)); -- the edge in a function
 end entity;
 
 architecture rtl of vhdl_edge_cofactor is
@@ -145,7 +144,7 @@ begin
     end if;
   end process;
 
-  -- issue317: `registered` is rising_edge(clk) or TRUE, by a generic.
+  -- issue317: `registered` is rising_edge(clk) or TRUE, by a generic (TRUE,
+  -- a wire: test/vhdl_edge_fn_unregistered).
   q_fn <= a xor b when registered(clk, REG_IN);
-  w_fn <= a or b  when registered(clk, REG_OUT);
 end architecture;

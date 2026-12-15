@@ -1,0 +1,20 @@
+# `registered(clk, false)` is TRUE: w is a wire, w == a | b.
+# `registered(clk, true)` is rising_edge(clk): q is one 4-bit flop on clk.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_edge_fn_unregistered
+proc; opt
+select -assert-count 1 t:$dff r:WIDTH=4 r:CLK_POLARITY=1'1 %i %i
+select -assert-count 0 t:$adff t:$dlatch %u
+select -assert-count 0 o:w %ci* t:$dff %i
+check -assert
+read_verilog -sv <<EOT
+module ref(input clk, input [3:0] a, b, output reg [3:0] q, output [3:0] w);
+  always @(posedge clk) q <= a & b;
+  assign w = a | b;
+endmodule
+EOT
+proc
+clk2fflogic
+miter -equiv -flatten -make_assert ref vhdl_edge_fn_unregistered m
+hierarchy -top m
+sat -verify -prove-asserts -set-init-zero -seq 8 m

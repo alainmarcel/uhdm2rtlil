@@ -1543,9 +1543,11 @@ the ELSE of the edge -- the clock would beat an asserted reset (blinky) --,
 a partial override after the edge (issue2746), a procedure with arguments
 (subprg02).  The result is cached per (process, module): a generic can
 settle a test, so one process lowers differently in two parameterisations.
-test/vhdl_edge_cofactor proves eight such processes against GHDL with a
+test/vhdl_edge_cofactor proves seven such processes against GHDL with a
 bounded clk2fflogic miter (a clocked VARIABLE is not a port, so equiv_induct
-cannot pair it with GHDL's register).  The reader refuses to inline IEEE `rising_edge` /
+cannot pair it with GHDL's register); test/vhdl_edge_fn_unregistered is
+the function settled to TRUE beside the registered one, structural only -- GHDL 4.1, CI's, crashes on
+it.  The reader refuses to inline IEEE `rising_edge` /
 `falling_edge` rather than build combinational logic from its body, and
 `To_X01` / `To_X01Z` / `To_UX01` are two-state pass-throughs).
 TEXTIO (`write`, `writeline`, ... of std / ieee) is simulation-only and
