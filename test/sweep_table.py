@@ -67,6 +67,7 @@ groups=[
  ('**RgGen**',['rggen'],'[rggen]('+W+'sweep-rggen.yml)'),
  ('**VeeR EH1**',['veer-eh1'],'[veer-eh1]('+W+'sweep-veer-eh1.yml)'),
  ('**TNoC**',['tnoc'],'[tnoc]('+W+'sweep-tnoc.yml)'),
+ ('**WireGuard FPGA**',['wireguard-fpga'],'[wireguard-fpga]('+W+'sweep-wireguard-fpga.yml)'),
  ('**VeeR EL2**',['veer-el2'],'[veer-el2]('+W+'sweep-veer-el2.yml)'),
  ('**VeeR EH2**',['veer-eh2'],'[veer-eh2]('+W+'sweep-veer-eh2.yml)'),
  ('**RSD**',['rsd'],'[rsd]('+W+'sweep-rsd.yml)'),

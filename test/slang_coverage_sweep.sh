@@ -139,7 +139,13 @@ fi
     # level down, run_all_tests.sh scores them as internal tests, and leaving
     # them out made the report count 1392 internal tests for a suite of 1831.
     for d in */ sv_tests/*/; do d=${d%/}; case "$d" in run|parallel_results|ext_ip|cva6_equiv|cva6_chip|pavona_*|caliptra_chip|ibex|rp32|opentitan_equiv|sv_tests) continue;; esac
-        [ -f "$d/test_verilog_read.ys" ] || [ -f "$d/dut.sv" ] || [ -f "$d/dut.v" ] || [ -f "$d/project.f" ] || continue; echo "$d"; done
+        [ -f "$d/test_verilog_read.ys" ] || [ -f "$d/dut.sv" ] || [ -f "$d/dut.v" ] || [ -f "$d/project.f" ] || continue
+        # A VHDL or mixed-language test is not read_slang's to read: it is a
+        # SystemVerilog frontend, so every one of them "fails" with `expected
+        # member` on the first .vhd line -- 246 rows that say nothing about
+        # read_slang.  Their reference is GHDL (test/ghdl_ref.sh).
+        compgen -G "$d/*.vhd" > /dev/null || compgen -G "$d/*.vhdl" > /dev/null && continue
+        echo "$d"; done
     # -L: run/ may be a symlink to a built tree's test/run (a docs worktree).
     find -L run -name test_verilog_read.ys -printf '%h\n' | sort
 } | xargs -P "$JOBS" -I{} bash -c 'one "$@"' _ {} | sort > "$OUT"

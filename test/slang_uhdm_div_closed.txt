@@ -38,3 +38,8 @@ slang-issues/issue_1433_spurious_unresolved_hierarchical_path_error # absolute /
 openpiton/l2_state # #1626 (a reduction operand imported under the comparison's 32-bit context: the BIST init-done test never fired, every SRAM read was 0), 2026-11-19
 openpiton/l2_state_wrap # #1626 (same, through l2_state), 2026-11-19
 black-parrot/bp_be_dcache  # #1633 (an operand bound to a signal folded by ExprEval to the parent's same-named genvar: bsg_decode inside wbuf_in[i]), 2026-11-20
+verilog-pcie/pcie_us_if    # #2086 (#2085: two different static selects of one variable in a `for` body kept only the first's in-flight value; a regression from #1755), co-sim PASS + equivalent, 2026-12-14
+verilog-pcie/pcie_us_if_cc # #2086 (same, `seg_cc_hdr[...]` field writes), co-sim PASS + equivalent, 2026-12-14
+verilog-pcie/pcie_us_if_rq # #2086 (same), co-sim PASS + equivalent, 2026-12-14
+rsd/DCacheArray            # #2086 (dead loop variable `way` matched an inlined function's FORMAL by name and dropped its binding; a regression from #1753), co-sim PASS, 2026-12-14
+openpiton/oled_transform   # #2086 ADJUDICATED, not a fix: an out-of-range read of the 128-entry glyph table (index 212) is X by the LRM; Verilator and read_slang wrap it (formal side: test/formal_adjudicated.txt, 2026-11-08), 2026-12-14

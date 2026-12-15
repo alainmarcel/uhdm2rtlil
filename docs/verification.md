@@ -35,34 +35,34 @@ Yosys suite -- the same run as the sharded
 workflow (every PR + nightly); the developer run is
 `cd test && ./run_parallel.sh 6 --no-cva6` (the internal tests, ~24 min), and
 a PR lands only on a clean run.  The counts are the regression's own summary
-of main at `82797a636` (2026-12-04, run 47245046380), not a tally kept by
-hand; "upstream" is the 520 generated yosys tests the suite scores.  The 11
-upstream failures are the Yosys 0.70 bump's, each recorded in
+of main at `59c258617` (2026-12-15, Surelog v2.2, run 49448603870), not a
+tally kept by hand; "upstream" is the 521 generated yosys tests the suite
+scores.  The 12 upstream failures are each recorded in
 `test/failing_tests.txt`.
 
 | | Total | Internal SV | Upstream Yosys |
 |---|---|---|---|
-| Tests | 2640 | 2120 | 520 |
-| Functional | 2581 (98%) | 2072 | 509 |
-| True failures | 13 | 2 (recorded in `test/failing_tests.txt`) | 11 |
+| Tests | 2945 | 2424 | 521 |
+| Functional | 2886 (98%) | 2377 | 509 |
+| True failures | 14 | 2 (recorded in `test/failing_tests.txt`) | 12 |
 | Crashes | **0** | **0** | **0** |
 
 - **0 Miter-Formal escapes** — no UHDM≠Verilog difference slips past
   `equiv_induct`.  This is the number that matters: every equivalence failure
   is one `equiv_induct` caught.
-- **1127** tests formally equivalent UHDM vs Verilog; **945** UHDM-only
-  (constructs `read_verilog` cannot parse) verified against Verilator;
-  **823 / 832** SV-only designs also proven against `read_slang` (9 known-fail,
-  each with its reason in `test/slang_miter_expected_fail.txt`), and **797**
-  carry a `test_structural.ys` netlist-SHAPE gate (**797 pass, 0 known-fail** --
-  `test/structural_expected_fail.txt` is EMPTY) for defects no formal check
+- **1153** internal tests formally equivalent UHDM vs Verilog; **1224**
+  UHDM-only (constructs `read_verilog` cannot parse, and every VHDL test, whose
+  reference is GHDL) verified against Verilator, GHDL or a structural gate;
+  **860 / 869** SV-only designs also proven against `read_slang` (9 known-fail,
+  each with its reason in `test/slang_miter_expected_fail.txt`), and **1090**
+  carry a `test_structural.ys` netlist-SHAPE gate (**1072 pass, 18 known-fail**,
+  each listed with its reason in `test/structural_expected_fail.txt`) for defects no formal check
   can see (a dropped flop, a missing `$mem` or a dropped clock connection still
   "works" — it just returns constants).
-- **24 equivalence failures**, each with a recorded verdict in
+- **23 equivalence failures**, each with a recorded verdict in
   `test/failing_tests.txt`.  In several the *reference* is the wrong side
   (`read_verilog` mis-lowers the construct) — a SAT miter against `read_slang`
   proves UHDM correct.
-- **Sim-equiv ratchet** (`test/sim_equiv_warn_baseline.txt`, shrink-only): 80
-  divergences outstanding across the full corpus, 0 new; 80 analyzed,
-  59 shown by a miter to be sim/synth artefacts and 21 still unclassified
-  (miter inconclusive).
+- **Sim-equiv ratchet** (`test/sim_equiv_warn_baseline.txt`, shrink-only): 79
+  baselined divergences across the full corpus, 0 new; 80 divergences analyzed
+  as non-bugs (`test/sim_equiv_analyzed.txt`).
