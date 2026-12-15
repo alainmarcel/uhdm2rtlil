@@ -1,0 +1,21 @@
+# The record array is ONE memory with a write port and a read port, and the
+# netlist equals GHDL's synthesis (ghdl_ref.v) for 8 cycles from reset.
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top vhdl_record_mem_field
+proc; opt_clean
+select -assert-min 1 t:$memwr t:$memwr_v2 %u
+select -assert-min 1 t:$memrd t:$memrd_v2 %u
+memory; flatten; opt_clean
+rename vhdl_record_mem_field gate
+design -stash gate
+read_verilog -sv ghdl_ref.v
+hierarchy -check -top vhdl_record_mem_field
+proc; memory; flatten; opt_clean
+rename vhdl_record_mem_field gold
+design -stash gold
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert -ignore_gold_x gold gate miter
+hierarchy -top miter
+clk2fflogic
+sat -verify -prove-asserts -set-init-zero -seq 8 miter

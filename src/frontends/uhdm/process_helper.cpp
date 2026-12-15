@@ -2631,10 +2631,45 @@ bool UhdmImporter::parse_mem_partial_select(const UHDM::var_select* vs,
     return true;
 }
 
+// `mem[addr].field` -- a hier_path [bit_select mem(addr), ref_obj field] -- on
+// a memory whose words are a struct / VHDL record: a partial-word access, the
+// field's bits of the addressed word.  A block-local static array of records
+// (a VHDL process `variable mem : memtype`) is a memory, and neither its field
+// writes nor its field reads were imported ("Could not resolve struct member
+// access 'mem.d1'", GhdlSynth mem03 ram01 / ram02, #2090).
+bool UhdmImporter::mem_field_select(const UHDM::any* e, std::string& mem_name,
+                                    const UHDM::expr*& addr, int& lo, int& w) {
+    auto hp = dynamic_cast<const UHDM::hier_path*>(e);
+    if (!hp || !module || !hp->Path_elems() || hp->Path_elems()->size() != 2) return false;
+    auto& pe = *hp->Path_elems();
+    if (pe[0]->UhdmType() != uhdmbit_select || pe[1]->UhdmType() != uhdmref_obj) return false;
+    auto bs = any_cast<const UHDM::bit_select*>(pe[0]);
+    std::string n(bs->VpiName());
+    RTLIL::IdString mid = resolve_mem_id(n);
+    if (n.empty() || !module->memories.count(mid)) return false;
+    const UHDM::typespec* ets = unpacked_array_elem_struct_ts(n, bs->Actual_group(), current_instance, nullptr);
+    int off = 0, mw = 0;
+    std::string fname(pe[1]->VpiName());
+    if (!ets || fname.empty() ||
+        !calculate_struct_member_offset(ets, fname, current_instance, off, mw) || mw <= 0)
+        return false;
+    if (off < 0 || off + mw > module->memories.at(mid)->width) return false;
+    addr = dynamic_cast<const UHDM::expr*>(bs->VpiIndex());
+    if (!addr) return false;
+    mem_name = RTLIL::unescape_id(ustr(mid));
+    lo = off;
+    w = mw;
+    return true;
+}
+
 bool UhdmImporter::is_memory_write(const assignment* assign, RTLIL::Module* module) {
     if (!assign || !module) return false;
     
     if (auto lhs = assign->Lhs()) {
+        if (lhs->VpiType() == vpiHierPath) {
+            std::string mn; const UHDM::expr* a = nullptr; int lo = 0, w = 0;
+            return mem_field_select(lhs, mn, a, lo, w);
+        }
         if (lhs->VpiType() == vpiBitSelect) {
             const bit_select* bit_sel = any_cast<const bit_select*>(lhs);
             std::string signal_name = std::string(bit_sel->VpiName());
@@ -2671,6 +2706,9 @@ void UhdmImporter::collect_memory_write_lhs(const any* stmt,
                     } else if (lhs->VpiType() == vpiVarSelect) {
                         const var_select* vs = any_cast<const var_select*>(lhs);
                         out[RTLIL::unescape_id(ustr(resolve_mem_id(std::string(vs->VpiName()))))].push_back(lhs);
+                    } else if (lhs->VpiType() == vpiHierPath) {
+                        std::string mn; const UHDM::expr* a = nullptr; int lo = 0, w = 0;
+                        if (mem_field_select(lhs, mn, a, lo, w)) out[mn].push_back(lhs);
                     }
                 }
             }
@@ -2740,6 +2778,9 @@ void UhdmImporter::scan_for_memory_writes(const any* stmt, std::set<std::string>
                         const var_select* vs = any_cast<const var_select*>(lhs);
                         memory_names.insert(RTLIL::unescape_id(
                             ustr(resolve_mem_id(std::string(vs->VpiName())))));
+                    } else if (lhs->VpiType() == vpiHierPath) {
+                        std::string mn; const UHDM::expr* a = nullptr; int lo = 0, w = 0;
+                        if (mem_field_select(lhs, mn, a, lo, w)) memory_names.insert(mn);
                     }
                 }
             }

@@ -20560,6 +20560,17 @@ bool UhdmImporter::import_value_selection(const hier_path* uhdm_hier,
 }
 
 RTLIL::SigSpec UhdmImporter::import_hier_path(const hier_path* uhdm_hier, const scope* inst, const std::map<std::string, RTLIL::SigSpec>* input_mapping) {
+    // `mem[addr].field` READ on a memory of structs / records (#2090): the
+    // element read the memory path already builds (a $memrd, with any
+    // in-flight blocking write of this block forwarded), then the field's bits.
+    {
+        std::string mn; const UHDM::expr* addr = nullptr; int lo = 0, w = 0;
+        if (uhdm_hier && mem_field_select(uhdm_hier, mn, addr, lo, w)) {
+            RTLIL::SigSpec word = import_expression(
+                any_cast<const UHDM::expr*>((*uhdm_hier->Path_elems())[0]), input_mapping);
+            if (word.size() >= lo + w) return word.extract(lo, w);
+        }
+    }
     // `item.index` / `item.index[b]` inside an array reduction's `with`
     // clause (IEEE 1800-2023 7.12.3): the index of the element being mapped.
     if (reduction_item_index_ >= 0 && uhdm_hier && uhdm_hier->Path_elems() &&

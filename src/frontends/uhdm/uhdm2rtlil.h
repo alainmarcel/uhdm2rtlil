@@ -2192,6 +2192,10 @@ struct UhdmImporter {
     void collect_blocking_assigned_names(const any* stmt, std::set<std::string>& signal_names);
     bool contains_complex_constructs(const any* stmt);
     bool is_memory_write(const assignment* assign, RTLIL::Module* module);
+    // `mem[addr].field` on a MEMORY of structs / records: the memory's name,
+    // the address expression and the field's bit range in the word (#2090).
+    bool mem_field_select(const UHDM::any* e, std::string& mem_name,
+                          const UHDM::expr*& addr, int& lo, int& w);
     // Parse a partial memory-select LHS/RHS `mem[addr][sel]` (var_select) into
     // the address expression and the constant bit range [lo,hi] of its slice.
     // Handles part_select (`[hi:lo]`) and indexed_part_select (`[base+:w]` /

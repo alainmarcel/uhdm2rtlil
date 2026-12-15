@@ -4217,6 +4217,7 @@ void UhdmImporter::import_always_ff(const process_stmt* uhdm_process, RTLIL::Pro
                     for (auto& kv : tmp_lhs)
                         for (auto n : kv.second) {
                             any = true;
+                            if (n->VpiType() == vpiHierPath) continue;   // `mem[a].field`: partial
                             if (n->VpiType() != vpiVarSelect) allp = false;
                             else {
                                 // `mem[i][j]` on a memory with two or more
@@ -24016,6 +24017,35 @@ void UhdmImporter::import_assignment_comb(const assignment* uhdm_assign, RTLIL::
                         RTLIL::SigSig(RTLIL::SigSpec(info.en_wire), en_all));
                     return;
                 }
+            } else if (lhs_e->VpiType() == vpiHierPath) {
+                // `mem[addr].field <= data` (#2090): the field's slice of the
+                // addressed word, enabled alone, like a partial write below.
+                std::string mn; const expr* addr_expr = nullptr; int lo = 0, w = 0;
+                if (mem_field_select(lhs_e, mn, addr_expr, lo, w))
+                    if (const MemoryWriteInfo* infop = find_port(mn)) {
+                        const MemoryWriteInfo& info = *infop;
+                        RTLIL::SigSpec addr = import_expression(addr_expr);
+                        RTLIL::SigSpec in_range = memwr_size_addr(addr, info.addr_wire->width);
+                        RTLIL::SigSpec data;
+                        if (auto rhs_any = uhdm_assign->Rhs())
+                            if (auto rhs_e = dynamic_cast<const expr*>(rhs_any)) {
+                                int prev_ctx = expression_context_width;
+                                expression_context_width = w;
+                                data = import_expression(rhs_e);
+                                expression_context_width = prev_ctx;
+                            }
+                        if (data.size() < w) data.extend_u0(w);
+                        else if (data.size() > w) data = data.extract(0, w);
+                        proc->root_case.actions.push_back(
+                            RTLIL::SigSig(RTLIL::SigSpec(info.addr_wire), addr));
+                        proc->root_case.actions.push_back(
+                            RTLIL::SigSig(RTLIL::SigSpec(info.data_wire).extract(lo, w), data));
+                        RTLIL::SigSpec en_slice;
+                        for (int i = 0; i < w; i++) en_slice.append(in_range);
+                        proc->root_case.actions.push_back(
+                            RTLIL::SigSig(RTLIL::SigSpec(info.en_wire).extract(lo, w), en_slice));
+                        return;
+                    }
             } else if (lhs_e->VpiType() == vpiVarSelect) {
                 // Partial (byte-enable) write `mem[addr][hi:lo] <= data`:
                 // drive the addressed word's [hi:lo] slice of DATA and enable
@@ -27044,6 +27074,39 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* 
                                     mem_name.c_str(), log_signal(addr), log_signal(data));
                             return;
                         }
+                    } else if (lhs_expr->VpiType() == vpiHierPath) {
+                        // Conditional `mem[addr].field <= data` (#2090): the
+                        // field's slice of the addressed word, enabled alone.
+                        std::string mn; const expr* addr_expr = nullptr; int lo = 0, w = 0;
+                        if (mem_field_select(lhs_expr, mn, addr_expr, lo, w))
+                            if (const MemoryWriteInfo* infop = find_port(mn)) {
+                                const MemoryWriteInfo& info = *infop;
+                                RTLIL::SigSpec addr = import_expression(addr_expr);
+                                RTLIL::SigSpec in_range = memwr_size_addr(addr, info.addr_wire->width);
+                                RTLIL::SigSpec data;
+                                if (auto rhs_any = assign->Rhs())
+                                    if (auto rhs_expr = dynamic_cast<const expr*>(rhs_any)) {
+                                        int prev_ctx = expression_context_width;
+                                        expression_context_width = w;
+                                        data = import_expression(rhs_expr);
+                                        expression_context_width = prev_ctx;
+                                    }
+                                if (data.size() < w) data.extend_u0(w);
+                                else if (data.size() > w) data = data.extract(0, w);
+                                case_rule->actions.push_back(RTLIL::SigSig(
+                                    RTLIL::SigSpec(info.addr_wire), addr));
+                                case_rule->actions.push_back(RTLIL::SigSig(
+                                    RTLIL::SigSpec(info.data_wire).extract(lo, w), data));
+                                RTLIL::SigSpec en_slice;
+                                for (int i = 0; i < w; i++) en_slice.append(in_range);
+                                case_rule->actions.push_back(RTLIL::SigSig(
+                                    RTLIL::SigSpec(info.en_wire).extract(lo, w), en_slice));
+                                if (assign->VpiBlocking())
+                                    inflight_blocking_memwr_.push_back({info.mem_id,
+                                        RTLIL::SigSpec(info.addr_wire), RTLIL::SigSpec(info.data_wire),
+                                        RTLIL::SigSpec(info.en_wire)});
+                                return;
+                            }
                     } else if (lhs_expr->VpiType() == vpiVarSelect) {
                         // Conditional partial (byte-enable) write
                         // `if (cond) mem[addr][hi:lo] <= data` — drive the
@@ -28695,7 +28758,23 @@ void UhdmImporter::import_statement_comb(const any* uhdm_stmt, RTLIL::CaseRule* 
                 callee = any_cast<const UHDM::func_call*>(uhdm_stmt)->Function();
             else
                 callee = any_cast<const UHDM::task_call*>(uhdm_stmt)->Task();
-            if (tcall && callee && current_comb_process) {
+            // A call with NO arguments and no locals of its own (VHDL
+            // `procedure handle_bit is ... v(1) := '1'; ...` declared in the
+            // process, writing a process variable) is nothing but the
+            // statements written at the call site: import them INTO THIS ARM,
+            // as the async-reset branch below does.  import_tf_call_comb put
+            // the body's `if` at the process ROOT, and the arm kept the
+            // variable's value from before the call (#2091; GhdlGna issue2452
+            // P_Combi).  A body with a `return` still needs the inliner.
+            const bool bare_body = callee && callee->Stmt() &&
+                (!callee->Io_decls() || callee->Io_decls()->empty()) &&
+                (!callee->Variables() || callee->Variables()->empty()) &&
+                !stmt_contains_return(callee->Stmt());
+            if (tcall && bare_body && current_comb_process && uhdm_stmt->VpiType() == vpiTaskCall) {
+                if (mode_debug)
+                    uhdm_trace("        argument-less task call in an arm: inlining its body into the arm\n");
+                import_statement_comb(callee->Stmt(), case_rule);
+            } else if (tcall && callee && current_comb_process) {
                 import_tf_call_comb(tcall, callee, current_comb_process, bridged_task_mapping_, case_rule);
             } else if (tcall && callee && !current_comb_process &&
                        (!callee->Io_decls() || callee->Io_decls()->empty()) &&
