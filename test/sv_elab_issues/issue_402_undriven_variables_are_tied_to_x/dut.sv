@@ -1,4 +1,4 @@
-// povik/sv-elab#402 (open): Undriven variables are tied to 'x, so a formal flow sees one independent free value per reader
+// povik/sv-elab#402 (closed): Undriven variables are tied to 'x, so a formal flow sees one independent free value per reader
 // https://github.com/povik/sv-elab/issues/402
 // Code block(s) from the issue; harvested by test/sv_elab_issues/harvest.py
 

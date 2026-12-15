@@ -182,9 +182,19 @@ def surelog_ok(files):
     with tempfile.TemporaryDirectory() as td:
         for fn, c in files:
             (Path(td) / fn).write_text(c)
-        r = subprocess.run([str(SURELOG), "-parse", "-nobuiltin", "-nocache", "-DSYNTHESIS",
-                            "-filterprotected", "-d", "uhdm"] + [fn for fn, _ in files],
-                           cwd=td, capture_output=True, text=True, timeout=180)
+        try:
+            r = subprocess.run([str(SURELOG), "-parse", "-nobuiltin", "-nocache", "-DSYNTHESIS",
+                                "-filterprotected", "-d", "uhdm"] + [fn for fn, _ in files],
+                               cwd=td, capture_output=True, text=True, timeout=180)
+        except subprocess.TimeoutExpired:
+            # A Surelog hang (a Surelog bug in itself) must not abort the
+            # whole harvest: the candidate simply does not parse.
+            print(f"  surelog TIMEOUT on {[fn for fn, _ in files]}: "
+                  + hashlib.md5("".join(c for _, c in files).encode()).hexdigest()[:8], flush=True)
+            (WORK / "surelog_timeouts").mkdir(parents=True, exist_ok=True)
+            for fn, c in files:
+                (WORK / "surelog_timeouts" / (hashlib.md5(c.encode()).hexdigest()[:8] + "_" + fn)).write_text(c)
+            return False
         log = r.stdout + r.stderr
         if r.returncode != 0 or not (Path(td) / "slpp_all" / "surelog.uhdm").exists():
             return False

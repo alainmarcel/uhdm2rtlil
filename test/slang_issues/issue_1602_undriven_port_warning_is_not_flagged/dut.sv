@@ -1,4 +1,4 @@
-// MikePopoloski/slang#1602 (open): undriven-port warning is not flagged when the signal is driven in one of the if condition
+// MikePopoloski/slang#1602 (closed): undriven-port warning is not flagged when the signal is driven in one of the if condition
 // https://github.com/MikePopoloski/slang/issues/1602
 // Code block(s) from the issue; harvested by test/slang_issues/harvest.py
 

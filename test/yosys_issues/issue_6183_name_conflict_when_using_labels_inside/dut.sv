@@ -1,4 +1,4 @@
-// YosysHQ/yosys#6183 (open): Name conflict when using labels inside generate blocks with read_verilog
+// YosysHQ/yosys#6183 (closed): Name conflict when using labels inside generate blocks with read_verilog
 // https://github.com/YosysHQ/yosys/issues/6183
 // Code block(s) from the issue; harvested by test/yosys_issues/harvest.py
 
