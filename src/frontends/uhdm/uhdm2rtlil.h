@@ -1219,6 +1219,9 @@ struct UhdmImporter {
     void flush_pending_sync(RTLIL::SyncRule* sync);
     int while_static_bound(const UHDM::any* cond);
     int case_context_width(const UHDM::case_stmt* cs);
+    // Context width of a port actual: an OPERATION on an INPUT port takes the
+    // formal's width (YosysHQ/yosys#6629); 0 = self-determined.
+    int port_actual_context_width(const UHDM::any* hc, RTLIL::Cell* cell, const std::string& port_name);
     bool struct_member_slice_of_ref(const UHDM::any* base_ref, const std::string& field,
                                     const UHDM::struct_typespec* fallback_ts, int& off, int& width);
     RTLIL::SigSpec func_local_base_for_select(const std::string& base_name,
@@ -1880,6 +1883,8 @@ struct UhdmImporter {
     RTLIL::SigSpec case_inflight_value(RTLIL::CaseRule* root,
                                        const RTLIL::SigSpec& tgt,
                                        const RTLIL::SigSpec* base = nullptr);
+    bool emit_dynamic_unpacked_2d_flat_write(const UHDM::any* lhs_e, const UHDM::any* rhs_any,
+                                             RTLIL::Process* proc, RTLIL::CaseRule* case_rule);
     bool emit_dynamic_packed_select_write(
         const UHDM::any* lhs_e,
         const UHDM::any* rhs_any,

@@ -1,0 +1,8 @@
+# The values, against read_slang-independent arithmetic: 3 + 3 through the
+# 4-bit port is 6 (not 2), ~2'b11 at four bits is 4'b1100 (not 0).
+read_uhdm slpp_all/surelog.uhdm
+hierarchy -check -top dut
+flatten; proc; opt
+sat -verify -set p 3 -set q 3 -prove y_sum 6 -prove y_not 12 -prove y_cat 15 -prove r 6
+sat -verify -set p 1 -set s 7 -prove y_mix 27
+sat -verify -prove y_sum r

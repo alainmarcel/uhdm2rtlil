@@ -1244,6 +1244,20 @@ void UhdmImporter::extract_assigned_signals(const any* stmt, std::vector<Assigne
                             flat_is_storage(nm)) {
                             sig.name = nm;
                             sig.is_part_select = true;
+                            // A DYNAMIC index (`m[i][sel] = d`): the target is
+                            // the whole base.  Kept as a part select, the comb
+                            // lowering imported the select to name its temp --
+                            // the $shiftx READ -- and registered that read's
+                            // output, which the read cell then also drove.
+                            if (vsel->Exprs())
+                                for (auto ix : *vsel->Exprs())
+                                    if (ix->VpiType() != vpiPartSelect &&
+                                        ix->VpiType() != vpiIndexedPartSelect &&
+                                        offset_is_dynamic(ix)) {
+                                        sig.lhs_expr = nullptr;
+                                        sig.is_part_select = false;
+                                        break;
+                                    }
                             signals.push_back(sig);
                             log("extract_assigned_signals: Found assignment to var select of '%s'\n", nm.c_str());
                         } else if (!nm.empty() && vsel->Exprs() && !vsel->Exprs()->empty() &&

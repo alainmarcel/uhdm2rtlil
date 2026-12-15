@@ -498,3 +498,15 @@ mem2d_nonfirst_index_sum
 # YosysHQ/yosys#6488: read_verilog evaluates `$bits(u.x)` of a hierarchical
 # reference to 1 (no warning); the port is 4 bits.
 bits_hier_ref_assert
+
+# ---- read_verilog is the WRONG side (YosysHQ/yosys#6629, #6615), 2026-12-15 --
+# port_actual_context_width: read_verilog evaluates an expression connected
+# to a wider input port at its own width and zero-extends it (`.x(p + q)` on a
+# 4-bit port drops the carry; yosys#6629, open).  unpacked_2d_dyn_inner_write:
+# read_verilog's netlist for a dynamic inner-index write into a 2-D unpacked
+# array is not the design (yosys#6615).  read_uhdm matches read_slang (the
+# slang miter), test_structural.ys proves the values, and the Verilator co-sim
+# passes.  Do NOT "fix" read_uhdm to match read_verilog; if read_verilog is
+# fixed upstream these become UNEXPECTED SUCCESSES -- remove them then.
+port_actual_context_width
+unpacked_2d_dyn_inner_write

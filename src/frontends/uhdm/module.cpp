@@ -4755,6 +4755,8 @@ void UhdmImporter::import_instance(const module_inst* uhdm_inst) {
                                 if (RTLIL::Module* tm = design->module(cell->type))
                                     if (RTLIL::Wire* pw = tm->wire(RTLIL::escape_id(port_name)))
                                         fill_w = pw->width;
+                        if (fill_w == 0)
+                            fill_w = port_actual_context_width(high_conn, cell, port_name);
                         expression_context_width = fill_w;
                         if (RTLIL::Module* tm = design->module(cell->type))
                             if (RTLIL::Wire* pw = tm->wire(RTLIL::escape_id(port_name)))
@@ -7856,4 +7858,28 @@ dict<RTLIL::IdString, RTLIL::Const> UhdmImporter::override_cell_params(const mod
     return params;
 }
 
+// An OPERATION connected to an INPUT port is context-determined by the port,
+// like the RHS of an assignment to it (LRM 23.3.3.7 / 11.6): `.x(p + q)` on a
+// 4-bit port keeps the carry of 2-bit operands and `.x(~p)` inverts four bits.
+// Imported self-determined it was computed at its own width and zero-extended
+// (YosysHQ/yosys#6629).  A concatenation is self-determined and stays so; the
+// context only ever widens, so a port narrower than the actual changes nothing.
+int UhdmImporter::port_actual_context_width(const UHDM::any* hc, RTLIL::Cell* cell,
+                                            const std::string& port_name) {
+    auto op = dynamic_cast<const UHDM::operation*>(hc);
+    if (!op || !cell) return 0;
+    int t = op->VpiOpType();
+    if (t == vpiConcatOp || t == vpiMultiConcatOp || t == vpiNullOp) return 0;
+    // VHDL has no expression context: an actual's width is its operator's
+    // (numeric_std `unsigned + 1` is the unsigned's), and a port map must
+    // already match the formal.
+    if (is_vhdl_source(op)) return 0;
+    RTLIL::Module* tm = design->module(cell->type);
+    if (!tm) return 0;
+    RTLIL::Wire* pw = tm->wire(RTLIL::escape_id(port_name));
+    if (!pw || !pw->port_input || pw->port_output) return 0;
+    return pw->width;
+}
+
 YOSYS_NAMESPACE_END
+

@@ -3759,7 +3759,10 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                                     if (def_expr) break;
                                 }
                                 if (def_expr && def_expr->UhdmType() == uhdmoperation) {
+                                    int saved_pc = expression_context_width;
+                                    expression_context_width = port_actual_context_width(def_expr, cell, port_name);
                                     conn = import_expression(any_cast<const expr*>(def_expr));
+                                    expression_context_width = saved_pc;
                                     if (!conn.empty())
                                         log_debug("UHDM: port %s actual expression taken from the definition view\n",
                                                   port_name.c_str());
@@ -3769,8 +3772,12 @@ void UhdmImporter::import_module_hierarchy(const module_inst* uhdm_module, bool 
                                 if (RTLIL::Module* tm = design->module(cell->type))
                                     if (RTLIL::Wire* pw = tm->wire(RTLIL::escape_id(port_name)))
                                         conn = port_default_pattern_actual(port, pw->width, uhdm_module);
-                            if (conn.empty())
+                            if (conn.empty()) {
+                                int saved_pc = expression_context_width;
+                                expression_context_width = port_actual_context_width(high_conn, cell, port_name);
                                 conn = import_expression(high_conn);
+                                expression_context_width = saved_pc;
+                            }
 
                             // Interface-signal connection (`.clk(sub.clk)`):
                             // Surelog resolves the High_conn through the interface

@@ -22795,6 +22795,106 @@ RTLIL::SigSpec UhdmImporter::case_inflight_value(RTLIL::CaseRule* root,
     return acc;
 }
 
+// `m[i][j] = rhs` with a DYNAMIC index on a two-dimensional unpacked array
+// imported as ONE flat wire (the `unpacked_*` geometry import_module stamps on
+// it; the constant-index read in import_expression slices it the same way).
+// No other writer recognised this shape: the LHS fell through to the READ
+// path, the value landed on the $shiftx temp, and the element kept its old
+// value (YosysHQ/yosys#6615, where read_verilog latched the other rows).
+// Each element is `(lin == k) ? rhs : cur`, with lin the flat element index.
+bool UhdmImporter::emit_dynamic_unpacked_2d_flat_write(
+        const UHDM::any* lhs_e,
+        const UHDM::any* rhs_any,
+        RTLIL::Process* proc,
+        RTLIL::CaseRule* case_rule) {
+    if (!lhs_e || lhs_e->VpiType() != vpiVarSelect || !rhs_any) return false;
+    auto vs = any_cast<const var_select*>(lhs_e);
+    if (!vs->Exprs() || vs->Exprs()->size() != 2) return false;
+    for (auto e : *vs->Exprs()) {
+        int t = e->VpiType();
+        if (t == vpiPartSelect || t == vpiIndexedPartSelect || t == vpiBitSelect) return false;
+    }
+    std::string base_name = std::string(vs->VpiName());
+    RTLIL::Wire* base_wire = find_wire_in_scope(base_name);
+    if (!base_wire) return false;
+    auto& a = base_wire->attributes;
+    auto attr = [&](const char* k, int& v) -> bool {
+        auto it = a.find(uid(RTLIL::escape_id(k)));
+        if (it == a.end()) return false;
+        v = it->second.as_int();
+        return true;
+    };
+    int elem_w, outer_low, inner_low, inner_size, outer_size;
+    if (!attr("unpacked_elem_width", elem_w) || !attr("unpacked_outer_low", outer_low) ||
+        !attr("unpacked_inner_low", inner_low) || !attr("unpacked_inner_size", inner_size) ||
+        !attr("unpacked_outer_size", outer_size))
+        return false;
+    long cells = (long)outer_size * inner_size;
+    // Exactly two unpacked dims over an element: a third dim makes the two
+    // indices a sub-array select, which this does not model.
+    if (elem_w <= 0 || cells <= 0 || cells > 4096 || (long)base_wire->width != cells * elem_w)
+        return false;
+    RTLIL::SigSpec i0 = import_expression((*vs->Exprs())[0]);
+    RTLIL::SigSpec i1 = import_expression((*vs->Exprs())[1]);
+    if (i0.empty() || i1.empty()) return false;
+    if (i0.is_fully_const() && i1.is_fully_const()) return false;  // static path
+    // lin = (i0 - outer_low) * inner_size + (i1 - inner_low), 32-bit unsigned
+    // arithmetic: an out-of-range index wraps past every element and writes
+    // nothing, as the LRM requires.
+    i0.extend_u0(32, false);
+    i1.extend_u0(32, false);
+    RTLIL::SigSpec r0 = outer_low ? module->Sub(NEW_ID, i0, RTLIL::Const(outer_low, 32), false) : i0;
+    RTLIL::SigSpec r1 = inner_low ? module->Sub(NEW_ID, i1, RTLIL::Const(inner_low, 32), false) : i1;
+    // An index past its own dimension must not alias a neighbouring row.
+    RTLIL::SigSpec ok = module->And(NEW_ID,
+        module->Lt(NEW_ID, r0, RTLIL::Const(outer_size, 32), false),
+        module->Lt(NEW_ID, r1, RTLIL::Const(inner_size, 32), false), false);
+    RTLIL::SigSpec lin = module->Add(NEW_ID,
+        module->Mul(NEW_ID, r0, RTLIL::Const(inner_size, 32), false), r1, false);
+
+    const expr* rhs_e = dynamic_cast<const expr*>(rhs_any);
+    if (!rhs_e) return false;
+    int saved_ctx = expression_context_width;
+    expression_context_width = elem_w;
+    RTLIL::SigSpec rhs = import_expression(rhs_e);
+    expression_context_width = saved_ctx;
+    if (rhs.empty()) return false;
+    bool rs = rhs.is_wire() && rhs.as_wire()->is_signed;
+    rhs.extend_u0(elem_w, rs);
+    if (rhs.size() > elem_w) rhs = rhs.extract(0, elem_w);
+
+    std::string key = base_wire->name.str();
+    if (!key.empty() && key[0] == '\\') key = key.substr(1);
+    RTLIL::SigSpec cur_val = current_comb_values.count(key) ? current_comb_values.at(key)
+                           : current_comb_values.count(base_name) ? current_comb_values.at(base_name)
+                           : RTLIL::SigSpec(base_wire);
+    if (cur_val.size() != base_wire->width) cur_val = RTLIL::SigSpec(base_wire);
+    RTLIL::SigSpec new_val = cur_val;
+    for (long k = 0; k < cells; k++) {
+        RTLIL::SigSpec sel = module->And(NEW_ID,
+            module->Eq(NEW_ID, lin, RTLIL::Const((int)k, 32), false), ok, false);
+        RTLIL::SigSpec nv = module->Mux(NEW_ID, cur_val.extract(k * elem_w, elem_w), rhs, sel);
+        new_val.replace((int)(k * elem_w), nv);
+    }
+    if (proc) {
+        emit_comb_assign(RTLIL::SigSpec(base_wire), new_val, proc);
+    } else if (case_rule) {
+        RTLIL::Wire* temp_wire = find_own_temp_wire(base_name);
+        RTLIL::SigSpec tgt = temp_wire ? RTLIL::SigSpec(temp_wire) : RTLIL::SigSpec(base_wire);
+        remove_target_from_switches(case_rule, tgt);
+        case_rule->actions.push_back(RTLIL::SigSig(tgt, new_val));
+    } else {
+        return false;
+    }
+    if (!in_always_ff_body_mode) {
+        current_comb_values[key] = new_val;
+        if (key != base_name) current_comb_values[base_name] = new_val;
+    }
+    uhdm_trace("    dynamic 2-D flat write %s[..][..] (%ld elements of %d bits)\n",
+               base_name.c_str(), cells, elem_w);
+    return true;
+}
+
 bool UhdmImporter::emit_dynamic_packed_select_write(
         const UHDM::any* lhs_e,
         const UHDM::any* rhs_any,
@@ -23964,6 +24064,9 @@ void UhdmImporter::import_assignment_comb(const assignment* uhdm_assign, RTLIL::
     // (cva6_fifo_v3 / wt_axi_adapter).
     if (auto lhs_e = uhdm_assign->Lhs()) {
         if (lhs_e->VpiType() == vpiBitSelect || lhs_e->VpiType() == vpiVarSelect) {
+            if (emit_dynamic_unpacked_2d_flat_write(
+                    lhs_e, uhdm_assign->Rhs(), proc, nullptr))
+                return;
             if (emit_dynamic_packed_select_write(
                     lhs_e, uhdm_assign->Rhs(), proc, nullptr))
                 return;
@@ -24769,6 +24872,17 @@ void UhdmImporter::import_assignment_comb(const assignment* uhdm_assign, RTLIL::
                             continue;
                         }
                     }
+                    // The reverse: a slice of a FLAT multi-dimensional array
+                    // whose per-row ELEMENTS own the temps (`f[0][j] <= ...`
+                    // in a loop, where the elements are the storage).  Left on
+                    // the flat wire, the write had no temp and the flop
+                    // vanished (YosysHQ/yosys#6615 without its generate).
+                    RTLIL::SigSpec split = map_to_temp_wire(RTLIL::SigSpec(ch));
+                    if (split != RTLIL::SigSpec(ch)) {
+                        mapped.append(split);
+                        any_mapped = true;
+                        continue;
+                    }
                 }
                 mapped.append(ch);
             }
@@ -24969,6 +25083,9 @@ void UhdmImporter::import_assignment_comb(const assignment* uhdm_assign, RTLIL::
     // Dynamic element / bit(-range) writes into a PACKED array (flat wire).
     if (auto lhs_e = uhdm_assign->Lhs()) {
         if (lhs_e->VpiType() == vpiBitSelect || lhs_e->VpiType() == vpiVarSelect) {
+            if (emit_dynamic_unpacked_2d_flat_write(
+                    lhs_e, uhdm_assign->Rhs(), nullptr, case_rule))
+                return;
             if (emit_dynamic_packed_select_write(
                     lhs_e, uhdm_assign->Rhs(), nullptr, case_rule))
                 return;
